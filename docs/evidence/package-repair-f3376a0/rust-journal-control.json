@@ -1,0 +1,2991 @@
+{
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "provenance": {
+    "acceptance": "2cfbaca7fdf70f23f017600ff75682d6a797ff9ab71f3586e7d5236ac2ef760f",
+    "comparison": "9d2cf8eeeeecc44b92d451b7fd36d0791a8f17018f77976a93715fbdea3f81fa",
+    "hosted": {
+      "attempt": 1,
+      "job": 147500129486,
+      "run": 48072888639
+    },
+    "kind": "authenticated-historical-control",
+    "log": "eb21785dbc4c91faa102149dcf4d42bcfec4743ca8949688aadc9eb3dcbc666e",
+    "upload": {
+      "bytes": 102797829,
+      "digest": "sha256:f7e66dde3b9b62ead85cba06877265a17bd0283b25a01292b7136f1350da714b",
+      "id": 16173466300
+    }
+  },
+  "records": {
+    "ordinary-source": {
+      "data": {
+        "configuration": {
+          "exports": [
+            "Journal.bump",
+            "Journal.count",
+            "Journal.store",
+            "Journal.read",
+            "Journal.choose",
+            "Journal.echo"
+          ],
+          "modules": [
+            "Journal"
+          ],
+          "nativeEffects": [
+            "filesystem"
+          ],
+          "schemaVersion": 1,
+          "targets": {
+            "c": {
+              "name": "journal",
+              "version": "1.0.0"
+            },
+            "cargo": {
+              "name": "journal-rs",
+              "version": "1.0.0"
+            },
+            "cpp": {
+              "name": "journal-cpp",
+              "version": "1.0.0"
+            },
+            "pypi": {
+              "name": "lean-journal",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "configurationSource": "ad203c239d3892c922442ca57c5f55a2ba61f1d5feb51b3cd1ae3b81ff66f588",
+        "elaboration": {
+          "compilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "configurationSha256": "80768ae1ed06e0d010635701b25da2d6b1a1abac3f4595386b2941c57845c7cf",
+          "extractorSha256": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "hostImportsSourceSha256": null,
+          "interfaces": [
+            {
+              "cSha256": "70b59249cbd8dd6e2524776de717010af8ddf8170519228ff3d713f240443381",
+              "interfaceSha256": "4d1afd9ff9d268b4a2ebaf1c70ee007f40be95361b9ea81878c32f3756b8308a",
+              "module": "Journal",
+              "oleanSha256": "a8e821dab1f88f4e231fe303cd46c41cd9a1557fc19901b0277aa10aeb25c2c9",
+              "sourceSha256": "95d47520a1fafa7b9a0f874c1d5146d33c590441c51fe0f553aea615616a4f9a"
+            }
+          ],
+          "lake": {
+            "resolution": {
+              "externalImports": [
+                "Init"
+              ],
+              "lakeLibrarySha256": "e29bbb0c9e1b46fcff3a507bed00e44dec287dd510ee6586c4b61e3e40547579",
+              "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+              "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+              "leanVersion": "4.32.2",
+              "modules": [
+                {
+                  "imports": [
+                    "Init",
+                    "Init"
+                  ],
+                  "module": "Journal",
+                  "package": "journal",
+                  "path": "root/Journal.lean",
+                  "source": {
+                    "bytes": 725,
+                    "mode": 420,
+                    "path": "Journal.lean",
+                    "sha256": "95d47520a1fafa7b9a0f874c1d5146d33c590441c51fe0f553aea615616a4f9a"
+                  }
+                }
+              ],
+              "packages": [
+                {
+                  "configFile": "root/lakefile.toml",
+                  "dependencies": [],
+                  "name": "journal"
+                }
+              ],
+              "resolver": "lean-lake-locked",
+              "resolverSha256": "c23e1f9f6e422bd6b257be32aec9fa7c97b39efe823ff755aa12df28bc3d6ff7",
+              "schemaVersion": 1,
+              "snapshotSha256": "d4f3b27828e5c55faad0a7fbc08864fb9393b863d3f9a9f79a881340a44fd113"
+            },
+            "resolutionSha256": "c5d849ddeec9aa7cec8d2e5e0b1ccbc9e2a54cc3b6e4eb3044a27779e5148b52",
+            "snapshotSha256": "d4f3b27828e5c55faad0a7fbc08864fb9393b863d3f9a9f79a881340a44fd113"
+          },
+          "metadata": {
+            "entries": [
+              {
+                "declaration": "Journal.bump",
+                "effect": "BaseIO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "amount",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              {
+                "declaration": "Journal.choose",
+                "effect": "EIO",
+                "error": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                },
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "reject",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "bool"
+                    }
+                  },
+                  {
+                    "name": "tag",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "bool"
+                    }
+                  },
+                  {
+                    "name": "text",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  }
+                ],
+                "result": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              },
+              {
+                "declaration": "Journal.count",
+                "effect": "BaseIO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [],
+                "result": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              {
+                "declaration": "Journal.echo",
+                "effect": "pure",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              {
+                "declaration": "Journal.read",
+                "effect": "IO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "path",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "string"
+                }
+              },
+              {
+                "declaration": "Journal.store",
+                "effect": "IO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "path",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  },
+                  {
+                    "name": "text",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "unit"
+                }
+              }
+            ],
+            "kind": "lean-bridge-host-export-metadata",
+            "leanVersion": "4.32.2",
+            "nativeEffectAudit": {
+              "initializers": [
+                "Journal.choose._closed_0",
+                "_private.Journal.0.Journal.initFn._@.Journal.3266624963._hygCtx._hyg.2"
+              ],
+              "policy": "native-host-io-v1",
+              "roots": [
+                {
+                  "declaration": "Journal.read",
+                  "leaves": [
+                    {
+                      "module": "Init.System.IO",
+                      "name": "System.FilePath.metadata",
+                      "symbol": "lean_io_metadata"
+                    },
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.mk",
+                      "symbol": "lean_io_prim_handle_mk"
+                    },
+                    {
+                      "module": "Init.Data.UInt.Basic",
+                      "name": "UInt64.toUSize",
+                      "symbol": "lean_uint64_to_usize"
+                    },
+                    {
+                      "module": "Init.Data.UInt.BasicAux",
+                      "name": "USize.decLt",
+                      "symbol": "lean_usize_dec_lt"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "ByteArray.emptyWithCapacity",
+                      "symbol": "lean_mk_empty_byte_array"
+                    },
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.read",
+                      "symbol": "lean_io_prim_handle_read"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "ByteArray.size",
+                      "symbol": "lean_byte_array_size"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "Nat.decEq",
+                      "symbol": "lean_nat_dec_eq"
+                    },
+                    {
+                      "module": "Init.Data.ByteArray.Basic",
+                      "name": "ByteArray.copySlice",
+                      "symbol": "lean_byte_array_copy_slice"
+                    },
+                    {
+                      "module": "Init.Data.String.Basic",
+                      "name": "ByteArray.validateUTF8",
+                      "symbol": "lean_string_validate_utf8"
+                    },
+                    {
+                      "module": "Init.Data.String.Defs",
+                      "name": "String.append",
+                      "symbol": "lean_string_append"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "String.ofByteArray",
+                      "symbol": "lean_string_from_utf8_unchecked"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.store",
+                  "leaves": [
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.mk",
+                      "symbol": "lean_io_prim_handle_mk"
+                    },
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.putStr",
+                      "symbol": "lean_io_prim_handle_put_str"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.bump",
+                  "leaves": [
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.mkRef",
+                      "symbol": "lean_st_mk_ref"
+                    },
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.Ref.get",
+                      "symbol": "lean_st_ref_get"
+                    },
+                    {
+                      "module": "Init.Data.UInt.BasicAux",
+                      "name": "UInt32.add",
+                      "symbol": "lean_uint32_add"
+                    },
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.Ref.set",
+                      "symbol": "lean_st_ref_set"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.count",
+                  "leaves": [
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.mkRef",
+                      "symbol": "lean_st_mk_ref"
+                    },
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.Ref.get",
+                      "symbol": "lean_st_ref_get"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.choose",
+                  "leaves": []
+                },
+                {
+                  "declaration": "Journal.choose._closed_0",
+                  "leaves": []
+                },
+                {
+                  "declaration": "Journal.echo",
+                  "leaves": []
+                },
+                {
+                  "declaration": "_private.Journal.0.Journal.initFn._@.Journal.3266624963._hygCtx._hyg.2",
+                  "leaves": [
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.mkRef",
+                      "symbol": "lean_st_mk_ref"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schemaVersion": 1
+          },
+          "reviewedSourceSha256": null,
+          "selection": {
+            "asyncIterators": [],
+            "exportModules": [
+              "Journal"
+            ],
+            "exports": [
+              "Journal.bump",
+              "Journal.choose",
+              "Journal.count",
+              "Journal.echo",
+              "Journal.read",
+              "Journal.store"
+            ],
+            "leanResources": [],
+            "members": [],
+            "modules": [
+              "Journal"
+            ],
+            "nativeEffectPolicy": "native-host-io-v1",
+            "nativeEffects": [
+              "filesystem"
+            ],
+            "resources": [],
+            "synchronousIO": true,
+            "taskExports": []
+          },
+          "sourceTreeSha256": "5622e17de5d82ffc1f473141f213b202ae99839cc04b5d511abfe141be990c62"
+        },
+        "ir": {
+          "assurance": [],
+          "capabilities": [
+            {
+              "category": "runtime",
+              "documentation": {
+                "details": "",
+                "summary": "Read or change files, directories, or their metadata."
+              },
+              "id": "capability:native.filesystem",
+              "requirement": "required"
+            }
+          ],
+          "component": {
+            "id": "journal@1.0.0",
+            "name": "journal",
+            "version": "1.0.0"
+          },
+          "declarations": [
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous BaseIO entry Journal.bump."
+              },
+              "effects": [
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.bump",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "bump",
+              "overloadKey": "Journal.bump",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "amount",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.bump",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous EIO entry Journal.choose."
+              },
+              "effects": [
+                "fails",
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [
+                  "error:EIO.Journal.choose"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.choose",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "choose",
+              "overloadKey": "Journal.choose",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "reject",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "bool"
+                  }
+                },
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "tag",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "bool"
+                  }
+                },
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "text",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.choose",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "EIO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous BaseIO entry Journal.count."
+              },
+              "effects": [
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.count",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "count",
+              "overloadKey": "Journal.count",
+              "owner": null,
+              "parameters": [],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.count",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Pure entry Journal.echo."
+              },
+              "effects": [],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.echo",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "echo",
+              "overloadKey": "Journal.echo",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "value",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.echo",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "pure"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [
+                "capability:native.filesystem"
+              ],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous IO entry Journal.read."
+              },
+              "effects": [
+                "fails",
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [
+                  "error:IO.Error"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.read",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "read",
+              "overloadKey": "Journal.read",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "path",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "string"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.read",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-bridge.dev/native-effects-v1": {
+                    "call": [
+                      "capability:native.filesystem"
+                    ]
+                  },
+                  "lean-lang.org/effect": "IO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [
+                "capability:native.filesystem"
+              ],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous IO entry Journal.store."
+              },
+              "effects": [
+                "fails",
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [
+                  "error:IO.Error"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.store",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "store",
+              "overloadKey": "Journal.store",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "path",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                },
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "text",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "unit"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.store",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-bridge.dev/native-effects-v1": {
+                    "call": [
+                      "capability:native.filesystem"
+                    ]
+                  },
+                  "lean-lang.org/effect": "IO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            }
+          ],
+          "documentation": {
+            "details": "",
+            "summary": "Compiled synchronous IO API for journal."
+          },
+          "errors": [
+            {
+              "category": "domain",
+              "documentation": {
+                "details": "",
+                "summary": "A synchronous Lean IO failure."
+              },
+              "id": "error:IO.Error",
+              "name": "IOError",
+              "payload": null
+            },
+            {
+              "category": "domain",
+              "documentation": {
+                "details": "",
+                "summary": "Typed synchronous failure of Journal.choose."
+              },
+              "id": "error:EIO.Journal.choose",
+              "name": "EIO_Journal_choose",
+              "payload": {
+                "arguments": [
+                  {
+                    "kind": "primitive",
+                    "name": "string"
+                  },
+                  {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                ],
+                "constructor": "result",
+                "kind": "apply"
+              }
+            }
+          ],
+          "producers": [
+            {
+              "adapter": "lean-bridge-host-exports",
+              "adapterVersion": 1,
+              "extensions": {},
+              "id": "lean",
+              "tool": "Lean",
+              "toolVersion": "4.32.2"
+            }
+          ],
+          "schemaVersion": 3,
+          "types": []
+        },
+        "receipt": {
+          "component": {
+            "id": "journal@1.0.0",
+            "name": "journal",
+            "version": "1.0.0"
+          },
+          "kind": "lean-bridge-package-set-receipt",
+          "packages": [
+            {
+              "artifacts": [
+                {
+                  "bytes": 21673,
+                  "path": "archives/journal-rs-1.0.0.crate",
+                  "sha256": "f977cd4fc538f507b2dbdfb096bc73eb458ccbd455473ac86f70fb90b817e3a2"
+                }
+              ],
+              "ecosystem": "cargo",
+              "name": "journal-rs",
+              "profile": "native-rust-io-v1",
+              "requires": [
+                {
+                  "ecosystem": "cargo",
+                  "name": "lean-bridge-task-runtime",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                }
+              ],
+              "role": "component",
+              "runtimeDelivery": "dependency",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "cargo",
+              "version": "1.0.0"
+            },
+            {
+              "artifacts": [
+                {
+                  "bytes": 51323666,
+                  "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                  "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                }
+              ],
+              "ecosystem": "cargo",
+              "name": "lean-bridge-task-runtime",
+              "profile": "native-rust-io-v1",
+              "requires": [],
+              "role": "runtime",
+              "runtimeDelivery": "provided",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "cargo",
+              "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+            }
+          ],
+          "profiles": [
+            {
+              "bindingIrSha256": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+              "id": "native-rust-io-v1",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+            }
+          ],
+          "schemaVersion": 1,
+          "source": {
+            "treeSha256": "5622e17de5d82ffc1f473141f213b202ae99839cc04b5d511abfe141be990c62"
+          }
+        }
+      },
+      "opened": {
+        "facts": {
+          "crates": {
+            "dependencies": [
+              {
+                "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "name": "autocfg",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.5.1"
+              },
+              {
+                "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "name": "block-buffer",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.10.4"
+              },
+              {
+                "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+                "name": "cfg-if",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.0.5"
+              },
+              {
+                "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "name": "cpufeatures",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.2.17"
+              },
+              {
+                "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "name": "crypto-common",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.1.7"
+              },
+              {
+                "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "name": "digest",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.10.7"
+              },
+              {
+                "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "name": "generic-array",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.14.7"
+              },
+              {
+                "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+                "name": "lean-bridge-task-runtime",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              },
+              {
+                "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+                "name": "libc",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.2.191"
+              },
+              {
+                "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "name": "num-bigint",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.4.6"
+              },
+              {
+                "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "name": "num-integer",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.1.47"
+              },
+              {
+                "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "name": "num-traits",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.2.19"
+              },
+              {
+                "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "name": "sha2",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.10.9"
+              },
+              {
+                "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "name": "typenum",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.20.1"
+              },
+              {
+                "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                "name": "version_check",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.9.5"
+              }
+            ],
+            "hashes": {
+              "component": "b6eeaeec81568b443239282f89727be72ddd7fe767775c88a214676fdee4e973",
+              "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+            },
+            "pair": {
+              "component": {
+                "artifacts": [
+                  {
+                    "bytes": 21673,
+                    "path": "archives/journal-rs-1.0.0.crate",
+                    "sha256": "f977cd4fc538f507b2dbdfb096bc73eb458ccbd455473ac86f70fb90b817e3a2"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "journal-rs",
+                "profile": "native-rust-io-v1",
+                "requires": [
+                  {
+                    "ecosystem": "cargo",
+                    "name": "lean-bridge-task-runtime",
+                    "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                  }
+                ],
+                "role": "component",
+                "runtimeDelivery": "dependency",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0"
+              },
+              "provider": {
+                "artifacts": [
+                  {
+                    "bytes": 51323666,
+                    "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                    "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "lean-bridge-task-runtime",
+                "profile": "native-rust-io-v1",
+                "requires": [],
+                "role": "runtime",
+                "runtimeDelivery": "provided",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              }
+            },
+            "publicApi": "6ca28756da2bc1862ce2814a44d5bfdc40878e1c58140a6c5de9193d02f3c5f9"
+          },
+          "generated": "c9c2e7f4daf2a9b43d82fc49e3eff012e14f662bfc3ed36b93da1c0c125a2d68",
+          "libraries": {
+            "component/native/linux-x64/liblbc_journal_rs.so": {
+              "bytes": 23448,
+              "sha256": "155f13cdb5d9fc933c6ca17db34e2d704acdb9757248f6adb3ce93965bcb9cad"
+            },
+            "runtime/native/linux-x64/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtime/native/linux-x64/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "lock": "462dbe36b9617bef5c9d95b5586f0efa394999fa7e6e346f8ed67e272590757b",
+          "supportId": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        },
+        "files": {
+          "component": {
+            "Cargo.lock": {
+              "bytes": 3602,
+              "sha256": "56be21f7b939eb1f4346ecbab448ff8e1a1f5c3c1fe107474a2e2a589e98e493"
+            },
+            "Cargo.toml": {
+              "bytes": 349,
+              "sha256": "f7efd16aed631d10811004ecef2f9cb5bd5fac1d6f8490d3dfb9dde3a14f0e4f"
+            },
+            "README.md": {
+              "bytes": 492,
+              "sha256": "058003f67604df0946855a1d9ac64f8156e5f077894ab1edb21710d4ce4b511a"
+            },
+            "lean-bridge/adapter.h": {
+              "bytes": 2273,
+              "sha256": "ef0f492213781f8ff73cd05d58f3af6edf0fe508fde1cdb2ff9b3664b9cfaac2"
+            },
+            "lean-bridge/binding-ir.json": {
+              "bytes": 10690,
+              "sha256": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5"
+            },
+            "lean-bridge/elaboration.json": {
+              "bytes": 10668,
+              "sha256": "9583961931cf90cfbd654618d00c4434f1e662df469462b028b436e6164cb453"
+            },
+            "lean-bridge/generated.lean": {
+              "bytes": 967,
+              "sha256": "df8db84e44a44180f575c85212303b56d0723edfcfda60b9e9199e4cba4b903b"
+            },
+            "lean-bridge/licenses/LeanBridge-LICENSE": {
+              "bytes": 1093,
+              "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+            },
+            "lean-bridge/package-receipt.json": {
+              "bytes": 2224,
+              "sha256": "b6eeaeec81568b443239282f89727be72ddd7fe767775c88a214676fdee4e973"
+            },
+            "native/linux-x64/liblbc_journal_rs.so": {
+              "bytes": 23448,
+              "sha256": "155f13cdb5d9fc933c6ca17db34e2d704acdb9757248f6adb3ce93965bcb9cad"
+            },
+            "src/assets.rs": {
+              "bytes": 7994,
+              "sha256": "76ec666bb13769f2e3cede3507864ac426d09be1f40482e560abbe9a74859cec"
+            },
+            "src/lib.rs": {
+              "bytes": 909,
+              "sha256": "6ca28756da2bc1862ce2814a44d5bfdc40878e1c58140a6c5de9193d02f3c5f9"
+            },
+            "src/native.rs": {
+              "bytes": 7007,
+              "sha256": "8d514d26332fdd87923605925666b3565fbc1493a6356019105656a24d848414"
+            }
+          },
+          "runtime": {
+            "Cargo.lock": {
+              "bytes": 4694,
+              "sha256": "846cb6242ba9890cad5d2c27fc54e865453e85a387d6e54f590b5a7721e9a8e9"
+            },
+            "Cargo.toml": {
+              "bytes": 518,
+              "sha256": "b78267e62f2413daf69de56fe7d744ae4b6bf2749f7c29441a482ab590309c4b"
+            },
+            "README.md": {
+              "bytes": 230,
+              "sha256": "960df931547dabe5abb2351052c36c4b8ce5fa5ec62ab84fc977956f4dde2fa2"
+            },
+            "lean-bridge/licenses/Lean-LICENSE": {
+              "bytes": 9160,
+              "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+            },
+            "lean-bridge/licenses/Lean-LICENSES": {
+              "bytes": 81854,
+              "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+            },
+            "lean-bridge/licenses/LeanBridge-LICENSE": {
+              "bytes": 1093,
+              "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+            },
+            "lean-bridge/package-receipt.json": {
+              "bytes": 2603,
+              "sha256": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+            },
+            "lean-bridge/runtime.json": {
+              "bytes": 1466,
+              "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+            },
+            "native/linux-x64/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "native/linux-x64/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "src/callback.rs": {
+              "bytes": 1834,
+              "sha256": "f8989052e0ba28f041d13d0a6354e77ba2e9ba53a83e57bf9b726bafc0ab2ef3"
+            },
+            "src/delivery.rs": {
+              "bytes": 10079,
+              "sha256": "836a7741884044b1e58516405ff1b333a6f1953f6aa37b5d1481685bff37ccd8"
+            },
+            "src/lib.rs": {
+              "bytes": 3124,
+              "sha256": "7d0b6adc6941d7faccbc5566593bc416a07a2123e1e9290f5a92d0dc5b3437c1"
+            },
+            "src/owner.rs": {
+              "bytes": 10272,
+              "sha256": "cc8b6b9ed32b627a19f061c1ce9e47041182dc8ff93740b75d63dcd865019f07"
+            },
+            "src/port.rs": {
+              "bytes": 14561,
+              "sha256": "d9d9c94c08eb1589709aa0be4d2d0bf57547d7f3d50455ba13a14391f7fc9c4f"
+            },
+            "src/resource.rs": {
+              "bytes": 3419,
+              "sha256": "f07941bc937b93a72d658cbbc32bd9c2e5c65a3eedd4b7778e1d724eaa08217b"
+            },
+            "src/worker.rs": {
+              "bytes": 15039,
+              "sha256": "bb58cfb297cb40d073d7ef7803cef3db1ebe70022f993fc41efaaa31e6fc8902"
+            }
+          }
+        }
+      },
+      "original": {
+        "artifacts": [
+          {
+            "bytes": 21673,
+            "path": "archives/journal-rs-1.0.0.crate",
+            "sha256": "f977cd4fc538f507b2dbdfb096bc73eb458ccbd455473ac86f70fb90b817e3a2"
+          },
+          {
+            "bytes": 51323666,
+            "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+            "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+          }
+        ],
+        "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+        "executed": "bceacf3c4d9b9f8f72627c4b56c56f56d253a463ec625e5f9ea38f4a022fed9f",
+        "profile": "native-rust-io-v1",
+        "receipt": "7e5dc642f37055d3c38c5f8d79b0cf0c8fd48fbbc727a826ac249a1b4d455164",
+        "review": null,
+        "route": "ordinary",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "5622e17de5d82ffc1f473141f213b202ae99839cc04b5d511abfe141be990c62"
+      },
+      "stock": {
+        "archives": {
+          "component": "f977cd4fc538f507b2dbdfb096bc73eb458ccbd455473ac86f70fb90b817e3a2",
+          "runtime": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+        },
+        "cargo": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+        "executables": {
+          "boundary": "1edbe6fc14991893db7801689288d0d82d1ffb07a576f16bbb22cb29c89babea",
+          "original": "73487b0a8ee23f93547543d0aefeb83bcfd7e1efcd03dcbc6d198174c39cfea7"
+        },
+        "graph": {
+          "componentDependencies": [
+            "lean-bridge-task-runtime",
+            "num-bigint",
+            "sha2"
+          ],
+          "direct": [
+            "journal-rs"
+          ],
+          "provider": {
+            "dependencies": [],
+            "features": [],
+            "name": "lean-bridge-task-runtime",
+            "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+          }
+        },
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "inner": {
+          "component": "b6eeaeec81568b443239282f89727be72ddd7fe767775c88a214676fdee4e973",
+          "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+        },
+        "lock": "97a1387eb51d0c7f64b14bdcd1d370d949a5e3be9d3de166f0d53e6c313a8b39",
+        "manifest": "a6ab80408db122fc21442ee5da36f711fbbc784d9b7afa9eeac879ea93de6f0b",
+        "normalExitCleanup": true,
+        "observations": {
+          "installed": {
+            "boundary": {
+              "caller": "0bef07096a596aba6598f843803cfc0ef8455772f2f4d74ce8e674e3429c36d6",
+              "state": "closed",
+              "stdout": "counts:[0, 4294967295, 0, 7]; typed:8; io-errors:2; wrong-thread:true; recovered:7\n"
+            },
+            "original": {
+              "caller": "4cd067ea2b0a387b7a5e114bef05398c152d72b8965b4ebd64bf57acc2cc5330",
+              "state": "closed",
+              "stdout": ""
+            }
+          },
+          "relocated": {
+            "boundary": {
+              "caller": "0bef07096a596aba6598f843803cfc0ef8455772f2f4d74ce8e674e3429c36d6",
+              "state": "closed",
+              "stdout": "counts:[0, 4294967295, 0, 7]; typed:8; io-errors:2; wrong-thread:true; recovered:7\n"
+            },
+            "original": {
+              "caller": "4cd067ea2b0a387b7a5e114bef05398c152d72b8965b4ebd64bf57acc2cc5330",
+              "state": "closed",
+              "stdout": ""
+            }
+          }
+        },
+        "receipt": "7e5dc642f37055d3c38c5f8d79b0cf0c8fd48fbbc727a826ac249a1b4d455164",
+        "registry": "f4f1f4f5e12f2fff28d5c79387be4fd9faf652db157e0c31ff853fa1589d6f8c",
+        "resolved": [
+          {
+            "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "name": "autocfg",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.5.1"
+          },
+          {
+            "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "name": "block-buffer",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.10.4"
+          },
+          {
+            "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+            "name": "cfg-if",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.5"
+          },
+          {
+            "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "name": "cpufeatures",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.2.17"
+          },
+          {
+            "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "name": "crypto-common",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.1.7"
+          },
+          {
+            "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "name": "digest",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.10.7"
+          },
+          {
+            "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "name": "generic-array",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.14.7"
+          },
+          {
+            "checksum": "f977cd4fc538f507b2dbdfb096bc73eb458ccbd455473ac86f70fb90b817e3a2",
+            "name": "journal-rs",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.0"
+          },
+          {
+            "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+            "name": "lean-bridge-task-runtime",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+          },
+          {
+            "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+            "name": "libc",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.2.191"
+          },
+          {
+            "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "name": "num-bigint",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.4.6"
+          },
+          {
+            "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "name": "num-integer",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.1.47"
+          },
+          {
+            "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "name": "num-traits",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.2.19"
+          },
+          {
+            "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "name": "sha2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.10.9"
+          },
+          {
+            "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "name": "typenum",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.20.1"
+          },
+          {
+            "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+            "name": "version_check",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.9.5"
+          }
+        ],
+        "rustc": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+        "sourceRemoved": true,
+        "tool": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      }
+    },
+    "reviewed-ir": {
+      "data": {
+        "configuration": {
+          "exports": [
+            "Journal.bump",
+            "Journal.count",
+            "Journal.store",
+            "Journal.read",
+            "Journal.choose",
+            "Journal.echo"
+          ],
+          "modules": [
+            "Journal"
+          ],
+          "nativeEffects": [
+            "filesystem"
+          ],
+          "schemaVersion": 1,
+          "targets": {
+            "c": {
+              "name": "journal",
+              "version": "1.0.0"
+            },
+            "cargo": {
+              "name": "journal-rs",
+              "version": "1.0.0"
+            },
+            "cpp": {
+              "name": "journal-cpp",
+              "version": "1.0.0"
+            },
+            "pypi": {
+              "name": "lean-journal",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "configurationSource": "ad203c239d3892c922442ca57c5f55a2ba61f1d5feb51b3cd1ae3b81ff66f588",
+        "elaboration": {
+          "compilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "configurationSha256": "80768ae1ed06e0d010635701b25da2d6b1a1abac3f4595386b2941c57845c7cf",
+          "extractorSha256": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "hostImportsSourceSha256": null,
+          "interfaces": [
+            {
+              "cSha256": "70b59249cbd8dd6e2524776de717010af8ddf8170519228ff3d713f240443381",
+              "interfaceSha256": "4d1afd9ff9d268b4a2ebaf1c70ee007f40be95361b9ea81878c32f3756b8308a",
+              "module": "Journal",
+              "oleanSha256": "a8e821dab1f88f4e231fe303cd46c41cd9a1557fc19901b0277aa10aeb25c2c9",
+              "sourceSha256": "95d47520a1fafa7b9a0f874c1d5146d33c590441c51fe0f553aea615616a4f9a"
+            }
+          ],
+          "lake": {
+            "resolution": {
+              "externalImports": [
+                "Init"
+              ],
+              "lakeLibrarySha256": "e29bbb0c9e1b46fcff3a507bed00e44dec287dd510ee6586c4b61e3e40547579",
+              "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+              "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+              "leanVersion": "4.32.2",
+              "modules": [
+                {
+                  "imports": [
+                    "Init",
+                    "Init"
+                  ],
+                  "module": "Journal",
+                  "package": "journal",
+                  "path": "root/Journal.lean",
+                  "source": {
+                    "bytes": 725,
+                    "mode": 420,
+                    "path": "Journal.lean",
+                    "sha256": "95d47520a1fafa7b9a0f874c1d5146d33c590441c51fe0f553aea615616a4f9a"
+                  }
+                }
+              ],
+              "packages": [
+                {
+                  "configFile": "root/lakefile.toml",
+                  "dependencies": [],
+                  "name": "journal"
+                }
+              ],
+              "resolver": "lean-lake-locked",
+              "resolverSha256": "c23e1f9f6e422bd6b257be32aec9fa7c97b39efe823ff755aa12df28bc3d6ff7",
+              "schemaVersion": 1,
+              "snapshotSha256": "78fd50b45935197fab78dbb827d7cc5157f93c4a953475b669cb5ded7139112b"
+            },
+            "resolutionSha256": "1f72d51620ecbc5db453aeec1bb36ba276fb6057f1823497fbd69f9eb32cdc52",
+            "snapshotSha256": "78fd50b45935197fab78dbb827d7cc5157f93c4a953475b669cb5ded7139112b"
+          },
+          "metadata": {
+            "entries": [
+              {
+                "declaration": "Journal.bump",
+                "effect": "BaseIO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "amount",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              {
+                "declaration": "Journal.choose",
+                "effect": "EIO",
+                "error": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                },
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "reject",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "bool"
+                    }
+                  },
+                  {
+                    "name": "tag",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "bool"
+                    }
+                  },
+                  {
+                    "name": "text",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  }
+                ],
+                "result": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              },
+              {
+                "declaration": "Journal.count",
+                "effect": "BaseIO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [],
+                "result": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              {
+                "declaration": "Journal.echo",
+                "effect": "pure",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              {
+                "declaration": "Journal.read",
+                "effect": "IO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "path",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "string"
+                }
+              },
+              {
+                "declaration": "Journal.store",
+                "effect": "IO",
+                "hostMembers": [],
+                "module": "Journal",
+                "parameters": [
+                  {
+                    "name": "path",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  },
+                  {
+                    "name": "text",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  }
+                ],
+                "result": {
+                  "kind": "primitive",
+                  "name": "unit"
+                }
+              }
+            ],
+            "kind": "lean-bridge-host-export-metadata",
+            "leanVersion": "4.32.2",
+            "nativeEffectAudit": {
+              "initializers": [
+                "Journal.choose._closed_0",
+                "_private.Journal.0.Journal.initFn._@.Journal.3266624963._hygCtx._hyg.2"
+              ],
+              "policy": "native-host-io-v1",
+              "roots": [
+                {
+                  "declaration": "Journal.read",
+                  "leaves": [
+                    {
+                      "module": "Init.System.IO",
+                      "name": "System.FilePath.metadata",
+                      "symbol": "lean_io_metadata"
+                    },
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.mk",
+                      "symbol": "lean_io_prim_handle_mk"
+                    },
+                    {
+                      "module": "Init.Data.UInt.Basic",
+                      "name": "UInt64.toUSize",
+                      "symbol": "lean_uint64_to_usize"
+                    },
+                    {
+                      "module": "Init.Data.UInt.BasicAux",
+                      "name": "USize.decLt",
+                      "symbol": "lean_usize_dec_lt"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "ByteArray.emptyWithCapacity",
+                      "symbol": "lean_mk_empty_byte_array"
+                    },
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.read",
+                      "symbol": "lean_io_prim_handle_read"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "ByteArray.size",
+                      "symbol": "lean_byte_array_size"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "Nat.decEq",
+                      "symbol": "lean_nat_dec_eq"
+                    },
+                    {
+                      "module": "Init.Data.ByteArray.Basic",
+                      "name": "ByteArray.copySlice",
+                      "symbol": "lean_byte_array_copy_slice"
+                    },
+                    {
+                      "module": "Init.Data.String.Basic",
+                      "name": "ByteArray.validateUTF8",
+                      "symbol": "lean_string_validate_utf8"
+                    },
+                    {
+                      "module": "Init.Data.String.Defs",
+                      "name": "String.append",
+                      "symbol": "lean_string_append"
+                    },
+                    {
+                      "module": "Init.Prelude",
+                      "name": "String.ofByteArray",
+                      "symbol": "lean_string_from_utf8_unchecked"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.store",
+                  "leaves": [
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.mk",
+                      "symbol": "lean_io_prim_handle_mk"
+                    },
+                    {
+                      "module": "Init.System.IO",
+                      "name": "IO.FS.Handle.putStr",
+                      "symbol": "lean_io_prim_handle_put_str"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.bump",
+                  "leaves": [
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.mkRef",
+                      "symbol": "lean_st_mk_ref"
+                    },
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.Ref.get",
+                      "symbol": "lean_st_ref_get"
+                    },
+                    {
+                      "module": "Init.Data.UInt.BasicAux",
+                      "name": "UInt32.add",
+                      "symbol": "lean_uint32_add"
+                    },
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.Ref.set",
+                      "symbol": "lean_st_ref_set"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.count",
+                  "leaves": [
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.mkRef",
+                      "symbol": "lean_st_mk_ref"
+                    },
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.Ref.get",
+                      "symbol": "lean_st_ref_get"
+                    }
+                  ]
+                },
+                {
+                  "declaration": "Journal.choose",
+                  "leaves": []
+                },
+                {
+                  "declaration": "Journal.choose._closed_0",
+                  "leaves": []
+                },
+                {
+                  "declaration": "Journal.echo",
+                  "leaves": []
+                },
+                {
+                  "declaration": "_private.Journal.0.Journal.initFn._@.Journal.3266624963._hygCtx._hyg.2",
+                  "leaves": [
+                    {
+                      "module": "Init.System.ST",
+                      "name": "ST.Prim.mkRef",
+                      "symbol": "lean_st_mk_ref"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schemaVersion": 1
+          },
+          "reviewedSourceSha256": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+          "selection": {
+            "asyncIterators": [],
+            "exportModules": [
+              "Journal"
+            ],
+            "exports": [
+              "Journal.bump",
+              "Journal.choose",
+              "Journal.count",
+              "Journal.echo",
+              "Journal.read",
+              "Journal.store"
+            ],
+            "leanResources": [],
+            "members": [],
+            "modules": [
+              "Journal"
+            ],
+            "nativeEffectPolicy": "native-host-io-v1",
+            "nativeEffects": [
+              "filesystem"
+            ],
+            "resources": [],
+            "synchronousIO": true,
+            "taskExports": []
+          },
+          "sourceTreeSha256": "4b4814aa352c9e9247241512e918d41d6aa86d402d04218523217cce442021c0"
+        },
+        "ir": {
+          "assurance": [],
+          "capabilities": [
+            {
+              "category": "runtime",
+              "documentation": {
+                "details": "",
+                "summary": "Read or change files, directories, or their metadata."
+              },
+              "id": "capability:native.filesystem",
+              "requirement": "required"
+            }
+          ],
+          "component": {
+            "id": "journal@1.0.0",
+            "name": "journal",
+            "version": "1.0.0"
+          },
+          "declarations": [
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous BaseIO entry Journal.bump."
+              },
+              "effects": [
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.bump",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "bump",
+              "overloadKey": "Journal.bump",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "amount",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.bump",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous EIO entry Journal.choose."
+              },
+              "effects": [
+                "fails",
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [
+                  "error:EIO.Journal.choose"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.choose",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "choose",
+              "overloadKey": "Journal.choose",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "reject",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "bool"
+                  }
+                },
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "tag",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "bool"
+                  }
+                },
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "text",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.choose",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "EIO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous BaseIO entry Journal.count."
+              },
+              "effects": [
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.count",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "count",
+              "overloadKey": "Journal.count",
+              "owner": null,
+              "parameters": [],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.count",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [],
+              "documentation": {
+                "details": "",
+                "summary": "Pure entry Journal.echo."
+              },
+              "effects": [],
+              "failure": {
+                "errors": [],
+                "mode": "none",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.echo",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "echo",
+              "overloadKey": "Journal.echo",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "value",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "uint32"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.echo",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-lang.org/effect": "pure"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [
+                "capability:native.filesystem"
+              ],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous IO entry Journal.read."
+              },
+              "effects": [
+                "fails",
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [
+                  "error:IO.Error"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.read",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "read",
+              "overloadKey": "Journal.read",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "path",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "string"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.read",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-bridge.dev/native-effects-v1": {
+                    "call": [
+                      "capability:native.filesystem"
+                    ]
+                  },
+                  "lean-lang.org/effect": "IO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            },
+            {
+              "assurance": [],
+              "capabilities": [
+                "capability:native.filesystem"
+              ],
+              "documentation": {
+                "details": "",
+                "summary": "Synchronous IO entry Journal.store."
+              },
+              "effects": [
+                "fails",
+                "nondeterministic"
+              ],
+              "failure": {
+                "errors": [
+                  "error:IO.Error"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "id": "lean:Journal.store",
+              "kind": "function",
+              "mutability": "immutable",
+              "name": "store",
+              "overloadKey": "Journal.store",
+              "owner": null,
+              "parameters": [
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "path",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                },
+                {
+                  "default": null,
+                  "lifetime": null,
+                  "mutability": "immutable",
+                  "name": "text",
+                  "optional": false,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                }
+              ],
+              "receiver": null,
+              "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                  "kind": "primitive",
+                  "name": "unit"
+                }
+              },
+              "resultMode": "value",
+              "source": {
+                "declaration": "Journal.store",
+                "extensions": {
+                  "lean-bridge.dev/host-members": [],
+                  "lean-bridge.dev/native-effects-v1": {
+                    "call": [
+                      "capability:native.filesystem"
+                    ]
+                  },
+                  "lean-lang.org/effect": "IO"
+                },
+                "producer": "lean"
+              },
+              "typeParameters": []
+            }
+          ],
+          "documentation": {
+            "details": "",
+            "summary": "Compiled synchronous IO API for journal."
+          },
+          "errors": [
+            {
+              "category": "domain",
+              "documentation": {
+                "details": "",
+                "summary": "A synchronous Lean IO failure."
+              },
+              "id": "error:IO.Error",
+              "name": "IOError",
+              "payload": null
+            },
+            {
+              "category": "domain",
+              "documentation": {
+                "details": "",
+                "summary": "Typed synchronous failure of Journal.choose."
+              },
+              "id": "error:EIO.Journal.choose",
+              "name": "EIO_Journal_choose",
+              "payload": {
+                "arguments": [
+                  {
+                    "kind": "primitive",
+                    "name": "string"
+                  },
+                  {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                ],
+                "constructor": "result",
+                "kind": "apply"
+              }
+            }
+          ],
+          "producers": [
+            {
+              "adapter": "lean-bridge-host-exports",
+              "adapterVersion": 1,
+              "extensions": {},
+              "id": "lean",
+              "tool": "Lean",
+              "toolVersion": "4.32.2"
+            }
+          ],
+          "schemaVersion": 3,
+          "types": []
+        },
+        "receipt": {
+          "component": {
+            "id": "journal@1.0.0",
+            "name": "journal",
+            "version": "1.0.0"
+          },
+          "kind": "lean-bridge-package-set-receipt",
+          "packages": [
+            {
+              "artifacts": [
+                {
+                  "bytes": 21674,
+                  "path": "archives/journal-rs-1.0.0.crate",
+                  "sha256": "116de24655d58574a28ceb6526b039edd78f460f0b48817f032f5ec410854cfa"
+                }
+              ],
+              "ecosystem": "cargo",
+              "name": "journal-rs",
+              "profile": "native-rust-io-v1",
+              "requires": [
+                {
+                  "ecosystem": "cargo",
+                  "name": "lean-bridge-task-runtime",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                }
+              ],
+              "role": "component",
+              "runtimeDelivery": "dependency",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "cargo",
+              "version": "1.0.0"
+            },
+            {
+              "artifacts": [
+                {
+                  "bytes": 51323666,
+                  "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                  "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                }
+              ],
+              "ecosystem": "cargo",
+              "name": "lean-bridge-task-runtime",
+              "profile": "native-rust-io-v1",
+              "requires": [],
+              "role": "runtime",
+              "runtimeDelivery": "provided",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "cargo",
+              "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+            }
+          ],
+          "profiles": [
+            {
+              "bindingIrSha256": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+              "id": "native-rust-io-v1",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+            }
+          ],
+          "schemaVersion": 1,
+          "source": {
+            "treeSha256": "4b4814aa352c9e9247241512e918d41d6aa86d402d04218523217cce442021c0"
+          }
+        }
+      },
+      "opened": {
+        "facts": {
+          "crates": {
+            "dependencies": [
+              {
+                "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "name": "autocfg",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.5.1"
+              },
+              {
+                "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "name": "block-buffer",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.10.4"
+              },
+              {
+                "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+                "name": "cfg-if",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.0.5"
+              },
+              {
+                "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "name": "cpufeatures",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.2.17"
+              },
+              {
+                "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "name": "crypto-common",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.1.7"
+              },
+              {
+                "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "name": "digest",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.10.7"
+              },
+              {
+                "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "name": "generic-array",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.14.7"
+              },
+              {
+                "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+                "name": "lean-bridge-task-runtime",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              },
+              {
+                "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+                "name": "libc",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.2.191"
+              },
+              {
+                "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "name": "num-bigint",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.4.6"
+              },
+              {
+                "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "name": "num-integer",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.1.47"
+              },
+              {
+                "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "name": "num-traits",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.2.19"
+              },
+              {
+                "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "name": "sha2",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.10.9"
+              },
+              {
+                "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "name": "typenum",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "1.20.1"
+              },
+              {
+                "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                "name": "version_check",
+                "source": "registry+https://github.com/rust-lang/crates.io-index",
+                "version": "0.9.5"
+              }
+            ],
+            "hashes": {
+              "component": "1523579e6cf96eb51d9fa66c2ae4f5c57ffc7f4338376500d08f2cc2cdcc3315",
+              "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+            },
+            "pair": {
+              "component": {
+                "artifacts": [
+                  {
+                    "bytes": 21674,
+                    "path": "archives/journal-rs-1.0.0.crate",
+                    "sha256": "116de24655d58574a28ceb6526b039edd78f460f0b48817f032f5ec410854cfa"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "journal-rs",
+                "profile": "native-rust-io-v1",
+                "requires": [
+                  {
+                    "ecosystem": "cargo",
+                    "name": "lean-bridge-task-runtime",
+                    "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                  }
+                ],
+                "role": "component",
+                "runtimeDelivery": "dependency",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0"
+              },
+              "provider": {
+                "artifacts": [
+                  {
+                    "bytes": 51323666,
+                    "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                    "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "lean-bridge-task-runtime",
+                "profile": "native-rust-io-v1",
+                "requires": [],
+                "role": "runtime",
+                "runtimeDelivery": "provided",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              }
+            },
+            "publicApi": "6ca28756da2bc1862ce2814a44d5bfdc40878e1c58140a6c5de9193d02f3c5f9"
+          },
+          "generated": "9230e5aa6289f484e673c6417e8338689d303c742fe5c9791f8b9aa8659ed4d9",
+          "libraries": {
+            "component/native/linux-x64/liblbc_journal_rs.so": {
+              "bytes": 23448,
+              "sha256": "9ceca15d349b12a8d66ed105be62d23afa435793b46f10b172eef83bf7e661ea"
+            },
+            "runtime/native/linux-x64/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtime/native/linux-x64/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "lock": "462dbe36b9617bef5c9d95b5586f0efa394999fa7e6e346f8ed67e272590757b",
+          "supportId": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        },
+        "files": {
+          "component": {
+            "Cargo.lock": {
+              "bytes": 3602,
+              "sha256": "56be21f7b939eb1f4346ecbab448ff8e1a1f5c3c1fe107474a2e2a589e98e493"
+            },
+            "Cargo.toml": {
+              "bytes": 349,
+              "sha256": "f7efd16aed631d10811004ecef2f9cb5bd5fac1d6f8490d3dfb9dde3a14f0e4f"
+            },
+            "README.md": {
+              "bytes": 492,
+              "sha256": "058003f67604df0946855a1d9ac64f8156e5f077894ab1edb21710d4ce4b511a"
+            },
+            "lean-bridge/adapter.h": {
+              "bytes": 2273,
+              "sha256": "ef0f492213781f8ff73cd05d58f3af6edf0fe508fde1cdb2ff9b3664b9cfaac2"
+            },
+            "lean-bridge/binding-ir.json": {
+              "bytes": 10690,
+              "sha256": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5"
+            },
+            "lean-bridge/elaboration.json": {
+              "bytes": 10730,
+              "sha256": "8be29e4f957a4434d60638b4a0fb28d3404d765dea67826d1ec7269e4c3475ae"
+            },
+            "lean-bridge/generated.lean": {
+              "bytes": 967,
+              "sha256": "df8db84e44a44180f575c85212303b56d0723edfcfda60b9e9199e4cba4b903b"
+            },
+            "lean-bridge/licenses/LeanBridge-LICENSE": {
+              "bytes": 1093,
+              "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+            },
+            "lean-bridge/package-receipt.json": {
+              "bytes": 2224,
+              "sha256": "1523579e6cf96eb51d9fa66c2ae4f5c57ffc7f4338376500d08f2cc2cdcc3315"
+            },
+            "native/linux-x64/liblbc_journal_rs.so": {
+              "bytes": 23448,
+              "sha256": "9ceca15d349b12a8d66ed105be62d23afa435793b46f10b172eef83bf7e661ea"
+            },
+            "src/assets.rs": {
+              "bytes": 7994,
+              "sha256": "80d7f9d5b7a217c4d264e110ecf27fb91793244b92529c2a406a6200369ae872"
+            },
+            "src/lib.rs": {
+              "bytes": 909,
+              "sha256": "6ca28756da2bc1862ce2814a44d5bfdc40878e1c58140a6c5de9193d02f3c5f9"
+            },
+            "src/native.rs": {
+              "bytes": 7007,
+              "sha256": "8d514d26332fdd87923605925666b3565fbc1493a6356019105656a24d848414"
+            }
+          },
+          "runtime": {
+            "Cargo.lock": {
+              "bytes": 4694,
+              "sha256": "846cb6242ba9890cad5d2c27fc54e865453e85a387d6e54f590b5a7721e9a8e9"
+            },
+            "Cargo.toml": {
+              "bytes": 518,
+              "sha256": "b78267e62f2413daf69de56fe7d744ae4b6bf2749f7c29441a482ab590309c4b"
+            },
+            "README.md": {
+              "bytes": 230,
+              "sha256": "960df931547dabe5abb2351052c36c4b8ce5fa5ec62ab84fc977956f4dde2fa2"
+            },
+            "lean-bridge/licenses/Lean-LICENSE": {
+              "bytes": 9160,
+              "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+            },
+            "lean-bridge/licenses/Lean-LICENSES": {
+              "bytes": 81854,
+              "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+            },
+            "lean-bridge/licenses/LeanBridge-LICENSE": {
+              "bytes": 1093,
+              "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+            },
+            "lean-bridge/package-receipt.json": {
+              "bytes": 2603,
+              "sha256": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+            },
+            "lean-bridge/runtime.json": {
+              "bytes": 1466,
+              "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+            },
+            "native/linux-x64/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "native/linux-x64/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "src/callback.rs": {
+              "bytes": 1834,
+              "sha256": "f8989052e0ba28f041d13d0a6354e77ba2e9ba53a83e57bf9b726bafc0ab2ef3"
+            },
+            "src/delivery.rs": {
+              "bytes": 10079,
+              "sha256": "836a7741884044b1e58516405ff1b333a6f1953f6aa37b5d1481685bff37ccd8"
+            },
+            "src/lib.rs": {
+              "bytes": 3124,
+              "sha256": "7d0b6adc6941d7faccbc5566593bc416a07a2123e1e9290f5a92d0dc5b3437c1"
+            },
+            "src/owner.rs": {
+              "bytes": 10272,
+              "sha256": "cc8b6b9ed32b627a19f061c1ce9e47041182dc8ff93740b75d63dcd865019f07"
+            },
+            "src/port.rs": {
+              "bytes": 14561,
+              "sha256": "d9d9c94c08eb1589709aa0be4d2d0bf57547d7f3d50455ba13a14391f7fc9c4f"
+            },
+            "src/resource.rs": {
+              "bytes": 3419,
+              "sha256": "f07941bc937b93a72d658cbbc32bd9c2e5c65a3eedd4b7778e1d724eaa08217b"
+            },
+            "src/worker.rs": {
+              "bytes": 15039,
+              "sha256": "bb58cfb297cb40d073d7ef7803cef3db1ebe70022f993fc41efaaa31e6fc8902"
+            }
+          }
+        }
+      },
+      "original": {
+        "artifacts": [
+          {
+            "bytes": 21674,
+            "path": "archives/journal-rs-1.0.0.crate",
+            "sha256": "116de24655d58574a28ceb6526b039edd78f460f0b48817f032f5ec410854cfa"
+          },
+          {
+            "bytes": 51323666,
+            "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+            "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+          }
+        ],
+        "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+        "executed": "8b4b50a90a311084464240731964f163e64ed421ca6069a972a7cb175f92f67c",
+        "profile": "native-rust-io-v1",
+        "receipt": "2c7638e901707dfdabebde1befefed03019a104ba8f9470eab9f9375d34a8373",
+        "review": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+        "route": "reviewed",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "4b4814aa352c9e9247241512e918d41d6aa86d402d04218523217cce442021c0"
+      },
+      "stock": {
+        "archives": {
+          "component": "116de24655d58574a28ceb6526b039edd78f460f0b48817f032f5ec410854cfa",
+          "runtime": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+        },
+        "cargo": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+        "executables": {
+          "boundary": "e01dc6a84da6cbba930118e8c7b01c42a9396e786581fdb310713a246187e594",
+          "original": "7387b178ef9c91af6222fe121065d3cad2c612ab70b2b367dab81b461f9205cb"
+        },
+        "graph": {
+          "componentDependencies": [
+            "lean-bridge-task-runtime",
+            "num-bigint",
+            "sha2"
+          ],
+          "direct": [
+            "journal-rs"
+          ],
+          "provider": {
+            "dependencies": [],
+            "features": [],
+            "name": "lean-bridge-task-runtime",
+            "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+          }
+        },
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "inner": {
+          "component": "1523579e6cf96eb51d9fa66c2ae4f5c57ffc7f4338376500d08f2cc2cdcc3315",
+          "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+        },
+        "lock": "b01baa2572d2459aed08e831ef4ad29937e0dcebadd207c44f4298fa1631864c",
+        "manifest": "a6ab80408db122fc21442ee5da36f711fbbc784d9b7afa9eeac879ea93de6f0b",
+        "normalExitCleanup": true,
+        "observations": {
+          "installed": {
+            "boundary": {
+              "caller": "0bef07096a596aba6598f843803cfc0ef8455772f2f4d74ce8e674e3429c36d6",
+              "state": "closed",
+              "stdout": "counts:[0, 4294967295, 0, 7]; typed:8; io-errors:2; wrong-thread:true; recovered:7\n"
+            },
+            "original": {
+              "caller": "4cd067ea2b0a387b7a5e114bef05398c152d72b8965b4ebd64bf57acc2cc5330",
+              "state": "closed",
+              "stdout": ""
+            }
+          },
+          "relocated": {
+            "boundary": {
+              "caller": "0bef07096a596aba6598f843803cfc0ef8455772f2f4d74ce8e674e3429c36d6",
+              "state": "closed",
+              "stdout": "counts:[0, 4294967295, 0, 7]; typed:8; io-errors:2; wrong-thread:true; recovered:7\n"
+            },
+            "original": {
+              "caller": "4cd067ea2b0a387b7a5e114bef05398c152d72b8965b4ebd64bf57acc2cc5330",
+              "state": "closed",
+              "stdout": ""
+            }
+          }
+        },
+        "receipt": "2c7638e901707dfdabebde1befefed03019a104ba8f9470eab9f9375d34a8373",
+        "registry": "f4f1f4f5e12f2fff28d5c79387be4fd9faf652db157e0c31ff853fa1589d6f8c",
+        "resolved": [
+          {
+            "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "name": "autocfg",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.5.1"
+          },
+          {
+            "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "name": "block-buffer",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.10.4"
+          },
+          {
+            "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+            "name": "cfg-if",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.5"
+          },
+          {
+            "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "name": "cpufeatures",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.2.17"
+          },
+          {
+            "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "name": "crypto-common",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.1.7"
+          },
+          {
+            "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "name": "digest",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.10.7"
+          },
+          {
+            "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "name": "generic-array",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.14.7"
+          },
+          {
+            "checksum": "116de24655d58574a28ceb6526b039edd78f460f0b48817f032f5ec410854cfa",
+            "name": "journal-rs",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.0"
+          },
+          {
+            "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+            "name": "lean-bridge-task-runtime",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+          },
+          {
+            "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+            "name": "libc",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.2.191"
+          },
+          {
+            "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "name": "num-bigint",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.4.6"
+          },
+          {
+            "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "name": "num-integer",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.1.47"
+          },
+          {
+            "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "name": "num-traits",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.2.19"
+          },
+          {
+            "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "name": "sha2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.10.9"
+          },
+          {
+            "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "name": "typenum",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.20.1"
+          },
+          {
+            "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+            "name": "version_check",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "0.9.5"
+          }
+        ],
+        "rustc": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+        "sourceRemoved": true,
+        "tool": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      }
+    }
+  },
+  "registry": {
+    "archive": "rust-dependencies.tar.gz",
+    "lockSha256": "462dbe36b9617bef5c9d95b5586f0efa394999fa7e6e346f8ed67e272590757b",
+    "packages": [
+      {
+        "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+        "directory": "autocfg-1.5.1",
+        "files": 22,
+        "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+      },
+      {
+        "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+        "directory": "block-buffer-0.10.4",
+        "files": 10,
+        "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+      },
+      {
+        "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "directory": "cfg-if-1.0.5",
+        "files": 13,
+        "manifestSha256": "cf5a27f0edd863a614631ca118670ee7caed2e350f15cfb9561efbedcc8b9027"
+      },
+      {
+        "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+        "directory": "cpufeatures-0.2.17",
+        "files": 16,
+        "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+      },
+      {
+        "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+        "directory": "crypto-common-0.1.7",
+        "files": 9,
+        "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+      },
+      {
+        "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+        "directory": "digest-0.10.7",
+        "files": 21,
+        "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+      },
+      {
+        "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+        "directory": "generic-array-0.14.7",
+        "files": 16,
+        "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+      },
+      {
+        "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+        "directory": "libc-0.2.191",
+        "files": 452,
+        "manifestSha256": "2f503dd181b062413ce9229213965eb8ef83e4170bff412d948c1f99239cbba7"
+      },
+      {
+        "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+        "directory": "num-bigint-0.4.6",
+        "files": 50,
+        "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+      },
+      {
+        "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+        "directory": "num-integer-0.1.47",
+        "files": 16,
+        "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+      },
+      {
+        "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+        "directory": "num-traits-0.2.19",
+        "files": 28,
+        "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+      },
+      {
+        "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+        "directory": "sha2-0.10.9",
+        "files": 31,
+        "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+      },
+      {
+        "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+        "directory": "typenum-1.20.1",
+        "files": 24,
+        "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+      },
+      {
+        "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+        "directory": "version_check-0.9.5",
+        "files": 12,
+        "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+      }
+    ],
+    "sha256": "f4f1f4f5e12f2fff28d5c79387be4fd9faf652db157e0c31ff853fa1589d6f8c"
+  },
+  "schemaVersion": 1,
+  "scope": "independent-installed-rust-direct-io",
+  "sources": {
+    "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+    "src/backends/rust/sync-component.lock": "462dbe36b9617bef5c9d95b5586f0efa394999fa7e6e346f8ed67e272590757b",
+    "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+    "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+    "src/release/rust-task-package.mjs": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d",
+    "tests/fixtures/native-sync-io-clients/consumer.rs": "4cd067ea2b0a387b7a5e114bef05398c152d72b8965b4ebd64bf57acc2cc5330",
+    "tests/fixtures/native-sync-io/Journal.lean": "95d47520a1fafa7b9a0f874c1d5146d33c590441c51fe0f553aea615616a4f9a",
+    "tests/fixtures/native-sync-io/lakefile.toml": "5a48f7e3f1a59cf078ed46d3781f7c773309d87aa94dfcf9620622dd8cefcf02",
+    "tests/fixtures/native-sync-io/lean-bridge.exports.json": "ad203c239d3892c922442ca57c5f55a2ba61f1d5feb51b3cd1ae3b81ff66f588",
+    "tests/fixtures/native-sync-io/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+    "tests/helpers/native-effect-packages.mjs": "e2a7d6dcdb86bdea0856edbdef876403debe9b51e709c70666ccb7150a3470db",
+    "tests/helpers/native-sync-handoffs.mjs": "e0d122ea28e6a28d0344e5fdda59a5894b7e091b29120d9afb125d6d82c451b7",
+    "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+    "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+    "verifier:observations.rs": "0bef07096a596aba6598f843803cfc0ef8455772f2f4d74ce8e674e3429c36d6"
+  },
+  "verifier": "c749349659d92772c670017390df1b70c1f4dd21"
+}
