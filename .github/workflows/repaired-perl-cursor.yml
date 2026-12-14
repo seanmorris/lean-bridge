@@ -1,0 +1,108 @@
+name: Build exact repaired Perl synchronous iterator packages
+on: create
+permissions:
+  contents: read
+jobs:
+  perl-cursor:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-perl-cursor/{0}', github.sha) }}
+    name: Build complete leased-iterator CPAN authors twice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    env:
+      CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LEAN_NUM_THREADS: '2'
+      MAKEFLAGS: -j2
+      OMP_NUM_THREADS: '2'
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+      LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schemas
+            config
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify immutable leased-iterator sources and prepare pinned Lean
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/run-repaired-perl-cursor.mjs "$PWD" --preflight
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Restore the four CPAN interpreters at their original absolute prefix
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build four version and threading combinations
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+            done
+          done
+      - name: Capture both complete iterator build pairs on all ABIs
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-repaired-perl-cursor.mjs "$PWD" "$GITHUB_WORKSPACE/perl-cursor-builds"
+      - name: Retain ordinary source CPAN packages and both captures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-cursor-builds-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-cursor-builds/ordinary-source/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain reviewed IR CPAN packages and both captures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-cursor-builds-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-cursor-builds/reviewed-ir/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
