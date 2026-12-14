@@ -1,0 +1,84 @@
+{
+  "authority": "0336b071e07cdc7a1ab58e4bbdbe64609f47ba89035f64e5f9a2aca840946f7d",
+  "releases": {
+    "ordinary-source": {
+      "archives": {
+        "component": {
+          "bytes": 1000988,
+          "path": "archives/LeanBridge-Recursive-0.001.tar.gz",
+          "sha256": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790"
+        },
+        "runtime": {
+          "bytes": 51423155,
+          "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        }
+      },
+      "binding": "460bc30b090fc556e4f3fd15ea585bd4b040c32a73abe099361db313936dd5c5",
+      "component": "57a094adfa032112df316ca3b2eb29149bad56c58fe0ec3d0101e57bfa9e9e19",
+      "configuration": "cb3faaadb56e2dbd4f40f15f8eae911f53d2c67af3aebd279ba24ddbb88598cc",
+      "data": "691b2923549f855d332b5b73b7f721bb927b14cea2895f275de46bd18f6d83ba",
+      "manifests": {
+        "component": "e7013d589c6a1b55c6dc08a50608f4623c2015a07977c1c5ac7557078b9e3f30",
+        "runtime": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad"
+      },
+      "model": "d883e50348e96a9c3296bf4941471670a88f09b5010ad3169fd25948af6443b0",
+      "nativeRuntime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "perlRuntime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+      "receipt": "d45075afe0a437fe533d20c1cf6c06ed9b20206b2490a3d9fbf48ff9a0993db4",
+      "schema": 4,
+      "tree": "70f85b399c89fceb28d41508c378396ff8f1201d14b8094332419869b184645b"
+    },
+    "reviewed-ir": {
+      "archives": {
+        "component": {
+          "bytes": 1008412,
+          "path": "archives/LeanBridge-Recursive-0.001.tar.gz",
+          "sha256": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32"
+        },
+        "runtime": {
+          "bytes": 51423155,
+          "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        }
+      },
+      "binding": "48908b28ac0626830da5a317923b1d37f385a96f14d184d0ba804c2669363608",
+      "component": "3550669daa46b8accfb2a2338eadf5d34f765344a3019a791573cb5d4b207150",
+      "configuration": "003e2e9bf1649d79e7717cdf47f34b606f5ba6f26cd17a8ebe5ea40c5d819bb5",
+      "data": "832b461cefff65e5d3548a67ee96288a116548d102a17d94b7016da6e28a5094",
+      "manifests": {
+        "component": "cdcc9fba8575e155aa5ce0c3bb9b30350d40b5111228e6870f35ef4401947a87",
+        "runtime": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad"
+      },
+      "model": "d8ba8d604a36926a5e9d4478ff9d2aba2a872814921b9a3b04f7cd3704ac8274",
+      "nativeRuntime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "perlRuntime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+      "receipt": "cb700324fc9072ce2eb0388f7aec7a05f3f0155553ad1943f34b416f0bd07d21",
+      "schema": 5,
+      "tree": "09580082a46ad2e09db0e5244470db2efc73d9828a80c82ad50ec91e8a41165c"
+    }
+  },
+  "review": "4a8ffb84aedf7343141afa6ad07ca7e2e7aa004611e49b205c88d1e35eb63511",
+  "schemaVersion": 1,
+  "sources": {
+    "author:Recursive.lean": "897fa954a62ee01cdf51686ffcd8af7b2fde27ca77267740b66b092125af10d7",
+    "scripts/build-perl-toolchains.mjs": "e7986f05c4a800d403a26b8d97835bbe67e0c9fc8aaf4169f20ab9e505f00ae7",
+    "src/release/cpan-install-trace.mjs": "739eaa88212b02b6607601158c3a379c609e4f8e5d82abf50a837ece40e6634e",
+    "src/release/cpan-install.mjs": "1b19d72d6926f9b23ff7d5b6f325bc21c60934214d28cdd3f53e2c1fd819a10f",
+    "src/release/cpan-package.mjs": "1303ff514f6f00976e6805f10cb593b56d97f615043525a13e13dafbb0a7df77",
+    "tests/fixtures/onboarding/npm-recursive/Recursive.lean": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+    "tests/fixtures/onboarding/npm-recursive/lakefile.toml": "b239924759d92c81602411eff6fed58516504a385e430b0d766d87c5f4f63fc7",
+    "tests/fixtures/onboarding/npm-recursive/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/structured-types/recursive-perl-fixture.pl": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+    "tests/fixtures/structured-types/recursive-perl-package.pl": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+    "tests/helpers/checked-record-perl-install.mjs": "765361bbf6ad8e68fdfafa915aa52c015d9a7ca051db1ca53aaf7ce837449b0d",
+    "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+    "tests/helpers/native-recursive-reviewed.mjs": "110c4cd45b95b3f0660cac0aae48f0db3af989b21e79fec83aa3baad75d3e439",
+    "tests/helpers/native-recursive-transport.mjs": "f6fa961b51501f6c287c614f351ad32746a3be82645517cd87d855e6fcbbc6eb",
+    "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+    "tests/helpers/perl-graph-packages.mjs": "9536866fe95e7066f76e730d981370675bc8288b1a72bfdce1a80f43db5d36b4",
+    "tests/helpers/recursive-fixture.mjs": "18973bd78828c2bf98b3cf26191f2ff1b5d8fa32ab1d16dad31374b59a928dbb",
+    "tests/perl-graph-package.test.mjs": "73ea2b3e8c2affb82ea7ebc1d236e8b832c2033cb1aba5c1558b46a2681bdab7",
+    "verifier:boundary.pl": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42"
+  }
+}
