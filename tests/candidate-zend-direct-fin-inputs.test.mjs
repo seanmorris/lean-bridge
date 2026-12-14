@@ -8,7 +8,17 @@ import {tmpdir} from "node:os";
 import {checkFinHandoffTree} from "../scripts/lib/candidate-direct-fin-host-replay.mjs";
 import {zendFinPhases} from "../scripts/lib/candidate-zend-direct-fin-replay.mjs";
 import {portableFinOutput} from "../scripts/lib/candidate-direct-fin-portable.mjs";
-import {zendDirectFinObserved,zendFinArchives,zendFinBoundary,zendFinBoundarySource,zendFinOriginal,zendFinTuples} from "../scripts/lib/candidate-zend-direct-fin.mjs";
+import {zendDirectFinObserved,zendFinArchives,zendFinBoundary,zendFinBoundarySource,zendFinOriginal,zendFinTuples,repairedZendFinSources} from "../scripts/lib/candidate-zend-direct-fin.mjs";
+import {signatureSourceChange} from "../scripts/lib/repaired-zend-signature-build.mjs";
+test("the repaired wasm32 Fin inputs permit only the reviewed helper and pkg-config support changes",()=>{
+	const r=JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/zend-direct-fin.json",import.meta.url)));
+	const [helper,,current]=signatureSourceChange,extra="tests/helpers/pkg-config-arguments.mjs",old=r.routes["ordinary-source"].group.sources;
+	const sources={...old,[helper]:current,[extra]:"ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0"};
+	assert.match(repairedZendFinSources(sources),/^[a-f0-9]{64}$/u);assert.throws(()=>repairedZendFinSources(old));
+	for(const edit of [s=>s[extra]="0".repeat(64),s=>s[helper]="0".repeat(64),s=>s["tests/fixtures/onboarding/native-fin/NativeFin.lean"]="0".repeat(64),s=>s["unreviewed.lean"]="0".repeat(64)]){
+		const v={...sources};edit(v);assert.throws(()=>repairedZendFinSources(v));
+	}
+});
 test("wasm32 libraries must load in the recorded phase and their browser requests must match deployed bytes",()=>{
 	const libs={"runtime.so":{bytes:8,sha256:"a".repeat(64)},"component.so":{bytes:9,sha256:"b".repeat(64)}};
 	const paths=["browser.mjs","driver.mjs","bundled/consumer.mjs","node_modules/php-wasm/PhpWeb.mjs","request-embedded.json","weak.php","node_modules/php-wasm/php.wasm"];

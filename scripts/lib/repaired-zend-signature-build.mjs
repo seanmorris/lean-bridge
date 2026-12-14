@@ -10,6 +10,7 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const signatureSourceChange=["tests/helpers/copied-fixture-install.mjs","d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5","d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707"];
 // Captured independently from the six configured author trees, before running the compiler.
 export const signatureSnapshots={
+	"direct-fin":{"ordinary-source":"c0799858100445359de1e91b0c370f27ed7caefaa1982a8ef286fd6021b61aa6","reviewed-ir":"02841907780c8d7b18faf3f9cb62d8daf7b0dc88a7b04cf269081a0dd8c78110"},
 	defaults:{"ordinary-source":"177c37c8d4c74678f356147a6ea2bc2417bd3c4c14924a32ef3a3a1412e88fd9","reviewed-ir":"cddcb39a8481c4d9a91d1672e7054b5f79ab8d8e59419f3d38bd06450472a41f"},
 	dependent:{"ordinary-source":"afbb43c99fee4e9e3a15bf00495718936948a115879920db6798275d9889ace4","reviewed-ir":"604b444a686bffbf9435367dcf5a0f05d3d401647c4f7d3ae36bd1726b6812e7"},
 	specializations:{"ordinary-source":"9b31045789db558d72bceb0e3daa660e499ca17d56a08f472f3aaa30e8a5ed03","reviewed-ir":"41c4d1725ffe46c290dd540881c6997627adf901a0707a1aa110c033d976b705"}

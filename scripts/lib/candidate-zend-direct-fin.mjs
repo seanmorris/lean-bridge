@@ -6,10 +6,18 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkDirectFinDeclarations,directFinContract,directFinInputs,readDirectFinScript} from "./candidate-direct-fin.mjs";
 import {portableFinReview,portableFinOutput} from "./candidate-direct-fin-portable.mjs";
 import {phpFinOriginal,strictFinPhp} from "./candidate-php-direct-fin.mjs";
+import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {signatureSourceChange} from "./repaired-zend-signature-build.mjs";
 const host="php-wasm",hash=x=>sha256(canonicalJson(x));
 export const zendFinSettings={[host]: {npm: {name: "lean-bridge-native-fin-wasm",version: "1.0.0"},composer: {name: "lean-bridge-native-fin/wasm",version: "1.0.0"}}},zendFinHosts={[host]: {target: host}};
 export const zendFinOriginal="6985560358f35b451ae02655e724f1966b9e3b44622e8d6f38dfe47e731b6447",zendFinBoundary="276ea04ab769177c68d657effab9d897397751afa0943d314e60f39f024eeae2";
 export const zendFinSources="84b05411e30cabd52b7c0a18dbc11929e27b81a0ae6ed585f53a8ea851b2708b";
+export function repairedZendFinSources(sources){
+	const [helper,old,current]=signatureSourceChange,extra="tests/helpers/pkg-config-arguments.mjs";
+	assert.equal(sources[helper],current);assert.equal(sources[extra],"ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0");
+	const previous={...sources,[helper]:old};delete previous[extra];assert.equal(hash(previous),zendFinSources);return hash(sources);
+}
 export const zendFinTrees={"ordinary-source": "c3a449f83e192af733c56662b2b1bc83ae8e35e62215c97dbb25a25c309fde06","reviewed-ir": "0c4819fef556df8333627bf4c139e6a5f17b46ee552b267b998447c0615e4009"};
 export const zendFinExports=["impossible","only","mirror","twice","succHuge","wrap","label"].map(s=>"NativeFin."+s);
 export const zendFinTuples=["node/embedded","node/composer","chromium/bundled"].flatMap(k=>["startup","lazy"].flatMap(l=>["weak","strict"].map(m=>[k,l,m].join("/")))).sort();
@@ -17,9 +25,10 @@ export async function prepareZendFinAuthor(root,c,route)
 {
 	const cfg=route==="reviewed-ir"?c:{...c,exports: zendFinExports};await writeFile(join(root,"lean-bridge.exports.json"),canonicalJson(cfg));return cfg;
 }
-export async function zendDirectFinInputs(checkout)
+export async function zendDirectFinInputs(checkout,product=corpusCandidate)
 {
-	const {load,sources}=await directFinInputs(checkout),{phpWasmDirectScalar:s}=await load("tests/helpers/php-wasm-fin-direct-fixtures.mjs");
+	assert.ok(product===corpusCandidate||product===workshopPackageProduct);
+	const {load,sources}=await directFinInputs(checkout,product===workshopPackageProduct),{phpWasmDirectScalar:s}=await load("tests/helpers/php-wasm-fin-direct-fixtures.mjs");
 	assert.deepEqual(s.settings,zendFinSettings[host]);assert.deepEqual(s.refinements,directFinContract);assert.deepEqual(Object.keys(s.refinements),zendFinExports);
 	const review=s.review();assert.equal(hash(review),portableFinReview);checkDirectFinDeclarations(review);
 	const paths=[s.consumer,"tests/php-fin.test.mjs","tests/helpers/reviewed-scalar-host-fixture.mjs","tests/helpers/php-wasm-fin-direct-fixtures.mjs","tests/helpers/php-wasm-fin-direct-tests.mjs","tests/helpers/php-wasm-fin-fixtures.mjs","tests/helpers/type-corpus-php-wasm-install.mjs","tests/helpers/type-corpus-php-wasm-browser.mjs","tests/helpers/type-corpus-php-wasm-evidence.mjs","tests/fixtures/type-corpus/consumers/php-wasm.mjs","src/backends/php/brick-math.source.json"];

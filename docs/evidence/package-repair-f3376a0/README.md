@@ -1869,6 +1869,18 @@ The [direct-proof control](npm-direct-proof-install-control.json) and [nested-re
 
 The independent browser driver reads the page, worker and React applications and the Vite build script from the frozen checkout. It checks those bytes against the selected Git revision and checks its Playwright packages against that revision's lockfile. Both initial execution and a requested rerun have up to 60 seconds to complete. A rerun must produce a new result that passes the same assertions; a timeout does not produce a receipt.
 
+## PHP-Wasm direct Fin arguments and results
+
+The separate `candidate-zend-direct-fin.yml` producer accepts the scoped `ci/vo1224-repaired-zend-direct-fin/` tag for the repaired release. It checks direct `Fin` parameters and results, not value-dependent signatures or refined callbacks. Each route uses two uncached compilations; the capture binds the actual compiler return to the reviewed author snapshot, configuration, binding model, runtime, receipt and all three package roles. Its two original programs run in all 12 Node and Chromium modes.
+
+Check the repaired inputs from the immutable repaired checkout before starting a producer:
+
+```sh
+node "$VERIFIER/scripts/run-candidate-zend-direct-fin.mjs" "$PWD" --preflight direct-fin --repair
+```
+
+The preflight also checks both independently captured Lake snapshots. No direct-Fin cases qualify until the hosted artifacts are authenticated and the exact archives pass independent named installations.
+
 ## Native PHP direct Fin arguments and results
 
 The [native PHP producer](https://github.com/seanmorris/lean-bridge/actions/runs/49200761117/job/151357527353) passed both independent builds on each author route. The [independent installed receipt](php-direct-fin-installs.json) qualifies four cases: direct `Fin` parameters and results on ordinary and reviewed routes. The co-produced C archive supplies no additional PHP cases.
