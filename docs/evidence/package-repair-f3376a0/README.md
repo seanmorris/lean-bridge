@@ -2028,3 +2028,24 @@ export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef35
 node /path/to/verifier/scripts/reinstall-php-dials.mjs --control "$EARLIER_PRODUCT" "$scratch/php-dials-control.json"
 node /path/to/verifier/scripts/reinstall-php-dials.mjs --repair "$PRODUCT" "$scratch/php-dials-installs.json"
 ```
+
+## Station application objects in PHP and Ruby record fields
+
+The [repaired Station build](https://github.com/seanmorris/lean-bridge/actions/runs/49218783187/job/151415315992) compiles both hosts from ordinary Lean sources and independently frozen reviewed IR. Each host/author pair uses two disjoint source and output directories, with caching disabled and the actual Lake snapshot passed to the compiler. All eight compiler captures satisfy the original source, configuration, elaboration, manifest and archive identities.
+
+The [historical control](station-control.json) and [repaired installations](station-installs.json) independently execute each original caller on stock hosts, then physically move each application and repeat it. Composer installs `lean-bridge/workshop` by name and resolves Brick Math. RubyGems installs the exact local `workshop` gem, which has no dependencies. Both packages embed their native runtime. The offline consumers receive no author project or Lean compiler.
+
+The PHP caller checks both original object identities, Unicode and a large natural, rejection before either borrowed record is read, preservation of the original exception, recovery, independent clones, captured fields and final release. Its oversized result also checks cleanup after partial lowering. The Ruby caller checks original identities, both borrowed records, checked inputs, the original exception, recovery, aliases and lifetime across garbage collection. Both consumers check the complete installed file inventory and identify all four loaded libraries under that package before and after relocation.
+
+These receipts qualify **four host-object field cases**: PHP and Ruby on both author routes. The two fields, eight builds and repeated executions do not multiply that count. To repeat the independent checks, provide the pinned stock PHP image and a dedicated Ruby 3.3.12 installation:
+
+```sh
+export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3
+export LEAN_BRIDGE_RUBY=/absolute/path/to/ruby-3.3.12/bin/ruby
+export LEAN_BRIDGE_GEM=/absolute/path/to/ruby-3.3.12/bin/gem
+# Run each command from its selected immutable product checkout.
+node /path/to/verifier/scripts/reinstall-station-fields.mjs --control "$EARLIER_PRODUCT" "$scratch/station-control.json"
+node /path/to/verifier/scripts/reinstall-station-fields.mjs --repair "$PRODUCT" "$scratch/station-installs.json"
+```
+
+The control command optionally accepts a final directory containing the authenticated `php-original.zip` and `ruby-original.zip` uploads. It still checks the original run, job, ordered logs, upload metadata and ZIP digests. Without that argument it downloads the same originals.
