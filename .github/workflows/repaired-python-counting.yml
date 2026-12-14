@@ -1,0 +1,115 @@
+name: Build exact repaired Python synchronous iterators
+on: create
+permissions:
+  contents: read
+jobs:
+  python-counting:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-python-counting/{0}', github.sha) }}
+    name: Build both Python iterator wheel pairs twice on both ABIs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    env:
+      CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LEAN_NUM_THREADS: '2'
+      MAKEFLAGS: -j2
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schemas
+            config
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - id: py311
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.18'
+      - id: py312
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify immutable Python iterator sources and prepare pinned Lean
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/run-repaired-python-counting.mjs "$PWD" --preflight
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Capture both cold Python iterator builds per author and ABI
+        timeout-minutes: 80
+        env:
+          LEAN_BRIDGE_COUNTING_PYTHONS: '{"311":"${{ steps.py311.outputs.python-path }}","312":"${{ steps.py312.outputs.python-path }}"}'
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-repaired-python-counting.mjs "$PWD" "$GITHUB_WORKSPACE/python-counting-builds"
+      - name: Retain 311-ordinary Python iterator archives and both captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-counting-builds-311-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: python-counting-builds/311-ordinary/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain 311-reviewed Python iterator archives and both captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-counting-builds-311-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: python-counting-builds/311-reviewed/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain 312-ordinary Python iterator archives and both captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-counting-builds-312-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: python-counting-builds/312-ordinary/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain 312-reviewed Python iterator archives and both captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-counting-builds-312-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: python-counting-builds/312-reviewed/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

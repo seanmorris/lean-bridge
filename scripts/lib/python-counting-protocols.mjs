@@ -1,0 +1,31 @@
+/** @file Exercise the original compiled protocol refusals against the actual authored Counting module. */
+import assert from "node:assert/strict";
+import {execFileSync,spawnSync} from "node:child_process";
+import {readFile,rm,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {pinnedCompiledLean} from "../../src/build/elaborated-component.mjs";
+import {resolveNativeHostEffects} from "../../src/analyze/native-host-effects.mjs";
+import {reconcileHostExports} from "../../src/analyze/host-export-model.mjs";
+const hash=v=>sha256(canonicalJson(v));
+/**
+ * Require the actual Lean type error, compiled native-effect audit and stale review refusal, not a source-string simulation.
+ *
+ * @param cwd - Immutable producer checkout.
+ * @param project - The authored Counting module from a successful captured build.
+ * @param evidence - Actual compiler elaboration.
+ * @param api - Its actual public model.
+ */
+export async function checkCountingCompiledProtocols(cwd,project,evidence,api)
+{
+	assert.equal(sha256(await readFile(join(project,"Counting.lean"))),"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5");const lean=join(process.env.LEAN_BRIDGE_LEAN_PREFIX,"bin/lean"),version=execFileSync(lean,["--version"],{encoding: "utf8"}).trim();assert.ok(version.includes(pinnedCompiledLean)&&version.includes("4.32.2"));const env={...process.env,LEAN_PATH: project},request=join(project,"request.json"),changed=field=>({...evidence.selection,iterators: evidence.selection.iterators.map(s=>s.open==="Counting.numbers"?{...s,...field}:s)});execFileSync(lean,["-j1","-o","Counting.olean","Counting.lean"],{cwd: project,env});
+	try
+	{
+		const threaded=changed({next: "Counting.threaded"});await writeFile(request,canonicalJson(threaded),{flag: "wx"});const failed=spawnSync(lean,["-j1","--run",join(cwd,"src/analyze/HostExports.lean"),request],{cwd: project,env,encoding: "utf8",timeout: 180000,maxBuffer: 4<<20});assert.ifError(failed.error);assert.equal(failed.signal,null);assert.ok(Number.isInteger(failed.status)&&failed.status!==0);assert.match(failed.stderr+failed.stdout,/immediate Option, not a Task/u);const ungranted={...changed({close: "Counting.writes"}),nativeEffects: []};await writeFile(request,canonicalJson(ungranted));const raw=execFileSync(lean,["-j1","--run",join(cwd,"src/analyze/HostExports.lean"),request],{cwd: project,env,encoding: "utf8",timeout: 180000,maxBuffer: 4<<20}),metadata=JSON.parse(raw);let refused;try
+		{resolveNativeHostEffects(ungranted,metadata.nativeEffectAudit);}catch(e)
+		{refused={name: e.name,message: e.message};}assert.match(refused?.message,/Counting\.writes requires nativeEffects "filesystem"/u);const granted={...ungranted,nativeEffects: ["filesystem"]},{phases}=resolveNativeHostEffects(granted,metadata.nativeEffectAudit);assert.deepEqual(phases.get("Counting.numbers"),{close: ["capability:native.filesystem"]});const stale=structuredClone(api);stale.declarations.find(d=>d.source.declaration==="Counting.numbers").source.extensions["lean-bridge.dev/pull-protocol"].next="Counting.threaded";let staleRefusal;try
+		{reconcileHostExports({ir: null,selection: evidence.selection,metadata: evidence.metadata,component: api.component,review: {source: canonicalJson(stale)}});}catch(e)
+		{staleRefusal={name: e.name,message: e.message};}assert.match(staleRefusal?.message,/Reviewed API differs from compiled host exports/u);return {lean: sha256(await readFile(lean)),version,source: sha256(await readFile(join(project,"Counting.lean"))),threaded: {selection: hash(threaded),status: failed.status,stdout: failed.stdout,stderr: failed.stderr},effects: {selection: hash(ungranted),metadata,refused,granted: Object.fromEntries(phases)},stale: {review: hash(stale),refused: staleRefusal}};
+	}finally
+	{await rm(request);await rm(join(project,"Counting.olean"));}
+}

@@ -39,17 +39,18 @@ export async function openStockPythonJournal(handoff,data,abi,route)
  * Reconstruct pip's installed payload and RECORDs from independently opened archives, never reported file hashes.
  *
  * @param opened - Complete independently authenticated ABI-specific wheel inventories.
+ * @param component - Installed component module namespace.
  */
-export function pythonJournalInstalledFiles(opened)
+export function pythonJournalInstalledFiles(opened,component="lean_journal")
 {
-	const published={...opened.files.component,...opened.files.runtime},files={...published},records=Object.keys(published).filter(n=>n.endsWith(".dist-info/RECORD"));assert.equal(records.length,2);
+	assert.match(component,/^[a-z][a-z_]*$/u);const published={...opened.files.component,...opened.files.runtime},files={...published},records=Object.keys(published).filter(n=>n.endsWith(".dist-info/RECORD"));assert.equal(records.length,2);
 	for(const record of records)
 	{
-		const installer=Buffer.from("pip\n");files[record.replace(/RECORD$/u,"INSTALLER")]={bytes: installer.length,sha256: sha256(installer)};if(record.startsWith("lean_journal-"))files[record.replace(/RECORD$/u,"REQUESTED")]={bytes: 0,sha256: sha256(Buffer.alloc(0))};
+		const installer=Buffer.from("pip\n");files[record.replace(/RECORD$/u,"INSTALLER")]={bytes: installer.length,sha256: sha256(installer)};if(record.startsWith(component+"-"))files[record.replace(/RECORD$/u,"REQUESTED")]={bytes: 0,sha256: sha256(Buffer.alloc(0))};
 	}
 	for(const record of records)
 	{
-		const prefix=record.slice(0,record.indexOf("/")+1),module=record.startsWith("lean_journal-")?"lean_journal/":"lean_bridge_host_runtime/",text=Object.keys(files).filter(n=>n.startsWith(prefix)||n.startsWith(module)).sort().map(n=>n===record?n+",,":n+",sha256="+Buffer.from(files[n].sha256,"hex").toString("base64url")+","+files[n].bytes).join("\r\n")+"\r\n";files[record]={bytes: Buffer.byteLength(text),sha256: sha256(text)};
+		const prefix=record.slice(0,record.indexOf("/")+1),module=record.startsWith(component+"-")?component+"/":"lean_bridge_host_runtime/",text=Object.keys(files).filter(n=>n.startsWith(prefix)||n.startsWith(module)).sort().map(n=>n===record?n+",,":n+",sha256="+Buffer.from(files[n].sha256,"hex").toString("base64url")+","+files[n].bytes).join("\r\n")+"\r\n";files[record]={bytes: Buffer.byteLength(text),sha256: sha256(text)};
 	}return files;
 }
 /**
