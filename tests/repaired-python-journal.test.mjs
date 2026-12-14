@@ -12,6 +12,8 @@ import {pythonJournalInstalledFiles} from "../scripts/lib/stock-python-journal.m
 import {checkJournalSites} from "../scripts/lib/rust-journal-contract.mjs";
 import {checkTrialBuildOrder} from "../scripts/lib/candidate-trial-origin.mjs";
 import {checkPythonJournalSetupSteps,pythonJournalOriginSpec as originSpec} from "../scripts/lib/repaired-python-journal-origin.mjs";
+import {runCheckedStockChild} from "../scripts/lib/stock-checked-child.mjs";
+import {checkJournalPublicStderr} from "../scripts/lib/stock-python-journal-process.mjs";
 const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/python-journal-control.json",import.meta.url)),control=JSON.parse(raw),reviewRaw=readFileSync(new URL("./fixtures/candidate-python-journal/Journal.binding-ir.json",import.meta.url)),review=JSON.parse(reviewRaw),hash=v=>sha256(canonicalJson(v));
 test("both independently authenticated Python IO lanes retain complete ordinary/reviewed controls",()=>{
 	assert.equal(sha256(raw),"04026e5c017009469b60f53be72ea248f94f01ede5e28934f1db0e579865e4a3");assert.equal(raw.toString(),canonicalJson(control));checkPythonJournalControl(control);for(const abi of pythonJournalAbis)
@@ -73,4 +75,11 @@ for(const [name,mutate] of Object.entries(mutations))test("Python IO original co
 });
 test("hosted authentication requires all eight ordered builds, four groups, and both identically named ABI setup actions",()=>{
 	assert.deepEqual(originSpec.groups,["311-ordinary","311-reviewed","312-ordinary","312-reviewed"]);const h=sha256("unit-test log control"),events=originSpec.groups.flatMap(g=>["first","second"].flatMap(pass=>[g+"/"+pass+": "+originSpec.start,g+"/"+pass+" verified "+h]));events.push(originSpec.finish+h);checkTrialBuildOrder(events,originSpec.groups,originSpec.start,originSpec.finish);for(const bad of [events.slice(4),[...events.slice(4,8),...events.slice(0,4),...events.slice(8)],events.filter(e=>!e.startsWith("312-reviewed/second"))])assert.throws(()=>checkTrialBuildOrder(bad,originSpec.groups,originSpec.start,originSpec.finish));const setup=()=>({name: "Run actions/setup-python@v6",status: "completed",conclusion: "success"});checkPythonJournalSetupSteps([setup(),setup()]);for(const bad of [[setup()],[setup(),setup(),setup()],[setup(),{...setup(),conclusion: "failure"}]])assert.throws(()=>checkPythonJournalSetupSteps(bad));
+});
+test("Journal public callers refuse shutdown diagnostics even when the interpreter exits zero",()=>{
+	const worker=readFileSync(new URL("../scripts/stock-python-journal-host.mjs",import.meta.url),"utf8");assert.ok(worker.includes('stdout=runCheckedJournalChild(python,["-S","-B"'));assert.equal(runCheckedStockChild(process.execPath,["-e",'process.stdout.write("clean")'],process.cwd(),{}),"clean");assert.throws(()=>runCheckedStockChild(process.execPath,["-e",'process.stderr.write("Exception ignored in atexit callback");process.exitCode=0'],process.cwd(),{}),/stock application emitted stderr/u);
+});
+test("only the frozen original CPython 3.12 fork warning may accompany successful Journal execution",()=>{
+	const original=readFileSync(new URL("./fixtures/native-sync-io-clients/consumer.py",import.meta.url));assert.equal(sha256(original),"24e2400c59d7f1f9f0b1f22f74a087a75369796f6aab57c8f7f005a4b81a9d0b");assert.equal(original.toString().split("\n")[78],"child = os.fork()");
+	const context={abi: "312",id: "original",program: "/installed/original.py",pid: 23},expected=context.program+":79: DeprecationWarning: This process (pid=23) is multi-threaded, use of fork() may lead to deadlocks in the child.\n  child = os.fork()\n";checkJournalPublicStderr(expected,context);checkJournalPublicStderr("",context);for(const bad of [expected+"Exception ignored in atexit callback\n",expected+expected,expected.replace("pid=23","pid=24"),expected.replace(":79:",":80:"),"Exception ignored in atexit callback\n",expected.replace("original.py","boundary.py")])assert.throws(()=>checkJournalPublicStderr(bad,context));for(const c of [{...context,abi: "311"},{...context,id: "boundary"}])assert.throws(()=>checkJournalPublicStderr(expected,c));
 });
