@@ -1,0 +1,14 @@
+/** @file Run unchanged callback applications through fresh component-only npm and Composer installs, then relocate them. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {readFile,realpath,writeFile} from "node:fs/promises";
+import {join,resolve} from "node:path";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {zendCallbackInputs} from "./lib/candidate-zend-refined-callbacks.mjs";
+import {callbackSuites,callbackRoutes,originalCallbackReferences} from "./lib/stock-zend-callback-origin.mjs";
+import {callbackExpectations} from "./lib/stock-zend-callback-packages.mjs";
+import {installStockZendSignatures} from "./lib/stock-zend-signature-clients.mjs";
+import {corpusPhpEngine} from "./lib/successor-php-wasm-install.mjs";
+const [mode,checkout,staged,suite,route,enginePath,destination,...extra]=process.argv.slice(2),repair=mode==="--repair";assert.ok((repair||mode==="--control")&&callbackSuites.includes(suite)&&callbackRoutes.includes(route)&&destination&&!extra.length);const cwd=await realpath(checkout),stage=await realpath(staged),raw=await readFile(join(stage,"origin.json")),origin=JSON.parse(raw),hash=v=>sha256(canonicalJson(v)),pins={control: "ea1558905316acf831bf3e7c33a1846b2012b0f9b5dfee94f1aee34ef9bcf429",repair: "f0cb3d75b29fe4f6cfbbef568b0e684909414d7cf3632ab2119e33e5909283b4"};assert.equal(raw.toString(),canonicalJson(origin));assert.equal(sha256(raw),pins[repair?"repair":"control"]);const product=repair?workshopPackageProduct:corpusCandidate;assert.equal(origin.product,product);const inputs=await zendCallbackInputs(cwd,suite,product),reference=originalCallbackReferences(),row=origin.records[suite][route],prior=reference.suites[suite].routes[route];assert.deepEqual(JSON.parse(await readFile(join(stage,suite,route,"record.json"))),row);const expectations=callbackExpectations(suite,prior,inputs);assert.deepEqual(row.expectations,expectations);const engine=await corpusPhpEngine(enginePath),blob=p=>execFileSync("git",["show",product+":"+p],{cwd,maxBuffer: 16<<20}),specimen={release: repair?row.release:row.trials.first.release,packages: row.packages,expectations};const stock=await installStockZendSignatures({id: "callback-"+suite,handoff: join(stage,suite,route,"first/handoff"),inputs,specimen,engine,blob,environment: {CHROMIUM_PATH: process.env.CHROMIUM_PATH}});const result={schemaVersion: 1,scope: "stock-php-wasm-callback-author",suite,route,product,stage: sha256(raw),reference: reference.verification.receipts[suite],compiler: hash(row),stock};await writeFile(resolve(destination),canonicalJson(result),{flag: "wx"});console.log("Verified source-free stock callback author "+hash(result));

@@ -1,15 +1,44 @@
-/** Validate the independent install, its entire dependency closure, and every observed loading mode. */
+/** @file Validate the independent install, its entire dependency closure, and every observed loading mode. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {copiedEngineIntegrity} from "./candidate-zend-npm-install.mjs";
 import {checkZendSignatureExecutions} from "./candidate-zend-signatures.mjs";
 import {checkZendFinExecutions} from "./candidate-zend-direct-fin.mjs";
 import {checkPhpProofExecutions} from "./repaired-php-proof-inputs.mjs";
-export const checkStockZendExecutions=(id,which,executions)=>id==="proof"?checkPhpProofExecutions(which,executions):id==="direct-fin"?checkZendFinExecutions(which,executions):checkZendSignatureExecutions(id,which,executions);
+import {checkZendCallbackRows} from "./candidate-zend-callback-clients.mjs";
+/**
+ * Check every observed loading context against its independent behavioral contract.
+ *
+ * @param id - Explicit signature, proof, Fin or callback suite.
+ * @param which - Original or boundary program.
+ * @param executions - Actual public program observations keyed by execution context.
+ */
+export const checkStockZendExecutions=(id,which,executions)=>id.startsWith("callback-")?checkZendCallbackRows(id.slice(9),which,executions):id==="proof"?checkPhpProofExecutions(which,executions):id==="direct-fin"?checkZendFinExecutions(which,executions):checkZendSignatureExecutions(id,which,executions);
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
-export function checkStockZendSignatureResult(id,s,p,trial){
-	const {api,component,runtime}=p.coordinates,cl=trial.clients["php-wasm"];
-	assert.deepEqual([s.tree,s.receipt,s.drivers],[trial.release.sourceTree,trial.release.receipt,p.drivers]);hex(s.node);
+/**
+ * Preserve the existing historical-trial interface without altering its evidence semantics.
+ *
+ * @param id - Public signature suite.
+ * @param s - Actual independent stock result.
+ * @param p - Reopened package identities.
+ * @param trial - Actual hosted producer execution trial.
+ */
+export function checkStockZendSignatureResult(id,s,p,trial)
+{
+	return checkStockZendInstallationResult(id,s,p,{release: trial.release,expectations: trial.clients["php-wasm"].rows});
+}
+/**
+ * Check real installed results without manufacturing a hosted execution trial for a compiler-only release.
+ *
+ * @param id - Public signature or callback suite.
+ * @param s - Actual fresh stock installation observations.
+ * @param p - Independently reopened package identities.
+ * @param specimen - Actual compiler release and explicitly separate historical execution expectations.
+ */
+export function checkStockZendInstallationResult(id,s,p,specimen)
+{
+	const {release,expectations}=specimen,{api,component,runtime}=p.coordinates;assert.equal(expectations.length,2);
+	assert.deepEqual([s.tree,s.receipt,s.drivers],[release.sourceTree,release.receipt,p.drivers]);hex(s.node);
 	assert.deepEqual(s.npm.direct,{[component.name]:component.version});assert.deepEqual(s.composer.direct,{[api.name]:api.version});
 	assert.deepEqual(Object.keys(s.npm.packages).sort(),[component.name,runtime.name,"php-wasm"].sort());
 	for(const [role,coord] of [["runtime",runtime],["component",component]]){
@@ -21,7 +50,7 @@ export function checkStockZendSignatureResult(id,s,p,trial){
 	assert.deepEqual(Object.keys(s.installed).sort(),["boundary","original"]);assert.equal(s.relocated,hash(s.installed));
 	const libs=Object.keys(p.libs).sort();
 	for(const [i,name] of ["original","boundary"].entries()){
-		const record=s.installed[name],row=cl.rows[i];assert.deepEqual([name,record.program,record.executions],[row.id,row.source,row.executions]);hex(record.chromium);hex(record.served);
+		const record=s.installed[name],row=expectations[i];assert.deepEqual([name,record.program,record.executions],[row.id,row.source,row.executions]);hex(record.chromium);hex(record.served);
 		checkStockZendExecutions(id,name,record.executions);
 		const phases=record.executions.map(({at})=>[at,["ready","autoload","invalid","complete"].map(stage=>[stage,stage==="complete"||at.split("/")[2]==="startup"?libs:[]])]);
 		assert.equal(record.phases,hash(phases));
