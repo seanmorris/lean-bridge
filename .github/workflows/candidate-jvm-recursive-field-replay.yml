@@ -5,12 +5,12 @@ permissions:
   contents: read
 jobs:
   replay:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-recursive-field-replay/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-recursive-field-replay/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-recursive-field-replay/{0}', github.sha)) }}
     name: Verify original Java and Kotlin recursive record-field packages and all installed observations
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-recursive-field-replay/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -87,7 +87,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/receipt"
-          node ../verifier/scripts/replay-candidate-jvm-recursive-field.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/jvm-recursive-field.json"
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/replay-candidate-jvm-recursive-field.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/jvm-recursive-field.json" "${mode[@]}"
           sha256sum "$RUNNER_TEMP/receipt/jvm-recursive-field.json"
       - name: Retain only the checked receipt
         uses: actions/upload-artifact@v7

@@ -10,6 +10,7 @@ import {generateCopiedJvmGraphPackage} from "../../src/backends/jvm/copied-graph
 import {recursiveFieldSites} from "../../scripts/lib/candidate-portable-recursive-field.mjs";
 import {checkFieldCompiler,fieldClients,fieldInputs,fieldProfiles,fieldRejection} from "../../scripts/lib/candidate-jvm-recursive-field.mjs";
 import {workshopPackageProduct} from "../../scripts/lib/workshop-package-repair.mjs";
+import {checkMovedFieldObservation} from "../../scripts/lib/repaired-jvm-recursive-field-move.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {fieldBuildOrder} from "../../scripts/lib/candidate-jvm-recursive-field-archive.mjs";
 test("the field archive requires all four distinct terminal build markers in order",()=>{
@@ -20,6 +21,15 @@ test("the field archive requires all four distinct terminal build markers in ord
 	lines.push("Verified Maven recursive field groups: "+"f".repeat(64));assert.equal(fieldBuildOrder(lines).comparison,"f".repeat(64));
 	for(const change of [a=>a.splice(2,2),a=>a.push(a[3]),a=>{[a[0],a[1]]=[a[1],a[0]];},a=>{a[1]=a[1].replace("installed Envelope.tree","verified");}]){
 		const bad=[...lines];change(bad);assert.throws(()=>fieldBuildOrder(bad));
+	}
+});
+test("a copied recursive-field report cannot stand in for the second deployment",()=>{
+	const results=[{id:"envelope/depth-0"},{id:"envelope/depth-12"},{id:"envelope/cycle",recovered:true}];
+	const old={profile:"java",apiLocation:"/first/package.jar",results:[...results,{status:"rejected-at-compile-time"}]};
+	const moved={...old,results,apiLocation:"/moved/package.jar"};
+	checkMovedFieldObservation(old,moved,"/moved");
+	for(const bad of [old,{...moved,profile:"kotlin"},{...moved,results:results.slice(0,2)},{...moved,results:[...results.slice(0,2),{...results[2],recovered:false}]}]){
+		assert.throws(()=>checkMovedFieldObservation(old,bad,"/moved"));
 	}
 });
 test("Maven recursive field identifies the named record member, not just a tree parameter",()=>{
