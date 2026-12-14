@@ -7,7 +7,8 @@ import {perlFinArchives,perlFinSettings,perlFinOutput,perlDirectFinObserved} fro
 import {portableFinOutput} from "./candidate-direct-fin-portable.mjs";
 import {perlProofModes,runVerifiedPerlInstall} from "./candidate-perl-proof.mjs";
 import {perlSignatureObserved,perlSignatureSpec} from "./candidate-perl-signatures.mjs";
-export const stockPerlSignatureSpec=suite=>suite==="direct-fin"?{module:perlFinSettings.cpan.module,checks:2024,original:perlFinOutput,boundary:portableFinOutput}:perlSignatureSpec(suite);
+import {checkPerlProofClient,perlProofOriginalOutput,repairedPerlProofBoundaryOutput} from "./repaired-perl-proof-inputs.mjs";
+export const stockPerlSignatureSpec=suite=>suite==="proof"?{module:"LeanBridge::DirectProofErasure",checks:1005,original:perlProofOriginalOutput,boundary:repairedPerlProofBoundaryOutput}:suite==="direct-fin"?{module:perlFinSettings.cpan.module,checks:2024,original:perlFinOutput,boundary:portableFinOutput}:perlSignatureSpec(suite);
 export async function runStockPerlSignature(options,suite,commands,inputs){
 	const {records,load,packages,handoff,source,bounds,resolveComponent,configurations}=options,s=stockPerlSignatureSpec(suite),a=perlFinArchives(packages);
 	assert.equal(configurations.length,1);assert.equal(typeof resolveComponent,"function");
@@ -28,5 +29,6 @@ export async function runStockPerlSignature(options,suite,commands,inputs){
 			return {prefix:join(moved,"installed"),observation:{cold,relocated,checks:s.checks,probe:sha256(bounds)}};
 		});client.installs.push(row);
 	}
-	if(suite==="direct-fin")perlDirectFinObserved("perl",client,configurations);else perlSignatureObserved(suite,inputs,"perl",client,configurations);return client;
+	if(suite==="proof")checkPerlProofClient(client,source,bounds,configurations);
+	else if(suite==="direct-fin")perlDirectFinObserved("perl",client,configurations);else perlSignatureObserved(suite,inputs,"perl",client,configurations);return client;
 }

@@ -9,6 +9,7 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
 import {assertDirectProofErasureIr,directProofErasureProofs} from "../../tests/helpers/direct-proof-erasure-fixture.mjs";
+import {assertCheckedRecordPerlIdentity} from "../../tests/helpers/checked-record-perl-install.mjs";
 const hash=v=>sha256(canonicalJson(v));
 export const repairedPerlProofRoutes=["ordinary-source","reviewed-ir"];
 export const repairedPerlProofPins={
@@ -18,6 +19,13 @@ export const repairedPerlProofPins={
 };
 export const perlProofOriginalOutput="direct-proof-perl:1005\n";
 export const repairedPerlProofBoundaryOutput="proof-boundary:0,2147483647,4294967295;arity:2;range:2;recovered:42\n";
+/** Verify the actual four producer interpreters instead of trusting their directory names. */
+export function checkPerlProofTools(tools)
+{
+	assert.deepEqual(Object.keys(tools).sort(),perlProofConfigs);
+	for(const abi of perlProofConfigs){assert.equal(tools[abi].configuration,abi);assertCheckedRecordPerlIdentity(abi,tools[abi].identity);assert.match(tools[abi].executableSha256,/^[a-f0-9]{64}$/u);}
+	assert.equal(new Set(Object.values(tools).map(t=>t.executableSha256)).size,4);
+}
 /** Pass the actual source capture into compilation instead of merely recording its expected digest. */
 export function perlProofBuildOptions(prepared,route,outputRoot,environment)
 {
