@@ -26,6 +26,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/workflows/stock-zend-callbacks.yml
             /package.json
             /package-lock.json
             /scripts/
@@ -78,6 +79,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -euo pipefail
+          mkdir "$RUNNER_TEMP/stock-callbacks"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C ../original rev-parse HEAD)" = "$ORIGINAL"
           test "$(git -C ../repaired rev-parse HEAD)" = "$REPAIRED"
@@ -91,14 +93,13 @@ jobs:
           if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
           bash scripts/install-playwright-browsers.sh chromium
           npm pack php-wasm@0.1.0 --ignore-scripts --pack-destination "$RUNNER_TEMP"
-          node --test --test-concurrency=1 tests/stock-zend-callback-compilers.test.mjs
+          node --test --test-concurrency=1 tests/stock-zend-callback-compilers.test.mjs | tee "$RUNNER_TEMP/stock-callbacks/compiler-tests.tap"
       - name: Reauthenticate original and repaired archives without compiling
         timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir "$RUNNER_TEMP/stock-callbacks"
           cd ../original
           test ! -e .toolchains
           test ! -e docs/evidence
