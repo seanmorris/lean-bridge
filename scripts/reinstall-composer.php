@@ -30,6 +30,7 @@ $component = json_decode($zip->getFromName('composer.json'), true, flags: JSON_T
 requireSame($component['name'], $name, 'component'); requireSame($component['version'], $version, 'version');
 $brick = $input['brick']; $parts = []; $sources = [];
 $workers = ($input['application'] ?? null) === 'workers';
+$dials = ($input['application'] ?? null) === 'dials';
 $archives = [[$component, 'component.zip', $input['archive']], [$brick, 'brick.zip', $input['brickSha256']]];
 if ($workers) {
     foreach ($input['scheduler'] as $s) $archives[] = [$s['package'], $s['file'], $s['sha256']];
@@ -62,7 +63,7 @@ if ($application !== null) {
     $packages = ['subtype' => 'lean-bridge/callbacksubtypes', 'fin' => 'lean-bridge/reviewedcallbacks',
         'owned-full' => 'leanbridge/owned-checked-records', 'owned-result-only' => 'leanbridge/owned-checked-records-result-only',
         'envelope-original' => 'lean-bridge/recursive', 'envelope-boundary' => 'lean-bridge/recursive',
-        'workers' => 'lean-bridge/workshop', 'direct-subtype-original' => 'example/structuralsubtypes',
+        'workers' => 'lean-bridge/workshop', 'dials' => 'example/dials', 'direct-subtype-original' => 'example/structuralsubtypes',
         'direct-subtype-boundary' => 'example/structuralsubtypes', 'option-fin-valid' => 'lean-bridge/finreplies',
         'option-fin-bounds' => 'lean-bridge/finreplies',
         'proof-original' => 'example/directprooferasure', 'proof-boundary' => 'example/directprooferasure',
@@ -71,15 +72,45 @@ if ($application !== null) {
         foreach (['original', 'boundary'] as $caller) $packages["signature-$suite-$caller"] = "example/$componentName";
     requireSame($packages[$application] ?? null, $name, 'incorrect application component');
 }
-foreach ($workers ? ['client.php'] : ($application === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php']) as $f) rename($f, "app/$f");
+foreach ($workers ? ['client.php'] : ($dials ? ['original.php', 'boundary.php'] : ($application === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php'])) as $f) rename($f, "app/$f");
 foreach ($archives as [, $file]) unlink($file);
+if ($dials) {
+    if (!mkdir('app/installed')) throw new RuntimeException('installed prefix');
+    foreach (['vendor', 'composer.json', 'composer.lock'] as $file) rename("app/$file", "app/installed/$file");
+}
 $observations = [];
 foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
     if ($phase === 'relocated') { rename('app', 'moved'); requireSame(file_exists('app'), false, 'original app remains'); }
-    $root = realpath("$dir/vendor/$name"); $receipt = "$root/lean-bridge/package-receipt.json";
+    $root = realpath($dir . ($dials ? '/installed' : '') . "/vendor/$name"); $receipt = "$root/lean-bridge/package-receipt.json";
     requireSame(hash_file('sha256', $receipt), $input['inner'], 'installed receipt');
     foreach (readJson($receipt)['files'] as $path => $id) {
         requireSame(filesize("$root/$path"), $id['bytes'], $path); requireSame(hash_file('sha256', "$root/$path"), $id['sha256'], $path);
+    }
+    if ($dials) {
+        requireSame(runTool([PHP_BINARY, '-n', '-r', "printf('%d,%d', PHP_ZTS, function_exists('pcntl_fork'));"], "$base/$dir", ['PATH' => '/unavailable']), '0,1', 'NTS and actual fork required');
+        foreach (['iterate' => 'original', 'shutdown' => 'original', 'boundary' => 'boundary'] as $mode => $client) {
+            requireSame(hash_file('sha256', "$dir/$client.php"), $input['sources'][$client], 'public caller source');
+            file_put_contents("$dir/state", 'open'); $prefix = "$base/$dir/native-$mode-log";
+            $out = runTool([PHP_BINARY, '-n', '-d', 'extension=ffi', '-d', 'ffi.enable=1', "$client.php", $mode], "$base/$dir",
+                ['PATH' => '/unavailable', 'HOME' => "$base/$dir", 'LANG' => 'C.UTF-8', 'TMPDIR' => "$base/$dir", 'LEAN_NUM_THREADS' => '1', 'LD_DEBUG' => 'libs', 'LD_DEBUG_OUTPUT' => $prefix]);
+            requireSame(file_get_contents("$dir/state"), 'closed', 'compiled finalizer did not close');
+            $selected = [];
+            foreach (glob("$prefix.*") as $trace) {
+                preg_match_all('/calling init: (.+?)\s*$/m', file_get_contents($trace), $paths);
+                foreach ($paths[1] as $path) {
+                    $lib = basename($path);
+                    if (!array_key_exists($lib, $input['libraries'])) continue;
+                    $actual = realpath($path);
+                    requireSame($actual, "$root/native/linux-x64/$lib", 'wrong Dials provider: ' . $lib);
+                    $selected[$lib] = hash_file('sha256', $actual);
+                }
+                unlink($trace);
+            }
+            ksort($selected); $want = $input['libraries']; ksort($want); requireSame($selected, $want, 'loaded PHP iterator libraries');
+            $observations[$phase][$mode] = ['source' => hash_file('sha256', "$dir/$client.php"), 'stdout' => $out, 'state' => 'closed', 'libraries' => $selected,
+                'api' => hash_file('sha256', "$root/src/Api.php"), 'receipt' => hash_file('sha256', $receipt)];
+        }
+        continue;
     }
     if ($workers) {
         requireSame(hash_file('sha256', "$dir/client.php"), $input['caller'], 'original public client source');

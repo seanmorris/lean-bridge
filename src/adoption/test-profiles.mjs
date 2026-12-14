@@ -1089,6 +1089,8 @@ const profileManifest = Object.freeze({
 		, "repaired-collection-installs"
 		, "repaired-composer-inputs"
 		, "repaired-composer-install"
+		, "repaired-php-dials"
+		, "installed-php-dials"
 		, "repaired-composer-signature-builds"
 		, "repaired-composer-signature-origin"
 		, "repaired-cpan-deliveries"

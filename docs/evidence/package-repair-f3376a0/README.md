@@ -2011,3 +2011,20 @@ for suite in host-null optional-parameter direct-dependent fin-callbacks special
 done
 node scripts/assemble-successor-npm-signatures.mjs --repair "$scratch" "$scratch/npm-signatures.json"
 ```
+
+## Native PHP synchronous iterators
+
+The [repaired iterator build](https://github.com/seanmorris/lean-bridge/actions/runs/49217018676/job/151409704549) compiles PHP's resource-free Dials contract twice on each author route. It passes the captured Lake snapshot into the native compiler and checks the actual return, source/configuration identities, elaboration, manifest and package receipt. The two cold builds use distinct source and output directories. Their Composer ZIPs match each other and the original release bytes.
+
+The [historical control](php-dials-control.json) and [repaired installs](php-dials-installs.json) independently install `example/dials` by name with stock Composer. Composer resolves `brick/math`; the runtime is embedded. Only the ZIPs, unchanged callers and fixed verifier enter the offline container. Neither a Lean checkout nor a compiler is available there.
+
+Each application executes the original iteration and shutdown programs and the independent boundary program, then physically moves and repeats all three. They check exhaustion, empty and unit-valued streams, early and explicit close, factory and step errors, recovery, process-exit finalizers and protection against entering a parent's cursor after a fork. Dynamic-linker traces identify all three loaded libraries under the installed component, before and after relocation.
+
+These receipts qualify **two native PHP iterator signature cases**, one per author route. Effects, repeated builds, programs and locations are not additional matrix cases. To reproduce them, use the stock offline PHP 8.3.6 consumer image pinned by `composerSignatureImage` and a compatible Docker host:
+
+```sh
+export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3
+# Run each command from its selected immutable product checkout.
+node /path/to/verifier/scripts/reinstall-php-dials.mjs --control "$EARLIER_PRODUCT" "$scratch/php-dials-control.json"
+node /path/to/verifier/scripts/reinstall-php-dials.mjs --repair "$PRODUCT" "$scratch/php-dials-installs.json"
+```
