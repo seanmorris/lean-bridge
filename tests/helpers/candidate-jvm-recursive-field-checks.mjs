@@ -8,7 +8,9 @@ import test from "node:test";
 import {recursiveReviewedIr} from "./recursive-fixture.mjs";
 import {generateCopiedJvmGraphPackage} from "../../src/backends/jvm/copied-graph-package.mjs";
 import {recursiveFieldSites} from "../../scripts/lib/candidate-portable-recursive-field.mjs";
-import {fieldClients,fieldProfiles,fieldRejection} from "../../scripts/lib/candidate-jvm-recursive-field.mjs";
+import {checkFieldCompiler,fieldClients,fieldInputs,fieldProfiles,fieldRejection} from "../../scripts/lib/candidate-jvm-recursive-field.mjs";
+import {workshopPackageProduct} from "../../scripts/lib/workshop-package-repair.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {fieldBuildOrder} from "../../scripts/lib/candidate-jvm-recursive-field-archive.mjs";
 test("the field archive requires all four distinct terminal build markers in order",()=>{
 	const lines=[],routes=["ordinary-source","reviewed-ir"];
@@ -24,6 +26,17 @@ test("Maven recursive field identifies the named record member, not just a tree 
 	const ir=recursiveReviewedIr();assert.deepEqual(recursiveFieldSites(ir),[{shape:"recursive",member:"tree",position:"field",record:"lean:Recursive.Envelope",declaration:"lean:Recursive.envelope"}]);
 	const field=ir.types.find(t=>t.id==="lean:Recursive.Envelope").fields.find(f=>f.name==="tree");field.type={kind:"primitive",name:"string"};
 	assert.throws(()=>recursiveFieldSites(ir));
+});
+test("resolving the wrong POM, reusing a compiler root, or using an unreviewed tree is not repaired field evidence",()=>{
+	const config={modules:["Recursive"]},pkg={runtimeIdentity:"1".repeat(64),artifacts:[{path:"archives/recursive-1.0.0.jar",sha256:"2".repeat(64),bytes:123},{path:"archives/recursive-1.0.0.pom",sha256:"3".repeat(64),bytes:456}]};
+	const facts={route:"reviewed-ir",pass:"first",tree:fieldInputs.trees[1],model:"4".repeat(64),binding:"5".repeat(64),receipt:"6".repeat(64),pkg,config};
+	const {route,pass,tree,model,binding,receipt}=facts;
+	const record={product:workshopPackageProduct,route,pass,tree,model,binding,receipt,author:"7".repeat(64),output:"8".repeat(64),
+		cache:{policy:"off",directory:null},targets:["maven"],runtime:pkg.runtimeIdentity,archives:{maven:pkg.artifacts},review:fieldInputs.review,config:sha256(canonicalJson(config))};
+	const roots=new Set();checkFieldCompiler(record,{...facts,roots});assert.equal(roots.size,2);assert.throws(()=>checkFieldCompiler(record,{...facts,roots}),/reused/u);
+	for(const mutate of [r=>{r.archives.maven.pop();},r=>{r.archives.maven[1].sha256=r.archives.maven[0].sha256;},r=>{r.review=null;},r=>{r.cache.policy="read";}]){
+		const copy=structuredClone(record);mutate(copy);assert.throws(()=>checkFieldCompiler(copy,{...facts,roots:new Set()}));
+	}
 });
 test("Java and Kotlin witnesses compile and reject the wrong type at the Envelope constructor",{skip:!process.env.LEAN_BRIDGE_FIELD_CHECK_JDK},async()=>{
 	const sdk=process.env.LEAN_BRIDGE_KOTLIN_HOME,jdk=process.env.LEAN_BRIDGE_FIELD_CHECK_JDK,root=await mkdtemp(join(tmpdir(),"field-facades-"));

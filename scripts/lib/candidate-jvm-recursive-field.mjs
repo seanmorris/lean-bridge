@@ -5,6 +5,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {callbackJvmLibraries} from "./candidate-callback-maven-mirror.mjs";
 import {packetRuntimeClosure} from "./candidate-jvm-packet-replay.mjs";
 import {mavenFeedRecordSha} from "./candidate-jvm-maven-prerequisites.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const fieldProfiles=["java","kotlin"],fieldRoutes=["ordinary-source","reviewed-ir"];
 export const fieldInputs={trees:["b3dd46b773fb7ffaaf58207b7896b0675495516e5c6e8d8814e697043a6a78ab","f2f840085b90afbf8855afa2c1886ac76500d92732c94337793952ac3c565fc0"],
 	inputs:"3f2ef200c072475b632c9194edb796ea927b35d8b25e9d77f23db8533cd879e0",review:"7e9a6b7e08de56aa8921798e0170af918c341d36d2bf74f293025de6485596c5",
@@ -25,6 +26,15 @@ export function fieldPackage(ps){
 	assert.equal(ps.length,1);const [p]=ps;assert.deepEqual([p.role,p.ecosystem,p.target,p.profile,p.name,p.version,p.runtimeDelivery,p.requires],
 		["component","maven","maven","native-library-v1","org.leanbridge:recursive","1.0.0","embedded",[]]);
 	assert.deepEqual(p.artifacts.map(a=>a.path).sort(),["archives/recursive-1.0.0.jar","archives/recursive-1.0.0.pom"]);return p;
+}
+/** Bind the compiler return to the independently opened model, configuration, JAR and POM. */
+export function checkFieldCompiler(c,{route,pass,tree,model,binding,pkg,receipt,config,roots}){
+	const reviewed=route==="reviewed-ir";assert.ok(fieldRoutes.includes(route)&&["first","second"].includes(pass));
+	assert.equal(tree,fieldInputs.trees[Number(reviewed)]);
+	assert.deepEqual(c,{product:workshopPackageProduct,route,pass,author:c.author,output:c.output,cache:{policy:"off",directory:null},
+		targets:["maven"],tree,receipt,binding,runtime:pkg.runtimeIdentity,archives:{maven:pkg.artifacts},model,
+		config:sha256(canonicalJson(config)),review:reviewed?fieldInputs.review:null});
+	for(const id of [c.author,c.output]){assert.match(id,/^[a-f0-9]{64}$/u);assert.ok(!roots.has(id),"reused recursive field build directory");roots.add(id);}
 }
 export function fieldObservations(p,result,pkg,binding,sites,source){
 	assert.ok(fieldProfiles.includes(p));const {jvm:j,observation:o}=result;
