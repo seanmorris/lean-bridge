@@ -5,15 +5,19 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {runDirectFinHosts} from "./lib/run-direct-fin-hosts.mjs";
+import {managedSignatureRevision} from "./lib/managed-signature-cold-build.mjs";
+import {observeZendSignatureBuild,repairedZendSignatureSources} from "./lib/repaired-zend-signature-build.mjs";
 import {checkZendCallbackDeclarations,zendCallbackInputs,zendCallbackInstallSources,zendCallbackPins} from "./lib/candidate-zend-refined-callbacks.mjs";
 import {checkZendCallbackRun,checkZendCallbackRows} from "./lib/candidate-zend-callback-clients.mjs";
 import {prepareZendFinAuthor,zendDirectFinInputs,zendDirectFinObserved,zendFinArchives,zendFinBoundarySource,zendFinHosts,zendFinSettings,zendFinSources,zendFinTrees} from "./lib/candidate-zend-direct-fin.mjs";
-const [checkout,dest,suite,...extraArgs]=process.argv.slice(2);assert.ok(checkout&&dest&&!extraArgs.length);
+const [checkout,dest,suite,...extraArgs]=process.argv.slice(2);assert.ok(checkout&&dest);
+const product=managedSignatureRevision(extraArgs),repair=extraArgs.length>0;
+if(repair)assert.ok(["defaults","dependent","specializations"].includes(suite));
 const sub=suite==="subtype"?await import("./lib/candidate-zend-subtype.mjs"):null;
 const cb=["callback-fin","callback-subtype"].includes(suite)?suite.slice(9):null;
 const sig=suite&&!sub&&!cb?await import("./lib/candidate-zend-signatures.mjs"):null;
 if(sig)assert.ok(Object.hasOwn(sig.zendSignaturePins,suite));
-const inputs=cb?await zendCallbackInputs(checkout,cb):sub?await sub.zendSubtypeInputs(checkout):sig?await sig.zendSignatureInputs(checkout,suite):null;
+const inputs=cb?await zendCallbackInputs(checkout,cb):sub?await sub.zendSubtypeInputs(checkout):sig?await sig.zendSignatureInputs(checkout,suite,product):null;
 const settings=cb?inputs.settings:sub?sub.zendSubtypeSettings:sig?sig.zendSignatureSettings(suite):zendFinSettings;
 const wrap=cb?inputs.adapt:suite?(await import("./lib/candidate-zend-signatures.mjs")).wrapSignaturePhp:null;
 const hash=x=>sha256(canonicalJson(x)),digest=async p=>sha256(await readFile(p));
@@ -63,4 +67,6 @@ const lane=cb?{name:"Zend callback "+cb,kind:"directional refinement",sources:ze
 	}}:sig?{name:"Zend "+suite,kind:"signature",...sig.zendSignaturePins[suite],inputs:async()=>inputs,configure:(_cwd,root,route)=>inputs.configure(root,route),
 	checkDeclarations:ir=>composer.composerDeclarations(suite,ir),checkModel:(...args)=>sig.zendSignatureModel(suite,...args),retainSecond:true}:
 	{name:"Zend WASM",sources:zendFinSources,trees:zendFinTrees,inputs:zendDirectFinInputs,prepareAuthor:prepareZendFinAuthor};
-await runDirectFinHosts(checkout,dest,{...lane,hosts:zendFinHosts,settings,archives:ps=>zendFinArchives(ps,settings["php-wasm"]),modelPath:"php-wasm/component/model.json",packageSet,tools,run,observed});
+const roots=new Set();
+await runDirectFinHosts(checkout,dest,{...lane,product,...repair?{sources:repairedZendSignatureSources(inputs.sources,lane.sources),captureBuild:observeZendSignatureBuild(suite,roots)}:{},hosts:zendFinHosts,settings,archives:ps=>zendFinArchives(ps,settings["php-wasm"]),modelPath:"php-wasm/component/model.json",packageSet,tools,run,observed});
+if(repair&&dest!=="--preflight")assert.equal(roots.size,8);

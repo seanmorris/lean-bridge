@@ -7,12 +7,12 @@ permissions:
 
 jobs:
   php-wasm:
-    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets-variants/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-refined-callbacks/{0}', github.sha)) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-repaired-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-packets-variants/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-subtype/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-refined-callbacks/{0}', github.sha)) }}
     name: Install wasm32 PHP signature releases in Node and Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ github.event.ref == format('ci/vo1224-repaired-zend-signatures/{0}', github.sha) && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       LEAN_WASM_RUNTIME_PROFILE: browser
       LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
       LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
@@ -68,7 +68,10 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           bash scripts/bootstrap-toolchains.sh --lean-only
-          if [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-refined-callbacks/$GITHUB_SHA" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "ci/vo1224-repaired-zend-signatures/$GITHUB_SHA" ]]; then
+            node --test --test-concurrency=1 ../verifier/tests/helpers/candidate-zend-signature-checks.mjs
+            for s in defaults dependent specializations; do node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" --preflight "$s" --repair; done
+          elif [[ "$GITHUB_REF_NAME" == "ci/vo1224-zend-refined-callbacks/$GITHUB_SHA" ]]; then
             node ../verifier/scripts/preflight-candidate-zend-refined-callbacks.mjs "$PWD"
             for s in callback-fin callback-subtype; do node ../verifier/scripts/run-candidate-zend-direct-fin.mjs "$PWD" --preflight "$s"; done
             node --test ../verifier/tests/candidate-zend-refined-callbacks.test.mjs
@@ -197,7 +200,7 @@ jobs:
           retention-days: 30
       - name: Run both clean defaults builds in Node and Chromium
         id: defaults
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' && (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha)) }}
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && (github.event.ref == format('ci/vo1224-repaired-zend-signatures/{0}', github.sha) || (github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures-defaults/{0}', github.sha))) }}
         timeout-minutes: 95
         run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh defaults
       - name: Retain defaults ordinary-source releases and both original installations
@@ -220,7 +223,7 @@ jobs:
           retention-days: 30
       - name: Run both clean dependent builds in Node and Chromium
         id: dependent
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) }}
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && (github.event.ref == format('ci/vo1224-repaired-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha)) }}
         timeout-minutes: 95
         run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh dependent
       - name: Retain dependent ordinary-source releases and both original installations
@@ -243,7 +246,7 @@ jobs:
           retention-days: 30
       - name: Run both clean specializations builds in Node and Chromium
         id: specializations
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' && github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha) }}
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && (github.event.ref == format('ci/vo1224-repaired-zend-signatures/{0}', github.sha) || github.event.ref == format('ci/vo1224-zend-signatures/{0}', github.sha)) }}
         timeout-minutes: 95
         run: bash ../verifier/scripts/run-candidate-zend-signature-ci.sh specializations
       - name: Retain specializations ordinary-source releases and both original installations

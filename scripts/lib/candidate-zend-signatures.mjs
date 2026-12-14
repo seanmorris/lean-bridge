@@ -34,10 +34,10 @@ export function wrapSignaturePhp(bytes,mode){
 	return "<?php\ndeclare(strict_types="+Number(mode==="strict")+");\nob_start();\n"+src.slice(head.length)+
 		"\n$output = ob_get_clean();\necho json_encode(['output' => $output, 'word_bits' => PHP_INT_SIZE * 8, 'php' => PHP_VERSION], JSON_THROW_ON_ERROR), \"\\n\";\n";
 }
-export async function zendSignatureInputs(cwd,id){
-	const h=zendSignatureHost,base=await composerInputs(cwd,id),{load,ordinary,review}=base,sources={...base.sources};
+export async function zendSignatureInputs(cwd,id,product=corpusCandidate){
+	const h=zendSignatureHost,base=await composerInputs(cwd,id,product),{load,ordinary,review}=base,sources={...base.sources};
 	const sig=composerSignatures[id],expected=zendSignatureSettings(id)[h];delete sources["verifier:"+id+".php"];
-	const get=async p=>{const b=await readFile(join(cwd,p));assert.deepEqual(b,execFileSync("git",["show",corpusCandidate+":"+p],{cwd}));sources[p]=sha256(b);return b;};
+	const get=async p=>{const b=await readFile(join(cwd,p));assert.deepEqual(b,execFileSync("git",["show",product+":"+p],{cwd}));sources[p]=sha256(b);return b;};
 	const suite=id==="specializations",clientPath="tests/fixtures/"+(suite?"specialization-consumers/php-wasm.php":sig.client);
 	if(suite){
 		const helper=(await get("tests/helpers/signature-specialization-php-wasm.mjs")).toString();

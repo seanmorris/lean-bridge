@@ -12,6 +12,25 @@ import {zendFinTuples,zendFinArchives} from "../../scripts/lib/candidate-zend-di
 import {wrapSignaturePhp,zendSignatureRequest,checkZendSignatureExecutions,zendSignatureInputs,zendSignaturePins,zendSignatureProjection} from "../../scripts/lib/candidate-zend-signatures.mjs";
 import {checkZendSignatureSteps,zendProducerFor} from "../../scripts/lib/candidate-zend-signature-origin.mjs";
 import {checkZendSignatureClient} from "../../scripts/lib/candidate-zend-signature-replay.mjs";
+import {checkZendSignatureCapture,repairedZendSignatureSources,signatureSnapshots,signatureSourceChange} from "../../scripts/lib/repaired-zend-signature-build.mjs";
+import {workshopPackageProduct} from "../../scripts/lib/workshop-package-repair.mjs";
+test("repaired wasm32 signature captures bind independent roots, source, snapshot and all three package roles",()=>{
+	const hash=v=>sha256(canonicalJson(v)),suite="dependent",route="ordinary-source",pass="first",tree=zendSignaturePins[suite].trees[route],config=sha256("{}"),review=null;
+	const profile="php-wasm-copied-v1",component={id:"example"},bindingIrSha256=sha256("binding"),runtimeIdentity=sha256("runtime");
+	const model={component,bindingIrSha256,profile,pointerBits:32,byteOrder:"little",sourceIdentity:{sourceTreeSha256:tree,exportConfigurationSha256:config,exportConfigurationSource:"{}"}};
+	const packs=["api","component","runtime"].map(role=>({role,name:"example-"+role,ecosystem:role==="api"?"composer":"npm",version:"1.0.0",artifacts:[{path:"packages/php-wasm/archives/"+role,bytes:3,sha256:sha256(role)}]}));
+	const receipt={source:{treeSha256:tree},profiles:[{id:profile,bindingIrSha256,runtimeIdentity}],packages:packs};
+	const manifest={schemaVersion:1,component,profile,bindingIrSha256,runtimeIdentity,source:{treeSha256:tree,lakeSnapshotSha256:signatureSnapshots[suite][route],toolchain:"leanprover/lean4:v4.32.2"},configurationSha256:config,packageSet:"packages/php-wasm/php-wasm-package-set.json",packages:packs.map(({artifacts:[a],...p})=>({...p,...a,archive:p.role}))};
+	const c={product:workshopPackageProduct,route,pass,cache:{policy:"off",directory:null},targets:["php-wasm"],author:sha256("author"),output:sha256("output"),config,review,model:hash(model),receipt:hash(receipt),manifest};
+	const args={suite,route,pass,tree,config,review,model,receipt,roots:new Set()};
+	checkZendSignatureCapture(c,args);assert.throws(()=>checkZendSignatureCapture(c,args),/reused/u);
+	for(const change of [x=>x.manifest.packages.shift(),x=>x.manifest.packages[0].sha256=sha256("wrong"),x=>x.manifest.configurationSha256=sha256("wrong"),x=>x.manifest.source.lakeSnapshotSha256=signatureSnapshots[suite]["reviewed-ir"],x=>x.review=sha256("wrong"),x=>x.output=x.author,x=>x.cache.policy="on"]){
+		const wrong=structuredClone(c);change(wrong);assert.throws(()=>checkZendSignatureCapture(wrong,{...args,roots:new Set()}));
+	}
+	const [file,old,current]=signatureSourceChange,earlier=hash({[file]:old,client:"unchanged"});
+	assert.equal(repairedZendSignatureSources({[file]:current,client:"unchanged"},earlier),hash({[file]:current,client:"unchanged"}));
+	assert.throws(()=>repairedZendSignatureSources({[file]:current,client:"different"},earlier));
+});
 test("scoped and unscoped components keep the packager's canonical dependency order",()=>{
 	const runtime={ecosystem:"npm",name:"@lean-bridge/php-wasm-copied-runtime",version:"1.0.0"};
 	for(const [name,runtimeFirst] of [["@example/optionalparameters-php-wasm",false],["dependentfin-wasm",true]]){
