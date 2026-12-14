@@ -2077,7 +2077,7 @@ The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/4
 
 The release ledger admits six resource-field cases: `Claim.holder` on Python, Ruby and Rust, through ordinary-source and reviewed-IR authors. Full and result-only APIs, both Python floors, clean builds and relocations are required evidence, not extra matrix cases. Grant's subtype fields were already covered and receive no additional credit here.
 
-## Ruby synchronous iterators — qualification in progress
+## Ruby synchronous iterators
 
 Ruby's remaining two cases are synchronous iterator signatures, not asynchronous streams. The original Dials package exposes `BaseIO`, `EIO` and `IO` pull protocols. Its unchanged callers check normal and early iteration, empty and exhausted cursors, factory and step errors, unit-valued pulls, recovery, wrong-thread use, GC cleanup and process-shutdown cleanup.
 
@@ -2090,3 +2090,9 @@ node /path/to/verifier/scripts/run-repaired-ruby-dials.mjs "$PRODUCT" --prefligh
 ```
 
 Run from the immutable product checkout. Matrix credit still requires authenticated repaired uploads and the independent installed positive, negative, boundary, lifecycle and relocation checks.
+
+The [repaired hosted builds](https://github.com/seanmorris/lean-bridge/actions/runs/49228886685/job/151447854194) passed all four compiler invocations. Each used the actual source snapshot and independent review with caches disabled; eight distinct source/output roots produced matching package bytes. The [fresh stock controls](ruby-dials-control.json) and [repaired installs](ruby-dials-installs.json) each resolve both exact `dials` gems by name with stock RubyGems, then run the unchanged original and boundary callers before and after moving the deployment. Every installed payload file is checked, and loader traces confirm that both callers use all three shipped native providers. The Lean compiler and author checkout are absent from the offline, unprivileged consumer.
+
+The raw repaired acceptance SHA-256 is `3ec73aacd8e5f65d10474887584a203bab7040346b503ba90c0645d7dd565912`. The ledger admits only `ruby/iterator/ordinary-source/signature` and `ruby/iterator/reviewed-ir/signature`. The three effect protocols, two builds, two callers and two placements are required checks, not additional matrix cases.
+
+To reproduce, authenticate and stage each original route with `node scripts/stage-ruby-dials-original.mjs "$EARLIER_PRODUCT" <route> "$scratch/<route>-control"`, running from the original checkout. Stage the repaired routes from the immutable repaired checkout with `node scripts/stage-ruby-dials-repaired.mjs "$PRODUCT" <route> "$scratch/<route>-repair"`. Select the Ruby 3.3.12 interpreter and its Gem executable through `LEAN_BRIDGE_RUBY` and `LEAN_BRIDGE_GEM`. For each staged directory, run `node scripts/reinstall-ruby-dials.mjs <stage> <new-output.json>`. Name the control outputs `$scratch/stock-<route>.json` and repaired outputs `$scratch/stock-<route>-repair.json`; collect them with `node scripts/collect-ruby-dials-control.mjs` and `node scripts/collect-ruby-dials-installs.mjs`, each taking the scratch root and a new receipt path. The replay needs the pinned local image and does not rebuild Lean.
