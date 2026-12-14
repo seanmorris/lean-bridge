@@ -12,7 +12,7 @@ import {recursiveJvmRuntimeImage,runRelocatedJvm} from "./repaired-jvm-recursive
 export function compileOwnedMavenClient(input,profile,code,full,checks){
 	return compileResolvedMavenClient(input,profile,code,"owned-checked-record-"+(full?"":"result-only-")+profile+":"+checks+"\n",true);
 }
-export async function compileResolvedMavenClient({resolution,deploy,tools},profile,code,expected,explicitClose=false){
+export async function compileResolvedMavenClient({resolution,deploy,tools},profile,code,expected,explicitClose=false,originalSubtypeVarargs=false){
 	assert.ok(["java","kotlin"].includes(profile));assert.ok(expected.endsWith("\n"));
 	const scratch=await mkdtemp(join(tmpdir(),"lb-stock-owned-jvm-")),java=profile==="java";
 	try{
@@ -24,7 +24,9 @@ export async function compileResolvedMavenClient({resolution,deploy,tools},profi
 		assert.equal((await jvmRun(tools.javac,["-version"],src,clean)).stdout.trim(),"javac 22.0.2");
 		// The full caller explicitly closes a try-with-resources handle twice to verify idempotence.
 		// Keep all other lint categories fatal without rewriting that original ownership test.
-		if(java)await jvmRun(tools.javac,["-J-XX:ActiveProcessorCount=1",...javaCompilerOptions,...(explicitClose?["-Xlint:-try"]:[]),"-classpath",cp,"-d",classes,name],src,clean);
+		// Only the two pinned spellings of the original Subtype fixture return their own generic varargs array.
+		if(originalSubtypeVarargs)assert.ok(java&&!explicitClose&&["7bf6e5ff3fa29dd3ba99ab24de8462b64505725714cf1be9eb02e975a4b86139","0142d969b62e390115782edbcb3fcd6a2c081f7537ea56635bf572dbc744f4a8"].includes(sha256(code)));
+		if(java)await jvmRun(tools.javac,["-J-XX:ActiveProcessorCount=1",...javaCompilerOptions,...(explicitClose?["-Xlint:-try"]:[]),...(originalSubtypeVarargs?["-Xlint:-varargs"]:[]),"-classpath",cp,"-d",classes,name],src,clean);
 		else{
 			const home=dirname(dirname(await realpath(process.env.LEAN_BRIDGE_KOTLINC))),launch=["-XX:ActiveProcessorCount=1","-Xmx512m","-classpath",join(home,"lib/*"),"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler","-kotlin-home",home];
 			assert.match((await jvmRun(tools.java,[...launch,"-version"],src,clean)).stderr,/kotlinc-jvm 2\.2\.0 /u);

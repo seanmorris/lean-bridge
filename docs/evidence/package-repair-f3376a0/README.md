@@ -1854,6 +1854,18 @@ The [direct-proof control](npm-direct-proof-install-control.json) and [nested-re
 
 The independent browser driver reads the page, worker and React applications and the Vite build script from the frozen checkout. It checks those bytes against the selected Git revision and checks its Playwright packages against that revision's lockfile. Both initial execution and a requested rerun have up to 60 seconds to complete. A rerun must produce a new result that passes the same assertions; a timeout does not produce a receipt.
 
+## Maven direct Subtype parameters
+
+The [scalar build](https://github.com/seanmorris/lean-bridge/actions/runs/49198402044/job/151349836768) compiled `StructuralSubtypes.scalar` twice per author route. An independent installer resolved each exact JAR and POM by coordinate and compiled four applications per route: the original and boundary callers in Java and Kotlin. Each original reported 4,119 checks, including 1,042 rejections. Each boundary caller passed a 131-bit natural, rejected zero through `checkedPositive`, and recovered on input one. All four ran again after moving the application and its JRE.
+
+To reproduce the [installed receipt](maven-direct-subtype-installs.json), use JDK 22.0.2, Kotlin 2.2.0, Maven 3.8.7 and the pinned 460-file Maven seed. Set `LEAN_BRIDGE_JAVA`, `LEAN_BRIDGE_JAVAC`, `LEAN_BRIDGE_KOTLINC`, `LEAN_BRIDGE_MAVEN` and `LEAN_BRIDGE_PACKET_MAVEN_FEED` to those tools and seed, then run:
+
+```sh
+node scripts/reinstall-jvm-direct-subtype.mjs "$PRODUCT" "$scratch/maven-direct-subtype-installs.json"
+```
+
+The original Java fixture returns its own generic varargs array. Only that original source, identified by digest on either route, disables the `varargs` warning. All other Java warnings remain fatal, including every warning in the independent boundary caller.
+
 ## npm signatures and nullable values
 
 The last direct Subtype argument check uses `StructuralSubtypes.scalar`. Its argument is a Lean positive natural number, not a record containing one. The [corrected structural npm producer](https://github.com/seanmorris/lean-bridge/actions/runs/49024476092/job/150793643841) checks both author routes against the emitted compiler plan and bundle manifest, then exercises the original public applications. The first attempt stopped in the verifier and supplied no evidence. To independently verify the corrected run:

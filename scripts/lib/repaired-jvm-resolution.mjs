@@ -12,7 +12,7 @@ import {installUnitMaven} from "./successor-jvm-unit-install.mjs";
 
 const libraries=Object.keys(callbackJvmLibraries);
 const coordinates=fixture=>{
-	const artifact=["nestedcheckedrecords","owned-checked-records","owned-checked-records-result-only","specialized","directprooferasure","native-fin","dependentfin","optionalparameters","finreplies"].includes(fixture)?fixture:jvmFixtureSpec(fixture)[1],name="org.leanbridge:"+artifact;
+	const artifact=["nestedcheckedrecords","owned-checked-records","owned-checked-records-result-only","specialized","directprooferasure","native-fin","dependentfin","optionalparameters","finreplies","structuralsubtypes"].includes(fixture)?fixture:jvmFixtureSpec(fixture)[1],name="org.leanbridge:"+artifact;
 	return {artifact,name,pom: jvmConsumerPom({name,version: "1.0.0"}),member: "org/leanbridge/"+artifact+"/1.0.0/"+artifact+"-1.0.0.jar"};
 };
 /**
