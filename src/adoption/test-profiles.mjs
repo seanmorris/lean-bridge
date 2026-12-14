@@ -1093,6 +1093,7 @@ const profileManifest = Object.freeze({
 		, "repaired-station-builds"
 		, "repaired-portable-owner-builds"
 		, "stock-portable-owner"
+		, "portable-owner-controls"
 		, "installed-station-fields"
 		, "installed-php-dials"
 		, "repaired-composer-signature-builds"

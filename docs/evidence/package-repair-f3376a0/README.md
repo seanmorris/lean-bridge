@@ -2066,3 +2066,7 @@ node /path/to/verifier/scripts/reinstall-portable-owner-host.mjs "$scratch/contr
 ```
 
 The replay transfers only the selected release, original caller, verification code, stock language tools and closed dependencies to an offline guest. It resolves the component by public name and runs the same program before and after moving the installation. Rust may compile its normal downstream application; neither the Lean source nor the Lean compiler enters the guest. Historical controls and a green producer alone add no repaired-release cases. The six resource-field cases remain pending until the repaired uploads pass independent replay.
+
+The [independent historical controls](portable-owner-controls.json) pass all four API modes on both Python floors, Ruby and Rust: 16 fresh installations, each exercised before and after relocation. They preserve the original caller bytes, public-name package selections, Python's conditional support-wheel resolution and Cargo's closed registry. They test the replay harness, not the repaired product. Collect them with `node scripts/collect-portable-owner-controls.mjs "$scratch" "$scratch/controls.json"` after staging and replaying every route and host.
+
+Once the repaired producer is successful, `scripts/stage-portable-owner-repaired.mjs` authenticates its original uploads, checks all eight compiler captures and the closed package namespace, and prepares one route for the same offline replay. A running or failed producer cannot satisfy that gate.
