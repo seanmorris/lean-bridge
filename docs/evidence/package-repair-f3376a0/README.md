@@ -59,6 +59,10 @@ To reproduce, select the JDK 22.0.2 executables (`LEAN_BRIDGE_JAVA`, `LEAN_BRIDG
 node scripts/replay-candidate-jvm-host-fields.mjs /path/to/new-receipt.json --repair
 ```
 
+### Reproduce the Java and Kotlin recursive field checks
+
+The [four cold builds](https://github.com/seanmorris/lean-bridge/actions/runs/49197146192) compiled the Maven package exposing `Recursive.Envelope.tree`. The [independent receiver](https://github.com/seanmorris/lean-bridge/actions/runs/49198158121) installed the two distinct packages by coordinate. Its Java and Kotlin programs verified independent tree copies at depths 0 and 12, rejected a cycle, and recovered on the next call. Each compiler rejected a string in place of a tree. Moving the application and its `java.base` runtime preserved the observations. To authenticate and collect the [receipt](maven-recursive-field-installs.json) again, run `node scripts/collect-repaired-jvm-recursive-field.mjs /path/to/new-receipt.json`.
+
 ### Reproduce the Java and Kotlin Subtype field checks
 
 The [field receipt](maven-subtype-fields.json) uses the two full `NestedCheckedRecords` Maven packages from the [original builds](https://github.com/seanmorris/lean-bridge/actions/runs/49090057693). Java and Kotlin passed a 131-bit word to `Api.first`, checked that a zero word was rejected specifically by `mkWord`, then distinguished the enclosing `mkPacket` rejection and called the API again. Both programs ran from fresh Maven installs and again after relocation. This covers the field, not a direct Subtype parameter.
