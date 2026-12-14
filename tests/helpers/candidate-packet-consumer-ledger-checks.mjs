@@ -6,8 +6,19 @@ import {addNugetPacketFields,nugetPacketKeys} from "../../scripts/lib/candidate-
 import {addPortablePacketFields,portablePacketKeys,addPortableRecursiveFields,portableRecursiveFieldKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkStockClrInstall,clrPacketControls,repairedClrPacketCases,installedStockClrPacketPositions} from "../../scripts/lib/stock-clr-packet-installs.mjs";
+import {installedRepairedClrIterators,repairedClrIteratorKeys} from "../../scripts/lib/repaired-clr-iterator-installs.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
 const packetReceipt=(suite,kind)=>JSON.parse(readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-packets-"+suite+"-"+kind+".json",import.meta.url)));
+test("two repaired iterator signatures require the second runner, both cold roots and both C# moves",()=>{
+	const control=read("clr-immediate"),old=JSON.parse(control),raw=readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-iterator-installs.json",import.meta.url));
+	const ids=installedRepairedClrIterators(control,raw,new Set());assert.deepEqual(ids,["ordinary-source","reviewed-ir"].map(r=>"dotnet/iterator/"+r+"/signature"));
+	assert.throws(()=>installedRepairedClrIterators(control,raw,new Set(ids)),/already counted/u);
+	for(const edit of [r=>{r.replay.run=r.result.hosted.run;},r=>{delete r.result.reinstalled["reviewed-ir"];},
+		r=>{const ts=r.result.routes["ordinary-source"].trials;ts[1].compiler.author=ts[0].compiler.author;},
+		r=>{r.result.routes["ordinary-source"].trials[0].semantic.install.relocated.boundary={};}]){
+		const copy=JSON.parse(raw);edit(copy);copy.replay.receipt=sha256(canonicalJson(copy.result));assert.throws(()=>repairedClrIteratorKeys(old,copy,new Set()));
+	}
+});
 test("repaired packet ledger requires both pinned controls and both pinned installs; credit is atomic",async()=>{
 	const bytes=name=>readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
 	const expected=["alias","list","variant"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"dotnet/"+s+"/"+r+"/field")).sort();
