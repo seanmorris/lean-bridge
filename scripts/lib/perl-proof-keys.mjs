@@ -12,6 +12,10 @@ import {checkCpanResolution} from "./successor-perl-corpus.mjs";
 import {cpanResolverToolPins,perlOwnerAppImage} from "./repaired-perl-owned-installs.mjs";
 const hash=v=>sha256(canonicalJson(v)),hex=h=>assert.match(h,/^[a-f0-9]{64}$/u);
 const scope="independent-installed-four-abi-perl-proof",verifier="4d5c84abfd7b29b01684b37a9cb5c13507976fae",controlVerifier="de600cdf37f34fe527fb2f5eeccf2cea2fcf6e71";
+export const perlProofUploads={
+	"ordinary-source":{id:16718855471,bytes:51615595,digest:"sha256:a4770a4e8e8ea00c831ea32c205a16af66dd9292e2108885c04ba3f6d97f14eb"},
+	"reviewed-ir":{id:16718840594,bytes:51633938,digest:"sha256:963fcf3edb7df925c2061ab2e21688453e39573edbc401322a60abff06d531a6"}
+};
 /** Recheck archive/model identity and every installed ABI, forced mode, resolver result and relocated observation. */
 function checkInstalledProof(row,sources,route)
 {
@@ -51,11 +55,11 @@ export function checkPerlProofControl(r)
 	for(const route of repairedPerlProofRoutes)checkInstalledProof(r.records[route],r.sources,route);return r;
 }
 /** Combine actual cold compiler captures with both installed distributions before counting mathematical sites. */
-export function perlProofCases(control,r,expectedUploads,occupied)
+export function perlProofCases(control,r,occupied)
 {
 	checkPerlProofControl(control);assert.deepEqual([r.schemaVersion,r.scope,r.product,r.verifier],[1,scope,product,verifier]);assert.equal(hash(r.sources),repairedPerlProofPins.sources);
 	assert.equal(r.provenance.kind,"authenticated-repaired-producer");assert.deepEqual(r.provenance.hosted,{run:49214080398,job:151400316632,attempt:1});hex(r.provenance.log);
-	assert.deepEqual(r.provenance.uploads,expectedUploads);assert.equal(new Set(Object.values(expectedUploads).map(x=>x.id)).size,2);assert.deepEqual(Object.keys(r.records).sort(),repairedPerlProofRoutes);
+	assert.deepEqual(r.provenance.uploads,perlProofUploads);assert.equal(new Set(Object.values(r.provenance.uploads).map(x=>x.id)).size,2);assert.deepEqual(Object.keys(r.records).sort(),repairedPerlProofRoutes);
 	const roots=new Set(),groups={},ids=[];
 	for(const route of repairedPerlProofRoutes){
 		const row=r.records[route],{group,trials,opened,stock,...data}=row;assert.deepEqual([group.product,group.verifier,group.route,group.sources],[product,verifier,route,r.sources]);checkPerlProofTools(group.tools);
@@ -67,4 +71,12 @@ export function perlProofCases(control,r,expectedUploads,occupied)
 		for(const site of ["parameter","signature"]){const id=["perl","proof",route,site].join("/");assert.ok(!occupied.has(id),"already counted: "+id);ids.push(id);}
 	}
 	assert.equal(roots.size,8);assert.equal(hash(groups),r.provenance.comparison);return ids;
+}
+/** Count only the exact separately executed control and repaired receipts in the full release ledger. */
+export function installedPerlProofCases(control,raw,occupied)
+{
+	assert.equal(sha256(control),"65d0165b88afde9c6befab2860ee28118eec7fa19f50afb1fd1ddb50a794f4d0");
+	assert.equal(sha256(raw),"a56081295835194ca1737c90113fdd4ee8bfe431755d756dbee91310b3840083");
+	const c=JSON.parse(control),r=JSON.parse(raw);assert.equal(control.toString(),canonicalJson(c));assert.equal(raw.toString(),canonicalJson(r));
+	return perlProofCases(c,r,occupied);
 }

@@ -7,7 +7,7 @@ import {hashBindingIr} from "../src/binding-ir/canonical.mjs";
 import {directProofErasureReview,directProofErasureProofs,directProofErasureTargets} from "./helpers/direct-proof-erasure-fixture.mjs";
 import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-proof.mjs";
 import {checkRepairedPerlProofCapture} from "../scripts/lib/repaired-perl-proof-capture.mjs";
-import {repairedPerlProofPins,repairedPerlProofRoutes,checkPerlProofClient,repairedPerlProofBoundaryOutput,perlProofBuildOptions} from "../scripts/lib/repaired-perl-proof-inputs.mjs";
+import {repairedPerlProofPins,repairedPerlProofRoutes,checkPerlProofClient,repairedPerlProofBoundaryOutput,perlProofBuildOptions,checkPerlProofTools} from "../scripts/lib/repaired-perl-proof-inputs.mjs";
 import {workshopPackageProduct as product} from "../scripts/lib/workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v));
 /** Produce plainly synthetic, self-consistent verifier input. */
@@ -58,5 +58,12 @@ test("the compiler receives the exact captured Lake snapshot; missing or stale c
 		assert.deepEqual(o,{projectRoot:p.projectRoot,outputRoot:"/synthetic-proof-output",targets:["cpan"],environment,lakeSnapshot,cache:{policy:"off",directory:null}});
 		assert.throws(()=>perlProofBuildOptions({projectRoot:p.projectRoot},route,"/synthetic-proof-output",environment));
 		assert.throws(()=>perlProofBuildOptions({...p,lakeSnapshot:{sha256:"0".repeat(64)}},route,"/synthetic-proof-output",environment));
+	}
+});
+test("producer tool evidence requires actual version/threading identities and four different executables",()=>{
+	const tools=Object.fromEntries(perlProofConfigs.map(configuration=>[configuration,{configuration,executableSha256:sha256(configuration),identity:{version:configuration.split("-")[0],archname:"x86_64-linux",ivsize:"8",ptrsize:"8",useithreads:configuration.endsWith("-threaded")?"define":null,usemultiplicity:configuration.endsWith("-threaded")?"define":null}}]));
+	checkPerlProofTools(tools);
+	for(const edit of [v=>{delete v["5.38.2-threaded"];},v=>{v["5.36.3-threaded"].identity.useithreads=null;},v=>{v["5.38.2-unthreaded"].identity.version="5.36.3";},v=>{v["5.38.2-threaded"].executableSha256=v["5.36.3-threaded"].executableSha256;}]){
+		const copy=structuredClone(tools);edit(copy);assert.throws(()=>checkPerlProofTools(copy));
 	}
 });

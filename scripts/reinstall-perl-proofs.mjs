@@ -18,6 +18,7 @@ import {cpanConsumerModules} from "./lib/repaired-perl-tariff-container.mjs";
 import {openProofChecker,verifyProofRoute} from "./lib/candidate-proof-checker.mjs";
 import {directProofErasureHostedLanes} from "../tests/helpers/direct-proof-erasure-hosted-archive.mjs";
 import {checkDirectProofErasureNativeComponentRecords} from "../tests/helpers/direct-proof-erasure-packages.mjs";
+import {checkPerlProofControl,perlProofCases} from "./lib/perl-proof-keys.mjs";
 const [mode,checkout,binPath,out,...args]=process.argv.slice(2),repair=mode==="--repair";assert.ok((repair||mode==="--control")&&out);assert.equal(args.length,repair?2:1);
 const product=repair?workshopPackageProduct:corpusCandidate,cwd=await realpath(checkout),bins=await realpath(binPath),repo=fileURLToPath(new URL("../",import.meta.url)),verifier=repair?"4d5c84abfd7b29b01684b37a9cb5c13507976fae":"de600cdf37f34fe527fb2f5eeccf2cea2fcf6e71";
 const hash=v=>sha256(canonicalJson(v)),read=async p=>JSON.parse(await readFile(p)),inputs=await repairedPerlProofInputs(cwd,product),roots=new Set(),records={},groups={};
@@ -69,6 +70,8 @@ try{
 		}
 		assert.equal(roots.size,8);assert.equal(hash(groups),origin.comparison);
 	}
-	const result={schemaVersion:1,scope:"independent-installed-four-abi-perl-proof",product,verifier,sources:inputs.sources,provenance,records},raw=canonicalJson(result);
+	const result={schemaVersion:1,scope:"independent-installed-four-abi-perl-proof",product,verifier,sources:inputs.sources,provenance,records};
+	if(repair)perlProofCases(await read(new URL("../docs/evidence/package-repair-f3376a0/perl-proof-control.json",import.meta.url)),result,new Set());else checkPerlProofControl(result);
+	const raw=canonicalJson(result);
 	await writeFile(out,raw,{flag:"wx"});console.log("Verified "+(repair?"repaired":"control")+" independent CPAN proof installations "+sha256(raw));
 }finally{await rm(scratch,{recursive:true});}
