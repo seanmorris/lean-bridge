@@ -15,7 +15,7 @@ import {
 import {assertTrialNames,readTrialJson} from "./lib/candidate-trial-handoff.mjs";
 import {fetchCandidateTrialOrigin} from "./lib/candidate-trial-origin.mjs";
 import {checkColdPacketPass} from "./lib/repaired-clr-packet-builds.mjs";
-import {checkStockClrInstall,clrPacketControls,clrPacketRuntimeImage} from "./lib/stock-clr-packet-installs.mjs";
+import {checkStockClrInstall,clrPacketControls,clrPacketRuntimeImage,clrRepairOrigin,repairedClrPacketCases} from "./lib/stock-clr-packet-installs.mjs";
 import {runNamedNullNuget} from "./lib/successor-managed-null-nuget.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
@@ -24,8 +24,8 @@ assert.ok(["--control","--repair"].includes(mode)&&out&&suites.includes(suite)&&
 	"Use --control|--repair PRODUCT_CHECKOUT aliases|variants NEW_RECEIPT.json");
 await assert.rejects(access(out),{code: "ENOENT"});
 const repair=mode==="--repair",product=repair?workshopPackageProduct:corpusCandidate;
-const verifier=repair?"6c1f44f1d2193d1daf921fc03d1bbf9f39962ed2":clrPacketVerifier;
-const ids=repair?{run: 49191480131,job: 151327468074}:clrPacketIds;
+const verifier=repair?clrRepairOrigin.verifier:clrPacketVerifier;
+const ids=repair?{run: clrRepairOrigin.run,job: clrRepairOrigin.job}:clrPacketIds;
 const spec=repair?{
 	verifier,workflow: "repaired-clr-packets.yml"
 	, tag: "ci/vo1224-repaired-clr-packets/"
@@ -48,11 +48,12 @@ const sources=await clrPacketOriginals(cwd,suite,product);
 const caller=await readFile(join(cwd,"tests/fixtures",suite==="aliases"?"alias-consumers":"variant-consumers","dotnet.cs"),"utf8");
 const command=await realpath(process.env.LEAN_BRIDGE_DOTNET);
 const runtimeImage=clrPacketRuntimeImage;
+let previous;
 if(repair)
 {
 	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/nuget-packets-"+suite+"-control.json",import.meta.url));
 	assert.equal(sha256(raw),clrPacketControls[suite]);
-	const previous=JSON.parse(raw);
+	previous=JSON.parse(raw);
 	assert.deepEqual([previous.mode,previous.product,previous.suite,previous.rows],["--control",corpusCandidate,suite,prior.rows]);
 	for(const row of previous.rows)checkStockClrInstall(suite,row,previous.stock[row.path]);
 }
@@ -105,5 +106,6 @@ await withBoundedCandidateArchive(upload,null,spec.uploads[key][1],async root=>{
 		, upload: {id: upload.id,bytes: upload.size_in_bytes,digest: upload.digest}
 		, comparison: origin.comparison[suite],rows,originals,captures,stock
 	};
+	if(repair)repairedClrPacketCases(previous,record,new Set());
 	await writeFile(out,canonicalJson(record),{flag: "wx"});
 });

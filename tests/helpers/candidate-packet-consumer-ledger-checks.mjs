@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 import {addNugetPacketFields,nugetPacketKeys} from "../../scripts/lib/candidate-nuget-packet-cells.mjs";
 import {addPortablePacketFields,portablePacketKeys,addPortableRecursiveFields,portableRecursiveFieldKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {checkStockClrInstall,clrPacketControls} from "../../scripts/lib/stock-clr-packet-installs.mjs";
+import {checkStockClrInstall,clrPacketControls,repairedClrPacketCases} from "../../scripts/lib/stock-clr-packet-installs.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
 for(const [suite,digest] of Object.entries(clrPacketControls))
 	test(suite+" stock NuGet control binds resolver, package, caller and both runtime launches",()=>{
@@ -14,6 +14,7 @@ for(const [suite,digest] of Object.entries(clrPacketControls))
 		const r=JSON.parse(raw),prior=JSON.parse(read("nuget-packet-fields"));
 		assert.equal(r.mode,"--control");assert.equal(r.product,prior.candidate);
 		assert.deepEqual(r.rows,prior.suites[suite].rows);
+		assert.throws(()=>repairedClrPacketCases(r,r,new Set()));
 		for(const row of r.rows)
 		{
 			const stock=r.stock[row.path];checkStockClrInstall(suite,row,stock);
