@@ -18,6 +18,7 @@ const archivedOnly=["ReviewedCallbacks","CallbackSubtypes","Workshop","Peer","Ga
  */
 export function checkPerlEvidenceModule(name,{archive=false}={})
 {
+	assert.equal(typeof archive,"boolean","Select archived evidence modules explicitly");
 	const names=archive?[...installerModules,...archivedOnly]:installerModules;
 	assert.ok(names.some(n=>name==="LeanBridge::"+n),"Unexpected CPAN evidence module: "+name);
 }
@@ -68,7 +69,7 @@ export async function runProofPerlInstall(input)
 export async function runVerifiedPerlInstall(input,componentModule,execute)
 {
 	const {load,configuration,command,mode,handoff,packages,caller,output}=input;
-	checkPerlEvidenceModule(componentModule);
+	checkPerlEvidenceModule(componentModule,{archive: input.archiveReplay===undefined?false:input.archiveReplay});
 	assert.ok(perlProofConfigs.includes(configuration) && perlProofModes.includes(mode));
 	const {installCpanArchive}=await load("src/release/cpan-install.mjs");
 	const {readVerifiedCpanPackage}=await load("src/release/cpan-package.mjs");
