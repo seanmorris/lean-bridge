@@ -7,6 +7,7 @@ jobs:
     if: >-
       github.event.ref_type == 'tag' && (
       github.event.ref == format('ci/vo1224-repaired-packet-aliases/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-repaired-packet-recursive/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-repaired-packet-variants/{0}', github.sha))
     name: Build and install exact portable packet members
     runs-on: ubuntu-24.04
@@ -17,7 +18,7 @@ jobs:
         shell: bash
     env:
       CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
-      SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-packet-aliases/') && 'aliases' || 'variants' }}
+      SUITE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-packet-recursive/') && 'recursive' || startsWith(github.event.ref, 'ci/vo1224-repaired-packet-aliases/') && 'aliases' || 'variants' }}
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
       LEAN_NUM_THREADS: '1'
       CARGO_BUILD_JOBS: '1'

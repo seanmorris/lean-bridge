@@ -11,10 +11,10 @@ import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.
 import {workshopPackageProduct as product} from "./lib/workshop-package-repair.mjs";
 import {fetchCandidateTrialOrigin} from "./lib/candidate-trial-origin.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
-import {portablePacketInputs,portablePacketRoutes as routes} from "./lib/candidate-portable-packet-inputs.mjs";
+import {portablePacketInputs,portablePacketPins,portablePacketRoutes as routes} from "./lib/candidate-portable-packet-inputs.mjs";
 import {packetArtifacts,packetControl} from "./lib/candidate-portable-packet-replay.mjs";
 import {nativeArtifactPaths} from "../src/build/native-artifacts.mjs";
-const [checkout,suite,verifier,run,job,destination,...rest]=process.argv.slice(2);assert.ok(destination&&!rest.length&&["aliases","variants"].includes(suite));
+const [checkout,suite,verifier,run,job,destination,...rest]=process.argv.slice(2);assert.ok(destination&&!rest.length&&Object.hasOwn(portablePacketPins,suite));
 assert.match(verifier,/^[a-f0-9]{40}$/u);const ids={run:Number(run),job:Number(job)},hash=v=>sha256(canonicalJson(v));
 const spec={verifier,workflow:"repaired-portable-packets.yml",tag:"ci/vo1224-repaired-packet-"+suite+"/",title:"Build and install exact portable packet members",groups:routes,
 	steps:["Check out the verifier","Check out the immutable candidate","Check the exact inputs and install pinned Lean and Rust","Select pinned downstream tools","Prepare the locked Python support wheel",

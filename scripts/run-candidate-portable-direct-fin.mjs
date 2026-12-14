@@ -9,6 +9,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {portableSignatureHistory,checkPortableSignatureInputs,checkPortableSignatureBuild} from "./lib/repaired-portable-signature-builds.mjs";
+import {checkRecursivePacketCapture} from "./lib/repaired-recursive-packet-build.mjs";
 import {checkPortableResolver} from "./lib/successor-portable-checked-resolution.mjs";
 import {checkDirectFinDeclarations,configureDirectFin,directFinContract,directFinRoutes} from "./lib/candidate-direct-fin.mjs";
 import {directPortable,directPortableInputs,portableFinBoundCallers,portableFinOutput,portableFinReview,portableFinTrees} from "./lib/candidate-direct-fin-portable.mjs";
@@ -64,7 +65,7 @@ for(const route of directFinRoutes)
 			const cfg=await configure(projectRoot,route);
 			const options={projectRoot,outputRoot,targets,environment:env,cache:{policy:"off",directory:null}};
 			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
-			if(repair&&packet){
+			if(repair&&packet&&packet!=="recursive"){
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(projectRoot),await realpath(outputRoot),targets]);
 				compilations.push({pass,project:sha256(built.project),output:sha256(built.output),binding:built.bindingIrSha256,archives:built.packages.map(p=>p.sha256).sort()});
 			}
@@ -96,6 +97,12 @@ for(const route of directFinRoutes)
 				, archives: Object.fromEntries(receipt.packages.map(p=>{assert.equal(p.artifacts.length,1);assert.equal(p.role,"component");return [p.target,p.artifacts[0]];}))
 				, vendor: record
 			};
+			if(repair&&packet==="recursive"){
+				assert.deepEqual([built.project,built.output,built.targets],[await realpath(projectRoot),await realpath(outputRoot),targets]);
+				assert.deepEqual(built.packages.map(p=>p.sha256).sort(),Object.values(release.archives).map(a=>a.sha256).sort());
+				const capture={product,route,pass,project:sha256(built.project),output:sha256(built.output),cache:options.cache,targets:built.targets,config:hash(cfg),review:reviewed?hash(review):null,tree:release.sourceTree,binding:built.bindingIrSha256,model:release.model,receipt:release.receipt,archives:release.archives};
+				checkRecursivePacketCapture(capture,{route,pass,config:cfg,review,release,roots});compilations.push(capture);
+			}
 			if(signature){
 				const original=history.records[route][pass].trial;
 				assert.deepEqual(release,original.release,"package set or model changed on "+route+"/"+pass);
@@ -149,5 +156,5 @@ for(const route of directFinRoutes)
 	assert.equal(trials[0].semantic,trials[1].semantic);assert.notEqual(trials[0].original,trials[1].original);
 	const group={route,candidate: product,verifier,sources,bounds: lane.bounds,tools,trials,...repair&&(packet||signature)?{compilations}:{}};await save(join(folder,"group.json"),group);groups[route]=hash(group);
 }
-if(signature)assert.equal(roots.size,8);
+if(signature||repair&&packet==="recursive")assert.equal(roots.size,8);
 assert.notEqual(...Object.values(groups));console.log("Verified "+lane.label+" "+kind+" routes: "+hash(groups));

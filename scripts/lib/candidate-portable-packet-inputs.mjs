@@ -51,7 +51,7 @@ async function flatPacketAuthor(cwd,suite,load,frozen,git,targets,product){
 
 export async function portablePacketInputs(cwd,suite,product=corpusCandidate){
 	assert.ok(Object.hasOwn(portablePacketPins,suite));
-	assert.ok(product===corpusCandidate||product===workshopPackageProduct&&["aliases","variants"].includes(suite));
+	assert.ok(product===corpusCandidate||product===workshopPackageProduct);
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)).href),sources={};
 	assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);

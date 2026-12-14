@@ -1854,6 +1854,20 @@ The [direct-proof control](npm-direct-proof-install-control.json) and [nested-re
 
 The independent browser driver reads the page, worker and React applications and the Vite build script from the frozen checkout. It checks those bytes against the selected Git revision and checks its Playwright packages against that revision's lockfile. Both initial execution and a requested rerun have up to 60 seconds to complete. A rerun must produce a new result that passes the same assertions; a timeout does not produce a receipt.
 
+## Portable recursive record fields
+
+The `recursive` suite in `repaired-portable-packets.yml` checks `Recursive.Envelope.tree` through the public `envelope` operation, separately from direct tree parameters and results. It builds both author routes twice, with compiler caching disabled, and installs the wheel by name on Python 3.11 and 3.12, the gem through RubyGems, and the crate through Cargo. Both valid and boundary programs run again after relocation. The Rust check must reject the two specific ill-typed `tree` assignments, not merely fail to compile.
+
+The recursive compiler capture records the actual project and output paths, target list, configuration, review, source tree, binding model, receipt and archives. All eight path identities must be distinct. Before uploading, the checker reopens both complete handoffs and verifies the captures against the receipts and installed observations. Historical alias and variant receipts retain their original format.
+
+To check the author inputs without compiling, run the verifier from the immutable repaired checkout:
+
+```sh
+node "$VERIFIER/scripts/run-candidate-portable-direct-fin.mjs" "$PWD" --preflight --packet-recursive --repair
+```
+
+This preflight does not qualify installed cases. Qualification requires a successful scoped producer, authentication of both uploads, and independent named installations of the exact release archives.
+
 ## Maven direct Subtype parameters
 
 The [scalar build](https://github.com/seanmorris/lean-bridge/actions/runs/49198402044/job/151349836768) compiled `StructuralSubtypes.scalar` twice per author route. An independent installer resolved each exact JAR and POM by coordinate and compiled four applications per route: the original and boundary callers in Java and Kotlin. Each original reported 4,119 checks, including 1,042 rejections. Each boundary caller passed a 131-bit natural, rejected zero through `checkedPositive`, and recovered on input one. All four ran again after moving the application and its JRE.
