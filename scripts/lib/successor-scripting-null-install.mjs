@@ -64,7 +64,7 @@ export async function installNamedNullGem(input)
  */
 export async function installNamedReleaseGem(component,input)
 {
-	assert.match(component,/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
+	assert.match(component,/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/u);
 	const file=component+"-"+version+"-x86_64-linux.gem",{archive,archiveSha256,gems,runGem}=input,feed=dirname(archive);
 	assert.equal(basename(archive),file);assert.deepEqual(await readdir(feed),[file]);
 	const args=["install","--norc","--local","--no-document","--install-dir",gems,"--version",version,component];

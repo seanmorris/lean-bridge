@@ -2049,3 +2049,20 @@ node /path/to/verifier/scripts/reinstall-station-fields.mjs --repair "$PRODUCT" 
 ```
 
 The control command optionally accepts a final directory containing the authenticated `php-original.zip` and `ruby-original.zip` uploads. It still checks the original run, job, ordered logs, upload metadata and ZIP digests. Without that argument it downloads the same originals.
+
+## Portable Claim resource fields — qualification in progress
+
+This check concerns `OwnedCheckedRecords.Claim.holder`, a field containing a resource. The callable fields in the separate Tariff package do not qualify it. The [repaired field workflow](../../../.github/workflows/repaired-portable-owned-fields.yml) builds full and result-only APIs on both author routes and executes the original Python, Ruby and Rust programs. One pass uses Python 3.11.18 and the other 3.12.16.
+
+The original project has no Lake lock. This reproduction preserves that compiler path: it checks the actual source/configuration/compiler identities and rejects an invented Lake dependency record. A recording delegate replaces only the test's compiler import, disables caching and captures each real model, native receipt, package manifest and archive identity before the test removes its source and build directory. After checking both builds, it retains one copy of each identical release archive and a closed Cargo dependency feed.
+
+Independent acceptance is a separate step. `scripts/stage-portable-owner-control.mjs` authenticates a historical route, reopens all three packages from both builds and retains its first handoff. Supply `LEAN_BRIDGE_OWNED_FIELD_VENDOR` and `LEAN_BRIDGE_OWNED_FIELD_WHEEL` to include the exact Cargo dependency archive and Python support wheel checked by the historical report. For example:
+
+```sh
+# Run the staging command from the earlier immutable product checkout.
+node /path/to/verifier/scripts/stage-portable-owner-control.mjs "$EARLIER_PRODUCT" ordinary-full "$scratch/control-ordinary-full"
+# Select the dedicated, pinned downstream tools, then replay one host.
+node /path/to/verifier/scripts/reinstall-portable-owner-host.mjs "$scratch/control-ordinary-full" python ordinary-full "$scratch/python-control.json"
+```
+
+The replay transfers only the selected release, original caller, verification code, stock language tools and closed dependencies to an offline guest. It resolves the component by public name and runs the same program before and after moving the installation. Rust may compile its normal downstream application; neither the Lean source nor the Lean compiler enters the guest. Historical controls and a green producer alone add no repaired-release cases. The six resource-field cases remain pending until the repaired uploads pass independent replay.
