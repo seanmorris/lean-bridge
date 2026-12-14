@@ -12,10 +12,12 @@ import { createMetadataRequest, identifyLeanInterface } from "../../src/analyze/
 import { projectNativeMetadata } from "../../src/analyze/native-metadata.mjs";
 import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
+import { sourceAtFinHistoryRevision } from "./source-at-fin-history-milestone.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { ownedDotnetCallbackResultSource, ownedDotnetCallbackResultCombinedSource } from "./owned-dotnet-callback-result-fixture.mjs";
 
 const baselineExtractor = "9d39776bae35a6a4c0074e45dc710e17d4e4d7a74103b2b39ec9dfdd84818764";
+const baselineExtractorRevision = "44c6789c830869b9923245cb38c29d4215da1433";
 
 /**
  * Authenticate the real invocation before rebasing only its extractor identity.
@@ -27,7 +29,9 @@ const baselineExtractor = "9d39776bae35a6a4c0074e45dc710e17d4e4d7a74103b2b39ec9d
 export const callbackCompilerInputAtBaseline = async (input, readSource = readFile) => {
 	const path = "src/analyze/NativeExports.lean", bytes = await readSource(path);
 	assert.equal(sha256(beforeFinRefinementSource(path, bytes, input.sourceIdentity.extractorSha256)), input.sourceIdentity.extractorSha256);
-	assert.equal(sha256(beforeFinRefinementSource(path, bytes, baselineExtractor)), baselineExtractor);
+	const baselineSource = await sourceAtFinHistoryRevision(
+		baselineExtractorRevision, path, baselineExtractor);
+	assert.equal(sha256(baselineSource), baselineExtractor);
 	projectNativeMetadata(input.metadata, input.sourceIdentity, { ownedGraphs: true, copiedGraphs: true });
 	const copy = structuredClone(input), identity = copy.sourceIdentity;
 	const selection = structuredClone(identity.request);
