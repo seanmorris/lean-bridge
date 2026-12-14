@@ -1,0 +1,94 @@
+name: Build exact repaired Station host-object fields
+on: create
+permissions:
+  contents: read
+jobs:
+  station-fields:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-station-fields/{0}', github.sha) }}
+    name: Build both Station field packages twice per author route
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    env:
+      CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LEAN_NUM_THREADS: '2'
+      MAKEFLAGS: -j2
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schemas
+            config
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify immutable Station inputs and prepare pinned Lean
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/run-repaired-station-fields.mjs "$PWD" --preflight
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential clang cmake git libboost-dev libgmp-dev libuv1-dev m4 pkg-config php8.3-cli php8.3-common php8.3-zip php8.3-mbstring ripgrep unzip xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          echo "LEAN_BRIDGE_RUBY=$(command -v ruby)" >> "$GITHUB_ENV"
+      - name: Capture all eight cold Station field builds
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          export LEAN_BRIDGE_PHP=/usr/bin/php8.3
+          node ../verifier/scripts/run-repaired-station-fields.mjs "$PWD" "$GITHUB_WORKSPACE/station-field-builds"
+      - name: Retain php Station archives and both compiler captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: station-field-builds-php-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: station-field-builds/php/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain ruby Station archives and both compiler captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: station-field-builds-ruby-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: station-field-builds/ruby/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

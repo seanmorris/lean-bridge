@@ -1,0 +1,683 @@
+{
+  "aggregatePolicy": {
+    "cycles": "reject",
+    "disposal": "required",
+    "fallback": "none",
+    "ownership": "lease"
+  },
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "workshop@1.0.0",
+    "name": "workshop",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.banner."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.banner",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "banner",
+      "overloadKey": "Station.banner",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "meter",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "caption",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Station.Banner",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.banner",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "baf5d1eb8abbfa6c92d63c7eedfc5082121f0c1e37698501776124f22a2e88ef",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.chooseMeter."
+      },
+      "effects": [
+        "allocates",
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.chooseMeter",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "choose_meter",
+      "overloadKey": "Station.chooseMeter",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "panel",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "bridge:LeanClosure0a983b80b51c49531447",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.chooseMeter",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "baf5d1eb8abbfa6c92d63c7eedfc5082121f0c1e37698501776124f22a2e88ef",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.combined."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.combined",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "combined",
+      "overloadKey": "Station.combined",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "left",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "right",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.combined",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "baf5d1eb8abbfa6c92d63c7eedfc5082121f0c1e37698501776124f22a2e88ef",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.mirror."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.mirror",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "mirror",
+      "overloadKey": "Station.mirror",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "meter",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Station.Panel",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.mirror",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "baf5d1eb8abbfa6c92d63c7eedfc5082121f0c1e37698501776124f22a2e88ef",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.swap."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:PhpHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.swap",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "swap",
+      "overloadKey": "Station.swap",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "panel",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Station.Panel",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.swap",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "baf5d1eb8abbfa6c92d63c7eedfc5082121f0c1e37698501776124f22a2e88ef",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Php.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled host-object API for workshop."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "An exception raised by a bound PHP object and propagated through the original Lean IO error."
+      },
+      "id": "error:PhpHostException",
+      "name": "PhpHostException",
+      "payload": null
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 4,
+  "types": [
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "fails",
+          "nondeterministic"
+        ],
+        "failure": {
+          "errors": [
+            "error:IO.Error"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "value",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "uint32"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A returned Lean function. Closing its creating host binding revokes it."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:LeanClosure0a983b80b51c49531447",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "LeanClosure0a983b80b51c49531447",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Station.chooseMeter",
+        "extensions": {
+          "lean-bridge.dev/closure-owner": "php-host-binding",
+          "lean-bridge.dev/required-capabilities": []
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "An application-owned PHP meter."
+      },
+      "fields": [],
+      "host": {
+        "dynamic": false,
+        "identity": "weak-canonical",
+        "targets": [
+          "php"
+        ]
+      },
+      "id": "host:meter.Box",
+      "kind": "resource",
+      "mutability": "write",
+      "name": "Box",
+      "representation": "identity",
+      "resource": {
+        "cycles": "explicit-cut",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "kindId": "resource:meter.Box"
+      },
+      "source": {
+        "declaration": "LeanBridge.Host.Php.Box",
+        "extensions": {},
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": {
+        "cycles": "reject",
+        "disposal": "required",
+        "fallback": "none",
+        "ownership": "lease"
+      },
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A closable record holding the original host objects."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Banner.leftCaption."
+          },
+          "mutability": "immutable",
+          "name": "left_caption",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Banner.meter."
+          },
+          "mutability": "immutable",
+          "name": "meter",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Banner.rightCaption."
+          },
+          "mutability": "immutable",
+          "name": "right_caption",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Station.Banner",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Banner",
+      "representation": "owned",
+      "resource": null,
+      "source": {
+        "declaration": "Station.Banner",
+        "extensions": {
+          "lean-bridge.dev/record-constructor": "Station.Banner.mk"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": {
+        "cycles": "reject",
+        "disposal": "required",
+        "fallback": "none",
+        "ownership": "lease"
+      },
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A closable record holding the original host objects."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Panel.primaryMeter."
+          },
+          "mutability": "immutable",
+          "name": "primary_meter",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Display caption from the application."
+          },
+          "mutability": "immutable",
+          "name": "caption",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Panel.limit."
+          },
+          "mutability": "immutable",
+          "name": "limit",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Panel.serial."
+          },
+          "mutability": "immutable",
+          "name": "serial",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Panel.backupMeter."
+          },
+          "mutability": "immutable",
+          "name": "backup_meter",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Station.Panel",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Panel",
+      "representation": "owned",
+      "resource": null,
+      "source": {
+        "declaration": "Station.Panel",
+        "extensions": {
+          "lean-bridge.dev/record-constructor": "Station.Panel.mk"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}

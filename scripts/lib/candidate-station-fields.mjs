@@ -26,12 +26,18 @@ export function stationFieldSites(lane,ir){
 	assert.deepEqual([method.parameters.map(p=>p.type),method.parameters[0].ownership,method.result.type,method.result.ownership],[[named],"borrow",named,"lease"]);
 	return {record:record.id,members:members.map(f=>f.name),type:host.id,declaration:method.id,position:"field"};
 }
-export function stationInputs(lane,get){
+export function stationInputs(lane,get,repaired=false){
+	assert.equal(typeof repaired,"boolean");
 	const s=stationLanes[lane],inputs=hostRecordInputs(lane,get),sources={};
 	for(const path of [inputs.test,inputs.clients[s.host].path,"tests/fixtures/"+lane+"-host-record/Workshop.lean","LICENSE",
 		...["lean-toolchain","lakefile.toml","lean-bridge.exports.json","lean-bridge.hosts.json"].map(n=>"tests/fixtures/ruby-host-meter/"+n),
 		...["offline-author-cli","lake-workspace","native-effect-consumers","package-set",...s.helpers].map(n=>"tests/helpers/"+n+".mjs")])sources[path]=sha256(get(path));
 	assert.equal(sources[inputs.test],inputs.testSha);assert.equal(sources[inputs.clients[s.host].path],inputs.clients[s.host].sha256);
-	const result={...inputs,sources};assert.equal(stationHash(result),stationInputPins[lane],lane+" frozen Station input inventory");return result;
+	const result={...inputs,sources};let control=result;
+	if(repaired){
+		const runner="tests/helpers/native-effect-consumers.mjs";assert.equal(sources[runner],"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285");
+		control={...result,sources:{...sources,[runner]:"7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651"}};
+	}
+	assert.equal(stationHash(control),stationInputPins[lane],lane+" frozen Station input inventory");return result;
 }
 export const stationHash=v=>sha256(canonicalJson(v));
