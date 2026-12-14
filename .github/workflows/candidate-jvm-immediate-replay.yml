@@ -5,12 +5,12 @@ permissions:
   contents: read
 jobs:
   replay:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-jvm-immediate-replay/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-jvm-immediate-replay/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-immediate-replay/{0}', github.sha)) }}
     name: Verify original Java and Kotlin synchronous iterator packages and all installed observations
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-immediate-replay/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -49,8 +49,13 @@ jobs:
         working-directory: candidate
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y maven unzip
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y maven unzip
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            "$JAVA_HOME/bin/jlink" -J-XX:ActiveProcessorCount=1 --add-modules java.base --no-header-files --no-man-pages --output "$RUNNER_TEMP/dials-jre"
+            echo "LEAN_BRIDGE_DIALS_JRE=$RUNNER_TEMP/dials-jre" >> "$GITHUB_ENV"
+          fi
           bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin.zip
           unzip -q build/kotlin.zip -d build/kotlin-tools
           {
@@ -87,7 +92,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/receipt"
-          node ../verifier/scripts/replay-candidate-jvm-immediate.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/jvm-immediate.json"
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/replay-candidate-jvm-immediate.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/jvm-immediate.json" "${mode[@]}"
           sha256sum "$RUNNER_TEMP/receipt/jvm-immediate.json"
       - name: Retain only the checked receipt
         uses: actions/upload-artifact@v7
