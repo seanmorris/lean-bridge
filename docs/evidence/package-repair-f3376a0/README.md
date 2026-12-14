@@ -41,6 +41,14 @@ The [repaired alias receipt](nuget-packets-aliases-installs.json) and [repaired 
 
 The [iterator build](https://github.com/seanmorris/lean-bridge/actions/runs/49193651278) compiled both routes twice. A [second runner](https://github.com/seanmorris/lean-bridge/actions/runs/49194213346) restored the exact `Acme.Dials` packages by name, removed the feed, SDK access and application sources, and ran both C# callers before and after moving the deployment. The callers exercised exhaustion, unit-valued pulls, factory and step failures, recovery and close-on-shutdown. The [receipt](nuget-iterator-installs.json) covers two synchronous iterator signatures, not asynchronous streams. To authenticate and collect it again, run `node scripts/collect-repaired-clr-iterator.mjs /path/to/new-receipt.json`.
 
+### Reproduce the Java and Kotlin synchronous iterator installs
+
+The [Maven build](https://github.com/seanmorris/lean-bridge/actions/runs/49195447006) produced a JAR and POM twice for each authoring route. An [independent runner](https://github.com/seanmorris/lean-bridge/actions/runs/49196183862) restored each package by coordinate from an offline Maven repository and ran separate Java and Kotlin callers. Each caller checked iteration, exhaustion, failures and close-on-shutdown before and after moving its deployment, using a JRE containing only `java.base`. The [receipt](maven-iterator-installs.json) verifies four synchronous iterator cases. To authenticate the original runs and collect the receipt again:
+
+```sh
+node scripts/collect-repaired-managed-iterator.mjs /path/to/new-receipt.json --maven
+```
+
 ### Reproduce the C# host-object field installs
 
 The [host-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49194271131) produced `Workshop.Host` twice on each route. Two fresh C# projects restored the exact packages from offline feeds and compiled only the original caller and its negative fixture. The C# compiler rejected a `Pair<object>` where the API required `Pair<Meter>` (CS1503). The valid caller confirmed that the two fields retained the original object identities, including after relocation, while byte arrays were copied. The [receipt](nuget-host-field-installs.json) binds both runs to the assemblies and native libraries in each package. Reproduce it with `node scripts/replay-candidate-clr-host-fields.mjs /path/to/new-receipt.json --repair`, using the same pinned .NET host and isolated runtime image as the NuGet packet replay.

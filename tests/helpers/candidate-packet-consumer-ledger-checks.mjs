@@ -6,7 +6,7 @@ import {addNugetPacketFields,nugetPacketKeys} from "../../scripts/lib/candidate-
 import {addPortablePacketFields,portablePacketKeys,addPortableRecursiveFields,portableRecursiveFieldKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkStockClrInstall,clrPacketControls,repairedClrPacketCases,installedStockClrPacketPositions} from "../../scripts/lib/stock-clr-packet-installs.mjs";
-import {installedRepairedClrIterators,repairedClrIteratorKeys} from "../../scripts/lib/repaired-clr-iterator-installs.mjs";
+import {installedRepairedClrIterators,installedRepairedJvmIterators,repairedManagedIteratorKeys} from "../../scripts/lib/repaired-managed-iterator-installs.mjs";
 import {installedRepairedClrHostFields,repairedClrHostFieldKeys} from "../../scripts/lib/repaired-clr-host-field-keys.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
 const packetReceipt=(suite,kind)=>JSON.parse(readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-packets-"+suite+"-"+kind+".json",import.meta.url)));
@@ -27,7 +27,19 @@ test("two repaired iterator signatures require the second runner, both cold root
 	for(const edit of [r=>{r.replay.run=r.result.hosted.run;},r=>{delete r.result.reinstalled["reviewed-ir"];},
 		r=>{const ts=r.result.routes["ordinary-source"].trials;ts[1].compiler.author=ts[0].compiler.author;},
 		r=>{r.result.routes["ordinary-source"].trials[0].semantic.install.relocated.boundary={};}]){
-		const copy=JSON.parse(raw);edit(copy);copy.replay.receipt=sha256(canonicalJson(copy.result));assert.throws(()=>repairedClrIteratorKeys(old,copy,new Set()));
+		const copy=JSON.parse(raw);edit(copy);copy.replay.receipt=sha256(canonicalJson(copy.result));assert.throws(()=>repairedManagedIteratorKeys(old,copy,new Set(),"nuget"));
+	}
+});
+test("four repaired iterator signatures require two independent stock JVM callers on each authoring route",()=>{
+	const control=read("jvm-immediate"),old=JSON.parse(control),raw=readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/maven-iterator-installs.json",import.meta.url));
+	const ids=installedRepairedJvmIterators(control,raw,new Set());
+	assert.deepEqual(ids,["ordinary-source","reviewed-ir"].flatMap(r=>["java","kotlin"].map(p=>p+"/iterator/"+r+"/signature")));
+	assert.throws(()=>installedRepairedJvmIterators(control,raw,new Set([ids[3]])),/already counted/u);
+	for(const edit of [r=>{delete r.reinstalled["reviewed-ir"].relocated.Kotlin;},r=>{r.routes["ordinary-source"].trials[1].compiler.output=r.routes["reviewed-ir"].trials[0].compiler.output;},
+		r=>{r.routes["ordinary-source"].trials[0].compiler.archives.find(x=>x.path.endsWith(".pom")).sha256="0".repeat(64);},
+		r=>{r.reinstalled["ordinary-source"].runtimeModules.push("jdk.compiler");}]){
+		const copy=JSON.parse(raw);edit(copy.result);copy.replay.receipt=sha256(canonicalJson(copy.result));
+		assert.throws(()=>repairedManagedIteratorKeys(old,copy,new Set(),"maven"));
 	}
 });
 test("repaired packet ledger requires both pinned controls and both pinned installs; credit is atomic",async()=>{
