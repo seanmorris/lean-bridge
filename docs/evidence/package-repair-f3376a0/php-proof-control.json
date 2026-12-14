@@ -1,0 +1,2850 @@
+{
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "provenance": {
+    "acceptance": "60c941bb5267275fa89404d3eb670b97a77624a142ca72676ec4f446e4945a87",
+    "artifact": {
+      "bytes": 106219706,
+      "digest": "sha256:4d1f71d421f4d2c0a6c9caab42dcd0705b6e9a8986200695bf40cbf08f6f145e",
+      "id": 16149818305
+    },
+    "hosted": {
+      "attempt": 1,
+      "completed": "2026-12-08T08:36:33Z",
+      "job": 147312497999,
+      "name": "PHP and PHP-Wasm producer / Four nominal Subtype selections in PHP-Wasm",
+      "run": 48010228804,
+      "started": "2026-12-08T08:17:53Z",
+      "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+    },
+    "kind": "authenticated-historical-control"
+  },
+  "records": {
+    "ordinary-source": {
+      "components": {
+        "native": {
+          "artifactsSha256": "8b87235ee1cf403046beff7a2c7efad36f7fde490a4a76df7097d1abc470ca5d",
+          "bindingIrFileSha256": "e56311db5f1d4ac263aaf1fae1fab63a8aa4dfd6f361a179c1b931f69cf405f7",
+          "bindingIrSha256": "f291d3e9a0723f26b7b71fd99d9008496f97b720700f84a92e52abf23a2000fb",
+          "erasedProofs": 2,
+          "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "metadataSha256": "8e2b2f05d8b7a1cf3799bcde7f0ecb6d16606f8f181926bb8643682b17350e83",
+          "modelSha256": "d89cf8888ff0454aebcbbf34b7ca5197e441d55997d8441f0061bc67ecd836b6",
+          "nativeComponentReceiptSha256": "9acf59b87a35318f733aa47d3e4ad1d80bbe8106767f52814fde21c114f819d9",
+          "runtimeParameters": 1
+        },
+        "phpWasm": {
+          "artifactsSha256": "620f6b8bf9997cb77389dfd95a7def4b62adfd2801b9f20179758805b6b443aa",
+          "bindingIrFileSha256": "e56311db5f1d4ac263aaf1fae1fab63a8aa4dfd6f361a179c1b931f69cf405f7",
+          "bindingIrSha256": "f291d3e9a0723f26b7b71fd99d9008496f97b720700f84a92e52abf23a2000fb",
+          "componentReceiptSha256": "c7ab863cc39938e9322b6cc127d19fc1ef386bcf925cb733bf01db632dbd36fa",
+          "erasedProofs": 2,
+          "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "metadataSha256": "8e2b2f05d8b7a1cf3799bcde7f0ecb6d16606f8f181926bb8643682b17350e83",
+          "modelSha256": "06b8eaa3b00faeedd395ff382c50566fa019a10984f1e298ebf2aab4c32a7379",
+          "runtimeParameters": 1
+        }
+      },
+      "installed": {
+        "native": {
+          "applications": {
+            "boundary": {
+              "call": {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/directprooferasure": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    },
+                    "weak": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    },
+                    "weak": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/directprooferasure": "1.0.0"
+                }
+              },
+              "sources": {
+                "strict": "717ce6a995b28e98f0c2914df279c9905f63f17e0f187180b5ae1223aa4c098d",
+                "weak": "d3e91113264175433a33a0ac00ee662c6d81673d922eab8c9b6d8b4685271261"
+              }
+            },
+            "original": {
+              "call": {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/directprooferasure": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    },
+                    "weak": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    },
+                    "weak": {
+                      "api": "ed69f1d40f89ac5cc19c0cd41c2305012de3baebd7beb2e90df7a08efd4675a8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/directprooferasure": "1.0.0"
+                }
+              },
+              "sources": {
+                "strict": "b507b5b7c14f913c01dcec5e71481b23cbba892ec7515bb11effad985d41c572",
+                "weak": "38cf6dff66b708e890921557bf4884e6b71d7b2e69829d8264ea2105471c4642"
+              }
+            }
+          },
+          "archive": {
+            "bytes": 51339069,
+            "path": "archives/example-directprooferasure-1.0.0-linux-x86_64.zip",
+            "sha256": "c3150f9aa635eb443109ad4603eacd0d3c2d05a77f530a47fbed0ec3b110800b"
+          },
+          "declarations": {
+            "erasedProofs": 2,
+            "proofSlots": 0,
+            "runtimeParameters": 1,
+            "signature": "function keep(mixed $arg0): int"
+          },
+          "inner": "629528178161d6a1372e76d1769842d33b095ab6ac206642e434ae0493f941d0",
+          "receipt": "3e654f24cd612821597b75b1e6db05df2f8e0c728016bb277a007ba464815546"
+        },
+        "zend": {
+          "expected": {
+            "clients": {
+              "php-wasm": {
+                "rows": [
+                  {
+                    "executions": [
+                      {
+                        "at": "chromium/bundled/lazy/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/lazy/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      }
+                    ],
+                    "id": "original",
+                    "source": "045d5bd011a755dd9c1eb41ee00d33948d75114c709009dae59abfac514f872f"
+                  },
+                  {
+                    "executions": [
+                      {
+                        "at": "chromium/bundled/lazy/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/lazy/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      }
+                    ],
+                    "id": "boundary",
+                    "source": "564cff184e69ed6f54e88869b27a3c5c7fd0a9df8998e7708e2f24632e99f940"
+                  }
+                ]
+              }
+            },
+            "release": {
+              "archives": {
+                "api": {
+                  "bytes": 75867,
+                  "path": "packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip",
+                  "sha256": "ca4294977d508da20d24a20a1e53966f4d1620ca746dc649b6fb367ea0463410"
+                },
+                "component": {
+                  "bytes": 107843,
+                  "path": "packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz",
+                  "sha256": "411bcb299b282471a3e1251f91bdada7b9fefae8355eda1489b4e69c95631dbb"
+                },
+                "runtime": {
+                  "bytes": 1661067,
+                  "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz",
+                  "sha256": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+                }
+              },
+              "binding": "f291d3e9a0723f26b7b71fd99d9008496f97b720700f84a92e52abf23a2000fb",
+              "model": "06b8eaa3b00faeedd395ff382c50566fa019a10984f1e298ebf2aab4c32a7379",
+              "receipt": "a257937d9d51a19528b06379531d8c85ec4ad5b6377c8509ee0c15a742badbe9",
+              "sourceTree": "62cc63ed4c55e92ddc7cb858db1b887e561c8925c90f4ed8710bd68982ba5da6"
+            },
+            "route": "ordinary-source"
+          },
+          "inventory": {
+            "origin": "derived-from-authenticated-archives",
+            "sha256": "2eb0c525d1ece62e81dfb6fdb8b4cbe0e88ec4992703b03243493fee4d0ce192"
+          },
+          "packages": {
+            "api": "c108027d4e5ffe0240c59f003f38c5214e944930142d4b3c738f3019c04c2640",
+            "archives": {
+              "api": "ca4294977d508da20d24a20a1e53966f4d1620ca746dc649b6fb367ea0463410",
+              "component": "411bcb299b282471a3e1251f91bdada7b9fefae8355eda1489b4e69c95631dbb",
+              "runtime": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+            },
+            "component": "c7ab863cc39938e9322b6cc127d19fc1ef386bcf925cb733bf01db632dbd36fa",
+            "coordinates": {
+              "api": {
+                "name": "example/directprooferasure-php-wasm",
+                "version": "1.0.0"
+              },
+              "component": {
+                "name": "@example/directprooferasure-php-wasm",
+                "version": "1.0.0"
+              },
+              "runtime": {
+                "name": "@lean-bridge/php-wasm-copied-runtime",
+                "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+              }
+            },
+            "declarations": {
+              "erasedProofs": 2,
+              "proofSlots": 0,
+              "runtimeParameters": 1,
+              "signature": "function keep(mixed $arg0): \\Brick\\Math\\BigInteger"
+            },
+            "drivers": {
+              "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+              "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+              "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+            },
+            "fileSet": "9692fb34ea6fa4261a68fdcce2543b313cf26b7df7671da5aa1f0971603de6de",
+            "libs": {
+              "liblean_bridge_php_wasm_copied_488de83b725bba40a9b4.so": {
+                "bytes": 9045493,
+                "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+              },
+              "php8.4-lb_directprooferasure_f291d3e9a0723f26.so": {
+                "bytes": 6026,
+                "sha256": "7b6b197c4129ffc82036837b85c99133d557b51d7444edd2382e656acb165c91"
+              }
+            },
+            "loader": "f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf",
+            "locks": {
+              "api": "938ebd4730f74df48f0d88d2678d9ec0d0b1b896",
+              "component": "sha512-4teib6qt46qcKaQ9P354SwKLeyrQLKCucZZFqFzM7ldFPeDVyjfeFbcE16lqrDoSuESLrY+4NWxSIBzETikpOA==",
+              "runtime": "sha512-jLj9D5sGQ1HuDWamsOl/ysPLWYOLxdIm7bvOd2DrlhrA4dLFNKy9TLAtEodnDIT2o2/f2/gS53NDDvy9QsnS8Q=="
+            },
+            "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+            "tools": {
+              "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a"
+            }
+          },
+          "receipt": "a257937d9d51a19528b06379531d8c85ec4ad5b6377c8509ee0c15a742badbe9",
+          "stock": {
+            "composer": {
+              "direct": {
+                "example/directprooferasure-php-wasm": "1.0.0"
+              },
+              "packages": {
+                "brick/math": {
+                  "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                  "version": "1.0.0"
+                },
+                "example/directprooferasure-php-wasm": {
+                  "shasum": "938ebd4730f74df48f0d88d2678d9ec0d0b1b896",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "drivers": {
+              "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+              "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+              "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+            },
+            "installed": {
+              "boundary": {
+                "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+                "executions": [
+                  {
+                    "at": "chromium/bundled/lazy/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/lazy/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  }
+                ],
+                "phases": "1eebcef3a02759d5483cca272a3e0463db7d7301de4e0f6fd0b99e875ccb7b49",
+                "program": "564cff184e69ed6f54e88869b27a3c5c7fd0a9df8998e7708e2f24632e99f940",
+                "served": "9aa61166c61f73ac131a6060e63cc462823ad24ade53d3c891ea7d6209b46198"
+              },
+              "original": {
+                "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+                "executions": [
+                  {
+                    "at": "chromium/bundled/lazy/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/lazy/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  }
+                ],
+                "phases": "1eebcef3a02759d5483cca272a3e0463db7d7301de4e0f6fd0b99e875ccb7b49",
+                "program": "045d5bd011a755dd9c1eb41ee00d33948d75114c709009dae59abfac514f872f",
+                "served": "ee1959b00b91cae03fb69fe4618ce368c98675b15433c6814d056ec5870b3ef4"
+              }
+            },
+            "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+            "npm": {
+              "direct": {
+                "@example/directprooferasure-php-wasm": "1.0.0"
+              },
+              "packages": {
+                "@example/directprooferasure-php-wasm": {
+                  "archive": "411bcb299b282471a3e1251f91bdada7b9fefae8355eda1489b4e69c95631dbb",
+                  "dependencies": {
+                    "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+                  },
+                  "files": "3986d77a7d80efdfb9d58ddc3ef116085bd2fde5a39d2519bc8004c8673ff76f",
+                  "integrity": "sha512-4teib6qt46qcKaQ9P354SwKLeyrQLKCucZZFqFzM7ldFPeDVyjfeFbcE16lqrDoSuESLrY+4NWxSIBzETikpOA==",
+                  "version": "1.0.0"
+                },
+                "@lean-bridge/php-wasm-copied-runtime": {
+                  "archive": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c",
+                  "dependencies": {},
+                  "files": "921d6c543c01ca892f7dac6e67980bf5d466c40e9a6290bb2480b6b345648086",
+                  "integrity": "sha512-jLj9D5sGQ1HuDWamsOl/ysPLWYOLxdIm7bvOd2DrlhrA4dLFNKy9TLAtEodnDIT2o2/f2/gS53NDDvy9QsnS8Q==",
+                  "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+                },
+                "php-wasm": {
+                  "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+                  "dependencies": {},
+                  "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+                  "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "receipt": "a257937d9d51a19528b06379531d8c85ec4ad5b6377c8509ee0c15a742badbe9",
+            "relocated": "0ce82405b88854e775cecf8459c9cfa767db2339b5b0902034ce3d7e329d5514",
+            "tree": "62cc63ed4c55e92ddc7cb858db1b887e561c8925c90f4ed8710bd68982ba5da6"
+          }
+        }
+      },
+      "native": {
+        "model": {
+          "bindingIr": {
+            "assurance": [],
+            "capabilities": [],
+            "component": {
+              "id": "directprooferasure@1.0.0",
+              "name": "directprooferasure",
+              "version": "1.0.0"
+            },
+            "declarations": [
+              {
+                "assurance": [],
+                "capabilities": [],
+                "documentation": {
+                  "details": "",
+                  "summary": "Return one runtime word while two closed proof arguments remain compiler-owned. "
+                },
+                "effects": [],
+                "failure": {
+                  "errors": [],
+                  "mode": "none",
+                  "unexpected": "poison-runtime"
+                },
+                "id": "lean:DirectProofErasure.keep",
+                "kind": "function",
+                "mutability": "immutable",
+                "name": "keep",
+                "overloadKey": "DirectProofErasure.keep",
+                "owner": null,
+                "parameters": [
+                  {
+                    "default": null,
+                    "lifetime": null,
+                    "mutability": "immutable",
+                    "name": "arg0",
+                    "optional": false,
+                    "ownership": "copy",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "receiver": null,
+                "result": {
+                  "lifetime": null,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                },
+                "resultMode": "value",
+                "source": {
+                  "declaration": "DirectProofErasure.keep",
+                  "extensions": {
+                    "lean-lang.org/erased-proofs": {
+                      "parameters": [
+                        {
+                          "name": "_before",
+                          "proposition": "True",
+                          "sourceIndex": 0,
+                          "witness": "True.intro"
+                        },
+                        {
+                          "name": "_after",
+                          "proposition": "True",
+                          "sourceIndex": 2,
+                          "witness": "True.intro"
+                        }
+                      ]
+                    },
+                    "lean-lang.org/source-position": {
+                      "endColumn": 7,
+                      "endLine": 5,
+                      "path": "root/DirectProofErasure.lean",
+                      "startColumn": 0,
+                      "startLine": 3
+                    },
+                    "lean-lang.org/theorem-references": [
+                      "DirectProofErasure.keep_eq"
+                    ]
+                  },
+                  "producer": "lean"
+                },
+                "typeParameters": []
+              }
+            ],
+            "documentation": {
+              "details": "",
+              "summary": "Compiler-checked exports for directprooferasure."
+            },
+            "errors": [],
+            "producers": [
+              {
+                "adapter": "lean-bridge-elaborator",
+                "adapterVersion": 2,
+                "extensions": {
+                  "lean-lang.org/elaboration-sha256": "0f023398fcd4fdb17004fc296f547e89c6b2e3e015e74c61c737d360322235b8",
+                  "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
+                },
+                "id": "lean",
+                "tool": "Lean",
+                "toolVersion": "4.32.2"
+              }
+            ],
+            "schemaVersion": 3,
+            "types": []
+          },
+          "bindingIrSha256": "f291d3e9a0723f26b7b71fd99d9008496f97b720700f84a92e52abf23a2000fb",
+          "byteOrder": "little",
+          "component": {
+            "id": "directprooferasure@1.0.0",
+            "name": "directprooferasure",
+            "version": "1.0.0"
+          },
+          "exports": [
+            {
+              "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+              "erasedProofs": [
+                {
+                  "name": "_before",
+                  "proposition": "True",
+                  "sourceIndex": 0,
+                  "witness": "True.intro"
+                },
+                {
+                  "name": "_after",
+                  "proposition": "True",
+                  "sourceIndex": 2,
+                  "witness": "True.intro"
+                }
+              ],
+              "module": "DirectProofErasure",
+              "name": "DirectProofErasure.keep",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box_uint32",
+                      "cType": "uint32_t",
+                      "heap": false,
+                      "unbox": "lean_unbox_uint32"
+                    },
+                    "kind": "primitive",
+                    "lean": "UInt32",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "result": {
+                "abi": {
+                  "box": "lean_box_uint32",
+                  "cType": "uint32_t",
+                  "heap": false,
+                  "unbox": "lean_unbox_uint32"
+                },
+                "kind": "primitive",
+                "lean": "UInt32",
+                "name": "uint32"
+              },
+              "sourcePosition": {
+                "endColumn": 7,
+                "endLine": 5,
+                "path": "root/DirectProofErasure.lean",
+                "startColumn": 0,
+                "startLine": 3
+              },
+              "symbol": "lb_452a0ab1517915e01d530b2b",
+              "theoremReferences": [
+                "DirectProofErasure.keep_eq"
+              ]
+            }
+          ],
+          "pointerBits": 64,
+          "profile": "native-library-v1",
+          "schemaVersion": 2,
+          "sourceIdentity": {
+            "exportConfigurationSha256": "9a16c3cd6816cb677738173b831f86171b263040d9fe9a143458a5bdd7cdcb09",
+            "exportConfigurationSource": "{\n  \"exports\": [\n    \"DirectProofErasure.keep\"\n  ],\n  \"modules\": [\n    \"DirectProofErasure\"\n  ],\n  \"schemaVersion\": 1,\n  \"targets\": {\n    \"php-native\": {\n      \"name\": \"example/directprooferasure\",\n      \"version\": \"1.0.0\"\n    },\n    \"php-wasm\": {\n      \"composer\": {\n        \"name\": \"example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      },\n      \"npm\": {\n        \"name\": \"@example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      }\n    }\n  }\n}\n",
+            "extractorSha256": "d776536b3ca68e03ce751cc6ccb33c491da05d3cdbbe3a25b49dd5872030a96d",
+            "lakeDependencies": {
+              "resolution": {
+                "externalImports": [
+                  "Init"
+                ],
+                "lakeLibrarySha256": "e29bbb0c9e1b46fcff3a507bed00e44dec287dd510ee6586c4b61e3e40547579",
+                "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+                "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+                "leanVersion": "4.32.2",
+                "modules": [
+                  {
+                    "imports": [
+                      "Init",
+                      "Init"
+                    ],
+                    "module": "DirectProofErasure",
+                    "package": "directprooferasure",
+                    "path": "root/DirectProofErasure.lean",
+                    "source": {
+                      "bytes": 699,
+                      "mode": 420,
+                      "path": "DirectProofErasure.lean",
+                      "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                    }
+                  }
+                ],
+                "packages": [
+                  {
+                    "configFile": "root/lakefile.toml",
+                    "dependencies": [],
+                    "name": "directprooferasure"
+                  }
+                ],
+                "resolver": "lean-lake-locked",
+                "resolverSha256": "c23e1f9f6e422bd6b257be32aec9fa7c97b39efe823ff755aa12df28bc3d6ff7",
+                "schemaVersion": 1,
+                "snapshotSha256": "fae711f5ed2fe5c15e7d0270720248cdc445d8cb868315c7b3be39cc70d1c332"
+              },
+              "resolutionSha256": "f90c3af93783de4f5b4c636f91eba769c6c1549479dbfafb408fd24f8fa38faf",
+              "snapshot": {
+                "kind": "lean-bridge-lake-dependency-snapshot",
+                "packages": [],
+                "rootInputs": [
+                  {
+                    "bytes": 699,
+                    "mode": 420,
+                    "path": "DirectProofErasure.lean",
+                    "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  },
+                  {
+                    "bytes": 1081,
+                    "mode": 420,
+                    "path": "LICENSE",
+                    "sha256": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca"
+                  },
+                  {
+                    "bytes": 87,
+                    "mode": 420,
+                    "path": "lakefile.toml",
+                    "sha256": "c6ce47effdc630989bc678989d5b68847b444eef0dde608bfa7a8d991f97360e"
+                  },
+                  {
+                    "bytes": 477,
+                    "mode": 420,
+                    "path": "lean-bridge.exports.json",
+                    "sha256": "9a16c3cd6816cb677738173b831f86171b263040d9fe9a143458a5bdd7cdcb09"
+                  },
+                  {
+                    "bytes": 25,
+                    "mode": 420,
+                    "path": "lean-toolchain",
+                    "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+                  },
+                  {
+                    "bytes": 64,
+                    "mode": 420,
+                    "path": "package.json",
+                    "sha256": "034b3c7985ca232534824ca3e3521a3777d4377e276c586c4643f16baa098ed0"
+                  }
+                ],
+                "schemaVersion": 3,
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "snapshotSha256": "fae711f5ed2fe5c15e7d0270720248cdc445d8cb868315c7b3be39cc70d1c332"
+            },
+            "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+            "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "leanVersion": "4.32.2",
+            "modules": [
+              {
+                "interface": {
+                  "bytes": 15552,
+                  "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                  "sha256": "9b0248adacb959d0169118082ae7131d78fbd67caf15f231fa7ac44223fef10e"
+                },
+                "module": "DirectProofErasure",
+                "source": {
+                  "bytes": 699,
+                  "mode": 420,
+                  "path": "root/DirectProofErasure.lean",
+                  "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                }
+              }
+            ],
+            "request": {
+              "arities": [],
+              "exportModules": [
+                "DirectProofErasure"
+              ],
+              "exports": [
+                "DirectProofErasure.keep"
+              ],
+              "metadata": {
+                "invocationIdentitySha256": "a01292ea3a92f815c9c93f4c59ade0284ae16fe4c07650bcf6bc83cc491ef1e2",
+                "modules": [
+                  {
+                    "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                    "name": "DirectProofErasure",
+                    "sourcePath": "root/DirectProofErasure.lean",
+                    "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  }
+                ],
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "modules": [
+                "DirectProofErasure"
+              ],
+              "profile": "native-library-v1",
+              "resources": []
+            },
+            "sourceNoticesSha256": "2a935639c5605ca07175ea84ec7c63999178f2ee7c1635038c99e4f55acdf624",
+            "sourceTreeSha256": "62cc63ed4c55e92ddc7cb858db1b887e561c8925c90f4ed8710bd68982ba5da6"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box_uint32",
+                "cType": "uint32_t",
+                "heap": false,
+                "unbox": "lean_unbox_uint32"
+              },
+              "key": "c602b3c6c397cf3e3223",
+              "kind": "primitive",
+              "lean": "UInt32",
+              "name": "uint32"
+            }
+          ]
+        }
+      },
+      "original": {
+        "build": {
+          "archives": {
+            "profiles/native/archives/example-directprooferasure-1.0.0-linux-x86_64.zip": "c3150f9aa635eb443109ad4603eacd0d3c2d05a77f530a47fbed0ec3b110800b",
+            "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip": "ca4294977d508da20d24a20a1e53966f4d1620ca746dc649b6fb367ea0463410",
+            "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz": "411bcb299b282471a3e1251f91bdada7b9fefae8355eda1489b4e69c95631dbb",
+            "profiles/php-wasm/packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+          },
+          "bindingIrSha256": "f291d3e9a0723f26b7b71fd99d9008496f97b720700f84a92e52abf23a2000fb",
+          "erasedProofs": 2,
+          "nativeArtifactsSha256": "8b87235ee1cf403046beff7a2c7efad36f7fde490a4a76df7097d1abc470ca5d",
+          "nativeBindingIrFileSha256": "e56311db5f1d4ac263aaf1fae1fab63a8aa4dfd6f361a179c1b931f69cf405f7",
+          "nativeComponentReceiptSha256": "9acf59b87a35318f733aa47d3e4ad1d80bbe8106767f52814fde21c114f819d9",
+          "nativeGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "nativeMetadataSha256": "8e2b2f05d8b7a1cf3799bcde7f0ecb6d16606f8f181926bb8643682b17350e83",
+          "nativeModelSha256": "d89cf8888ff0454aebcbbf34b7ca5197e441d55997d8441f0061bc67ecd836b6",
+          "packageSetReceiptSha256": "6a9b0ec3e7e64082ba7cb24642cc44239495592b8279a13f9a3890658649ea57",
+          "phpWasmArtifactsSha256": "620f6b8bf9997cb77389dfd95a7def4b62adfd2801b9f20179758805b6b443aa",
+          "phpWasmBindingIrFileSha256": "e56311db5f1d4ac263aaf1fae1fab63a8aa4dfd6f361a179c1b931f69cf405f7",
+          "phpWasmComponentReceiptSha256": "c7ab863cc39938e9322b6cc127d19fc1ef386bcf925cb733bf01db632dbd36fa",
+          "phpWasmGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "phpWasmMetadataSha256": "8e2b2f05d8b7a1cf3799bcde7f0ecb6d16606f8f181926bb8643682b17350e83",
+          "phpWasmModelSha256": "06b8eaa3b00faeedd395ff382c50566fa019a10984f1e298ebf2aab4c32a7379",
+          "runtimeParameters": 1
+        },
+        "derivedSubreceipts": true,
+        "receipt": "6a9b0ec3e7e64082ba7cb24642cc44239495592b8279a13f9a3890658649ea57",
+        "report": "1a35b05c174f59c9d30cbb94f78dc07fd1239554225fd5cd2afa896f95ea08bb"
+      },
+      "zend": {
+        "model": {
+          "bindingIr": {
+            "assurance": [],
+            "capabilities": [],
+            "component": {
+              "id": "directprooferasure@1.0.0",
+              "name": "directprooferasure",
+              "version": "1.0.0"
+            },
+            "declarations": [
+              {
+                "assurance": [],
+                "capabilities": [],
+                "documentation": {
+                  "details": "",
+                  "summary": "Return one runtime word while two closed proof arguments remain compiler-owned. "
+                },
+                "effects": [],
+                "failure": {
+                  "errors": [],
+                  "mode": "none",
+                  "unexpected": "poison-runtime"
+                },
+                "id": "lean:DirectProofErasure.keep",
+                "kind": "function",
+                "mutability": "immutable",
+                "name": "keep",
+                "overloadKey": "DirectProofErasure.keep",
+                "owner": null,
+                "parameters": [
+                  {
+                    "default": null,
+                    "lifetime": null,
+                    "mutability": "immutable",
+                    "name": "arg0",
+                    "optional": false,
+                    "ownership": "copy",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "receiver": null,
+                "result": {
+                  "lifetime": null,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                },
+                "resultMode": "value",
+                "source": {
+                  "declaration": "DirectProofErasure.keep",
+                  "extensions": {
+                    "lean-lang.org/erased-proofs": {
+                      "parameters": [
+                        {
+                          "name": "_before",
+                          "proposition": "True",
+                          "sourceIndex": 0,
+                          "witness": "True.intro"
+                        },
+                        {
+                          "name": "_after",
+                          "proposition": "True",
+                          "sourceIndex": 2,
+                          "witness": "True.intro"
+                        }
+                      ]
+                    },
+                    "lean-lang.org/source-position": {
+                      "endColumn": 7,
+                      "endLine": 5,
+                      "path": "root/DirectProofErasure.lean",
+                      "startColumn": 0,
+                      "startLine": 3
+                    },
+                    "lean-lang.org/theorem-references": [
+                      "DirectProofErasure.keep_eq"
+                    ]
+                  },
+                  "producer": "lean"
+                },
+                "typeParameters": []
+              }
+            ],
+            "documentation": {
+              "details": "",
+              "summary": "Compiler-checked exports for directprooferasure."
+            },
+            "errors": [],
+            "producers": [
+              {
+                "adapter": "lean-bridge-elaborator",
+                "adapterVersion": 2,
+                "extensions": {
+                  "lean-lang.org/elaboration-sha256": "0f023398fcd4fdb17004fc296f547e89c6b2e3e015e74c61c737d360322235b8",
+                  "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
+                },
+                "id": "lean",
+                "tool": "Lean",
+                "toolVersion": "4.32.2"
+              }
+            ],
+            "schemaVersion": 3,
+            "types": []
+          },
+          "bindingIrSha256": "f291d3e9a0723f26b7b71fd99d9008496f97b720700f84a92e52abf23a2000fb",
+          "byteOrder": "little",
+          "component": {
+            "id": "directprooferasure@1.0.0",
+            "name": "directprooferasure",
+            "version": "1.0.0"
+          },
+          "exports": [
+            {
+              "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+              "erasedProofs": [
+                {
+                  "name": "_before",
+                  "proposition": "True",
+                  "sourceIndex": 0,
+                  "witness": "True.intro"
+                },
+                {
+                  "name": "_after",
+                  "proposition": "True",
+                  "sourceIndex": 2,
+                  "witness": "True.intro"
+                }
+              ],
+              "module": "DirectProofErasure",
+              "name": "DirectProofErasure.keep",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box_uint32",
+                      "cType": "uint32_t",
+                      "heap": false,
+                      "unbox": "lean_unbox_uint32"
+                    },
+                    "kind": "primitive",
+                    "lean": "UInt32",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "result": {
+                "abi": {
+                  "box": "lean_box_uint32",
+                  "cType": "uint32_t",
+                  "heap": false,
+                  "unbox": "lean_unbox_uint32"
+                },
+                "kind": "primitive",
+                "lean": "UInt32",
+                "name": "uint32"
+              },
+              "sourcePosition": {
+                "endColumn": 7,
+                "endLine": 5,
+                "path": "root/DirectProofErasure.lean",
+                "startColumn": 0,
+                "startLine": 3
+              },
+              "symbol": "lb_452a0ab1517915e01d530b2b",
+              "theoremReferences": [
+                "DirectProofErasure.keep_eq"
+              ]
+            }
+          ],
+          "pointerBits": 32,
+          "profile": "php-wasm-copied-v1",
+          "schemaVersion": 2,
+          "sourceIdentity": {
+            "exportConfigurationSha256": "9a16c3cd6816cb677738173b831f86171b263040d9fe9a143458a5bdd7cdcb09",
+            "exportConfigurationSource": "{\n  \"exports\": [\n    \"DirectProofErasure.keep\"\n  ],\n  \"modules\": [\n    \"DirectProofErasure\"\n  ],\n  \"schemaVersion\": 1,\n  \"targets\": {\n    \"php-native\": {\n      \"name\": \"example/directprooferasure\",\n      \"version\": \"1.0.0\"\n    },\n    \"php-wasm\": {\n      \"composer\": {\n        \"name\": \"example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      },\n      \"npm\": {\n        \"name\": \"@example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      }\n    }\n  }\n}\n",
+            "extractorSha256": "d776536b3ca68e03ce751cc6ccb33c491da05d3cdbbe3a25b49dd5872030a96d",
+            "lakeDependencies": {
+              "resolution": {
+                "externalImports": [
+                  "Init"
+                ],
+                "lakeLibrarySha256": "e29bbb0c9e1b46fcff3a507bed00e44dec287dd510ee6586c4b61e3e40547579",
+                "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+                "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+                "leanVersion": "4.32.2",
+                "modules": [
+                  {
+                    "imports": [
+                      "Init",
+                      "Init"
+                    ],
+                    "module": "DirectProofErasure",
+                    "package": "directprooferasure",
+                    "path": "root/DirectProofErasure.lean",
+                    "source": {
+                      "bytes": 699,
+                      "mode": 420,
+                      "path": "DirectProofErasure.lean",
+                      "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                    }
+                  }
+                ],
+                "packages": [
+                  {
+                    "configFile": "root/lakefile.toml",
+                    "dependencies": [],
+                    "name": "directprooferasure"
+                  }
+                ],
+                "resolver": "lean-lake-locked",
+                "resolverSha256": "c23e1f9f6e422bd6b257be32aec9fa7c97b39efe823ff755aa12df28bc3d6ff7",
+                "schemaVersion": 1,
+                "snapshotSha256": "fae711f5ed2fe5c15e7d0270720248cdc445d8cb868315c7b3be39cc70d1c332"
+              },
+              "resolutionSha256": "f90c3af93783de4f5b4c636f91eba769c6c1549479dbfafb408fd24f8fa38faf",
+              "snapshot": {
+                "kind": "lean-bridge-lake-dependency-snapshot",
+                "packages": [],
+                "rootInputs": [
+                  {
+                    "bytes": 699,
+                    "mode": 420,
+                    "path": "DirectProofErasure.lean",
+                    "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  },
+                  {
+                    "bytes": 1081,
+                    "mode": 420,
+                    "path": "LICENSE",
+                    "sha256": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca"
+                  },
+                  {
+                    "bytes": 87,
+                    "mode": 420,
+                    "path": "lakefile.toml",
+                    "sha256": "c6ce47effdc630989bc678989d5b68847b444eef0dde608bfa7a8d991f97360e"
+                  },
+                  {
+                    "bytes": 477,
+                    "mode": 420,
+                    "path": "lean-bridge.exports.json",
+                    "sha256": "9a16c3cd6816cb677738173b831f86171b263040d9fe9a143458a5bdd7cdcb09"
+                  },
+                  {
+                    "bytes": 25,
+                    "mode": 420,
+                    "path": "lean-toolchain",
+                    "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+                  },
+                  {
+                    "bytes": 64,
+                    "mode": 420,
+                    "path": "package.json",
+                    "sha256": "034b3c7985ca232534824ca3e3521a3777d4377e276c586c4643f16baa098ed0"
+                  }
+                ],
+                "schemaVersion": 3,
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "snapshotSha256": "fae711f5ed2fe5c15e7d0270720248cdc445d8cb868315c7b3be39cc70d1c332"
+            },
+            "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+            "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "leanVersion": "4.32.2",
+            "modules": [
+              {
+                "interface": {
+                  "bytes": 15552,
+                  "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                  "sha256": "9b0248adacb959d0169118082ae7131d78fbd67caf15f231fa7ac44223fef10e"
+                },
+                "module": "DirectProofErasure",
+                "source": {
+                  "bytes": 699,
+                  "mode": 420,
+                  "path": "root/DirectProofErasure.lean",
+                  "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                }
+              }
+            ],
+            "request": {
+              "arities": [],
+              "exportModules": [
+                "DirectProofErasure"
+              ],
+              "exports": [
+                "DirectProofErasure.keep"
+              ],
+              "metadata": {
+                "invocationIdentitySha256": "a01292ea3a92f815c9c93f4c59ade0284ae16fe4c07650bcf6bc83cc491ef1e2",
+                "modules": [
+                  {
+                    "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                    "name": "DirectProofErasure",
+                    "sourcePath": "root/DirectProofErasure.lean",
+                    "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  }
+                ],
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "modules": [
+                "DirectProofErasure"
+              ],
+              "profile": "native-library-v1",
+              "resources": []
+            },
+            "sourceNoticesSha256": "2a935639c5605ca07175ea84ec7c63999178f2ee7c1635038c99e4f55acdf624",
+            "sourceTreeSha256": "62cc63ed4c55e92ddc7cb858db1b887e561c8925c90f4ed8710bd68982ba5da6"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box_uint32",
+                "cType": "uint32_t",
+                "heap": false,
+                "unbox": "lean_unbox_uint32"
+              },
+              "key": "c602b3c6c397cf3e3223",
+              "kind": "primitive",
+              "lean": "UInt32",
+              "name": "uint32"
+            }
+          ]
+        }
+      }
+    },
+    "reviewed-ir": {
+      "components": {
+        "native": {
+          "artifactsSha256": "42d73a40c812288ae7145cbfed6f3cb9b5a6a042016d27117c0113c3f6fca04b",
+          "bindingIrFileSha256": "b75a7ca5c3dc1ac5d5d8a74473be63eb601ebe23fddafa3462a157341259cc16",
+          "bindingIrSha256": "9486814ea089ecd92f07abd5ef10ef36c117e1f38275517e55aa62eba5c3d269",
+          "erasedProofs": 2,
+          "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "metadataSha256": "ff5c7db1697d2aadc90bfb66edd9bd6634997a3615844c8a365f439db8648319",
+          "modelSha256": "3b4082db0eda6901c1ef4245e525c44a26b4e562963d31e050a8ed46ea1b63cc",
+          "nativeComponentReceiptSha256": "98cf89c910c52401e978ca2bce71c1a985cef509dc9e4e77291af487566aeeab",
+          "runtimeParameters": 1
+        },
+        "phpWasm": {
+          "artifactsSha256": "5be57c033ad704cef28b66e891f605410aaaf3882a77bc292b29659e6abd4daa",
+          "bindingIrFileSha256": "b75a7ca5c3dc1ac5d5d8a74473be63eb601ebe23fddafa3462a157341259cc16",
+          "bindingIrSha256": "9486814ea089ecd92f07abd5ef10ef36c117e1f38275517e55aa62eba5c3d269",
+          "componentReceiptSha256": "9f7ff6a2c1e6fea40cea44172396c039a55954f5683f8c18b8b18f8a0dfd6fdf",
+          "erasedProofs": 2,
+          "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "metadataSha256": "ff5c7db1697d2aadc90bfb66edd9bd6634997a3615844c8a365f439db8648319",
+          "modelSha256": "5620c9d6a513f57f90b9b4cc82dac5bc3e0078f68413420a562c094d8a0d06aa",
+          "runtimeParameters": 1
+        }
+      },
+      "installed": {
+        "native": {
+          "applications": {
+            "boundary": {
+              "call": {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/directprooferasure": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    },
+                    "weak": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    },
+                    "weak": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/directprooferasure": "1.0.0"
+                }
+              },
+              "sources": {
+                "strict": "29e630a8b12b398ea80037178b9bc5bd8ea945cee92ec887d0506403e25837c3",
+                "weak": "0f36a94c935ea22441b7aa5aa19b834e30cd59e584297c8be9fcd27f8d22c63a"
+              }
+            },
+            "original": {
+              "call": {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/directprooferasure": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    },
+                    "weak": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    },
+                    "weak": {
+                      "api": "cbfb3fb5e79fa36f8cd556084eba848f106742801749519c9e2d2b54109567d8",
+                      "component": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+                      "stdout": "direct-proof-php:1005\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/directprooferasure": "1.0.0"
+                }
+              },
+              "sources": {
+                "strict": "eba4d2e3452fdab4a025f5e39f7feee93deb2ff2e4c739903ec3a57ed85108b6",
+                "weak": "22019d3af4ff790bc3f1ed0aea1c2b095d4a4ac4fbb3d1e27333684ee5a0e137"
+              }
+            }
+          },
+          "archive": {
+            "bytes": 51341125,
+            "path": "archives/example-directprooferasure-1.0.0-linux-x86_64.zip",
+            "sha256": "070b3c2215b871cf6dc92b5ab29dc9601869717d3f6574bf1b3fe88ffab591be"
+          },
+          "declarations": {
+            "erasedProofs": 2,
+            "proofSlots": 0,
+            "runtimeParameters": 1,
+            "signature": "function keep(mixed $value): int"
+          },
+          "inner": "f2bf74f8511b8b300bc94c334ee40b8bb382e5f200c8b344389af80dfc95b44e",
+          "receipt": "5325414c41e757ca880e0ae1e5a30b2dc0eeb6bd02a9bf558c55cf026d55ac23"
+        },
+        "zend": {
+          "expected": {
+            "clients": {
+              "php-wasm": {
+                "rows": [
+                  {
+                    "executions": [
+                      {
+                        "at": "chromium/bundled/lazy/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/lazy/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/strict",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/weak",
+                        "observation": {
+                          "output": "direct-proof-php:1005\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      }
+                    ],
+                    "id": "original",
+                    "source": "09f4266af18ee5b55835d0df8bdb46d61688dc3e8a444d34db1cc256abd6ac7c"
+                  },
+                  {
+                    "executions": [
+                      {
+                        "at": "chromium/bundled/lazy/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/lazy/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "chromium/bundled/startup/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/lazy/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/composer/startup/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/lazy/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/strict",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      },
+                      {
+                        "at": "node/embedded/startup/weak",
+                        "observation": {
+                          "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                          "php": "8.4.1",
+                          "word_bits": 32
+                        }
+                      }
+                    ],
+                    "id": "boundary",
+                    "source": "368b300b7ab3462fa5af4ca9b43e58c9c3d650607362dba4ef78c6b833259af1"
+                  }
+                ]
+              }
+            },
+            "release": {
+              "archives": {
+                "api": {
+                  "bytes": 76640,
+                  "path": "packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip",
+                  "sha256": "5dccb1138d53babcd7f66074690b8b9f119d579eec50a3badf96b70ef9354382"
+                },
+                "component": {
+                  "bytes": 108531,
+                  "path": "packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz",
+                  "sha256": "1029c2e2f47331412797f06a9169374496acbedaa6296402494d4584251d5f9c"
+                },
+                "runtime": {
+                  "bytes": 1661067,
+                  "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz",
+                  "sha256": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+                }
+              },
+              "binding": "9486814ea089ecd92f07abd5ef10ef36c117e1f38275517e55aa62eba5c3d269",
+              "model": "5620c9d6a513f57f90b9b4cc82dac5bc3e0078f68413420a562c094d8a0d06aa",
+              "receipt": "2f056c4bdb25e812322eedce38f1e8ab0d02c2ac512e738f7ae59008af26e88c",
+              "sourceTree": "04f583e0031796edab5efb0c586ec3b9f02c25cf72a00030dcea8badaa5cf94b"
+            },
+            "route": "reviewed-ir"
+          },
+          "inventory": {
+            "origin": "derived-from-authenticated-archives",
+            "sha256": "1956bf7880ad2e2b4941ca1be827f8f643b6da1bee2fb7e044ad313e5b75067c"
+          },
+          "packages": {
+            "api": "056a792980ad6f13b48bd13e3cbb552b3ca9a072255324ab1dcd254d0b52d603",
+            "archives": {
+              "api": "5dccb1138d53babcd7f66074690b8b9f119d579eec50a3badf96b70ef9354382",
+              "component": "1029c2e2f47331412797f06a9169374496acbedaa6296402494d4584251d5f9c",
+              "runtime": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+            },
+            "component": "9f7ff6a2c1e6fea40cea44172396c039a55954f5683f8c18b8b18f8a0dfd6fdf",
+            "coordinates": {
+              "api": {
+                "name": "example/directprooferasure-php-wasm",
+                "version": "1.0.0"
+              },
+              "component": {
+                "name": "@example/directprooferasure-php-wasm",
+                "version": "1.0.0"
+              },
+              "runtime": {
+                "name": "@lean-bridge/php-wasm-copied-runtime",
+                "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+              }
+            },
+            "declarations": {
+              "erasedProofs": 2,
+              "proofSlots": 0,
+              "runtimeParameters": 1,
+              "signature": "function keep(mixed $value): \\Brick\\Math\\BigInteger"
+            },
+            "drivers": {
+              "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+              "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+              "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+            },
+            "fileSet": "e9304ed5db8f8ca4d34d61e2475ef3eb7a03a98e2980db7764a67b918e93101d",
+            "libs": {
+              "liblean_bridge_php_wasm_copied_488de83b725bba40a9b4.so": {
+                "bytes": 9045493,
+                "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+              },
+              "php8.4-lb_directprooferasure_9486814ea089ecd9.so": {
+                "bytes": 6026,
+                "sha256": "0f53839381e09179876b7b26c9ab2bd52e8fcef77dee27c873373d64d795bec8"
+              }
+            },
+            "loader": "f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf",
+            "locks": {
+              "api": "81fbea5f5c48de6a6bd19c3550c332d21ebc773d",
+              "component": "sha512-+6OQilwvGoIF55O1XRNJlun847dENUwP0CjS/ns46D5kzXQTRoGLp+x52A095OMw0QtIJfi5GMuP8K8bB3vb+Q==",
+              "runtime": "sha512-jLj9D5sGQ1HuDWamsOl/ysPLWYOLxdIm7bvOd2DrlhrA4dLFNKy9TLAtEodnDIT2o2/f2/gS53NDDvy9QsnS8Q=="
+            },
+            "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a",
+            "tools": {
+              "runtime": "fbc32dc75641fc5d381ab6bddd05671cb59cad725d631e433cda14469ae1f25a"
+            }
+          },
+          "receipt": "2f056c4bdb25e812322eedce38f1e8ab0d02c2ac512e738f7ae59008af26e88c",
+          "stock": {
+            "composer": {
+              "direct": {
+                "example/directprooferasure-php-wasm": "1.0.0"
+              },
+              "packages": {
+                "brick/math": {
+                  "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                  "version": "1.0.0"
+                },
+                "example/directprooferasure-php-wasm": {
+                  "shasum": "81fbea5f5c48de6a6bd19c3550c332d21ebc773d",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "drivers": {
+              "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+              "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+              "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+            },
+            "installed": {
+              "boundary": {
+                "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+                "executions": [
+                  {
+                    "at": "chromium/bundled/lazy/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/lazy/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/strict",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/weak",
+                    "observation": {
+                      "output": "proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  }
+                ],
+                "phases": "8b93616c7d70431a028f68cd1e88819cdd7ec255235e00d3461498846c644840",
+                "program": "368b300b7ab3462fa5af4ca9b43e58c9c3d650607362dba4ef78c6b833259af1",
+                "served": "aaf5c0616c6a9c1f9eddb08a0cad6293db48a8e2d6bf5dd2e7c07c7358f862ab"
+              },
+              "original": {
+                "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+                "executions": [
+                  {
+                    "at": "chromium/bundled/lazy/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/lazy/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "chromium/bundled/startup/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/lazy/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/composer/startup/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/lazy/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/strict",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  },
+                  {
+                    "at": "node/embedded/startup/weak",
+                    "observation": {
+                      "output": "direct-proof-php:1005\n",
+                      "php": "8.4.1",
+                      "word_bits": 32
+                    }
+                  }
+                ],
+                "phases": "8b93616c7d70431a028f68cd1e88819cdd7ec255235e00d3461498846c644840",
+                "program": "09f4266af18ee5b55835d0df8bdb46d61688dc3e8a444d34db1cc256abd6ac7c",
+                "served": "bde9a76c350a59d1f2a450fab77bc70edac97f17dce18abfbf86aaa68e1567df"
+              }
+            },
+            "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+            "npm": {
+              "direct": {
+                "@example/directprooferasure-php-wasm": "1.0.0"
+              },
+              "packages": {
+                "@example/directprooferasure-php-wasm": {
+                  "archive": "1029c2e2f47331412797f06a9169374496acbedaa6296402494d4584251d5f9c",
+                  "dependencies": {
+                    "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+                  },
+                  "files": "3f550755594ce4a2ca8f837e89e062c6012e8fda3e8f9f4adbac83643f3848bf",
+                  "integrity": "sha512-+6OQilwvGoIF55O1XRNJlun847dENUwP0CjS/ns46D5kzXQTRoGLp+x52A095OMw0QtIJfi5GMuP8K8bB3vb+Q==",
+                  "version": "1.0.0"
+                },
+                "@lean-bridge/php-wasm-copied-runtime": {
+                  "archive": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c",
+                  "dependencies": {},
+                  "files": "921d6c543c01ca892f7dac6e67980bf5d466c40e9a6290bb2480b6b345648086",
+                  "integrity": "sha512-jLj9D5sGQ1HuDWamsOl/ysPLWYOLxdIm7bvOd2DrlhrA4dLFNKy9TLAtEodnDIT2o2/f2/gS53NDDvy9QsnS8Q==",
+                  "version": "0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf"
+                },
+                "php-wasm": {
+                  "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+                  "dependencies": {},
+                  "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+                  "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "receipt": "2f056c4bdb25e812322eedce38f1e8ab0d02c2ac512e738f7ae59008af26e88c",
+            "relocated": "fc5ac325e7e7b04b9636c0c9b2c9c7d591150b1d8ca06250d4cbadcd585b6dfe",
+            "tree": "04f583e0031796edab5efb0c586ec3b9f02c25cf72a00030dcea8badaa5cf94b"
+          }
+        }
+      },
+      "native": {
+        "model": {
+          "bindingIr": {
+            "assurance": [],
+            "capabilities": [],
+            "component": {
+              "id": "directprooferasure@1.0.0",
+              "name": "directprooferasure",
+              "version": "1.0.0"
+            },
+            "declarations": [
+              {
+                "assurance": [],
+                "capabilities": [],
+                "documentation": {
+                  "details": "",
+                  "summary": "Independent corpus contract."
+                },
+                "effects": [],
+                "failure": {
+                  "errors": [],
+                  "mode": "none",
+                  "unexpected": "poison-runtime"
+                },
+                "id": "lean:DirectProofErasure.keep",
+                "kind": "function",
+                "mutability": "immutable",
+                "name": "keep",
+                "overloadKey": "DirectProofErasure.keep",
+                "owner": null,
+                "parameters": [
+                  {
+                    "default": null,
+                    "lifetime": null,
+                    "mutability": "immutable",
+                    "name": "value",
+                    "optional": false,
+                    "ownership": "copy",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "receiver": null,
+                "result": {
+                  "lifetime": null,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                },
+                "resultMode": "value",
+                "source": {
+                  "declaration": "DirectProofErasure.keep",
+                  "extensions": {
+                    "lean-lang.org/erased-proofs": {
+                      "parameters": [
+                        {
+                          "name": "_before",
+                          "proposition": "True",
+                          "sourceIndex": 0,
+                          "witness": "True.intro"
+                        },
+                        {
+                          "name": "_after",
+                          "proposition": "True",
+                          "sourceIndex": 2,
+                          "witness": "True.intro"
+                        }
+                      ]
+                    },
+                    "lean-lang.org/source-position": {
+                      "endColumn": 7,
+                      "endLine": 5,
+                      "path": "root/DirectProofErasure.lean",
+                      "startColumn": 0,
+                      "startLine": 3
+                    },
+                    "lean-lang.org/theorem-references": [
+                      "DirectProofErasure.keep_eq"
+                    ]
+                  },
+                  "producer": "lean"
+                },
+                "typeParameters": []
+              }
+            ],
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "errors": [],
+            "producers": [
+              {
+                "adapter": "lean-bridge-elaborator",
+                "adapterVersion": 2,
+                "extensions": {
+                  "lean-lang.org/elaboration-sha256": "e712e3d50a5796990b78aa675fb3d7258d7bd4d9bed75450272852bb7bda9d68",
+                  "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
+                },
+                "id": "lean",
+                "tool": "Lean",
+                "toolVersion": "4.32.2"
+              }
+            ],
+            "schemaVersion": 3,
+            "types": []
+          },
+          "bindingIrSha256": "9486814ea089ecd92f07abd5ef10ef36c117e1f38275517e55aa62eba5c3d269",
+          "byteOrder": "little",
+          "component": {
+            "id": "directprooferasure@1.0.0",
+            "name": "directprooferasure",
+            "version": "1.0.0"
+          },
+          "exports": [
+            {
+              "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+              "erasedProofs": [
+                {
+                  "name": "_before",
+                  "proposition": "True",
+                  "sourceIndex": 0,
+                  "witness": "True.intro"
+                },
+                {
+                  "name": "_after",
+                  "proposition": "True",
+                  "sourceIndex": 2,
+                  "witness": "True.intro"
+                }
+              ],
+              "module": "DirectProofErasure",
+              "name": "DirectProofErasure.keep",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box_uint32",
+                      "cType": "uint32_t",
+                      "heap": false,
+                      "unbox": "lean_unbox_uint32"
+                    },
+                    "kind": "primitive",
+                    "lean": "UInt32",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "result": {
+                "abi": {
+                  "box": "lean_box_uint32",
+                  "cType": "uint32_t",
+                  "heap": false,
+                  "unbox": "lean_unbox_uint32"
+                },
+                "kind": "primitive",
+                "lean": "UInt32",
+                "name": "uint32"
+              },
+              "sourcePosition": {
+                "endColumn": 7,
+                "endLine": 5,
+                "path": "root/DirectProofErasure.lean",
+                "startColumn": 0,
+                "startLine": 3
+              },
+              "symbol": "lb_452a0ab1517915e01d530b2b",
+              "theoremReferences": [
+                "DirectProofErasure.keep_eq"
+              ]
+            }
+          ],
+          "pointerBits": 64,
+          "profile": "native-library-v1",
+          "schemaVersion": 3,
+          "sourceIdentity": {
+            "exportConfigurationSha256": "e679e9625ffcb62bfe6971f8cb444c13c6a3135ff7d20e826f8c6c4f76e4eaed",
+            "exportConfigurationSource": "{\n  \"modules\": [\n    \"DirectProofErasure\"\n  ],\n  \"schemaVersion\": 1,\n  \"targets\": {\n    \"php-native\": {\n      \"name\": \"example/directprooferasure\",\n      \"version\": \"1.0.0\"\n    },\n    \"php-wasm\": {\n      \"composer\": {\n        \"name\": \"example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      },\n      \"npm\": {\n        \"name\": \"@example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      }\n    }\n  }\n}\n",
+            "extractorSha256": "d776536b3ca68e03ce751cc6ccb33c491da05d3cdbbe3a25b49dd5872030a96d",
+            "lakeDependencies": {
+              "resolution": {
+                "externalImports": [
+                  "Init"
+                ],
+                "lakeLibrarySha256": "e29bbb0c9e1b46fcff3a507bed00e44dec287dd510ee6586c4b61e3e40547579",
+                "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+                "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+                "leanVersion": "4.32.2",
+                "modules": [
+                  {
+                    "imports": [
+                      "Init",
+                      "Init"
+                    ],
+                    "module": "DirectProofErasure",
+                    "package": "directprooferasure",
+                    "path": "root/DirectProofErasure.lean",
+                    "source": {
+                      "bytes": 699,
+                      "mode": 420,
+                      "path": "DirectProofErasure.lean",
+                      "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                    }
+                  }
+                ],
+                "packages": [
+                  {
+                    "configFile": "root/lakefile.toml",
+                    "dependencies": [],
+                    "name": "directprooferasure"
+                  }
+                ],
+                "resolver": "lean-lake-locked",
+                "resolverSha256": "c23e1f9f6e422bd6b257be32aec9fa7c97b39efe823ff755aa12df28bc3d6ff7",
+                "schemaVersion": 1,
+                "snapshotSha256": "ff92a4bc3094bb0c58f160fb8fb9b1fa89c3dcf1d0ddf9124e4f2e539f41b47a"
+              },
+              "resolutionSha256": "4c30752db936359a53b18c276431ba9db62447698e1aafa6af65611071d6f94e",
+              "snapshot": {
+                "kind": "lean-bridge-lake-dependency-snapshot",
+                "packages": [],
+                "rootInputs": [
+                  {
+                    "bytes": 699,
+                    "mode": 420,
+                    "path": "DirectProofErasure.lean",
+                    "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  },
+                  {
+                    "bytes": 1081,
+                    "mode": 420,
+                    "path": "LICENSE",
+                    "sha256": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca"
+                  },
+                  {
+                    "bytes": 2228,
+                    "mode": 420,
+                    "path": "api.binding-ir.json",
+                    "sha256": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906"
+                  },
+                  {
+                    "bytes": 87,
+                    "mode": 420,
+                    "path": "lakefile.toml",
+                    "sha256": "c6ce47effdc630989bc678989d5b68847b444eef0dde608bfa7a8d991f97360e"
+                  },
+                  {
+                    "bytes": 427,
+                    "mode": 420,
+                    "path": "lean-bridge.exports.json",
+                    "sha256": "e679e9625ffcb62bfe6971f8cb444c13c6a3135ff7d20e826f8c6c4f76e4eaed"
+                  },
+                  {
+                    "bytes": 25,
+                    "mode": 420,
+                    "path": "lean-toolchain",
+                    "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+                  },
+                  {
+                    "bytes": 64,
+                    "mode": 420,
+                    "path": "package.json",
+                    "sha256": "034b3c7985ca232534824ca3e3521a3777d4377e276c586c4643f16baa098ed0"
+                  }
+                ],
+                "schemaVersion": 3,
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "snapshotSha256": "ff92a4bc3094bb0c58f160fb8fb9b1fa89c3dcf1d0ddf9124e4f2e539f41b47a"
+            },
+            "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+            "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "leanVersion": "4.32.2",
+            "modules": [
+              {
+                "interface": {
+                  "bytes": 15552,
+                  "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                  "sha256": "9b0248adacb959d0169118082ae7131d78fbd67caf15f231fa7ac44223fef10e"
+                },
+                "module": "DirectProofErasure",
+                "source": {
+                  "bytes": 699,
+                  "mode": 420,
+                  "path": "root/DirectProofErasure.lean",
+                  "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                }
+              }
+            ],
+            "request": {
+              "arities": [],
+              "exportModules": [
+                "DirectProofErasure"
+              ],
+              "exports": [
+                "DirectProofErasure.keep"
+              ],
+              "metadata": {
+                "invocationIdentitySha256": "491ad305e72a3cf0cab1a0c5371fc6ec79bb5cdf09a41cbdafe38d14d9b7fd89",
+                "modules": [
+                  {
+                    "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                    "name": "DirectProofErasure",
+                    "sourcePath": "root/DirectProofErasure.lean",
+                    "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  }
+                ],
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "modules": [
+                "DirectProofErasure"
+              ],
+              "profile": "native-library-v1",
+              "resources": []
+            },
+            "reviewedBindingIr": {
+              "path": "api.binding-ir.json",
+              "schemaVersion": 1,
+              "semanticSha256": "46ef1f52db32c8e99407c8f138a2a97342f7e554fee4805c2e2bb32c5d3e0548",
+              "source": "{\n  \"assurance\": [],\n  \"capabilities\": [],\n  \"component\": {\n    \"id\": \"directprooferasure@1.0.0\",\n    \"name\": \"directprooferasure\",\n    \"version\": \"1.0.0\"\n  },\n  \"declarations\": [\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:DirectProofErasure.keep\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"keep\",\n      \"overloadKey\": \"DirectProofErasure.keep\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"value\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"uint32\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"kind\": \"primitive\",\n          \"name\": \"uint32\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"DirectProofErasure.keep\",\n        \"extensions\": {\n          \"lean-lang.org/erased-proofs\": {\n            \"parameters\": [\n              {\n                \"name\": \"_before\",\n                \"proposition\": \"True\",\n                \"sourceIndex\": 0,\n                \"witness\": \"True.intro\"\n              },\n              {\n                \"name\": \"_after\",\n                \"proposition\": \"True\",\n                \"sourceIndex\": 2,\n                \"witness\": \"True.intro\"\n              }\n            ]\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    }\n  ],\n  \"documentation\": {\n    \"details\": \"\",\n    \"summary\": \"Independent corpus contract.\"\n  },\n  \"errors\": [],\n  \"producers\": [\n    {\n      \"adapter\": \"independent-corpus-contract\",\n      \"adapterVersion\": 1,\n      \"extensions\": {},\n      \"id\": \"corpusReview\",\n      \"tool\": \"Corpus contract review\",\n      \"toolVersion\": \"1\"\n    }\n  ],\n  \"schemaVersion\": 3,\n  \"types\": []\n}\n",
+              "sourceSha256": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906"
+            },
+            "sourceNoticesSha256": "1c4332c4cab55e42a5a2b328dce2dbaed60e3aa786f48dfcc16b460be37ed98e",
+            "sourceTreeSha256": "04f583e0031796edab5efb0c586ec3b9f02c25cf72a00030dcea8badaa5cf94b"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box_uint32",
+                "cType": "uint32_t",
+                "heap": false,
+                "unbox": "lean_unbox_uint32"
+              },
+              "key": "c602b3c6c397cf3e3223",
+              "kind": "primitive",
+              "lean": "UInt32",
+              "name": "uint32"
+            }
+          ]
+        }
+      },
+      "original": {
+        "build": {
+          "archives": {
+            "profiles/native/archives/example-directprooferasure-1.0.0-linux-x86_64.zip": "070b3c2215b871cf6dc92b5ab29dc9601869717d3f6574bf1b3fe88ffab591be",
+            "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0-php-wasm.zip": "5dccb1138d53babcd7f66074690b8b9f119d579eec50a3badf96b70ef9354382",
+            "profiles/php-wasm/packages/php-wasm/archives/example-directprooferasure-php-wasm-1.0.0.tgz": "1029c2e2f47331412797f06a9169374496acbedaa6296402494d4584251d5f9c",
+            "profiles/php-wasm/packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.f72adab1e647213ab17a34ebef3954e3025a04265fdcd9d58ce02415b21d21bf.tgz": "1f10c3182647b7d6dfe31d7d3590154f32468f1eb4f025955e58006d670c848c"
+          },
+          "bindingIrSha256": "9486814ea089ecd92f07abd5ef10ef36c117e1f38275517e55aa62eba5c3d269",
+          "erasedProofs": 2,
+          "nativeArtifactsSha256": "42d73a40c812288ae7145cbfed6f3cb9b5a6a042016d27117c0113c3f6fca04b",
+          "nativeBindingIrFileSha256": "b75a7ca5c3dc1ac5d5d8a74473be63eb601ebe23fddafa3462a157341259cc16",
+          "nativeComponentReceiptSha256": "98cf89c910c52401e978ca2bce71c1a985cef509dc9e4e77291af487566aeeab",
+          "nativeGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "nativeMetadataSha256": "ff5c7db1697d2aadc90bfb66edd9bd6634997a3615844c8a365f439db8648319",
+          "nativeModelSha256": "3b4082db0eda6901c1ef4245e525c44a26b4e562963d31e050a8ed46ea1b63cc",
+          "packageSetReceiptSha256": "6378c78c3e9670720d53f90ef4e1506470f75c4f401e6c709c6d8e5cad87a142",
+          "phpWasmArtifactsSha256": "5be57c033ad704cef28b66e891f605410aaaf3882a77bc292b29659e6abd4daa",
+          "phpWasmBindingIrFileSha256": "b75a7ca5c3dc1ac5d5d8a74473be63eb601ebe23fddafa3462a157341259cc16",
+          "phpWasmComponentReceiptSha256": "9f7ff6a2c1e6fea40cea44172396c039a55954f5683f8c18b8b18f8a0dfd6fdf",
+          "phpWasmGeneratedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+          "phpWasmMetadataSha256": "ff5c7db1697d2aadc90bfb66edd9bd6634997a3615844c8a365f439db8648319",
+          "phpWasmModelSha256": "5620c9d6a513f57f90b9b4cc82dac5bc3e0078f68413420a562c094d8a0d06aa",
+          "runtimeParameters": 1
+        },
+        "derivedSubreceipts": true,
+        "receipt": "6378c78c3e9670720d53f90ef4e1506470f75c4f401e6c709c6d8e5cad87a142",
+        "report": "c97446755c53d91799eb95186bf056bf438ef0080cf779fa3d156900b6b1395a"
+      },
+      "zend": {
+        "model": {
+          "bindingIr": {
+            "assurance": [],
+            "capabilities": [],
+            "component": {
+              "id": "directprooferasure@1.0.0",
+              "name": "directprooferasure",
+              "version": "1.0.0"
+            },
+            "declarations": [
+              {
+                "assurance": [],
+                "capabilities": [],
+                "documentation": {
+                  "details": "",
+                  "summary": "Independent corpus contract."
+                },
+                "effects": [],
+                "failure": {
+                  "errors": [],
+                  "mode": "none",
+                  "unexpected": "poison-runtime"
+                },
+                "id": "lean:DirectProofErasure.keep",
+                "kind": "function",
+                "mutability": "immutable",
+                "name": "keep",
+                "overloadKey": "DirectProofErasure.keep",
+                "owner": null,
+                "parameters": [
+                  {
+                    "default": null,
+                    "lifetime": null,
+                    "mutability": "immutable",
+                    "name": "value",
+                    "optional": false,
+                    "ownership": "copy",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  }
+                ],
+                "receiver": null,
+                "result": {
+                  "lifetime": null,
+                  "ownership": "copy",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                  }
+                },
+                "resultMode": "value",
+                "source": {
+                  "declaration": "DirectProofErasure.keep",
+                  "extensions": {
+                    "lean-lang.org/erased-proofs": {
+                      "parameters": [
+                        {
+                          "name": "_before",
+                          "proposition": "True",
+                          "sourceIndex": 0,
+                          "witness": "True.intro"
+                        },
+                        {
+                          "name": "_after",
+                          "proposition": "True",
+                          "sourceIndex": 2,
+                          "witness": "True.intro"
+                        }
+                      ]
+                    },
+                    "lean-lang.org/source-position": {
+                      "endColumn": 7,
+                      "endLine": 5,
+                      "path": "root/DirectProofErasure.lean",
+                      "startColumn": 0,
+                      "startLine": 3
+                    },
+                    "lean-lang.org/theorem-references": [
+                      "DirectProofErasure.keep_eq"
+                    ]
+                  },
+                  "producer": "lean"
+                },
+                "typeParameters": []
+              }
+            ],
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "errors": [],
+            "producers": [
+              {
+                "adapter": "lean-bridge-elaborator",
+                "adapterVersion": 2,
+                "extensions": {
+                  "lean-lang.org/elaboration-sha256": "e712e3d50a5796990b78aa675fb3d7258d7bd4d9bed75450272852bb7bda9d68",
+                  "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
+                },
+                "id": "lean",
+                "tool": "Lean",
+                "toolVersion": "4.32.2"
+              }
+            ],
+            "schemaVersion": 3,
+            "types": []
+          },
+          "bindingIrSha256": "9486814ea089ecd92f07abd5ef10ef36c117e1f38275517e55aa62eba5c3d269",
+          "byteOrder": "little",
+          "component": {
+            "id": "directprooferasure@1.0.0",
+            "name": "directprooferasure",
+            "version": "1.0.0"
+          },
+          "exports": [
+            {
+              "documentation": "Return one runtime word while two closed proof arguments remain compiler-owned. ",
+              "erasedProofs": [
+                {
+                  "name": "_before",
+                  "proposition": "True",
+                  "sourceIndex": 0,
+                  "witness": "True.intro"
+                },
+                {
+                  "name": "_after",
+                  "proposition": "True",
+                  "sourceIndex": 2,
+                  "witness": "True.intro"
+                }
+              ],
+              "module": "DirectProofErasure",
+              "name": "DirectProofErasure.keep",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box_uint32",
+                      "cType": "uint32_t",
+                      "heap": false,
+                      "unbox": "lean_unbox_uint32"
+                    },
+                    "kind": "primitive",
+                    "lean": "UInt32",
+                    "name": "uint32"
+                  }
+                }
+              ],
+              "result": {
+                "abi": {
+                  "box": "lean_box_uint32",
+                  "cType": "uint32_t",
+                  "heap": false,
+                  "unbox": "lean_unbox_uint32"
+                },
+                "kind": "primitive",
+                "lean": "UInt32",
+                "name": "uint32"
+              },
+              "sourcePosition": {
+                "endColumn": 7,
+                "endLine": 5,
+                "path": "root/DirectProofErasure.lean",
+                "startColumn": 0,
+                "startLine": 3
+              },
+              "symbol": "lb_452a0ab1517915e01d530b2b",
+              "theoremReferences": [
+                "DirectProofErasure.keep_eq"
+              ]
+            }
+          ],
+          "pointerBits": 32,
+          "profile": "php-wasm-copied-v1",
+          "schemaVersion": 3,
+          "sourceIdentity": {
+            "exportConfigurationSha256": "e679e9625ffcb62bfe6971f8cb444c13c6a3135ff7d20e826f8c6c4f76e4eaed",
+            "exportConfigurationSource": "{\n  \"modules\": [\n    \"DirectProofErasure\"\n  ],\n  \"schemaVersion\": 1,\n  \"targets\": {\n    \"php-native\": {\n      \"name\": \"example/directprooferasure\",\n      \"version\": \"1.0.0\"\n    },\n    \"php-wasm\": {\n      \"composer\": {\n        \"name\": \"example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      },\n      \"npm\": {\n        \"name\": \"@example/directprooferasure-php-wasm\",\n        \"version\": \"1.0.0\"\n      }\n    }\n  }\n}\n",
+            "extractorSha256": "d776536b3ca68e03ce751cc6ccb33c491da05d3cdbbe3a25b49dd5872030a96d",
+            "lakeDependencies": {
+              "resolution": {
+                "externalImports": [
+                  "Init"
+                ],
+                "lakeLibrarySha256": "e29bbb0c9e1b46fcff3a507bed00e44dec287dd510ee6586c4b61e3e40547579",
+                "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+                "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+                "leanVersion": "4.32.2",
+                "modules": [
+                  {
+                    "imports": [
+                      "Init",
+                      "Init"
+                    ],
+                    "module": "DirectProofErasure",
+                    "package": "directprooferasure",
+                    "path": "root/DirectProofErasure.lean",
+                    "source": {
+                      "bytes": 699,
+                      "mode": 420,
+                      "path": "DirectProofErasure.lean",
+                      "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                    }
+                  }
+                ],
+                "packages": [
+                  {
+                    "configFile": "root/lakefile.toml",
+                    "dependencies": [],
+                    "name": "directprooferasure"
+                  }
+                ],
+                "resolver": "lean-lake-locked",
+                "resolverSha256": "c23e1f9f6e422bd6b257be32aec9fa7c97b39efe823ff755aa12df28bc3d6ff7",
+                "schemaVersion": 1,
+                "snapshotSha256": "ff92a4bc3094bb0c58f160fb8fb9b1fa89c3dcf1d0ddf9124e4f2e539f41b47a"
+              },
+              "resolutionSha256": "4c30752db936359a53b18c276431ba9db62447698e1aafa6af65611071d6f94e",
+              "snapshot": {
+                "kind": "lean-bridge-lake-dependency-snapshot",
+                "packages": [],
+                "rootInputs": [
+                  {
+                    "bytes": 699,
+                    "mode": 420,
+                    "path": "DirectProofErasure.lean",
+                    "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  },
+                  {
+                    "bytes": 1081,
+                    "mode": 420,
+                    "path": "LICENSE",
+                    "sha256": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca"
+                  },
+                  {
+                    "bytes": 2228,
+                    "mode": 420,
+                    "path": "api.binding-ir.json",
+                    "sha256": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906"
+                  },
+                  {
+                    "bytes": 87,
+                    "mode": 420,
+                    "path": "lakefile.toml",
+                    "sha256": "c6ce47effdc630989bc678989d5b68847b444eef0dde608bfa7a8d991f97360e"
+                  },
+                  {
+                    "bytes": 427,
+                    "mode": 420,
+                    "path": "lean-bridge.exports.json",
+                    "sha256": "e679e9625ffcb62bfe6971f8cb444c13c6a3135ff7d20e826f8c6c4f76e4eaed"
+                  },
+                  {
+                    "bytes": 25,
+                    "mode": 420,
+                    "path": "lean-toolchain",
+                    "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+                  },
+                  {
+                    "bytes": 64,
+                    "mode": 420,
+                    "path": "package.json",
+                    "sha256": "034b3c7985ca232534824ca3e3521a3777d4377e276c586c4643f16baa098ed0"
+                  }
+                ],
+                "schemaVersion": 3,
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "snapshotSha256": "ff92a4bc3094bb0c58f160fb8fb9b1fa89c3dcf1d0ddf9124e4f2e539f41b47a"
+            },
+            "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+            "leanCompilerSha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "leanVersion": "4.32.2",
+            "modules": [
+              {
+                "interface": {
+                  "bytes": 15552,
+                  "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                  "sha256": "9b0248adacb959d0169118082ae7131d78fbd67caf15f231fa7ac44223fef10e"
+                },
+                "module": "DirectProofErasure",
+                "source": {
+                  "bytes": 699,
+                  "mode": 420,
+                  "path": "root/DirectProofErasure.lean",
+                  "sha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                }
+              }
+            ],
+            "request": {
+              "arities": [],
+              "exportModules": [
+                "DirectProofErasure"
+              ],
+              "exports": [
+                "DirectProofErasure.keep"
+              ],
+              "metadata": {
+                "invocationIdentitySha256": "491ad305e72a3cf0cab1a0c5371fc6ec79bb5cdf09a41cbdafe38d14d9b7fd89",
+                "modules": [
+                  {
+                    "interfaceSha256": "33cc88017aac99b8140e356118e5e9e2439ea0f5bea5f13d7faee582f24583c4",
+                    "name": "DirectProofErasure",
+                    "sourcePath": "root/DirectProofErasure.lean",
+                    "sourceSha256": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500"
+                  }
+                ],
+                "toolchain": "leanprover/lean4:v4.32.2"
+              },
+              "modules": [
+                "DirectProofErasure"
+              ],
+              "profile": "native-library-v1",
+              "resources": []
+            },
+            "reviewedBindingIr": {
+              "path": "api.binding-ir.json",
+              "schemaVersion": 1,
+              "semanticSha256": "46ef1f52db32c8e99407c8f138a2a97342f7e554fee4805c2e2bb32c5d3e0548",
+              "source": "{\n  \"assurance\": [],\n  \"capabilities\": [],\n  \"component\": {\n    \"id\": \"directprooferasure@1.0.0\",\n    \"name\": \"directprooferasure\",\n    \"version\": \"1.0.0\"\n  },\n  \"declarations\": [\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:DirectProofErasure.keep\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"keep\",\n      \"overloadKey\": \"DirectProofErasure.keep\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"value\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"uint32\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"kind\": \"primitive\",\n          \"name\": \"uint32\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"DirectProofErasure.keep\",\n        \"extensions\": {\n          \"lean-lang.org/erased-proofs\": {\n            \"parameters\": [\n              {\n                \"name\": \"_before\",\n                \"proposition\": \"True\",\n                \"sourceIndex\": 0,\n                \"witness\": \"True.intro\"\n              },\n              {\n                \"name\": \"_after\",\n                \"proposition\": \"True\",\n                \"sourceIndex\": 2,\n                \"witness\": \"True.intro\"\n              }\n            ]\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    }\n  ],\n  \"documentation\": {\n    \"details\": \"\",\n    \"summary\": \"Independent corpus contract.\"\n  },\n  \"errors\": [],\n  \"producers\": [\n    {\n      \"adapter\": \"independent-corpus-contract\",\n      \"adapterVersion\": 1,\n      \"extensions\": {},\n      \"id\": \"corpusReview\",\n      \"tool\": \"Corpus contract review\",\n      \"toolVersion\": \"1\"\n    }\n  ],\n  \"schemaVersion\": 3,\n  \"types\": []\n}\n",
+              "sourceSha256": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906"
+            },
+            "sourceNoticesSha256": "1c4332c4cab55e42a5a2b328dce2dbaed60e3aa786f48dfcc16b460be37ed98e",
+            "sourceTreeSha256": "04f583e0031796edab5efb0c586ec3b9f02c25cf72a00030dcea8badaa5cf94b"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box_uint32",
+                "cType": "uint32_t",
+                "heap": false,
+                "unbox": "lean_unbox_uint32"
+              },
+              "key": "c602b3c6c397cf3e3223",
+              "kind": "primitive",
+              "lean": "UInt32",
+              "name": "uint32"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "independent-installed-php-proof-parameter-and-signature",
+  "sources": {
+    "tests/fixtures/direct-proof-erasure-consumers/php.php": "22019d3af4ff790bc3f1ed0aea1c2b095d4a4ac4fbb3d1e27333684ee5a0e137",
+    "tests/fixtures/onboarding/direct-proof-erasure/DirectProofErasure.lean": "e2ecffaa369035c0e3684dedd198d94da3add1b7c3979f33339d203b7409f500",
+    "tests/fixtures/onboarding/direct-proof-erasure/LICENSE": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca",
+    "tests/fixtures/onboarding/direct-proof-erasure/lakefile.toml": "c6ce47effdc630989bc678989d5b68847b444eef0dde608bfa7a8d991f97360e",
+    "tests/fixtures/onboarding/direct-proof-erasure/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/direct-proof-erasure/package.json": "034b3c7985ca232534824ca3e3521a3777d4377e276c586c4643f16baa098ed0",
+    "tests/fixtures/type-corpus/consumers/php-wasm-browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+    "tests/fixtures/type-corpus/consumers/php-wasm-node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a",
+    "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "tests/helpers/direct-proof-erasure-fixture.mjs": "09d9c7574c38fb94ac8fc8e38522a3f0c8ff82ab195d2b4be25ef2e477b86a31",
+    "tests/helpers/direct-proof-erasure-packages.mjs": "b0421ed2dd8d2c7b120de7ebdcac5acc6f2ad4700e69e47b60a0fb3e4bc44970",
+    "tests/helpers/direct-proof-erasure-php-report.mjs": "bd96c64059ecebcd307a85efdb9ad95034655554b16d387620ebe600a72ae3c6",
+    "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+    "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+    "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+    "verifier:boundary.php": "da53bdec1fc1e6367f077f0d6f5f01c68b844beddc59b14f7ee8dc7c8cf3bdc0"
+  },
+  "verifier": "48b97366c16c5b0e20bccc8d2321ff0361f086dc"
+}

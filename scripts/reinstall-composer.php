@@ -65,6 +65,7 @@ if ($application !== null) {
         'workers' => 'lean-bridge/workshop', 'direct-subtype-original' => 'example/structuralsubtypes',
         'direct-subtype-boundary' => 'example/structuralsubtypes', 'option-fin-valid' => 'lean-bridge/finreplies',
         'option-fin-bounds' => 'lean-bridge/finreplies',
+        'proof-original' => 'example/directprooferasure', 'proof-boundary' => 'example/directprooferasure',
         'direct-fin-original' => 'lean-bridge-fixtures/native-fin', 'direct-fin-boundary' => 'lean-bridge-fixtures/native-fin'];
     foreach (['defaults' => 'optionalparameters', 'dependent' => 'dependentfin', 'specializations' => 'specialized'] as $suite => $componentName)
         foreach (['original', 'boundary'] as $caller) $packages["signature-$suite-$caller"] = "example/$componentName";

@@ -13,6 +13,7 @@ import {installVerifiedNpmByName} from "./candidate-zend-npm-install.mjs";
 import {installZendComposerByName} from "./candidate-zend-worker-deploy.mjs";
 import {wrapSignaturePhp,zendSignatureRequest,zendSignatureSettings} from "./candidate-zend-signatures.mjs";
 import {zendFinSettings,zendFinRequest,zendFinBoundarySource} from "./candidate-zend-direct-fin.mjs";
+import {phpProofZendSettings,phpProofRequest} from "./repaired-php-proof-inputs.mjs";
 import {zendFinPhases} from "./candidate-zend-direct-fin-replay.mjs";
 import {checkStockZendSignatureResult,checkStockZendExecutions} from "./stock-zend-signature-results.mjs";
 const hash=v=>sha256(canonicalJson(v)),run=promisify(execFile);
@@ -48,7 +49,7 @@ export async function installStockZendSignatures({id,handoff,inputs,records,engi
 		const [a]=entry.artifacts;assert.deepEqual(a,release.archives[entry.role]);assert.equal(a.sha256,p.archives[entry.role]);
 		packs[entry.role]={name:entry.name,version:entry.version,bytes:await readFile(join(handoff,a.path)),sha256:a.sha256};
 	}
-	const direct=id==="direct-fin",{component,api,runtime}=packs,c=(direct?zendFinSettings:zendSignatureSettings(id))["php-wasm"];
+	const direct=id==="direct-fin",proof=id==="proof",{component,api,runtime}=packs,c=(proof?phpProofZendSettings:direct?zendFinSettings:zendSignatureSettings(id))["php-wasm"];
 	const {phpWasmFinConsumer}=direct?await inputs.load("tests/helpers/php-wasm-fin-fixtures.mjs"):{};
 	const adapt=(which,b,mode)=>direct?(which==="original"?phpWasmFinConsumer(b.toString(),mode):zendFinBoundarySource(b,mode)):wrapSignaturePhp(b,mode);
 	assert.deepEqual([component.name,api.name],[c.npm.name,c.composer.name]);
@@ -65,7 +66,7 @@ export async function installStockZendSignatures({id,handoff,inputs,records,engi
 		for(const [name,path] of Object.entries(drivers)){
 			const b=blob("tests/fixtures/type-corpus/consumers/"+path+".mjs");assert.equal(sha256(b),p.drivers[name]);await writeFile(join(app,name),b,{flag:"wx"});
 		}
-		for(const arrangement of ["embedded","composer"])await writeFile(join(app,"request-"+arrangement+".json"),direct?zendFinRequest(arrangement):zendSignatureRequest(id,arrangement),{flag:"wx"});
+		for(const arrangement of ["embedded","composer"])await writeFile(join(app,"request-"+arrangement+".json"),proof?phpProofRequest(arrangement):direct?zendFinRequest(arrangement):zendSignatureRequest(id,arrangement),{flag:"wx"});
 		await writeFile(join(app,"index.html"),index,{flag:"wx"});
 		const entry=join(app,"entry.mjs");await writeFile(entry,"export { default as api } from "+JSON.stringify(component.name)+";\n",{flag:"wx"});
 		await build({root:app,configFile:false,publicDir:false,logLevel:"silent",base:"./",build:{outDir:"bundled",assetsInlineLimit:0,modulePreload:false,rollupOptions:{input:entry,preserveEntrySignatures:"strict",output:{entryFileNames:"consumer.mjs"}}}});

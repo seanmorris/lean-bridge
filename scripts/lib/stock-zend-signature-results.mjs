@@ -4,7 +4,8 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {copiedEngineIntegrity} from "./candidate-zend-npm-install.mjs";
 import {checkZendSignatureExecutions} from "./candidate-zend-signatures.mjs";
 import {checkZendFinExecutions} from "./candidate-zend-direct-fin.mjs";
-export const checkStockZendExecutions=(id,which,executions)=>id==="direct-fin"?checkZendFinExecutions(which,executions):checkZendSignatureExecutions(id,which,executions);
+import {checkPhpProofExecutions} from "./repaired-php-proof-inputs.mjs";
+export const checkStockZendExecutions=(id,which,executions)=>id==="proof"?checkPhpProofExecutions(which,executions):id==="direct-fin"?checkZendFinExecutions(which,executions):checkZendSignatureExecutions(id,which,executions);
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 export function checkStockZendSignatureResult(id,s,p,trial){
 	const {api,component,runtime}=p.coordinates,cl=trial.clients["php-wasm"];

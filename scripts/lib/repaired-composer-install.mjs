@@ -47,6 +47,8 @@ export async function reinstallComposer(row,archive,clients,original,application
 			, "direct-subtype-original":["example/structuralsubtypes",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})]
 			, "direct-fin-original":["lean-bridge-fixtures/native-fin","php-fin-ok:2028"]
 			, "direct-fin-boundary":["lean-bridge-fixtures/native-fin","direct-fin: 7 0 1180591620717411303423 slot:14"]
+			, "proof-original":["example/directprooferasure","direct-proof-php:1005"]
+			, "proof-boundary":["example/directprooferasure","proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42"]
 			, "option-fin-valid":["lean-bridge/finreplies","option-fin-valid:8"]
 			, "option-fin-bounds":["lean-bridge/finreplies","option-fin-bounds:6-refused:6-recovered:continuation-suppressed"]
 			, "direct-subtype-boundary":["example/structuralsubtypes",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1"]
