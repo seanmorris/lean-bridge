@@ -11,13 +11,15 @@ import {phpWasmFinConsumer} from "../../tests/helpers/php-wasm-fin-fixtures.mjs"
 import {phpWasmIsolationFlags,phpWasmDriverHashes} from "../../tests/helpers/type-corpus-php-wasm-evidence.mjs";
 import {phpWasmDirectScalar} from "../../tests/helpers/php-wasm-fin-direct-fixtures.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {checkZendSignatureCapture} from "./repaired-zend-signature-build.mjs";
 import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 import {directFinRoutes} from "./candidate-direct-fin.mjs";
 import {checkPhpWasmHandoff} from "./candidate-php-wasm-handoff.mjs";
 import {openWasmRelease} from "./candidate-php-wasm-installed.mjs";
 import {replayDirectFinHostRoute} from "./candidate-direct-fin-host-replay.mjs";
 import {directFinPhpApi} from "./candidate-php-direct-fin-replay.mjs";
-import {zendDirectFinObserved,zendFinArchives,zendFinBoundary,zendFinBoundarySource,zendFinExports,zendFinOriginal,zendFinSettings,zendFinSources,zendFinTrees,zendFinTuples} from "./candidate-zend-direct-fin.mjs";
+import {zendDirectFinObserved,zendFinArchives,zendFinBoundary,zendFinBoundarySource,zendFinExports,zendFinOriginal,zendFinSettings,zendFinSources,zendFinTrees,zendFinTuples,zendFinRequest,repairedZendFinSources} from "./candidate-zend-direct-fin.mjs";
 
 const host="php-wasm",hash=x=>sha256(canonicalJson(x)),id=b=>({bytes:Buffer.byteLength(b),sha256:sha256(b)}),hex=h=>assert.match(h,/^[0-9a-f]{64}$/u);
 const subset=(obj,p)=>Object.fromEntries(Object.entries(obj).filter(([k])=>k.startsWith(p)).map(([k,v])=>[k.slice(p.length),v]));
@@ -40,7 +42,7 @@ function sources(blob)
 	const fixture=blob(corpusCandidate,phpWasmDirectScalar.consumer),b=blob(zendDirectVerifier,"tests/fixtures/candidate-direct-fin/bounds-php-wasm.php");
 	const modes=f=>Object.fromEntries(["weak","strict"].map(m=>[m,f(m)]));return {original:modes(m=>phpWasmFinConsumer(fixture.toString(),m)),boundary:modes(m=>zendFinBoundarySource(b,m))};
 }
-const request=k=>JSON.stringify({module:"LeanNativeFin",operations:{probe:"mirror"},autoload:k==="composer"?"vendor/autoload.php":"vendor/lean-bridge-native-fin/wasm/bootstrap.php"})+"\n";
+const request=zendFinRequest;
 export async function openZendPackages({dir,handoff,receipt,modelBytes,release,group,packageSet},options)
 {
 	const set=packageSet??(await readTrialJson(join(dir,"records/original.json"))).phpWasm.packageSet,model=JSON.parse(modelBytes);
@@ -120,8 +122,10 @@ async function trial(t,route,pass,release,{packages},dir,ctx)
 	const normalized=zendDirectFinTrial(t,route,pass,release,packages);
 	await checkZendRecords(t,packages,dir,ctx);return normalized;
 }
-export function replayZendDirectRoute(root,route,origin,blob)
+export async function replayZendDirectRoute(root,route,origin,blob,repair=null)
 {
 	const config=r=>({schemaVersion:1,modules:["NativeFin"],targets:zendFinSettings,...r==="ordinary-source"?{exports:zendFinExports}:{}});
-	return replayDirectFinHostRoute(root,route,origin,blob,{verifier:zendDirectVerifier,sources:zendFinSources,trees:zendFinTrees,settings:zendFinSettings,bounds:{[host]:zendFinBoundary},extraEntries:["records"],inputs,archives:zendFinArchives,config,open,trial});
+	const sources=repair?repairedZendFinSources((await readTrialJson(join(root,"group.json"))).sources):zendFinSources;
+	return replayDirectFinHostRoute(root,route,origin,blob,{verifier:repair?.verifier??zendDirectVerifier,sources,trees:zendFinTrees,settings:zendFinSettings,bounds:{[host]:zendFinBoundary},extraEntries:["records"],inputs,archives:zendFinArchives,config,open,trial,
+		...repair?{product:workshopPackageProduct,checkCapture:(c,{route,pass,release,model,receipt})=>checkZendSignatureCapture(c,{suite:"direct-fin",route,pass,tree:release.sourceTree,config:hash(config(route)),review:model.sourceIdentity.reviewedBindingIr?.sourceSha256??null,model,receipt,roots:repair.roots})}:{}});
 }

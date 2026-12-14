@@ -21,6 +21,14 @@ export function repairedZendFinSources(sources){
 export const zendFinTrees={"ordinary-source": "c3a449f83e192af733c56662b2b1bc83ae8e35e62215c97dbb25a25c309fde06","reviewed-ir": "0c4819fef556df8333627bf4c139e6a5f17b46ee552b267b998447c0615e4009"};
 export const zendFinExports=["impossible","only","mirror","twice","succHuge","wrap","label"].map(s=>"NativeFin."+s);
 export const zendFinTuples=["node/embedded","node/composer","chromium/bundled"].flatMap(k=>["startup","lazy"].flatMap(l=>["weak","strict"].map(m=>[k,l,m].join("/")))).sort();
+export function zendFinRequest(arrangement){
+	assert.ok(["embedded","composer"].includes(arrangement));
+	return JSON.stringify({module:"LeanNativeFin",operations:{probe:"mirror"},autoload:arrangement==="composer"?"vendor/autoload.php":"vendor/lean-bridge-native-fin/wasm/bootstrap.php"})+"\n";
+}
+export function checkZendFinExecutions(which,executions){
+	assert.ok(["original","boundary"].includes(which));assert.deepEqual(executions.map(e=>e.at).sort(),zendFinTuples);
+	for(const e of executions)assert.deepEqual(e.observation,{checks:which==="original"?2028:14,word_bits:32,php:"8.4.1",...which==="boundary"?{boundary:portableFinOutput}:{}});
+}
 export async function prepareZendFinAuthor(root,c,route)
 {
 	const cfg=route==="reviewed-ir"?c:{...c,exports: zendFinExports};await writeFile(join(root,"lean-bridge.exports.json"),canonicalJson(cfg));return cfg;
@@ -59,8 +67,7 @@ export function zendDirectFinObserved(profile,client)
 	assert.equal(profile,host);assert.deepEqual(client.rows.map(v=>[v.id,v.source]),[["original",zendFinOriginal],["boundary",zendFinBoundary]]);
 	const observations=client.rows.map(({id,source,record,executions})=>{
 		assert.match(record,/^[a-f0-9]{64}$/u);
-		assert.deepEqual(executions.map(e=>e.at).sort(),zendFinTuples);
-		for(const e of executions)assert.deepEqual(e.observation,{checks: id==="original"?2028:14,word_bits: 32,php: "8.4.1",...id==="boundary"?{boundary: portableFinOutput}:{}});
+		checkZendFinExecutions(id,executions);
 		return {id,source,executions};
 	});return {archives: client.archives,observations};
 }

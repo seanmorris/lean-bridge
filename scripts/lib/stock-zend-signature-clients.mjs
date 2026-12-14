@@ -11,14 +11,15 @@ import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-recei
 import {copiedPhpPackages} from "./successor-php-wasm-install.mjs";
 import {installVerifiedNpmByName} from "./candidate-zend-npm-install.mjs";
 import {installZendComposerByName} from "./candidate-zend-worker-deploy.mjs";
-import {checkZendSignatureExecutions,wrapSignaturePhp,zendSignatureRequest,zendSignatureSettings} from "./candidate-zend-signatures.mjs";
+import {wrapSignaturePhp,zendSignatureRequest,zendSignatureSettings} from "./candidate-zend-signatures.mjs";
+import {zendFinSettings,zendFinRequest,zendFinBoundarySource} from "./candidate-zend-direct-fin.mjs";
 import {zendFinPhases} from "./candidate-zend-direct-fin-replay.mjs";
-import {checkStockZendSignatureResult} from "./stock-zend-signature-results.mjs";
+import {checkStockZendSignatureResult,checkStockZendExecutions} from "./stock-zend-signature-results.mjs";
 const hash=v=>sha256(canonicalJson(v)),run=promisify(execFile);
 const drivers={"driver.mjs":"php-wasm","node.mjs":"php-wasm-node","browser.mjs":"php-wasm-browser"};
 const index='<!doctype html><html><head><link rel="icon" href="data:,"></head><body><script type="module" src="./browser.mjs"></script></body></html>';
-async function exercise(dir,mode,id,component,rows,libs,browser,src,environment){
-	for(const strict of ["weak","strict"])await writeFile(join(dir,strict+".php"),wrapSignaturePhp(src,strict));
+async function exercise(dir,mode,id,component,rows,libs,browser,src,environment,adapt){
+	for(const strict of ["weak","strict"])await writeFile(join(dir,strict+".php"),adapt(mode,src,strict));
 	const calls=[],files={};
 	for(const arrangement of ["embedded","composer"])for(const loading of ["startup","lazy"])for(const lexical of ["weak","strict"]){
 		const out=await run(process.execPath,["node.mjs",arrangement,loading,lexical,component],{cwd:dir,env:{PATH:"/no-author-tools",HOME:dir,LANG:"C.UTF-8",TMPDIR:tmpdir()},timeout:180000});
@@ -34,7 +35,7 @@ async function exercise(dir,mode,id,component,rows,libs,browser,src,environment)
 	for(const c of calls)zendFinPhases(c,libs,files);
 	const at=c=>[c.realm,c.arrangement,c.loading,c.mode].join("/");
 	const executions=calls.map(c=>({at:at(c),observation:c.observation})).sort((a,b)=>a.at.localeCompare(b.at));
-	checkZendSignatureExecutions(id,mode,executions);assert.deepEqual(executions,rows.executions);
+	checkStockZendExecutions(id,mode,executions);assert.deepEqual(executions,rows.executions);
 	assert.equal(sha256(src),rows.source);
 	const phases=calls.map(c=>[at(c),c.phases.map(v=>[v.stage,[...v.libraries].sort()])]).sort((a,b)=>a[0].localeCompare(b[0]));
 	return {program:rows.source,executions,phases:hash(phases),served:hash(files),chromium:observed.executableSha256};
@@ -47,7 +48,9 @@ export async function installStockZendSignatures({id,handoff,inputs,records,engi
 		const [a]=entry.artifacts;assert.deepEqual(a,release.archives[entry.role]);assert.equal(a.sha256,p.archives[entry.role]);
 		packs[entry.role]={name:entry.name,version:entry.version,bytes:await readFile(join(handoff,a.path)),sha256:a.sha256};
 	}
-	const {component,api,runtime}=packs,c=zendSignatureSettings(id)["php-wasm"];
+	const direct=id==="direct-fin",{component,api,runtime}=packs,c=(direct?zendFinSettings:zendSignatureSettings(id))["php-wasm"];
+	const {phpWasmFinConsumer}=direct?await inputs.load("tests/helpers/php-wasm-fin-fixtures.mjs"):{};
+	const adapt=(which,b,mode)=>direct?(which==="original"?phpWasmFinConsumer(b.toString(),mode):zendFinBoundarySource(b,mode)):wrapSignaturePhp(b,mode);
 	assert.deepEqual([component.name,api.name],[c.npm.name,c.composer.name]);
 	const space=await statfs(tmpdir());assert.ok(space.bavail*space.bsize>2*1024**3,"Need 2 GiB free for a stock PHP-Wasm install");
 	const {brickMathRepository,composerFileUrl}=await inputs.load("tests/helpers/brick-math.mjs");
@@ -62,7 +65,7 @@ export async function installStockZendSignatures({id,handoff,inputs,records,engi
 		for(const [name,path] of Object.entries(drivers)){
 			const b=blob("tests/fixtures/type-corpus/consumers/"+path+".mjs");assert.equal(sha256(b),p.drivers[name]);await writeFile(join(app,name),b,{flag:"wx"});
 		}
-		for(const arrangement of ["embedded","composer"])await writeFile(join(app,"request-"+arrangement+".json"),zendSignatureRequest(id,arrangement),{flag:"wx"});
+		for(const arrangement of ["embedded","composer"])await writeFile(join(app,"request-"+arrangement+".json"),direct?zendFinRequest(arrangement):zendSignatureRequest(id,arrangement),{flag:"wx"});
 		await writeFile(join(app,"index.html"),index,{flag:"wx"});
 		const entry=join(app,"entry.mjs");await writeFile(entry,"export { default as api } from "+JSON.stringify(component.name)+";\n",{flag:"wx"});
 		await build({root:app,configFile:false,publicDir:false,logLevel:"silent",base:"./",build:{outDir:"bundled",assetsInlineLimit:0,modulePreload:false,rollupOptions:{input:entry,preserveEntrySignatures:"strict",output:{entryFileNames:"consumer.mjs"}}}});
@@ -72,7 +75,7 @@ export async function installStockZendSignatures({id,handoff,inputs,records,engi
 			const programs={};for(const [i,which] of ["original","boundary"].entries()){
 				const row=trial.clients["php-wasm"].rows[i];assert.equal(row.id,which);
 				const b=(i?inputs.bounds:inputs.client)["php-wasm"];
-				programs[which]=await exercise(dir,which,id,component.name,row,p.libs,browserPhpWasmCorpus,b,environment);
+				programs[which]=await exercise(dir,which,id,component.name,row,p.libs,browserPhpWasmCorpus,b,environment,adapt);
 			}
 			stages[stage]=programs;console.log(id+" "+trial.route+" "+stage+": both callers passed all 12 PHP execution modes");
 		}

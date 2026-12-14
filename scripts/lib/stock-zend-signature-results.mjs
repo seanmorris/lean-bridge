@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {copiedEngineIntegrity} from "./candidate-zend-npm-install.mjs";
 import {checkZendSignatureExecutions} from "./candidate-zend-signatures.mjs";
+import {checkZendFinExecutions} from "./candidate-zend-direct-fin.mjs";
+export const checkStockZendExecutions=(id,which,executions)=>id==="direct-fin"?checkZendFinExecutions(which,executions):checkZendSignatureExecutions(id,which,executions);
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 export function checkStockZendSignatureResult(id,s,p,trial){
 	const {api,component,runtime}=p.coordinates,cl=trial.clients["php-wasm"];
@@ -19,7 +21,7 @@ export function checkStockZendSignatureResult(id,s,p,trial){
 	const libs=Object.keys(p.libs).sort();
 	for(const [i,name] of ["original","boundary"].entries()){
 		const record=s.installed[name],row=cl.rows[i];assert.deepEqual([name,record.program,record.executions],[row.id,row.source,row.executions]);hex(record.chromium);hex(record.served);
-		checkZendSignatureExecutions(id,name,record.executions);
+		checkStockZendExecutions(id,name,record.executions);
 		const phases=record.executions.map(({at})=>[at,["ready","autoload","invalid","complete"].map(stage=>[stage,stage==="complete"||at.split("/")[2]==="startup"?libs:[]])]);
 		assert.equal(record.phases,hash(phases));
 	}

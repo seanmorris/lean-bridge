@@ -1885,6 +1885,13 @@ node "$VERIFIER/scripts/run-candidate-zend-direct-fin.mjs" "$PWD" --preflight di
 
 The preflight also checks both independently captured Lake snapshots. No direct-Fin cases qualify until the hosted artifacts are authenticated and the exact archives pass independent named installations.
 
+The independent direct-Fin installer reuses the signature installer's npm/Composer resolution, Vite bundling, loading-phase checks and relocation checks. It preserves the original direct-Fin report and its separate boundary report. To run the earlier control or the repaired release, supply the authenticated engine archive and locked Chromium as described in the signature instructions:
+
+```sh
+node scripts/reinstall-zend-direct-fin.mjs --control "$EARLIER_PRODUCT" "$ENGINE_ARCHIVE" "$scratch/direct-control.json"
+node scripts/reinstall-zend-direct-fin.mjs --repair "$PRODUCT" "$ENGINE_ARCHIVE" "$scratch/direct-installs.json"
+```
+
 ## Native PHP direct Fin arguments and results
 
 The [native PHP producer](https://github.com/seanmorris/lean-bridge/actions/runs/49200761117/job/151357527353) passed both independent builds on each author route. The [independent installed receipt](php-direct-fin-installs.json) qualifies four cases: direct `Fin` parameters and results on ordinary and reviewed routes. The co-produced C archive supplies no additional PHP cases.
