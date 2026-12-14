@@ -439,6 +439,8 @@ node scripts/reinstall-zend-signatures.mjs --repair "$PRODUCT" "$SUITE" "$ENGINE
 
 Set `CHROMIUM_PATH` if the locked browser is outside the normal Playwright cache. Each output path must be new, and the temporary directory needs at least 2 GiB of free space.
 
+The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49199824812/job/151354519367) passed all three suites. The [independent default-argument installations](zend-signature-defaults-installs.json) qualify two signature cases, one per author route. Both public programs reproduced the original results and library-loading phases in all supported execution modes after relocation.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.

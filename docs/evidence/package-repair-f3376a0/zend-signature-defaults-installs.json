@@ -1,0 +1,2085 @@
+{
+  "comparison": "34c02e02a179474cdc396f634f1b8756fc21c4e1de0cd399c4ca8b2a9dba46a3",
+  "control": "0fc35197d21266c73c59a082fdb060e3cb7e810c865692608175934a99591900",
+  "hosted": {
+    "attempt": 1,
+    "job": 151354519367,
+    "run": 49199824812
+  },
+  "log": "ff038ab221b52c6cbf3ed409b0e9759085a7d4564537cd3e7d1a90c9838023ed",
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": {
+    "ordinary-source": {
+      "group": {
+        "bounds": {
+          "php-wasm": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+        },
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "route": "ordinary-source",
+        "sources": {
+          "src/backends/php/brick-math.source.json": "d6e99c476f8d959a70f4548ff4a7d2a2500402a0046213a9836564a301d09b2e",
+          "tests/fixtures/onboarding/optional-parameters/Defaults.lean": "9c049717aced084b5951b17d1fdcae6c39f98abe8b03769cf8580597d1ae7541",
+          "tests/fixtures/onboarding/optional-parameters/LICENSE": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca",
+          "tests/fixtures/onboarding/optional-parameters/lakefile.toml": "c90e56ccd8c3225c5a8c810132ffef4dedf33580625f83a6f80de77afce9eb04",
+          "tests/fixtures/onboarding/optional-parameters/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/optional-parameters/package.json": "1555ef3e0ff36141a740db454abb18df7130d4f15c99829bc576b8af22e74805",
+          "tests/fixtures/optional-parameter-consumers/php.php": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f",
+          "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/closed-package-zip.mjs": "c0195e5c1145f1a9b8bdcbbd5f55a1477886714e1633fd2593687fdb6e45bdcf",
+          "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/optional-parameter-fixture.mjs": "6fb7703bf0f3748723d43a3e92131fa3a42e097131caa252d8543b3032c003df",
+          "tests/helpers/optional-parameter-ir.mjs": "7b8fd054c0e79f5d8d04001c01013e4ccebe4787a9c92d5b4f943c5fd4842b30",
+          "tests/helpers/optional-parameter-packages.mjs": "c54511f741c8889c078d89c9e2be2a0f541e52c4ba7ea2c6badc60daa5696e94",
+          "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+          "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+          "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+          "verifier:candidate-zend-signatures/defaults.php": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+        },
+        "tools": {
+          "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+          "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+          "node": "v22.23.5",
+          "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+        },
+        "trials": [
+          {
+            "original": "53d3df996b7751e365443962347fc1d2c9388aba7ef25349f064478057f42dcf",
+            "semantic": "28f9ac86a8642da4b2fa8b10021d0052f7ed659b0a93a5494b8b9a1f0b904a74"
+          },
+          {
+            "original": "53bb0b87cbcea7ba90a23f33afc4de34facc814a7a9dd59d1b92c593a3cb3fca",
+            "semantic": "28f9ac86a8642da4b2fa8b10021d0052f7ed659b0a93a5494b8b9a1f0b904a74"
+          }
+        ],
+        "verifier": "e1a2050c3a60c27c5e6c9caa0eb32c2caae1e380"
+      },
+      "packages": {
+        "zend": {
+          "api": "3544b0aae5e0a4f20c07079687dbae5f255c6b41022ce30db2f710987779993f",
+          "archives": {
+            "api": "1b4d9d9482ee4df37423e93e72a3df5940e79c1ab76cfc435b54fe3e13dd46cd",
+            "component": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb",
+            "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+          },
+          "component": "945be75792ad3f4f2523d44f9febbd1356cbeaff8e0317fd4c7d125848d2a9d7",
+          "coordinates": {
+            "api": {
+              "name": "example/optionalparameters-php-wasm",
+              "version": "1.0.0"
+            },
+            "component": {
+              "name": "@example/optionalparameters-php-wasm",
+              "version": "1.0.0"
+            },
+            "runtime": {
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            }
+          },
+          "declarations": [
+            "lean:Defaults.character",
+            "lean:Defaults.maybe",
+            "lean:Defaults.natural",
+            "lean:Defaults.present",
+            "lean:Defaults.text",
+            "lean:Defaults.unitValue",
+            "lean:Defaults.word"
+          ],
+          "drivers": {
+            "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+            "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+            "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+          },
+          "fileSet": "e61fdfc360ec1a1f13d5464cdd26d4551a8651992bb2a30b525878a0fc679514",
+          "libs": {
+            "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+              "bytes": 9045493,
+              "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+            },
+            "php8.4-lb_defaults_da05bd1765a36d95.so": {
+              "bytes": 30234,
+              "sha256": "dcb7aab94af0f9b8b3da32e4905908d75e035344fac0a283c9f54a6d49a6d5a7"
+            }
+          },
+          "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+          "locks": {
+            "api": "ab03f32dfe0977e805489c7116ec709ea76fe3ae",
+            "component": "sha512-qMLOElWVYmt1HCQDNQwdWlS5mShDZcAbc0PNt8C36e6wEKLrtkVIYrS7fo+Ste3K0hJReU3d7NHPWQhI1IQ47g==",
+            "runtime": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA=="
+          },
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "tools": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+            "node": "v22.23.5",
+            "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+            "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+          }
+        }
+      },
+      "stock": {
+        "composer": {
+          "direct": {
+            "example/optionalparameters-php-wasm": "1.0.0"
+          },
+          "packages": {
+            "brick/math": {
+              "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+              "version": "1.0.0"
+            },
+            "example/optionalparameters-php-wasm": {
+              "shasum": "ab03f32dfe0977e805489c7116ec709ea76fe3ae",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "drivers": {
+          "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+          "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+          "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+        },
+        "installed": {
+          "boundary": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "executions": [
+              {
+                "at": "chromium/bundled/lazy/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/lazy/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              }
+            ],
+            "phases": "931f3896672c06a8354d563021281433c569d77d53405685de56e7f8eedffede",
+            "program": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785",
+            "served": "a5c0207421ee1142c3b29ff0ce5448b7486d5c59fc8fab4ac8d3ce6dc1940107"
+          },
+          "original": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "executions": [
+              {
+                "at": "chromium/bundled/lazy/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/lazy/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              }
+            ],
+            "phases": "931f3896672c06a8354d563021281433c569d77d53405685de56e7f8eedffede",
+            "program": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f",
+            "served": "c63943f81ec5c730e8900f0ec403b73c21ae68c5e0393e679aefeab0ee4a45fe"
+          }
+        },
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+        "npm": {
+          "direct": {
+            "@example/optionalparameters-php-wasm": "1.0.0"
+          },
+          "packages": {
+            "@example/optionalparameters-php-wasm": {
+              "archive": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb",
+              "dependencies": {
+                "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+              },
+              "files": "98607379c3d869267c0032d967e8cc0382709ef9821a20e8e8c97d6b9ac25b56",
+              "integrity": "sha512-qMLOElWVYmt1HCQDNQwdWlS5mShDZcAbc0PNt8C36e6wEKLrtkVIYrS7fo+Ste3K0hJReU3d7NHPWQhI1IQ47g==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/php-wasm-copied-runtime": {
+              "archive": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+              "dependencies": {},
+              "files": "6f3af5052e6f975dc27d2ea8ba321cb104c769f4095738a461c372a2093da996",
+              "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            "php-wasm": {
+              "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+              "dependencies": {},
+              "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+              "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+              "version": "0.1.0"
+            }
+          }
+        },
+        "receipt": "37b7648763cc7012133a1333fbc588c5b7c8f6788a78cd2a0b1a74c33b4706cf",
+        "relocated": "e87b32957174c639617e4a107087912d1bc654cb83ffd3842e140852de9b88bc",
+        "tree": "c57acc17c5e4e6291ad9d179a8b042047d6071171c809c0c73d36dc25b2755c2"
+      },
+      "trials": {
+        "first": {
+          "capture": {
+            "author": "93d4b45ce8e4751b384d3a2119450002114cf54d1ee74de730f449e64976ab5d",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "ca272b062015093eb4fefdf44ede497cc40bb449b3caac04efd67c4d3fd5fc1e",
+            "manifest": {
+              "bindingIrSha256": "da05bd1765a36d957d26778c515f089cd941a2230edacad7f85b867a035d50c2",
+              "component": {
+                "id": "defaults@1.0.0",
+                "name": "defaults",
+                "version": "1.0.0"
+              },
+              "configurationSha256": "ca272b062015093eb4fefdf44ede497cc40bb449b3caac04efd67c4d3fd5fc1e",
+              "packageSet": "packages/php-wasm/php-wasm-package-set.json",
+              "packages": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "bytes": 120065,
+                  "ecosystem": "npm",
+                  "name": "@example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "role": "component",
+                  "sha256": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "bytes": 76703,
+                  "ecosystem": "composer",
+                  "name": "example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "role": "api",
+                  "sha256": "1b4d9d9482ee4df37423e93e72a3df5940e79c1ab76cfc435b54fe3e13dd46cd",
+                  "version": "1.0.0"
+                }
+              ],
+              "profile": "php-wasm-copied-v1",
+              "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "schemaVersion": 1,
+              "source": {
+                "lakeSnapshotSha256": "177c37c8d4c74678f356147a6ea2bc2417bd3c4c14924a32ef3a3a1412e88fd9",
+                "toolchain": "leanprover/lean4:v4.32.2",
+                "treeSha256": "c57acc17c5e4e6291ad9d179a8b042047d6071171c809c0c73d36dc25b2755c2"
+              }
+            },
+            "model": "d91a02021732b720d8260d48591aae9032d4ae7be8472351cee2b23d72eb6123",
+            "output": "42663c4e6072f2283cb3314729f11c90f28a482d3a44170a5a487fa3fb650892",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "37b7648763cc7012133a1333fbc588c5b7c8f6788a78cd2a0b1a74c33b4706cf",
+            "review": null,
+            "route": "ordinary-source",
+            "targets": [
+              "php-wasm"
+            ]
+          },
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "1b4d9d9482ee4df37423e93e72a3df5940e79c1ab76cfc435b54fe3e13dd46cd",
+                "component": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "dbf84d4bbd5433d67d7b4d5a45e7a3c88dc3958f593476b04f390a94707661e1",
+                  "source": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "550f28d6db4f7885b801096e6a7b469d21ad1798e6ee990653cd65f558f9f8c5",
+                  "source": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 76703,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                "sha256": "1b4d9d9482ee4df37423e93e72a3df5940e79c1ab76cfc435b54fe3e13dd46cd"
+              },
+              "component": {
+                "bytes": 120065,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                "sha256": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "da05bd1765a36d957d26778c515f089cd941a2230edacad7f85b867a035d50c2",
+            "contract": {
+              "fields": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+              "records": {
+                "artifacts.json": "4c3ee9a42bb30aaf8f5265b52e87db77c345cd5c8f1b51e1300818967de9203a",
+                "binding-ir.json": "ba46610e3663a76f18bc44f63d369e4b78501191c7deecd43ce2807ecb29b3c8",
+                "generated.lean": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+                "metadata.json": "21150aea9328d3a467ff2f8ee66ffd70b8e1f3fb69f5ac5f1737dd036fc97ec9",
+                "model.json": "d91a02021732b720d8260d48591aae9032d4ae7be8472351cee2b23d72eb6123",
+                "php-wasm-component.json": "945be75792ad3f4f2523d44f9febbd1356cbeaff8e0317fd4c7d125848d2a9d7"
+              }
+            },
+            "model": "d91a02021732b720d8260d48591aae9032d4ae7be8472351cee2b23d72eb6123",
+            "receipt": "37b7648763cc7012133a1333fbc588c5b7c8f6788a78cd2a0b1a74c33b4706cf",
+            "sourceTree": "c57acc17c5e4e6291ad9d179a8b042047d6071171c809c0c73d36dc25b2755c2"
+          },
+          "route": "ordinary-source"
+        },
+        "second": {
+          "capture": {
+            "author": "e24df72c1cf20f2904bd253073a06cf37b0dc9357c913be97fd40834af1038a6",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "ca272b062015093eb4fefdf44ede497cc40bb449b3caac04efd67c4d3fd5fc1e",
+            "manifest": {
+              "bindingIrSha256": "da05bd1765a36d957d26778c515f089cd941a2230edacad7f85b867a035d50c2",
+              "component": {
+                "id": "defaults@1.0.0",
+                "name": "defaults",
+                "version": "1.0.0"
+              },
+              "configurationSha256": "ca272b062015093eb4fefdf44ede497cc40bb449b3caac04efd67c4d3fd5fc1e",
+              "packageSet": "packages/php-wasm/php-wasm-package-set.json",
+              "packages": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "bytes": 120065,
+                  "ecosystem": "npm",
+                  "name": "@example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "role": "component",
+                  "sha256": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "bytes": 76703,
+                  "ecosystem": "composer",
+                  "name": "example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "role": "api",
+                  "sha256": "1b4d9d9482ee4df37423e93e72a3df5940e79c1ab76cfc435b54fe3e13dd46cd",
+                  "version": "1.0.0"
+                }
+              ],
+              "profile": "php-wasm-copied-v1",
+              "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "schemaVersion": 1,
+              "source": {
+                "lakeSnapshotSha256": "177c37c8d4c74678f356147a6ea2bc2417bd3c4c14924a32ef3a3a1412e88fd9",
+                "toolchain": "leanprover/lean4:v4.32.2",
+                "treeSha256": "c57acc17c5e4e6291ad9d179a8b042047d6071171c809c0c73d36dc25b2755c2"
+              }
+            },
+            "model": "d91a02021732b720d8260d48591aae9032d4ae7be8472351cee2b23d72eb6123",
+            "output": "d108c2bb75c446c777c2f229249e14e4b91bc70d527f663bdeef79994e910361",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "37b7648763cc7012133a1333fbc588c5b7c8f6788a78cd2a0b1a74c33b4706cf",
+            "review": null,
+            "route": "ordinary-source",
+            "targets": [
+              "php-wasm"
+            ]
+          },
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "1b4d9d9482ee4df37423e93e72a3df5940e79c1ab76cfc435b54fe3e13dd46cd",
+                "component": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "950c10d65ec32c4e08f91b6c7f191edd4dd24503a3401ca48fc9cea833175d23",
+                  "source": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "e76a6c853891d2f4b68e251daa9f7fd6b6d977c9475b9cbcc55bf61475e296bd",
+                  "source": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 76703,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                "sha256": "1b4d9d9482ee4df37423e93e72a3df5940e79c1ab76cfc435b54fe3e13dd46cd"
+              },
+              "component": {
+                "bytes": 120065,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                "sha256": "4bb5c736176cf562051ccfebbc1c6673d8eefc706af5fcd5748b3b332449cedb"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "da05bd1765a36d957d26778c515f089cd941a2230edacad7f85b867a035d50c2",
+            "contract": {
+              "fields": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+              "records": {
+                "artifacts.json": "4c3ee9a42bb30aaf8f5265b52e87db77c345cd5c8f1b51e1300818967de9203a",
+                "binding-ir.json": "ba46610e3663a76f18bc44f63d369e4b78501191c7deecd43ce2807ecb29b3c8",
+                "generated.lean": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+                "metadata.json": "21150aea9328d3a467ff2f8ee66ffd70b8e1f3fb69f5ac5f1737dd036fc97ec9",
+                "model.json": "d91a02021732b720d8260d48591aae9032d4ae7be8472351cee2b23d72eb6123",
+                "php-wasm-component.json": "945be75792ad3f4f2523d44f9febbd1356cbeaff8e0317fd4c7d125848d2a9d7"
+              }
+            },
+            "model": "d91a02021732b720d8260d48591aae9032d4ae7be8472351cee2b23d72eb6123",
+            "receipt": "37b7648763cc7012133a1333fbc588c5b7c8f6788a78cd2a0b1a74c33b4706cf",
+            "sourceTree": "c57acc17c5e4e6291ad9d179a8b042047d6071171c809c0c73d36dc25b2755c2"
+          },
+          "route": "ordinary-source"
+        }
+      }
+    },
+    "reviewed-ir": {
+      "group": {
+        "bounds": {
+          "php-wasm": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+        },
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "route": "reviewed-ir",
+        "sources": {
+          "src/backends/php/brick-math.source.json": "d6e99c476f8d959a70f4548ff4a7d2a2500402a0046213a9836564a301d09b2e",
+          "tests/fixtures/onboarding/optional-parameters/Defaults.lean": "9c049717aced084b5951b17d1fdcae6c39f98abe8b03769cf8580597d1ae7541",
+          "tests/fixtures/onboarding/optional-parameters/LICENSE": "b121c8c99c58da2314235a2fcae962771d2cfd08c8543f19f0930dc0894cb9ca",
+          "tests/fixtures/onboarding/optional-parameters/lakefile.toml": "c90e56ccd8c3225c5a8c810132ffef4dedf33580625f83a6f80de77afce9eb04",
+          "tests/fixtures/onboarding/optional-parameters/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/optional-parameters/package.json": "1555ef3e0ff36141a740db454abb18df7130d4f15c99829bc576b8af22e74805",
+          "tests/fixtures/optional-parameter-consumers/php.php": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f",
+          "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+          "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+          "tests/helpers/closed-package-zip.mjs": "c0195e5c1145f1a9b8bdcbbd5f55a1477886714e1633fd2593687fdb6e45bdcf",
+          "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+          "tests/helpers/fin-container-edge-closure.mjs": "2d1788a27ccd388a5779c251b01b0dc1370c8047362dc3720a7189815dd141a2",
+          "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+          "tests/helpers/optional-parameter-fixture.mjs": "6fb7703bf0f3748723d43a3e92131fa3a42e097131caa252d8543b3032c003df",
+          "tests/helpers/optional-parameter-ir.mjs": "7b8fd054c0e79f5d8d04001c01013e4ccebe4787a9c92d5b4f943c5fd4842b30",
+          "tests/helpers/optional-parameter-packages.mjs": "c54511f741c8889c078d89c9e2be2a0f541e52c4ba7ea2c6badc60daa5696e94",
+          "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+          "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+          "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+          "verifier:candidate-zend-signatures/defaults.php": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+        },
+        "tools": {
+          "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+          "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+          "node": "v22.23.5",
+          "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+        },
+        "trials": [
+          {
+            "original": "677c1a386fb8d00703e9160bae7b6f6c968a0d94b3a2d1ff28d18bcb1fb85830",
+            "semantic": "dcf8a2170140fdffeb3b207a37582cc4b565765a0ae1c1fff94df348450759d6"
+          },
+          {
+            "original": "57a543a2d14400cce89c0cf0684fa6b4237a5d2e2e8c5ecfd3e8e3d714a6790e",
+            "semantic": "dcf8a2170140fdffeb3b207a37582cc4b565765a0ae1c1fff94df348450759d6"
+          }
+        ],
+        "verifier": "e1a2050c3a60c27c5e6c9caa0eb32c2caae1e380"
+      },
+      "packages": {
+        "zend": {
+          "api": "b5eeb93ca9f22f556f403ef923b0222d6234b5d4087ce8ffc413cc5fc3c1dbbf",
+          "archives": {
+            "api": "e7a271740cfd6d6468099e1bfcde6fe5561695eab6a9a162671cb850dd960ac0",
+            "component": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db",
+            "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+          },
+          "component": "2250258a636a9d596a94fffc889b00069938374898deaad28c4f1f89d1546b09",
+          "coordinates": {
+            "api": {
+              "name": "example/optionalparameters-php-wasm",
+              "version": "1.0.0"
+            },
+            "component": {
+              "name": "@example/optionalparameters-php-wasm",
+              "version": "1.0.0"
+            },
+            "runtime": {
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            }
+          },
+          "declarations": [
+            "lean:Defaults.character",
+            "lean:Defaults.maybe",
+            "lean:Defaults.natural",
+            "lean:Defaults.present",
+            "lean:Defaults.text",
+            "lean:Defaults.unitValue",
+            "lean:Defaults.word"
+          ],
+          "drivers": {
+            "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+            "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+            "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+          },
+          "fileSet": "702970f7e7b9e738b3d61ebd4bcf901d0abe447619853ba330c01a00b07a84a3",
+          "libs": {
+            "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+              "bytes": 9045493,
+              "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+            },
+            "php8.4-lb_defaults_3a42fffd852b52c1.so": {
+              "bytes": 30234,
+              "sha256": "5326dcc4e9f57161e3cea2da2ed977cb67c5a5dd02567afa1aec233123e4a42b"
+            }
+          },
+          "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+          "locks": {
+            "api": "a609d8b8fab5c542c749121279467ebe045a98ec",
+            "component": "sha512-3iYsGUasORl69bsbR8SP8J6paXIqPF9oYbFXreXDbYb13ICNL0Thj+64GW2+8lvN5G/nauOGrSQGot0bVqQIYQ==",
+            "runtime": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA=="
+          },
+          "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+          "tools": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "lock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+            "node": "v22.23.5",
+            "nodeSha": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+            "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242"
+          }
+        }
+      },
+      "stock": {
+        "composer": {
+          "direct": {
+            "example/optionalparameters-php-wasm": "1.0.0"
+          },
+          "packages": {
+            "brick/math": {
+              "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+              "version": "1.0.0"
+            },
+            "example/optionalparameters-php-wasm": {
+              "shasum": "a609d8b8fab5c542c749121279467ebe045a98ec",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "drivers": {
+          "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+          "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+          "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+        },
+        "installed": {
+          "boundary": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "executions": [
+              {
+                "at": "chromium/bundled/lazy/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/lazy/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/strict",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/weak",
+                "observation": {
+                  "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              }
+            ],
+            "phases": "cf9b4a7ec291a91a175056e7618403fad6b88b63d87e97c54c631d44f1bfb9dc",
+            "program": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785",
+            "served": "ddcd35960f724d45f2891d5b8d7b765bd66dec3eeaa094ce1eba7bd111f9ae2b"
+          },
+          "original": {
+            "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+            "executions": [
+              {
+                "at": "chromium/bundled/lazy/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/lazy/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "chromium/bundled/startup/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/lazy/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/composer/startup/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/lazy/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/strict",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              },
+              {
+                "at": "node/embedded/startup/weak",
+                "observation": {
+                  "output": "optional-parameter-php:23\n",
+                  "php": "8.4.1",
+                  "word_bits": 32
+                }
+              }
+            ],
+            "phases": "cf9b4a7ec291a91a175056e7618403fad6b88b63d87e97c54c631d44f1bfb9dc",
+            "program": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f",
+            "served": "8cdac3c7ce77b068a33b14522e50457df622ce8f2523782447a6010d3b7312ff"
+          }
+        },
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+        "npm": {
+          "direct": {
+            "@example/optionalparameters-php-wasm": "1.0.0"
+          },
+          "packages": {
+            "@example/optionalparameters-php-wasm": {
+              "archive": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db",
+              "dependencies": {
+                "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+              },
+              "files": "821cea5172b1b3067c8423c80070e7fce1b40b9636cdb1ccc79c3aea4e2c5440",
+              "integrity": "sha512-3iYsGUasORl69bsbR8SP8J6paXIqPF9oYbFXreXDbYb13ICNL0Thj+64GW2+8lvN5G/nauOGrSQGot0bVqQIYQ==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/php-wasm-copied-runtime": {
+              "archive": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+              "dependencies": {},
+              "files": "6f3af5052e6f975dc27d2ea8ba321cb104c769f4095738a461c372a2093da996",
+              "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            "php-wasm": {
+              "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+              "dependencies": {},
+              "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+              "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+              "version": "0.1.0"
+            }
+          }
+        },
+        "receipt": "4c90d82e8f2db8d468c8e595dbb4ca865baf5ead4a62409faf14b603e23ba0e1",
+        "relocated": "1febbce3cee634de1c434bf63f66df6fc5b051cae6b5e13f50dd59aa4b991da3",
+        "tree": "bfbb3bad8282ea8d5d52527a918023599b227edbb61a420c4dc719c61dc37838"
+      },
+      "trials": {
+        "first": {
+          "capture": {
+            "author": "c6ec32c689ea7542873e32d4715fbe1622b6cbdc8067357733695971fdc3014b",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "fe1fa384fa4735ded8b3dab2dcac6135e4474881f36ac52175e21ad3488b88ac",
+            "manifest": {
+              "bindingIrSha256": "3a42fffd852b52c16a0873ccd6c4a0978ff3e1971130993a7ea62626232f81dc",
+              "component": {
+                "id": "defaults@1.0.0",
+                "name": "defaults",
+                "version": "1.0.0"
+              },
+              "configurationSha256": "fe1fa384fa4735ded8b3dab2dcac6135e4474881f36ac52175e21ad3488b88ac",
+              "packageSet": "packages/php-wasm/php-wasm-package-set.json",
+              "packages": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "bytes": 121043,
+                  "ecosystem": "npm",
+                  "name": "@example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "role": "component",
+                  "sha256": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "bytes": 77707,
+                  "ecosystem": "composer",
+                  "name": "example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "role": "api",
+                  "sha256": "e7a271740cfd6d6468099e1bfcde6fe5561695eab6a9a162671cb850dd960ac0",
+                  "version": "1.0.0"
+                }
+              ],
+              "profile": "php-wasm-copied-v1",
+              "reviewedBindingIrSha256": "3d6193e53b1e5c427433839ed8f7b3bec80dbf375e23b810848d64d65f453569",
+              "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "schemaVersion": 1,
+              "source": {
+                "lakeSnapshotSha256": "cddcb39a8481c4d9a91d1672e7054b5f79ab8d8e59419f3d38bd06450472a41f",
+                "toolchain": "leanprover/lean4:v4.32.2",
+                "treeSha256": "bfbb3bad8282ea8d5d52527a918023599b227edbb61a420c4dc719c61dc37838"
+              }
+            },
+            "model": "77affd382959422ea901e1a4bdbee46445bccac6a483e5508158ed3079b56922",
+            "output": "d4955c854bb982c83861390f48cdd53e3cd0c0bb8fc6c420cc954582e9d5a230",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "4c90d82e8f2db8d468c8e595dbb4ca865baf5ead4a62409faf14b603e23ba0e1",
+            "review": "354a10f1a218add83d620d1e747c79c9ddaa580d6ff988f58f87c1716d3bce48",
+            "route": "reviewed-ir",
+            "targets": [
+              "php-wasm"
+            ]
+          },
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "e7a271740cfd6d6468099e1bfcde6fe5561695eab6a9a162671cb850dd960ac0",
+                "component": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "37b065f642502541a94d4bbed5d30ebe938df70d5643b553d93c5ea3b8725c8f",
+                  "source": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "33226b27b7d6bd1e9f7710dc36dc1b9cbfb4c0b449a8eaa8c462353fc83b735f",
+                  "source": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+                }
+              ]
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 77707,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                "sha256": "e7a271740cfd6d6468099e1bfcde6fe5561695eab6a9a162671cb850dd960ac0"
+              },
+              "component": {
+                "bytes": 121043,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                "sha256": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "3a42fffd852b52c16a0873ccd6c4a0978ff3e1971130993a7ea62626232f81dc",
+            "contract": {
+              "fields": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+              "records": {
+                "artifacts.json": "c78ea42d23dd624d3ff05850c3427efc7ef50ba607fdd9d2453a05a404f55117",
+                "binding-ir.json": "a583261a29687ae4ccbb0e2f815264a2b12fa74aee39fd945f79065d4dc2e1f8",
+                "generated.lean": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+                "metadata.json": "7cb615d81a7046a323a755f07cce2b55349aed1a6797da3f86d5ae955eb97c4c",
+                "model.json": "77affd382959422ea901e1a4bdbee46445bccac6a483e5508158ed3079b56922",
+                "php-wasm-component.json": "2250258a636a9d596a94fffc889b00069938374898deaad28c4f1f89d1546b09"
+              }
+            },
+            "model": "77affd382959422ea901e1a4bdbee46445bccac6a483e5508158ed3079b56922",
+            "receipt": "4c90d82e8f2db8d468c8e595dbb4ca865baf5ead4a62409faf14b603e23ba0e1",
+            "sourceTree": "bfbb3bad8282ea8d5d52527a918023599b227edbb61a420c4dc719c61dc37838"
+          },
+          "route": "reviewed-ir"
+        },
+        "second": {
+          "capture": {
+            "author": "35e68764d7b0d3db75b3e869089ba0f5a1ef10788c8c33a867f7cffcb59bc348",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "fe1fa384fa4735ded8b3dab2dcac6135e4474881f36ac52175e21ad3488b88ac",
+            "manifest": {
+              "bindingIrSha256": "3a42fffd852b52c16a0873ccd6c4a0978ff3e1971130993a7ea62626232f81dc",
+              "component": {
+                "id": "defaults@1.0.0",
+                "name": "defaults",
+                "version": "1.0.0"
+              },
+              "configurationSha256": "fe1fa384fa4735ded8b3dab2dcac6135e4474881f36ac52175e21ad3488b88ac",
+              "packageSet": "packages/php-wasm/php-wasm-package-set.json",
+              "packages": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "bytes": 121043,
+                  "ecosystem": "npm",
+                  "name": "@example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                  "role": "component",
+                  "sha256": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "bytes": 77707,
+                  "ecosystem": "composer",
+                  "name": "example/optionalparameters-php-wasm",
+                  "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                  "role": "api",
+                  "sha256": "e7a271740cfd6d6468099e1bfcde6fe5561695eab6a9a162671cb850dd960ac0",
+                  "version": "1.0.0"
+                }
+              ],
+              "profile": "php-wasm-copied-v1",
+              "reviewedBindingIrSha256": "3d6193e53b1e5c427433839ed8f7b3bec80dbf375e23b810848d64d65f453569",
+              "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "schemaVersion": 1,
+              "source": {
+                "lakeSnapshotSha256": "cddcb39a8481c4d9a91d1672e7054b5f79ab8d8e59419f3d38bd06450472a41f",
+                "toolchain": "leanprover/lean4:v4.32.2",
+                "treeSha256": "bfbb3bad8282ea8d5d52527a918023599b227edbb61a420c4dc719c61dc37838"
+              }
+            },
+            "model": "77affd382959422ea901e1a4bdbee46445bccac6a483e5508158ed3079b56922",
+            "output": "9eb6a91b804b6f18cfc80f141d0460ae01794767395a1087d9b0b7ad6aa34c96",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "4c90d82e8f2db8d468c8e595dbb4ca865baf5ead4a62409faf14b603e23ba0e1",
+            "review": "354a10f1a218add83d620d1e747c79c9ddaa580d6ff988f58f87c1716d3bce48",
+            "route": "reviewed-ir",
+            "targets": [
+              "php-wasm"
+            ]
+          },
+          "clients": {
+            "php-wasm": {
+              "archives": {
+                "api": "e7a271740cfd6d6468099e1bfcde6fe5561695eab6a9a162671cb850dd960ac0",
+                "component": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db",
+                "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              },
+              "rows": [
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "optional-parameter-php:23\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "original",
+                  "record": "63f6e3b91ad955c89560ec7e7a94cc75deee9d632876180ebf4292b780c72856",
+                  "source": "860865d35e2aec545f331723864b0de2507f38857d1a2f81455a52d138f8dc4f"
+                },
+                {
+                  "executions": [
+                    {
+                      "at": "chromium/bundled/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "chromium/bundled/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/composer/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/lazy/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/strict",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    },
+                    {
+                      "at": "node/embedded/startup/weak",
+                      "observation": {
+                        "output": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                        "php": "8.4.1",
+                        "word_bits": 32
+                      }
+                    }
+                  ],
+                  "id": "boundary",
+                  "record": "2831428bf7a55a0314ec3c41f168baa7bee5ac4f60572f3fd9c6228d484e7817",
+                  "source": "3df55b17e01e61511b0ff281d31967fbd52c672dfe47539c7313914160971785"
+                }
+              ]
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "api": {
+                "bytes": 77707,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0-php-wasm.zip",
+                "sha256": "e7a271740cfd6d6468099e1bfcde6fe5561695eab6a9a162671cb850dd960ac0"
+              },
+              "component": {
+                "bytes": 121043,
+                "path": "packages/php-wasm/archives/example-optionalparameters-php-wasm-1.0.0.tgz",
+                "sha256": "156af6a8b5dc4095609a4fedb6e994ff850e773cadf107fc0abef8515a96d8db"
+              },
+              "runtime": {
+                "bytes": 1661063,
+                "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+              }
+            },
+            "binding": "3a42fffd852b52c16a0873ccd6c4a0978ff3e1971130993a7ea62626232f81dc",
+            "contract": {
+              "fields": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+              "records": {
+                "artifacts.json": "c78ea42d23dd624d3ff05850c3427efc7ef50ba607fdd9d2453a05a404f55117",
+                "binding-ir.json": "a583261a29687ae4ccbb0e2f815264a2b12fa74aee39fd945f79065d4dc2e1f8",
+                "generated.lean": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+                "metadata.json": "7cb615d81a7046a323a755f07cce2b55349aed1a6797da3f86d5ae955eb97c4c",
+                "model.json": "77affd382959422ea901e1a4bdbee46445bccac6a483e5508158ed3079b56922",
+                "php-wasm-component.json": "2250258a636a9d596a94fffc889b00069938374898deaad28c4f1f89d1546b09"
+              }
+            },
+            "model": "77affd382959422ea901e1a4bdbee46445bccac6a483e5508158ed3079b56922",
+            "receipt": "4c90d82e8f2db8d468c8e595dbb4ca865baf5ead4a62409faf14b603e23ba0e1",
+            "sourceTree": "bfbb3bad8282ea8d5d52527a918023599b227edbb61a420c4dc719c61dc37838"
+          },
+          "route": "reviewed-ir"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "independent-php-wasm-named-signature-installations",
+  "suite": "defaults",
+  "uploads": {
+    "ordinary-source": {
+      "bytes": 4905603,
+      "digest": "sha256:6503d9446cbe0079761323d2b9e4128fa4f0640a1f1560d0e805d924abd2e07a",
+      "id": 16712865722
+    },
+    "reviewed-ir": {
+      "bytes": 5043970,
+      "digest": "sha256:e4cc4bfd51cf430ef8bafb66fa2aec537c33bd1e915a2a5b6e200ecf13fb1ef2",
+      "id": 16712751928
+    }
+  },
+  "verifier": "e1a2050c3a60c27c5e6c9caa0eb32c2caae1e380"
+}

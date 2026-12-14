@@ -81,3 +81,13 @@ export function stockZendSignatureKeys(history,r,occupied){
 	assert.deepEqual([roots.size,uploads.size,components.size,hash(groups)],[8,2,2,r.comparison]);
 	for(const k of keys)assert.ok(!occupied.has(k),"already counted: "+k);return keys;
 }
+export const zendSignatureRepairedReceipts={defaults:"83dbaacf14d91e9b33355ede6eba6ee5102e1283723db6f6d9c1b097dcba6b91"};
+export async function installedStockZendSignatures(read,occupied){
+	const keys=[],seen=new Set(occupied);
+	for(const [suite,pin] of Object.entries(zendSignatureRepairedReceipts)){
+		const raw=await read("zend-signature-"+suite+"-installs.json");assert.equal(sha256(raw),pin);
+		const history=JSON.parse(await read("../candidate-226b7fe8/zend-"+suite+".json")),r=JSON.parse(raw);assert.equal(r.suite,suite);
+		const ids=stockZendSignatureKeys(history,r,seen);for(const id of ids){seen.add(id);keys.push(id);}
+	}
+	return keys;
+}
