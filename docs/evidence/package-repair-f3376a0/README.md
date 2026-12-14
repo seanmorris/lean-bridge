@@ -59,6 +59,19 @@ To reproduce, select the JDK 22.0.2 executables (`LEAN_BRIDGE_JAVA`, `LEAN_BRIDG
 node scripts/replay-candidate-jvm-host-fields.mjs /path/to/new-receipt.json --repair
 ```
 
+### Reproduce the Java and Kotlin Subtype field checks
+
+The [field receipt](maven-subtype-fields.json) uses the two full `NestedCheckedRecords` Maven packages from the [original builds](https://github.com/seanmorris/lean-bridge/actions/runs/49090057693). Java and Kotlin passed a 131-bit word to `Api.first`, checked that a zero word was rejected specifically by `mkWord`, then distinguished the enclosing `mkPacket` rejection and called the API again. Both programs ran from fresh Maven installs and again after relocation. This covers the field, not a direct Subtype parameter.
+
+With the pinned JDK, Kotlin, Maven and third-party feed used for the nested Maven installs, an empty output directory, and the repaired checkout in `PRODUCT`:
+
+```sh
+for route in ordinary-full reviewed-full; do
+  node scripts/reinstall-nested-maven.mjs --repair "$PRODUCT" "$OUT" "$route" 49090057693 151004311467 --word-field
+done
+node scripts/archive-nested-maven-word.mjs "$OUT" "$OUT/maven-subtype-fields.json"
+```
+
 ### Reproduce the C# host-object field installs
 
 The [host-field build](https://github.com/seanmorris/lean-bridge/actions/runs/49194271131) produced `Workshop.Host` twice on each route. Two fresh C# projects restored the exact packages from offline feeds and compiled only the original caller and its negative fixture. The C# compiler rejected a `Pair<object>` where the API required `Pair<Meter>` (CS1503). The valid caller confirmed that the two fields retained the original object identities, including after relocation, while byte arrays were copied. The [receipt](nuget-host-field-installs.json) binds both runs to the assemblies and native libraries in each package. Reproduce it with `node scripts/replay-candidate-clr-host-fields.mjs /path/to/new-receipt.json --repair`, using the same pinned .NET host and isolated runtime image as the NuGet packet replay.

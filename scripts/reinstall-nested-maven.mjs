@@ -16,11 +16,13 @@ import {checkNestedMavenPair} from "./lib/repaired-nested-maven-builds.mjs";
 import {withRepairedMavenInstaller} from "./lib/repaired-jvm-resolution.mjs";
 import {compileResolvedMavenClient} from "./lib/repaired-owned-maven-installs.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {nestedWordCaller,nestedWordField,nestedWordOutput} from "./lib/nested-maven-subtype-field.mjs";
 const [flag,checkout,outPath,key,...options]=process.argv.slice(2),repair=flag==="--repair";
-const inspect=options.at(-1)==="--inspect-only";if(inspect)options.pop();
+const inspect=options.at(-1)==="--inspect-only",word=options.at(-1)==="--word-field";if(inspect||word)options.pop();
+if(word)assert.ok(repair&&["ordinary-full","reviewed-full"].includes(key),"Word requires a repaired input-bearing package");
 assert.ok((repair||flag==="--control")&&nestedMavenRoutes.includes(key)&&(repair?options.length===2:options.length<=1),
 	"Expected --control CHECKOUT OUTPUT_DIR ROUTE [ZIP] [--inspect-only] or --repair CHECKOUT OUTPUT_DIR ROUTE RUN JOB [--inspect-only]");
-const out=await realpath(outPath),target=join(out,key+".json");if(!inspect)await assert.rejects(lstat(target),{code:"ENOENT"});
+const out=await realpath(outPath),target=join(out,key+(word?"-word":"")+".json");if(!inspect)await assert.rejects(lstat(target),{code:"ENOENT"});
 const cwd=await realpath(checkout);process.chdir(cwd);const git=(...a)=>execFileSync("git",a,{cwd});
 const product=repair?workshopPackageProduct:corpusCandidate;assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 const [route,...suffix]=key.split("-"),mode=suffix.join("-"),baseline=await nestedMavenControl(route,mode),ref=await historicalNestedMaven(route,mode),suite=ref.suite;
@@ -55,12 +57,20 @@ await withBoundedCandidateArchive(a,repair?null:options[0],256,async root=>{
 	if(inspect){console.log(key,"authenticated original archives, both builds, APIs, Java/Kotlin callers and all six runs; no stock install claimed");return;}
 	const dir=join(root,"records",route,mode),handoff=join(dir,"handoff"),slug="nestedcheckedrecords",prefix="archives/"+slug+"-1.0.0.";
 	const original={archiveSha256:checked.build.archives[prefix+"jar"],pomSha256:checked.build.archives[prefix+"pom"],resolvedDependencies:Object.entries(callbackJvmLibraries).map(([mavenPath,sha256])=>({mavenPath,sha256}))};
+	let site=null;
+	if(word){
+		for(const [i,c] of captures.entries()){
+			const raw=await readFile(join(dir,"build-"+i+"/model.json"));assert.equal(sha256(raw),c.model);
+			const current=nestedWordField(JSON.parse(raw).bindingIr);if(site)assert.deepEqual(current,site);site=current;
+		}
+	}
 	const clients={};await withRepairedMavenInstaller(async install=>{
 		for(const h of ["java","kotlin"]){
 			const code=await readFile(join(dir,"consumer."+(h==="java"?"java":"kt")));assert.equal(sha256(code),baseline.clients[h].source);
-			clients[h]=await install(slug,handoff,original,input=>compileResolvedMavenClient(input,h,code,baseline.clients[h].stdout));console.log(key,h,"resolved by name, compiled, installed and relocated");
+			const caller=word?await nestedWordCaller(h,route):code,expected=word?nestedWordOutput(route):baseline.clients[h].stdout;
+			clients[h]=await install(slug,handoff,original,input=>compileResolvedMavenClient(input,h,caller,expected));console.log(key,h,"resolved by name, compiled, installed and relocated");
 		}
 	});
-	const bytes=canonicalJson({scope:"stock-installed-nested-maven",product,verifier,route,mode,hosted:{run:rid,job:jid,attempt:1,upload:a.id,digest:a.digest,bytes:a.size_in_bytes,log:sha256(log)},comparison,captures,baseline:baseline.reference,checked,clients});
+	const bytes=canonicalJson({scope:word?"stock-installed-nested-maven-subtype-field":"stock-installed-nested-maven",product,verifier,route,mode,hosted:{run:rid,job:jid,attempt:1,upload:a.id,digest:a.digest,bytes:a.size_in_bytes,log:sha256(log)},comparison,captures,baseline:baseline.reference,checked,clients,...word?{site}:{}});
 	await writeFile(target,bytes,{flag:"wx"});console.log(key,sha256(bytes));
 });

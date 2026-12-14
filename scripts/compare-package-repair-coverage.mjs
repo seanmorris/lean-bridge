@@ -19,6 +19,7 @@ import {unpackZendOwnerStock,zendOwnerStockControls} from "./lib/stock-zend-owne
 import {installedStockEnvelope} from "./lib/stock-recursive-envelope-evidence.mjs";
 import {installedRepairedPulls} from "./lib/repaired-zend-pulls-installs.mjs";
 import {qualifyStockNestedMaven} from "./lib/stock-nested-maven-evidence.mjs";
+import {installedNestedWordFields} from "./lib/stock-nested-maven-word.mjs";
 import {installedOptionReplyCases} from "./lib/stock-option-reply-installs.mjs";
 import {partitionRepairProgress,repairedWorkshopCases,repairedWorkshopSettlementCases} from "./lib/workshop-package-repair-observations.mjs";
 import {workshopIoCases} from "./lib/repaired-workshop-io.mjs";
@@ -310,6 +311,7 @@ current.push(...await installedStockPerlPackets(bytes,new Set(current)));
 current.push(...await installedStockEnvelope(bytes,new Set(current)));
 current.push(...await installedRepairedPulls(bytes,new Set(current)));
 current.push(...await qualifyStockNestedMaven(JSON.parse(await bytes("nested-maven-stock-controls.json")),JSON.parse(await bytes("nested-maven-stock-installs.json")),new Set(current)));
+current.push(...await installedNestedWordFields(await bytes("nested-maven-stock-installs.json"),await bytes("maven-subtype-fields.json"),new Set(current)));
 current.push(...await installedOptionReplyCases(bytes,new Set(current)));
 current.push(...await installedStockClrPacketPositions(bytes,new Set(current)));
 current.push(...installedRepairedClrIterators(await bytes("../candidate-226b7fe8/clr-immediate.json"),await bytes("nuget-iterator-installs.json"),new Set(current)));
