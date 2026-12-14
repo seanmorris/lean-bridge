@@ -34,6 +34,7 @@ import {installedRustJournalCases} from "./lib/rust-journal-keys.mjs";
 import {installedPythonJournalCases} from "./lib/python-journal-keys.mjs";
 import {installedPythonCountingCases} from "./lib/python-counting-keys.mjs";
 import {installedPythonRackCases} from "./lib/python-rack-keys.mjs";
+import {installedPythonNominalCases} from "./lib/python-nominal-keys.mjs";
 import {installedStockRustPairCases} from "./lib/rust-pair-installed-keys.mjs";
 import {installedStationFields} from "./lib/station-installed-keys.mjs";
 import {installedPortableOwnerFields} from "./lib/portable-owner-installs.mjs";
@@ -344,6 +345,7 @@ current.push(...installedRustJournalCases(await bytes("rust-journal-control.json
 current.push(...installedPythonJournalCases(await bytes("python-journal-control.json"),await bytes("python-journal-installs.json"),new Set(current)));
 current.push(...installedPythonCountingCases(await bytes("python-counting-control.json"),await bytes("python-counting-installs.json"),new Set(current)));
 current.push(...installedPythonRackCases(await bytes("python-rack-control.json"),await bytes("python-rack-installs.json"),new Set(current)));
+current.push(...installedPythonNominalCases(await bytes("python-nominal-control.json"),await bytes("python-nominal-installs.json"),new Set(current)));
 current.push(...installedStockRustPairCases(await bytes("rust-pair-control.json"),await bytes("rust-pair-installs.json"),new Set(current)));
 current.push(...installedStationFields(await bytes("station-control.json"),await bytes("station-installs.json"),new Set(current)));
 current.push(...installedPortableOwnerFields(await bytes("portable-owner-controls.json"),await bytes("portable-owner-installs.json"),new Set(current)));
