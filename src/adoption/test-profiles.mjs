@@ -1061,6 +1061,7 @@ const profileManifest = Object.freeze({
 		, "installed-php-proof"
 		, "installed-perl-proof"
 		, "installed-perl-checked"
+		, "installed-perl-direct-subtype"
 		, "repaired-perl-proof"
 		, "repaired-php-proof"
 		, "repaired-recursive-packet"

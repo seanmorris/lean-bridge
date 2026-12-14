@@ -12,6 +12,7 @@ import {perlSubtypeObserved,perlSubtypePins} from "../scripts/lib/candidate-perl
 import {repairedPacketSources} from "../scripts/lib/repaired-perl-packet-builds.mjs";
 import {perlDirectSubtypeContracts,perlDirectSubtypeContractHash,perlDirectSubtypeAuthority,perlDirectSubtypeReview,perlDirectSubtypeOpenedPins} from "../scripts/lib/stock-perl-direct-subtype.mjs";
 import {perlDirectSubtypeRepairedFiles,perlDirectSubtypeCodeTree,perlDirectSubtypeRoutes} from "../scripts/lib/repaired-perl-direct-subtype.mjs";
+import {perlDirectSubtypeCallers,perlDirectSubtypeObserver} from "../scripts/lib/stock-perl-direct-subtype-installs.mjs";
 const raw=readFileSync(new URL("../docs/evidence/candidate-226b7fe8/perl-direct-subtype.json",import.meta.url)),old=JSON.parse(raw),hash=v=>sha256(canonicalJson(v));
 test("the compact identities derive from the independently accepted original CPAN packages and every original ABI/mode observation",()=>{
 	assert.equal(sha256(raw),perlDirectSubtypeAuthority);assert.equal(raw.toString(),canonicalJson(old));assert.deepEqual(directSubtypeKeys(old,"perl"),perlDirectSubtypeRoutes.map(r=>"perl/subtype/"+r+"/parameter"));const contracts=perlDirectSubtypeContracts();assert.equal(hash(contracts),perlDirectSubtypeContractHash);for(const route of perlDirectSubtypeRoutes)
@@ -36,4 +37,10 @@ test("repaired inputs permit only the measured C-family helper change and preser
 });
 test("the scoped producer compiles only on the fresh hosted checkout and preserves actual data if acceptance fails",()=>{
 	const source=readFileSync(new URL("../scripts/run-repaired-perl-direct-subtype.mjs",import.meta.url),"utf8"),workflow=readFileSync(new URL("../.github/workflows/repaired-perl-direct-subtype.yml",import.meta.url),"utf8");assert.ok(source.includes('assert.equal(process.env.GITHUB_ACTIONS,"true"'));assert.ok(source.includes('join(process.env.GITHUB_WORKSPACE,"candidate")'));assert.ok(source.includes('cache: {policy: "off",directory: null}'));assert.ok(source.indexOf('await save(join(dir,"data.json"),data)')<source.indexOf('const opened=await openStockPerlDirectSubtype'));assert.ok(source.includes('join(dir,"failure.json")'));assert.ok(source.includes('assert.equal(roots.size,8)'));assert.match(workflow,/CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9/u);assert.match(workflow,/ci\/vo1224-repaired-perl-direct-subtype/u);assert.equal((workflow.match(/if: \$\{\{ always\(\) \}\}/gu)??[]).length,2);
+});
+test("provider observation preserves the original unless-caller main entry point and cannot replace public execution with require",()=>{
+	const observer=readFileSync(new URL("./fixtures/candidate-perl-direct-subtype/ObserveProviders.pm",import.meta.url)),caller=readFileSync(new URL("./fixtures/structural-subtype-consumers/perl.pl",import.meta.url),"utf8"),program=readFileSync(new URL("../scripts/lib/stock-perl-direct-subtype-program.mjs",import.meta.url),"utf8");assert.equal(sha256(observer),perlDirectSubtypeObserver);assert.ok(caller.includes("unless (caller)"));assert.ok(observer.toString().includes("END {"));assert.doesNotMatch(observer.toString(),/require\s*\(?abs_path/u);assert.ok(program.includes('"-MObserveProviders="'));assert.ok(program.includes('assert.equal(r.stderr,"")'));assert.ok(program.includes("checkSubtypePair(values.map"));for(const route of perlDirectSubtypeRoutes)
+	{
+		const pins=perlDirectSubtypeCallers(route),row=old.records[route].originals.first.installs[0];assert.deepEqual([pins.original,pins.boundary,pins.observer],[row.caller,row.probe,perlDirectSubtypeObserver]);
+	}
 });
