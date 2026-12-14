@@ -1,0 +1,340 @@
+{
+  "assurance": [],
+  "capabilities": [
+    {
+      "category": "runtime",
+      "documentation": {
+        "details": "",
+        "summary": "Read or change files, directories, or their metadata."
+      },
+      "id": "capability:native.filesystem",
+      "requirement": "required"
+    }
+  ],
+  "component": {
+    "id": "dials@1.0.0",
+    "name": "dials",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [
+        "capability:native.filesystem"
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Dials.checked; close on exhaustion or early exit."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:EIO.Dials.checked",
+          "error:Step.Dials.checked"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.checked",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "checked",
+      "overloadKey": "Dials.checked",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "limit",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Dials.checked",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/native-effects-v1": {
+            "close": [
+              "capability:native.filesystem"
+            ]
+          },
+          "lean-bridge.dev/pull-effect": "EIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Dials.finish",
+            "next": "Dials.checkedNext",
+            "open": "Dials.checked"
+          },
+          "lean-lang.org/effect": "EIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous BaseIO entry Dials.counts."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.counts",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "counts",
+      "overloadKey": "Dials.counts",
+      "owner": null,
+      "parameters": [],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Dials.counts",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [
+        "capability:native.filesystem"
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Dials.sequence; close on exhaustion or early exit."
+      },
+      "effects": [
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.sequence",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "sequence",
+      "overloadKey": "Dials.sequence",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "limit",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Dials.sequence",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/native-effects-v1": {
+            "close": [
+              "capability:native.filesystem"
+            ]
+          },
+          "lean-bridge.dev/pull-effect": "BaseIO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Dials.finish",
+            "next": "Dials.next",
+            "open": "Dials.sequence"
+          },
+          "lean-lang.org/effect": "BaseIO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [
+        "capability:native.filesystem"
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Pull elements from Dials.units; close on exhaustion or early exit."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:Step.Dials.units"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Dials.units",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "units",
+      "overloadKey": "Dials.units",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "limit",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "unit"
+        }
+      },
+      "resultMode": "iterator",
+      "source": {
+        "declaration": "Dials.units",
+        "extensions": {
+          "lean-bridge.dev/host-members": [],
+          "lean-bridge.dev/native-effects-v1": {
+            "close": [
+              "capability:native.filesystem"
+            ]
+          },
+          "lean-bridge.dev/pull-effect": "IO",
+          "lean-bridge.dev/pull-protocol": {
+            "close": "Dials.finish",
+            "next": "Dials.nextUnit",
+            "open": "Dials.units"
+          },
+          "lean-bridge.dev/step-failure": "IO.Error",
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled synchronous IO API for dials."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Typed synchronous failure of Dials.checked."
+      },
+      "id": "error:EIO.Dials.checked",
+      "name": "EIO_Dials_checked",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Dials.checked."
+      },
+      "id": "error:Step.Dials.checked",
+      "name": "Step_Dials_checked",
+      "payload": {
+        "kind": "primitive",
+        "name": "string"
+      }
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "Failure while pulling from Dials.units."
+      },
+      "id": "error:Step.Dials.units",
+      "name": "Step_Dials_units",
+      "payload": null
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 3,
+  "types": []
+}

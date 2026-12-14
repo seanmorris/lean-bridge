@@ -2077,6 +2077,12 @@ The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/4
 
 The release ledger admits six resource-field cases: `Claim.holder` on Python, Ruby and Rust, through ordinary-source and reviewed-IR authors. Full and result-only APIs, both Python floors, clean builds and relocations are required evidence, not extra matrix cases. Grant's subtype fields were already covered and receive no additional credit here.
 
+## Rust synchronous iterators — qualification in progress
+
+Rust Dials uses two crates: the component and its content-addressed shared runtime. A consumer requests only `dials = "=1.0.0"`; Cargo selects the exact runtime dependency with its async feature disabled. Both original crate pairs have been authenticated and reopened, including regeneration of the component adapters, native loader and shared-runtime sources. Rust's own original and boundary callers remain unchanged.
+
+`scripts/run-repaired-rust-dials.mjs` prepares both original author selections from the repaired checkout, forwards their real Lake snapshots, disables compiler caches and captures the actual native IO build outputs. The scoped hosted workflow also retains the exact locked third-party Cargo closure. Preparing that closure fetches and vendors the pinned sources; it does not compile Rust or Lean. The offline consumer will compile only the downstream Rust application and dependencies, then remove its source, registry and tool access and execute both callers at two physical locations. Those independent executions are still required before either iterator signature receives matrix credit.
+
 ## Ruby synchronous iterators
 
 Ruby's remaining two cases are synchronous iterator signatures, not asynchronous streams. The original Dials package exposes `BaseIO`, `EIO` and `IO` pull protocols. Its unchanged callers check normal and early iteration, empty and exhausted cursors, factory and step errors, unit-valued pulls, recovery, wrong-thread use, GC cleanup and process-shutdown cleanup.
