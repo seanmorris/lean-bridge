@@ -83,7 +83,8 @@ export function stockZendSignatureKeys(history,r,occupied){
 }
 export const zendSignatureRepairedReceipts={
 	defaults:"83dbaacf14d91e9b33355ede6eba6ee5102e1283723db6f6d9c1b097dcba6b91",
-	dependent:"c680eaa323ed4f3b1884f97311d64d3a0c083bb33827132a4e1a0cf158c4ac7e"
+	dependent:"c680eaa323ed4f3b1884f97311d64d3a0c083bb33827132a4e1a0cf158c4ac7e",
+	specializations:"5242b7bd4936bc11ef4c81a5cfe783a374554c810a1329cb7f2497c429dc720e"
 };
 export async function installedStockZendSignatures(read,occupied){
 	const keys=[],seen=new Set(occupied);

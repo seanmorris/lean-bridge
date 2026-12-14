@@ -443,6 +443,8 @@ The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/4
 
 The [independent dependent-bound installations](zend-signature-dependent-installs.json) qualify two more signature cases. The valid and boundary programs check a bound determined by the earlier argument, including rejection and recovery, in the same 12 execution modes before and after relocation.
 
+The [independent specialization installations](zend-signature-specializations-installs.json) qualify the six generic, implicit and instance signature cases. The original finite specializations, wide integer and string boundaries, and later successful calls all pass in the installed and relocated applications. Together, these three independent suites qualify ten PHP-Wasm signatures.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.
