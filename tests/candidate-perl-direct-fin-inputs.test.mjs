@@ -31,6 +31,9 @@ test("retain the exact component and runtime; preserve four ABIs, two install mo
 		cold: [perlFinOutput,portableFinOutput],relocated: [perlFinOutput,portableFinOutput],
 		traces: Object.fromEntries(Object.entries(archives).map(([k,v])=>[k,{archive: v.sha256,operation: mode==="build-xs"?"generated-xs-only":"prebuilt-xs"}]))})));
 	const client={component: archives.component.sha256,runtime: archives.runtime.sha256,installs};assert.equal(perlDirectFinObserved("perl",client).observations.length,8);
+	const single={...client,installs:installs.slice(0,2)};assert.throws(()=>perlDirectFinObserved("perl",single));
+	assert.equal(perlDirectFinObserved("perl",single,[perlProofConfigs[0]]).observations.length,2);
+	for(const configs of [[],["unknown-abi"],[perlProofConfigs[0],perlProofConfigs[0]]])assert.throws(()=>perlDirectFinObserved("perl",single,configs));
 	for(const edit of [c=>{c.installs.pop();},c=>{c.installs[1]=c.installs[0];},c=>{c.installs[3].relocated.pop();},c=>{c.installs[7].traces.runtime.operation="prebuilt-xs";},c=>{c.runtime=c.component;},c=>{c.installs[2].probe=perlFinOriginal;}])
 	{const changed=structuredClone(client);edit(changed);assert.throws(()=>perlDirectFinObserved("perl",changed));}
 });

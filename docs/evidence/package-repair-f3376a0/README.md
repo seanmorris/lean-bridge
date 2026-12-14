@@ -1887,6 +1887,18 @@ LEAN_BRIDGE_REPAIRED_PERL_SIGNATURES=1 node "$VERIFIER/scripts/run-candidate-per
 
 The repaired source fingerprint retains the original Lean program and public callers. It permits only the approved installation-helper and pkg-config support changes. Qualification still requires authenticated hosted artifacts and independent installs of the exact two CPAN distributions.
 
+The independent installer requests only `LeanBridge::NativeFin`; stock cpanm resolves `LeanBridge::Runtime` from the closed feed. It transfers no author checkout or Lean compiler into the consumer. Set `PERL_PREFIXES` to the directory containing all four pinned Perl prefixes and use the same offline consumer image as the other CPAN checks:
+
+```sh
+export LEAN_BRIDGE_NATIVE_REPLAY_IMAGE=sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6
+node scripts/reinstall-perl-direct-fin.mjs --control "$EARLIER_PRODUCT" "$PERL_PREFIXES" "$scratch/fin-control.json"
+node scripts/reinstall-perl-direct-fin.mjs --repair "$PRODUCT" "$PERL_PREFIXES" "$scratch/fin-installs.json"
+```
+
+Each one-ABI consumer checks both XS installation modes; the collector requires all four ABIs on both author routes before accepting a receipt. An isolated successful ABI chunk cannot qualify a case by itself.
+
+The [independent historical scalar-Fin control](perl-direct-fin-control.json) passes all four ABIs and both installation modes on both author routes. Stock cpanm resolves the component and runtime by module name, and both the original and boundary programs pass after relocation. These earlier archives validate the installer but do not qualify the repaired release.
+
 ## PHP-Wasm direct Fin arguments and results
 
 The separate `candidate-zend-direct-fin.yml` producer accepts the scoped `ci/vo1224-repaired-zend-direct-fin/` tag for the repaired release. It checks direct `Fin` parameters and results, not value-dependent signatures or refined callbacks. Each route uses two uncached compilations; the capture binds the actual compiler return to the reviewed author snapshot, configuration, binding model, runtime, receipt and all three package roles. Its two original programs run in all 12 Node and Chromium modes.

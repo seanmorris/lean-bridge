@@ -31,10 +31,11 @@ export function perlFinArchives(packages)
 	for(const p of packages){assert.equal(p.target,"cpan");assert.equal(p.artifacts.length,1);}
 	return Object.fromEntries(packages.map(p=>[p.role,p.artifacts[0]]));
 }
-export function perlDirectFinObserved(profile,client)
+export function perlDirectFinObserved(profile,client,configurations=perlProofConfigs)
 {
 	assert.equal(profile,"perl");
-	assert.deepEqual(client.installs.map(i=>[i.configuration,i.mode]),perlProofConfigs.flatMap(c=>perlProofModes.map(m=>[c,m])));
+	assert.ok(configurations.length&&configurations.every(c=>perlProofConfigs.includes(c))&&new Set(configurations).size===configurations.length);
+	assert.deepEqual(client.installs.map(i=>[i.configuration,i.mode]),configurations.flatMap(c=>perlProofModes.map(m=>[c,m])));
 	const observations=client.installs.map(row=>{
 		assert.deepEqual([row.caller,row.probe,row.checks],[perlFinOriginal,perlFinBoundary,2024]);
 		assert.deepEqual(row.cold,[perlFinOutput,portableFinOutput]);assert.deepEqual(row.relocated,row.cold);

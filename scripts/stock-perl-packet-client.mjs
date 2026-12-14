@@ -8,13 +8,12 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {runPerlPacketClient} from "./lib/candidate-perl-packet-clients.mjs";
 import {perlPacketSpec} from "./lib/candidate-perl-packet-fields.mjs";
-import {perlSignatureSpec} from "./lib/candidate-perl-signatures.mjs";
-import {runStockPerlSignature} from "./lib/stock-perl-signature-program.mjs";
+import {runStockPerlSignature,stockPerlSignatureSpec} from "./lib/stock-perl-signature-program.mjs";
 import {qualifyPerlTracePair,verifiedPerlDistribution} from "./lib/candidate-perl-proof-install-check.mjs";
 import {resolveCpanComponent} from "./lib/successor-cpan-resolver.mjs";
 import {checkCpanResolution} from "./lib/successor-perl-corpus.mjs";
 const [kit,handoff,bins,suite,abi,expected,caller,probe,...extra]=process.argv.slice(2),signature=extra[0]==="--signature";assert.ok(probe&&extra.length===(signature?1:0));
-const name=signature?perlSignatureSpec(suite).module:"LeanBridge::"+perlPacketSpec(suite).module,{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
+const name=signature?stockPerlSignatureSpec(suite).module:"LeanBridge::"+perlPacketSpec(suite).module,{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
 assert.equal(result.receiptSha256,expected);const source=await readFile(caller),bounds=await readFile(probe),load=f=>import(pathToFileURL(join(kit,f)));
 const files={},tools=[],root=await mkdtemp(join(tmpdir(),"stock-packet-"));
 try{

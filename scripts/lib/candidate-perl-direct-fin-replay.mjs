@@ -4,12 +4,14 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {checkPerlInstallBindings} from "./candidate-perl-install-bindings.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+import {portableFinReview} from "./candidate-direct-fin-portable.mjs";
 import {assertTrialNames} from "./candidate-trial-handoff.mjs";
 import {directFinContract,directFinRoutes,readDirectFinScript} from "./candidate-direct-fin.mjs";
 import {replayDirectFinHostRoute} from "./candidate-direct-fin-host-replay.mjs";
 import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
 import {perlProofArchive,qualifyPerlTracePair} from "./candidate-perl-proof-install-check.mjs";
-import {perlFinOriginal,perlFinBoundary,perlFinSettings,perlFinSources,perlFinTrees,perlDirectFinObserved,perlFinArchives} from "./candidate-perl-direct-fin.mjs";
+import {perlFinOriginal,perlFinBoundary,perlFinSettings,perlFinSources,repairedPerlFinSources,perlFinTrees,perlDirectFinObserved,perlFinArchives} from "./candidate-perl-direct-fin.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),digest=h=>assert.match(h,/^[0-9a-f]{64}$/u);
 export const perlDirectVerifier="c4266cc2fb47b4c8b9abee6b86008838dea89db6";
@@ -90,7 +92,21 @@ async function trial(t,route,pass,release,facts,dir,opened)
 	const normalized=perlDirectFinTrial(t,route,pass,release,facts.packages);
 	await checkPerlTrialRecords(t,dir,opened,perlFinOriginal);return normalized;
 }
-export function replayPerlDirectRoute(root,route,origin,blob)
+export function replayPerlDirectRoute(root,route,origin,blob,repair=null)
 {
-	return replayDirectFinHostRoute(root,route,origin,blob,{verifier: perlDirectVerifier,sources: perlFinSources,trees: perlFinTrees,settings: perlFinSettings,bounds: {perl: perlFinBoundary},inputs,archives: perlFinArchives,open,trial,extraEntries: ["records"]});
+	let bindingRuntime,nativeRuntime;
+	return replayDirectFinHostRoute(root,route,origin,blob,{verifier:repair?.verifier??perlDirectVerifier,sources:repair?repairedPerlFinSources:perlFinSources,trees:perlFinTrees,settings:perlFinSettings,bounds:{perl:perlFinBoundary},inputs,archives:perlFinArchives,trial,extraEntries:["records"],
+		open:async args=>{
+			const result=await open(args);
+			if(repair){
+				bindingRuntime=result.replayContext.runtime.manifest.runtimeIdentity;nativeRuntime=result.packages.runtime.runtime;
+				for(const role of ["component","runtime"]){const actual=result.replayContext[role].manifest.runtimeIdentity;assert.equal(actual,bindingRuntime);result.packages[role].bindingRuntime=actual;}
+			}
+			return result;
+		},
+		...repair?{product:workshopPackageProduct,checkCapture:(c,{route,pass,release})=>{
+			assert.deepEqual(c,{product:workshopPackageProduct,pass,route,targets:["cpan"],cache:{policy:"off",directory:null},author:c.author,output:c.output,tree:release.sourceTree,model:release.model,binding:release.binding,
+				config:hash({schemaVersion:1,modules:["NativeFin"],targets:perlFinSettings}),review:route==="reviewed-ir"?portableFinReview:null,nativeRuntime,perlRuntime:bindingRuntime,receipt:release.receipt,archives:release.archives});
+			for(const value of [c.author,c.output]){digest(value);assert.ok(!repair.roots.has(value));repair.roots.add(value);}
+		}}:{}});
 }
