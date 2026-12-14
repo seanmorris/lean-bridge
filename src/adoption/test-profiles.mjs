@@ -1110,6 +1110,7 @@ const profileManifest = Object.freeze({
 		, "installed-rust-journal"
 		, "installed-python-journal"
 		, "installed-python-counting"
+		, "installed-python-rack"
 		, "installed-rust-dials"
 		, "installed-ruby-dials"
 		, "repaired-station-builds"
