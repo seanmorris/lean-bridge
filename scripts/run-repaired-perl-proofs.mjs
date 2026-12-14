@@ -4,7 +4,7 @@ import {mkdir,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {workshopPackageProduct as product} from "./lib/workshop-package-repair.mjs";
-import {repairedPerlProofInputs,repairedPerlProofRoutes,repairedPerlProofPins} from "./lib/repaired-perl-proof-inputs.mjs";
+import {repairedPerlProofInputs,repairedPerlProofRoutes,repairedPerlProofPins,perlProofBuildOptions} from "./lib/repaired-perl-proof-inputs.mjs";
 import {checkRepairedPerlProofCapture} from "./lib/repaired-perl-proof-capture.mjs";
 import {capturePacketBuild} from "./lib/repaired-perl-packet-builds.mjs";
 import {perlProofConfigs,requireProofPerlVariants} from "./lib/candidate-perl-proof.mjs";
@@ -15,7 +15,8 @@ const hash=v=>sha256(canonicalJson(v)),read=async p=>JSON.parse(await readFile(p
 const prepare=async route=>{
 	const p=await inputs.prepare(route),pin=repairedPerlProofPins[route];
 	assert.equal(hash(p.configuration),pin.config);assert.equal((await inspectLeanProject(p.projectRoot)).sourceTreeSha256,pin.tree);
-	assert.equal((await prepareLakeEntryIntent({projectRoot:p.projectRoot,purpose:"analysis",ownedGraphs:true})).lakeSnapshot.sha256,pin.snapshot);return p;
+	p.lakeSnapshot=(await prepareLakeEntryIntent({projectRoot:p.projectRoot,purpose:"analysis",ownedGraphs:true})).lakeSnapshot;
+	assert.equal(p.lakeSnapshot.sha256,pin.snapshot);return p;
 };
 if(dest==="--preflight"){
 	assert.equal(perls,undefined);for(const route of repairedPerlProofRoutes){const p=await prepare(route);await rm(p.directory,{recursive:true});}
@@ -34,7 +35,7 @@ for(const route of repairedPerlProofRoutes){
 	for(const pass of ["first","second"]){
 		console.log(route+"/"+pass+": clean four-ABI Perl proof build");const p=await prepare(route),output=join(p.directory,"release"),records=join(dir,pass);await mkdir(records);
 		try{
-			const options={projectRoot:p.projectRoot,outputRoot:output,targets:["cpan"],environment,cache:{policy:"off",directory:null}};
+			const options=perlProofBuildOptions(p,route,output,environment);
 			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 			const manifest=await read(join(output,"native-release.json"));assert.deepEqual(built,{schemaVersion:1,project:await realpath(p.projectRoot),output:await realpath(output),targets:["cpan"],...manifest});
 			const component=await assertDirectProofErasureNativeComponent(output),bytes=await readFile(join(output,"native/component/model.json")),model=JSON.parse(bytes);

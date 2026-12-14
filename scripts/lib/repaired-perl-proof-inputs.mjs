@@ -18,6 +18,12 @@ export const repairedPerlProofPins={
 };
 export const perlProofOriginalOutput="direct-proof-perl:1005\n";
 export const repairedPerlProofBoundaryOutput="proof-boundary:0,2147483647,4294967295;arity:2;range:2;recovered:42\n";
+/** Pass the actual source capture into compilation instead of merely recording its expected digest. */
+export function perlProofBuildOptions(prepared,route,outputRoot,environment)
+{
+	assert.ok(repairedPerlProofRoutes.includes(route));assert.equal(prepared.lakeSnapshot?.sha256,repairedPerlProofPins[route].snapshot);
+	return {projectRoot:prepared.projectRoot,outputRoot,targets:["cpan"],environment,lakeSnapshot:prepared.lakeSnapshot,cache:{policy:"off",directory:null}};
+}
 /** Require the erased witnesses and the single genuine UInt32 runtime parameter. */
 export function checkRepairedPerlProofModel(model,route)
 {

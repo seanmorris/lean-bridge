@@ -7,7 +7,7 @@ import {hashBindingIr} from "../src/binding-ir/canonical.mjs";
 import {directProofErasureReview,directProofErasureProofs,directProofErasureTargets} from "./helpers/direct-proof-erasure-fixture.mjs";
 import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-proof.mjs";
 import {checkRepairedPerlProofCapture} from "../scripts/lib/repaired-perl-proof-capture.mjs";
-import {repairedPerlProofPins,repairedPerlProofRoutes,checkPerlProofClient,repairedPerlProofBoundaryOutput} from "../scripts/lib/repaired-perl-proof-inputs.mjs";
+import {repairedPerlProofPins,repairedPerlProofRoutes,checkPerlProofClient,repairedPerlProofBoundaryOutput,perlProofBuildOptions} from "../scripts/lib/repaired-perl-proof-inputs.mjs";
 import {workshopPackageProduct as product} from "../scripts/lib/workshop-package-repair.mjs";
 const hash=v=>sha256(canonicalJson(v));
 /** Produce plainly synthetic, self-consistent verifier input. */
@@ -50,4 +50,13 @@ test("the boundary Perl program rejects erased slots and bad UInt32 values witho
 	const s=readFileSync(new URL("./fixtures/candidate-perl-proof/boundary.pl",import.meta.url)).toString();
 	for(const token of ["2147483647","4294967295","4294967296","$keep->()","$keep->(1, 0, 1)","$keep->(42)"])assert.ok(s.includes(token));
 	assert.doesNotMatch(s,/eval\s*\{[^}]*\bdie\b/u);
+});
+test("the compiler receives the exact captured Lake snapshot; missing or stale captures fail before compilation",()=>{
+	for(const route of repairedPerlProofRoutes){
+		const lakeSnapshot={sha256:repairedPerlProofPins[route].snapshot},p={projectRoot:"/synthetic-proof-source",lakeSnapshot},environment={};
+		const o=perlProofBuildOptions(p,route,"/synthetic-proof-output",environment);assert.equal(o.lakeSnapshot,lakeSnapshot);assert.equal(o.environment,environment);
+		assert.deepEqual(o,{projectRoot:p.projectRoot,outputRoot:"/synthetic-proof-output",targets:["cpan"],environment,lakeSnapshot,cache:{policy:"off",directory:null}});
+		assert.throws(()=>perlProofBuildOptions({projectRoot:p.projectRoot},route,"/synthetic-proof-output",environment));
+		assert.throws(()=>perlProofBuildOptions({...p,lakeSnapshot:{sha256:"0".repeat(64)}},route,"/synthetic-proof-output",environment));
+	}
 });
