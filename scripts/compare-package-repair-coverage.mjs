@@ -27,6 +27,7 @@ import {installedStockZendSignatures} from "./lib/stock-zend-signature-keys.mjs"
 import {installedStockZendFin} from "./lib/stock-zend-direct-fin-keys.mjs";
 import {installedPhpProofCases} from "./lib/php-proof-keys.mjs";
 import {installedPerlProofCases} from "./lib/perl-proof-keys.mjs";
+import {installedPerlCheckedCases} from "./lib/perl-checked-keys.mjs";
 import {installedPhpDialsCases} from "./lib/php-dials-keys.mjs";
 import {installedRubyDialsCases} from "./lib/ruby-dials-keys.mjs";
 import {installedRustDialsCases} from "./lib/rust-dials-keys.mjs";
@@ -338,6 +339,7 @@ current.push(...await installedStockZendSignatures(bytes,new Set(current)));
 current.push(...installedStockZendFin(await bytes("../candidate-226b7fe8/zend-direct-fin.json"),await bytes("zend-direct-fin-installs.json"),new Set(current)));
 current.push(...installedPhpProofCases(await bytes("php-proof-control.json"),await bytes("php-proof-installs.json"),new Set(current)));
 current.push(...installedPerlProofCases(await bytes("perl-proof-control.json"),await bytes("perl-proof-installs.json"),new Set(current)));
+current.push(...installedPerlCheckedCases(await bytes("perl-checked-control.json"),await bytes("perl-checked-installs.json"),new Set(current)));
 current.push(...installedPhpDialsCases(await bytes("php-dials-control.json"),await bytes("php-dials-installs.json"),new Set(current)));
 current.push(...installedRubyDialsCases(await bytes("ruby-dials-control.json"),await bytes("ruby-dials-installs.json"),new Set(current)));
 current.push(...installedRustDialsCases(await bytes("rust-dials-control.json"),await bytes("rust-dials-installs.json"),new Set(current)));

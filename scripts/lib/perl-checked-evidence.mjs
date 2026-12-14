@@ -69,3 +69,18 @@ export function checkPerlCheckedRepair(control,repaired)
 		{assert.deepEqual(Object.keys(t["installed-files"]).sort(),Object.keys(control.records[key].stock.executions[i].traces[j]["installed-files"]).sort());}
 	}assert.equal(roots.size,16);assert.equal(hash(groups),perlCheckedHosted.comparison);return repaired;
 }
+/**
+ * Count only the original directional contracts, never callback replies produced by Lean, ABI repetitions or direct Subtype inputs.
+ *
+ * @param control - Independently accepted original installations.
+ * @param repaired - Independently accepted repaired captures and installations.
+ * @param occupied - Matrix positions already credited to other receipts.
+ */
+export function perlCheckedCases(control,repaired,occupied)
+{
+	checkPerlCheckedRepair(control,repaired);const cases=[];for(const kind of perlCheckedKinds)for(const route of perlCheckedRoutes)
+	{
+		const author=route==="ordinary"?"ordinary-source":"reviewed-ir",sites=kind==="fin"?["callback-parameter","field"]:["callback-parameter","callback-result","result"];assert.deepEqual(Object.keys(perlCheckedContracts()[kind].coverage.sites).sort(),[...sites].sort());for(const site of sites)
+		{const key=["perl",kind,author,site].join("/");assert.ok(!occupied.has(key),"already counted: "+key);cases.push(key);}
+	}assert.equal(new Set(cases).size,10);return cases;
+}
