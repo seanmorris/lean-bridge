@@ -27,7 +27,7 @@ export function checkClrDialsObservations(obs,inputs){
 	}
 	assert.notEqual(obs.original.client,obs.boundary.client);
 }
-export async function installClrDials(handoff,packages,inputs,ir,ev){
+export async function installClrDials(handoff,packages,inputs,ir,ev,{repeatRelocated=false}={}){
 	const p=clrDialsPackage(packages),a=p.artifacts[0],dotnet=await realpath(process.env.LEAN_BRIDGE_DOTNET);
 	const {runNativeTool:run}=await inputs.load("tests/helpers/native-effect-consumers.mjs"),dir=await mkdtemp(join(tmpdir(),"clr-dials-"));
 	try{
@@ -63,10 +63,17 @@ export async function installClrDials(handoff,packages,inputs,ir,ev){
 			observations[kind]={sources:Object.fromEntries(clients(kind).map(n=>[n,sha256(inputs.clients[n])])),client:await hashFile(join(moved,"Client.dll")),deps:sha256(deps),runs:{}};
 		}
 		await rm(installRoot,{recursive:true});await missing(installRoot);assert.deepEqual((await readdir(runtime)).sort(),["dotnet","host","shared"]);
-		for(const [kind,modes] of Object.entries(modeNames))for(const m of modes){
-			const cwd=join(dir,"run-"+m);await mkdir(cwd);const isolated={HOME:cwd,PATH:"/no-build-tools",DOTNET_ROOT:runtime,DOTNET_MULTILEVEL_LOOKUP:"0",DOTNET_CLI_TELEMETRY_OPTOUT:"1",DOTNET_PROCESSOR_COUNT:"1",LANG:"C.UTF-8",TMPDIR:cwd,LEAN_NUM_THREADS:"1"};
-			const stdout=await run(host,[join(dir,kind,"Client.dll"),m],cwd,isolated,90000);observations[kind].runs[m]={stdout,state:await readFile(join(cwd,"state"),"utf8")};
+		const relocated={};
+		for(const pass of repeatRelocated?["first","moved"]:["first"])for(const [kind,modes] of Object.entries(modeNames)){
+			const app=join(dir,(pass==="first"?"":"moved-")+kind);
+			if(pass==="moved"){await rename(join(dir,kind),app);await missing(join(dir,kind));relocated[kind]={};}
+			const runs=pass==="first"?observations[kind].runs:relocated[kind];
+			for(const m of modes){
+				const cwd=join(dir,pass+"-run-"+m);await mkdir(cwd);const isolated={HOME:cwd,PATH:"/no-build-tools",DOTNET_ROOT:runtime,DOTNET_MULTILEVEL_LOOKUP:"0",DOTNET_CLI_TELEMETRY_OPTOUT:"1",DOTNET_PROCESSOR_COUNT:"1",LANG:"C.UTF-8",TMPDIR:cwd,LEAN_NUM_THREADS:"1"};
+				const stdout=await run(host,[join(app,"Client.dll"),m],cwd,isolated,90000);runs[m]={stdout,state:await readFile(join(cwd,"state"),"utf8")};
+			}
+			if(pass==="moved")assert.deepEqual(runs,observations[kind].runs);
 		}
-		checkClrDialsObservations(observations,inputs);return {sdk,versions,host:await hashFile(host),archive:a.sha256,inner,entry,assembly,native,project:sha256(csproj),observations};
+		checkClrDialsObservations(observations,inputs);return {sdk,versions,host:await hashFile(host),archive:a.sha256,inner,entry,assembly,native,project:sha256(csproj),observations,...repeatRelocated?{relocated}:{}};
 	}finally{await rm(dir,{recursive:true});}
 }

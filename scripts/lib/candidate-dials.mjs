@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export function checkDialsTicket(ir){
 	const open=ir.declarations.find(d=>d.source.declaration==="TicketPulls.tickets"),step=ir.errors.find(e=>e.id==="error:Step.TicketPulls.tickets");
 	const id="lean:TicketPulls.Ticket",type=ir.types.find(t=>t.id===id);
@@ -54,11 +55,12 @@ export function dialsSites(ir,target){
 }
 export const rubyCursorBoundary={snapshots:[0,10000,10101,10101],first:0,factory:["Dials.checked","factory"],step:["Dials.checkedNext","step"],
 	units:[true,true],first_unit:true,io:["Dials.nextUnit","unit step"],recovered:[0,1],state:"closed"};
-export async function dialsInputs(cwd,target="rubygems"){
+export async function dialsInputs(cwd,target="rubygems",product=corpusCandidate){
 	const targets={rubygems:["ruby","rb","ruby-sync-package","dials"],cargo:["rust","rs","rust-task-package","dials"],"php-native":["php","php","php-io-package","example/dials"],maven:["jvm",null,"jvm-io-package","org.example:dials"],nuget:["clr",null,"dotnet-io-package","Acme.Dials"],cpan:["perl","pl","perl-io-package","LeanBridge::Dials"]};
 	assert.ok(Object.hasOwn(targets,target));const [language,ext,producer,name]=targets[target];
 	assert.equal(await realpath(process.cwd()),await realpath(cwd));
-	const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+	assert.ok(product===corpusCandidate||(target==="nuget"&&product===workshopPackageProduct));
+	const git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const sources={},read=async p=>{const b=await readFile(join(cwd,p));assert.deepEqual(b,git("show","HEAD:"+p));sources[p]=sha256(b);return b;};
 	const files={};for(const n of projectFiles)files[n]=await read(base+n);

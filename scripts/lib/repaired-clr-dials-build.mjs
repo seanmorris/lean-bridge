@@ -1,0 +1,87 @@
+/** @file Bind the Dials iterator build to its inputs, compiler result and retained NuGet handoff. */
+import assert from "node:assert/strict";
+import {readFile,realpath} from "node:fs/promises";
+import {join} from "node:path";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
+
+const hash = x=>sha256(canonicalJson(x));
+const reviewHash = "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1";
+const runner = "tests/helpers/native-effect-consumers.mjs";
+
+/**
+ * Pin the single input change (C/C++ install paths); every caller and Lean source keeps its control hash.
+ *
+ * @param sources - Files actually read from the pinned repaired checkout.
+ * @param control - Aggregate digest from the original producer.
+ */
+export function assertRepairedDialsSources(sources,control)
+{
+	assert.equal(sources[runner],"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285");
+	assert.equal(hash({...sources,[runner]: "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651"}),control);
+}
+
+/** Load the independent managed Dials review rather than deriving it from an ordinary build in this run. */
+export async function repairedClrDialsReview()
+{
+	const raw=await readFile(new URL("../../tests/fixtures/candidate-perl-immediate/Dials.binding-ir.json",import.meta.url));
+	assert.equal(sha256(raw),reviewHash);
+	return JSON.parse(raw);
+}
+
+/**
+ * Authenticate the native IO compiler's actual return and on-disk manifest before deleting its directories.
+ *
+ * @param args - Compiler invocation, return, handoff and evidence read before installing.
+ */
+export async function recordClrDialsCompiler(args)
+{
+	const {options,built,route,pass,tree,receipt,receiptSha256,ir,ev,cfg,roots}=args;
+	const author=await realpath(options.projectRoot),output=await realpath(options.outputRoot);
+	assert.deepEqual(options.cache,{policy: "off",directory: null});
+	assert.deepEqual(options.targets,["nuget"]);
+	assert.deepEqual([built.project,built.output,built.targets],[author,output,options.targets]);
+	assert.ok(["ordinary-source","reviewed-ir"].includes(route)&&["first","second"].includes(pass));
+	const raw=await readFile(join(output,"native-release.json"));
+	const manifest=JSON.parse(raw),binding=hashBindingIr(ir);
+	const review=route==="reviewed-ir"?reviewHash:null;
+	assert.deepEqual(built,{...manifest,project: author,output,targets: ["nuget"]});
+	assert.deepEqual(manifest,{
+		schemaVersion: 1
+		, profile: "native-dotnet-io-v1"
+		, component: ir.component
+		, packages: receipt.packages
+		, configurationSha256: hash(cfg)
+		, nativeRuntimeIdentity: receipt.packages[0].runtimeIdentity
+		, bindingIrSha256: binding
+		, ...review?{reviewedBindingIrSha256: binding}:{}
+	});
+	assert.equal(sha256(await readFile(join(author,"lean-bridge.exports.json"))),hash(cfg));
+	assert.equal(sha256(await readFile(join(output,"package-set-receipt.json"))),receiptSha256);
+	assert.equal(hash(receipt),receiptSha256);
+	assert.deepEqual(receipt.profiles,[{id: manifest.profile,bindingIrSha256: binding,runtimeIdentity: manifest.nativeRuntimeIdentity}]);
+	assert.deepEqual([receipt.source.treeSha256,ev.sourceTreeSha256,ev.reviewedSourceSha256,hash(ir)],[tree,tree,review,reviewHash]);
+	if(review)assert.equal(sha256(await readFile(join(author,"dials.binding-ir.json"))),review);
+	for(const path of [author,output])
+	{
+		const id=sha256(path);assert.ok(!roots.has(id),"reused compiler directory");roots.add(id);
+	}
+	return {
+		product: workshopPackageProduct
+		, route
+		, pass
+		, author: sha256(author)
+		, output: sha256(output)
+		, cache: options.cache
+		, targets: options.targets
+		, tree
+		, review
+		, config: hash(cfg)
+		, manifest: sha256(raw)
+		, binding
+		, runtime: manifest.nativeRuntimeIdentity
+		, receipt: receiptSha256
+		, archives: receipt.packages[0].artifacts
+	};
+}

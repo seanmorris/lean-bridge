@@ -4,7 +4,34 @@ import {readFileSync} from "node:fs";
 import {sha256} from "../../src/capsule/node.mjs";
 import {clrDialsPackage,checkClrDialsObservations} from "../../scripts/lib/candidate-clr-immediate-install.mjs";
 import {clrDialsBinaryDigest,checkClrDialsInstall} from "../../scripts/lib/candidate-clr-dials-archive.mjs";
+import {recordClrDialsCompiler,repairedClrDialsReview} from "../../scripts/lib/repaired-clr-dials-build.mjs";
+import {canonicalJson} from "../../src/capsule/node.mjs";
+import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
+import {mkdir,mkdtemp,rm,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {tmpdir} from "node:os";
 const clients=Object.fromEntries([["InstalledCursor.cs","native-immediate-cursor"],["Audit.cs","dotnet-sync-io"],["Boundary.cs","candidate-clr-immediate"]].map(([n,d])=>[n,readFileSync(new URL("../fixtures/"+d+"/"+n,import.meta.url))]));
+test("Dials repaired compiler evidence rejects reused roots, cached builds and unrelated manifests",async()=>{
+	const tmp=await mkdtemp(join(tmpdir(),"dials-capture-control-")),hash=v=>sha256(canonicalJson(v));
+	try{
+		const ir=await repairedClrDialsReview(),binding=hashBindingIr(ir),tree=sha256("source tree"),runtime=sha256("runtime"),cfg={schemaVersion:1};
+		const project=join(tmp,"project"),output=join(tmp,"result");await mkdir(project);await mkdir(output);
+		const p={runtimeIdentity:runtime,artifacts:[{path:"archives/Acme.Dials.1.0.0.nupkg",sha256:sha256("archive")}]};
+		const receipt={source:{treeSha256:tree},packages:[p],profiles:[{id:"native-dotnet-io-v1",bindingIrSha256:binding,runtimeIdentity:runtime}]};
+		const manifest={schemaVersion:1,profile:"native-dotnet-io-v1",component:ir.component,packages:[p],configurationSha256:hash(cfg),nativeRuntimeIdentity:runtime,bindingIrSha256:binding,reviewedBindingIrSha256:binding};
+		const save=(root,path,obj)=>writeFile(join(root,path),canonicalJson(obj));
+		await save(project,"lean-bridge.exports.json",cfg);await save(project,"dials.binding-ir.json",ir);
+		await save(output,"package-set-receipt.json",receipt);await save(output,"native-release.json",manifest);
+		const options={projectRoot:project,outputRoot:output,targets:["nuget"],cache:{policy:"off",directory:null}};
+		const built={...manifest,project,output,targets:["nuget"]};
+		const args={options,built,route:"reviewed-ir",pass:"first",tree,receipt,receiptSha256:hash(receipt),ir,ev:{sourceTreeSha256:tree,reviewedSourceSha256:hash(ir)},cfg,roots:new Set()};
+		const capture=await recordClrDialsCompiler(args);
+		assert.deepEqual([capture.author,capture.output,capture.manifest,capture.receipt,capture.review],[sha256(project),sha256(output),hash(manifest),hash(receipt),hash(ir)]);
+		await assert.rejects(recordClrDialsCompiler({...args,pass:"second"}),/reused compiler/u);
+		for(const change of [{options:{...options,cache:{policy:"use",directory:null}}},{built:{...built,project:output}},{receiptSha256:hash(manifest)},{route:"ordinary-source"},{cfg:{}}])
+			await assert.rejects(recordClrDialsCompiler({...args,...change,roots:new Set()}));
+	}finally{await rm(tmp,{recursive:true});}
+});
 test("the C# Dials consumer must install the exact NuGet component with its embedded runtime",()=>{
 	const p={role:"component",target:"nuget",ecosystem:"nuget",profile:"native-dotnet-io-v1",name:"Acme.Dials",version:"1.0.0",runtimeDelivery:"embedded",requires:[],artifacts:[{path:"archives/Acme.Dials.1.0.0.nupkg",sha256:sha256("pkg"),bytes:20}]};
 	assert.deepEqual(clrDialsPackage([p]),p);
