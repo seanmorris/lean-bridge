@@ -93,7 +93,7 @@ export function checkRustPairCapture(c,d,roots)
  */
 export function checkRustPairRefusal(r,roots)
 {
-	assert.deepEqual(r,{product,route: "reviewed",author: r.author,output: r.output,targets: ["cargo"],cache: {policy: "off",directory: null},...rustPairRefusalPins,error: r.error,noRelease: true});assert.deepEqual(Object.keys(r.error).sort(),["code","message","name"]);assert.ok(r.error.code===null||typeof r.error.code==="string");assert.equal(typeof r.error.name,"string");assert.match(r.error.message,/Reviewed API differs/u);for(const id of [r.author,r.output])
+	assert.deepEqual(r,{product,route: "reviewed",author: r.author,output: r.output,targets: ["cargo"],cache: {policy: "off",directory: null},...rustPairRefusalPins,error: {name: "CanonicalBuildError",code: "host-export-contract-mismatch",message: "Reviewed API differs from compiled host exports, effects, ownership, or import identity"},noRelease: true});for(const id of [r.author,r.output])
 	{assert.match(id,/^[a-f0-9]{64}$/u);assert.ok(!roots.has(id),"reused reordered-review compiler root");roots.add(id);}
 }
 /**

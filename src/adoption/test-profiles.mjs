@@ -1103,6 +1103,7 @@ const profileManifest = Object.freeze({
 		, "repaired-rust-dials"
 		, "repaired-rust-journal"
 		, "repaired-rust-pair"
+		, "installed-rust-pair"
 		, "installed-rust-journal"
 		, "installed-rust-dials"
 		, "installed-ruby-dials"
