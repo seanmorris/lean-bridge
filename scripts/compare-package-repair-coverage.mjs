@@ -31,6 +31,7 @@ import {installedPhpDialsCases} from "./lib/php-dials-keys.mjs";
 import {installedRubyDialsCases} from "./lib/ruby-dials-keys.mjs";
 import {installedRustDialsCases} from "./lib/rust-dials-keys.mjs";
 import {installedRustJournalCases} from "./lib/rust-journal-keys.mjs";
+import {installedPythonJournalCases} from "./lib/python-journal-keys.mjs";
 import {installedStockRustPairCases} from "./lib/rust-pair-installed-keys.mjs";
 import {installedStationFields} from "./lib/station-installed-keys.mjs";
 import {installedPortableOwnerFields} from "./lib/portable-owner-installs.mjs";
@@ -338,6 +339,7 @@ current.push(...installedPhpDialsCases(await bytes("php-dials-control.json"),awa
 current.push(...installedRubyDialsCases(await bytes("ruby-dials-control.json"),await bytes("ruby-dials-installs.json"),new Set(current)));
 current.push(...installedRustDialsCases(await bytes("rust-dials-control.json"),await bytes("rust-dials-installs.json"),new Set(current)));
 current.push(...installedRustJournalCases(await bytes("rust-journal-control.json"),await bytes("rust-journal-installs.json"),new Set(current)));
+current.push(...installedPythonJournalCases(await bytes("python-journal-control.json"),await bytes("python-journal-installs.json"),new Set(current)));
 current.push(...installedStockRustPairCases(await bytes("rust-pair-control.json"),await bytes("rust-pair-installs.json"),new Set(current)));
 current.push(...installedStationFields(await bytes("station-control.json"),await bytes("station-installs.json"),new Set(current)));
 current.push(...installedPortableOwnerFields(await bytes("portable-owner-controls.json"),await bytes("portable-owner-installs.json"),new Set(current)));
