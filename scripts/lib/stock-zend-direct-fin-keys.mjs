@@ -55,3 +55,7 @@ export function stockZendFinKeys(history,r,occupied){
 	}
 	assert.deepEqual([roots.size,uploads.size,components.size,hash(groups)],[8,2,2,r.comparison]);return ids;
 }
+export function installedStockZendFin(history,raw,occupied){
+	assert.equal(sha256(raw),"4dbf16de8789f1d154a409731f681a90f5e879cb06c3324113b68b02cd773b78");
+	return stockZendFinKeys(JSON.parse(history),JSON.parse(raw),occupied);
+}

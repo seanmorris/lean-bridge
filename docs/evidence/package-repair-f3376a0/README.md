@@ -1908,6 +1908,8 @@ node scripts/reinstall-zend-direct-fin.mjs --repair "$PRODUCT" "$ENGINE_ARCHIVE"
 
 The [independent historical direct-Fin control](zend-direct-fin-control.json) passes both original releases and both programs in all 12 execution modes before and after relocation. It checks the stock installer but does not qualify the repaired compiler.
 
+The [repaired direct-Fin producer](https://github.com/seanmorris/lean-bridge/actions/runs/49204722654/job/151370202382) passed. The [independent repaired installations](zend-direct-fin-installs.json) qualify four cases: a direct parameter and a direct result on each author route. Each original program performs 2,028 checks per execution; its boundary companion checks the wide bound and recovery. Both programs pass all 12 execution modes after relocation, with the expected library-loading phases and exact npm/Composer dependency closure.
+
 ## Native PHP direct Fin arguments and results
 
 The [native PHP producer](https://github.com/seanmorris/lean-bridge/actions/runs/49200761117/job/151357527353) passed both independent builds on each author route. The [independent installed receipt](php-direct-fin-installs.json) qualifies four cases: direct `Fin` parameters and results on ordinary and reviewed routes. The co-produced C archive supplies no additional PHP cases.
