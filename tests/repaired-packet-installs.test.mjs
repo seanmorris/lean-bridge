@@ -10,10 +10,11 @@ test("the earlier alias fields survive clean named resolution and relocation in 
 });
 for(const [suite,pin] of Object.entries(repairedPacketEvidence))test(suite+" grants only named installed fields and rejects the same build or control counted twice",async()=>{
 	const [control,p,installs]=await Promise.all(["control","producer","installs"].map(async k=>JSON.parse(await readFile(new URL("packet-"+suite+"-"+k+".json",base)))));
-	const qualify=(r=p,local=installs,existing=new Set())=>repairedPacketPositions(suite,old,control,r,local,pin,existing);
-	const ids=qualify();assert.equal(ids.length,suite==="aliases"?6:12);assert.ok(ids.every(k=>k.endsWith("/field")));assert.throws(()=>qualify(p,installs,new Set([ids[0]])));
+	const original=suite==="recursive"?originalPacketControl(await readFile(new URL("../candidate-226b7fe8/portable-recursive-field.json",base)),suite):old;
+	const qualify=(r=p,local=installs,existing=new Set())=>repairedPacketPositions(suite,original,control,r,local,pin,existing);
+	const ids=qualify();assert.equal(ids.length,suite==="variants"?12:6);assert.ok(ids.every(k=>k.endsWith("/field")));assert.throws(()=>qualify(p,installs,new Set([ids[0]])));
 	for(const edit of [
-		g=>g.compilations[1].project=g.compilations[0].project,g=>g.compilations[0].archives.pop(),
+		g=>g.compilations[1].project=g.compilations[0].project,g=>{const a=g.compilations[0].archives;if(Array.isArray(a))a.pop();else delete a.cargo;},
 		g=>g.compilations[0].binding=g.compilations[0].project,g=>g.sources={},g=>g.trials.reverse()
 	]){
 		const bad=structuredClone(p);edit(bad.groups["reviewed-ir"]);bad.comparison=sha256(canonicalJson(Object.fromEntries(Object.entries(bad.groups).map(([k,v])=>[k,sha256(canonicalJson(v))]))));assert.throws(()=>qualify(bad));

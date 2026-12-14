@@ -20,7 +20,11 @@ export const repairedPacketEvidence={
 	variants:{control:"0c4f3acdae7841ded289dcd0783e78d7f3715d1f356438059747631ed41b3820",producer:"19a0d4c28dd312c249d5fba64375065941d96cff18a8eb878f4b88343d0cc318",installs:"56e3e33be4c0bfce50efdb4e509b17e62b07a063d21d882016775581d0bb7c4a",
 		log:"62a1b24b2d4fbddac02d200803d0f93b8424510b7a61ab9a6ccc5f8e8b83ce33",hosted:{attempt:1,run:49054587185,job:150891417541,uploads:{
 			"ordinary-source":{upload:16651705222,bytes:154844103,digest:"sha256:f7552bee0533e223fbf2f002070bb4d0a3f588d1b31273f083f76bffe61227c1"},
-			"reviewed-ir":{upload:16650723613,bytes:155035433,digest:"sha256:2f94040c240daf2ecc448731b3b214cf3e7b9765b4547414d5a2a379cab68d21"}}}}
+			"reviewed-ir":{upload:16650723613,bytes:155035433,digest:"sha256:2f94040c240daf2ecc448731b3b214cf3e7b9765b4547414d5a2a379cab68d21"}}}},
+	recursive:{control:"f8a5e7779331ab220005b6993b2cf2caa3c085f78b0ee9ea43767e93383b8f4f",producer:"b4fd2fd64e2d9c51b2ae9e4f65245f568f94d7c833c5806141d6bf64c6dd1cc2",installs:"a20dae76fec6c6f2f517be7ab40773d8d766ce8733cf325927a55f6a32728695",
+		log:"33038a00a16c6b52c619b96d26c2b51d61956be1081842f7a244926d4fb0c897",hosted:{attempt:1,run:49202312857,job:151362494283,uploads:{
+			"ordinary-source":{upload:16713187278,bytes:155012162,digest:"sha256:a559f8ca566a62581432be9dba564e18d79ee879d91ca575c4418b9e44ad0a89"},
+			"reviewed-ir":{upload:16713880280,bytes:155176360,digest:"sha256:47ec45c33ac065d98504b2509624a1a012cb4da8d0cba549f1a09148e9cbe301"}}}}
 };
 export function originalPacketControl(bytes,suite="aliases"){
 	assert.ok(Object.hasOwn(portablePacketPins,suite));
@@ -99,10 +103,11 @@ export function repairedPacketPositions(suite,original,control,p,current,pin,exi
 export async function installedPacketPositions(bytes,existing){
 	const old=originalPacketControl(await bytes("../candidate-226b7fe8/portable-packet-fields.json")),ids=[];
 	for(const [suite,pin] of Object.entries(repairedPacketEvidence)){
+		const original=suite==="recursive"?originalPacketControl(await bytes("../candidate-226b7fe8/portable-recursive-field.json"),suite):old;
 		const v={};for(const k of ["control","producer","installs"]){
 			const raw=await bytes("packet-"+suite+"-"+k+".json");assert.equal(sha256(raw),pin[k]);v[k]=JSON.parse(raw);assert.equal(canonicalJson(v[k]),raw.toString());
 		}
-		ids.push(...repairedPacketPositions(suite,old,v.control,v.producer,v.installs,pin,new Set([...existing,...ids])));
+		ids.push(...repairedPacketPositions(suite,original,v.control,v.producer,v.installs,pin,new Set([...existing,...ids])));
 	}
 	return ids;
 }

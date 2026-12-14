@@ -81,7 +81,10 @@ export function stockZendSignatureKeys(history,r,occupied){
 	assert.deepEqual([roots.size,uploads.size,components.size,hash(groups)],[8,2,2,r.comparison]);
 	for(const k of keys)assert.ok(!occupied.has(k),"already counted: "+k);return keys;
 }
-export const zendSignatureRepairedReceipts={defaults:"83dbaacf14d91e9b33355ede6eba6ee5102e1283723db6f6d9c1b097dcba6b91"};
+export const zendSignatureRepairedReceipts={
+	defaults:"83dbaacf14d91e9b33355ede6eba6ee5102e1283723db6f6d9c1b097dcba6b91",
+	dependent:"c680eaa323ed4f3b1884f97311d64d3a0c083bb33827132a4e1a0cf158c4ac7e"
+};
 export async function installedStockZendSignatures(read,occupied){
 	const keys=[],seen=new Set(occupied);
 	for(const [suite,pin] of Object.entries(zendSignatureRepairedReceipts)){

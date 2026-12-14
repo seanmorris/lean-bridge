@@ -441,6 +441,8 @@ Set `CHROMIUM_PATH` if the locked browser is outside the normal Playwright cache
 
 The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49199824812/job/151354519367) passed all three suites. The [independent default-argument installations](zend-signature-defaults-installs.json) qualify two signature cases, one per author route. Both public programs reproduced the original results and library-loading phases in all supported execution modes after relocation.
 
+The [independent dependent-bound installations](zend-signature-dependent-installs.json) qualify two more signature cases. The valid and boundary programs check a bound determined by the earlier argument, including rejection and recovery, in the same 12 execution modes before and after relocation.
+
 ## Native PHP signatures
 
 Separate native PHP signature controls cover [default arguments](composer-defaults-install-control.json), [dependent bounds](composer-dependent-install-control.json), and [closed specializations](composer-specializations-install-control.json). Stock Composer installs each original ZIP by package name. The original PHP program and its boundary-case companion run in both weak and strict mode, then run again after the installed application is moved. These historical controls alone do not qualify the repaired packages.
@@ -1920,6 +1922,8 @@ node scripts/stage-repaired-portable-packets.mjs "$PRODUCT" recursive \
 ```
 
 Set the pinned Python, Ruby and Rust tool paths as described in the portable signature instructions above. Run `scripts/reinstall-portable-packet.mjs` once per author route and host, then use `scripts/collect-portable-packet-installs.mjs` with `recursive` and `--repair` to validate their observations. Its optional final path retains the authenticated producer alongside the installed receipt. Use `scripts/stage-original-portable-packets.mjs "$EARLIER_PRODUCT" recursive "$WORK/control"` and `--control` to repeat the historical checks without qualifying the repaired release.
+
+The [authenticated repaired builds](packet-recursive-producer.json) reproduce the original wheel, gem, crate, model and archive identities on both routes. The [independent repaired applications](packet-recursive-installs.json) pass all four runtime floors, relocation and the specific Rust negative checks. These receipts qualify six recursive record-field cases; they do not count the separate direct tree parameters or results again.
 
 ## Maven direct Subtype parameters
 
