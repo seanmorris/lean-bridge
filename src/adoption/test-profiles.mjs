@@ -1104,6 +1104,7 @@ const profileManifest = Object.freeze({
 		, "repaired-rust-journal"
 		, "repaired-python-journal"
 		, "repaired-python-counting"
+		, "repaired-python-rack"
 		, "repaired-rust-pair"
 		, "installed-rust-pair"
 		, "installed-rust-journal"
