@@ -1116,6 +1116,7 @@ const profileManifest = Object.freeze({
 		, "stock-perl-cursor"
 		, "stock-rust-process"
 		, "perl-cursor-control"
+		, "installed-perl-cursor"
 		, "stock-cpan-pair-resolver"
 		, "stock-perl-pair"
 		, "perl-pair-control"
