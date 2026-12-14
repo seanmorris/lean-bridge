@@ -10,6 +10,8 @@ import {checkPythonJournalControl} from "../scripts/lib/python-journal-control.m
 import {checkPythonJournalCapture,pythonJournalAuthorPins as pins,pythonJournalBuildOptions,pythonJournalVersions} from "../scripts/lib/repaired-python-journal.mjs";
 import {pythonJournalInstalledFiles} from "../scripts/lib/stock-python-journal.mjs";
 import {checkJournalSites} from "../scripts/lib/rust-journal-contract.mjs";
+import {checkTrialBuildOrder} from "../scripts/lib/candidate-trial-origin.mjs";
+import {checkPythonJournalSetupSteps,pythonJournalOriginSpec as originSpec} from "../scripts/lib/repaired-python-journal-origin.mjs";
 const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/python-journal-control.json",import.meta.url)),control=JSON.parse(raw),reviewRaw=readFileSync(new URL("./fixtures/candidate-python-journal/Journal.binding-ir.json",import.meta.url)),review=JSON.parse(reviewRaw),hash=v=>sha256(canonicalJson(v));
 test("both independently authenticated Python IO lanes retain complete ordinary/reviewed controls",()=>{
 	assert.equal(sha256(raw),"04026e5c017009469b60f53be72ea248f94f01ede5e28934f1db0e579865e4a3");assert.equal(raw.toString(),canonicalJson(control));checkPythonJournalControl(control);for(const abi of pythonJournalAbis)
@@ -68,4 +70,7 @@ const mutations={
 };
 for(const [name,mutate] of Object.entries(mutations))test("Python IO original controls refuse "+name,()=>{
 	const r=structuredClone(control);mutate(r);assert.throws(()=>checkPythonJournalControl(r));
+});
+test("hosted authentication requires all eight ordered builds, four groups, and both identically named ABI setup actions",()=>{
+	assert.deepEqual(originSpec.groups,["311-ordinary","311-reviewed","312-ordinary","312-reviewed"]);const h=sha256("unit-test log control"),events=originSpec.groups.flatMap(g=>["first","second"].flatMap(pass=>[g+"/"+pass+": "+originSpec.start,g+"/"+pass+" verified "+h]));events.push(originSpec.finish+h);checkTrialBuildOrder(events,originSpec.groups,originSpec.start,originSpec.finish);for(const bad of [events.slice(4),[...events.slice(4,8),...events.slice(0,4),...events.slice(8)],events.filter(e=>!e.startsWith("312-reviewed/second"))])assert.throws(()=>checkTrialBuildOrder(bad,originSpec.groups,originSpec.start,originSpec.finish));const setup=()=>({name: "Run actions/setup-python@v6",status: "completed",conclusion: "success"});checkPythonJournalSetupSteps([setup(),setup()]);for(const bad of [[setup()],[setup(),setup(),setup()],[setup(),{...setup(),conclusion: "failure"}]])assert.throws(()=>checkPythonJournalSetupSteps(bad));
 });
