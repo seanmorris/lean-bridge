@@ -5,8 +5,40 @@ import {readFileSync} from "node:fs";
 import {addNugetPacketFields,nugetPacketKeys} from "../../scripts/lib/candidate-nuget-packet-cells.mjs";
 import {addPortablePacketFields,portablePacketKeys,addPortableRecursiveFields,portableRecursiveFieldKeys} from "../../scripts/lib/candidate-portable-packet-cells.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {checkStockClrInstall,clrPacketControls,repairedClrPacketCases} from "../../scripts/lib/stock-clr-packet-installs.mjs";
+import {checkStockClrInstall,clrPacketControls,repairedClrPacketCases,installedStockClrPacketPositions} from "../../scripts/lib/stock-clr-packet-installs.mjs";
 const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
+const packetReceipt=(suite,kind)=>JSON.parse(readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-packets-"+suite+"-"+kind+".json",import.meta.url)));
+test("repaired packet ledger requires both pinned controls and both pinned installs; credit is atomic",async()=>{
+	const bytes=name=>readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
+	const expected=["alias","list","variant"].flatMap(s=>["ordinary-source","reviewed-ir"].map(r=>"dotnet/"+s+"/"+r+"/field")).sort();
+	assert.deepEqual((await installedStockClrPacketPositions(bytes,new Set())).sort(),expected);
+	const occupied=new Set([expected.at(-1)]);
+	await assert.rejects(installedStockClrPacketPositions(bytes,occupied),/already counted/u);
+	assert.deepEqual([...occupied],[expected.at(-1)]);
+	for(const s of ["aliases","variants"])for(const k of ["control","installs"]){
+		const file="nuget-packets-"+s+"-"+k+".json";
+		await assert.rejects(installedStockClrPacketPositions(name=>name===file?bytes(name).subarray(1):bytes(name),new Set()),
+			err=>err.code==="ERR_ASSERTION"&&err.message.split("\n")[0]===file);
+	}
+});
+test("repaired NuGet packet credit rejects substituted artifacts, build reuse and missing relocated executions",()=>{
+	const control=packetReceipt("aliases","control"),result=packetReceipt("aliases","installs");
+	const ids=repairedClrPacketCases(control,result,new Set());
+	assert.deepEqual(ids,["dotnet/alias/ordinary-source/field","dotnet/alias/reviewed-ir/field"]);
+	assert.throws(()=>repairedClrPacketCases(control,result,new Set([ids[0]])),/already counted/u);
+	for(const edit of [
+		r=>{r.upload=control.upload;}
+		, r=>{r.captures.second[0]=r.captures.first[0];}
+		, r=>{r.captures.second[0].author=r.captures.first[0].author;}
+		, r=>{r.stock["reviewed-ir"]=r.stock["ordinary-source"];}
+		, r=>{r.originals.first.launches["ordinary-source"].launches.pop();}
+		, r=>{r.stock["ordinary-source"].relocated="";}
+	])
+	{
+		const copy=structuredClone(result);edit(copy);
+		assert.throws(()=>repairedClrPacketCases(control,copy,new Set()));
+	}
+});
 for(const [suite,digest] of Object.entries(clrPacketControls))
 	test(suite+" stock NuGet control binds resolver, package, caller and both runtime launches",()=>{
 		const raw=readFileSync(new URL("../../docs/evidence/package-repair-f3376a0/nuget-packets-"+suite+"-control.json",import.meta.url));

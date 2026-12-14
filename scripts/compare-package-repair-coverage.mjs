@@ -99,6 +99,7 @@ import {installedComposerSignatures} from "./lib/repaired-composer-signature-inv
 import {installedManagedUnitPositions} from "./lib/repaired-managed-unit-inventory.mjs";
 import {installedRecursivePerl} from "./lib/repaired-perl-recursive-installs.mjs";
 import {installedNativeUnitPositions} from "./lib/repaired-native-unit-installs.mjs";
+import {installedStockClrPacketPositions} from "./lib/stock-clr-packet-installs.mjs";
 import {installedDirectSubtype} from "./lib/repaired-direct-subtype-installs.mjs";
 import {installedPortableSignatures} from "./lib/repaired-portable-signature-installs.mjs";
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
@@ -307,6 +308,7 @@ current.push(...await installedStockEnvelope(bytes,new Set(current)));
 current.push(...await installedRepairedPulls(bytes,new Set(current)));
 current.push(...await qualifyStockNestedMaven(JSON.parse(await bytes("nested-maven-stock-controls.json")),JSON.parse(await bytes("nested-maven-stock-installs.json")),new Set(current)));
 current.push(...await installedOptionReplyCases(bytes,new Set(current)));
+current.push(...await installedStockClrPacketPositions(bytes,new Set(current)));
 const summary=partitionRepairProgress(Object.keys(previous.matched),previous.remaining.map(r=>r.id),current);
 assert.equal(summary.installable+previous.compilerOnly,previous.required);
 const proof=await readFile(new URL("proof-refusal-control.json",evidence));assert.equal(sha256(proof),"d829c3ca87acfe7347fcd1c6b824d102eae51d7995e71f0392f70a17a4e3c897");

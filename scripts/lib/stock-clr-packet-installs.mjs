@@ -13,6 +13,16 @@ export const clrRepairOrigin = {
 	run: 49191480131,job: 151327468074
 	, verifier: "6c1f44f1d2193d1daf921fc03d1bbf9f39962ed2"
 };
+const uploads = {
+	aliases: {
+		id: 16708369122,bytes: 206933118
+		, digest: "sha256:bde7e94e7050b8dd9a8a83c5a210a44839a12bd42428e1f12d3f3392585ca802"
+	}
+	, variants: {
+		id: 16708767403,bytes: 207017639
+		, digest: "sha256:42d778ebe53e14afd40ca8ebb1ab15f464772d2645b020f61f0f03c3e02c20ad"
+	}
+};
 
 /**
  * Check the installed package, public caller, native assets and both executions.
@@ -67,6 +77,7 @@ export function repairedClrPacketCases(control,repaired,occupied)
 		["--repair",control.scope,workshopPackageProduct,suite]);
 	assert.deepEqual(repaired.hosted,{run: clrRepairOrigin.run,job: clrRepairOrigin.job,attempt: 1});
 	assert.equal(repaired.verifier,clrRepairOrigin.verifier);
+	assert.deepEqual(repaired.upload,uploads[suite]);
 	assert.equal(repaired.baseline,control.baseline);
 	assert.equal(repaired.comparison,sha256(canonicalJson({
 		candidate: repaired.product,verifier: repaired.verifier
@@ -106,4 +117,32 @@ export function repairedClrPacketCases(control,repaired,occupied)
 	assert.deepEqual(positions.sort(),routes.flatMap(route=>wants.map(shape=>"dotnet/"+shape+"/"+route+"/field")).sort());
 	for(const id of positions)assert.ok(!occupied.has(id),"already counted: "+id);
 	return positions;
+}
+
+/**
+ * Read both archived compiler/install pairs before returning any coverage.
+ *
+ * @param bytes - Read a named receipt from the repaired evidence directory.
+ * @param occupied - Already qualified cells, which must not be counted twice.
+ */
+export async function installedStockClrPacketPositions(bytes,occupied)
+{
+	const result = [], seen = new Set(occupied);
+	const digests = {
+		aliases: "9837969c4b4ca8a23dc8177b513d0b484112893a0d8cca31cf5c1aafbbe128de"
+		, variants: "28313b960bc9b94ab2deb3c5c3dc9c1776dc7ff594777e7b6211e22cdb197004"
+	};
+	for(const [suite,digest] of Object.entries(digests))
+	{
+		const file = "nuget-packets-"+suite+"-";
+		const control = await bytes(file+"control.json"), installed = await bytes(file+"installs.json");
+		assert.equal(sha256(control),clrPacketControls[suite],file+"control.json");
+		assert.equal(sha256(installed),digest,file+"installs.json");
+		const ids = repairedClrPacketCases(JSON.parse(control),JSON.parse(installed),seen);
+		for(const id of ids)
+		{
+			seen.add(id);result.push(id);
+		}
+	}
+	return result;
 }
