@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {sha256} from "../../src/capsule/node.mjs";
 import {clrDialsPackage,checkClrDialsObservations} from "../../scripts/lib/candidate-clr-immediate-install.mjs";
 import {clrDialsBinaryDigest,checkClrDialsInstall} from "../../scripts/lib/candidate-clr-dials-archive.mjs";
-import {recordClrDialsCompiler,repairedClrDialsReview} from "../../scripts/lib/repaired-clr-dials-build.mjs";
+import {recordClrDialsCompiler,repairedClrDialsReview,checkClrDialsCompiler} from "../../scripts/lib/repaired-clr-dials-build.mjs";
 import {canonicalJson} from "../../src/capsule/node.mjs";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {mkdir,mkdtemp,rm,writeFile} from "node:fs/promises";
@@ -26,6 +26,10 @@ test("Dials repaired compiler evidence rejects reused roots, cached builds and u
 		const built={...manifest,project,output,targets:["nuget"]};
 		const args={options,built,route:"reviewed-ir",pass:"first",tree,receipt,receiptSha256:hash(receipt),ir,ev:{sourceTreeSha256:tree,reviewedSourceSha256:hash(ir)},cfg,roots:new Set()};
 		const capture=await recordClrDialsCompiler(args);
+		const replay={...args,roots:new Set()};checkClrDialsCompiler(capture,replay);
+		assert.throws(()=>checkClrDialsCompiler(capture,replay),/reused compiler/u);
+		for(const changed of [{author:capture.output},{pass:"second"},{config:hash(ir)},{receipt:hash(manifest)},{review:null},{archives:[]}])
+			assert.throws(()=>checkClrDialsCompiler({...capture,...changed},{...args,roots:new Set()}));
 		assert.deepEqual([capture.author,capture.output,capture.manifest,capture.receipt,capture.review],[sha256(project),sha256(output),hash(manifest),hash(receipt),hash(ir)]);
 		await assert.rejects(recordClrDialsCompiler({...args,pass:"second"}),/reused compiler/u);
 		for(const change of [{options:{...options,cache:{policy:"use",directory:null}}},{built:{...built,project:output}},{receiptSha256:hash(manifest)},{route:"ordinary-source"},{cfg:{}}])

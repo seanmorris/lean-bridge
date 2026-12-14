@@ -85,3 +85,34 @@ export async function recordClrDialsCompiler(args)
 		, archives: receipt.packages[0].artifacts
 	};
 }
+
+/**
+ * Reconstruct the original compiler manifest from a separately opened NuGet handoff,
+ * its checked IR and the selected author's configuration. Reject overlapping build roots.
+ *
+ * @param capture - Producer's invocation record.
+ * @param args - Independently read receipt, trial selection, configuration and already seen roots.
+ */
+export function checkClrDialsCompiler(capture,args)
+{
+	const {receipt,ir,cfg,tree,pass,route,roots}=args;
+	const binding=hashBindingIr(ir),[pkg]=receipt.packages,review=route==="reviewed-ir"?reviewHash:null;
+	assert.equal(hash(ir),reviewHash);
+	const manifest={
+		schemaVersion: 1,profile: "native-dotnet-io-v1",component: ir.component
+		, packages: [pkg],configurationSha256: hash(cfg)
+		, nativeRuntimeIdentity: pkg.runtimeIdentity
+		, bindingIrSha256: binding,...review?{reviewedBindingIrSha256: binding}:{}
+	};
+	assert.deepEqual(capture,{
+		product: workshopPackageProduct,route,pass,author: capture.author
+		, output: capture.output,cache: {policy: "off",directory: null}
+		, targets: ["nuget"],tree,review,config: hash(cfg)
+		, manifest: hash(manifest),binding,runtime: pkg.runtimeIdentity
+		, receipt: hash(receipt),archives: pkg.artifacts
+	});
+	for(const id of [capture.author,capture.output])
+	{
+		assert.match(id,/^[0-9a-f]{64}$/u);assert.ok(!roots.has(id),"reused compiler directory");roots.add(id);
+	}
+}

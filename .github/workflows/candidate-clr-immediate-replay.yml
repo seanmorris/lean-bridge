@@ -5,12 +5,12 @@ permissions:
   contents: read
 jobs:
   replay:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-clr-immediate-replay/{0}', github.sha) }}
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-clr-immediate-replay/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-clr-immediate-replay/{0}', github.sha)) }}
     name: Reinstall both original NuGet packages and replay the C# callers
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-clr-immediate-replay/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
       DOTNET_PROCESSOR_COUNT: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
     steps:
@@ -66,7 +66,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/receipt"
-          node ../verifier/scripts/replay-candidate-clr-immediate.mjs "$PWD" "$RUNNER_TEMP/receipt/clr-immediate.json"
+          mode=()
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then mode=(--repair); fi
+          node ../verifier/scripts/replay-candidate-clr-immediate.mjs "$PWD" "$RUNNER_TEMP/receipt/clr-immediate.json" "${mode[@]}"
           sha256sum "$RUNNER_TEMP/receipt/clr-immediate.json"
       - name: Retain only the checked receipt
         uses: actions/upload-artifact@v7
