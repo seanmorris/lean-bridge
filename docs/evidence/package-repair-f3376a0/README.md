@@ -1919,6 +1919,14 @@ From the immutable repaired checkout, run `node /path/to/verifier/scripts/run-re
 
 Compiler success alone grants no installed cases. Separate original/repaired stock installs must still check component-only npm resolution, Composer API and math resolution, both unchanged programs in all twelve Node/Chromium, weak/strict, startup/lazy and embedded/Composer arrangements, loading phases and physical relocation. Fin callbacks and Tile fields account for six positions; directional Subtype callbacks account for four. Repeated compiler builds or browser executions add no extra positions.
 
+## PHP-Wasm direct Subtype arguments and results
+
+The scalar Subtype workload is separate from directional callbacks. Its complete twelve-export API includes different checked and normalizing constructors, copied containers, aliases and a closed specialization. Both original author routes and the unchanged public and boundary callers remain intact. Original and repaired inspections reproduce all nineteen source inputs, the independent review, both configurations and both real dependency snapshots. Preflight runs no compiler and grants no installed credit.
+
+From either immutable checkout, `node /path/to/verifier/scripts/inspect-zend-subtype-inputs.mjs "$PWD"` emits the actual source/dependency inspection. From the repaired checkout, `node /path/to/verifier/scripts/run-repaired-zend-subtype-builds.mjs "$PWD" --preflight` checks the pinned originals. The [scoped producer](../../../.github/workflows/repaired-zend-subtype.yml) builds both full authors twice with caches disabled, the actual Lake snapshot objects forwarded and eight disjoint source/output roots. It retains complete actual models, metadata, inventories, returned manifests, runtime/package receipts and both exact three-archive handoffs before validation and private cleanup. Available failed-build diagnostics survive as well.
+
+This producer qualifies compiler behavior only. Four direct parameter/result sites still require independent source-free, component-name-only npm and Composer installs, all twelve execution modes, original boundary behavior, exact provider identities and physical relocation. Callback, resource and other record-field positions are not inferred from this scalar API.
+
 ## PHP-Wasm direct Fin arguments and results
 
 The separate `candidate-zend-direct-fin.yml` producer accepts the scoped `ci/vo1224-repaired-zend-direct-fin/` tag for the repaired release. It checks direct `Fin` parameters and results, not value-dependent signatures or refined callbacks. Each route uses two uncached compilations; the capture binds the actual compiler return to the reviewed author snapshot, configuration, binding model, runtime, receipt and all three package roles. Its two original programs run in all 12 Node and Chromium modes.

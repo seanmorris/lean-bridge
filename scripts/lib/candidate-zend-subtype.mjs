@@ -1,4 +1,4 @@
-/** Direct Subtype parameters run a selected constructor; Lean-produced results project to their base value. */
+/** @file Direct Subtype parameters run a selected constructor; Lean-produced results project to their base value. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {mkdir,readFile,readdir,realpath,writeFile} from "node:fs/promises";
@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
+import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {zendFinTuples} from "./candidate-zend-direct-fin.mjs";
 
 const host="php-wasm";
@@ -34,10 +35,16 @@ export function checkShippedZendSubtypeModel(model,sites,inputs,route){
 	assert.equal(model.sourceIdentity.exportConfigurationSource,canonicalJson(inputs.config(route)));
 	assert.deepEqual(model.sourceIdentity.modules.filter(s=>s.module==="Subtypes").map(s=>s.source.sha256),[inputs.sources["generated:Subtypes.lean"]]);
 }
-export async function zendSubtypeInputs(cwd){
+/**
+ * Preserve the full independently reviewed original Subtype author and all unchanged public programs.
+ *
+ * @param cwd - Clean immutable compiler checkout, also the actual current directory.
+ * @param product - Explicit original or repaired compiler revision.
+ */
+export async function zendSubtypeInputs(cwd,product=corpusCandidate){
 	assert.equal(await realpath(cwd),await realpath(process.cwd()));
 	const git=(...args)=>execFileSync("git",args,{cwd}),load=p=>import(pathToFileURL(join(cwd,p)));
-	assert.equal(git("rev-parse","HEAD").toString().trim(),corpusCandidate);
+	assert.ok([corpusCandidate,workshopPackageProduct].includes(product));assert.equal(git("rev-parse","HEAD").toString().trim(),product);
 	assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 	const base="tests/fixtures/onboarding/native-subtype",files=["LICENSE","Subtypes.lean","lakefile.toml","lean-toolchain","package.json"];
 	assert.deepEqual(git("ls-tree","-r","--name-only","HEAD","--",base).toString().trim().split("\n"),files.map(f=>base+"/"+f));

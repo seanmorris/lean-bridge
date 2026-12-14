@@ -1,0 +1,39 @@
+{
+  "authors": {
+    "ordinary-source": {
+      "configuration": "8da199b577452920ab2e0ab3598886ff2106df35715a216a94e548eb440d55e1",
+      "review": null,
+      "snapshot": "900973a71c417bf77fb4eec359b73ba2ad26f683fcaf8926f3a576aaeb7b3016",
+      "tree": "a5ef6f2c615543e5bcb09aea53da33fa3ed435993857b1047f09ca4c08aa3679"
+    },
+    "reviewed-ir": {
+      "configuration": "dcb34ea11087240b54dfaf39ccbbee410a788b6504f26fec728f0e082f34f5a6",
+      "review": "9181ac7f75dff4cfc257b4e4878e71176211efebd3e9ac22d23d1354de8a603c",
+      "snapshot": "c65861705c78db0f66195b3c3785ef7970c9ca65f3fbe361db9b8f3efad57638",
+      "tree": "88aad8d8c048d26516760fd4f17ca42d2b60670c399daabadc8ca0076363ef81"
+    }
+  },
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "review": "9181ac7f75dff4cfc257b4e4878e71176211efebd3e9ac22d23d1354de8a603c",
+  "sources": {
+    "generated:Subtypes.lean": "9da073e32017c1c93d2272e8269d9e2b97b3398d146d5d33ce5a4fc47af5a4c2",
+    "generated:consumer.php": "73235776abaad9e84dffab385cb0bf6546c46d42d96c8aaa0f3feec56dde89ae",
+    "tests/fixtures/onboarding/native-subtype/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "tests/fixtures/onboarding/native-subtype/Subtypes.lean": "bc6065620ea7ba38b270362ae7aa93feb68e8e316b4c0fca196477f62103175c",
+    "tests/fixtures/onboarding/native-subtype/lakefile.toml": "7cc9357b8eaa2dc868fed6c1ac4c44499eb29ccfe26016e6ed6361e88b5429ba",
+    "tests/fixtures/onboarding/native-subtype/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/native-subtype/package.json": "db736971b2c14dc3aa16fc7113d32fd28f89a2abba58f601ece3613d87ffd2ee",
+    "tests/fixtures/subtype-consumers/php-native.php": "89f5c51bae7f7111a1ad937b2116b5fe3b2ec69668fbf650cde2279cff8fd7a7",
+    "tests/fixtures/type-corpus/consumers/php-wasm.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "tests/helpers/native-subtype-install.mjs": "04e1a083402e6e3a07dbb240198c76966f95353d31654d867acf22e007a74226",
+    "tests/helpers/php-wasm-fin-fixtures.mjs": "f471591b2559d43ac6f7d27eabec126a2c8707dddce8dca671571b2bdf1c05f9",
+    "tests/helpers/php-wasm-subtype-fixture.mjs": "6650e34cfd21e454a0b490b4a3ed86b8b5c47c515c4716e69f7aefebf78f1ca5",
+    "tests/helpers/reviewed-subtype-fixture.mjs": "3999cc2661a2a1a8f7b4c0741aa05005ede3abf33cfddad32af2339f09ab22f2",
+    "tests/helpers/reviewed-subtype-installed-fixture.mjs": "b179bf23df4d2892ecd84909cafd9dfa9438c1539f979bb383671d050adcf86c",
+    "tests/helpers/type-corpus-php-wasm-browser.mjs": "2a561bf2aefc1820954ed2ed14c80ba774d253b461d1b59809c1b494fb1e3e8a",
+    "tests/helpers/type-corpus-php-wasm-evidence.mjs": "708809054b1af4ff864a8cf04343c79fc783f60ce770325131d7004006a03aa1",
+    "tests/helpers/type-corpus-php-wasm-install.mjs": "cd87e41eed51ff1d71241a0960e82ae0216866df8ef63e80672723a7efae8dcf",
+    "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+    "verifier:bounds.php": "88c2fc2d349569a92429815fb8e6bcf07bbfcc1d08831e9eb708ac73e7c34181"
+  }
+}
