@@ -1099,6 +1099,7 @@ const profileManifest = Object.freeze({
 		, "repaired-composer-inputs"
 		, "repaired-composer-install"
 		, "repaired-php-dials"
+		, "repaired-ruby-dials"
 		, "repaired-station-builds"
 		, "repaired-portable-owner-builds"
 		, "stock-portable-owner"

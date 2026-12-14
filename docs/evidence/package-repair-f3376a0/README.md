@@ -2076,3 +2076,17 @@ Stage each repaired route as `$scratch/<route>-repair`, then save each stock hos
 The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49221485344/job/151423892221) passed both cold builds. The [authenticated control](portable-owner-hosted.json) binds all five original uploads, their digests, the ordered job log and the compiler-capture comparison. The [completed independent installs](portable-owner-installs.json) pass all 16 stock installations and agree with the historical controls on package bytes and public results. SHA-256: `06b8a35989173e3bbf96c5625c726053fd80ab6bf2a4f6492a7c08c3b7c93841`.
 
 The release ledger admits six resource-field cases: `Claim.holder` on Python, Ruby and Rust, through ordinary-source and reviewed-IR authors. Full and result-only APIs, both Python floors, clean builds and relocations are required evidence, not extra matrix cases. Grant's subtype fields were already covered and receive no additional credit here.
+
+## Ruby synchronous iterators — qualification in progress
+
+Ruby's remaining two cases are synchronous iterator signatures, not asynchronous streams. The original Dials package exposes `BaseIO`, `EIO` and `IO` pull protocols. Its unchanged callers check normal and early iteration, empty and exhausted cursors, factory and step errors, unit-valued pulls, recovery, wrong-thread use, GC cleanup and process-shutdown cleanup.
+
+`scripts/stage-ruby-dials-original.mjs` authenticates both original uploads, reopens both independently built gems per author route and regenerates every Ruby adapter from the archived compiler metadata. It retains one exact handoff and the original callers for an independent stock RubyGems install. `scripts/run-repaired-ruby-dials.mjs` prepares the same author selections from the repaired product with the independently archived review, forwards the real Lake snapshot, disables compiler caches and captures the actual return and files before removing the source and output. The scoped hosted workflow builds each author route twice; it does not by itself qualify an installed consumer.
+
+Preflight without compiling Lean:
+
+```sh
+node /path/to/verifier/scripts/run-repaired-ruby-dials.mjs "$PRODUCT" --preflight
+```
+
+Run from the immutable product checkout. Matrix credit still requires authenticated repaired uploads and the independent installed positive, negative, boundary, lifecycle and relocation checks.
