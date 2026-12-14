@@ -145,3 +145,15 @@ export function portableOwnerFieldCases(control,r,occupied)
 	const result=["ordinary-source","reviewed-ir"].flatMap(route=>fieldHosts.map(host=>[host,"resource",route,"field"].join("/")));
 	assert.equal(new Set(result).size,6);for(const key of result)assert.ok(!occupied.has(key),"already counted: "+key);return result;
 }
+/**
+ * Admit only the completed, pinned repaired acceptance and separately executed historical controls.
+ *
+ * @param control - Canonical historical stock receipt bytes.
+ * @param raw - Canonical repaired stock receipt bytes.
+ * @param occupied - Installed matrix sites already credited by other suites.
+ */
+export function installedPortableOwnerFields(control,raw,occupied)
+{
+	assert.equal(sha256(control),portableOwnerControlHash);assert.equal(sha256(raw),"06b8a35989173e3bbf96c5625c726053fd80ab6bf2a4f6492a7c08c3b7c93841");
+	const c=JSON.parse(control),r=JSON.parse(raw);assert.equal(control.toString(),canonicalJson(c));assert.equal(raw.toString(),canonicalJson(r));return portableOwnerFieldCases(c,r,occupied);
+}

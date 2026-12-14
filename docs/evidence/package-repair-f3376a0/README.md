@@ -2050,7 +2050,7 @@ node /path/to/verifier/scripts/reinstall-station-fields.mjs --repair "$PRODUCT" 
 
 The control command optionally accepts a final directory containing the authenticated `php-original.zip` and `ruby-original.zip` uploads. It still checks the original run, job, ordered logs, upload metadata and ZIP digests. Without that argument it downloads the same originals.
 
-## Portable Claim resource fields — qualification in progress
+## Portable Claim resource fields
 
 This check concerns `OwnedCheckedRecords.Claim.holder`, a field containing a resource. The callable fields in the separate Tariff package do not qualify it. The [repaired field workflow](../../../.github/workflows/repaired-portable-owned-fields.yml) builds full and result-only APIs on both author routes and executes the original Python, Ruby and Rust programs. One pass uses Python 3.11.18 and the other 3.12.16.
 
@@ -2072,3 +2072,7 @@ The [independent historical controls](portable-owner-controls.json) pass all fou
 Once the repaired producer is successful, `scripts/stage-portable-owner-repaired.mjs` authenticates its original uploads, checks all eight compiler captures and the closed package namespace, and prepares one route for the same offline replay. A running or failed producer cannot satisfy that gate.
 
 Stage each repaired route as `$scratch/<route>-repair`, then save each stock host replay as `$scratch/<route>-repair-<host>.json`. After all four routes and all three hosts finish, collect them with `node scripts/collect-portable-owner-installs.mjs "$scratch" "$scratch/installs.json"`. The collector checks the eight real compiler captures, 16 distinct source/output roots, full and result-only APIs, every Python floor, original public callers and the historical stock results. Rust caller executable hashes are checked separately for each deployment; only those two build-path-dependent binaries may differ between independent compilations. Package contents, runtime and caller identities, dependency resolution, locks and observations must agree. Collection alone does not add matrix cases: final acceptance also pins the actual original upload identities and completed raw receipt.
+
+The [repaired producer](https://github.com/seanmorris/lean-bridge/actions/runs/49221485344/job/151423892221) passed both cold builds. The [authenticated control](portable-owner-hosted.json) binds all five original uploads, their digests, the ordered job log and the compiler-capture comparison. The [completed independent installs](portable-owner-installs.json) pass all 16 stock installations and agree with the historical controls on package bytes and public results. SHA-256: `06b8a35989173e3bbf96c5625c726053fd80ab6bf2a4f6492a7c08c3b7c93841`.
+
+The release ledger admits six resource-field cases: `Claim.holder` on Python, Ruby and Rust, through ordinary-source and reviewed-IR authors. Full and result-only APIs, both Python floors, clean builds and relocations are required evidence, not extra matrix cases. Grant's subtype fields were already covered and receive no additional credit here.
