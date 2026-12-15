@@ -18,6 +18,7 @@ import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs"
 import { ownedCppCompositionReviewedIr } from "./helpers/owned-cpp-composition-fixture.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -151,13 +152,15 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 	await runCopied("/usr/bin/cmake", ["--build", "cmake-build"], cppRoot, compileEnv);
 	const cmake = await runCopied(join(cppRoot, "cmake-build/consumer"), [], cppRoot);
 	assert.equal(cmake.stderr, ""); assert.equal(cmake.stdout, `owned-installed-cpp:${observed.checks}\n`);
+	const sdkBin = await prepareSdkBin(join(cppRoot, "deployment"), relocated);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], cppRoot
 		, { ...compileEnv, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
 	await runCopied("/usr/bin/c++", ["-std=c++20", "-O1", "-g", "-Wall"
 		, "-Wextra", "-Werror"
 		, "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-no-pie"
-		, "consumer.cpp", ...flags, "-o", "consumer-sanitized"], cppRoot, compileEnv);
-	const runSanitized = extra => runCopied("/bin/sh", ["-c", 'ulimit -c 0\nexec "$@"', "owned-installed-cpp", join(cppRoot, "consumer-sanitized")], cppRoot
+		, "consumer.cpp", ...flags
+		, "-o", join(sdkBin, "consumer-sanitized")], cppRoot, compileEnv);
+	const runSanitized = extra => runCopied("/bin/sh", ["-c", 'ulimit -c 0\nexec "$@"', "owned-installed-cpp", join(sdkBin, "consumer-sanitized")], cppRoot
 		, { ...copiedCleanEnvironment, ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1", UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1", LSAN_OPTIONS: "exitcode=0", ...extra });
 	const cold = await runSanitized({ LEAN_BRIDGE_OWNED_COLD_ONLY: "1" }), sanitized = await runSanitized({});
 	assert.equal(cold.stdout, "cold\n"); assert.equal(sanitized.stdout, cmake.stdout);

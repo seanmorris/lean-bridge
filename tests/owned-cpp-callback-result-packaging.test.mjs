@@ -18,6 +18,7 @@ import { writeNativePackageSet } from "../src/release/package-set-assembly.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { readVerifiedNativeComponent, readVerifiedNativeRuntime, verifyNativeFiles } from "../src/build/native-artifacts.mjs";
 import { nativeFixtureEnvironment, copiedCleanEnvironment, installCopiedConsumer, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { ownedCallbackResultConfiguration, ownedCallbackResultReviewedIr, ownedCallbackResultSource
 	, ownedCallbackResultCombinedConfiguration, ownedCallbackResultCombinedReviewedIr, ownedCallbackResultCombinedSource } from "./helpers/owned-callback-result-fixture.mjs";
 import { saveLakeFile, lakeInputState } from "./helpers/lake-workspace.mjs";
@@ -227,11 +228,13 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 	const page = await readFile("docs/consume/cpp.md", "utf8");
 	const example = page.match(/```cpp file=cpp\/owned-callback-results\.cpp\n([\s\S]*?)```/u)?.[1];
 	assert.ok(example); await saveLakeFile(root, "documented.cpp", example);
+	const sdkBin = await prepareSdkBin(join(root, "deployment"), relocated);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], root,
 		{ ...compileEnvironment, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
 	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror"
-		, "documented.cpp", ...flags, "-o", "documented"], root, compileEnvironment);
-	const documented = await runCopied(join(root, "documented"), [], root);
+		, "documented.cpp", ...flags
+		, "-o", join(sdkBin, "documented")], root, compileEnvironment);
+	const documented = await runCopied(join(sdkBin, "documented"), [], root);
 	assert.equal(documented.stderr, ""); assert.equal(documented.stdout, "42\n");
 	await saveLakeFile("build/owned-cpp-callback-results", `${mode}-${combined ? "combined" : "no-host"}-package.json`, canonicalJson({
 		mode, combined, model, receipt, adapter, manifest, metadata

@@ -9,6 +9,7 @@ import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOpt
 import { sha256 } from "../src/capsule/node.mjs";
 import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
 import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { ownedProviderPaths } from "./helpers/owned-native-relocation.mjs";
 import { moveCopiedClient, runCopiedNativeClient } from "./helpers/copied-native-loader.mjs";
 import { variantRun } from "./helpers/variant-sdk-relocation.mjs";
@@ -129,8 +130,20 @@ test("installed applications prefer the moved SDK even when another release occu
 	run("cmake", ["--install", build, "--prefix", sdk]);
 	for(const entry of ["direct","config","pc"]) assert.equal(run(join(sdk, "bin", entry), []), "42\n");
 	await rename(sdk, moved);
+	// Recompile the documented client after relocation. The compiler can
+	// find the SDK even when the eventual loader cannot.
+	env.PKG_CONFIG_LIBDIR = join(moved, "lib/pkgconfig");
+	const flags = await pkgConfigArguments((tool,args,cwd,env)=>({stdout: execFileSync(tool,args,{cwd,env,encoding: "utf8"})}), "demo", root, env);
+	const app = join(root, "application");
+	const bin = await prepareSdkBin(app, moved);
+	const flat = join(app, "documented"), client = join(bin, "documented");
+	run("cc", [join(src, "client.c"), ...flags, "-o", flat]);
+	assert.throws(() => execFileSync(flat, [], {cwd: root, env, stdio: "pipe"}),
+		error => error.status === 127 && error.stderr.toString().includes("libdemo.so"));
+	await rename(flat, client);
 	await rm(build, {recursive: true}); await rm(src, {recursive: true});
 	await mkdir(join(sdk, "lib"), {recursive: true}); await lib(17);
+	assert.equal(run(client, []), "42\n");
 	for(const entry of ["direct","config","pc"])
 {
 		const bin = join(moved, "bin", entry);

@@ -18,6 +18,7 @@ import { ownedHostCallbackReviewedIr } from "./helpers/owned-host-callback-fixtu
 import { ownedPythonScalarsReviewedIr } from "./helpers/owned-python-scalars-fixture.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { checkOwnedWitInstalledDependencies } from "./helpers/wit-owned-package-loader.mjs";
 
@@ -144,10 +145,11 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 			const source = page.split("### Packages containing resources\n")[1]?.split("```c\n")[1]?.split("```")[0];
 			assert.ok(source, "Missing executable owned WIT consumer example");
 			await saveLakeFile(consumerRoot, "documented.c", source);
+			const sdkBin = await prepareSdkBin(join(consumerRoot, "deployment"), relocated);
 			const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], consumerRoot
 				, { ...compileEnv, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
-			await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "documented.c", ...flags, "-o", "documented"], consumerRoot, compileEnv);
-			const example = await runCopied(join(consumerRoot, "documented"), [], consumerRoot);
+			await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "documented.c", ...flags, "-o", join(sdkBin, "documented")], consumerRoot, compileEnv);
+			const example = await runCopied(join(sdkBin, "documented"), [], consumerRoot);
 			assert.equal(example.stderr, ""); assert.equal(example.stdout, "42\n");
 			documentation = { sourceSha256: sha256(source), stdout: example.stdout };
 		}

@@ -17,6 +17,7 @@ import { packageOwnedWasi } from "../src/release/owned-wasi.mjs";
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { copiedCleanEnvironment, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { ownedDotnetCallbackResultCombinedConfiguration
 	, ownedDotnetCallbackResultCombinedReviewedIr, ownedDotnetCallbackResultCombinedSource
@@ -110,12 +111,14 @@ for(const mode of ["ordinary", "reviewed"])
 			const execute = async (root, name) => {
 				const env = { ...copiedCleanEnvironment, PATH: tools
 					, PKG_CONFIG_LIBDIR: join(root, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
+				const sdkBin = await prepareSdkBin(join(consumerRoot, name), root);
 				const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig]
 					, consumerRoot, env)).stdout.trim().split(/\s+/u);
 				await runCopied("/usr/bin/cc", ["-std=c11", "-O2", "-Wall"
 					, "-Wextra", "-Werror"
-					, "-UNDEBUG", "consumer.c", ...flags, "-o", name], consumerRoot, env);
-				const result = await runCopied(join(consumerRoot, name), [], consumerRoot);
+					, "-UNDEBUG", "consumer.c", ...flags
+					, "-o", join(sdkBin, name)], consumerRoot, env);
+				const result = await runCopied(join(sdkBin, name), [], consumerRoot);
 				assert.equal(result.stderr, ""); return result;
 			};
 			const initialExecution = await execute(installed, "consumer-initial");

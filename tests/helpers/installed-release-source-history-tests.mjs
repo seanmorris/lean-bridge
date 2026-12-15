@@ -54,6 +54,21 @@ test("installed release inputs recover each pinned version without replacing unr
 	}
 });
 
+test("relocated SDK consumers preserve the earlier compiler invocations only for exact sources", async () => {
+	const baseline = "5dcf132fe88178b6b33a0778eab43205952eb7ec";
+	const callers = history.updates.filter(row => row.baseline === baseline && row.path !== "tests/helpers/fin-refinement-source-history.mjs");
+	assert.equal(callers.length, 16);
+	for(const { path, currentSha256, previousSha256 } of callers)
+	{
+		const source = await readFile(path, "utf8");
+		assert.equal(sha256(source), currentSha256, path);
+		assert.equal(sha256(beforeFinRefinementSource(path, source, previousSha256)), previousSha256, path);
+		const drift = source.replace("join(sdkBin,", "join(wrongBin,");
+		assert.notEqual(drift, source, path);
+		assert.equal(beforeFinRefinementSource(path, drift, previousSha256), drift, path);
+	}
+});
+
 test("the JVM conversion probe retains the original producer and rejects altered equality calls", async () => {
 	const path = "tests/helpers/owned-jvm-conversion-calls.mjs";
 	const prior = "a8b0cc081a48a7f5a69676b5d1556e6bed6b02376a319451947415cd145d9bb4";

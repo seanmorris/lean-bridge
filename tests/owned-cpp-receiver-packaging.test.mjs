@@ -16,6 +16,7 @@ import { readVerifiedNativeComponent, readVerifiedNativeRuntime, verifyNativeFil
 import { generateOwnedCppPackage } from "../src/backends/cpp/owned-package.mjs";
 import { ownedCppReceiverConfiguration, ownedCppReceiverReviewedIr, ownedCppReceiverSource, ownedCppReceiverProbe } from "./helpers/owned-cpp-receiver-fixture.mjs";
 import { nativeFixtureEnvironment, copiedCleanEnvironment, installCopiedConsumer, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { saveLakeFile, lakeInputState } from "./helpers/lake-workspace.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 
@@ -170,10 +171,11 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 	const page = await readFile("docs/consume/cpp.md", "utf8");
 	const example = page.match(/```cpp file=cpp\/owned-receivers\.cpp\n([\s\S]*?)```/u)?.[1];
 	assert.ok(example); await saveLakeFile(root, "receiver.cpp", example);
+	const sdkBin = await prepareSdkBin(join(root, "deployment"), relocated);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], root,
 		{ ...compileEnvironment, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
-	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "receiver.cpp", ...flags, "-o", "receiver"], root, compileEnvironment);
-	const documented = await runCopied(join(root, "receiver"), [], root);
+	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "receiver.cpp", ...flags, "-o", join(sdkBin, "receiver")], root, compileEnvironment);
+	const documented = await runCopied(join(sdkBin, "receiver"), [], root);
 	assert.equal(documented.stderr, ""); assert.equal(documented.stdout, "42\n42\n");
 	await saveLakeFile("build/owned-cpp-receivers", mode + "-package.json", canonicalJson({
 		mode, model, receipt, adapter, manifest, metadata

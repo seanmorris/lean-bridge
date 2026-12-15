@@ -2879,6 +2879,23 @@ export const finRefinementNormalizationPaths = Object.freeze([...new Set([
 	// Earlier JVM receipt readers filter on this list before following the
 	// installed-release transition for the independent identity probe.
 	"tests/helpers/owned-jvm-conversion-calls.mjs"
+	// Installed consumers now deploy outside the SDK. Earlier receipts bind
+	// their original compiler commands and the exact sources that issued them.
+	, "tests/helpers/owned-callback-combined-release.mjs"
+	, "tests/owned-borrow-packaging.test.mjs"
+	, "tests/owned-cpp-borrow-packaging.test.mjs"
+	, "tests/owned-cpp-callback-result-combined-packaging.test.mjs"
+	, "tests/owned-cpp-callback-result-packaging.test.mjs"
+	, "tests/owned-cpp-receiver-packaging.test.mjs"
+	, "tests/owned-cpp-transfer-packaging.test.mjs"
+	, "tests/owned-python-callback-result-combined-packaging.test.mjs"
+	, "tests/owned-receiver-packaging.test.mjs"
+	, "tests/owned-rust-callback-result-combined-packaging.test.mjs"
+	, "tests/wit-owned-borrow-packaging.test.mjs"
+	, "tests/wit-owned-callback-result-packaging.test.mjs"
+	, "tests/wit-owned-packaging.test.mjs"
+	, "tests/wit-owned-receiver-packaging.test.mjs"
+	, "tests/wit-owned-transfer-packaging.test.mjs"
 	, ...vo1220PhpWasmFailureMetadataContractNormalizationPaths
 	, ...vo1220ComponentCloneSourceMetadataRepairNormalizationPaths
 	, ...vo1220DemoJobScopeRepairNormalizationPaths

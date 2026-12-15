@@ -298,6 +298,427 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "58fe4c2a10023b5d1f07374b94303971e957a10bd3fc807014005bb12a879d6d",
+      "edits": [
+        {
+          "start": 249328,
+          "current": "\t// Installed consumers now deploy outside the SDK. Earlier receipts bind\n\t// their original compiler commands and the exact sources that issued them.\n\t, \"tests/helpers/owned-callback-combined-release.mjs\"\n\t, \"tests/owned-borrow-packaging.test.mjs\"\n\t, \"tests/owned-cpp-borrow-packaging.test.mjs\"\n\t, \"tests/owned-cpp-callback-result-combined-packaging.test.mjs\"\n\t, \"tests/owned-cpp-callback-result-packaging.test.mjs\"\n\t, \"tests/owned-cpp-receiver-packaging.test.mjs\"\n\t, \"tests/owned-cpp-transfer-packaging.test.mjs\"\n\t, \"tests/owned-python-callback-result-combined-packaging.test.mjs\"\n\t, \"tests/owned-receiver-packaging.test.mjs\"\n\t, \"tests/owned-rust-callback-result-combined-packaging.test.mjs\"\n\t, \"tests/wit-owned-borrow-packaging.test.mjs\"\n\t, \"tests/wit-owned-callback-result-packaging.test.mjs\"\n\t, \"tests/wit-owned-packaging.test.mjs\"\n\t, \"tests/wit-owned-receiver-packaging.test.mjs\"\n\t, \"tests/wit-owned-transfer-packaging.test.mjs\"\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/fin-refinement-source-history.mjs",
+      "previousSha256": "d80545ca974a5546312ad57f0747db334f70a5c8768c3eda50fdca28fd69f1b3"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "58c1f00082d7fdeaa6a856c3087f6f31d9f3c5501a6a5c5e3b4ebec31edf704a",
+      "edits": [
+        {
+          "start": 1421,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 22138,
+          "current": "\t\tconst sdkBin = await prepareSdkBin(join(cppRoot, \"deployment\"), cppRelocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 22546,
+          "current": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", join(sdkBin, \"documented\")]\n",
+          "previous": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", \"documented\"]\n"
+        },
+        {
+          "start": 22646,
+          "current": "\t\tconst cppDocumented = await runCopied(join(sdkBin, \"documented\"), [], cppRoot);\n",
+          "previous": "\t\tconst cppDocumented = await runCopied(join(cppRoot, \"documented\"), [], cppRoot);\n"
+        }
+      ],
+      "path": "tests/helpers/owned-callback-combined-release.mjs",
+      "previousSha256": "0b058f7af312c44b9e36696c99f6d97bf3ba28fadd5ef92938347b780099db8c"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "1b540abdf35441b6d6468bf8e1e86c132374919c6c14d78d11252b1acae8bdd7",
+      "edits": [
+        {
+          "start": 1132,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9641,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(cRoot, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 9948,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"borrow.c\", ...flags, \"-o\", join(sdkBin, \"borrow\")], cRoot, compileEnv);\n\tconst documentation = await runCopied(join(sdkBin, \"borrow\"), [], cRoot);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"borrow.c\", ...flags, \"-o\", \"borrow\"], cRoot, compileEnv);\n\tconst documentation = await runCopied(join(cRoot, \"borrow\"), [], cRoot);\n"
+        }
+      ],
+      "path": "tests/owned-borrow-packaging.test.mjs",
+      "previousSha256": "3c960c0f3b79706a02500c91cc32129f42154a31c6722415f237a5bb1b693488"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "f3fe57e8742d09f4e75ead85e4dfd5e769106bb2448fbd86a2235679f5cfea11",
+      "edits": [
+        {
+          "start": 1168,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 8238,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(cppRoot, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 8846,
+          "current": "\t\t, \"-Werror\", \"documentation.cpp\", ...flags\n\t\t, \"-o\", join(sdkBin, \"documentation\")]\n",
+          "previous": "\t\t, \"-Werror\", \"documentation.cpp\", ...flags, \"-o\", \"documentation\"]\n"
+        },
+        {
+          "start": 8957,
+          "current": "\tconst documented = await runCopied(join(sdkBin, \"documentation\"), [], cppRoot);\n",
+          "previous": "\tconst documented = await runCopied(join(cppRoot, \"documentation\"), [], cppRoot);\n"
+        },
+        {
+          "start": 9300,
+          "current": "\t\t, ...flags, \"-o\", join(sdkBin, \"consumer-sanitized\")], cppRoot, compileEnv);\n\tconst runSanitized = extra => runCopied(\"/bin/sh\", [\"-c\", 'ulimit -c 0\\nexec \"$@\"', \"owned-cpp-borrows\", join(sdkBin, \"consumer-sanitized\")], cppRoot\n",
+          "previous": "\t\t, ...flags, \"-o\", \"consumer-sanitized\"], cppRoot, compileEnv);\n\tconst runSanitized = extra => runCopied(\"/bin/sh\", [\"-c\", 'ulimit -c 0\\nexec \"$@\"', \"owned-cpp-borrows\", join(cppRoot, \"consumer-sanitized\")], cppRoot\n"
+        }
+      ],
+      "path": "tests/owned-cpp-borrow-packaging.test.mjs",
+      "previousSha256": "0426abc9cba241cfa82ee806bc5626970628283f0c7e5a91d08bb3428668baaf"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "1c9c2e70833c94f9850bef90b9fd4d0ee283200d4fe73939607420af12a7d62f",
+      "edits": [
+        {
+          "start": 1295,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 13022,
+          "current": "\t\tconst sdkBin = await prepareSdkBin(join(cppRoot, \"deployment\"), cppRelocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 13430,
+          "current": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", join(sdkBin, \"documented\")]\n",
+          "previous": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", \"documented\"]\n"
+        },
+        {
+          "start": 13530,
+          "current": "\t\tconst cppDocumented = await runCopied(join(sdkBin, \"documented\"), [], cppRoot);\n",
+          "previous": "\t\tconst cppDocumented = await runCopied(join(cppRoot, \"documented\"), [], cppRoot);\n"
+        }
+      ],
+      "path": "tests/owned-cpp-callback-result-combined-packaging.test.mjs",
+      "previousSha256": "6111929c1b98e58448aa5b8035988831a5965a419984dd4f8011551aaa18d8b7"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "22de3459dca982da447bcdaefb504af46d99027f857aee5fb5fb8a5a71a90c57",
+      "edits": [
+        {
+          "start": 1206,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 15573,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(root, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 15963,
+          "current": "\t\t, \"documented.cpp\", ...flags\n\t\t, \"-o\", join(sdkBin, \"documented\")], root, compileEnvironment);\n\tconst documented = await runCopied(join(sdkBin, \"documented\"), [], root);\n",
+          "previous": "\t\t, \"documented.cpp\", ...flags, \"-o\", \"documented\"], root, compileEnvironment);\n\tconst documented = await runCopied(join(root, \"documented\"), [], root);\n"
+        }
+      ],
+      "path": "tests/owned-cpp-callback-result-packaging.test.mjs",
+      "previousSha256": "e1edcea7a05f7a8fcae19b6210dcd25cc93b59c4d0830291dd0aaa815f2d8524"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "185f02dd4fb22a82393db857fe41a9639514cfbed54866d59304fe08763d77a6",
+      "edits": [
+        {
+          "start": 1202,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 10498,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(cppRoot, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 10976,
+          "current": "\t\t, \"consumer.cpp\", ...flags\n\t\t, \"-o\", join(sdkBin, \"consumer-sanitized\")], cppRoot, compileEnv);\n\tconst runSanitized = extra => runCopied(\"/bin/sh\", [\"-c\", 'ulimit -c 0\\nexec \"$@\"', \"owned-installed-cpp\", join(sdkBin, \"consumer-sanitized\")], cppRoot\n",
+          "previous": "\t\t, \"consumer.cpp\", ...flags, \"-o\", \"consumer-sanitized\"], cppRoot, compileEnv);\n\tconst runSanitized = extra => runCopied(\"/bin/sh\", [\"-c\", 'ulimit -c 0\\nexec \"$@\"', \"owned-installed-cpp\", join(cppRoot, \"consumer-sanitized\")], cppRoot\n"
+        }
+      ],
+      "path": "tests/owned-cpp-packaging.test.mjs",
+      "previousSha256": "6ac8b92fc03f42d8b4622b0a944d86da91c5777c7b3414a7740c60e25fabe606"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "41c76f29b6cf884abcb85d5afcd7a2f48c6289679f44b69efc50b49c8a69e6d4",
+      "edits": [
+        {
+          "start": 1113,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 12039,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(root, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 12351,
+          "current": "\tawait runCopied(\"/usr/bin/c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"receiver.cpp\", ...flags, \"-o\", join(sdkBin, \"receiver\")], root, compileEnvironment);\n\tconst documented = await runCopied(join(sdkBin, \"receiver\"), [], root);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"receiver.cpp\", ...flags, \"-o\", \"receiver\"], root, compileEnvironment);\n\tconst documented = await runCopied(join(root, \"receiver\"), [], root);\n"
+        }
+      ],
+      "path": "tests/owned-cpp-receiver-packaging.test.mjs",
+      "previousSha256": "297ae01b925cea11c89aaf3dbfc9b1344041133f92730fd0e2270168d602368e"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "3ebb1608a3f21e72db570cc5fadb10117f4f4ad45238642b295f42a50cb99610",
+      "edits": [
+        {
+          "start": 1159,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 7949,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(cppRoot, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 8559,
+          "current": "\t\t, \"-Werror\", \"documentation.cpp\", ...flags\n\t\t, \"-o\", join(sdkBin, \"documentation\")]\n",
+          "previous": "\t\t, \"-Werror\", \"documentation.cpp\", ...flags, \"-o\", \"documentation\"]\n"
+        },
+        {
+          "start": 8670,
+          "current": "\tconst documented = await runCopied(join(sdkBin, \"documentation\"), [], cppRoot);\n",
+          "previous": "\tconst documented = await runCopied(join(cppRoot, \"documentation\"), [], cppRoot);\n"
+        },
+        {
+          "start": 9022,
+          "current": "\t\t, ...flags, \"-o\", join(sdkBin, \"consumer-sanitized\")], cppRoot, compileEnv);\n\tconst runSanitized = extra => runCopied(\"/bin/sh\", [\"-c\", 'ulimit -c 0\\nexec \"$@\"', \"owned-cpp-transfers\", join(sdkBin, \"consumer-sanitized\")], cppRoot\n",
+          "previous": "\t\t, ...flags, \"-o\", \"consumer-sanitized\"], cppRoot, compileEnv);\n\tconst runSanitized = extra => runCopied(\"/bin/sh\", [\"-c\", 'ulimit -c 0\\nexec \"$@\"', \"owned-cpp-transfers\", join(cppRoot, \"consumer-sanitized\")], cppRoot\n"
+        }
+      ],
+      "path": "tests/owned-cpp-transfer-packaging.test.mjs",
+      "previousSha256": "7f394023371d3938741c7a8b81bde135ab525b6c773d7bca413fe107739cb99d"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "cd0987cf54ffec1f50cf12c3df3fe08a56d38a4e564e1bee7bc1393a1011f466",
+      "edits": [
+        {
+          "start": 1664,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 15572,
+          "current": "\t\tconst sdkBin = await prepareSdkBin(join(cppRoot, \"deployment\"), cppRelocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 15980,
+          "current": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", join(sdkBin, \"documented\")]\n",
+          "previous": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", \"documented\"]\n"
+        },
+        {
+          "start": 16080,
+          "current": "\t\tconst cppDocumented = await runCopied(join(sdkBin, \"documented\"), [], cppRoot);\n",
+          "previous": "\t\tconst cppDocumented = await runCopied(join(cppRoot, \"documented\"), [], cppRoot);\n"
+        }
+      ],
+      "path": "tests/owned-python-callback-result-combined-packaging.test.mjs",
+      "previousSha256": "ac1727683653e397b713a3794aa5dda43dc1eb5ae8c907c1706982952ff7544a"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "ce34fa589123b8659794c043e2b8f9a8fd17b5114f6e813cf67bcb14919fbb53",
+      "edits": [
+        {
+          "start": 1116,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 11347,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(root, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 11659,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"receiver.c\", ...flags, \"-o\", join(sdkBin, \"receiver\")], root, compileEnvironment);\n\tconst documented = await runCopied(join(sdkBin, \"receiver\"), [], root);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"receiver.c\", ...flags, \"-o\", \"receiver\"], root, compileEnvironment);\n\tconst documented = await runCopied(join(root, \"receiver\"), [], root);\n"
+        }
+      ],
+      "path": "tests/owned-receiver-packaging.test.mjs",
+      "previousSha256": "454327c02dcc9bc9a621f4163bce3655e7569186a59fd9f910f847768d17bd01"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "0099cb97064738fec0a0018b1d88112b1f4b2d71a72cf5b228924fce26edc1f8",
+      "edits": [
+        {
+          "start": 1651,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 14284,
+          "current": "\t\tconst sdkBin = await prepareSdkBin(join(cppRoot, \"deployment\"), cppRelocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 14692,
+          "current": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", join(sdkBin, \"documented\")]\n",
+          "previous": "\t\t\t, \"documented.cpp\", ...cppFlags, \"-o\", \"documented\"]\n"
+        },
+        {
+          "start": 14792,
+          "current": "\t\tconst cppDocumented = await runCopied(join(sdkBin, \"documented\"), [], cppRoot);\n",
+          "previous": "\t\tconst cppDocumented = await runCopied(join(cppRoot, \"documented\"), [], cppRoot);\n"
+        }
+      ],
+      "path": "tests/owned-rust-callback-result-combined-packaging.test.mjs",
+      "previousSha256": "3fabc04cbc13de542b72c5060a8cb574977dc38641d892b7681c7dc5c7ad337d"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "40e7210d276c3ed02367b5e387d6ff6d094203d87692641315982b038c61ea2d",
+      "edits": [
+        {
+          "start": 1194,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 11906,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(root, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 12285,
+          "current": "\t\t, \"documented.c\", ...flags\n\t\t, \"-o\", join(sdkBin, \"documented\")], root, compileEnv);\n\tconst example = await runCopied(join(sdkBin, \"documented\"), [], root);\n",
+          "previous": "\t\t, \"documented.c\", ...flags, \"-o\", \"documented\"], root, compileEnv);\n\tconst example = await runCopied(join(root, \"documented\"), [], root);\n"
+        }
+      ],
+      "path": "tests/wit-owned-borrow-packaging.test.mjs",
+      "previousSha256": "87667efca98eaddda235f85b98645dc5c8c15717608dd2f2821da3989c24223b"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "2ae915e681e08934580ee4b9704f91a51788871dc69d0ecceac5e03c9275cb05",
+      "edits": [
+        {
+          "start": 1042,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 7308,
+          "current": "\t\t\t\tconst sdkBin = await prepareSdkBin(join(consumerRoot, name), root);\n",
+          "previous": ""
+        },
+        {
+          "start": 7628,
+          "current": "\t\t\t\t\t, \"-UNDEBUG\", \"consumer.c\", ...flags\n\t\t\t\t\t, \"-o\", join(sdkBin, name)], consumerRoot, env);\n\t\t\t\tconst result = await runCopied(join(sdkBin, name), [], consumerRoot);\n",
+          "previous": "\t\t\t\t\t, \"-UNDEBUG\", \"consumer.c\", ...flags, \"-o\", name], consumerRoot, env);\n\t\t\t\tconst result = await runCopied(join(consumerRoot, name), [], consumerRoot);\n"
+        }
+      ],
+      "path": "tests/wit-owned-callback-result-packaging.test.mjs",
+      "previousSha256": "41a08bea15ff6333b767499868fbe658904b9dff34398736ef9f7e9f5319eafd"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "ba9854bbbbc8841c92c899dd281aa32bc37e4005270659176ca5cb103745c7db",
+      "edits": [
+        {
+          "start": 1150,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9427,
+          "current": "\t\t\tconst sdkBin = await prepareSdkBin(join(consumerRoot, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 9754,
+          "current": "\t\t\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"documented.c\", ...flags, \"-o\", join(sdkBin, \"documented\")], consumerRoot, compileEnv);\n\t\t\tconst example = await runCopied(join(sdkBin, \"documented\"), [], consumerRoot);\n",
+          "previous": "\t\t\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"documented.c\", ...flags, \"-o\", \"documented\"], consumerRoot, compileEnv);\n\t\t\tconst example = await runCopied(join(consumerRoot, \"documented\"), [], consumerRoot);\n"
+        }
+      ],
+      "path": "tests/wit-owned-packaging.test.mjs",
+      "previousSha256": "5c018f1f5722c07d6d94b40ef32620afa4d619c18ca35b1c152b2d89e2f17b18"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "2182ca620ee07e5c3f3078950a04ca5512950d481b719f287cd67b77a861a198",
+      "edits": [
+        {
+          "start": 1196,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 12494,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(root, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 12873,
+          "current": "\t\t, \"documented.c\", ...flags\n\t\t, \"-o\", join(sdkBin, \"documented\")], root, compileEnv);\n\tconst example = await runCopied(join(sdkBin, \"documented\"), [], root);\n",
+          "previous": "\t\t, \"documented.c\", ...flags, \"-o\", \"documented\"], root, compileEnv);\n\tconst example = await runCopied(join(root, \"documented\"), [], root);\n"
+        }
+      ],
+      "path": "tests/wit-owned-receiver-packaging.test.mjs",
+      "previousSha256": "77c2231a77bbdcd627fa0ee4191f17063c4a4fe73ff90202b74acc054adf0f3c"
+    },
+    {
+      "baseline": "5dcf132fe88178b6b33a0778eab43205952eb7ec",
+      "currentSha256": "73278892b4ea256d3d8eda44886bcd82b8b0f311e24671d68077c13da0896766",
+      "edits": [
+        {
+          "start": 1107,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9504,
+          "current": "\tconst sdkBin = await prepareSdkBin(join(root, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 9883,
+          "current": "\t\t, \"documented.c\", ...flags\n\t\t, \"-o\", join(sdkBin, \"documented\")], root, compileEnv);\n\tconst example = await runCopied(join(sdkBin, \"documented\"), [], root);\n",
+          "previous": "\t\t, \"documented.c\", ...flags, \"-o\", \"documented\"], root, compileEnv);\n\tconst example = await runCopied(join(root, \"documented\"), [], root);\n"
+        }
+      ],
+      "path": "tests/wit-owned-transfer-packaging.test.mjs",
+      "previousSha256": "dedc99c40f2f9fca86cabc1784b53767958b6c6eada7e0fbaaf4d7b586858398"
+    },
+    {
       "baseline": "3ff66b34d8cc85d7de55176e455563353cd520f6",
       "currentSha256": "73db6b761dc92a137b5aa7f861218fa54cf7b18160e290b2a398bc5a223c3d57",
       "edits": [

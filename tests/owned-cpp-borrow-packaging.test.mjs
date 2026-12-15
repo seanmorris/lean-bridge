@@ -17,6 +17,7 @@ import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs"
 import { ownedCppBorrowReviewedIr, ownedCppBorrowConfiguration, ownedCppBorrowSource } from "./helpers/owned-cpp-borrow-fixture.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -108,20 +109,22 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 	await runCopied("/usr/bin/cmake", ["--build", "cmake-build"], cppRoot, compileEnv);
 	const cmake = await runCopied(join(cppRoot, "cmake-build/consumer"), [], cppRoot);
 	assert.equal(cmake.stderr, ""); assert.equal(cmake.stdout, `owned-cpp-borrows-installed:${observed.checks}\n`);
+	const sdkBin = await prepareSdkBin(join(cppRoot, "deployment"), relocated);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], cppRoot
 		, { ...compileEnv, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
 	const documentation = (await readFile("docs/consume/cpp.md", "utf8")).match(/```cpp file=cpp\/owned-borrows\.cpp\n([\s\S]*?)```/u)?.[1];
 	assert.ok(documentation); await saveLakeFile(cppRoot, "documentation.cpp", documentation);
 	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra"
-		, "-Werror", "documentation.cpp", ...flags, "-o", "documentation"]
+		, "-Werror", "documentation.cpp", ...flags
+		, "-o", join(sdkBin, "documentation")]
 	, cppRoot, compileEnv);
-	const documented = await runCopied(join(cppRoot, "documentation"), [], cppRoot);
+	const documented = await runCopied(join(sdkBin, "documentation"), [], cppRoot);
 	assert.equal(documented.stderr, ""); assert.equal(documented.stdout, "42\n");
 	await runCopied("/usr/bin/c++", ["-std=c++20", "-O1", "-g", "-Wall"
 		, "-Wextra", "-Werror", "-fsanitize=address,undefined"
 		, "-fno-omit-frame-pointer", "-no-pie", "consumer.cpp"
-		, ...flags, "-o", "consumer-sanitized"], cppRoot, compileEnv);
-	const runSanitized = extra => runCopied("/bin/sh", ["-c", 'ulimit -c 0\nexec "$@"', "owned-cpp-borrows", join(cppRoot, "consumer-sanitized")], cppRoot
+		, ...flags, "-o", join(sdkBin, "consumer-sanitized")], cppRoot, compileEnv);
+	const runSanitized = extra => runCopied("/bin/sh", ["-c", 'ulimit -c 0\nexec "$@"', "owned-cpp-borrows", join(sdkBin, "consumer-sanitized")], cppRoot
 		, { ...copiedCleanEnvironment, ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1", UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1", LSAN_OPTIONS: "exitcode=0", ...extra });
 	const cold = await runSanitized({ LEAN_BRIDGE_OWNED_COLD_ONLY: "1" }), sanitized = await runSanitized({});
 	assert.equal(cold.stdout, '{"cold":true}\n'); assert.equal(sanitized.stdout, cmake.stdout);
