@@ -25,20 +25,22 @@ const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidat
 const {load,configure,review,reviewSha,semantic}=await scriptingNullAuthor(cwd,blob),{phpHostNullSettings}=await load("tests/helpers/php-host-null-fixture.mjs");
 const routes=["ordinary-source","reviewed-ir"],trees={},configs={},scratch=await mkdtemp(join(tmpdir(),"lb-php-null-author-"));
 try
-{for(const [i,p] of routes.entries()){const author=await configure(join(scratch,p),i===0?"ordinary":"reviewed",{[profile]: phpHostNullSettings[wasm?"wasm":"native"]});trees[p]=author.tree;configs[p]=author.cfg;}}
+{for(const [i,p] of routes.entries())
+{const author=await configure(join(scratch,p),i===0?"ordinary":"reviewed",{[profile]: phpHostNullSettings[wasm?"wasm":"native"]});trees[p]=author.tree;configs[p]=author.cfg;}}
 finally
 {await rm(scratch,{recursive: true});}
 assert.notEqual(trees[routes[0]],trees[routes[1]]);if(destination==="--preflight")
 {console.log(profile+" independent author trees: "+JSON.stringify(trees));process.exit(0);}
-const runId=repair?49048156323:48154452221,jobId=repair?150870493332:147789953477,
-	verifier=repair?"71fbdfd4a64390a221232bd15a00b298e7daa9ef":"fbf97b6105ffeb749fbd6269cc648913ee89f8bb",tag=repair?"repaired-php-host-null":"php-host-null",suite="php-host-null-"+(wasm?"wasm":"native");
+const runId=repair?49048156323:48154452221,jobId=repair?150870493332:147789953477
+	, verifier=repair?"71fbdfd4a64390a221232bd15a00b298e7daa9ef":"fbf97b6105ffeb749fbd6269cc648913ee89f8bb",tag=repair?"repaired-php-host-null":"php-host-null",suite="php-host-null-"+(wasm?"wasm":"native");
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+runId),job=singleAttemptJob(api,run),list=api("runs/"+runId+"/artifacts?per_page=100");
 const label=wasm?"wasm32":"native",execution="Install and execute both "+label+" PHP releases twice",uploadStep="Retain both original "+label+" PHP releases and checks";
 const setup=["Check out verifier","Check out the immutable candidate","Verify both PHP fixtures and install the native tools"];
 if(wasm) setup.push("Check out the exact Lean runtime sources","Install the locked PHP-Wasm SDK and Chromium","Build the pinned shared wasm32 runtime");
-const lane={verifier,run: runId,job: jobId,host: profile,tag,only: suite,workflow: "candidate-php-host-null.yml",title: "Installed nullable values in PHP CLI and PHP-Wasm",setup: [...setup,execution],execution: "Require both installed profiles",uploadStep,maxMiB: wasm?185:230,...repair?{requireSuccess:true,artifactProduct:candidate}:{}};
+const lane={verifier,run: runId,job: jobId,host: profile,tag,only: suite,workflow: "candidate-php-host-null.yml",title: "Installed nullable values in PHP CLI and PHP-Wasm",setup: [...setup,execution],execution: "Require both installed profiles",uploadStep,maxMiB: wasm?185:230,...repair?{requireSuccess: true,artifactProduct: candidate}:{}};
 const found=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+candidate+"-"+verifier);assert.equal(found.length,1);const a=api("artifacts/"+found[0].id);assert.equal(a.id,found[0].id);
-if(repair){
+if(repair)
+{
 	assert.deepEqual([list.total_count,list.artifacts.length,job.runner_group_name],[2,2,"GitHub Actions"]);
 	for(const key of ["name","size_in_bytes","digest","workflow_run"])assert.deepEqual(a[key],found[0][key]);
 	assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id,a.workflow_run.head_repository_id],[run.head_branch,run.repository.id,run.repository.id]);
@@ -71,28 +73,32 @@ const exact=await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 			const checked=await checkPhpNullRelease(dir,row,{tree: trees[row.path],review,semantic},load);
 			assert.deepEqual(fact,{route: row.path,tree: checked.tree,binding: checked.binding,model: checked.model,receipt: checked.receipt,packages: checked.packages,profile: receipt.profiles[0]});
 			if(pass==="first") files.push(...["package-set-receipt.json","package-set-receipt.json.sha256",...receipt.packages.flatMap(p=>p.artifacts.map(a=>a.path))].map(n=>"packages/"+row.path+"/"+n));
-			if(independent&&pass==="first"){
+			if(independent&&pass==="first")
+{
 				let run;
 				if(wasm)run=await runCorpusPhpInstall("host-null",dir,row,engine,blob,helper,dir);
-				else{
-					const {phpHostNullNativeConsumer:caller,phpHostNullNativeRequest:request}=await helper("php-host-null-fixture");
+				else
+{
+					const {phpHostNullNativeConsumer: caller,phpHostNullNativeRequest: request}=await helper("php-host-null-fixture");
 					const [pkg]=receipt.packages,[archive]=pkg.artifacts;assert.deepEqual([pkg.name,pkg.role,pkg.requires],["host-null-demo/api","component",[]]);
 					const callers=Object.fromEntries(["weak","strict"].map(mode=>[mode,caller(mode,row.path)]));
-					run=await reinstallComposer({archive,facts:checked},join(dir,archive.path),{callers,request:request(row.path)},row.php);
-				}
-				installs.push({route:row.path,run});console.log("Independently installed",profile,row.path);
-			}
+					run=await reinstallComposer({archive,facts: checked},join(dir,archive.path),{callers,request: request(row.path)},row.php);
+}
+				installs.push({route: row.path,run});console.log("Independently installed",profile,row.path);
+}
 			installed.push(checked);
 		}
 		messages.push(messagesPrefix+": run both original installed callers");
-		if(repair){
-			assert.equal(record.captures.length,2);for(const [i,capture] of record.captures.entries()){
+		if(repair)
+{
+			assert.equal(record.captures.length,2);for(const [i,capture] of record.captures.entries())
+{
 				const fact=record.facts[i];checkPhpNullCapture(capture,profile,fact,configs[fact.route],old.rows[i],roots);
 				messages.push(messagesPrefix+" "+fact.route+" compiler "+digest(capture));
-			}
-		}
+}
+}
 		messages.push(messagesPrefix+" checked reports and releases: "+digest(record));
-		rows.push(installed);records.push({pass,report: record.report,tap: record.tap,comparison: digest(record),...repair?{captures:record.captures,facts:record.facts,validation:record.validation}:{}});
+		rows.push(installed);records.push({pass,report: record.report,tap: record.tap,comparison: digest(record),...repair?{captures: record.captures,facts: record.facts,validation: record.validation}:{}});
 	}
 	assert.deepEqual(c.records[0].facts,c.records[1].facts);assert.deepEqual(rows[0],rows[1]);assert.deepEqual(await nativeArtifactPaths(root),files.sort());
 	const [ordinary,reviewed]=rows[0];assert.notEqual(ordinary.binding,reviewed.binding);assert.notEqual(ordinary.model,reviewed.model);assert.equal(ordinary.runtime,reviewed.runtime);
@@ -112,13 +118,14 @@ const exact=await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 	return {inputs: c.inputs,reviewSha,comparison: digest(c),records,rows: rows[0]};
 });clean();
 const hosted={run: runId,job: jobId,attempt: 1,conclusion: job.conclusion,upload: a.id,bytes: a.size_in_bytes,digest: a.digest};
-const record={schemaVersion:1,scope:suite,candidate,verifier,profile,hosted,log:sha256(log),...exact};
-if(control){
+const record={schemaVersion: 1,scope: suite,candidate,verifier,profile,hosted,log: sha256(log),...exact};
+if(control)
+{
 	const prior=await readFile(new URL("../docs/evidence/candidate-226b7fe8/"+suite+".json",import.meta.url));
 	assert.equal(sha256(prior),wasm?"6e7ba2067bf452b92485f5e482594416e365e3d45dccaf5b673de16d439189ef":"23afa897c23e561a5f4ba1156fee882f7fd67c9aaa68de0632b350befb38ff50");assert.deepEqual(record,JSON.parse(prior));
 }
 if(independent)assert.deepEqual(installs.map(x=>x.route),routes);
-const result=independent?{...record,scope:(repair?"repaired-installed-":"historical-installer-control-")+suite,image,engine:engine?.sha256??null,installs}:record;
+const result=independent?{...record,scope: (repair?"repaired-installed-":"historical-installer-control-")+suite,image,engine: engine?.sha256??null,installs}:record;
 if(repair)checkPhpNullInstalls(profile,result,await phpNullInstallControl(profile));
 const bytes=canonicalJson(result);
 await writeFile(resolve(destination),bytes,{flag: "wx"});console.log("Authenticated "+profile+" nullable releases: "+sha256(bytes));

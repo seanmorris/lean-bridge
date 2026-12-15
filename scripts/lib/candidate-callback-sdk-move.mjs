@@ -151,7 +151,7 @@ export async function callbackSdkMove(row,archive,caller,stock)
 	const fixed=stock?.privateClientPath===true;
 	const root=fixed?join(tmpdir(),"callback-sdk-repro"):await mkdtemp(join(tmpdir(),"callback-sdk-"));
 	// Each fixed-path replay has its own empty container tmpfs. Never reuse or clean an existing path.
-	if(fixed)await mkdir(root,{mode:0o700});
+	if(fixed)await mkdir(root,{mode: 0o700});
 	const app=join(root,"app"),sdk=join(root,"installed sdk"),moved=join(root,"moved sdk");
 	try
 	{

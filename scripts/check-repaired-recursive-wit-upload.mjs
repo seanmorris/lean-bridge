@@ -18,19 +18,22 @@ const lane=control?recursiveWitLane:repairedRecursiveWitLane,{a,events,log}=sing
 const repo=fileURLToPath(new URL("..",import.meta.url)),read=(rev,p)=>execFileSync("git",["-C",repo,"show",rev+":"+p]);
 const ref=await readFile(join(repo,"docs/evidence/successor-c601940/wit-recursive-sdk-hosted.json"));assert.equal(sha256(ref),"57402d96bad8d891c76323d4a92ee2af726acc9d19454dcfc8ca1cf5003856e3");
 const old=JSON.parse(ref);await verifiedRecursiveWitPositions(old);
-const hosted={run:lane.run,job:lane.job,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest,log:sha256(log)};
+const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
 const work=await mkdtemp(join(tmpdir(),"recursive-wit-inputs-")),prev=process.cwd();let result;
-try{
-	for(const p of ["docs/publish/wit-wasi.md","docs/consume/wit-wasi.md","tests/fixtures/onboarding/structured-callables/Structured.lean","tests/fixtures/structured-callable-consumers/wit-aliases.lean","tests/fixtures/structured-callable-consumers/wit-recursive-typed.c"]){
-		await mkdir(dirname(join(work,p)),{recursive:true});await writeFile(join(work,p),read(lane.artifactProduct,p),{flag:"wx"});
+try
+{
+	for(const p of ["docs/publish/wit-wasi.md","docs/consume/wit-wasi.md","tests/fixtures/onboarding/structured-callables/Structured.lean","tests/fixtures/structured-callable-consumers/wit-aliases.lean","tests/fixtures/structured-callable-consumers/wit-recursive-typed.c"])
+	{
+		await mkdir(dirname(join(work,p)),{recursive: true});await writeFile(join(work,p),read(lane.artifactProduct,p),{flag: "wx"});
 	}
 	process.chdir(work);
 	result=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 		const checked=await replayRecursiveWitUpload(root,events,read,!control);
-		if(control)assert.deepEqual({scope:"successor-stock-recursive-wit",hosted,...checked},old);
+		if(control)assert.deepEqual({scope: "successor-stock-recursive-wit",hosted,...checked},old);
 		const installs=await reinstallRecursiveConsumers(root,checked.rows);
-		const receipt={scope:control?"historical-recursive-wit-installer-control":"repaired-installed-recursive-wit",hosted,...checked,installs,image:recursiveConsumerImage};
+		const receipt={scope: control?"historical-recursive-wit-installer-control":"repaired-installed-recursive-wit",hosted,...checked,installs,image: recursiveConsumerImage};
 		if(!control)await checkRepairedRecursiveWit(receipt,old,new Set());return receipt;
 	});
-}finally{process.chdir(prev);await rm(work,{recursive:true});}
-await writeFile(dest,canonicalJson(result),{flag:"wx"});console.log("Verified both recursive WIT archives:",control?"historical installer control":result.positions.length+" repaired positions");
+}finally
+{process.chdir(prev);await rm(work,{recursive: true});}
+await writeFile(dest,canonicalJson(result),{flag: "wx"});console.log("Verified both recursive WIT archives:",control?"historical installer control":result.positions.length+" repaired positions");
