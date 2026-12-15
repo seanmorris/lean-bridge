@@ -122,6 +122,7 @@ import {installedIteratorSdks} from "./lib/repaired-iterator-inventory.mjs";
 import {installedManagedProof} from "./lib/repaired-managed-proof-inventory.mjs";
 import {installedLanguageProof} from "./lib/repaired-language-proof-inventory.mjs";
 import {installedPhpNullBatch} from "./lib/repaired-php-null-inventory.mjs";
+import {checkNativeNullParity} from "./lib/repaired-native-null-parity.mjs";
 import {installedRecursiveComposer} from "./lib/repaired-recursive-composer-inventory.mjs";
 import {installedManagedSignatures} from "./lib/repaired-managed-signature-inventory.mjs";
 import {installedClrWorkerPositions} from "./lib/repaired-clr-worker-inventory.mjs";
@@ -159,8 +160,15 @@ const zendOwnerDeliveries=await Promise.all(Object.keys(zendOwnerStockControls).
 }));
 const repairedZendOwnerPositions=await qualifyStockZendOwnerDeliveries(zendOwnerSites,zendOwnerDeliveries,zendOwnerSites.origin,new Set(current));
 current.push(...repairedZendOwnerPositions);
-current.push(...await installedManagedNullBatch(bytes,new Set(current)));
-current.push(...await installedPhpNullBatch(bytes,new Set(current)));
+// Compare the exact buffers passed to the package validators, not a second read.
+const nullRecords={};
+const nullBytes=async name=>{
+	const data=await bytes(name);
+	nullRecords[name]=JSON.parse(data);
+	return data;
+};
+current.push(...await installedManagedNullBatch(nullBytes,new Set(current)));
+current.push(...await installedPhpNullBatch(nullBytes,new Set(current)));
 current.push(...await installedRecursiveComposer(bytes,new Set(current)));
 current.push(...await installedManagedSignatures(bytes,new Set(current)));
 current.push(...await installedClrWorkerPositions(bytes,new Set(current)));
@@ -242,11 +250,12 @@ const portableParents={base: await bytes("../successor-c601940/portable-exchange
 current.push(...repairedPortableTicketPositions(portableParents,ticketRaw,await bytes("portable-ticket-hosted.json"),JSON.parse(portableNamed),new Set(current)));
 const finRaw=await bytes("portable-direct-fin.json");assert.equal(sha256(finRaw),"43d810e78b7dfec41bcaa480ad1ce7144f62a52f15649b7b3ec37f94d9f18af1");
 current.push(...repairedPortableFinPositions(await bytes("../candidate-226b7fe8/portable-direct-fin.json"),await bytes("portable-direct-fin-install-controls.json"),JSON.parse(finRaw),new Set(current)));
-const nullableRaw=await bytes("systems-host-null.json");assert.equal(sha256(nullableRaw),"b2b44d025fc35c0f7380005c94cb1a0862e4d214cd19765185afe7c8615762c6");
+const nullableRaw=await nullBytes("systems-host-null.json");assert.equal(sha256(nullableRaw),"b2b44d025fc35c0f7380005c94cb1a0862e4d214cd19765185afe7c8615762c6");
 current.push(...repairedSystemsNullPositions(await bytes("../candidate-226b7fe8/systems-host-null.json"),await bytes("../successor-c601940/systems-host-null.json"),await bytes("systems-null-cargo-controls.json"),JSON.parse(nullableRaw),new Set(current)));
-const scriptingRaw=await bytes("scripting-host-null.json");assert.equal(sha256(scriptingRaw),"a79c9d0302c1052ad11c97e8afe84f60ff3ed49bc36a0a6dff0d4e4eae2380fd");
+const scriptingRaw=await nullBytes("scripting-host-null.json");assert.equal(sha256(scriptingRaw),"a79c9d0302c1052ad11c97e8afe84f60ff3ed49bc36a0a6dff0d4e4eae2380fd");
 const scriptingControls=Object.fromEntries(await Promise.all(["ordinary","reviewed"].map(async route=>[route,await bytes("scripting-null-"+route+"-control.json")])));
 current.push(...repairedScriptingNullPositions(await bytes("../successor-c601940/scripting-host-null-hosted.json"),scriptingControls,JSON.parse(scriptingRaw),new Set(current)).positions);
+checkNativeNullParity(nullRecords);
 const jvmEarlier=key=>bytes("../candidate-226b7fe8/jvm-"+key+".json"),jvmCurrent=key=>bytes("jvm-worker-"+key+".json");
 const jvmInstalled=await jvmCurrent("installs");assert.equal(sha256(jvmInstalled),"3c8abc19128293f83e572c2dd7484d21d6fd8caf66c35edbc4790b57b263c0bd");
 current.push(...repairedJvmWorkerPositions({

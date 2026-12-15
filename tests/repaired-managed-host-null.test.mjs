@@ -5,10 +5,46 @@ import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {hostNullArities,hostNullProjection,hostNullReviewedIr} from "./helpers/host-null-fixture.mjs";
 import {relocatedJvmClasspath} from "../scripts/lib/repaired-jvm-recursive-installs.mjs";
+import {checkNativeNullParity} from "../scripts/lib/repaired-native-null-parity.mjs";
 import {checkManagedNullCapture,qualifyManagedNullReplay,repairedManagedNullJobs,repairedManagedNullPins,installedManagedNullReceipt} from "../scripts/lib/repaired-managed-null-inventory.mjs";
 
 const prior=async group=>JSON.parse(await readFile(new URL("../docs/evidence/successor-c601940/"+group+"-host-null-hosted.json",import.meta.url)));
 const digest=v=>sha256(canonicalJson(v));
+test("HostNull packages share the same native payload across installers and after relocation",async()=>{
+	const names=["jvm-host","dotnet-host","php-native","scripting-host","systems-host"];
+	const records={};
+	for(const host of names)
+	{
+		const name=host+"-null.json";
+		records[name]=JSON.parse(await readFile(new URL("../docs/evidence/package-repair-f3376a0/"+name,import.meta.url)));
+	}
+	checkNativeNullParity(records);
+	const wrong="0".repeat(64);
+	for(const [index,route] of ["ordinary","reviewed"].entries())
+	{
+		for(const alter of [
+			({cli})=>{cli.libraries["native/linux-x64/libleanshared.so"]=wrong;}
+			, ({cli})=>{cli.packages[0].runtimeIdentity=wrong;}
+			, ({script})=>{script.resolver.packages[1].runtimeIdentity=wrong;}
+			, ({script})=>{script.inputs["tests/fixtures/onboarding/host-null/HostNullDemo.lean"]=wrong;}
+			, ({sdk})=>{sdk.packages.rust.runtime=wrong;}
+			, ({sdk})=>{sdk.packages.cpp.libraries["lib/libhost_null_demo.so"]=wrong;}
+			, ({sdk})=>{delete sdk.packages["wit-wasi"].libraries["lib/libwasmtime.so"];}
+			, ({sdk})=>{sdk.local.cmake.results["c/config"].relocated.selected["lib/liblean_bridge_native.so"]=wrong;}
+			, ({sdk})=>{sdk.local.cmake.results["wit-wasi/pkg-config"].installed.selected["lib/libwasmtime.so"]=wrong;}
+		]){
+			const copy=structuredClone(records);
+			alter({
+				cli: copy["php-native-null.json"].rows[index]
+				, script: copy["scripting-host-null.json"].rows[index]
+				, sdk: copy["systems-host-null.json"].records[route]
+			});
+			assert.throws(()=>checkNativeNullParity(copy),{code: "ERR_ASSERTION"});
+		}
+	}
+	records["scripting-host-null.json"].rows[1].reviewSha=wrong;
+	assert.throws(()=>checkNativeNullParity(records),{code: "ERR_ASSERTION"});
+});
 for(const group of Object.keys(repairedManagedNullPins))test(group+" counts only its independently installed repaired archives",async()=>{
 	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/"+group+"-host-null.json",import.meta.url)),record=JSON.parse(raw);
 	const ids=await installedManagedNullReceipt(raw,group,new Set()),origin={...repairedManagedNullJobs[group],log: repairedManagedNullPins[group].log};

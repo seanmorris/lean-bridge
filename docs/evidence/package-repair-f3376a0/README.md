@@ -1685,6 +1685,8 @@ The replay checks the uploaded bytes against the hosted build, installs the pack
 
 The [Java/Kotlin receipt](jvm-host-null.json) and [C# receipt](dotnet-host-null.json) qualify 30 cases: five positions × two author routes × three languages. Each caller passed 22 checks at both locations. Java and Kotlin also accepted 0 and the maximum UInt32, refused the two out-of-range values, then recovered. The cross-language comparison matched all four native libraries inside the installed JAR and NuGet package on each author route.
 
+The [native HostNull comparison](../../../scripts/lib/repaired-native-null-parity.mjs) also matches the four shared library hashes in the JAR and NuGet package against the C, C++, Rust, WIT/WASI and PHP CLI packages on both author routes. It checks the libraries selected by each CMake client at build, installation and relocation. The WIT/WASI client also loads two Wasmtime libraries. The scripting receipt and both CPAN packages must name the same native runtime. The comparison uses the original Lean project hashes where recorded and checks the reviewed binding input across the managed and scripting hosts. It adds no coverage positions. PHP-Wasm has a separate runtime.
+
 ## Nullable values in PHP CLI and PHP-Wasm
 
 The [PHP qualification job](https://github.com/seanmorris/lean-bridge/actions/runs/49048156323/job/150870493332) exercises the original weak and strict PHP callers. A 64-bit PHP CLI and a 32-bit PHP-Wasm interpreter represent integers differently; each must still distinguish an absent option from an explicit null. The wasm32 acceptance also checks startup and lazy loading and execution in Chromium. Each profile builds the source and reviewed authors twice with caching disabled.
