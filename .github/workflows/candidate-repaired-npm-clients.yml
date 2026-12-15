@@ -80,7 +80,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   signature-process-audit:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-stock-npm-signatures/{0}', github.sha) }}
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-stock-npm-signatures/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-records/{0}', github.sha))
     name: Guard installed signature clients / ${{ matrix.suite }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -88,11 +91,12 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        suite: [host-null, optional-parameter, direct-dependent, fin-callbacks, specializations, structural-subtype]
+        suite: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-stock-npm-records/') && '["direct-proof","nested-records"]' || '["host-null","optional-parameter","direct-dependent","fin-callbacks","specializations","structural-subtype"]') }}
     env:
       PRODUCT: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
       LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
       SUITE: ${{ matrix.suite }}
+      RECORDS: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-records/') }}
     steps:
       - name: Check out the diagnostic guard and the two pinned receipts
         uses: actions/checkout@v6
@@ -113,6 +117,17 @@ jobs:
             /docs/evidence/package-repair-f3376a0/npm-signatures.json
             /docs/evidence/package-repair-f3376a0/npm-original-corpus.json
             /docs/evidence/successor-c601940/npm-signatures-hosted.json
+      - name: Read the historical record sources without fetching full history
+        if: env.RECORDS == 'true'
+        uses: actions/checkout@v6
+        with:
+          path: historical
+          ref: c601940973e36c37c08b118f29538180f435b2ae
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests/fixtures
+            tests/helpers
       - name: Check out the immutable downstream fixture kit
         uses: actions/checkout@v6
         with:
@@ -143,13 +158,13 @@ jobs:
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
           bash scripts/install-playwright-browsers.sh chromium firefox webkit
       - name: Reinstall both original authors
-        if: matrix.suite != 'structural-subtype'
+        if: env.RECORDS != 'true' && matrix.suite != 'structural-subtype'
         working-directory: verifier
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/replay-stock-npm-signature-clients.mjs ../candidate control "$SUITE" "$GITHUB_WORKSPACE/control.json"
       - name: Reinstall both repaired authors
-        if: ${{ !cancelled() && steps.tools.outcome == 'success' && matrix.suite != 'structural-subtype' }}
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.RECORDS != 'true' && matrix.suite != 'structural-subtype' }}
         working-directory: verifier
         env:
           GH_TOKEN: ${{ github.token }}
@@ -160,6 +175,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/reinstall-repaired-structural-npm.mjs ../candidate "$GITHUB_WORKSPACE/structural.json"
+      - name: Reinstall historical record clients
+        if: env.RECORDS == 'true'
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_ALTERNATE_OBJECT_DIRECTORIES: ${{ github.workspace }}/historical/.git/objects
+        run: node scripts/replay-successor-npm-records.mjs --repair-controls "$SUITE" 48952548856 150562959123 ../candidate "$GITHUB_WORKSPACE/control.json"
+      - name: Reinstall repaired record clients
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.RECORDS == 'true' }}
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/replay-successor-npm-records.mjs --repair "$SUITE" 49004822731 150729815292 ../candidate "$GITHUB_WORKSPACE/repair.json"
       - name: Retain completed observations even when a sibling fails
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         uses: actions/upload-artifact@v7
