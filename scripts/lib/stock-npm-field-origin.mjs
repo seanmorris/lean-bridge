@@ -30,5 +30,5 @@ export async function stockFieldOrigin(suite,mode)
 	assert.equal(parent,pins[suite][Number(repair)]);
 	const r=JSON.parse(raw),expected=callback?r.named:r.checked;
 	assert.deepEqual([r.suite,expected.candidate,expected.verifier],[suite,repair?workshopPackageProduct:successorNpmProduct,r.verifier]);
-	return {parent,r,expected,repair,callback};
+	return {raw,parent,r,expected,repair,callback};
 }
