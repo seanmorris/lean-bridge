@@ -1,0 +1,107 @@
+{
+  "family": "ownership",
+  "positions": [
+    "dotnet/resource/ordinary-source/field",
+    "dotnet/subtype/ordinary-source/field",
+    "dotnet/proof/ordinary-source/field",
+    "dotnet/proof/ordinary-source/callback-parameter",
+    "dotnet/proof/ordinary-source/callback-result",
+    "dotnet/resource/reviewed-ir/field",
+    "dotnet/subtype/reviewed-ir/field",
+    "dotnet/proof/reviewed-ir/field",
+    "dotnet/proof/reviewed-ir/callback-parameter",
+    "dotnet/proof/reviewed-ir/callback-result",
+    "dotnet/checked-record/ordinary-source/parameter",
+    "dotnet/checked-record/ordinary-source/result",
+    "dotnet/checked-record/ordinary-source/field",
+    "dotnet/checked-record/ordinary-source/callback-parameter",
+    "dotnet/checked-record/ordinary-source/callback-result",
+    "dotnet/checked-record/reviewed-ir/parameter",
+    "dotnet/checked-record/reviewed-ir/result",
+    "dotnet/checked-record/reviewed-ir/field",
+    "dotnet/checked-record/reviewed-ir/callback-parameter",
+    "dotnet/checked-record/reviewed-ir/callback-result",
+    "java/resource/ordinary-source/field",
+    "java/checked-record/ordinary-source/callback-parameter",
+    "java/checked-record/ordinary-source/callback-result",
+    "java/proof/ordinary-source/callback-parameter",
+    "java/proof/ordinary-source/callback-result",
+    "java/resource/reviewed-ir/field",
+    "java/checked-record/reviewed-ir/callback-parameter",
+    "java/checked-record/reviewed-ir/callback-result",
+    "java/proof/reviewed-ir/callback-parameter",
+    "java/proof/reviewed-ir/callback-result",
+    "kotlin/resource/ordinary-source/field",
+    "kotlin/checked-record/ordinary-source/callback-parameter",
+    "kotlin/checked-record/ordinary-source/callback-result",
+    "kotlin/proof/ordinary-source/callback-parameter",
+    "kotlin/proof/ordinary-source/callback-result",
+    "kotlin/resource/reviewed-ir/field",
+    "kotlin/checked-record/reviewed-ir/callback-parameter",
+    "kotlin/checked-record/reviewed-ir/callback-result",
+    "kotlin/proof/reviewed-ir/callback-parameter",
+    "kotlin/proof/reviewed-ir/callback-result",
+    "php-native/resource/ordinary-source/field",
+    "php-native/subtype/ordinary-source/field",
+    "php-native/proof/ordinary-source/field",
+    "php-native/proof/ordinary-source/callback-parameter",
+    "php-native/proof/ordinary-source/callback-result",
+    "php-native/resource/reviewed-ir/field",
+    "php-native/subtype/reviewed-ir/field",
+    "php-native/proof/reviewed-ir/field",
+    "php-native/proof/reviewed-ir/callback-parameter",
+    "php-native/proof/reviewed-ir/callback-result",
+    "php-native/checked-record/ordinary-source/parameter",
+    "php-native/checked-record/ordinary-source/result",
+    "php-native/checked-record/ordinary-source/field",
+    "php-native/checked-record/ordinary-source/callback-parameter",
+    "php-native/checked-record/ordinary-source/callback-result",
+    "php-native/checked-record/reviewed-ir/parameter",
+    "php-native/checked-record/reviewed-ir/result",
+    "php-native/checked-record/reviewed-ir/field",
+    "php-native/checked-record/reviewed-ir/callback-parameter",
+    "php-native/checked-record/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "owned-composer-install-controls": {
+      "deployed": [],
+      "parent": "a28aa43d8eaed5cf34f51b3aa68ad26df839dbb825c17229788e37a5a2024774",
+      "report": "a28aa43d8eaed5cf34f51b3aa68ad26df839dbb825c17229788e37a5a2024774"
+    },
+    "owned-composer-installs": {
+      "deployed": [],
+      "parent": "00739a8bf4e9e84bc14a2df9a79d73a28cf1286a8bee7dfdd675602579bf8f8f",
+      "report": "00739a8bf4e9e84bc14a2df9a79d73a28cf1286a8bee7dfdd675602579bf8f8f"
+    },
+    "owned-maven-install-controls": {
+      "deployed": [],
+      "parent": "e5f2177037f00447ea6e6dbbd307cc5342e815a5868756d7841ce9ab0c3dbe85",
+      "report": "e5f2177037f00447ea6e6dbbd307cc5342e815a5868756d7841ce9ab0c3dbe85"
+    },
+    "owned-maven-installs": {
+      "deployed": [],
+      "parent": "aedb8815aadc62b5bc2fd2e530c518ff3a67ba454ced7b53193d9935208daa29",
+      "report": "aedb8815aadc62b5bc2fd2e530c518ff3a67ba454ced7b53193d9935208daa29"
+    },
+    "owned-nuget-install-controls": {
+      "deployed": [
+        "06b68d331f1401ae86ef186a3978a944a084dce405d6dfb5bf6e87957b411651",
+        "d9b1b147a3867a41c2cf513fe6b269b7720d2f0efd42b3e6538161888dbf0d80",
+        "7e8d2b40565be3911dc1eddcb39dba55c40902ce7a93e461ae00a16386f828da",
+        "6cbe4e9d22fe1c4f7cc32d403e4c83e04d1e1bc2552c439a5285332dd5ca400e"
+      ],
+      "parent": "51ae1b8de923f2103dc2ede71252e52a938c8b70e938289df04afca894852d52",
+      "report": "41d9cf1d66d5e2e4ea59353ef7ad5ad77c43f2a8e04a6c51d8addfb57f743997"
+    },
+    "owned-nuget-installs": {
+      "deployed": [
+        "f7111c61b168cfc98fe15bed0466c9680a851b269cb5cb56c39c890492310ce9",
+        "01f7ec2cf10149e1f396b4e3e51bde35cf4deeb0a9538bbcf0d240a0c24fc2d0",
+        "3495c664bc6e6e1b2b6c6f9241fe08e7780bdd29399d2b7ce57606dd2c0c7e65",
+        "f558b4a853a439dda05f70a28a48ecafa5bc42abb18b84817f2db27b4aa30d49"
+      ],
+      "parent": "27c7a7f6308856f7e99bd6e4ca3263172a1eb3447032f5a7825f210395b253d0",
+      "report": "491d1ffe773b954f593107dc3b2d0aade99d497cbcedba0c0e4f7b29f0c3406c"
+    }
+  }
+}

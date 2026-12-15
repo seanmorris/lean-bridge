@@ -37,6 +37,23 @@ test("recomputed Envelope deployment digests cannot mask changed packages or cli
 	}
 });
 
+test("ownership binds all six guarded reports and all four package variants",async()=>{
+	const raw=await read("managed-ownership-process-audit");
+	assert.equal(sha256(raw),"c120f905e53ada2f6463170543329d515efc7bc3365948dc6b8da681f2fb5439");
+	const audit=JSON.parse(raw);
+	assert.equal(Object.keys(audit.reports).length,6);
+	assert.equal((await managedProcessAudit("ownership",audit)).positions.length,60);
+	for(const change of [
+		r=>{r["owned-nuget-installs"].deployed.pop();}
+		, r=>{delete r["owned-maven-install-controls"];}
+		, r=>{r["owned-composer-installs"].report="4".repeat(64);}
+	]) {
+		const altered=structuredClone(audit);
+		change(altered.reports);
+		await assert.rejects(managedProcessAudit("ownership",altered));
+	}
+});
+
 test("a local NuGet build cannot hide a different owner, package or relocated result",async()=>{
 	for(const [report,change] of [
 		["owned-nuget-install-controls",row=>{row.trace.relocated="wrong";}]

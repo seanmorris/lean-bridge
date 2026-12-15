@@ -7,7 +7,7 @@ import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
-import {inspectStockHarnessSource,inventoryStockHarness} from "../scripts/lib/stock-harness-inventory.mjs";
+import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoots} from "../scripts/lib/stock-harness-inventory.mjs";
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
 test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));
 test("a real zero-exit shutdown diagnostic cannot hide behind correct-looking stdout",()=>assert.throws(()=>run('process.on("exit",()=>process.stderr.write("ignored shutdown error\\n"));process.stdout.write("ok")'),/stock application emitted diagnostics/u));
@@ -81,6 +81,29 @@ test("the closed discovery starts from every stock entrypoint and includes expli
 	}finally
 	{await rm(root,{recursive: true});}
 });
+test("package discovery includes documented nonstandard commands and fails on missing roots without executing them",async()=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-repair-roots-"));
+	try
+	{
+		const dir=join(root,"docs/evidence/package-repair-f3376a0");
+		await mkdir(dir,{recursive: true});
+		await mkdir(join(root,"scripts"));
+		await writeFile(join(dir,"README.md"),'node "$verifier/scripts/historical.mjs" scripts/../outside.mjs');
+		await writeFile(join(dir,"process-harness-audit.md"),"node scripts/fresh.mjs");
+		for(const name of ["historical","replay-stock-extra","unrelated"])
+			await writeFile(join(root,"scripts",name+".mjs"),'throw new Error("do not run")');
+		const roots=await packageRepairHarnessRoots(root);
+		assert.deepEqual(roots,["scripts/fresh.mjs","scripts/historical.mjs","scripts/replay-stock-extra.mjs"]);
+		await assert.rejects(inventoryStockHarness(root,roots),{code: "ENOENT"});
+		await writeFile(join(root,"scripts/fresh.mjs"),'import {spawn} from "node:child_process";spawn("client")');
+		const result=await inventoryStockHarness(root,roots);
+		assert.deepEqual(result.roots,roots);
+		assert.deepEqual(result.launches.map(v=>v.path),["scripts/fresh.mjs"]);
+	}
+	finally
+	{await rm(root,{recursive: true});}
+});
+
 test("the hardened runtime sites use the guard while ordinary build tools retain their existing diagnostic policy",async()=>{
 	for(const [path,required]of Object.entries({
 		"scripts/reinstall-collection-scripted-host.mjs": ['runCleanStockApplication(join(prefix,"bin/python")']

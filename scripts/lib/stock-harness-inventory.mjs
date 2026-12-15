@@ -46,6 +46,26 @@ export function inspectStockHarnessSource(path,source)
 	});return {sha256: sha256(source),references: [...references].sort(),dynamic,launches};
 }
 /**
+ * Include the documented producer, installer and verifier commands in discovery.
+ * Only literal repository script names are read. No shell fragments are evaluated.
+ *
+ * @param root - Verifier checkout containing the package audit and its scripts.
+ */
+export async function packageRepairHarnessRoots(root)
+{
+	const directory=join(root,"docs/evidence/package-repair-f3376a0");
+	const roots=new Set();
+	for(const file of ["README.md","process-harness-audit.md"])
+	{
+		const text=await readFile(join(directory,file),"utf8");
+		for(const match of text.matchAll(/\bscripts\/[a-zA-Z0-9_-]+\.mjs\b/gu))roots.add(match[0]);
+	}
+	for(const name of await readdir(join(root,"scripts")))
+		if(/^(?:check|collect|replay)-stock-.+\.mjs$/u.test(name))roots.add("scripts/"+name);
+	return [...roots].sort();
+}
+
+/**
  * Follow static imports and literal helper paths from every current stock/reinstall entrypoint; preserve opaque loaders for explicit manual review.
  *
  * @param root - Actual verifier checkout root.

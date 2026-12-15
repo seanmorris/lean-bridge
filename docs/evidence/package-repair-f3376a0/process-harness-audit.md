@@ -16,6 +16,8 @@ Real-child controls exercise a zero-exit shutdown error after correct-looking st
 
 The first pass found 100 entrypoints and 236 subprocess launch expressions across their broader helper graph. Many are Git reads, archive tools, compilers, installers or metadata readers, rather than application calls. Those counts describe a discovery pass, not a fixed success threshold. Review must distinguish actual call sites and runtime branches, inspect dynamically selected immutable SDK helpers, and account separately for PHP/shell workers and browser diagnostics. An unreviewed or ambiguous boundary remains unfinished.
 
+For the release review, run `node scripts/inventory-stock-harness.mjs "$scratch/inventory.json" --package-repair`. This mode adds the literal script names in the [evidence guide](README.md) and this audit, plus the stock check, collection and replay scripts. It reads source without executing the commands. Missing entrypoints fail discovery. The first expanded run included all 148 previously selected roots and found 381 roots in total, including publisher and historical tools. A reference to a module does not show which of its exports a live installer invokes.
+
 ## Hardening and replay checklist
 
 | Boundary | Hardening | Required verification |
@@ -133,6 +135,12 @@ The guarded offline launcher reproduced all six deployed iterator clients on eac
 
 Run `node scripts/check-successor-iterator-upload.mjs --stage --control "$stage"` and then `LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-iterator-applications.mjs "$stage" "$output"`. Repeat with `--repair` and new paths. Each application consumes only its own SDK in a network-disabled container.
 
+## Ownership in NuGet, Maven and Composer
+
+The [ownership process audit](managed-ownership-process-audit.json) rechecks 60 positions. The full and result-only applications ran on both author routes for both releases: eight C# applications, sixteen Java and Kotlin applications and eight PHP applications. Each ran before and after relocation. Both Maven and both Composer reports matched exactly. For NuGet, the verifier retains each local deployment digest and checks every other field, including the selected assembly, native libraries, caller, package resolution and both outputs.
+
+Use the managed ownership instructions in the [evidence guide](README.md) with the original and repaired producer records. Run the `reinstall-managed-owned-nuget.mjs`, `reinstall-managed-owned-maven.mjs` and `reinstall-managed-owned-php.mjs` scripts in `scripts/` with `--controls` and then `--repair`. Save the six reports as `owned-$manager-install-controls.json` and `owned-$manager-installs.json`, using `nuget`, `maven` and `composer`. Run `node scripts/collect-stock-managed-process-audit.mjs ownership "$scratch" "$scratch/audit.json"`.
+
 ## Managed iterator shutdown
 
 The guarded Dials applications use the original 90-second deadline and output budget. Java and Kotlin run both iteration and shutdown in a fresh working directory. The repaired client runs each again after relocation, with only the Java base module available. The [earlier Maven receipt](../candidate-226b7fe8/jvm-immediate.json) reproduced byte for byte. The repaired report matched the full `result` in the [Maven iterator receipt](maven-iterator-installs.json), SHA-256 `882321f280948341b63d9bae6de659f7e14ed083040eeb8cd4b46069f3549998` for that result. These are four existing positions.
@@ -210,6 +218,12 @@ The guarded Composer replays rechecked 46 positions on the original and repaired
 For recursive values, run `node scripts/reinstall-recursive-composer.mjs control "$output"` and repeat with `repaired`. For direct Fin, run `node "$verifier/scripts/reinstall-native-php-direct-fin.mjs" --control "$output"` from the earlier checkout and use `--repair` from the repaired checkout. The earlier independent report has SHA-256 `c4e61028ca8509f73fd9f7206fc03dfc55c130948be2b474b0e1ee98648f617f`. Each route reproduced the original handoff and the same public and boundary observations as its repaired counterpart, including both PHP strictness modes after relocation.
 
 For nullable values run `node "$verifier/scripts/replay-candidate-php-host-null.mjs" "$PWD" php-native "$output" --control` from the earlier checkout and repeat with `--repair` from the repaired checkout. For workers, set `LEAN_BRIDGE_PHP_SCHEDULER_CACHE` to the two [verified scheduler distributions](../../../.github/workflows/candidate-php-workers.yml). Run `node "$verifier/scripts/replay-candidate-php-workers.mjs" --install-control "$PWD" "$output"` from the earlier checkout. From the repaired checkout, replace `--install-control` with `--repair 49034084315 150824668849`.
+
+## Python worker clients
+
+Both the [earlier control](python-worker-install-control.json) and [repaired installs](python-workers.json) reproduced byte for byte with the guarded launcher. The public probe, ownership program and peer program ran before and after relocation on CPython 3.11.16 and 3.12.14, with both ordinary and reviewed packages. The 18 positions include callback errors, iterator cleanup and worker shutdown. The guard rejects diagnostics even when a program exits successfully after printing the expected output. Pip keeps its own installer diagnostics.
+
+Use the [wheel replay instructions](README.md#replaying-the-python-wheel-install) with both pinned interpreters. Run `node scripts/replay-candidate-python-workers.mjs --rehearse-repair 48221544832 148022705019 "$scratch/control.json"` and `node scripts/replay-candidate-python-workers.mjs --repair 49028006056 150805033951 "$scratch/repaired.json"`. Compare the outputs to the two linked reports.
 
 ## Ruby worker clients
 
