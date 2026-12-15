@@ -22,6 +22,17 @@ export function zendEnvelopeInputPins()
 	const raw=readFileSync(new URL("../../tests/fixtures/repaired-zend-envelope/inputs.json",import.meta.url)),v=JSON.parse(raw);assert.equal(sha256(raw),zendEnvelopeInputHash);assert.equal(raw.toString(),canonicalJson(v));assert.equal(v.product,product);return v;
 }
 /**
+ * Check an actual complete original or repaired model against the same frozen author contract.
+ *
+ * @param model - Complete compiler model decoded from the shipped component archive.
+ * @param route - Ordinary or independently reviewed author.
+ * @param inputs - Frozen full author sources and independent review.
+ */
+export function checkZendEnvelopeModel(model,route,inputs)
+{
+	const pin=zendEnvelopeInputPins();assert.ok(Object.hasOwn(pin.authors,route));assert.deepEqual([model.schemaVersion,model.profile,model.pointerBits],[route==="reviewed-ir"?5:4,"php-wasm-copied-v1",32]);assert.equal(reviewedContractDifference(inputs.review,model.bindingIr),null);assert.deepEqual(model.exports.map(e=>e.name).sort(),inputs.review.declarations.map(d=>d.source.declaration).sort());const sites=checkEnvelope(model.bindingIr),site=sites[0],selected=model.exports.filter(e=>e.bindingId===site.declaration),abi=model.copiedGraph.exports.filter(e=>e.bindingId===site.declaration),record={kind: "named",id: site.record};assert.equal(selected.length,1);assert.equal(abi.length,1);assert.deepEqual([abi[0].parameters,abi[0].result],[[record],record]);assert.equal(selected[0].symbol,abi[0].symbol+"_lean");assert.equal(model.sourceIdentity.exportConfigurationSource,canonicalJson(inputs.config(route)));assert.equal(model.sourceIdentity.leanCommit,"f3b06c705e6c85f5314019d5d3baab0fec5b580c");assert.deepEqual(model.sourceIdentity.modules.filter(m=>m.module==="Recursive").map(m=>m.source.sha256),[pin.sources["generated:Recursive.lean"]]);return {sites,symbol: selected[0].symbol};
+}
+/**
  * Prepare both full original authors and real Lake snapshots without compiling Lean or native code.
  *
  * @param cwd - Actual current directory and immutable repaired compiler checkout.
@@ -50,7 +61,7 @@ export async function repairedZendEnvelopeInputs(cwd)
 	 */
 	function checkModel(model,route)
 	{
-		assert.ok(Object.hasOwn(pin.authors,route));assert.deepEqual([model.schemaVersion,model.profile,model.pointerBits],[route==="reviewed-ir"?5:4,"php-wasm-copied-v1",32]);assert.equal(reviewedContractDifference(inputs.review,model.bindingIr),null);assert.deepEqual(model.exports.map(e=>e.name).sort(),inputs.review.declarations.map(d=>d.source.declaration).sort());const sites=checkEnvelope(model.bindingIr),site=sites[0],selected=model.exports.filter(e=>e.bindingId===site.declaration),abi=model.copiedGraph.exports.filter(e=>e.bindingId===site.declaration),record={kind: "named",id: site.record};assert.equal(selected.length,1);assert.equal(abi.length,1);assert.deepEqual([abi[0].parameters,abi[0].result],[[record],record]);assert.equal(selected[0].symbol,abi[0].symbol+"_lean");assert.equal(model.sourceIdentity.exportConfigurationSource,canonicalJson(inputs.config(route)));assert.equal(model.sourceIdentity.leanCommit,"f3b06c705e6c85f5314019d5d3baab0fec5b580c");assert.deepEqual(model.sourceIdentity.modules.filter(m=>m.module==="Recursive").map(m=>m.source.sha256),[pin.sources["generated:Recursive.lean"]]);return {sites,symbol: selected[0].symbol};
+		return checkZendEnvelopeModel(model,route,inputs);
 	}const sources={product,codeTree: zendEnvelopeCodeTree,inputs: zendEnvelopeInputHash,files: inputs.sources,review: pin.review};return {...inputs,prepare,checkModel,sources};
 }
 /**
