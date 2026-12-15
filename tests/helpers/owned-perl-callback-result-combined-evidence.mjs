@@ -87,6 +87,8 @@ It does not include PHP-Wasm compiler inputs. Supply a prepared bundle through L
 
 ## Documentation
 
+To build threaded npm exports, supply a prepared pthread SDK through LEAN_BRIDGE_JS_TASK_INPUTS. Consumers install the generated dependency; they do not need the author SDK.
+
 - [Author guide](https://seanmorris.github.io/lean-bridge/docs/lean/)
 - [Verify a prepared release](https://seanmorris.github.io/lean-bridge/docs/consume/receive-package/)
 - [Repository and issue tracker](https://github.com/seanmorris/lean-bridge)

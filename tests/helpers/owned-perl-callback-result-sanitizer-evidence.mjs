@@ -5,12 +5,16 @@
  */
 import assert from "node:assert/strict";
 import { callbackCarrierCDigest } from "./callback-compiler-identity.mjs";
-import { readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { createCompiledNativeModel } from "../../src/build/native-graph-model.mjs";
 import { generateOwnedAggregateCarriers } from "../../src/build/owned-aggregate-carriers.mjs";
 import { generateOwnedPerlXs } from "../../src/backends/perl/owned-xs.mjs";
 import { brokerSource } from "../../src/backends/native/runtime-broker.mjs";
+import { nativeSharedRuntimeHeader } from "../../src/build/native-component.mjs";
 import { nativeCallbackBroker } from "../../src/backends/native/callback-broker.mjs";
 import { ownedPerlProbeInstrumentation } from "./owned-perl-native.mjs";
 import { assertOwnedPerlCallbackSources } from "./owned-perl-callback-result-runtime-evidence.mjs";
@@ -47,9 +51,30 @@ const carrierC = {
 	ordinary: "7a441eb3f6386e334f7a8dafb365e01085e9aa47d77b370f79f87ebd9d4c069b"
 	, reviewed: "40a7b574519eedd1643e91b33d86a42bb186cf77a71fe210a9515d99787ca9a1"
 };
-const parseXsC = {
-	"5.36.3": "60eb8c65bc8127a596e8b49ce46cd809c6fed2d5e247ad14d3fee525fbd6372e"
-	, "5.38.2": "c94464b8a93169b168fba5b8822ea8b6a337951a15283c4544f9cea2c000a495"
+// Use only the validated ABI and independently reconstructed XS. The report's
+// interpreter path is evidence, never an executable selected by the verifier.
+const parsed = new Map();
+const parseXsDigest = async (abi, source) => {
+	const prefix = process.env.LEAN_BRIDGE_CPAN_TOOLCHAINS ?? ".toolchains/perl";
+	const command = resolve(prefix, abi, "bin/perl");
+	const key = hash({ command, source });
+	if(!parsed.has(key)) parsed.set(key, (async () => {
+		const cwd = await mkdtemp(join(tmpdir(), "perl-callback-parse-"));
+		try
+		{
+			await mkdir(join(cwd, "sanitized"));
+			await writeFile(join(cwd, "sanitized/Probe.xs"), source, { flag: "wx" });
+			await processBuildRunner.capture({
+				command, cwd, env: { PATH: "/usr/bin:/bin" }, timeoutMs: 30000
+				, args: ["-MExtUtils::ParseXS", "-e"
+					, 'ExtUtils::ParseXS::process_file(filename => "sanitized/Probe.xs", output => "sanitized/Probe.c", prototypes => 0)']
+			});
+			return sha256(await readFile(join(cwd, "sanitized/Probe.c")));
+		}
+		finally
+		{ await rm(cwd, { recursive: true, force: true }); }
+	})());
+	return parsed.get(key);
 };
 
 /**
@@ -127,7 +152,15 @@ const assertSources = async (mode, item) => {
 	assert.ok(Number.isSafeInteger(originalBroker.bytes) && originalBroker.bytes > 0);
 	assert.match(originalBroker.sha256, /^[a-f0-9]{64}$/u);
 	delete manifest.files["lib/liblean_bridge_native.so"];
-	assert.equal(hash(manifest), "38a5eb3b34b3e7614e9648932e093828c3611a5bf4b99083821ff21151012714");
+	// The broker header is generated from the current ABI. Pin the upstream
+	// Lean files independently so a new declaration cannot hide SDK drift.
+	const header = "include/lean_bridge_native_runtime.h";
+	assert.deepEqual(manifest.files[header], {
+		bytes: Buffer.byteLength(nativeSharedRuntimeHeader)
+		, sha256: sha256(nativeSharedRuntimeHeader)
+	});
+	delete manifest.files[header];
+	assert.equal(hash(manifest), "255677ee1518fb843080d403dab0bc01fc01625ebcb1acb062b80e591239cdba");
 	return xs;
 };
 const assertCommand = (record, command, args, env) => {
@@ -421,7 +454,8 @@ export const assertOwnedPerlCallbackSanitizers = async (name, item) => {
 		const context = { sites: controlSites(item.sources), perl, directory };
 		const fingerprint = { perlVersion: "v" + abi.split("-")[0], threaded: Number(!abi.endsWith("unthreaded")) };
 		assert.deepEqual(observation.fingerprint, fingerprint);
-		assert.equal(observation.xsCSha256, sha256(observation.xsC)); assert.equal(observation.xsCSha256, parseXsC[abi.split("-")[0]]);
+		assert.equal(observation.xsCSha256, sha256(observation.xsC));
+		assert.equal(observation.xsCSha256, await parseXsDigest(abi, item.sources["sanitized/Probe.xs"].source));
 		for(const field of ["fingerprintExecution", "coldPerlDefault", "coldPerlFull"])
 			keys(observation[field], ["command", "args", "environment", "execution"]);
 		command(perl, fingerprintArgs, environment, observation.fingerprintExecution, compact(fingerprint));

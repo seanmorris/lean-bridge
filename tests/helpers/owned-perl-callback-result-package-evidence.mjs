@@ -224,6 +224,8 @@ export const assertOwnedPerlCallbackPackageArtifacts = async (item, model, readS
 			, (await readSource("src/backends/perl/BuildCallbackResults.pm")).toString(), { moduleName: manifest.module, model }) }))
 		assert.equal(manifest.files[path], sha256(source), path);
 	for(const [path, source] of Object.entries({ "Runtime.xs": await readSource("src/backends/perl/Runtime.xs")
+		, "host-domain.inc": await readSource("src/backends/perl/host-domain.inc")
+		, "lib/LeanBridge/Runtime/include/host-domain.h": await readSource("src/backends/perl/host-domain.h")
 		, "LeanBridgeBuild.pm": await readSource("src/backends/perl/Build.pm")
 		, "lib/LeanBridge/Runtime.pm": (await readSource("src/backends/perl/Runtime.pm")).toString().replace("our $VERSION = '0.001';", `our $VERSION = '${runtime.version}';`)
 		, "lib/LeanBridge/Runtime/Platform.pm": await readSource("src/backends/perl/Platform.pm")
@@ -277,6 +279,7 @@ export const assertOwnedPerlCallbackPackageArtifacts = async (item, model, readS
 		];
 		const runtimePaths = [
 			"LICENSE", "Runtime.xs", "lib/LeanBridge/Runtime.pm"
+			, "host-domain.inc", "lib/LeanBridge/Runtime/include/host-domain.h"
 			, ...[
 				"OwnedAssets.pm"
 				, "Platform.pm"
@@ -411,6 +414,8 @@ It does not include the owned JavaScript compiler headers. Supply their prepared
 It does not include PHP-Wasm compiler inputs. Supply a prepared bundle through LEAN_BRIDGE_PHP_INPUTS to build that target.
 
 ## Documentation
+
+To build threaded npm exports, supply a prepared pthread SDK through LEAN_BRIDGE_JS_TASK_INPUTS. Consumers install the generated dependency; they do not need the author SDK.
 
 - [Author guide](https://seanmorris.github.io/lean-bridge/docs/lean/)
 - [Verify a prepared release](https://seanmorris.github.io/lean-bridge/docs/consume/receive-package/)

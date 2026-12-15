@@ -110,6 +110,10 @@ test("Perl callback package evidence rejects coordinated producer, receipt and i
 		, ["extra source claim", item => { item.input.acceptance = true; }]
 		, ["manifest extra claim", item => { item.manifest.acceptance = true; }]
 		, ["runtime manifest extra claim", item => { item.runtimeManifest.acceptance = true; }]
+		, ["missing host-domain implementation", item => { delete item.runtimeManifest.files["host-domain.inc"]; }]
+		, ["wrong host-domain header", item => {
+			item.runtimeManifest.files["lib/LeanBridge/Runtime/include/host-domain.h"] = "0".repeat(64);
+		}]
 		, ["inconsistent glibc floor", item => {
 			item.runtimeManifest.glibcMinimumVersion = item.manifest.glibcMinimumVersion === "2.36" ? "2.38" : "2.36";
 		}]
