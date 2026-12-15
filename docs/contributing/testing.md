@@ -2791,6 +2791,16 @@ Failures do not cancel the other jobs. Each job publishes only its own consumer
 rows; the support summary still requires all fourteen targets. A selected step
 that fails, is skipped or is cancelled prevents that consumer from passing.
 
+The support report checks every upstream job, including jobs that do not publish
+a consumer row. Each artifact keeps its own directory so duplicate rows fail
+validation even when their filenames match. The report lists failed, skipped,
+cancelled and missing jobs alongside the live results.
+
+The documentation job runs `node scripts/compare-package-repair-coverage.mjs --check`
+against the current inventory. The report identifies the earlier package revision
+and counts its installed positions across 17 profiles separately from compiler-only
+controls. Replaying those receipts does not count as executing the current build.
+
 The native PHP job installs the Composer sources and runs the guide's program; its separate conformance and performance checks run in the same job. The PHP-Wasm job prepares its pinned Emscripten 3.1.68 and PHP source inputs, installs the host and generated package in a clean Node project, and executes the checked-in PHP and host files as part of the native/lazy/startup release gate.
 
 For changes spanning native PHP and both PHP-Wasm profiles, run `npm run test:php-release` in the pinned PHP build environment. This regression gate builds and tests the fixture profiles locally; it does not upload them.

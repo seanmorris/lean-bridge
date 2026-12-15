@@ -89,12 +89,36 @@ if(command === "validate")
 			else if(entry.isFile() && entry.name.endsWith(".json")) paths.push(path);
 		}
 	};
-	await visit(root);
-	const results = await Promise.all(paths.sort().map(path => readFile(path, "utf8").then(JSON.parse)));
-	const report = evaluateConsumerResults({ contract, results });
+	const workflow = options.get("--workflow");
+	let report;
+	try
+	{
+		await visit(root);
+		const results = await Promise.all(paths.sort().map(path => readFile(path, "utf8").then(JSON.parse)));
+		report = evaluateConsumerResults({ contract, results });
+	}
+	catch(error)
+	{
+		if(!workflow) throw error;
+		report = {
+			schemaVersion: 2
+			, contractVersion: contract.contractVersion
+			, result: "failed"
+			, consumers: []
+			, validationError: error.code ?? "invalid-consumer-observations"
+		};
+	}
+	let details = "";
+	if(workflow)
+	{
+		const { aggregateConsumerMatrix, matrixMarkdown } = await import("./lib/consumer-matrix-report.mjs");
+		report = aggregateConsumerMatrix(report, await readFile(workflow, "utf8"),
+			process.env.LEAN_BRIDGE_CONSUMER_NEEDS, process.env.GITHUB_SHA);
+		details = matrixMarkdown(report);
+	}
 	const output = options.get("--output") ?? "build/consumer-ci/report.json";
 	await writeJson(output, report);
-	const markdown = consumerSummaryMarkdown(report);
+	const markdown = consumerSummaryMarkdown(report) + details;
 	const summary = options.get("--summary") ?? process.env.GITHUB_STEP_SUMMARY;
 	if(summary) await appendFile(resolve(summary), markdown);
 	process.stdout.write(markdown);

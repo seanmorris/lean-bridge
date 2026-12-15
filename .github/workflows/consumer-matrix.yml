@@ -69,6 +69,8 @@ env:
     /docs/evidence/**/*.json
     /docs/evidence/**/*.md
     /docs/evidence/**/*.xml
+    /docs/evidence/package-repair-f3376a0/*.json.gz
+    /docs/evidence/candidate-226b7fe8/proof-refusal-control.tap
     /docs/evidence/checked-records-20261008/
     /docs/evidence/checked-record-perl-installed-20261011/
     /docs/evidence/checked-record-browser-20261011/
@@ -214,6 +216,8 @@ jobs:
   documentation:
     name: Documentation contract
     needs: type-surface-authentication
+    outputs:
+      installed: ${{ steps.coverage.outputs.installed }}
     runs-on: ubuntu-24.04
     steps:
       - name: Free hosted runner disk before history-aware sparse checkout
@@ -243,7 +247,15 @@ jobs:
           cache: npm
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
+      - name: Compare retained installed evidence against this checkout
+        id: coverage
+        run: |
+          set -euo pipefail
+          node scripts/compare-package-repair-coverage.mjs --check |
+            jq -ce --arg revision "$GITHUB_SHA" '{revision: $revision, product, profiles, installable, verifiedOnRepair, needsRepairedEvidence, earlierCompilerOnly, compilerControlsVerifiedOnRepair}' |
+            sed 's/^/installed=/' >> "$GITHUB_OUTPUT"
       - name: Check documentation and the versioned support contract
+        if: ${{ !cancelled() }}
         run: npm run test:docs
 
   owned-javascript-wasm:
@@ -6987,6 +6999,9 @@ jobs:
     name: Publish consumer support summary
     if: always()
     needs:
+      - type-surface-authentication
+      - host-null-systems
+      - wasi-qualifications
       - documentation
       - reviewed-ir-admission
       - nix-cache
@@ -7028,6 +7043,7 @@ jobs:
         if: needs.native-consumers.result != 'success' || needs.native-c-family-values.result != 'success'
         run: exit 1
       - name: Check out the support reporter
+        if: always()
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -7035,17 +7051,22 @@ jobs:
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
       - name: Install Node.js
+        if: always()
         uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Download consumer observations
+        if: always()
         uses: actions/download-artifact@v5
         with:
           pattern: consumer-results-*-${{ github.sha }}
           path: build/consumer-ci/results
-          merge-multiple: true
+          merge-multiple: false
       - name: Validate all fourteen targets and publish the table
-        run: node scripts/consumer-ci.mjs summary --results build/consumer-ci/results --output build/consumer-ci/report.json
+        if: always()
+        env:
+          LEAN_BRIDGE_CONSUMER_NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/consumer-ci.mjs summary --results build/consumer-ci/results --output build/consumer-ci/report.json --workflow .github/workflows/consumer-matrix.yml
       - name: Upload the combined support report
         if: always()
         uses: actions/upload-artifact@v7

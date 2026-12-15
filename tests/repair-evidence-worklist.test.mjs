@@ -5,6 +5,7 @@ import test from "node:test";
 import "./helpers/installed-release-source-history-tests.mjs";
 import "./helpers/installed-release-cli-tests.mjs";
 import "./helpers/installed-release-negative-types.mjs";
+import {checkMatrixReport} from "./helpers/consumer-matrix-report-checks.mjs";
 import {withoutEvidenceFields} from "../scripts/lib/evidence-comparison.mjs";
 import {repairEvidenceWorklist,requireInstalledMatrix} from "../scripts/lib/repair-evidence-worklist.mjs";
 
@@ -57,7 +58,7 @@ test("the gate requires the exact current cells and keeps compiler refusals out 
 	assert.throws(()=>check([old,parameter],[refused,parameter]),/Unexpected compiler/u);
 });
 
-test("every current position has its own repaired release witness",()=>{
+test("every current position has its own repaired release witness",async()=>{
 	// The archived candidate and successor define comparisons, never substitute coverage.
 	const result=JSON.parse(execFileSync(process.execPath,["scripts/compare-package-repair-coverage.mjs","--check"],{
 		cwd: new URL("../",import.meta.url),encoding: "utf8",maxBuffer: 4<<20
@@ -68,4 +69,5 @@ test("every current position has its own repaired release witness",()=>{
 	const totals=Object.values(result.profiles);
 	assert.equal(totals.reduce((n,r)=>n+r.installed,0),result.installable);
 	assert.equal(totals.reduce((n,r)=>n+r.compilerOnly,0),result.compilerControlsVerifiedOnRepair);
+	await checkMatrixReport(result);
 });
