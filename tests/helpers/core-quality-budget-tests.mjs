@@ -1029,12 +1029,14 @@ test("the closed set is the recorded predecessor plus every registered test", as
 	assert.deepEqual(priorRoots, Object.keys(componentMirrorRoots)
 		.filter(root => root !== "tests/component-refinement-mirrors.test.mjs").toSorted());
 	const newlyRegistered = previous.added.filter(path => !priorRoots.includes(path));
-	assert.equal(newlyRegistered.length, 254);
+	assert.deepEqual(newlyRegistered, paths.filter(path =>
+		!priorRoots.includes(path) && !coreContractCostManifest.costs[path].job
+		&& !coreContractCostManifest.costs[path].sampledInShard));
 	assert.ok(newlyRegistered.every(path => coreContractCostManifest.costs[path]?.basis
 		=== "unobserved-under-sampling-interval"));
 	const restored = [...paths.filter(path => !previous.added.includes(path)), ...previous.removed].toSorted();
 	assert.equal(sha256(canonicalJson(restored)), previous.sha256);
-	assert.equal(coreContractShardManifest(paths, "1/12").contract.count, 1377);
+	assert.equal(coreContractShardManifest(paths, "1/12").contract.count, paths.length);
 	// The umbrella's measured minutes were redistributed, not invented.
 	const { costs } = coreContractCostManifest;
 	const umbrella = costs["tests/component-refinement-mirrors.test.mjs"];
