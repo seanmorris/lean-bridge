@@ -1,0 +1,594 @@
+{
+  "hostNull": {
+    "baseline": "b17f783555d7833751cc057acbc0007eb9b32a5a11009852bacab5b0b39912a8",
+    "record": "7b5da5423d3b29e947e64f3524369cdd065e84370953723ed6fc0389c1281f86",
+    "traces": {
+      "ordinary": [
+        {
+          "deployed": "1d408df3606e18a83f385646e1f3ba394654568e6fbe348cb2533c7df1f3b828",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1760,
+              "sha256": "7d03d4134df443b85d96e15b88d37e890c0ca51c00d7cd4a18eddba3d26111ef"
+            },
+            "Consumer.dll": {
+              "bytes": 8192,
+              "sha256": "c45831ee9ed0bb06e477df9171668cac2df49a11ce606156320f6799bb731f9c"
+            },
+            "Consumer.pdb": {
+              "bytes": 12412,
+              "sha256": "20a0d39ac36ef252762e606ba8e5cf101987d23f9870af85874857d7ccc8022e"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.HostNullDemo.dll": {
+              "bytes": 29696,
+              "sha256": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420"
+            },
+            "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": {
+              "bytes": 41936,
+              "sha256": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38"
+            },
+            "runtimes/linux-x64/native/libhost_null_demo.so": {
+              "bytes": 41168,
+              "sha256": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "report": "c4e21d825ea33e7f2acecc217568bfd8389732fe6b67ef94deb00db2d7e73900"
+        },
+        {
+          "deployed": "1d408df3606e18a83f385646e1f3ba394654568e6fbe348cb2533c7df1f3b828",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1760,
+              "sha256": "7d03d4134df443b85d96e15b88d37e890c0ca51c00d7cd4a18eddba3d26111ef"
+            },
+            "Consumer.dll": {
+              "bytes": 8192,
+              "sha256": "c45831ee9ed0bb06e477df9171668cac2df49a11ce606156320f6799bb731f9c"
+            },
+            "Consumer.pdb": {
+              "bytes": 12412,
+              "sha256": "20a0d39ac36ef252762e606ba8e5cf101987d23f9870af85874857d7ccc8022e"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.HostNullDemo.dll": {
+              "bytes": 29696,
+              "sha256": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420"
+            },
+            "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": {
+              "bytes": 41936,
+              "sha256": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38"
+            },
+            "runtimes/linux-x64/native/libhost_null_demo.so": {
+              "bytes": 41168,
+              "sha256": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "report": "c4e21d825ea33e7f2acecc217568bfd8389732fe6b67ef94deb00db2d7e73900"
+        },
+        {
+          "deployed": "4732aea05a6a40b977db89e988c3f47b0965adacc5522229e490571a8840c3e7",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1760,
+              "sha256": "7d03d4134df443b85d96e15b88d37e890c0ca51c00d7cd4a18eddba3d26111ef"
+            },
+            "Consumer.dll": {
+              "bytes": 8192,
+              "sha256": "349d74c08e1e79b360bc531aacd13e8316d6e919d36aa1b5657902aeb9daeb48"
+            },
+            "Consumer.pdb": {
+              "bytes": 12412,
+              "sha256": "3968121cbca5652dca7c36ce210540c7f68718e40d4790ad9c58460019293e57"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.HostNullDemo.dll": {
+              "bytes": 29696,
+              "sha256": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420"
+            },
+            "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": {
+              "bytes": 41936,
+              "sha256": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38"
+            },
+            "runtimes/linux-x64/native/libhost_null_demo.so": {
+              "bytes": 41168,
+              "sha256": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "report": "9e9d0fcc39fb148bef006fe1301e045383302e87ab35adcd3fbbf98284ba84a8"
+        }
+      ],
+      "reviewed": [
+        {
+          "deployed": "86957d33e15c2ae0cadb34e43941b5191d762e082621b34e10bea34ad9d86b7f",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1760,
+              "sha256": "33a382d9be0f3f325a3659baacfd20355da604685a3d620ed2499022f017e511"
+            },
+            "Consumer.dll": {
+              "bytes": 8192,
+              "sha256": "030d6477b7e8712a4c605167992b5e40bbe4b957233afedc84530543a810b48b"
+            },
+            "Consumer.pdb": {
+              "bytes": 12412,
+              "sha256": "d32248d796d4a9ddf88fe39f0f0e8f36106e33f87b0a28e917c9ba888e962c95"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.HostNullDemo.dll": {
+              "bytes": 29696,
+              "sha256": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94"
+            },
+            "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": {
+              "bytes": 41936,
+              "sha256": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38"
+            },
+            "runtimes/linux-x64/native/libhost_null_demo.so": {
+              "bytes": 41168,
+              "sha256": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "report": "d122035c472f217f385358251bdb38e08bedf02e9d32dfcef30e2069eaf51041"
+        },
+        {
+          "deployed": "86957d33e15c2ae0cadb34e43941b5191d762e082621b34e10bea34ad9d86b7f",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1760,
+              "sha256": "33a382d9be0f3f325a3659baacfd20355da604685a3d620ed2499022f017e511"
+            },
+            "Consumer.dll": {
+              "bytes": 8192,
+              "sha256": "030d6477b7e8712a4c605167992b5e40bbe4b957233afedc84530543a810b48b"
+            },
+            "Consumer.pdb": {
+              "bytes": 12412,
+              "sha256": "d32248d796d4a9ddf88fe39f0f0e8f36106e33f87b0a28e917c9ba888e962c95"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.HostNullDemo.dll": {
+              "bytes": 29696,
+              "sha256": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94"
+            },
+            "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": {
+              "bytes": 41936,
+              "sha256": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38"
+            },
+            "runtimes/linux-x64/native/libhost_null_demo.so": {
+              "bytes": 41168,
+              "sha256": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "report": "d122035c472f217f385358251bdb38e08bedf02e9d32dfcef30e2069eaf51041"
+        },
+        {
+          "deployed": "b50cf426c826e9b20f72df264cf6c29906388c88a6cc82900ce019129e57b79a",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1760,
+              "sha256": "33a382d9be0f3f325a3659baacfd20355da604685a3d620ed2499022f017e511"
+            },
+            "Consumer.dll": {
+              "bytes": 8192,
+              "sha256": "607faa1e3b3a90be44431ce8ab384e8dec7f99576969cc94df77643cfc6a286b"
+            },
+            "Consumer.pdb": {
+              "bytes": 12412,
+              "sha256": "d07ef865a029b44e125660c4cd6ccefff20db4b1d2a0efc48e283028685b3133"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.HostNullDemo.dll": {
+              "bytes": 29696,
+              "sha256": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94"
+            },
+            "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": {
+              "bytes": 41936,
+              "sha256": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38"
+            },
+            "runtimes/linux-x64/native/libhost_null_demo.so": {
+              "bytes": 41168,
+              "sha256": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "report": "fbf224828988de486c8e4b20041346f2a4706dc6218da03760d01e301a589958"
+        }
+      ]
+    }
+  },
+  "packets": {
+    "nuget-packets-aliases-control": {
+      "manifests": {
+        "ordinary-source": {
+          "Consumer.deps.json": {
+            "bytes": 1728,
+            "sha256": "b36e03b9e23d4227ce548214b784911c1b8644c6cf507004dce64273a716330e"
+          },
+          "Consumer.dll": {
+            "bytes": 17920,
+            "sha256": "4b3e7f798464199a3df052c8413033d4e50bb2c6eab85f541294154b34374bf8"
+          },
+          "Consumer.pdb": {
+            "bytes": 16740,
+            "sha256": "ee7c50241f87029a6d2473e629fa5557d44d0d884f9ee5555ae5d3c012bbedf4"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Aliases.dll": {
+            "bytes": 43520,
+            "sha256": "85a2f369eb27495bb48dbdaa9270285bb540ce2487e0c4345e82cb83521a39f6"
+          },
+          "runtimes/linux-x64/native/libaliases.so": {
+            "bytes": 87480,
+            "sha256": "f094c70a7d18f0f8f90492f660e7f70e389c368b6025520a88b32e19afe09b37"
+          },
+          "runtimes/linux-x64/native/libcomponent_415b536a11d7304fc0bd.so": {
+            "bytes": 95128,
+            "sha256": "7a267e5b11eed1cd41fbc48b114061de6b6a6603c0748295c617889c5fca9b40"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "reviewed-ir": {
+          "Consumer.deps.json": {
+            "bytes": 1728,
+            "sha256": "4157afa1ca913dd1b46a7bcfc0516e45aaa8561a87bac58cd6fd510eee85dea7"
+          },
+          "Consumer.dll": {
+            "bytes": 17920,
+            "sha256": "d9a4ca2fa9787d2e366f656eb06118357933bc4cd72e38657e757bc53564dc91"
+          },
+          "Consumer.pdb": {
+            "bytes": 16740,
+            "sha256": "3bbe6a266b852a8464fdbf83a23eff601383b01a85fae41d351f86756da5cf3b"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Aliases.dll": {
+            "bytes": 43520,
+            "sha256": "1fce96abcf8b821379c4a04ceee4d18cdc8182bfc5644ab8e990aa8470af2ca5"
+          },
+          "runtimes/linux-x64/native/libaliases.so": {
+            "bytes": 87480,
+            "sha256": "f094c70a7d18f0f8f90492f660e7f70e389c368b6025520a88b32e19afe09b37"
+          },
+          "runtimes/linux-x64/native/libcomponent_415b536a11d7304fc0bd.so": {
+            "bytes": 95128,
+            "sha256": "7a267e5b11eed1cd41fbc48b114061de6b6a6603c0748295c617889c5fca9b40"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        }
+      },
+      "parent": "163e38058c5d00f38f27e1b1f3e95aed271c3a67a269c6db550060c30ccffc32",
+      "report": "a8fd5223c1b7265932efb794e1fe41cbab9043ff0e4ad531c9e2938932f973e4"
+    },
+    "nuget-packets-aliases-installs": {
+      "manifests": {
+        "ordinary-source": {
+          "Consumer.deps.json": {
+            "bytes": 1728,
+            "sha256": "b36e03b9e23d4227ce548214b784911c1b8644c6cf507004dce64273a716330e"
+          },
+          "Consumer.dll": {
+            "bytes": 17920,
+            "sha256": "07c2829ba124d30d3074ced17d1c93bd1ad88e34d84a508040a1dfd410e41d34"
+          },
+          "Consumer.pdb": {
+            "bytes": 16740,
+            "sha256": "59067ca5b703405b7db1acf15b3671b74916ffdf3b395a62da2a8bb26f344b90"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Aliases.dll": {
+            "bytes": 43520,
+            "sha256": "85a2f369eb27495bb48dbdaa9270285bb540ce2487e0c4345e82cb83521a39f6"
+          },
+          "runtimes/linux-x64/native/libaliases.so": {
+            "bytes": 87480,
+            "sha256": "f094c70a7d18f0f8f90492f660e7f70e389c368b6025520a88b32e19afe09b37"
+          },
+          "runtimes/linux-x64/native/libcomponent_415b536a11d7304fc0bd.so": {
+            "bytes": 95128,
+            "sha256": "7a267e5b11eed1cd41fbc48b114061de6b6a6603c0748295c617889c5fca9b40"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "reviewed-ir": {
+          "Consumer.deps.json": {
+            "bytes": 1728,
+            "sha256": "4157afa1ca913dd1b46a7bcfc0516e45aaa8561a87bac58cd6fd510eee85dea7"
+          },
+          "Consumer.dll": {
+            "bytes": 17920,
+            "sha256": "fda3d2f80ca59c1e2fbf029643a1108bf554d061ac04869db0b6fff0f5475a87"
+          },
+          "Consumer.pdb": {
+            "bytes": 16740,
+            "sha256": "383c4b1f16b16335e7da943b95bca4c5b8de88ed4b9cca294ed736ec218e4e47"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Aliases.dll": {
+            "bytes": 43520,
+            "sha256": "1fce96abcf8b821379c4a04ceee4d18cdc8182bfc5644ab8e990aa8470af2ca5"
+          },
+          "runtimes/linux-x64/native/libaliases.so": {
+            "bytes": 87480,
+            "sha256": "f094c70a7d18f0f8f90492f660e7f70e389c368b6025520a88b32e19afe09b37"
+          },
+          "runtimes/linux-x64/native/libcomponent_415b536a11d7304fc0bd.so": {
+            "bytes": 95128,
+            "sha256": "7a267e5b11eed1cd41fbc48b114061de6b6a6603c0748295c617889c5fca9b40"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        }
+      },
+      "parent": "9837969c4b4ca8a23dc8177b513d0b484112893a0d8cca31cf5c1aafbbe128de",
+      "report": "015389ca85a0bb4b22706965df7a07d23eb341ccade5c35497653c2040192f32"
+    },
+    "nuget-packets-variants-control": {
+      "manifests": {
+        "ordinary-source": {
+          "Consumer.deps.json": {
+            "bytes": 1735,
+            "sha256": "21d4d5f64f7cdbbc680fefb5f2c24c2fa0dcff3cbc28bc431998caa0fcb829b2"
+          },
+          "Consumer.dll": {
+            "bytes": 22016,
+            "sha256": "50d5b4c44f3a6626b38cfc6851cc30592e883ae572318b36fc7b8f5bb7832071"
+          },
+          "Consumer.pdb": {
+            "bytes": 18616,
+            "sha256": "973f2686cc48eb3ab06a89912a5295803812b841fb42fd81b1c962864eacb7b4"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Variants.dll": {
+            "bytes": 65024,
+            "sha256": "5cd2890a663b62710bb122f979b25ce96ba8d27ac4f1575415e8fbf7fcba59dc"
+          },
+          "runtimes/linux-x64/native/libcomponent_ff2699bd8e78670677f5.so": {
+            "bytes": 138808,
+            "sha256": "037d8d604e433de3132e4a043edf39ef99a59093bcbc28c6203911738639ed90"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libvariants.so": {
+            "bytes": 83792,
+            "sha256": "4bc0c8264cd680d251e4d2769a1c31ae171dd8188ea5ea0cb82c069fc0226d0c"
+          }
+        },
+        "reviewed-ir": {
+          "Consumer.deps.json": {
+            "bytes": 1735,
+            "sha256": "a77ca1d3319f64643e9de84fabbf7569824caa5984d9e7bc2fa1fc0eba9f0d05"
+          },
+          "Consumer.dll": {
+            "bytes": 22016,
+            "sha256": "a525d7d2c6c206f228e6be5eca87618b52da96c4d4124ab246af5a1ba5f1d046"
+          },
+          "Consumer.pdb": {
+            "bytes": 18616,
+            "sha256": "cfab5016cdfe820635c7dc1fc992474e038e11cfa88fff0cd7ee63015e57f198"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Variants.dll": {
+            "bytes": 65024,
+            "sha256": "dfb210f925aac2c7dfd165f38d6b581bc907604ff178313361543f089dc9856f"
+          },
+          "runtimes/linux-x64/native/libcomponent_ff2699bd8e78670677f5.so": {
+            "bytes": 138808,
+            "sha256": "037d8d604e433de3132e4a043edf39ef99a59093bcbc28c6203911738639ed90"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libvariants.so": {
+            "bytes": 83792,
+            "sha256": "4bc0c8264cd680d251e4d2769a1c31ae171dd8188ea5ea0cb82c069fc0226d0c"
+          }
+        }
+      },
+      "parent": "a3dacb411d4eefded2b2eed91636bac862c81a09f18a792a8df4d1e804f53c59",
+      "report": "ab6c2072cdafb6dfc44e887c8295fbdc5d86b26017a9ea7a5888d27ef47e8523"
+    },
+    "nuget-packets-variants-installs": {
+      "manifests": {
+        "ordinary-source": {
+          "Consumer.deps.json": {
+            "bytes": 1735,
+            "sha256": "21d4d5f64f7cdbbc680fefb5f2c24c2fa0dcff3cbc28bc431998caa0fcb829b2"
+          },
+          "Consumer.dll": {
+            "bytes": 22016,
+            "sha256": "bcf135626f68046268283d95b2896b27d195b15bcffdd29620606fdb4b5576b8"
+          },
+          "Consumer.pdb": {
+            "bytes": 18616,
+            "sha256": "15f8f270e97e7b695257173d35dfe8574aa5c4a09327454c22329ace9ec3fef7"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Variants.dll": {
+            "bytes": 65024,
+            "sha256": "5cd2890a663b62710bb122f979b25ce96ba8d27ac4f1575415e8fbf7fcba59dc"
+          },
+          "runtimes/linux-x64/native/libcomponent_ff2699bd8e78670677f5.so": {
+            "bytes": 138808,
+            "sha256": "037d8d604e433de3132e4a043edf39ef99a59093bcbc28c6203911738639ed90"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libvariants.so": {
+            "bytes": 83792,
+            "sha256": "4bc0c8264cd680d251e4d2769a1c31ae171dd8188ea5ea0cb82c069fc0226d0c"
+          }
+        },
+        "reviewed-ir": {
+          "Consumer.deps.json": {
+            "bytes": 1735,
+            "sha256": "a77ca1d3319f64643e9de84fabbf7569824caa5984d9e7bc2fa1fc0eba9f0d05"
+          },
+          "Consumer.dll": {
+            "bytes": 22016,
+            "sha256": "2765c53098ea722b09e2b44590cbe206973107d7134c15cdf649683287e75151"
+          },
+          "Consumer.pdb": {
+            "bytes": 18616,
+            "sha256": "f16048639329a276047007fc6169c633a95e2a593f7c6ca8d1aa4fbc69497e3f"
+          },
+          "Consumer.runtimeconfig.json": {
+            "bytes": 257,
+            "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+          },
+          "LeanBridge.Variants.dll": {
+            "bytes": 65024,
+            "sha256": "dfb210f925aac2c7dfd165f38d6b581bc907604ff178313361543f089dc9856f"
+          },
+          "runtimes/linux-x64/native/libcomponent_ff2699bd8e78670677f5.so": {
+            "bytes": 138808,
+            "sha256": "037d8d604e433de3132e4a043edf39ef99a59093bcbc28c6203911738639ed90"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libvariants.so": {
+            "bytes": 83792,
+            "sha256": "4bc0c8264cd680d251e4d2769a1c31ae171dd8188ea5ea0cb82c069fc0226d0c"
+          }
+        }
+      },
+      "parent": "28313b960bc9b94ab2deb3c5c3dc9c1776dc7ff594777e7b6211e22cdb197004",
+      "report": "8eabd8c9d707829b3c9d2423161854a4c797c196594baf77d023cb6822767157"
+    }
+  }
+}

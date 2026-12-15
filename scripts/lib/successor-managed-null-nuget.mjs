@@ -11,8 +11,8 @@ const clients={
 	"host-null": ["HostNullDemo.Api","LeanBridge.HostNullDemo.dll","host-null-dotnet:22\n"]
 	, "packet-aliases": ["Lean.Aliases","LeanBridge.Aliases.dll","alias-dotnet-ok:3876\n"]
 	, "packet-variants": ["Lean.Variants","LeanBridge.Variants.dll","variant-dotnet-ok:209519\n"]
-	, "envelope-original":["Lean.Recursive","LeanBridge.Recursive.dll","recursive-dotnet-installed:685:256\n"]
-	, "envelope-boundary":["Lean.Recursive","LeanBridge.Recursive.dll","envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"]
+	, "envelope-original": ["Lean.Recursive","LeanBridge.Recursive.dll","recursive-dotnet-installed:685:256\n"]
+	, "envelope-boundary": ["Lean.Recursive","LeanBridge.Recursive.dll","envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0\n"]
 	, "direct-proof": ["DirectProofErasure.Api","LeanBridge.Directprooferasure.dll","direct-proof-dotnet:1005\n"]
 	, "direct-fin-original": ["native-fin","LeanBridge.NativeFin.dll","dotnet-fin-ok:2022\n"]
 	, "direct-fin-boundary": ["native-fin","LeanBridge.NativeFin.dll","direct-fin: 7 0 1180591620717411303423 slot:14\n"]
@@ -21,10 +21,10 @@ const clients={
 	, "defaults-original": ["OptionalParameters.Api","LeanBridge.Defaults.dll","optional-parameter-dotnet:21\n"]
 	, "defaults-boundary": ["OptionalParameters.Api","LeanBridge.Defaults.dll","184467440737095516160\n"+String((1n<<160n)+1n)+"\n7\n"]
 	, fin: ["LeanBridge.Reviewedcallbacks","LeanBridge.Reviewedcallbacks.dll","callback-fin-remaining-ok:19\n"]
-	, "option-fin-valid":["LeanBridge.Finreplies","LeanBridge.Finreplies.dll","option-fin-valid:8\n"]
-	, "option-fin-bounds":["LeanBridge.Finreplies","LeanBridge.Finreplies.dll","option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"]
+	, "option-fin-valid": ["LeanBridge.Finreplies","LeanBridge.Finreplies.dll","option-fin-valid:8\n"]
+	, "option-fin-bounds": ["LeanBridge.Finreplies","LeanBridge.Finreplies.dll","option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"]
 	, subtype: ["LeanBridge.Callbacksubtypes","LeanBridge.Callbacksubtypes.dll","callback-subtype-remaining-ok:14\n"]
-	, "direct-subtype-original": ["StructuralSubtypes.Api","LeanBridge.Structuralsubtypes.dll",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})+"\n"]
+	, "direct-subtype-original": ["StructuralSubtypes.Api","LeanBridge.Structuralsubtypes.dll",JSON.stringify({checks: 4119,rejections: 1042,snapshotControls: 6})+"\n"]
 	, "direct-subtype-boundary": ["StructuralSubtypes.Api","LeanBridge.Structuralsubtypes.dll",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1\n"]
 	, "owned-full": ["LeanBridge.OwnedCheckedRecords","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-dotnet:190\n"]
 	, "owned-result-only": ["LeanBridge.OwnedCheckedRecords.ResultOnly","LeanBridge.OwnedCheckedRecords.dll","owned-checked-record-result-only-dotnet:4\n"]
@@ -81,13 +81,52 @@ export function namedNugetResolution(assets,root,original,name,assembly)
  * @param options.command - Trusted .NET 8 host.
  * @param kind - Fixed resolver and expected output of the original client.
  */
-export async function runNamedNullNuget({load,file,archive,caller,command,runtimeImage=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,isolated=false,keepDeployment=false},kind="host-null")
+export async function runNamedNullNuget(options,kind="host-null")
 {
+	return runNugetInstall(options,kind);
+}
+
+/**
+ * Hold the consumer project path constant for two fresh builds, then change only its directory.
+ * Each isolated execution removes its own project, feed and cache before the next restore.
+ *
+ * @param options - Authenticated NuGet input and consumer toolchain.
+ * @param kind - Immutable downstream client name.
+ */
+export async function auditNugetBuildPaths(options,kind="host-null")
+{
+	const parent=await mkdtemp(join(tmpdir(),"lb-path-control-"));
+	try
+	{
+		const runs=[];
+		for(const name of ["first","first","moved"])
+		{
+			const root=join(parent,name);
+			runs.push(await runNugetInstall({...options,isolated: true,keepDeployment: true},kind,root));
+			await assert.rejects(lstat(root),{code: "ENOENT"});
+		}
+		assert.deepEqual(runs[0],runs[1],"a fresh restore at the same path must reproduce the complete deployment");
+		return runs;
+	}
+	finally
+	{await rm(parent,{recursive: true,force: true});}
+}
+
+/**
+ * Restore into a new project at the selected path and stage the isolated application separately.
+ *
+ * @param options - Verified archive, project inputs and runtime configuration.
+ * @param kind - Client whose public name and output must match.
+ * @param project - Optional private project path for the repeated-build control.
+ */
+async function runNugetInstall(options,kind,project)
+{
+	const {load,file,archive,caller,command,runtimeImage=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,isolated=false,keepDeployment=false}=options;
 	const [name,assembly,expected]=client(kind),lib="lib/net8.0/"+assembly;
 	const {installFinContainerEdgeDotnet}=await load("tests/helpers/fin-container-edge-dotnet-closure.mjs");
 	const {runCopied,copiedCleanEnvironment}=await load("tests/helpers/copied-fixture-install.mjs");
 	const {nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
-	const scratch=await mkdtemp(join(tmpdir(),"lb-null-nuget-")),root=join(scratch,"consumer"),app=join(scratch,"deployed");
+	const scratch=await mkdtemp(join(tmpdir(),"lb-null-nuget-")),root=project??join(scratch,"consumer"),app=join(scratch,"deployed");
 	try
 	{
 		const bytes=await readFile(file);assert.equal(sha256(bytes),archive);const original=createHash("sha512").update(bytes).digest("base64");
@@ -106,7 +145,7 @@ export async function runNamedNullNuget({load,file,archive,caller,command,runtim
 			const native=Object.fromEntries(Object.entries(receipt.files).filter(([p])=>p.startsWith("runtimes/linux-x64/native/")));
 			assert.ok(Object.keys(native).length>=4);for(const [p,identity] of Object.entries(native))assert.deepEqual(context.outputs[p],identity);
 			const calls=await runIsolatedNugetDeployment({scratch,root,context,version,image,expected});
-			return {resolved,archive,caller: sha256(caller),sdk,version,image,native,runtime: receipt.runtimeIdentity,host: context.interpreter.sha256,api: api.sha256,receipt: sha256(context.receiptBytes),files: context.packageFileSetSha256,deployed: sha256(canonicalJson(context.outputs)),...keepDeployment?{deployment:context.outputs}:{},...calls};
+			return {resolved,archive,caller: sha256(caller),sdk,version,image,native,runtime: receipt.runtimeIdentity,host: context.interpreter.sha256,api: api.sha256,receipt: sha256(context.receiptBytes),files: context.packageFileSetSha256,deployed: sha256(canonicalJson(context.outputs)),...keepDeployment?{deployment: context.outputs}:{},...calls};
 		}
 		const check=result=>{assert.deepEqual([result.stdout,result.stderr],[expected,""]);return result.stdout;};
 		const first=check(await run());await rename(join(root,"out"),app);await rm(root,{recursive: true});

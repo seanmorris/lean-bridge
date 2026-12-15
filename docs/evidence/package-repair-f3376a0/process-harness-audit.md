@@ -95,6 +95,16 @@ The guarded recursive installer reproduced the [historical](nuget-recursive-inst
 
 The guarded recursive Maven replay also matched the [control](jvm-recursive-install-control.json) and [repaired release](jvm-recursive-installs.json) byte-for-byte. Use the Java/Kotlin recursive install commands in the package audit and compare the entire receipts, including both placements.
 
+The [JVM HostNull replay](jvm-host-null.json) matched byte-for-byte. The .NET observations matched, but the original [NuGet HostNull receipt](dotnet-host-null.json) retained only a combined deployment digest. On both routes, changing the temporary project path changed that digest. The [path control](nuget-path-process-audit.json) retains three fresh deployment manifests per author. Two clean restores at the same path produced identical deployments. Moving the build to another directory changed only the downstream `Consumer.dll` and `Consumer.pdb`. The package API, native libraries, dependencies, runtime configuration, original calls and relocated calls matched. This explains the sensitivity without claiming to recover a historical manifest from its digest.
+
+The same audit includes the original and repaired NuGet aliases and variants. Their earlier reports retained full file identities, so the verifier compares each supplied file directly. Only the locally built caller and its debugging symbols varied. A changed library, dependency, result or deployment hash fails verification.
+
+To reproduce, use the HostNull and packet environments from the package audit. Run `node scripts/replay-candidate-managed-host-null.mjs --audit-paths --repair dotnet "$repaired" --execute "$scratch/nuget-null-paths.json" 49046610218 150865429842`. Run `scripts/reinstall-clr-packets.mjs` for aliases and variants with both products, writing `nuget-packets-<suite>-control.json` and `nuget-packets-<suite>-installs.json` under the same scratch directory. Then run `node scripts/collect-stock-nuget-path-audit.mjs "$scratch" "$scratch/paths.json"`. The offline test reconstructs the reports and rechecks the entire comparisons.
+
+## Ruby worker clients
+
+The guarded public Ruby application reproduced the [original](ruby-worker-install-control.json) and [repaired](ruby-workers.json) worker-pair receipts byte-for-byte on both author routes. Run `node scripts/replay-candidate-ruby-workers.mjs --rehearse-repair "$historicalUploads" "$scratch/control.json"` and `node scripts/replay-candidate-ruby-workers.mjs --repair 49029738608 150810617460 "$repairedUploads" "$scratch/repair.json"` with the pinned MRI and compare the outputs to those receipts.
+
 ## Shop and Telemetry
 
 The [guarded oracle receipt](oracle-process-audit.json) covers both applications, both authors and both releases. Python 3.11.18, Python 3.12.16 and Ruby 3.3.12 reproduced all original results before and after relocation. The C and C++ programs used both pkg-config and CMake. Each program ran with the SDK installed, moved, and moved with the old prefix occupied again. The checks compare the actual selected libraries, loader paths, errors and results.
