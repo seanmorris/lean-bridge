@@ -13,6 +13,7 @@ import {scriptingNullProcessAudit} from "./stock-scripting-null-process-audit.mj
 import {languageProofPositions,languageProofReceipts} from "./repaired-language-proof-inventory.mjs";
 import {installedRustWorkerInventory} from "./repaired-rust-worker-installs.mjs";
 import {repairedCpanInventory} from "./repaired-cpan-inventory.mjs";
+import {repairedTariffPositions} from "./repaired-perl-tariff.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
 const hash=value=>sha256(canonicalJson(value));
@@ -193,9 +194,10 @@ async function rustWorkerAudit(source)
  * CPAN writes local installation metadata. Retain the new prefix digests while
  * binding the caller, both archives, ABI, XS mode and complete observation.
  *
+ * @param suite - CPAN corpus or independent Tariff application.
  * @param source - Fresh canonical reports or the retained comparison.
  */
-async function cpanCorpusAudit(source)
+async function cpanAudit(suite,source)
 {
 	const reports={},full=typeof source==="function";
 	const load=async(name,pin,rows,count)=>{
@@ -215,6 +217,22 @@ async function cpanCorpusAudit(source)
 		reports[name]={baseline: pin,files,observed: hash(expected)};
 		return expected;
 	};
+	const positions=suite==="perl-tariff"?await repairedTariffPositions(await load(
+		"perl-tariff","e6ddd600d6a44ad8c11b2b1f4daf7aef969a5066ef4bde6eefdcfc0264df9478",
+		r=>Object.values(r.independent),16
+	)):await cpanCorpusPositions(load);
+	const receipt={suite,positions,reports};
+	if(!full)assert.deepEqual(receipt,source);
+	return receipt;
+}
+
+/**
+ * Rederive the corpus inventory from the independent and hosted applications.
+ *
+ * @param load - Pinned baseline comparison with local installation directories.
+ */
+async function cpanCorpusPositions(load)
+{
 	await load("cpan-install-controls","d9593cbe0540134de44fc04a8f7f1c6e277617da902a286b9a2fda22fdcf2146",
 		r=>r.controls.map(v=>v.local),4);
 	const record=await load("cpan-corpus-hosted","ef3f0e36d23b1b57ab16da2046bd3e56bd83675699281272d325871487d18072",
@@ -224,9 +242,7 @@ async function cpanCorpusAudit(source)
 		earlier[suite]=await read("../successor-c601940/"+suite+"-hosted");
 	const positions=repairedCpanInventory(earlier,await read("../successor-c601940/direct-callable-sites"),record.suites);
 	assert.deepEqual(positions,record.positions);
-	const receipt={suite: "cpan-corpus",positions,reports};
-	if(!full)assert.deepEqual(receipt,source);
-	return receipt;
+	return positions;
 }
 
 /**
@@ -240,7 +256,7 @@ export async function portableProcessAudit(suite,source)
 	if(suite==="scripting-null")return scriptingNullProcessAudit(source);
 	if(suite==="language-proof")return proofWorkers(source);
 	if(suite==="rust-workers")return rustWorkerAudit(source);
-	if(suite==="cpan-corpus")return cpanCorpusAudit(source);
+	if(["cpan-corpus","perl-tariff"].includes(suite))return cpanAudit(suite,source);
 	const handlers={nested,"direct-fin": directFin,ticket,specializations,recursive: callback,"alias-callbacks": callback};
 	assert.ok(Object.hasOwn(handlers,suite)||Object.hasOwn(repairedPortableReceipts,suite));
 	const full=typeof source==="function",reports={};

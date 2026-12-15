@@ -25,6 +25,22 @@ for(const [family,digest,count,positions] of [
 	});
 }
 
+test("specialization fingerprints cannot mask changed clients, boundaries or a missing author",async()=>{
+	const family="specializations",name="managed-specializations";
+	for(const change of [
+		row=>{row.routes[0].installed.dotnet[0].caller="0".repeat(64);}
+		, row=>{row.routes[0].installed.java[1].installed="wrong";}
+		, row=>{row.routes[1].installed.kotlin.pop();}
+		, row=>{row.routes.pop();}
+	]) {
+		await assert.rejects(managedProcessAudit(family,async file=>{
+			const row=JSON.parse(await read(file));
+			if(file===name)change(row);
+			return row;
+		}),/managed-specializations/u);
+	}
+});
+
 test("a JVM worker verifier revision cannot hide a changed class, missing peer or dropped call",async()=>{
 	const load=async name=>({...JSON.parse(await read(name)),verifier: "1".repeat(40)});
 	const audit=await managedProcessAudit("jvm-workers",load);

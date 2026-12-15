@@ -11,6 +11,7 @@ import {installedDirectSubtype} from "./repaired-direct-subtype-installs.mjs";
 import {installedStockEnvelope} from "./stock-recursive-envelope-evidence.mjs";
 import {compareNugetDeployments} from "./stock-nuget-path-audit.mjs";
 import {repairedJvmWorkerPositions} from "./repaired-jvm-worker-inventory.mjs";
+import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
@@ -127,6 +128,24 @@ async function recheckEnvelope(check)
 }
 
 /**
+ * Keep the original and boundary deployments for each managed specialization.
+ *
+ * @param check - Full report comparison or offline reconstruction.
+ */
+async function recheckSpecializations(check)
+{
+	const positions=await installedSpecializationCases("managed",read,new Set());
+	const name="managed-specializations",repaired=JSON.parse(await read(name+".json"));
+	for(const {route} of repaired.routes)
+	{
+		const control=name+"-"+route+"-control";
+		await check(control,JSON.parse(await read(control+".json")),row=>row.installed.dotnet);
+	}
+	await check(name,repaired,report=>report.routes.flatMap(row=>row.installed.dotnet));
+	return positions;
+}
+
+/**
  * Keep a complete file index whenever the authenticated source includes one.
  *
  * @param trace - Original application trace to reconstruct.
@@ -192,7 +211,7 @@ export async function managedProcessAudit(family,source)
 	const handlers={
 		callbacks: recheckCallbacks,ownership: recheckOwnership
 		, "option-fin": recheckOptionReplies,subtype: recheckSubtype
-		, envelope: recheckEnvelope
+		, envelope: recheckEnvelope,specializations: recheckSpecializations
 	};
 	assert.ok(["proof","signatures"].includes(family)||Object.hasOwn(handlers,family));
 	const full=typeof source==="function",reports={};

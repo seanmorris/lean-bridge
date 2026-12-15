@@ -28,6 +28,21 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
+test("Tariff directory hashes cannot replace caller, relocation or XS evidence",async()=>{
+	const suite="perl-tariff",report=JSON.parse(await read(suite));
+	const [first]=Object.values(report.independent);
+	first.files="1".repeat(64);
+	const audit=await portableProcessAudit(suite,async()=>report);
+	assert.equal(audit.positions.length,24);
+	assert.deepEqual(await portableProcessAudit(suite,audit),audit);
+	for(const key of ["caller","relocated","traces","observed","interpreter"])
+	{
+		const changed=structuredClone(report);
+		delete Object.values(changed.independent)[0][key];
+		await assert.rejects(portableProcessAudit(suite,async()=>changed),/perl-tariff/u);
+	}
+});
+
 test("CPAN prefix digests cannot conceal a changed host, XS mode, package or public result",async()=>{
 	const load=async name=>{
 		const record=JSON.parse(await read(name));
