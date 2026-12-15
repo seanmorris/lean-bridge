@@ -427,6 +427,12 @@ The [guarded Tariff replay](portable-perl-tariff-process-audit.json) rechecks 24
 
 The compiler environment matters. A separate compatibility-host run matched the prebuilt mode but produced different local XS build traces. It was not used. Reproduce the accepted run with the [Tariff commands](README.md#installing-the-cpan-packages) and `LEAN_BRIDGE_TARIFF_REPLAY_IMAGE=sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6`. Collect the full report with `node scripts/collect-stock-portable-process-audit.mjs perl-tariff "$scratch" "$scratch/audit.json"`.
 
+## Perl callables, collections and structured callables
+
+The [CPAN replay](portable-cpan-corpus-process-audit.json) checks 48 independent installs across three suites, both author routes, four Perl configurations and both XS modes. It confirms the same 260 positions as the [hosted comparison](cpan-corpus-hosted.json). The [four earlier installs](cpan-install-controls.json) serve as controls and add no positions. The audit records local installation directory hashes separately and compares the package identities, host configurations, delivery modes and public results.
+
+Follow the [CPAN installation instructions](README.md#installing-the-cpan-packages). Keep the replayed `cpan-install-controls.json` and assembled `cpan-corpus-hosted.json` together in the scratch directory. Run `node scripts/collect-stock-portable-process-audit.mjs cpan-corpus "$scratch" "$scratch/audit.json"` to compare both reports.
+
 ## Installed Perl packets
 
 The [guarded packet audit](perl-packet-process-audit.json) covers 96 installations: compounds, aliases and variants on both releases, both author routes, four Perl ABIs and two XS delivery modes. Each application ran before and after relocation. The collector reconstructed all twelve full reports from the original releases and the new installation-directory digests, including the trial hashes. The public calls, boundaries, XS identities and relocation results matched. This rechecks existing cases, without adding inventory credit.

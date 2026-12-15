@@ -53,6 +53,21 @@ test("Tariff directory hashes cannot replace caller, relocation or XS evidence",
 	}
 });
 
+test("the offline CPAN audit requires all 48 independent installs and four historical controls",async()=>{
+	const raw=await read("portable-cpan-corpus-process-audit");
+	assert.equal(sha256(raw),"9cbda4d20025164f6a3be1e0c52d070ea4f9c7c8f1ff5f9986d71f92e19ef2cd");
+	const audit=JSON.parse(raw);
+	assert.deepEqual(await portableProcessAudit("cpan-corpus",audit),audit);
+	assert.equal(audit.positions.length,260);
+	for(const [name,count] of [["cpan-corpus-hosted",48],["cpan-install-controls",4]])
+	{
+		assert.equal(audit.reports[name].files.length,count);
+		const incomplete=structuredClone(audit);
+		incomplete.reports[name].files.pop();
+		await assert.rejects(portableProcessAudit("cpan-corpus",incomplete));
+	}
+});
+
 test("CPAN prefix digests cannot conceal a changed host, XS mode, package or public result",async()=>{
 	const load=async name=>{
 		const record=JSON.parse(await read(name));
