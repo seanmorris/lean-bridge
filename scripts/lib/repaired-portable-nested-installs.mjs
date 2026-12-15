@@ -1,6 +1,6 @@
 /** @file Exercise the same nested-record ZIP selection through all three public package names. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {readFile} from "node:fs/promises";
 import {isAbsolute,join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -29,7 +29,7 @@ export async function reinstallNamedNestedHosts(options)
 	for(const [profile,[,target]] of Object.entries(nestedPortableHosts))
 	{
 		const [exe,...args]=[...profile==="rust"?[]:wrapped,process.execPath,script,cwd,root,"nested-records",profile,row.mode,row.route];
-		const result=JSON.parse(execFileSync(exe,args,{cwd,env,timeout: 300000,maxBuffer: 6<<20}));
+		const result=JSON.parse(runCleanStockApplication(exe,args,{cwd,env,timeout: 300000,maxBuffer: 6<<20}));
 		const traces=profile==="python"?result:[result],pkg=packages.find(p=>p.target===target),facts=row.rows[profile];assert.equal(traces.length,profile==="python"?2:1);
 		for(const [i,trace] of traces.entries())
 		{

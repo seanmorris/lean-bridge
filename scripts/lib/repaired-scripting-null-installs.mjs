@@ -1,6 +1,6 @@
 /** @file Validate fresh stock installs of the authenticated wheel, gem and CPAN pair on every declared interpreter. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {isAbsolute} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
@@ -62,7 +62,7 @@ export function reinstallScriptingNullClients(cwd,root,row)
 		for(let i=0;i<count;i++)
 		{
 			const [cmd,...args]=[...wrapper,process.execPath,script,cwd,root,row.comparison,p,String(i)];
-			fresh[p].push(JSON.parse(execFileSync(cmd,args,{env,cwd,timeout: 600000,maxBuffer: 4<<20})));
+			fresh[p].push(JSON.parse(runCleanStockApplication(cmd,args,{env,cwd,timeout: 600000,maxBuffer: 4<<20})));
 			console.log(row.route+" "+p+" "+(i+1)+"/"+count+": ran installed and relocated HostNull caller");
 		}
 	}

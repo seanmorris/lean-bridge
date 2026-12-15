@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
+import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness} from "../scripts/lib/stock-harness-inventory.mjs";
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
 test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));
@@ -18,6 +19,29 @@ test("stdin requests and independent stdout/stderr capture survive the strict gu
 		const path=join(dir,"request");await writeFile(path,"streamed request\n");fd=await open(path);assert.equal(run(source,{stdio: [fd.fd,"pipe","pipe"]}),"streamed request\n");
 	}finally
 	{await fd?.close();await rm(dir,{recursive: true});}
+});
+test("the offline transport rejects a late container diagnostic even after valid JSON",async()=>{
+	const dir=await mkdtemp(join(tmpdir(),"lb-stock-transport-test-")),path=process.env.PATH;
+	try
+	{
+		// Exercise the real tar/descriptor handoff with a stand-in for the Docker CLI.
+		const docker=join(dir,"docker");
+		await writeFile(docker,`#!${process.execPath}
+const input=process.getBuiltinModule("node:fs").readFileSync(0);
+if(!input.length)process.exit(2);
+console.log(JSON.stringify({ok:true}));
+if(process.argv.at(-1)==="noisy")process.on("exit",()=>console.error("shutdown"));
+`,{mode: 0o700});
+		process.env.PATH=dir+":"+path;
+		const invoke=mode=>runOfflineLinuxConsumer("/worker.mjs",[mode],[docker],"sha256:"+"a".repeat(64),384);
+		assert.deepEqual(invoke("clean"),{ok: true});
+		assert.throws(()=>invoke("noisy"),/stock application emitted diagnostics/u);
+	}
+	finally
+	{
+		process.env.PATH=path;
+		await rm(dir,{recursive: true});
+	}
 });
 test("boundary discovery recognizes named aliases, namespaces, default imports and promisified executors without executing the source",()=>{
 	const source='import {execFileSync as call,execFile as execute} from "node:child_process";import * as cp from "child_process";import child from "node:child_process";import {promisify as makeAsync} from "node:util";const run=makeAsync(execute);function application(){call("client",[]);cp.spawnSync("other",[]);child.fork("worker");}await run("interpreter",[]);';const result=inspectStockHarnessSource("scripts/stock-fixture.mjs",source);assert.deepEqual(result.launches.map(v=>v.api),["execFileSync","spawnSync","fork","execFile"]);assert.deepEqual(result.launches.map(v=>v.owner),["application","application","application",null]);for(const site of result.launches)assert.match(site.sha256,/^[a-f0-9]{64}$/u);
@@ -63,6 +87,10 @@ test("pure replay workers preserve terminal diagnostics independently of their i
 		, "scripts/lib/repaired-ruby-corpus.mjs"
 		, "scripts/lib/successor-portable-checked-replay.mjs"
 		, "scripts/lib/repaired-portable-direct-fin.mjs"
+		, "scripts/lib/repaired-portable-nested-installs.mjs"
+		, "scripts/lib/repaired-portable-specialization-installs.mjs"
+		, "scripts/lib/repaired-scripting-null-installs.mjs"
+		, "scripts/replay-portable-ticket-installs.mjs"
 		, "scripts/reinstall-language-proof.mjs"
 		, "scripts/reinstall-iterator-applications.mjs"
 		, "scripts/lib/repaired-callback-sdk-install.mjs"

@@ -1,6 +1,6 @@
 /** Independently install the specialized component by name, then exercise its original and boundary callers. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {readFile} from "node:fs/promises";
 import {isAbsolute,join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -40,7 +40,7 @@ export async function reinstallPortableSpecializations(cwd,root,facts){
 	const script=fileURLToPath(new URL("../reinstall-portable-checked-host.mjs",import.meta.url));
 	for(const h of Object.keys(finLanguages)){
 		const [bin,...args]=[...(h==="rust"?[]:wrapper),process.execPath,script,cwd,root,"specializations",h];
-		const r=JSON.parse(execFileSync(bin,args,{env,cwd,maxBuffer:4<<20,timeout:300000}));runs[h]=h==="python"?r:[r];
+		const r=JSON.parse(runCleanStockApplication(bin,args,{env,cwd,maxBuffer: 4<<20,timeout: 300000}));runs[h]=h==="python"?r:[r];
 		console.error(facts.route+" "+h+": installed and relocated specialization callers");
 	}
 	const out={packages:receipt.packages,vendor,runs};checkPortableSpecializationInstalls(facts,out);return out;

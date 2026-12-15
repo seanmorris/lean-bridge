@@ -1,6 +1,7 @@
 /** @file Reinstall the exact Ticket wheel, gem and crate by name and run the original field and ownership clients. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {readFile,realpath,writeFile} from "node:fs/promises";
 import {isAbsolute,join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -58,7 +59,7 @@ await open("vendor",async vendor=>{
 			{
 				const [bin,...args]=[...host==="rust"?[]:wrap,process.execPath,script,cwd,handoff,join(vendor,route),host,tool];
 				const input=canonicalJson({packed,facts,programs: programs[host],fieldHash: fieldSources[host],floor});
-				results.push(JSON.parse(execFileSync(bin,args,{cwd,env,input,maxBuffer: 2<<20,timeout: 480000})));
+				results.push(JSON.parse(runCleanStockApplication(bin,args,{cwd,env,input,maxBuffer: 2<<20,timeout: 480000})));
 			}
 			hosts[host]=results;console.log(route+"/"+host+": original exchange, Ticket and field callers passed from both install locations");
 		}

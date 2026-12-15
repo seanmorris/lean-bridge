@@ -8,6 +8,7 @@ import {dirname,isAbsolute,join,relative,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {perlTariffClientPins} from "./candidate-perl-tariff.mjs";
 import {perlProofConfigs,perlProofModes} from "./candidate-perl-proof.mjs";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 const repo=fileURLToPath(new URL("../../",import.meta.url));
 const worker=join(repo,"scripts/reinstall-perl-tariff-host.mjs");
 // Both the verifier and product-side trace routines run in the consumer VM. Send their module
@@ -65,7 +66,7 @@ export function runOfflineLinuxConsumer(worker,args,files,image,scratchMiB)
 			const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
 			if(cpu!==undefined)assert.match(cpu,/^(?:0|[1-9]\d*)$/u);
 			const argv=["run","--rm","--pull=never","-i","--network=none","--security-opt=no-new-privileges","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],"--memory=1536m","--entrypoint","/bin/sh",image,"-ec",'tar --no-same-owner -xf - -C /; cd /tmp; exec setpriv --reuid=65534 --regid=65534 --clear-groups nice -n 15 node "$@"',"cpan-client",worker,...args];
-			return JSON.parse(execFileSync("docker",argv,{stdio:[fd,"pipe","pipe"],encoding:"utf8",timeout:480000,maxBuffer:2<<20}));
+			return JSON.parse(runCleanStockApplication("docker",argv,{stdio: [fd,"pipe","pipe"],timeout: 480000,maxBuffer: 2<<20}));
 		}
 		finally{closeSync(fd);}
 	}

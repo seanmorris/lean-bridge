@@ -20,10 +20,13 @@ The first pass found 100 entrypoints and 236 subprocess launch expressions acros
 
 | Boundary | Hardening | Required verification |
 | --- | --- | --- |
-| Python collections and Shop/Telemetry | Strict interpreter calls added | Both products/authors; both Python floors and supported typing backports; both placements |
+| Python collections | Strict interpreter calls and outer worker guard | Completed: 12 named installations across both products and authors; details below |
+| Shop/Telemetry | Strict interpreter calls and outer worker guard | Both products/authors; Python 3.11 and 3.12, Ruby 3.3, and affected native workers; both placements |
 | Perl worker pair | Strict public/probe interpreter calls added | Completed: both products/authors, all four ABIs, both XS delivery modes, both load orders and placements; full tranche below |
 | JS and emitted TypeScript | Strict application calls added; npm and TypeScript compiler commands keep their tool policy | Requalify every affected named-install family and both placements |
-| WIT SDKs | Strict public programs and runtime rejection probe added; actual guard included in isolated payloads | Both products/authors; every affected SDK suite, recursive/fault workload and three deployment states |
+| WIT SDKs | Strict public programs and runtime rejection probe added; actual guard included in isolated payloads | Completed: ten original/repaired records covering both authors, recursive/fault workloads and three deployment states |
+| Portable nested records, specializations, Ticket and HostNull | Outer worker guard added; Ticket retains its stdin request | Requalify the affected interpreters, Cargo clients and Perl modes |
+| Shared offline container transport | Require clean terminal stderr; packet worker checks its two installer progress events in memory | Real Docker clean and late-diagnostic controls passed. Check the affected applications separately from these controls. |
 | Isolated .NET runtime | Strict terminal container observation added | Every affected public/boundary runtime deployment, both products/authors and placements |
 | Isolated JVM runtime | Strict terminal container observation added | Every affected Java/Kotlin runtime deployment, both products/authors and placements |
 | Native PHP/Composer | Strict outer worker observation added; inner PHP already checks stderr after process exit | Every affected named-install family and both placements |
@@ -32,6 +35,19 @@ The first pass found 100 entrypoints and 236 subprocess launch expressions acros
 | Other process/probe/orchestrator boundaries | Pure scripting/native replay workers now use the terminal guard; the Python import-location probe checks stderr as well as its path output | Classify every discovered launch and opaque helper; replay all affected contracts before declaring the wider inventory complete |
 
 The new hardening addresses verifier gaps. It does not claim that an algorithm produced a shutdown error, that every discovered launch is unsafe, or that all new guarded replays have completed. Replays must retain full original/repaired receipts, unchanged public callers, actual package/provider identities, source/worker identities and relocation checks. Differences in downstream build-path-dependent binaries must be checked explicitly, not removed through broad normalization. Failed runs do not earn acceptance and previous receipts are not rewritten to manufacture new process facts.
+
+## Python collections: exact guarded replays
+
+The fresh [original](python-collections-control.json) and [repaired](python-collections.json) receipts match the linked files byte for byte. Their SHA-256 values are `ecf5a0cff939235652d44822335b023c2b6b0e29e5fc1c51e3ba81dd0aa21dd0` and `fc42e8cdaf72b16fb6a41c65f90dbb6fe8b68b028d2e734a62b1ee12e104f8f1`, respectively. No fields were dropped or rewritten. For each product and both authors, pip installed by name on Python 3.11.18 with each supported backport (4.6.0 and 4.16.0) and on Python 3.12.16 without a backport. The application and import probe ran before and after moving each of the 12 installations.
+
+The guard, interpreter worker, outer worker and both replay entrypoints were the versions at `958d71d395aa3db525821b8a05e1faa2162c1691`. The guard checks stderr at process exit; the unchanged receipt format records the successful outputs, not a separate diagnostic stream. To reproduce with the configured interpreters, typing wheels and clean repaired SDK checkout, write to new paths and compare the complete files:
+
+```sh
+node scripts/rehearse-collection-install.mjs python "$scratch/python-collections-control.json"
+node scripts/replay-successor-collection-fields.mjs --repair python 49003981595 150727085929 "$repaired" "$scratch/python-collections-repair.json"
+cmp "$scratch/python-collections-control.json" docs/evidence/package-repair-f3376a0/python-collections-control.json
+cmp "$scratch/python-collections-repair.json" docs/evidence/package-repair-f3376a0/python-collections.json
+```
 
 ## Completed WIT replay tranche
 

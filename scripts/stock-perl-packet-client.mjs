@@ -19,9 +19,12 @@ const files={},tools=[],root=await mkdtemp(join(tmpdir(),"stock-packet-"));
 try{
 	for(const p of receipt.packages)files[p.role]=await verifiedPerlDistribution(handoff,p,name);
 	for(const p of ["/usr/bin/cpanm","/usr/share/perl5/App/cpanminus/script.pm"])tools.push(sha256(await readFile(p))+"  "+p);
-	const run=signature?runStockPerlSignature:runPerlPacketClient;
-	const c=await run({profile:"perl",records:root,load,packages:receipt.packages,handoff,source,bounds,resolveComponent:resolveCpanComponent,configurations:[abi],log:console.error},
+	// Packet verification reports the two installer modes; signatures have no progress callback.
+	// Check those events at their source so the worker's terminal stderr remains diagnostic-only.
+	const run=signature?runStockPerlSignature:runPerlPacketClient,progress=[];
+	const c=await run({profile: "perl",records: root,load,packages: receipt.packages,handoff,source,bounds,resolveComponent: resolveCpanComponent,configurations: [abi],log: (...args)=>progress.push(args)},
 		suite,{[abi]:join(bins,abi,"bin/perl")},{client:{perl:source},bounds:{perl:bounds}});
+	assert.deepEqual(progress,signature?[]:["prebuilt-only","build-xs"].map(mode=>[suite+": "+abi+" "+mode]));
 	const resolutions=[];
 	for(const row of c.installs){
 		const dir=join(root,abi,row.mode),verified=await qualifyPerlTracePair({dir,configuration:abi,mode:row.mode,caller:sha256(source),packages:files});
