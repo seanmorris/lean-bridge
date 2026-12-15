@@ -298,6 +298,137 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
+      "currentSha256": "8dc31b2023ff512b002e284ea68ca7de9a763ad441cb494e44747e5e6900ad08",
+      "edits": [
+        {
+          "start": 3697,
+          "current": "      - name: Exercise application-owned record fields in five installed npm clients\n        shell: bash\n        timeout-minutes: 20\n        run: |\n          set -euo pipefail\n          source scripts/env.sh\n          source scripts/lean-runtime-config.sh\n          LEAN_BRIDGE_LEAN_PREFIX=\"$(lean --print-prefix)\"\n          export LEAN_BRIDGE_LEAN_PREFIX\n          export LEAN_BRIDGE_JS_EMSDK=\"$LEAN_WASM_EMSDK\"\n          export LEAN_BRIDGE_JS_TARGET_RUNTIME=\"$PWD/build/lean-runtime/$LEAN_WASM_RUNTIME_BUILD_ID\"\n          export LEAN_BRIDGE_RUNTIME_ROOT=\"$PWD/build/lean-link-spike/lazy\"\n          npm run test:javascript-host-records\n",
+          "previous": ""
+        },
+        {
+          "start": 13150,
+          "current": "            build/javascript-host-record/\n",
+          "previous": ""
+        }
+      ],
+      "path": ".github/workflows/owned-checked-record-npm-browser.yml",
+      "previousSha256": "d73718b066108e1dab04ccb274536594d3bcef9758ed2aa06dec2c4337bdbe71"
+    },
+    {
+      "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
+      "currentSha256": "f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9",
+      "edits": [
+        {
+          "start": 1586,
+          "current": "    \"src/backends/wit/application-records.mjs\",\n",
+          "previous": ""
+        },
+        {
+          "start": 10144,
+          "current": "    \"src/backends/jvm/owned-host-records.mjs\",\n",
+          "previous": ""
+        },
+        {
+          "start": 13424,
+          "current": "    \"src/backends/perl/owned-host-records.mjs\",\n",
+          "previous": ""
+        },
+        {
+          "start": 16457,
+          "current": "    \"src/backends/php/owned-host-records.mjs\",\n",
+          "previous": ""
+        },
+        {
+          "start": 27966,
+          "current": "    \"src/release/linux-sdk-layout.mjs\",\n",
+          "previous": ""
+        }
+      ],
+      "path": "nix/perl-engine-source-boundary.json",
+      "previousSha256": "306dd01c7ec0d8dc171c126dbebddf93ced968db7ccc282e1f464e9804adf9ba"
+    },
+    {
+      "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
+      "currentSha256": "ecaaf59904d97076d94302464a1e511d2ba432822eebe73a4f10896ac63f5e8e",
+      "edits": [
+        {
+          "start": 1759,
+          "current": "\tconst declaration=\"Jobs.submit\", base={schemaVersion: 1,modules: [\"Jobs\"],taskExports: [declaration]};\n\tconst once={declaration,parameter: \"visit\",invocation: \"once\"};\n\tconst valid={...base,taskCallbackPolicies: [once,{...once,parameter: \"report\",invocation: \"many\"}]};\n",
+          "previous": "\tconst declaration=\"Jobs.submit\", base={schemaVersion:1,modules:[\"Jobs\"],taskExports:[declaration]};\n\tconst once={declaration,parameter:\"visit\",invocation:\"once\"};\n\tconst valid={...base,taskCallbackPolicies:[once,{...once,parameter:\"report\",invocation:\"many\"}]};\n"
+        },
+        {
+          "start": 2147,
+          "current": "\tfor(const rows of [[],[once,once],[{...once,invocation: \"sometimes\"}],[{...once,parameter: \"\"}],[{...once,declaration: \"Jobs.other\"}]])\n\t\tassert.throws(()=>validateExportConfiguration({...base,taskCallbackPolicies: rows}),{code: \"invalid-export-configuration\"});\n",
+          "previous": "\tfor(const rows of [[],[once,once],[{...once,invocation:\"sometimes\"}],[{...once,parameter:\"\"}],[{...once,declaration:\"Jobs.other\"}]])\n\t\tassert.throws(()=>validateExportConfiguration({...base,taskCallbackPolicies:rows}),{code:\"invalid-export-configuration\"});\n"
+        },
+        {
+          "start": 3385,
+          "current": "\tfor(const iterators of [[], [{}], [{ open: direct.open, next: direct.next }], [{ ...direct, unchecked: true }]])\n{\n",
+          "previous": "\tfor(const iterators of [[], [{}], [{ open: direct.open, next: direct.next }], [{ ...direct, unchecked: true }]]) {\n"
+        },
+        {
+          "start": 3732,
+          "current": "}\n",
+          "previous": "\t}\n"
+        }
+      ],
+      "path": "tests/export-configuration.test.mjs",
+      "previousSha256": "9d07a6c531b8612a72dff4efc4696a0f2b56f5a39e39ec62a0025bc60e9c438c"
+    },
+    {
+      "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
+      "currentSha256": "3751618dc0fa9c41350bf63174260e8ec294621387a54c626fa603b9e8de3b8e",
+      "edits": [
+        {
+          "start": 28048,
+          "current": "/**\n * Replay the repaired job's actual upload layout, without synthesizing old setup logs.\n *\n * @param root - Extracted Zend ownership upload.\n * @param producer - Exact package revision that built both releases.\n * @param original - Original observations for comparison with the repaired run.\n * @param comparison - Expected contents of the repair comparison file.\n */\n",
+          "previous": "/** Replay the repaired job's actual upload layout, without synthesizing old setup logs. */\n"
+        }
+      ],
+      "path": "tests/helpers/owned-checked-record-hosted-output.mjs",
+      "previousSha256": "62e8103a2aa96e4f651dd7d87ec3aa5f6642d4ff6e1009dad69f6b7dfb8c7cfa"
+    },
+    {
+      "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
+      "currentSha256": "5fc114744e4e3cd64cc9ae2324644d32b5011f85178f94882ad7c667255288eb",
+      "edits": [
+        {
+          "start": 4189,
+          "current": "\t\t\t\trecordFault?.({host: \"Chromium\",fault,result});\n",
+          "previous": "\t\t\t\trecordFault?.({host:\"Chromium\",fault,result});\n"
+        }
+      ],
+      "path": "tests/helpers/php-wasm-io-installed-browser.mjs",
+      "previousSha256": "086e1a8ca18a9c1a8f6a834df80687198773294d8856a1a420903fe47ce89a5a"
+    },
+    {
+      "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
+      "currentSha256": "f9386f170dfd6ec95415e680e0865c460ca83e7db74a142816ac5dba05dc532b",
+      "edits": [
+        {
+          "start": 8696,
+          "current": "/**\n * Check that copied values survive session closure and match the expected WIT observations.\n *\n * @param run - Recorded installation and application results.\n * @param library - Independent catalog library for the installed component.\n * @param fixture - Optional fixture with its own observation checks.\n */\n",
+          "previous": "/** The corpus claims copy survival; direct scalar fixtures only claim their observed call results. */\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-wit-evidence.mjs",
+      "previousSha256": "5a9b57eb9f3508e60d9cd2c2c3f0c7d5783ea76de7142a296fc701244ed27381"
+    },
+    {
+      "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
+      "currentSha256": "978ba8f9c0086ebaccc2134ab5949efd895b20bceaf8cdb448c9ef605453e9a1",
+      "edits": [
+        {
+          "start": 42842,
+          "current": "  for(const template of [\n\t\"Build.pm\"\n\t, \"Platform.pm\"\n\t, \"Runtime.pm\"\n\t, \"Runtime.xs\"\n\t, \"runtime.h\"\n\t, \"host-domain.h\"\n\t, \"host-domain.inc\"\n\n    , \"host-frame.h\"\n    , \"host-scope.h\"\n    , \"host-wire.h\"\n    , \"sync-wire.h\"\n    , \"host-worker-xs.h\"\n    , \"host-worker-scope.pm\"\n    , \"worker-ledger.h\"\n    , \"worker-ledger.c\"]) assert.ok(paths.has(resolve(\"src/backends/perl\", template)));\n",
+          "previous": "  for(const template of [\"Build.pm\", \"Platform.pm\", \"Runtime.pm\", \"Runtime.xs\", \"runtime.h\", \"host-domain.h\", \"host-domain.inc\",\n    \"host-frame.h\", \"host-scope.h\", \"host-wire.h\", \"sync-wire.h\", \"host-worker-xs.h\",\n    \"host-worker-scope.pm\", \"worker-ledger.h\", \"worker-ledger.c\"]) assert.ok(paths.has(resolve(\"src/backends/perl\", template)));\n"
+        }
+      ],
+      "path": "tests/perl-contract.test.mjs",
+      "previousSha256": "bc985179640cd4c6eb7ae35fbe74cc304bc06c5f9b0d6e101672e582d8766813"
+    },
+    {
       "currentSha256": "9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690",
       "edits": [
         {

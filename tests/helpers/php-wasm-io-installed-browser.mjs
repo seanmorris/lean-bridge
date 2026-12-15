@@ -73,7 +73,7 @@ export const exerciseInstalledIOBrowser = async options => {
 					return runCallbackHost({ ...options, Host, probe: new URL("/snapshot.so",globalThis.location.href).href });
 				},options);
 				assert.equal(result,"callbacks:"+fault+":retired:0"); t.diagnostic("Chromium/"+result);
-				recordFault?.({host:"Chromium",fault,result});
+				recordFault?.({host: "Chromium",fault,result});
 			} finally
 			{ await page.close(); }
 		}

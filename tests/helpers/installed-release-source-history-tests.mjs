@@ -12,6 +12,20 @@ import { beforeInstalledReleaseSource, installedReleaseHistoryPath, replayHistor
 import { sha256 } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+test("installed release inputs recover each pinned version without replacing unrecognized input", async () => {
+	const baseline = "214b77b9dddbe93b8ccd764dfe6a75226a800a83";
+	const updates = history.updates.filter(row => row.baseline === baseline);
+	assert.equal(updates.length, 7);
+	for(const { path, currentSha256, previousSha256 } of updates)
+	{
+		const source = await readFile(path, "utf8");
+		assert.equal(sha256(source), currentSha256, path);
+		assert.equal(sha256(beforeInstalledReleaseSource(path, source, previousSha256)), previousSha256, path);
+		const forged = source + "\n";
+		assert.equal(beforeInstalledReleaseSource(path, forged, previousSha256), forged, path);
+	}
+});
+
 test("relocated Perl and PHP-Wasm replays recover only the authenticated installer and verifier", async () => {
 	const { updates } = JSON.parse(await readFile(replayHistoryPath, "utf8"));
 	assert.deepEqual(updates.map(update => update.path), [

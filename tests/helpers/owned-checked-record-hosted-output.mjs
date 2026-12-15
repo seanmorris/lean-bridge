@@ -584,7 +584,14 @@ const replayPhpWasm = async (lane, root, producer, original, extraMembers = []) 
 	};
 };
 
-/** Replay the repaired job's actual upload layout, without synthesizing old setup logs. */
+/**
+ * Replay the repaired job's actual upload layout, without synthesizing old setup logs.
+ *
+ * @param root - Extracted Zend ownership upload.
+ * @param producer - Exact package revision that built both releases.
+ * @param original - Original observations for comparison with the repaired run.
+ * @param comparison - Expected contents of the repair comparison file.
+ */
 export const replayRepairedZendOwnerHostedOutput = async (root, producer, original, comparison) => {
 	assert.equal(producer, "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9");
 	const lane = ownedCheckedRecordHostedLanes["php-wasm"];

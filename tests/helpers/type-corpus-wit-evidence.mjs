@@ -117,7 +117,13 @@ export const validateWitInstallation = (run, library, fixture = null) => {
 	assert.deepEqual(flags.slice(2), [sdkFixtureOption(files,flags[1].slice(2)), `-l${p}_wasmtime`, "-lwasmtime"]);
 };
 
-/** The corpus claims copy survival; direct scalar fixtures only claim their observed call results. */
+/**
+ * Check that copied values survive session closure and match the expected WIT observations.
+ *
+ * @param run - Recorded installation and application results.
+ * @param library - Independent catalog library for the installed component.
+ * @param fixture - Optional fixture with its own observation checks.
+ */
 export const validateWitEvidence = (run, library, fixture = null) => {
 	validateWitInstallation(run,library,fixture);
 	assert.equal(run.observation.copiesSurviveSessionClose, true);

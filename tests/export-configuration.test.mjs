@@ -30,13 +30,13 @@ const configure = (directory, value) => writeFile(join(directory, exportConfigur
 const copySite = { ownership: "copy", lifetime: null };
 
 test("a task callback policy names one parameter of a selected task", async () => {
-	const declaration="Jobs.submit", base={schemaVersion:1,modules:["Jobs"],taskExports:[declaration]};
-	const once={declaration,parameter:"visit",invocation:"once"};
-	const valid={...base,taskCallbackPolicies:[once,{...once,parameter:"report",invocation:"many"}]};
+	const declaration="Jobs.submit", base={schemaVersion: 1,modules: ["Jobs"],taskExports: [declaration]};
+	const once={declaration,parameter: "visit",invocation: "once"};
+	const valid={...base,taskCallbackPolicies: [once,{...once,parameter: "report",invocation: "many"}]};
 	assert.equal(validateExportConfiguration(valid),valid);
 	await assertJsonSchema("lean-export-configuration",valid);
-	for(const rows of [[],[once,once],[{...once,invocation:"sometimes"}],[{...once,parameter:""}],[{...once,declaration:"Jobs.other"}]])
-		assert.throws(()=>validateExportConfiguration({...base,taskCallbackPolicies:rows}),{code:"invalid-export-configuration"});
+	for(const rows of [[],[once,once],[{...once,invocation: "sometimes"}],[{...once,parameter: ""}],[{...once,declaration: "Jobs.other"}]])
+		assert.throws(()=>validateExportConfiguration({...base,taskCallbackPolicies: rows}),{code: "invalid-export-configuration"});
 });
 
 test("immediate and scheduled pulls require an unambiguous selected factory", async () => {
@@ -53,11 +53,12 @@ test("immediate and scheduled pulls require an unambiguous selected factory", as
 		, { ...base, iterators: [{ ...direct, close: direct.next }] }
 		, { ...base, exports: [scheduled.open], iterators: [direct] }
 	]) assert.throws(() => validateExportConfiguration(invalid), { code: "invalid-export-configuration" });
-	for(const iterators of [[], [{}], [{ open: direct.open, next: direct.next }], [{ ...direct, unchecked: true }]]) {
+	for(const iterators of [[], [{}], [{ open: direct.open, next: direct.next }], [{ ...direct, unchecked: true }]])
+{
 		const invalid = { ...base, iterators };
 		assert.throws(() => validateExportConfiguration(invalid), { code: "invalid-export-configuration" });
 		await assert.rejects(() => assertJsonSchema("lean-export-configuration", invalid));
-	}
+}
 });
 
 test("host imports require an exact file, explicit modules and compiler-backed export checking", async t => {
