@@ -158,7 +158,9 @@ To reproduce, use a new directory and the exact compatible consumer image and to
 
 The injected asset-recovery test registers only the particular WASM URL deliberately answered with 404. It permits Chromium's exact network diagnostic for that URL, not arbitrary text containing “404” and not an application error or warning at that URL. The exemption is validated and cleared before the normal reload. Other browser engines receive no blanket diagnostic exemption.
 
-Run `CHROMIUM_PATH=/absolute/browser node scripts/check-stock-browser-diagnostics.mjs /absolute/new/control-report.json` to exercise clean output, window warning, window error, uncaught exception, dedicated-worker warning, unregistered missing asset and explicitly injected missing asset in a real browser. These controls validate the observation policy; they do not qualify an installed package, replace full browser replays or add cases to the 6,698-case inventory.
+The Chromium launcher observes the default context from connection through shutdown. This covers clients that open several pages directly, including PHP-Wasm Ticket, Gauge and Envelope. A clean final page cannot clear a worker warning from a previous page. The launcher checks diagnostics after closing Chromium and removing the disposable profile.
+
+Run `CHROMIUM_PATH=/absolute/browser node scripts/check-stock-browser-diagnostics.mjs /absolute/new/control-report.json` to exercise nine controls in a real browser. Seven use independent contexts: clean output, window warning, window error, uncaught exception, dedicated-worker warning, unregistered missing asset and explicitly injected missing asset. Two check the default context: a warning followed by a clean page must fail at shutdown, and a new clean session must pass. These controls validate the observation policy; they do not qualify an installed package, replace full browser replays or add cases to the 6,698-case inventory.
 
 ## Installed Perl packets
 

@@ -40,8 +40,29 @@ try
 		if(expected)diagnostics.assertClean();else assert.throws(()=>diagnostics.assertClean(),/unexpected console or execution diagnostics/u);
 		results.push({control: name,injected,correctLookingOutput: 42,accepted: expected});
 	}
-	const bytes=canonicalJson({scope: "browser-diagnostic-guard-controls-not-installed-coverage",browser: session.browser.version(),sources: {...Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,sha256(v)])),worker: sha256(worker)},guard: sha256(await readFile(new URL("../tests/helpers/installed-browser-diagnostics.mjs",import.meta.url))),results});
-	await writeFile(resolve(destination),bytes,{flag: "wx"});console.log("Seven real Chromium diagnostic controls passed "+sha256(bytes));
+	// Exercise direct launch callers, which share the default context across pages.
+	const version=session.browser.version(),context=session.browser.contexts()[0];
+	for(const name of ["worker","clean"])
+	{
+		const page=await context.newPage();
+		await page.goto(origin+"/"+name);await page.waitForFunction(()=>globalThis.ready===42);
+		await page.close();
+	}
+	const noisy=session;session=null;
+	await assert.rejects(noisy.close(),error=>{
+		assert.match(error.message,/unexpected console or execution diagnostics/u);
+		assert.deepEqual(error.actual.map(d=>[d.kind,d.text]),[["warning","dedicated worker warning"]]);
+		return true;
+	});
+	results.push({control: "default-context-worker-before-clean-page",injected: false,correctLookingOutput: 42,accepted: false});
+	session=await launchInstalledChromium(root,process.env.CHROMIUM_PATH);
+	const clean=await session.browser.contexts()[0].newPage();
+	await clean.goto(origin+"/clean");await clean.waitForFunction(()=>globalThis.ready===42);await clean.close();
+	await session.close();session=null;
+	results.push({control: "default-context-clean",injected: false,correctLookingOutput: 42,accepted: true});
+	const sourceHash=async file=>sha256(await readFile(new URL("../tests/helpers/"+file+".mjs",import.meta.url)));
+	const bytes=canonicalJson({scope: "browser-diagnostic-guard-controls-not-installed-coverage",browser: version,sources: {...Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,sha256(v)])),worker: sha256(worker)},guard: await sourceHash("installed-browser-diagnostics"),launcher: await sourceHash("javascript-wasm-installed-browser"),results});
+	await writeFile(resolve(destination),bytes,{flag: "wx"});console.log("Nine real Chromium diagnostic controls passed "+sha256(bytes));
 }
 finally
 {await session?.close();server.closeAllConnections();await new Promise(done=>server.close(done));await rm(root,{recursive: true});}

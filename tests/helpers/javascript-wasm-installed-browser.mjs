@@ -68,7 +68,7 @@ export const launchInstalledChromium = async (root, executable) => {
 			, "about:blank"],
 		{stdio: ["ignore", "ignore", "pipe"], env: shortTemp ? {...process.env, TMPDIR: shortTemp} : process.env});
 	const exited = once(proc, "exit").catch(() => {});
-	let browser;
+	let browser, checkedDiagnostics;
 	const close = async () => {
 		await browser?.close().catch(() => {});
 		if(proc.exitCode === null && proc.signalCode === null) proc.kill("SIGTERM");
@@ -78,6 +78,7 @@ export const launchInstalledChromium = async (root, executable) => {
 		const cleanup = {recursive: true, force: true, maxRetries: 6, retryDelay: 100};
 		if(shortTemp) await rm(shortTemp, cleanup);
 		await rm(userData, cleanup);
+		checkedDiagnostics?.assertClean();
 	};
 	try
 	{
@@ -97,6 +98,9 @@ export const launchInstalledChromium = async (root, executable) => {
 			});
 		});
 		browser = await chromium.connectOverCDP(endpoint);
+		// Direct users (including PHP-Wasm) can open several pages on this context.
+		// Observe them all until the session closes, including worker diagnostics.
+		checkedDiagnostics = observeInstalledBrowserDiagnostics(browser.contexts()[0]);
 		return {browser,close};
 	} catch(error)
 	{
@@ -117,7 +121,7 @@ export const runInstalledChromium = async options => {
 		})
 		: await serve(consumer, names, isolated);
 	const address = site.url ?? site.origin, origin = new URL(address).origin;
-	let session, checkedDiagnostics;
+	let session;
 	const close = async () => {
 		try
 		{ await session?.close(); } finally
@@ -126,7 +130,6 @@ export const runInstalledChromium = async options => {
 	const execute = async () => {
 		session = await launchInstalledChromium(root);
 		const {browser} = session;
-		checkedDiagnostics = observeInstalledBrowserDiagnostics(browser.contexts()[0]);
 		const page = await browser.contexts()[0].newPage();
 		const diagnostics=[];
 		page.on("console",message => {
@@ -173,6 +176,5 @@ export const runInstalledChromium = async options => {
 		throw consumerError;
 	}
 	await close();
-	checkedDiagnostics.assertClean();
 	return value;
 };
