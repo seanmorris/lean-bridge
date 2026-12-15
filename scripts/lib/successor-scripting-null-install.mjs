@@ -17,6 +17,14 @@ export function namedNullWheelReport(report,archive,digest)
 {
 	return namedReleaseWheelReport(name,report,archive,digest);
 }
+/**
+ * Check the pip installation report against the named release wheel.
+ *
+ * @param component - Published component package.
+ * @param report - Recorded installation results.
+ * @param archive - Local wheel archive path.
+ * @param digest - Expected digest of the wheel.
+ */
 export function namedReleaseWheelReport(component,report,archive,digest)
 {
 	assert.match(component,/^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
@@ -39,6 +47,12 @@ export async function installNamedNullWheel(input)
 {
 	return installNamedReleaseWheel(name,input);
 }
+/**
+ * Install a named component wheel from the local feed.
+ *
+ * @param component - Published component package.
+ * @param input - Wheel path, digest, consumer root and pip runner.
+ */
 export async function installNamedReleaseWheel(component,input)
 {
 	const {archive,archiveSha256,root,runPip}=input,feed=dirname(archive),report=join(root,"pip-install.json");

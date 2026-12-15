@@ -48,6 +48,12 @@ export function corpusPhpPackages(slug,entries)
 {
 	assert.ok(Object.hasOwn(names,slug));return copiedPhpPackages("lean-bridge-"+names[slug]+"-wasm",entries);
 }
+/**
+ * Check both copied PHP package entries against the expected component.
+ *
+ * @param expectedName - Required package name.
+ * @param entries - Package entries supplied by the installer.
+ */
 export function copiedPhpPackages(expectedName,entries)
 {
 	assert.equal(entries.length,2);
@@ -74,6 +80,7 @@ export function copiedPhpPackages(expectedName,entries)
  * @param engine - Integrity-checked upstream npm interpreter.
  * @param git - Read a pinned candidate Git blob by path.
  * @param helper - Import the selected candidate fixture helper.
+ * @param handoff - Directory containing the verified release archives.
  */
 export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper,handoff=join(dir,"handoff"))
 {
@@ -89,9 +96,10 @@ export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper,handoff
 	const pkgs=nullable?copiedPhpPackages("host-null-demo-wasm",entries):corpusPhpPackages(slug,entries),app=pkgs[0].name,route=row.path;
 	const alias={aliases: "Alias",variants: "Variant",collections: "Collection",compounds: "Compound"}[slug],e=row.phpWasm??row;
 	let sources;
-	if(nullable){
-		const {phpHostNullWasmConsumer:caller,phpHostNullWasmRequest:request}=await helper("php-host-null-fixture");
-		sources={"weak.php":caller("weak",route),"strict.php":caller("strict",route),"request-embedded.json":request("embedded",route)};
+	if(nullable)
+	{
+		const {phpHostNullWasmConsumer: caller,phpHostNullWasmRequest: request}=await helper("php-host-null-fixture");
+		sources={"weak.php": caller("weak",route),"strict.php": caller("strict",route),"request-embedded.json": request("embedded",route)};
 	}else sources=await embeddedPhpInputs(slug,route,git,helper);
 	const files={...sources};
 	if(alias||nullable)
