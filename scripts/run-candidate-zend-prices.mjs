@@ -33,14 +33,16 @@ const {buildOwnedPhpWasmObserver}=await load("tests/helpers/owned-php-wasm-obser
 const routes=["ordinary","reviewed"],env=process.env,hash=o=>sha256(canonicalJson(o)),json=async p=>JSON.parse(await readFile(p)),digest=async p=>sha256(await readFile(p));
 const lean="a5b7145185c50be1f7984d06b262556e5ef1ec94d67b8c9bab9dbb301b074415",options={hostFunctions: true};
 const reference=repair?await zendPriceControl():null;
-if(repair){assert.deepEqual(sources,reference.groups.original.sources);assert.equal(programHash,reference.groups.fields.programHash);}
+if(repair)
+{assert.deepEqual(sources,reference.groups.original.sources);assert.equal(programHash,reference.groups.fields.programHash);}
 const scratch=await mkdtemp(join(tmpdir(),"zend-prices-")),authorConfigs={};
 try
 {
 	for(const route of routes)
 	{
 		const project=join(scratch,route+"-source");await prepareStagedQuoteProject(project,route,"php-wasm",options);assert.equal(await digest(join(project,"Owned.lean")),lean);
-		if(repair){
+		if(repair)
+		{
 			const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),row=reference.groups.original.records.first.rows[route];
 			assert.equal((await inspectLeanProject(project)).sourceTreeSha256,row.tree);assert.equal(route==="reviewed"?await digest(join(project,"api.binding-ir.json")):null,row.identity.reviewedSourceSha256);
 			authorConfigs[route]=await digest(join(project,"lean-bridge.exports.json"));
@@ -61,7 +63,8 @@ try
 			{
 				const here=join(keep,pass),output=join(out,pass),instances=join(scratch,pass);await mkdir(here);await mkdir(output);await mkdir(instances);
 				const e={...env,TMPDIR: instances,LEAN_BRIDGE_ZEND_TARIFF_APPLICATION: "1",LEAN_BRIDGE_ZEND_TARIFF_KEEP: here,LEAN_BRIDGE_ZEND_TARIFF_OUTPUT: output};
-				const pre=[];if(repair){e.LEAN_BRIDGE_PRICE_COMPILATIONS=join(output,"captures");await mkdir(e.LEAN_BRIDGE_PRICE_COMPILATIONS);pre.push("--import",fileURLToPath(new URL("./observe-zend-price-build.mjs",import.meta.url)));}
+				const pre=[];if(repair)
+				{e.LEAN_BRIDGE_PRICE_COMPILATIONS=join(output,"captures");await mkdir(e.LEAN_BRIDGE_PRICE_COMPILATIONS);pre.push("--import",fileURLToPath(new URL("./observe-zend-price-build.mjs",import.meta.url)));}
 				const proc=spawnSync(process.execPath,[...pre,"--test","--test-concurrency=1",test],{cwd,env: e,encoding: "utf8",maxBuffer: 8<<20,timeout: 3000000});
 				process.stdout.write(proc.stdout??"");process.stderr.write(proc.stderr??"");assert.ifError(proc.error);assert.equal(proc.signal,null);assert.equal(proc.status,0);checkCorpusTap(proc.stdout,title);
 				await writeFile(join(output,"run.tap"),proc.stdout,{flag: "wx"});const roots=await readdir(here);assert.equal(roots.length,1);const rows={};
@@ -81,7 +84,8 @@ try
 				assert.notEqual(rows.ordinary.receipt,rows.reviewed.receipt);assert.notEqual(rows.ordinary.tree,rows.reviewed.tree);
 				if(pass==="second")assert.deepEqual(rows,records.first.rows);
 				records[pass]={rows,tap: sha256(proc.stdout)};clean();
-				if(repair){const builds=await Promise.all(routes.map(r=>json(join(e.LEAN_BRIDGE_PRICE_COMPILATIONS,r+".json"))));assert.deepEqual(builds.map(b=>b.config),routes.map(r=>authorConfigs[r]));captures.push({pass,builds});console.log(pass+" observed Zend price compiler calls "+hash(builds));}
+				if(repair)
+				{const builds=await Promise.all(routes.map(r=>json(join(e.LEAN_BRIDGE_PRICE_COMPILATIONS,r+".json"))));assert.deepEqual(builds.map(b=>b.config),routes.map(r=>authorConfigs[r]));captures.push({pass,builds});console.log(pass+" observed Zend price compiler calls "+hash(builds));}
 			}
 		}
 		else

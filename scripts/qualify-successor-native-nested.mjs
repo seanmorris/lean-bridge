@@ -95,13 +95,21 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			assert.equal(tree,pins[route]);if(repair)assert.equal(tree,control.trees[route]);
 			if(preflight)continue;
 			roots[pass][route]=sha256(work);console.log(label,pass,route,"started",roots[pass][route]);
-			await mkdir(dir,{recursive: true});const options={projectRoot,outputRoot,targets:nestedHosts,environment,cache:{policy:"off",directory:null}};
+			await mkdir(dir,{recursive: true});const options={projectRoot,outputRoot,targets: nestedHosts,environment,cache: {policy: "off",directory: null}};
 			const result=await buildCanonicalProject(options);
 			if(repair)
 			{
 				assert.deepEqual([result.project,result.output,result.targets],[projectRoot,outputRoot,nestedHosts]);
-				build={pass,route:path,author:sha256(await realpath(result.project)),output:sha256(await realpath(result.output)),tree,
-					cache:options.cache,targets:result.targets,binding:result.bindingIrSha256,runtime:result.nativeRuntimeIdentity};
+				build={
+					pass
+					, route: path
+					, author: sha256(await realpath(result.project))
+					, output: sha256(await realpath(result.output))
+					, tree
+					, cache: options.cache
+					, targets: result.targets
+					, binding: result.bindingIrSha256
+					, runtime: result.nativeRuntimeIdentity};
 			}
 			assert.equal((await inspectLeanProject(projectRoot)).sourceTreeSha256,tree);
 			await retainPackageSetEvidence(outputRoot,join(dir,"handoff"));await copyFile(join(outputRoot,"native/component/model.json"),join(dir,"model.json"));
@@ -128,7 +136,7 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		}
 		if(repair)
 		{
-			const capture={...build,receipt:checked[0].row.receipt,archives:checked.map(v=>v.row.archive.sha256)};
+			const capture={...build,receipt: checked[0].row.receipt,archives: checked.map(v=>v.row.archive.sha256)};
 			captures.push(capture);console.log("SDK build capture",suite,pass,route,hash(capture));
 		}
 		console.log(label,pass,route,"verified",hash(checked));clean();
@@ -140,6 +148,6 @@ else
 {
 	assert.equal(new Set(Object.values(roots).flatMap(Object.values)).size,4);assert.deepEqual(rows.first,rows.second);
 	await positions(rows.first);
-	const b=canonicalJson({product,verifier,trees,roots,rows: rows.first,trials,...repair?{captures,rootHash:nativeSiteBuilds(captures,rows.first,control)}:{}});
+	const b=canonicalJson({product,verifier,trees,roots,rows: rows.first,trials,...repair?{captures,rootHash: nativeSiteBuilds(captures,rows.first,control)}:{}});
 	await writeFile(join(out,"comparison.json"),b,{flag: "wx"});console.log(label+" paired",sha256(b));
 }

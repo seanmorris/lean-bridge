@@ -48,7 +48,8 @@ for(const pass of ["first","second"])
 	const gemEnv=["GEM_HOME","GEM_PATH","GEMRC","RUBYOPT","RUBYLIB","BUNDLE_GEMFILE","BUNDLE_PATH","RUBYGEMS_GEMDEPS"];
 	const workerEnv=["LEAN_BRIDGE_RUBY_POSITIONS_OUTPUT","LEAN_BRIDGE_RUBY_HOST_TASK_REPLAY","LEAN_BRIDGE_RUBY_HOST_TASK_OUTPUT"];
 	for(const v of [...gemEnv,...workerEnv]) delete env[v];
-	const capture=join(scratch,"cli-observations");if(repair){await mkdir(capture);env.LEAN_BRIDGE_CACHE="off";env.LEAN_BRIDGE_RUBY_WORKER_CAPTURES=capture;}
+	const capture=join(scratch,"cli-observations");if(repair)
+	{await mkdir(capture);env.LEAN_BRIDGE_CACHE="off";env.LEAN_BRIDGE_RUBY_WORKER_CAPTURES=capture;}
 	const run=(file,vars)=>{
 		try
 		{

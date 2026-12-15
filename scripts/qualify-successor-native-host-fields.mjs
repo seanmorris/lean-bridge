@@ -44,15 +44,29 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			{delete cfg.exports;await save(join(project,"records.binding-ir.json"),review);}
 			else cfg.exports=["Gauge.createPair","Gauge.flip","Gauge.sumRead","Gauge.choose","Gauge.duplicateSample"];
 			await writeFile(cfgFile,canonicalJson(cfg));assert.equal((await inspectLeanProject(project)).sourceTreeSha256,expected[route]);
-			if(repair){assert.equal(hash(cfg),gaugeConfigHashes[h][route]);if(route==="reviewed")assert.equal(hash(review),expected.review);}
+			if(repair)
+			{assert.equal(hash(cfg),gaugeConfigHashes[h][route]);if(route==="reviewed")assert.equal(hash(review),expected.review);}
 			if(preflight)continue;
 			console.log("Gauge SDK",pass,h,route,"started",root);
 			const options={projectRoot: project,outputRoot: release,targets: [h],environment: nativeFixtureEnvironment([h]),cache: {policy: "off",directory: null}};
 			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
-			if(repair){
+			if(repair)
+			{
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(project),await realpath(release),[h]]);assert.equal(built.packages.length,1);
-				captured={product,pass,host:h,route,root,author:sha256(built.project),output:sha256(built.output),targets:built.targets,cache:options.cache,config:hash(cfg),
-					review:route==="reviewed"?hash(review):null,tree:expected[route],binding:built.bindingIrSha256,...await captureNativeHostReceipt(built,h)};
+				captured={
+					product
+					, pass
+					, host: h
+					, route
+					, root
+					, author: sha256(built.project)
+					, output: sha256(built.output)
+					, targets: built.targets
+					, cache: options.cache
+					, config: hash(cfg)
+					, review: route==="reviewed"?hash(review):null
+					, tree: expected[route]
+					, binding: built.bindingIrSha256,...await captureNativeHostReceipt(built,h)};
 			}
 			await mkdir(folder,{recursive: true});await retainPackageSetEvidence(release,join(folder,"handoff"));
 			for(const f of ["binding-ir.json","host-export-evidence.json"])await copyFile(join(release,f),join(folder,f));
@@ -63,7 +77,8 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		const {row,archivePath,selected}=await inspectGauge(folder,h,route);
 		const trial=await callbackSdkMove(row,await readFile(archivePath),caller,{project: gaugeCmake(h),traceInitializers: true,expectedNeeded: [row.library],normalize: stdout=>{assert.equal(stdout,expected.output);return stdout;}});
 		checkGaugeTrial(trial,row,selected);const entry={root,row,selected,trial};await save(join(folder,"trial.json"),{root,trial});passes[pass].push(entry);
-		if(repair){checkGaugeRebuild(history,pass,entry,captured,roots);builds.push(captured);}
+		if(repair)
+		{checkGaugeRebuild(history,pass,entry,captured,roots);builds.push(captured);}
 		if(pass==="second")
 		{assert.deepEqual(row,passes.first[passes.second.length-1].row);await rm(archivePath);}
 		console.log("Gauge SDK",pass,h,route,"verified",hash(entry));clean();

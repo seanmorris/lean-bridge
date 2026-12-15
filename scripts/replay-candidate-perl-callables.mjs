@@ -74,7 +74,7 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 			const bytes=await read(path,"model.json"),model=JSON.parse(bytes),ir=model.bindingIr,positions=(structured?perlStructuredPositions:record ? perlRecordFields : perlPrimitivePositions)(ir,source);
 			if(repair&&!multi)
 			{
-				const witness={binding:hashBindingIr(ir),caller:directIdentitySource("perl",source),contract:directIdentityContract(ir)};
+				const witness={binding: hashBindingIr(ir),caller: directIdentitySource("perl",source),contract: directIdentityContract(ir)};
 				if(pass==="first")contracts[route]=witness;else assert.deepEqual(witness,contracts[route]);
 			}
 			for(const ref of refs) for(const k of ["profile","packages",structured?"consumerSourceHashes":"consumerSha256","bindingIrSha256","receiptSha256","modelSha256","sourceTreeSha256"]) assert.deepEqual(ref[k],r[k],k);

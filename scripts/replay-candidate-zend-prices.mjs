@@ -45,7 +45,8 @@ const clients=["php-wasm-sync-io-probe/installed-node.mjs","structured-types/tar
 for(const file of [...[...clients,"structured-types/pass-application-quote.lean","onboarding/leased-closure-fields/Owned.lean"].map(p=>"tests/fixtures/"+p),...["php-wasm-tariff-installed","staged-quote-project","php-wasm-graph-packages","php-wasm-io-installed-browser","owned-php-wasm-observer","brick-math","php-wasm-load-matrix"].map(p=>"tests/helpers/"+p+".mjs")])
 	sources[file]=sha256(git("show",candidate+":"+file));
 for(const n of clients) observedSources[n]=sources["tests/fixtures/"+n];
-if(repair){assert.deepEqual(sources,old.groups.original.sources);assert.equal(programHash,old.groups.fields.programHash);}
+if(repair)
+{assert.deepEqual(sources,old.groups.original.sources);assert.equal(programHash,old.groups.fields.programHash);}
 const referenceBytes=await readFile(new URL("../docs/evidence/candidate-226b7fe8/managed-fields.json",import.meta.url));assert.equal(sha256(referenceBytes),referenceDigest);const reference=JSON.parse(referenceBytes);
 if(destination==="--preflight")
 {console.log("Verified two independent Zend author trees: "+Object.values(authors).map(x=>x.tree).join(", "));process.exit(0);}
@@ -64,7 +65,7 @@ for(const stage of ["original","fields"])
 	{assert.ok(job.steps.some(s=>s.name===uploadStep && s.conclusion!=="success"));continue;}
 	assert.equal(matches.length,1);const a=api("artifacts/"+matches[0].id),setup=["Check out verifier","Check out the immutable candidate","Check out the exact Lean runtime sources","Install the pinned PHP-Wasm SDK and both downstream hosts","Build the pinned shared wasm32 runtime",steps.original[0]];
 	if(stage==="fields")setup.push(steps.original[1],steps.fields[0]);
-	const lane={host: "php-wasm",only:suite,tag:repair?prefix+tag:tag,verifier,run:runId,job:jobId,workflow:prefix+"zend-prices.yml",title:"Installed PHP-Wasm prices in Node and Chromium",setup,execution:end,uploadStep,maxMiB:stage==="original"?32:2,artifactPrefix:prefix,artifactProduct:candidate,requireSuccess:repair};
+	const lane={host: "php-wasm",only: suite,tag: repair?prefix+tag:tag,verifier,run: runId,job: jobId,workflow: prefix+"zend-prices.yml",title: "Installed PHP-Wasm prices in Node and Chromium",setup,execution: end,uploadStep,maxMiB: stage==="original"?32:2,artifactPrefix: prefix,artifactProduct: candidate,requireSuccess: repair};
 	checkInstalledSuiteOrigin(lane,suite,run,job,a);checkUploadEvent(events,a);assert.ok(setup.every(s=>job.steps.find(x=>x.name===s).number<job.steps.find(x=>x.name===uploadStep).number));
 	groups[stage]=await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 		const c=await read(join(root,"comparison.json")),files=["comparison.json"];assert.deepEqual([c.candidate,c.verifier,c.schemaVersion,c.stage,c.programHash,c.sources],[candidate,verifier,1,stage,programHash,sources]);
@@ -72,13 +73,16 @@ for(const stage of ["original","fields"])
 		if(stage==="original")
 		{
 			hostTools=c.tools;assert.deepEqual(Object.keys(c.records).sort(),["first","second"]);
-			if(repair){
+			if(repair)
+{
 				checkZendPriceBuilds(c.captures,c.records,old);
-				for(const {pass,builds} of c.captures){
+				for(const {pass,builds} of c.captures)
+{
 					once(pass+" observed Zend price compiler calls "+hash(builds));
-					for(const b of builds){const path=pass+"/captures/"+b.route+".json";assert.deepEqual(await read(join(root,path)),b);files.push(path);assert.equal(b.config,authors[b.route].config);}
-				}
-			}
+					for(const b of builds)
+{const path=pass+"/captures/"+b.route+".json";assert.deepEqual(await read(join(root,path)),b);files.push(path);assert.equal(b.config,authors[b.route].config);}
+}
+}
 			for(const [pass,rec] of Object.entries(c.records))
 			{
 				const tap=await readFile(join(root,pass,"run.tap"),"utf8");checkCorpusTap(tap,"both installed PHP-Wasm packages round-trip callable fields and directly return a leased callable");

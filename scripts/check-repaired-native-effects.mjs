@@ -1,4 +1,4 @@
-/** Authenticate one effect producer and reinstall the exact four original packages in clean stock consumers. */
+/** @file Authenticate one effect producer and reinstall the exact four original packages in clean stock consumers. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {writeFile} from "node:fs/promises";
@@ -19,15 +19,16 @@ const cwd=fileURLToPath(new URL("..",import.meta.url)),read=p=>execFileSync("git
 const {a,log,events}=singleSuccessorUpload(lane);
 const result=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,async root=>{
 	const observed=await replayEffectUpload(selection,root,events,read,(captures,rows)=>nativeEffectBuilds(suite,captures,rows,old)),installs=[];
-	for(const row of observed.rows){
-		const {caller,project}=spec.client(row.profile,read),effectClient={suite,project,stdout:spec.output[row.profile]};
+	for(const row of observed.rows)
+{
+		const {caller,project}=spec.client(row.profile,read),effectClient={suite,project,stdout: spec.output[row.profile]};
 		const route=row.path==="ordinary-source"?"ordinary":"reviewed",archive=join(root,"first",route,row.profile,"handoff",row.archive.path);
 		installs.push(await replayNativeCallbackInstall(suite,{...row,effectClient},archive,caller,row.selected));
 		console.log("Installed and relocated",suite,row.profile,route);
-	}
+}
 	return {...observed,installs};
 });
-const hosted={run:lane.run,job:lane.job,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest,log:sha256(log)};
-const record={...result,suite,scope,hosted,image:nativeEffectImage};
+const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
+const record={...result,suite,scope,hosted,image: nativeEffectImage};
 assert.equal((await repairedEffectPositions(suite,record,new Set())).length,12);
-await writeFile(resolve(out),canonicalJson(record),{flag:"wx"});console.log("Verified twelve repaired "+suite+" effect positions");
+await writeFile(resolve(out),canonicalJson(record),{flag: "wx"});console.log("Verified twelve repaired "+suite+" effect positions");

@@ -1,4 +1,4 @@
-/** Construct the durable receipt only after original hosted builds and separate stock applications agree. */
+/** @file Construct the durable receipt only after original hosted builds and separate stock applications agree. */
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -10,4 +10,4 @@ const raw=async path=>{const b=await readFile(path),obj=JSON.parse(b);assert.equ
 const control=await readFile(new URL("../docs/evidence/package-repair-f3376a0/native-"+(fin?"dependent":stockSignatureControls[family].stem)+"-signature-control.json",import.meta.url));
 const producer=await raw(join(stage,"producer.json")),apps=await raw(application);
 const positions=fin?await repairedDependentSdkCases(control,producer,apps,new Set()):await repairedStockSignatureCases(family,control,producer,apps,new Set());
-const out=canonicalJson({producer,applications:apps,positions});await writeFile(dest,out,{flag:"wx"});console.log(family,positions.length,"installed cases",sha256(out));
+const out=canonicalJson({producer,applications: apps,positions});await writeFile(dest,out,{flag: "wx"});console.log(family,positions.length,"installed cases",sha256(out));

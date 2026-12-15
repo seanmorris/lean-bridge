@@ -1,4 +1,4 @@
-/** Recover original Maven and NuGet packages by their established accepted receipts, not a rebuild. */
+/** @file Recover original Maven and NuGet packages by their established accepted receipts, not a rebuild. */
 import assert from "node:assert/strict";
 import {cp,mkdir,mkdtemp,rename,rm,writeFile} from "node:fs/promises";
 import {dirname,join,resolve} from "node:path";
@@ -18,8 +18,10 @@ assert.deepEqual([j.run_id,j.run_attempt,j.head_sha,j.status,j.conclusion,attemp
 const log=corpusApi("jobs/"+job+"/logs");assert.equal(sha256(log),r.log);
 const events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 const dest=resolve(destination),work=await mkdtemp(join(dirname(dest),".managed-signature-control-")),rows=[];
-try{
-	for(const [route,g] of Object.entries(groups)){
+try
+{
+	for(const [route,g] of Object.entries(groups))
+	{
 		assert.deepEqual([g.candidate,g.verifier,g.route,g.trials.length],[corpusCandidate,verifier,route,2]);
 		const record=direct?r.routes[route]:r.records[route],trials=direct?record.originals:[record.first.trial,record.second.trial];
 		assert.deepEqual(trials.map(t=>sha256(canonicalJson(t))),g.trials.map(t=>t.original));assert.deepEqual(trials[0].release,trials[1].release);
@@ -31,14 +33,15 @@ try{
 		await withBoundedCandidateArchive(a,null,240,async root=>{
 			const handoff=direct?join(root,"handoff"):root;
 			const verify=async path=>{
-				const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(path,"package-set-receipt.json")});
+				const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(path,"package-set-receipt.json")});
 				assert.deepEqual([result.receiptSha256,receipt.source.treeSha256],[release.receipt,release.tree??release.sourceTree]);
 				assert.deepEqual(Object.fromEntries(receipt.packages.map(p=>[p.target,p.artifacts])),release.archives);
 			};await verify(handoff);
-			const path=join(work,route);await mkdir(path);await cp(handoff,join(path,"handoff"),{recursive:true,errorOnExist:true,force:false});await verify(join(path,"handoff"));
+			const path=join(work,route);await mkdir(path);await cp(handoff,join(path,"handoff"),{recursive: true,errorOnExist: true,force: false});await verify(join(path,"handoff"));
 		});
-		rows.push({route,id,release,group:sha256(canonicalJson(g))});console.log("Authenticated historic",suite,route,id);
+		rows.push({route,id,release,group: sha256(canonicalJson(g))});console.log("Authenticated historic",suite,route,id);
 	}
-	assert.equal(rows.length,2);const bytes=canonicalJson({scope:"archived-managed-signature-control",suite,product:corpusCandidate,certificate:pins[suite],run,job,attempt,log:r.log,rows});
-	await writeFile(join(work,"control.json"),bytes,{flag:"wx"});await mkdir(dest);await rename(work,dest);
-}finally{await rm(work,{recursive:true,force:true});}
+	assert.equal(rows.length,2);const bytes=canonicalJson({scope: "archived-managed-signature-control",suite,product: corpusCandidate,certificate: pins[suite],run,job,attempt,log: r.log,rows});
+	await writeFile(join(work,"control.json"),bytes,{flag: "wx"});await mkdir(dest);await rename(work,dest);
+}finally
+{await rm(work,{recursive: true,force: true});}

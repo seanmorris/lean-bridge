@@ -19,7 +19,7 @@ import {signatureClaims} from "./lib/successor-npm-signature-claims.mjs";
 const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
 const [suite,runId,jobId,checkout,output,zip,...extra]=args;
 assert.ok(output&&!extra.length);
-const lane=signatureLane(suite,Number(runId),Number(jobId),repair),{artifactProduct:candidate,verifier}=lane,cwd=await realpath(checkout);
+const lane=signatureLane(suite,Number(runId),Number(jobId),repair),{artifactProduct: candidate,verifier}=lane,cwd=await realpath(checkout);
 const clean=()=>{
 	const git=(...args)=>execFileSync("git",args,{cwd}).toString().trim();
 	assert.equal(git("rev-parse","HEAD"),candidate);

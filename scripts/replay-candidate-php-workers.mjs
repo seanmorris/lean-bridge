@@ -1,4 +1,4 @@
-/** Reopen all five original uploads; optional stock installations run only in the separate offline container. */
+/** @file Reopen all five original uploads; optional stock installations run only in the separate offline container. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
@@ -25,18 +25,21 @@ const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd})
 assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 const {inspectLeanProject}=await import(pathToFileURL(join(cwd,"src/analyze/lean-project.mjs")));
 const pins=phpWorkerSources(get);
-const {uploads,pins:uploadPins,events,log}=callbackUploads(lane,k=>k==="control"?"Retain original test reports and installation comparisons":"Retain "+k.replace("-"," ")+" Composer handoff");
+const {uploads,pins: uploadPins,events,log}=callbackUploads(lane,k=>k==="control"?"Retain original test reports and installation comparisons":"Retain "+k.replace("-"," ")+" Composer handoff");
 const json=async path=>{const b=await readFile(path),x=JSON.parse(b);assert.equal(b.toString(),canonicalJson(x));return x;};
 const {c,comparison}=await withBoundedCandidateArchive(uploads.control,null,16,async root=>{
 	const c=await json(join(root,"comparison.json")),originals={},taps={},files=["comparison.json"];
-	for(const pass of ["first","second"]){
+	for(const pass of ["first","second"])
+{
 		const p=pass+".tap";files.push(p);taps[pass]=await readFile(join(root,p));
-		for(const route of ["ordinary","reviewed"]){const k=pass+"-"+route,n=k+"-original.json";files.push(n);originals[k]=await json(join(root,n));}
-	}
+		for(const route of ["ordinary","reviewed"])
+{const k=pass+"-"+route,n=k+"-original.json";files.push(n);originals[k]=await json(join(root,n));}
+}
 	assert.deepEqual(await nativeArtifactPaths(root),files.sort());
-	return {c,comparison:checkPhpWorkerControl(c,pins,originals,taps,events,lane)};
+	return {c,comparison: checkPhpWorkerControl(c,pins,originals,taps,events,lane)};
 });
-for(const t of c.trials)for(const route of ["ordinary","reviewed"]){
+for(const t of c.trials)for(const route of ["ordinary","reviewed"])
+{
 	const k=t.pass+"-"+route;
 	await withBoundedCandidateArchive(uploads[k],null,165,async root=>{
 		const p=await phpWorkerArchive(root,route);assert.deepEqual(p,t.packs[route]);
@@ -44,11 +47,12 @@ for(const t of c.trials)for(const route of ["ordinary","reviewed"]){
 		assert.deepEqual(await nativeArtifactPaths(root),[p.archive.path,"binding-ir.json","host-export-evidence.json","package-set-receipt.json","package-set-receipt.json.sha256"].sort());
 		const dist=createHash("sha1").update(await readFile(join(root,p.archive.path))).digest("hex");
 		phpWorkerInstall(t.runs[route],p,c.tools.php,dist);
-		if(repair){const b=c.captures.find(v=>v.pass===t.pass).builds.find(v=>v.route===route);assert.equal(b.binding,(await json(join(root,"package-set-receipt.json"))).profiles[0].bindingIrSha256);}
+		if(repair)
+{const b=c.captures.find(v=>v.pass===t.pass).builds.find(v=>v.route===route);assert.equal(b.binding,(await json(join(root,"package-set-receipt.json"))).profiles[0].bindingIrSha256);}
 		if(install&&t.pass==="first")installs[route]=await reinstallPhpWorker(join(root,p.archive.path),get(phpWorkerCaller),p,t.runs[route].original,cache);
 	});console.log("Verified original "+k+" native PHP package, installed caller and scheduler lock");
 }
-const record={...c,scope:"installed-composer-workers",comparison,hosted:{run:lane.run,job:lane.job,attempt:1,uploads:uploadPins},log:sha256(log)};
+const record={...c,scope: "installed-composer-workers",comparison,hosted: {run: lane.run,job: lane.job,attempt: 1,uploads: uploadPins},log: sha256(log)};
 if(install&&!repair)assert.equal(sha256(canonicalJson(record)),"a20e90490b67180c781f89b124e9a720699beb67f1410fc61c28aeaee05d6671");
-const compact=canonicalJson(install?{...record,scope:repair?"repaired-composer-workers":"historical-composer-worker-installer-control",installs}:record);
-await writeFile(out,compact,{flag:"wx"});console.log("Verified native PHP worker receipt "+sha256(compact));
+const compact=canonicalJson(install?{...record,scope: repair?"repaired-composer-workers":"historical-composer-worker-installer-control",installs}:record);
+await writeFile(out,compact,{flag: "wx"});console.log("Verified native PHP worker receipt "+sha256(compact));

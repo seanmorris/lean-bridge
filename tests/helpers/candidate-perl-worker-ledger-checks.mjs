@@ -1,3 +1,4 @@
+/** @file Separate the twenty Perl worker cases from repeated installations. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
@@ -9,11 +10,16 @@ test("32 CPAN installations support 20 Perl cases, never an extra peer, field, o
 	const map=new Map();assert.equal(addPerlWorkerCells(map,ledger,read),20);assert.deepEqual([...map.keys()].sort(),want.sort());const last=want.at(-1),bad=new Map([[last,"prior"]]);assert.throws(()=>addPerlWorkerCells(bad,ledger,read));assert.deepEqual([...bad],[[last,"prior"]]);
 });
 test("every CPAN runtime, primary, and peer must use the required XS mode for its own ABI",()=>{
-	for(const change of [r=>{r.installs.pop();},r=>{r.installs[0].evidence.Peer.xs="1".repeat(64);},r=>{r.installs[1].evidence.Runtime.operation="prebuilt-xs";},
-		r=>{r.installs[1].evidence.Workshop.archive=r.installs[1].evidence.Peer.archive;},r=>{delete r.packages.peer.sites["PeerJobs.ioBoxes"];},
-		r=>{r.tools["5.38.2-unthreaded"].binary=r.tools["5.38.2-threaded"].binary;},r=>{r.observation.orders[0].policy.liveIdentities=1;},
-		r=>{r.hosted.uploads["second-reviewed"].upload=r.hosted.uploads["first-reviewed"].upload;}]){
+	for(const change of [
+		r=>{r.installs.pop();}
+		, r=>{r.installs[0].evidence.Peer.xs="1".repeat(64);}
+		, r=>{r.installs[1].evidence.Runtime.operation="prebuilt-xs";}
+		, r=>{r.installs[1].evidence.Workshop.archive=r.installs[1].evidence.Peer.archive;}
+		, r=>{delete r.packages.peer.sites["PeerJobs.ioBoxes"];}
+		, r=>{r.tools["5.38.2-unthreaded"].binary=r.tools["5.38.2-threaded"].binary;}
+		, r=>{r.observation.orders[0].policy.liveIdentities=1;}
+		, r=>{r.hosted.uploads["second-reviewed"].upload=r.hosted.uploads["first-reviewed"].upload;}]){
 		const r=JSON.parse(read("perl-workers"));change(r);assert.throws(()=>perlWorkerKeys(r));const b=Buffer.from(canonicalJson(r)),m=new Map();
-		assert.throws(()=>addPerlWorkerCells(m,{...ledger,perlWorkers:{...ledger.perlWorkers,sha256:sha256(b)}},()=>b));assert.equal(m.size,0);
-	}
+		assert.throws(()=>addPerlWorkerCells(m,{...ledger,perlWorkers: {...ledger.perlWorkers,sha256: sha256(b)}},()=>b));assert.equal(m.size,0);
+		}
 });

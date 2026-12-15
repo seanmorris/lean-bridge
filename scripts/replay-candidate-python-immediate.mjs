@@ -1,4 +1,4 @@
-/** Reopen all eight wheel handoffs and four original TAPs without executing code from any download. */
+/** @file Reopen all eight wheel handoffs and four original TAPs without executing code from any download. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {readFile,realpath,writeFile} from "node:fs/promises";
@@ -22,20 +22,30 @@ const {c,comparison}=await withBoundedCandidateArchive(uploads.control,null,16,a
 	const b=await readFile(join(dir,"comparison.json")),c=JSON.parse(b),taps={};assert.equal(b.toString(),canonicalJson(c));
 	for(const k of immediateWheelUploads.slice(1))taps[k]=await readFile(join(dir,k+".tap"),"utf8");
 	assert.deepEqual(await nativeArtifactPaths(dir),["comparison.json",...Object.keys(taps).map(k=>k+".tap")].sort());
-	return {c,comparison:checkImmediateComparison(c,inputs,taps,events)};
+	return {c,comparison: checkImmediateComparison(c,inputs,taps,events)};
 });
-for(const floor of Object.keys(pythonFloors))for(const t of c.floors[floor]){
+for(const floor of Object.keys(pythonFloors))for(const t of c.floors[floor])
+{
 	const k=floor+"-"+t.pass;await withBoundedCandidateArchive(uploads[k],null,210,async dir=>{
-		const paths=[];for(const route of routes){
+		const paths=[];for(const route of routes)
+{
 			const pack=join(dir,route),{fact}=await inspectImmediateWheels(pack,route,floor);assert.deepEqual(fact,t.facts[route]);
 			const ir=await readFile(join(pack,"binding-ir.json")),e=JSON.parse(await readFile(join(pack,"host-export-evidence.json")));
-			const author=await immediatePythonAuthor(route,ir,get,inspectLeanProject);assert.deepEqual(author,{tree:fact.tree,configuration:e.configurationSha256,review:e.reviewedSourceSha256});
+			const author=await immediatePythonAuthor(route,ir,get,inspectLeanProject);assert.deepEqual(author,{tree: fact.tree,configuration: e.configurationSha256,review: e.reviewedSourceSha256});
 			for(const f of ["binding-ir.json","host-export-evidence.json","package-set-receipt.json","package-set-receipt.json.sha256",...Object.values(fact.packs).map(p=>p.artifact.path)])paths.push(route+"/"+f);
-		}
+}
 		assert.deepEqual(await nativeArtifactPaths(dir),paths.sort());
 	});console.log("Verified both original "+k+" release handoffs");
 }
-const compact=canonicalJson({schemaVersion:1,scope:"installed-python-immediate",candidate:corpusCandidate,verifier:lane.verifier,inputs,
-	tools:c.tools,comparison,floors:Object.fromEntries(Object.entries(c.floors).map(([k,ts])=>[k,{facts:ts[0].facts,installs:ts[0].installs,builds:ts.map(t=>({pass:t.pass,tap:t.tap,facts:hash(t.facts),installs:hash(t.installs)}))}])),
-	hosted:{run:lane.run,job:lane.job,attempt:1,uploads:pins},log:sha256(log)});
-await writeFile(out,compact,{flag:"wx"});console.log("Verified original CPython immediate iterator installs: "+sha256(compact));
+const compact=canonicalJson({
+	schemaVersion: 1
+	, scope: "installed-python-immediate"
+	, candidate: corpusCandidate
+	, verifier: lane.verifier
+	, inputs
+	, tools: c.tools
+	, comparison
+	, floors: Object.fromEntries(Object.entries(c.floors).map(([k,ts])=>[k,{facts: ts[0].facts,installs: ts[0].installs,builds: ts.map(t=>({pass: t.pass,tap: t.tap,facts: hash(t.facts),installs: hash(t.installs)}))}]))
+	, hosted: {run: lane.run,job: lane.job,attempt: 1,uploads: pins}
+	, log: sha256(log)});
+await writeFile(out,compact,{flag: "wx"});console.log("Verified original CPython immediate iterator installs: "+sha256(compact));

@@ -45,7 +45,8 @@ for(const [floor,version] of Object.entries(pythonWorkerVersions))
 			const env={...process.env,...isolated,...selected,CMAKE_BUILD_PARALLEL_LEVEL: "1",LEAN_NUM_THREADS: "1",MAKEFLAGS: "-j1"};
 			for(const v of ["VIRTUAL_ENV","PYTHONPATH","PYTHONHOME","PIP_TARGET","PIP_PREFIX"])delete env[v];
 			const observe=join(scratch,"cli-builds"),preload=[];
-			if(repair){await mkdir(observe);env.LEAN_BRIDGE_CACHE="off";delete env.LEAN_BRIDGE_CACHE_DIRECTORY;env.LEAN_BRIDGE_PYTHON_WORKER_CAPTURES=observe;preload.push("--import",new URL("./observe-python-worker-build.mjs",import.meta.url).href);}
+			if(repair)
+			{await mkdir(observe);env.LEAN_BRIDGE_CACHE="off";delete env.LEAN_BRIDGE_CACHE_DIRECTORY;env.LEAN_BRIDGE_PYTHON_WORKER_CAPTURES=observe;preload.push("--import",new URL("./observe-python-worker-build.mjs",import.meta.url).href);}
 			console.log("CPython "+floor+"/"+pass+": clean build and installed candidate callers");
 			let tap;
 			try
@@ -90,5 +91,5 @@ for(const [floor,version] of Object.entries(pythonWorkerVersions))
 	checkPythonWorkerTrials(floor,trials);floors[floor]=trials.map(v=>sha256(canonicalJson(v)));
 }
 if(repair)checkPythonWorkerBuilds(captures);
-clean();const comparison={schemaVersion: 1,scope: repair?"repaired-installed-python-worker-wheels":"installed-python-worker-wheels",candidate:product,verifier,inputs,floors,interpreters,clientSha256,wheels:Object.fromEntries(retained),...repair?{captures:captures.map(({floor,pass,builds})=>({floor,pass,builds}))}:{}};
+clean();const comparison={schemaVersion: 1,scope: repair?"repaired-installed-python-worker-wheels":"installed-python-worker-wheels",candidate: product,verifier,inputs,floors,interpreters,clientSha256,wheels: Object.fromEntries(retained),...repair?{captures: captures.map(({floor,pass,builds})=>({floor,pass,builds}))}:{}};
 await write(join(out,"comparison.json"),comparison);console.log("Verified both independent CPython worker builds on each ABI: "+sha256(canonicalJson(comparison)));

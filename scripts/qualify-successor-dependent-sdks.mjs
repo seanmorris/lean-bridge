@@ -46,16 +46,18 @@ for(const route of Object.keys(liveSdkTrees))
 	try
 	{
 		const preload=repair?["--import",fileURLToPath(new URL("./observe-signature-build.mjs",import.meta.url))]:[];
-		execFileSync(process.execPath,[...preload,"--test","--test-concurrency=1","--test-reporter=tap","--test-name-pattern=^"+liveTitles[route]+"$",join(h,testFile)],{cwd: p,env: {...process.env,...repair?{SIGNATURE_TEST:"managed-dependent-fin.test.mjs",SIGNATURE_CAPTURES:cap}:{},[flag+"_PROFILES"]: Object.keys(liveCallers).join(","),[flag+"_RECORDS"]: dir,[flag+"_REPORT"]: join(dir,"report.json")},stdio: ["ignore",tap.fd,tap.fd]});
+		execFileSync(process.execPath,[...preload,"--test","--test-concurrency=1","--test-reporter=tap","--test-name-pattern=^"+liveTitles[route]+"$",join(h,testFile)],{cwd: p,env: {...process.env,...repair?{SIGNATURE_TEST: "managed-dependent-fin.test.mjs",SIGNATURE_CAPTURES: cap}:{},[flag+"_PROFILES"]: Object.keys(liveCallers).join(","),[flag+"_RECORDS"]: dir,[flag+"_REPORT"]: join(dir,"report.json")},stdio: ["ignore",tap.fd,tap.fd]});
 	}
 	catch(error)
 	{console.error((await readFile(dir+".tap","utf8")).slice(-7500));throw error;}
 	finally
 	{await tap.close();}
 	const observed=await inspectLiveRoute(dir,route);rows.push(...observed);taps[route]=sha256(await readFile(dir+".tap"));clean();
-	if(repair){
+	if(repair)
+	{
 		assert.deepEqual((await readdir(cap)).sort(),["0.json","1.json"]);const builds=[];
-		for(const i of [0,1]){const b=await readFile(join(cap,i+".json")),v=JSON.parse(b);assert.equal(b.toString(),canonicalJson(v));builds.push(v);}
+		for(const i of [0,1])
+		{const b=await readFile(join(cap,i+".json")),v=JSON.parse(b);assert.equal(b.toString(),canonicalJson(v));builds.push(v);}
 		captures.push({route,builds});
 	}
 	console.log("Dependent SDK",route,"verified",sha256(canonicalJson(observed)));
@@ -64,5 +66,5 @@ if(preflight)console.log("Verified both independent author forms and all three o
 else
 {
 	assert.equal(new Set(rows.flatMap(r=>r.roots.flatMap(Object.values))).size,8);
-	const raw=canonicalJson({product,harness,verifier,test,taps,rows,...repair?{captures,captureHash:checkDependentBuilds(captures,rows,control)}:{}});await writeFile(join(out,"comparison.json"),raw,{flag: "wx"});console.log("Dependent SDK paired",sha256(raw));
+	const raw=canonicalJson({product,harness,verifier,test,taps,rows,...repair?{captures,captureHash: checkDependentBuilds(captures,rows,control)}:{}});await writeFile(join(out,"comparison.json"),raw,{flag: "wx"});console.log("Dependent SDK paired",sha256(raw));
 }

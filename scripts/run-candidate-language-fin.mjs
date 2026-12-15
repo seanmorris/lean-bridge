@@ -111,9 +111,11 @@ for(const route of selected?[selected]:finLanguageRoutes)
 			if(route==="reviewed") assert.equal(model.sourceIdentity.reviewedBindingIr.sourceSha256,sha256(canonicalJson(review)));
 			assert.equal(reviewedContractDifference(review,model.bindingIr),null);assert.deepEqual(expectedContract(model.bindingIr),contract);
 			assert.equal(model.bindingIrSha256,compiled.bindingIrSha256);
-			if(repairFin){
+			if(repairFin)
+			{
 				const c=await managedSignatureColdBuild(options,compiled,candidate,route,pass,raw,tree,["cargo","pypi","rubygems"]);
-				for(const id of [c.author,c.output]){assert.ok(!roots.has(id));roots.add(id);}captures.push(c);
+				for(const id of [c.author,c.output])
+				{assert.ok(!roots.has(id));roots.add(id);}captures.push(c);
 			}
 			const checked=await readVerifiedPackageSetReceipt({receiptPath: join(release,"package-set-receipt.json")});receipt=checked.receipt;
 			assert.equal(receipt.source.treeSha256,tree);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(targets).sort());
@@ -138,9 +140,9 @@ for(const route of selected?[selected]:finLanguageRoutes)
 	{
 		const pkg=receipt.packages.find(p=>p.target===finLanguages[profile].target);
 		const run=async python=>{
-			const policy=repairFin?{...optional?optionReplyClient:{success:"callback-fin-language-ok",checks:finLanguages[profile].checks,boundary:finBoundaryOutput,module:"lean_reviewedcallbacks"},resolvePython:true}:checked?portableCheckedClient(suite,profile):optional?optionReplyClient:undefined;
+			const policy=repairFin?{...optional?optionReplyClient:{success: "callback-fin-language-ok",checks: finLanguages[profile].checks,boundary: finBoundaryOutput,module: "lean_reviewedcallbacks"},resolvePython: true}:checked?portableCheckedClient(suite,profile):optional?optionReplyClient:undefined;
 			const trace=await runLanguageFinClient({profile,load,handoff,pkg,...clients[profile],env,python,deps,requestName: successor||repairFin?packageName:undefined,policy});
-			if(repairFin)checkNamedPortableFin(suite,{profile,trace,pkg,vendor:deps.record,version:["3.11.18","3.12.16"][floors.indexOf(python)],requires:trace.requires,client:sha256(clients[profile].source),bounds:sha256(clients[profile].bounds)});
+			if(repairFin)checkNamedPortableFin(suite,{profile,trace,pkg,vendor: deps.record,version: ["3.11.18","3.12.16"][floors.indexOf(python)],requires: trace.requires,client: sha256(clients[profile].source),bounds: sha256(clients[profile].bounds)});
 			if(successor)
 			{
 				const {checkNamedPortableTrace}=await import("./lib/successor-portable-checked-resolution.mjs");
@@ -167,7 +169,7 @@ for(const route of selected?[selected]:finLanguageRoutes)
 			if(!checked)throw error;delete runs[profile];unavailable.push(profile);console.error(route+" "+profile+" "+suite,error);
 		}
 	}
-	const comparison={schemaVersion: 1,candidate,verifier,route,sources,contract,tools,builds,runs,...optional||checked||repairFin?{suite}:{},...checked?{reviewSha256: checked.review,unavailable}:{},...repairFin?{reviewSha256:finReplayLane(suite).reviewSha,captures}:{}};
+	const comparison={schemaVersion: 1,candidate,verifier,route,sources,contract,tools,builds,runs,...optional||checked||repairFin?{suite}:{},...checked?{reviewSha256: checked.review,unavailable}:{},...repairFin?{reviewSha256: finReplayLane(suite).reviewSha,captures}:{}};
 	await save(dir,"comparison.json",comparison);console.log(route,checked?suite+" installed receipt":"candidate language Fin receipt",sha256(canonicalJson(comparison)));all.push(builds[0]);
 	if(unavailable.length)process.exitCode=1;
 }

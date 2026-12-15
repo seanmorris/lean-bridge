@@ -118,12 +118,13 @@ export async function replayNativeSignatureRoute(root,route,blob,events,verifier
 		assert.equal(receipt.source.treeSha256,sourceTree);assert.deepEqual(Object.keys(c.runs).sort(),profiles.filter(h=>!split || !c.unavailable.includes(h)).sort());assert.deepEqual(receipt.packages.map(p=>p.target).sort(),targets.sort());
 		const identity={receipt: result.receiptSha256,sourceTree,binding,model: sha256(modelBytes),archives: receipt.packages.flatMap(p=>p.artifacts)};
 		assert.deepEqual(c.builds,[identity,identity]);for(const pass of ["first","second"]) exactly(events,route+" "+pass+" verified native handoff "+identity.receipt);
-		if(repair){
+		if(repair)
+		{
 			assert.deepEqual(c.unavailable,[]);assert.equal(receipt.profiles.length,1);
-			checkSpecializationBuilds(cohort,route,c.captures,identity,{config:configurationRecord.sourceSha256,configuration:configurationRecord.sha256,runtime:receipt.profiles[0].runtimeIdentity,review:review?.sourceSha256??null});
+			checkSpecializationBuilds(cohort,route,c.captures,identity,{config: configurationRecord.sourceSha256,configuration: configurationRecord.sha256,runtime: receipt.profiles[0].runtimeIdentity,review: review?.sourceSha256??null});
 			exactly(events,route+" observed specialization author builds "+sha256(canonicalJson(c.captures)));
 		}
-		const routeHeader={route,comparison:sha256(raw),sources,...identity,...repair?{captures:c.captures}:{}};
+		const routeHeader={route,comparison: sha256(raw),sources,...identity,...repair?{captures: c.captures}:{}};
 		if(portable)return {...routeHeader,...await replayPortableSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
 		if(managed)return {...routeHeader,...await replayManagedSignatureClients({root,route,receipt,identity,sources,c,modelBytes,events})};
 		const rows=[];for(const h of hosts)

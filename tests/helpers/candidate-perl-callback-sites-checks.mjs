@@ -1,3 +1,4 @@
+/** @file Count only callback directions and fields exercised through installed Perl APIs. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import test from "node:test";

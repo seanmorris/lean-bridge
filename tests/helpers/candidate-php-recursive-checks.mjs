@@ -20,17 +20,20 @@ test("the original recursive PHP caller and documentation cover nested aliases a
 	const d=await phpRecursiveCallableDocumentation();assert.equal(d.example.stdout,"42\n20\n42\n");assert.ok(d.example.source.includes("call_recursive"));assert.ok(d.source.includes("def callNestedAlias"));
 });
 test("stage the unmodified original acceptance and select recursive without running the mixed or historical tests",async()=>{
-	const dir=await mkdtemp(join(tmpdir(),"lb-composer-recursive-preflight-"));try{
+	const dir=await mkdtemp(join(tmpdir(),"lb-composer-recursive-preflight-"));try
+{
 		const root=resolve("."),file="php-recursive-callables.test.mjs",folder=join(dir,"unused");await mkdir(folder);
 		const staged=await stageObservedPackageTest(root,file,join(dir,"stage"),folder);assert.deepEqual(await readFile(staged),await readFile(join(root,"tests",file)));
-		for(const h of ["php-recursive-callable-acceptance.mjs","php-recursive-callable-probes.mjs",phpRecursiveNativeProbe]){
+		for(const h of ["php-recursive-callable-acceptance.mjs","php-recursive-callable-probes.mjs",phpRecursiveNativeProbe])
+{
 			const p=join("tests/helpers",h),copy=join(dir,"stage",p),source=await readFile(join(root,p));
 			assert.ok((await lstat(copy)).isFile());assert.deepEqual(await readFile(copy),h===phpRecursiveNativeProbe?stagePhpRecursiveProbe(source):source);
-		}
-		const env={...process.env,LEAN_BRIDGE_PHP_RECURSIVE_CALLABLE_TEST:"0"};delete env.NODE_TEST_CONTEXT;
-		const tap=execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","--test-name-pattern=^"+recursiveComposerTitle+"$",staged],{cwd:root,encoding:"utf8",env});
+}
+		const env={...process.env,LEAN_BRIDGE_PHP_RECURSIVE_CALLABLE_TEST: "0"};delete env.NODE_TEST_CONTEXT;
+		const tap=execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","--test-name-pattern=^"+recursiveComposerTitle+"$",staged],{cwd: root,encoding: "utf8",env});
 		assert.ok(tap.includes("ok 1 - "+recursiveComposerTitle+" # SKIP"));assert.match(tap,/^# tests 1$/mu);assert.match(tap,/^# skipped 1$/mu);
-	}finally{await rm(dir,{recursive:true});}
+}finally
+{await rm(dir,{recursive: true});}
 });
 test("only the Linux header reproduces the original Composer runtime manifest; never patch an unknown probe",async()=>{
 	const bytes=await readFile(join("tests/helpers",phpRecursiveNativeProbe)),staged=stagePhpRecursiveProbe(bytes);
@@ -39,7 +42,7 @@ test("only the Linux header reproduces the original Composer runtime manifest; n
 	assert.throws(()=>stagePhpRecursiveProbe(Buffer.concat([bytes,Buffer.from("\n")])));
 	assert.throws(()=>stagePhpRecursiveProbe(staged));
 	const compose=s=>s.replace("#ifdef __cplusplus\n}",nativeCallbackHeader+"\n#ifdef __cplusplus\n}");
-	const id=s=>({bytes:Buffer.byteLength(s),sha256:sha256(s)});
+	const id=s=>({bytes: Buffer.byteLength(s),sha256: sha256(s)});
 	assert.deepEqual(id(compose(brokerHeader)),phpProbeHeaderWitness.portable);
 	assert.equal(compose(linuxBrokerHeader),nativeSharedRuntimeHeader);
 	assert.deepEqual(id(nativeSharedRuntimeHeader),phpProbeHeaderWitness.linux);

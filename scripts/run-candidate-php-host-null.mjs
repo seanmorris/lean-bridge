@@ -28,16 +28,20 @@ assert.equal(reviewSha,"8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa
 const positions=["parameter","result","field","callback-parameter","callback-result"];assert.deepEqual(installedNullPositions(review),positions);
 const roots=new Set(),configs={},old=repair?await phpNullBuildControl(profile,inputs):null;
 const hook=new URL("./observe-php-null-build.mjs",import.meta.url).href;
-if(repair){
+if(repair)
+{
 	const scratch=await mkdtemp(join(tmpdir(),"lb-php-null-preflight-"));
-	try{
+	try
+	{
 		const {configure}=await scriptingNullAuthor(cwd,p=>git("show",candidate+":"+p)),{phpHostNullSettings}=await load("tests/helpers/php-host-null-fixture.mjs");
-		for(const r of old.rows){const {tree,cfg}=await configure(join(scratch,r.route),r.route==="ordinary-source"?"ordinary":"reviewed",{[profile]:phpHostNullSettings[wasm?"wasm":"native"]});
+		for(const r of old.rows)
+		{const {tree,cfg}=await configure(join(scratch,r.route),r.route==="ordinary-source"?"ordinary":"reviewed",{[profile]: phpHostNullSettings[wasm?"wasm":"native"]});
 			assert.equal(tree,r.tree);configs[r.route]=cfg;}
-		const env={...process.env,LEAN_BRIDGE_NULL_PROFILE:profile,LEAN_BRIDGE_PHP_NULL_CAPTURES:scratch};delete env[wasm?"LEAN_BRIDGE_PHP_WASM_HOST_NULL_TEST":"LEAN_BRIDGE_PHP_HOST_NULL_TEST"];
-		const tap=execFileSync(process.execPath,["--import",hook,"--test","--test-reporter=tap",file],{cwd,env,encoding:"utf8"});
+		const env={...process.env,LEAN_BRIDGE_NULL_PROFILE: profile,LEAN_BRIDGE_PHP_NULL_CAPTURES: scratch};delete env[wasm?"LEAN_BRIDGE_PHP_WASM_HOST_NULL_TEST":"LEAN_BRIDGE_PHP_HOST_NULL_TEST"];
+		const tap=execFileSync(process.execPath,["--import",hook,"--test","--test-reporter=tap",file],{cwd,env,encoding: "utf8"});
 		assert.ok(tap.includes(" - "+title+" # SKIP"));assert.match(tap,/# pass 0\n# fail 0\n/u);
-	}finally{await rm(scratch,{recursive:true});}
+	}finally
+	{await rm(scratch,{recursive: true});}
 }
 if(destination==="--preflight")
 {console.log("Verified pinned "+profile+" author, callers and checker");process.exit(0);}
@@ -51,7 +55,7 @@ for(const pass of ["first","second"])
 	{
 		await mkdir(files);await mkdir(runRoot);await mkdir(handoff);
 		const prefix=wasm?"LEAN_BRIDGE_PHP_WASM_HOST_NULL":"LEAN_BRIDGE_PHP_HOST_NULL",env={...process.env,TMPDIR: runRoot,LEAN_BRIDGE_HOST_NULL_PACKAGE_DIR: handoff,[prefix+"_REPORT"]: reportPath,[prefix+"_TEST"]: "1"};
-		if(repair)Object.assign(env,{LEAN_BRIDGE_NULL_PROFILE:profile,LEAN_BRIDGE_PHP_NULL_CAPTURES:work});
+		if(repair)Object.assign(env,{LEAN_BRIDGE_NULL_PROFILE: profile,LEAN_BRIDGE_PHP_NULL_CAPTURES: work});
 		console.log(profile+" "+pass+": run both original installed callers");const proc=spawnSync(process.execPath,[...repair?["--import",hook]:[],"--test","--test-concurrency=1",file],{cwd,env,encoding: "utf8",maxBuffer: 8<<20,timeout: 2100000});
 		process.stdout.write(proc.stdout??"");process.stderr.write(proc.stderr??"");assert.ifError(proc.error);assert.equal(proc.signal,null);assert.equal(proc.status,0);
 		checkCorpusTap(proc.stdout,title);await writeFile(join(files,"run.tap"),proc.stdout,{flag: "wx"});
@@ -66,7 +70,8 @@ for(const pass of ["first","second"])
 		}
 		assert.notEqual(facts[0].tree,facts[1].tree);assert.notEqual(facts[0].binding,facts[1].binding);assert.notEqual(facts[0].receipt,facts[1].receipt);
 		if(pass==="first") await cp(handoff,join(output,"packages"),{recursive: true,force: false,errorOnExist: true});else assert.deepEqual(facts,records[0].facts);
-		const captures=[];if(repair)for(const [i,f] of facts.entries()){
+		const captures=[];if(repair)for(const [i,f] of facts.entries())
+		{
 			const c=JSON.parse(await readFile(join(work,f.route+".json")));checkPhpNullCapture(c,profile,f,configs[f.route],old.rows[i],roots);
 			captures.push(c);console.log(profile+" "+pass+" "+f.route+" compiler "+sha256(canonicalJson(c)));
 		}

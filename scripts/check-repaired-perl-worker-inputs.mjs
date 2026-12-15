@@ -1,4 +1,4 @@
-/** Recover the original reviewed CPAN worker contract or qualify all three repaired authors without building them. */
+/** @file Recover the original reviewed CPAN worker contract or qualify all three repaired authors without building them. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {copyFile,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
@@ -24,10 +24,12 @@ assert.equal(sha256(prior),"9a3c7a673d9ad72b1eef3e1cf76a8be566f981d74d7b0124997f
 assert.equal(perlWorkerKeys(old).length,20);const {inputs}=perlWorkerInputs(get);assert.deepEqual(inputs,old.inputs);
 for(const [path,h] of Object.entries(inputs))assert.equal(sha256(await readFile(path)),h);
 let review;
-if(recover){
-	const {uploads,pins,log,events}=callbackUploads(perlWorkerLane,k=>k==="control"?"Retain CPAN installation traces and comparison":"Retain "+k.replace("-"," ")+" CPAN worker release",{peer:true});
+if(recover)
+{
+	const {uploads,pins,log,events}=callbackUploads(perlWorkerLane,k=>k==="control"?"Retain CPAN installation traces and comparison":"Retain "+k.replace("-"," ")+" CPAN worker release",{peer: true});
 	assert.deepEqual([pins,sha256(log)],[old.hosted.uploads,old.log]);assert.deepEqual(events.filter(e=>e.startsWith("Verified all CPAN worker installations ")),["Verified all CPAN worker installations "+old.comparison]);
-	for(const pass of ["first","second"]){
+	for(const pass of ["first","second"])
+	{
 		const bytes=await withBoundedCandidateArchive(uploads[pass+"-reviewed"],null,210,async root=>{
 			const {fact}=await inspectPerlWorkerPackage(root,"reviewed",load,get);assert.deepEqual(fact,old.packages.reviewed);
 			const b=await readFile(join(root,"binding-ir.json")),e=JSON.parse(await readFile(join(root,"host-export-evidence.json")));
@@ -37,11 +39,15 @@ if(recover){
 }else review=await readFile(new URL("../docs/evidence/package-repair-f3376a0/perl-worker-review.json",import.meta.url));
 assert.equal(sha256(review),old.packages.reviewed.review);assert.equal(review.toString(),canonicalJson(JSON.parse(review)));
 const {preparePerlWorkerProject}=await load("tests/helpers/perl-worker-project.mjs"),root=await mkdtemp(join(tmpdir(),"perl-worker-input-"));
-try{
-	for(const route of workerRoutes){
+try
+{
+	for(const route of workerRoutes)
+	{
 		const path=join(root,route),cfg=await preparePerlWorkerProject(path,route==="peer");await copyFile(join(cwd,"LICENSE"),join(path,"LICENSE"));
-		if(route==="reviewed"){delete cfg.exports;await writeFile(join(path,"lean-bridge.exports.json"),canonicalJson(cfg));await writeFile(join(path,"public.binding-ir.json"),review,{flag:"wx"});}
+		if(route==="reviewed")
+		{delete cfg.exports;await writeFile(join(path,"lean-bridge.exports.json"),canonicalJson(cfg));await writeFile(join(path,"public.binding-ir.json"),review,{flag: "wx"});}
 		assert.equal((await inspectLeanProject(path)).sourceTreeSha256,old.packages[route].tree);
 	}
-}finally{await rm(root,{recursive:true});}
-if(recover)await writeFile(output,review,{flag:"wx"});console.log("Verified original CPAN clients, ordinary and peer projects, and the independently reviewed worker input; no repair coverage claimed");
+}finally
+{await rm(root,{recursive: true});}
+if(recover)await writeFile(output,review,{flag: "wx"});console.log("Verified original CPAN clients, ordinary and peer projects, and the independently reviewed worker input; no repair coverage claimed");

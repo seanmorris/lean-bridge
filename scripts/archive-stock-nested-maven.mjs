@@ -1,4 +1,4 @@
-/** Retain full canonical evidence for four by-name installs of both original Java and Kotlin callers. */
+/** @file Retain full canonical evidence for four by-name installs of both original Java and Kotlin callers. */
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -12,5 +12,5 @@ const routes=await Promise.all(nestedMavenRoutes.map(r=>canonical(join(dir,r+".j
 const prior=repair?await canonical(new URL("../docs/evidence/package-repair-f3376a0/nested-maven-stock-controls.json",import.meta.url)):null;
 if(repair)assert.equal(sha256(canonicalJson(prior)),nestedMavenStockControl);
 const sites=await checkStockNestedMavenRoutes(routes,repair,prior?.routes);
-const b=canonicalJson({scope:"stock-installed-nested-maven-applications",product:routes[0].product,sites,routes});
-await writeFile(out,b,{flag:"wx"});console.log("8 by-name installs and relocations, 20 distinct witnessed positions (including existing Fin fields)",sha256(b));
+const b=canonicalJson({scope: "stock-installed-nested-maven-applications",product: routes[0].product,sites,routes});
+await writeFile(out,b,{flag: "wx"});console.log("8 by-name installs and relocations, 20 distinct witnessed positions (including existing Fin fields)",sha256(b));

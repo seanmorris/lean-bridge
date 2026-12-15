@@ -43,7 +43,8 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			}
 			if(route==="reviewed")await writeFile(join(author,suite+".binding-ir.json"),canonicalJson(spec.review()),{flag: "wx"});
 			const tree=(await inspectLeanProject(author)).sourceTreeSha256;assert.equal(tree,spec.trees[host][route]);
-			if(repair){
+			if(repair)
+			{
 				const row=control.rows.find(r=>r.profile===host&&r.path===(route==="ordinary"?"ordinary-source":"reviewed-ir"));
 				assert.deepEqual([tree,sha256(caller),sha256(project.source)],[row.tree,row.caller,row.cmake]);
 				assert.equal(hash(JSON.parse(await readFile(join(author,"lean-bridge.exports.json")))),nativeEffectConfig[suite][host]);
@@ -52,14 +53,28 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			console.log(spec.module,pass,route,host,"started",roots[pass].at(-1));
 			const options={projectRoot: author,outputRoot: release,targets: [host],environment: nativeFixtureEnvironment([host]),cache: {policy: "off",directory: null}};
 			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
-			if(repair){
+			if(repair)
+			{
 				const cfg=hash(JSON.parse(await readFile(join(author,"lean-bridge.exports.json"))));
 				assert.deepEqual([built.project,built.output,built.targets,built.configurationSha256,built.packages.length],
 					[await realpath(author),await realpath(release),options.targets,cfg,1]);
 				const [pkg]=built.packages;assert.equal(pkg.artifacts.length,1);
-				capture={pass,host,route,author:sha256(built.project),output:sha256(built.output),tree,config:cfg,review:built.reviewedBindingIrSha256??null,
-					profile:built.profile,targets:built.targets,cache:options.cache,binding:built.bindingIrSha256,runtime:built.nativeRuntimeIdentity,
-					receipt:sha256(await readFile(join(release,"package-set-receipt.json"))),archive:pkg.artifacts[0]};
+				capture={
+					pass
+					, host
+					, route
+					, author: sha256(built.project)
+					, output: sha256(built.output)
+					, tree
+					, config: cfg
+					, review: built.reviewedBindingIrSha256??null
+					, profile: built.profile
+					, targets: built.targets
+					, cache: options.cache
+					, binding: built.bindingIrSha256
+					, runtime: built.nativeRuntimeIdentity
+					, receipt: sha256(await readFile(join(release,"package-set-receipt.json")))
+					, archive: pkg.artifacts[0]};
 				assert.equal((await inspectLeanProject(author)).sourceTreeSha256,tree);
 			}
 			await mkdir(folder,{recursive: true});await retainPackageSetEvidence(release,join(folder,"handoff"));
@@ -68,7 +83,8 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		finally
 		{await rm(work,{recursive: true});}
 		await assert.rejects(access(work),{code: "ENOENT"});const {row,bytes}=await inspectDeliverySdk(spec,folder,host,route);
-		if(repair){
+		if(repair)
+		{
 			assert.deepEqual(row,control.rows[releases.length]);assert.deepEqual(capture.archive,row.archive);captures.push(capture);
 			console.log(spec.module,pass,route,host,"compiler",hash(capture));
 		}
@@ -85,6 +101,6 @@ if(preflight)console.log("Verified four",spec.module,"author/host inputs, the in
 else
 {
 	assert.equal(new Set(Object.values(roots).flat()).size,8);deliveryPositions(spec,rows,trials);
-	const c=canonicalJson({product,verifier,roots,rows,trials: Object.fromEntries(Object.entries(trials).map(([k,v])=>[k,v.map(hash)])),...repair?{captures,captureHash:nativeEffectBuilds(suite,captures,rows,control)}:{}});
+	const c=canonicalJson({product,verifier,roots,rows,trials: Object.fromEntries(Object.entries(trials).map(([k,v])=>[k,v.map(hash)])),...repair?{captures,captureHash: nativeEffectBuilds(suite,captures,rows,control)}:{}});
 	await writeFile(join(out,"comparison.json"),c,{flag: "wx"});console.log(spec.module+" paired",sha256(c));
 }

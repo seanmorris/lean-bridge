@@ -105,7 +105,8 @@ export async function npmContractArchive(dir,suite,caller,route)
 		assert.equal(sha256(caller),"c58379dadc7744f6736b4fad9492af2855136993e553960de661544463cbf4b9");
 	}
 	if(suite==="direct-dependent") directDependentContract(ir,app.get("index.mjs").toString(),app.get("index.d.ts").toString());
-	if(suite==="structural-subtype"){
+	if(suite==="structural-subtype")
+	{
 		structuralNpmArgument(ir);assert.equal(sha256(caller),"b3cb460391e0b65f23a6b59b73beacd9643e33821345ffd730d82d7050c9c632");
 		assert.ok(caller.includes("check(api.scalar(huge) === huge"));assert.ok(caller.includes('refused(() => api.scalar(0n), "scalar zero")'));
 	}

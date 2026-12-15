@@ -32,21 +32,24 @@ await withBoundedCandidateArchive(a,zip,170,async root=>{
 	const read=(...p)=>readFile(join(root,...p)),first=join(root,"first"),raw=await read("comparison.json"),c=JSON.parse(raw),originals={};
 	assert.equal(raw.toString(),canonicalJson(c));checkContainerComparison(events,suite,sha256(raw));
 	const test=sha256(git("show",corpusCandidate+":tests/"+suite+".test.mjs"));
-	assert.deepEqual(c,{candidate:corpusCandidate,verifier:lane.verifier,suite,test,rows:c.rows});
-	for(const pass of ["first","second"]){
+	assert.deepEqual(c,{candidate: corpusCandidate,verifier: lane.verifier,suite,test,rows: c.rows});
+	for(const pass of ["first","second"])
+{
 		const rows=await checkPhpBuild(join(root,pass),suite,pass==="second"?first:null);assert.deepEqual(rows,c.rows);
-		for(const r of rows){
+		for(const r of rows)
+{
 			const d=join(root,pass,r.path);assert.equal(await checkContainerAuthor(fixture,r.path,d,git,helper,"php-native"),r.sourceTree);
 			const ir=JSON.parse(await readFile(join(d,"model.json"))).bindingIr;
-			for(const mode of ["weak","strict"]){
+			for(const mode of ["weak","strict"])
+{
 				const client=source.replace("declare(strict_types=0);","declare(strict_types="+(mode==="strict"?1:0)+");").replace("const PARAMETER_PREFIX = 'arg';","const PARAMETER_PREFIX = '"+(r.path==="reviewed-ir"?"value":"arg")+"';");
 				assert.equal(sha256(client),r.facts.sources[mode]);assert.deepEqual(phpContainerMembers(suite,ir,client),r.facts.members);
-			}
+}
 			for(const [h,k] of [[r.facts.host,"php8.3"],[r.facts.tool,"composer"]])assert.equal(events.filter(e=>e===h+"  /usr/bin/"+k).length,1);
-		}
-		originals[pass]={report:sha256(await read(pass,"report.json")),tap:sha256(await read(pass,"run.tap"))};
-	}
+}
+		originals[pass]={report: sha256(await read(pass,"report.json")),tap: sha256(await read(pass,"run.tap"))};
+}
 	assert.notEqual(originals.first.report,originals.second.report);clean();
-	const b=canonicalJson({...c,schemaVersion:1,scope:"installed-php-container-field",originals,source:sha256(source),comparison:sha256(raw),log:sha256(log),hosted:{run:run.id,attempt:1,job:job.id,conclusion:job.conclusion,upload:a.id,digest:a.digest,bytes:a.size_in_bytes}});
-	await writeFile(output,b,{flag:"wx"});console.log(suite+" original archive: "+sha256(b));
+	const b=canonicalJson({...c,schemaVersion: 1,scope: "installed-php-container-field",originals,source: sha256(source),comparison: sha256(raw),log: sha256(log),hosted: {run: run.id,attempt: 1,job: job.id,conclusion: job.conclusion,upload: a.id,digest: a.digest,bytes: a.size_in_bytes}});
+	await writeFile(output,b,{flag: "wx"});console.log(suite+" original archive: "+sha256(b));
 });

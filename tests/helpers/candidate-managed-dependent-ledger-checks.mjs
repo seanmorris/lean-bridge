@@ -1,3 +1,4 @@
+/** @file Validate the package and relocation evidence for managed dependent signatures. */
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync} from "node:fs";
@@ -10,11 +11,11 @@ test("four package handoffs and their two relocated callers admit exactly six li
 });
 test("a copied route, a fixed bound, or a different restored artifact invalidates the complete claim",()=>{
 	for(const change of [
-		x=>{x.records["reviewed-ir"].second=x.records["ordinary-source"].second;},
-		x=>{x.contract["DependentFin.label"].parameters[2].parameter=0;},
-		x=>{x.records["ordinary-source"].first.trial.clients.kotlin.resolution.pom="f".repeat(64);},
-		x=>{x.records["reviewed-ir"].second.trial.clients.dotnet.observations[1].relocated="no bounds check";},
-		x=>{x.groups["ordinary-source"].trials.reverse();},
-		x=>{x.hosted.uploads["second-reviewed"]=x.hosted.uploads["first-reviewed"];}
+		x=>{x.records["reviewed-ir"].second=x.records["ordinary-source"].second;}
+		, x=>{x.contract["DependentFin.label"].parameters[2].parameter=0;}
+		, x=>{x.records["ordinary-source"].first.trial.clients.kotlin.resolution.pom="f".repeat(64);}
+		, x=>{x.records["reviewed-ir"].second.trial.clients.dotnet.observations[1].relocated="no bounds check";}
+		, x=>{x.groups["ordinary-source"].trials.reverse();}
+		, x=>{x.hosted.uploads["second-reviewed"]=x.hosted.uploads["first-reviewed"];}
 	]){const bad=structuredClone(r);change(bad);assert.throws(()=>managedDependentKeys(bad));}
 });

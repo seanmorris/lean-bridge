@@ -30,7 +30,7 @@ test("the recursive field replay cannot consume an alias or variant job or a sib
 for(const host of ["python","ruby","rust"])test(host+" exposes the recursive Envelope.tree member through its installed entry point",async()=>{
 	const name=host[0].toUpperCase()+host.slice(1),generator=await import("../../src/backends/"+host+"/copied-graph-package.mjs");
 	const files=generator["generateCopied"+name+"GraphPackage"](recursiveReviewedIr());
-	const paths={python:["lean_recursive/__init__.py","lean_recursive/__init__.pyi"],ruby:["lib/lean_bridge/recursive.rb"],rust:["src/lib.rs"]}[host];
+	const paths={python: ["lean_recursive/__init__.py","lean_recursive/__init__.pyi"],ruby: ["lib/lean_bridge/recursive.rb"],rust: ["src/lib.rs"]}[host];
 	const hashes=paths.map(p=>{
 		const code=files[p],hash=packetApi("recursive",host,code);
 		for(const from of ["envelope(","tree:","TreeAlias"])assert.throws(()=>packetApi("recursive",host,code.replaceAll(from,"wrong_member")));
@@ -39,15 +39,16 @@ for(const host of ["python","ruby","rust"])test(host+" exposes the recursive Env
 });
 test("only the recursive field reached through the public Envelope operation qualifies",()=>{
 	const ir=recursiveReviewedIr(),[site]=packetMemberSites("recursive",ir);
-	assert.deepEqual(site,{shape:"recursive",member:"tree",position:"field",record:"lean:Recursive.Envelope",declaration:"lean:Recursive.envelope"});
+	assert.deepEqual(site,{shape: "recursive",member: "tree",position: "field",record: "lean:Recursive.Envelope",declaration: "lean:Recursive.envelope"});
 	for(const mutate of [
-		x=>{x.types.find(t=>t.name==="Envelope").fields[0].type={kind:"primitive",name:"uint32"};},
-		x=>{x.types.find(t=>t.name==="TreeAlias").target={kind:"primitive",name:"uint32"};},
-		x=>{x.declarations=x.declarations.filter(d=>d.id!==site.declaration);}
+		x=>{x.types.find(t=>t.name==="Envelope").fields[0].type={kind: "primitive",name: "uint32"};}
+		, x=>{x.types.find(t=>t.name==="TreeAlias").target={kind: "primitive",name: "uint32"};}
+		, x=>{x.declarations=x.declarations.filter(d=>d.id!==site.declaration);}
 	]){const bad=structuredClone(ir);mutate(bad);assert.throws(()=>packetMemberSites("recursive",bad));}
 });
 
-for(const [suite,mk] of [["aliases",rubyAliasReviewedIr],["variants",rubyVariantReviewedIr]]){
+for(const [suite,mk] of [["aliases",rubyAliasReviewedIr],["variants",rubyVariantReviewedIr]])
+{
 	for(const host of ["python","rust","ruby"])test(host+" "+suite+" public packet has the expected field and callable",async()=>{
 		const f=await import("../../src/backends/"+host+"/generate.mjs"),name="generate"+host[0].toUpperCase()+host.slice(1)+"BindingPackage";
 		const files=f[name](mk()),paths=host==="python"?["lean_"+suite+"/__init__.py","lean_"+suite+"/__init__.pyi"]:host==="ruby"?["lib/lean_bridge/"+suite+".rb"]:["src/lib.rs"];
@@ -64,14 +65,14 @@ for(const [suite,mk] of [["aliases",rubyAliasReviewedIr],["variants",rubyVariant
 		assert.deepEqual(sites.map(s=>s.member),suite==="aliases"?["count"]:["current","events"]);
 		const packet=ir.types.find(t=>t.name==="Packet");
 		const f=packet.fields.find(f=>f.name===(suite==="aliases"?"count":"events"));
-		f.type=suite==="aliases"?{kind:"primitive",name:"uint32"}:{...f.type,constructor:"array"};
+		f.type=suite==="aliases"?{kind: "primitive",name: "uint32"}:{...f.type,constructor: "array"};
 		assert.throws(()=>packetMemberSites(suite,ir));
 	});
 	test(suite+" requires a type rejection at each specific field assignment",async()=>{
 		const source=await readFile(new URL("../fixtures/candidate-portable-packets/"+suite+"-invalid.rs",import.meta.url));
 		const lines=source.toString().split("\n");
-		const errors=[3,4].map(i=>({code:"E0308",level:"error",message:"mismatched types",primary:[{file_name:"src/bin/invalid_packet.rs",text:[{text:lines[i-1]}],line_start:i,line_end:i}]}));
+		const errors=[3,4].map(i=>({code: "E0308",level: "error",message: "mismatched types",primary: [{file_name: "src/bin/invalid_packet.rs",text: [{text: lines[i-1]}],line_start: i,line_end: i}]}));
 		assert.deepEqual(packetRejections(suite,source,errors),[3,4]);
-		for(const bad of [[errors[0]], [errors[1],errors[1]], [{...errors[0],code:"E0432"},errors[1]]])assert.throws(()=>packetRejections(suite,source,bad));
+		for(const bad of [[errors[0]], [errors[1],errors[1]], [{...errors[0],code: "E0432"},errors[1]]])assert.throws(()=>packetRejections(suite,source,bad));
 	});
 }

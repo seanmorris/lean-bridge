@@ -1,4 +1,4 @@
-/** Recover the separately submitted Fin author contract from the authenticated historical wheel/gem/crate handoff. */
+/** @file Recover the separately submitted Fin author contract from the authenticated historical wheel/gem/crate handoff. */
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -9,7 +9,7 @@ import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {finReplayLane} from "./lib/candidate-fin-replay-lanes.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 const [suite,out,saved,...extra]=process.argv.slice(2),lane=finReplayLane(suite);assert.ok(out&&!extra.length);
-const pins={"language-fin":"c95c4f6118007781d02cb9a9407257033fb1ecd8b24c7fab3838ab41387dacaf","option-fin":"0d6ab1d3b12d4aa7a325f8513a1153eff0d5cc0ad423ac9bf4d820d5eabc86cf"};
+const pins={"language-fin": "c95c4f6118007781d02cb9a9407257033fb1ecd8b24c7fab3838ab41387dacaf","option-fin": "0d6ab1d3b12d4aa7a325f8513a1153eff0d5cc0ad423ac9bf4d820d5eabc86cf"};
 const raw=await readFile(new URL("../docs/evidence/candidate-226b7fe8/"+suite+".json",import.meta.url));assert.equal(sha256(raw),pins[suite]);
 const record=JSON.parse(raw),{hosted,verifier}=record,a=hosted.uploads.reviewed,route=record.routes.find(r=>r.route==="reviewed");
 assert.deepEqual([record.candidate,verifier,hosted.run,hosted.job,hosted.attempt,hosted.conclusion],[corpusCandidate,lane.verifier,lane.run,lane.job,1,"success"]);
@@ -23,4 +23,4 @@ const review=await withBoundedCandidateArchive(upload,saved,205,async root=>{
 	assert.equal(model.sourceIdentity.reviewedBindingIr.source,bytes.toString());
 	assert.equal(canonicalJson(JSON.parse(bytes)),bytes.toString());assert.deepEqual(lane.contract(JSON.parse(bytes)),route.contract);return bytes;
 });
-await writeFile(out,review,{flag:"wx"});console.log(suite,upload.id,review.length,sha256(review));
+await writeFile(out,review,{flag: "wx"});console.log(suite,upload.id,review.length,sha256(review));

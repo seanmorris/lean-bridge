@@ -52,7 +52,8 @@ await withBoundedCandidateArchive(a,null,160,async root=>{
 		const log=await readFile(join(dir,"producer.log"),"utf8");
 		assert.deepEqual([...log.matchAll(/^(\S+) verified package set: (\w+)$/gmu)].map(m=>m.slice(1)),[[route,hash]]);
 		assert.equal(sha256(await readFile(join(dir,"release/package-set-receipt.json"))),hash);
-		if(repair){
+		if(repair)
+{
 			const capture=trusted.captures.find(c=>c.pass===pass&&c.route===route),project=join(dir,"project"),reviewed=route==="reviewed-ir";
 			assert.equal(await readFile(join(dir,"build-capture.json"),"utf8"),canonicalJson(capture));assert.equal(capture.packageSet,hash);
 			assert.deepEqual(await nativeArtifactPaths(project),["Ledger.lean","Pulls.lean","lean-bridge.exports.json","lean-toolchain","lakefile.toml",...reviewed?["public.binding-ir.json"]:[]].sort());
@@ -62,7 +63,7 @@ await withBoundedCandidateArchive(a,null,160,async root=>{
 			assert.equal(await readFile(join(project,"lakefile.toml"),"utf8"),lake.toString()+'\n[[lean_lib]]\nname = "Pulls"\n');
 			assert.equal(sha256(await readFile(join(project,"lean-bridge.exports.json"))),capture.config);
 			if(reviewed)assert.equal(sha256(await readFile(join(project,"public.binding-ir.json"))),capture.review);
-		}
+}
 		buildEvents.push([pass,route,hash].join(" "));
 	}
 	if(events)assert.deepEqual(events.filter(e=>/^[ab] (ordinary-source|reviewed-ir) [a-f0-9]{64}$/u.test(e)),buildEvents);
@@ -75,7 +76,7 @@ await withBoundedCandidateArchive(a,null,160,async root=>{
 	const replayBytes=await readFile(dest),local=JSON.parse(replayBytes);
 	assert.deepEqual([local.revision,local.pins,local.clients,local.sources,local.trace,local.reports,local.verdict],
 		[host.revision,host.pins,host.clients,host.sources,host.trace,host.reports,host.verdict]);
-	const provenance={run: id,attempt: 1,job: job.id,upload: a.id,digest: a.digest,bytes: a.size_in_bytes,...repair?{log:logHash}:{}};
+	const provenance={run: id,attempt: 1,job: job.id,upload: a.id,digest: a.digest,bytes: a.size_in_bytes,...repair?{log: logHash}:{}};
 	const receipt={
 		product,verifier,provenance,pins: trusted
 		, hostedReceipt: sha256(hostBytes),replayReceipt: sha256(replayBytes)
@@ -83,7 +84,8 @@ await withBoundedCandidateArchive(a,null,160,async root=>{
 		, trace: host.trace,clients: host.clients,reports: host.reports
 		, signatures: ["php-wasm/iterator/ordinary-source/signature","php-wasm/iterator/reviewed-ir/signature"]
 	};
-	if(repair){checkPullsDeployments(old,trusted,local);assert.deepEqual(receipt.signatures,old.signatures);}
+	if(repair)
+{checkPullsDeployments(old,trusted,local);assert.deepEqual(receipt.signatures,old.signatures);}
 	else if(mode)verifiedPullsSignatures(receipt);
 	await writeFile(resolve(output),canonicalJson(receipt),{flag: "wx"});
 	console.log("64 independently repeated installed observations agree with the 64 hosted observations");

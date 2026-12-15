@@ -12,7 +12,7 @@ import {runTariffConsumer} from "./lib/repaired-perl-corpus-worker.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 const [checkout,route,config,mode,bins,out,saved,...extra]=process.argv.slice(2);assert.ok(out&&!extra.length);
 assert.ok(["ordinary","reviewed"].includes(route)&&perlProofConfigs.includes(config)&&perlProofModes.includes(mode));
-const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd,encoding:"utf8"}).trim();
+const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd,encoding: "utf8"}).trim();
 assert.equal(git("rev-parse","HEAD"),workshopPackageProduct);assert.equal(git("status","--porcelain","--untracked-files=no"),"");
 const old=await perlTariffControl(),pin=old.hosted.uploads["first-"+route],a=JSON.parse(corpusApi("artifacts/"+pin.upload));
 assert.deepEqual([a.id,a.digest,a.size_in_bytes,a.expired,a.workflow_run.id],[pin.upload,pin.digest,pin.bytes,false,old.hosted.run]);
@@ -26,4 +26,4 @@ await withBoundedCandidateArchive(control,null,16,async root=>{
 	assert.equal(bytes.toString(),canonicalJson(row));assert.equal(sha256(bytes),proof.report);
 	compareTariffInstall(local,row,old.resolver.packages[route],old.facts[route].receipt);
 });
-await writeFile(out,canonicalJson({scope:"historical-stock-cpan-tariff-install",route,hosted:old.hosted,local}),{flag:"wx"});console.log(route,config,mode,"passed");
+await writeFile(out,canonicalJson({scope: "historical-stock-cpan-tariff-install",route,hosted: old.hosted,local}),{flag: "wx"});console.log(route,config,mode,"passed");

@@ -32,7 +32,8 @@ for(const file of [...docPaths,...artifacts.filter(f=>f.startsWith(fixture+"/") 
 }
 const documentation=await jvmRecursiveCallableDocumentation(),ir=nativeRecursiveCallableReviewedIr();
 const control=repair?await recursiveJvmControl():null;
-if(repair){assert.deepEqual(inputs,control.inputs);assert.equal(sha256(canonicalJson(ir)),control.reviewSha);}
+if(repair)
+{assert.deepEqual(inputs,control.inputs);assert.equal(sha256(canonicalJson(ir)),control.reviewSha);}
 const tree={kind: "named",id: "lean:Structured.Tree"},declaration=ir.declarations.find(d=>d.source.declaration==="Structured.callRecursive");
 const callback=ir.types.find(t=>t.id===declaration.parameters[1].type.id).callable;
 assert.deepEqual([declaration.parameters[0].type,declaration.result.type,callback.parameters[0].type,callback.result.type],[tree,tree,tree,tree]);
@@ -64,14 +65,15 @@ try
 		await save(join(projectRoot,"lean-bridge.exports.json"),{schemaVersion: 1,modules: ["Structured"],targets: {maven: {name: "org.leanbridge:structured",version: "1.0.0"}},...route==="ordinary"?{exports,arities}:{}});
 		if(route==="reviewed") await save(join(projectRoot,"structured.binding-ir.json"),ir);
 		console.log(route+"/"+pass+": building original Maven package");
-		const cache={policy:"off",directory:null},build=await buildCanonicalProject({projectRoot,outputRoot,targets:["maven"],environment,cache});
+		const cache={policy: "off",directory: null},build=await buildCanonicalProject({projectRoot,outputRoot,targets: ["maven"],environment,cache});
 		const {receipt,receiptSha256}=await retainPackageSetEvidence(outputRoot,pass==="first"?handoff:join(root,"comparison-handoff"));
 		const path=join(outputRoot,"native/component/model.json"),bytes=await readFile(path),model=JSON.parse(bytes);
 		assert.equal(receipt.packages.length,1);const [pkg]=receipt.packages;
 		assert.deepEqual([pkg.name,pkg.target,pkg.version,pkg.runtimeDelivery,pkg.requires],["org.leanbridge:structured","maven","1.0.0","embedded",[]]);
 		assert.equal(Boolean(model.sourceIdentity.reviewedBindingIr),route==="reviewed");assert.equal(model.copiedGraph.callbacks.length,18);
 		const facts={sourceTreeSha256: receipt.source.treeSha256,receiptSha256,modelSha256: sha256(bytes),bindingIrSha256: model.bindingIrSha256,packages: receipt.packages};
-		if(repair){
+		if(repair)
+		{
 			const {readExportConfiguration}=await load("src/analyze/export-configuration.mjs"),config=await readExportConfiguration(projectRoot);
 			captures.push(await observeRecursiveJvmBuild({pass,route,projectRoot,outputRoot,cache,build,config,receipt,receiptSha256,model}));
 		}
@@ -86,9 +88,10 @@ try
 	const [pkg]=builds[0].packages,jar=pkg.artifacts.find(a=>a.path.endsWith(".jar")),pom=pkg.artifacts.find(a=>a.path.endsWith(".pom"));
 	assert.equal(pkg.artifacts.length,2);assert.ok(jar && pom);
 	const prereqs=await mkdtemp(join(scratch,"deps-"));
-	const dependencies=repair?await (await import("./lib/candidate-jvm-maven-prerequisites.mjs")).provideLockedMavenDependencies({handoff:prepared,pkg}):await prepareJvmCorpusDependencies({directory: prereqs,handoff: prepared,pkg,environment,clean: cleanEnvironment});
-	if(repair){
-		const f=builds[0];checkRecursiveJvmBuilds(captures,{route,tree:f.sourceTreeSha256,binding:f.bindingIrSha256,runtime:pkg.runtimeIdentity,receipt:f.receiptSha256,archive:jar.sha256,pom:pom.sha256},control,JSON.parse(await readFile(join(out,"lean-bridge.exports.json"))));
+	const dependencies=repair?await (await import("./lib/candidate-jvm-maven-prerequisites.mjs")).provideLockedMavenDependencies({handoff: prepared,pkg}):await prepareJvmCorpusDependencies({directory: prereqs,handoff: prepared,pkg,environment,clean: cleanEnvironment});
+	if(repair)
+	{
+		const f=builds[0];checkRecursiveJvmBuilds(captures,{route,tree: f.sourceTreeSha256,binding: f.bindingIrSha256,runtime: pkg.runtimeIdentity,receipt: f.receiptSha256,archive: jar.sha256,pom: pom.sha256},control,JSON.parse(await readFile(join(out,"lean-bridge.exports.json"))));
 		console.log("Verified recursive Maven author captures: "+sha256(canonicalJson(captures)));
 	}
 	await rm(prereqs,{recursive: true});

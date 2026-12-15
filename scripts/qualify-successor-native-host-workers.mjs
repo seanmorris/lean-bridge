@@ -37,12 +37,25 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			const inventory=await prepareNativeWorkerAuthor(project,h,route,{inspectLeanProject,prepareStaticWorkerProject},review);
 			const config=sha256(await readFile(join(project,"lean-bridge.exports.json")));if(repair)assert.equal(config,workerConfigDigests[h][route]);if(preflight)continue;
 			console.log("Worker SDK",pass,route,"started",root);
-			const options={projectRoot:project,outputRoot:release,targets:[h],environment:nativeFixtureEnvironment([h]),cache:{policy:"off",directory:null}};
+			const options={projectRoot: project,outputRoot: release,targets: [h],environment: nativeFixtureEnvironment([h]),cache: {policy: "off",directory: null}};
 			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
-			if(repair){
+			if(repair)
+			{
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(project),await realpath(release),[h]]);assert.equal(built.packages.length,1);
-				capture={product,host:h,route,pass,root,author:sha256(built.project),output:sha256(built.output),cache:options.cache,targets:built.targets,config,review:route==="reviewed"?sha256(review):null,
-					tree:inventory.sourceTreeSha256,binding:built.bindingIrSha256,...await captureNativeHostReceipt(built,h)};
+				capture={
+					product
+					, host: h
+					, route
+					, pass
+					, root
+					, author: sha256(built.project)
+					, output: sha256(built.output)
+					, cache: options.cache
+					, targets: built.targets
+					, config
+					, review: route==="reviewed"?sha256(review):null
+					, tree: inventory.sourceTreeSha256
+					, binding: built.bindingIrSha256,...await captureNativeHostReceipt(built,h)};
 			}
 			await mkdir(dir,{recursive: true});await retainPackageSetEvidence(release,join(dir,"handoff"));
 			for(const f of ["binding-ir.json","host-export-evidence.json"])await copyFile(join(release,f),join(dir,f));
@@ -51,7 +64,8 @@ for(const pass of preflight?["preflight"]:["first","second"])
 		{await rm(work,{recursive: true});}
 		await assert.rejects(access(work),{code: "ENOENT"});
 		const {sdk,facts}=await inspectWorker(dir,h,route);sdks[route]=sdk;const entry={root,facts};builds.push(entry);await save(join(dir,"author.json"),{root});
-		if(repair){checkWorkerRebuild(original,pass,entry,capture,roots);captures.push(capture);}
+		if(repair)
+		{checkWorkerRebuild(original,pass,entry,capture,roots);captures.push(capture);}
 		if(pass==="second")assert.deepEqual(facts,passes.first.builds[builds.length-1].facts);
 		console.log("Worker SDK",pass,route,"built",workerHash(entry));clean();
 	}

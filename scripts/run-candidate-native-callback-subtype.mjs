@@ -37,9 +37,9 @@ async function stage(dir,out)
 			"import {buildCanonicalProject as build} from "+real("src/build/canonical-build.mjs")+";"
 			, "import {sha256} from "+real("src/capsule/node.mjs")+";import {writeFile,readFile} from 'node:fs/promises';import {basename,dirname,join} from 'node:path';"
 			, "export async function buildCanonicalProject(o){const r=await build({...o,cache:{policy:'off',directory:null}});"
-			, ...repair?["if(r.project!==o.projectRoot||r.output!==o.outputRoot||JSON.stringify([...r.targets].sort())!==JSON.stringify(['c','cpp']))throw Error('Unexpected built roots or targets');",
-				"const receipt=JSON.parse(await readFile(join(r.output,'package-set-receipt.json')));const hashes=receipt.packages.flatMap(p=>p.artifacts.map(a=>a.sha256)).sort();",
-				"if(hashes.length!==2||JSON.stringify(hashes)!==JSON.stringify(r.packages.map(p=>p.sha256).sort()))throw Error('Built archives differ from handoff');"]:[]
+			, ...repair?["if(r.project!==o.projectRoot||r.output!==o.outputRoot||JSON.stringify([...r.targets].sort())!==JSON.stringify(['c','cpp']))throw Error('Unexpected built roots or targets');"
+				, "const receipt=JSON.parse(await readFile(join(r.output,'package-set-receipt.json')));const hashes=receipt.packages.flatMap(p=>p.artifacts.map(a=>a.sha256)).sort();"
+				, "if(hashes.length!==2||JSON.stringify(hashes)!==JSON.stringify(r.packages.map(p=>p.sha256).sort()))throw Error('Built archives differ from handoff');"]:[]
 			, "const route=basename(dirname(o.projectRoot)).replace(/-author$/u,'');if(!['ordinary','reviewed'].includes(route))throw Error('Unknown subtype author');"
 			, "const record={policy:'off',project:sha256(o.projectRoot),output:sha256(o.outputRoot),receipt:sha256(await readFile(join(o.outputRoot,'package-set-receipt.json')))};"
 			, "await writeFile(join("+JSON.stringify(out)+",'cache-'+route+'.json'),JSON.stringify(record),{flag:'wx'});return r;}"

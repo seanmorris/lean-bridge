@@ -1,3 +1,4 @@
+/** @file Distinguish omitted Ruby defaults from explicitly supplied nil values. */
 import assert from "node:assert/strict";
 import test from "node:test";
 import {defaultApiForms,checkDefaultApi} from "../../scripts/lib/candidate-portable-defaults-replay.mjs";

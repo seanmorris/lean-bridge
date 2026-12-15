@@ -34,8 +34,8 @@ const routes=[],uploads={};for(const route of nativeSignatureRoutes)
 	const lane={
 		only: suite
 		, host: group
-		, tag:repair?"repaired-"+tag:tag
-		, artifactProduct:product
+		, tag: repair?"repaired-"+tag:tag
+		, artifactProduct: product
 		, workflow: "candidate-"+tag+".yml"
 		, title: managed?"Installed finite Lean specializations on Java, Kotlin and C#":portable?"Installed finite Lean specializations on two CPythons, MRI and Rust":"Installed finite Lean specializations in C and C++"
 		, setup: managed?["Check out the verifier and boundary clients","Check out the immutable candidate","Install pinned Lean and downstream managed tools"]:portable?["Check out the verifier and boundary clients","Check out the immutable candidate","Verify author inputs and install pinned Lean and Rust","Validate specialization author inputs and all installed client sources","Select pinned downstream tools"]:["Check out the verifier","Check out the immutable candidate","Install pinned Lean and native compilers"]
@@ -75,5 +75,5 @@ if(portable)
 	assert.deepEqual(a.tools,b.tools);assert.deepEqual(a.rows.rust.vendor,b.rows.rust.vendor);assert.deepEqual(a.contract,b.contract);
 	if(run.conclusion==="success")assert.ok(routes.every(r=>!r.unavailable.length));assert.ok(Object.keys(a.rows).some(h=>a.rows[h].runs && b.rows[h].runs));
 }
-clean();const receipt=canonicalJson({schemaVersion: 1,scope:(repair?"repaired-":"installed-")+group+"-specializations",candidate:product,verifier,hosted: {run: run.id,job: job.id,attempt: 1,conclusion: job.conclusion,uploads},log: sha256(log),routes});
+clean();const receipt=canonicalJson({schemaVersion: 1,scope: (repair?"repaired-":"installed-")+group+"-specializations",candidate: product,verifier,hosted: {run: run.id,job: job.id,attempt: 1,conclusion: job.conclusion,uploads},log: sha256(log),routes});
 await writeFile(output,receipt,{flag: "wx"});console.log("native specializations replay: "+sha256(receipt));

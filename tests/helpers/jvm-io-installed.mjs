@@ -51,8 +51,10 @@ test("the JVM immediate owner calls only the selected cursor operations, without
 	assert.equal(entry.watch, undefined);
 	assert.equal(entry.task, undefined);
 	assert.match(entry.source, /LB_JVM_OWNER\(call\)\(cursor_on_owner/u);
-	for(const m of [{...method, symbol: symbol + "_foreign"}, {...method, names: {...names, next: names.close}},
-		{...method, names: {...names, poll: symbol + "_poll"}}])
+	for(const m of [
+		{...method, symbol: symbol + "_foreign"}
+		, {...method, names: {...names, next: names.close}}
+		, {...method, names: {...names, poll: symbol + "_poll"}}])
 		assert.throws(() => jvmIOEntry({methods: [m]}, prefix), /Unverified JVM immediate/u);
 	assert.throws(() => jvmIOEntry({methods: [method], wait: "wait"}, prefix, "reactor"), /immediate cursor operations/u);
 });

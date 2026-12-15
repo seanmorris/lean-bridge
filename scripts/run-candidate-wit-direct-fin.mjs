@@ -37,6 +37,7 @@ const run=async({profile,load,pkg,handoff,environment,source,bounds,records})=>{
 			rows.push({id,source: wit.sourceSha256,coldRuns: wit.repeatExecutions,cold,relocated,record: hash(evidence)});
 		}
 		const client={archive: pkg.artifacts[0].sha256,rows};witDirectFinObserved(profile,client);return client;
-	}finally{await rm(scratch,{recursive: true});}
+	}finally
+	{await rm(scratch,{recursive: true});}
 };
 await runDirectFinHosts(checkout,dest,{name: "WIT",hosts: witFinHosts,settings: witFinSettings,sources: witFinSources,trees: witFinTrees,reviewSha: witFinReview,prepareAuthor: prepareWitFinAuthor,inputs: witDirectFinInputs,tools,run,observed: witDirectFinObserved});

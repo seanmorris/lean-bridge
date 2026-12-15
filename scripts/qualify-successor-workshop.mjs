@@ -52,10 +52,11 @@ for(const pass of preflight?["preflight"]:["first","second"])
 				await writeFile(cfg,canonicalJson(config));
 				const tree=(await inspectLeanProject(author)).sourceTreeSha256;assert.equal(tree,expected.sourceTree);
 				const configHash=sha256(await readFile(cfg)),review=route==="reviewed"?sha256(await readFile(join(author,"workshop.binding-ir.json"))):null;
-				if(repair){assert.equal(configHash,hostWorkshopConfig[host][route]);assert.equal(review,expected.review);}
+				if(repair)
+				{assert.equal(configHash,hostWorkshopConfig[host][route]);assert.equal(review,expected.review);}
 				roots.push(sha256(work));if(preflight)continue;
 				console.log("building",pass,host,route,tree);
-				const options={projectRoot:author,outputRoot:release,targets:[host],environment:nativeFixtureEnvironment([host]),cache:{policy:"off",directory:null}};
+				const options={projectRoot: author,outputRoot: release,targets: [host],environment: nativeFixtureEnvironment([host]),cache: {policy: "off",directory: null}};
 				const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
 				await mkdir(folder,{recursive: true});const {receipt,receiptSha256}=await retainPackageSetEvidence(release,join(folder,"handoff"));
 				const [pkg]=receipt.packages,[archive]=pkg.artifacts;
@@ -64,10 +65,23 @@ for(const pass of preflight?["preflight"]:["first","second"])
 				assert.equal(doc.toString(),canonicalJson(api));assert.deepEqual([e.reviewedSourceSha256,e.sourceTreeSha256],[expected.review,tree]);
 				for(const file of ["binding-ir.json","host-export-evidence.json"])await copyFile(join(release,file),join(folder,file));
 				const record={host,route,tree,receipt: receiptSha256,archive,runtime: pkg.runtimeIdentity,binding,document: sha256(doc),elaboration: sha256(elab)};
-				if(repair){
+				if(repair)
+				{
 					assert.deepEqual([built.project,built.output],[await realpath(author),await realpath(release)]);
-					const cap={product,pass,host,route,root:sha256(work),author:sha256(built.project),output:sha256(built.output),targets:built.targets,cache:options.cache,
-						tree,config:configHash,review,binding:built.bindingIrSha256,...await captureNativeHostReceipt(built,host)};
+					const cap={
+						product
+						, pass
+						, host
+						, route
+						, root: sha256(work)
+						, author: sha256(built.project)
+						, output: sha256(built.output)
+						, targets: built.targets
+						, cache: options.cache
+						, tree
+						, config: configHash
+						, review
+						, binding: built.bindingIrSha256,...await captureNativeHostReceipt(built,host)};
 					checkWorkshopBuild(baseline,pass,host,route,record,cap,seen);captures.push(cap);
 				}
 				if(pass==="first")first.push(record);
@@ -77,13 +91,15 @@ for(const pass of preflight?["preflight"]:["first","second"])
 			}
 			finally
 			{await rm(work,{recursive: true});}
-			await assert.rejects(access(work),{code:"ENOENT"});
+			await assert.rejects(access(work),{code: "ENOENT"});
 			clean();
 		}
-		if(repair&&!preflight){
+		if(repair&&!preflight)
+		{
 			const sdks={};
 			for(const route of ["ordinary","peer","reviewed"])sdks[route]=await workshopSdk(out,host,route,pass,pass);
-			for(const route of ["ordinary","reviewed"])for(const order of [["workshop","peer"],["peer","workshop"]]){
+			for(const route of ["ordinary","reviewed"])for(const order of [["workshop","peer"],["peer","workshop"]])
+			{
 				const pair={pass,host,route,...await moveWorkshopPair(sdks[route],sdks.peer,caller,order)};checkWorkshopClient(baseline,pair);pairs.push(pair);
 				console.log("Workshop deployed",pass,host,route,order.join(","),sha256(canonicalJson(pair)));
 			}
@@ -93,8 +109,10 @@ for(const pass of preflight?["preflight"]:["first","second"])
 }
 assert.equal(new Set(roots).size,preflight?6:12);
 if(preflight)console.log("All six original author trees, independent host contracts and public callers match.");
-else {
-	if(repair){assert.equal(captures.length,12);assert.equal(seen.size,36);assert.equal(pairs.length,16);}
-	const raw=canonicalJson({product,verifier,roots,rows:first,...repair?{captures,pairs}:{}});
-	await writeFile(join(out,"comparison.json"),raw,{flag:"wx"});if(repair)console.log("Workshop repaired",sha256(raw));
+else
+{
+	if(repair)
+	{assert.equal(captures.length,12);assert.equal(seen.size,36);assert.equal(pairs.length,16);}
+	const raw=canonicalJson({product,verifier,roots,rows: first,...repair?{captures,pairs}:{}});
+	await writeFile(join(out,"comparison.json"),raw,{flag: "wx"});if(repair)console.log("Workshop repaired",sha256(raw));
 }

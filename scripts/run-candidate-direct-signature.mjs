@@ -64,12 +64,14 @@ if(dest==="--preflight")
 	if(repair)
 	{
 		const trees=[],{inspectLeanProject}=await load("src/analyze/lean-project.mjs"),scratch=await mkdtemp(join(tmpdir(),"lb-signature-inputs-"));
-		try{for(const route of dependentPaths)
+		try
+		{for(const route of dependentPaths)
 		{
-			const project=join(scratch,route),spec=select(route);await cp(join(cwd,fixture),project,{recursive:true});
+			const project=join(scratch,route),spec=select(route);await cp(join(cwd,fixture),project,{recursive: true});
 			await save(project,"lean-bridge.exports.json",canonicalJson(spec.configuration));if(spec.reviewed)await save(project,"api.binding-ir.json",canonicalJson(spec.expected));
 			trees.push((await inspectLeanProject(project)).sourceTreeSha256);
-		}}finally{await rm(scratch,{recursive:true});}
+		}}finally
+		{await rm(scratch,{recursive: true});}
 		const client="tests/fixtures/candidate-npm-consumers/",hashSource=async p=>sha256(await readFile(new URL("../"+p,import.meta.url)));
 		const source=await hashSource(specialized?"tests/fixtures/specialization-consumers/javascript.mjs":client+suite+".mjs");
 		const typed=await hashSource(client+(fin?"reviewedcallbacks":specialized?"specialized":"dependentsignatures")+".ts"),extra=specialized?await hashSource(client+"specialized-node.mjs"):null;

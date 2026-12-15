@@ -23,7 +23,7 @@ if(dest==="--preflight")
 	if(repair)
 	{
 		const blob=p=>sha256(execFileSync("git",["show","HEAD:"+p],{cwd}));
-		const inputs={test:blob("tests/"+cfg.test),caller:blob("tests/fixtures/"+cfg.caller),checker:suite==="optional-parameter"?blob("scripts/check-optional-parameter-npm-ci.mjs"):null};
+		const inputs={test: blob("tests/"+cfg.test),caller: blob("tests/fixtures/"+cfg.caller),checker: suite==="optional-parameter"?blob("scripts/check-optional-parameter-npm-ci.mjs"):null};
 		console.log(suite+" repaired inputs "+checkSignatureInputs(suite,inputs));
 	}
 	for(const path of ["tests/"+cfg.test,"tests/fixtures/"+cfg.caller,...suite==="optional-parameter"?["scripts/run-optional-parameter-npm-ci.sh","scripts/check-optional-parameter-npm-ci.mjs"]:[]])

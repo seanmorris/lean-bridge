@@ -107,9 +107,10 @@ for(const route of selected?[selected]:routes)
 			assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(targets).sort());assert.ok(receipt.packages.every(p=>p.role==="component" && p.artifacts.length===(p.target==="maven"?2:1)));
 			assert.equal(receipt.source.treeSha256,sourceTreeSha256);
 			const identity={receipt: result.receiptSha256,sourceTree: sourceTreeSha256,binding: built.bindingIrSha256,model: sha256(bytes),archives: receipt.packages.flatMap(p=>p.artifacts)};
-			if(repair){
-				captures.push(await observeSpecializationBuild({options,built,config:configurationRecord,route,pass,cohort,receipt,identity,model}));
-				if(pass==="second")checkSpecializationBuilds(cohort,route,captures,identity,{config:sha256(canonicalJson(cfg)),configuration:configurationRecord.sha256,runtime:receipt.profiles[0].runtimeIdentity,review:reviewed?sha256(canonicalJson(expected)):null});
+			if(repair)
+			{
+				captures.push(await observeSpecializationBuild({options,built,config: configurationRecord,route,pass,cohort,receipt,identity,model}));
+				if(pass==="second")checkSpecializationBuilds(cohort,route,captures,identity,{config: sha256(canonicalJson(cfg)),configuration: configurationRecord.sha256,runtime: receipt.profiles[0].runtimeIdentity,review: reviewed?sha256(canonicalJson(expected)):null});
 			}
 			if(!builds.length)
 			{

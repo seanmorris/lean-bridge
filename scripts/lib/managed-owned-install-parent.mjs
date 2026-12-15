@@ -27,7 +27,7 @@ export function managedOwnedInstallParent(group,cwd,raw,repair)
 	const ids={run: r.hosted.run,job: r.hosted.job};
 	if(!repair)assert.deepEqual(ids,{run: oldRun,job: oldJob});
 	else if(group==="dotnet")assert.deepEqual(ids,{run: 49016462448,job: 150767670913});
-	else if(group==="jvm")assert.deepEqual(ids,{run:49042264206,job:150851243255});
+	else if(group==="jvm")assert.deepEqual(ids,{run: 49042264206,job: 150851243255});
 	else if(group==="php")assert.deepEqual(ids,{run: 49019043863,job: 150775996978});
 	assert.deepEqual([r.scope,r.group,r.candidate,r.verifier,r.hosted.attempt],
 		[repair?"repaired-managed-owned-checked-records":"managed-owned-checked-records",group,candidate,repair?repairedManagedOwnedVerifier:managedOwnedVerifier,1]);

@@ -1,3 +1,4 @@
+/** @file Count public Packet fields once across the JVM installations. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
@@ -12,12 +13,17 @@ test("only public JVM packet field positions are accepted, atomically and once",
 	const partial=new Map([[jvmPacketKeys(r).at(-1),"existing"]]);assert.throws(()=>addJvmPacketFields(partial,ledger,read));assert.equal(partial.size,1);
 });
 test("both original passes, authorized compiler controls, source paths and pinned hosted bytes are necessary",()=>{
-	for(const change of [x=>{delete x.suites.aliases.originals.second;},x=>{x.suites.variants.originals.first.test=x.suites.aliases.originals.first.test;},
-		x=>{x.hosted.uploads["variants-control"].id=x.hosted.uploads["aliases-control"].id;},x=>{x.hosted.attempt=2;},
-		x=>{x.suites.aliases.routes["reviewed-ir"]=x.suites.aliases.routes["ordinary-source"];},x=>{x.suites.variants.routes["reviewed-ir"].callers.kotlin.launches=1;}]){
+	for(const change of [
+		x=>{delete x.suites.aliases.originals.second;}
+		, x=>{x.suites.variants.originals.first.test=x.suites.aliases.originals.first.test;}
+
+		, x=>{x.hosted.uploads["variants-control"].id=x.hosted.uploads["aliases-control"].id;}
+		, x=>{x.hosted.attempt=2;}
+		, x=>{x.suites.aliases.routes["reviewed-ir"]=x.suites.aliases.routes["ordinary-source"];}
+		, x=>{x.suites.variants.routes["reviewed-ir"].callers.kotlin.launches=1;}]){
 		const wrong=structuredClone(r);change(wrong);assert.throws(()=>jvmPacketKeys(wrong));
-	}
+		}
 	const wrong=structuredClone(r);wrong.suites.aliases.originals.first.tap="c".repeat(64);
-	const raw=Buffer.from(canonicalJson(wrong)),out=new Map();assert.throws(()=>addJvmPacketFields(out,{...ledger,jvmPacketFields:{...ledger.jvmPacketFields,sha256:sha256(raw)}},()=>raw));
+	const raw=Buffer.from(canonicalJson(wrong)),out=new Map();assert.throws(()=>addJvmPacketFields(out,{...ledger,jvmPacketFields: {...ledger.jvmPacketFields,sha256: sha256(raw)}},()=>raw));
 	assert.equal(out.size,0);
 });

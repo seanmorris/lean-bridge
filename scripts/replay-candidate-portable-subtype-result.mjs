@@ -21,10 +21,12 @@ assert.equal(sha256(reviewBytes),donor.donorReview); assert.equal(donor.candidat
 const site = positiveExportResult(review), rows = {};
 const lean = git(corpusCandidate,"tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean");
 assert.equal(sha256(lean),positiveSource); assert.match(lean.toString(),/def callHost \(callback : Positive → Positive\) : Positive :=/u);
-for(const {ext,digest} of Object.values(resultClients)) {
+for(const {ext,digest} of Object.values(resultClients))
+{
 	assert.equal(sha256(git(donor.verifier,"scripts/fixtures/candidate-checked-callbacks/subtype."+ext)),digest);
 }
-for(const route of ["ordinary","reviewed"]) {
+for(const route of ["ordinary","reviewed"])
+{
 	const u = donor.uploads[route], row = donor.routes[route];
 	const a = JSON.parse(execFileSync("gh",["api","repos/seanmorris/lean-bridge/actions/artifacts/"+u.id]));
 	assert.deepEqual([a.id,a.workflow_run.id,a.workflow_run.head_sha,a.size_in_bytes,a.digest,a.expired],
@@ -36,18 +38,19 @@ for(const route of ["ordinary","reviewed"]) {
 		assert.equal(m.sourceIdentity.modules.find(v=>v.module==="CallbackSubtypes")?.source.sha256,positiveSource);
 		const comparison = await readFile(join(root,"comparison.json")), c = JSON.parse(comparison);
 		assert.equal(sha256(comparison),row.comparison);
-		const handoff=join(root,"handoff"), {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
+		const handoff=join(root,"handoff"), {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 		assert.equal(result.receiptSha256,row.receipt); assert.equal(receipt.source.treeSha256,row.sourceTree);
 		const clients = {};
-		for(const host of Object.keys(resultClients)) {
+		for(const host of Object.keys(resultClients))
+{
 			const pkg = receipt.packages.find(v=>v.target===row.packages[host].target);
 			const {facts} = await inspectLanguageFinPackage(handoff,pkg,route,"callback-subtype",review);
 			assert.deepEqual(facts,row.packages[host]); assert.deepEqual(c.runs[host],row.runs[host]);
 			clients[host] = positiveResultObservation(host,row);
-		}
+}
 		console.log(route + ": inspected actual Ruby and Rust models and both deployment locations");
-		return {upload:u.id,receipt:row.receipt,model:row.model,binding:row.binding,site,clients};
+		return {upload: u.id,receipt: row.receipt,model: row.model,binding: row.binding,site,clients};
 	});
 }
-const bytes=canonicalJson({schemaVersion:1,scope:"installed-portable-subtype-export-result",candidate:corpusCandidate,donor:subtypeDonor,source:positiveSource,rows});
-await writeFile(resolve(dest),bytes,{flag:"wx"}); console.log("Verified direct subtype results: "+sha256(bytes));
+const bytes=canonicalJson({schemaVersion: 1,scope: "installed-portable-subtype-export-result",candidate: corpusCandidate,donor: subtypeDonor,source: positiveSource,rows});
+await writeFile(resolve(dest),bytes,{flag: "wx"}); console.log("Verified direct subtype results: "+sha256(bytes));

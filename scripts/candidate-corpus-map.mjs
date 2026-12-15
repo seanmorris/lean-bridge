@@ -139,7 +139,8 @@ for(const row of candidateGapRows(doc,slices,exact))
 			assert.equal(row.family,"primitive");unitCallbackSupplements[row.profile]=(unitCallbackSupplements[row.profile]??0)+1;
 		}
 		else if(["perl-collection-exports","perl-structured-callables"].includes(evidence)) assert.equal(row.family,"collection");
-		else {assert.ok(group,evidence); group[row.family]++;}
+		else
+		{assert.ok(group,evidence); group[row.family]++;}
 	}
 	family[row.family] = (family[row.family]??0)+1;
 	counts[row.profile] = (counts[row.profile]??0)+1;

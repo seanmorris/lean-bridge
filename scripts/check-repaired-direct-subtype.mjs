@@ -1,4 +1,4 @@
-/** Verify the same candidate image that will be retained as two original Actions uploads. */
+/** @file Verify the same candidate image that will be retained as two original Actions uploads. */
 import assert from "node:assert/strict";
 import {realpath} from "node:fs/promises";
 import {join} from "node:path";

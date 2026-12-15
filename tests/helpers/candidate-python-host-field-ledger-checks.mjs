@@ -1,3 +1,4 @@
+/** @file Limit Rack coverage to two Python host-object fields. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
@@ -10,10 +11,12 @@ test("Rack contributes exactly two host-object field cases, without overwriting 
 });
 test("Rack rejects field substitutions, missing builds, wrong CPython ABI, manual runtime installs and unrelated caller reports",()=>{
 	for(const change of [
-		r=>{r.floors["311"].facts.ordinary.sites.fields=["self"];},r=>{r.floors["312"].builds.pop();},
-		r=>{r.floors["311"].facts.ordinary.packs.component.artifact.path=r.floors["312"].facts.ordinary.packs.component.artifact.path;},
-		r=>{r.floors["311"].installs.reviewed.resolved.runtime.requested=true;},r=>{r.floors["312"].installs.ordinary.relocated={};},
-		r=>{r.floors["311"].builds[1].executions.ordinary=r.floors["311"].builds[1].executions.reviewed;},
-		r=>{r.hosted.uploads["311-second"].upload=r.hosted.uploads.control.upload;}
+		r=>{r.floors["311"].facts.ordinary.sites.fields=["self"];}
+		, r=>{r.floors["312"].builds.pop();}
+		, r=>{r.floors["311"].facts.ordinary.packs.component.artifact.path=r.floors["312"].facts.ordinary.packs.component.artifact.path;}
+		, r=>{r.floors["311"].installs.reviewed.resolved.runtime.requested=true;}
+		, r=>{r.floors["312"].installs.ordinary.relocated={};}
+		, r=>{r.floors["311"].builds[1].executions.ordinary=r.floors["311"].builds[1].executions.reviewed;}
+		, r=>{r.hosted.uploads["311-second"].upload=r.hosted.uploads.control.upload;}
 	]){const r=JSON.parse(read("python-host-fields"));change(r);assert.throws(()=>pythonHostFieldKeys(r));}
 });
