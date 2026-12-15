@@ -10,10 +10,10 @@ test("independent Fin contract rejects dropped, rounded, and transposed bounds",
 	const original=nativeFinReviewedIr();assert.equal(sha256(canonicalJson(original)),directFinReview);
 	checkDirectFinDeclarations(original);
 	const cuts=[
-		ir=>ir.declarations.pop(),ir=>{ir.declarations[0]=ir.declarations[1];},
-		(_ir,get)=>{get("impossible").parameters[0]=null;},
-		(_ir,get)=>{get("succHuge").result.bound=(2n**64n).toString();},
-		(_ir,get)=>{get("wrap").parameters[0]=get("wrap").result;get("wrap").result=null;}
+		ir=>ir.declarations.pop(),ir=>{ir.declarations[0]=ir.declarations[1];}
+		, (_ir,get)=>{get("impossible").parameters[0]=null;}
+		, (_ir,get)=>{get("succHuge").result.bound=(2n**64n).toString();}
+		, (_ir,get)=>{get("wrap").parameters[0]=get("wrap").result;get("wrap").result=null;}
 	];
 	for(const cut of cuts)
 	{

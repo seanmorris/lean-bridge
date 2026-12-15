@@ -1,3 +1,4 @@
+/** @file Verify Composer signature calls from installed PHP applications. */
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
@@ -14,10 +15,12 @@ for(const [suite,want] of [["defaults",2],["dependent",2],["specializations",6]]
 	const h=await composerSignatureHistory(),control=await bytes("composer-"+suite+"-install-control.json"),r=JSON.parse(await bytes("composer-"+suite+"-installs.json"));
 	const check=x=>stockComposerSignaturePositions(suite,h,control,x,new Set());
 	assert.equal(check(r).length,want);
-	for(const alter of [x=>x.hosted.attempt++,x=>x.installs.reverse(),x=>x.installs[0].archive.bytes++,
-		x=>x.installs[1].observations[1].sources.strict=x.installs[1].observations[1].sources.weak,
-		x=>delete x.installs[0].observations[0].calls.observations.relocated.strict,
-		x=>delete x.installs[0].observations[1].calls.resolved["brick/math"],x=>x.builds.product=h.candidate]){
+	for(const alter of [
+		x=>x.hosted.attempt++,x=>x.installs.reverse(),x=>x.installs[0].archive.bytes++
+		, x=>x.installs[1].observations[1].sources.strict=x.installs[1].observations[1].sources.weak
+		, x=>delete x.installs[0].observations[0].calls.observations.relocated.strict
+		, x=>delete x.installs[0].observations[1].calls.resolved["brick/math"]
+		, x=>x.builds.product=h.candidate]){
 		const changed=structuredClone(r);alter(changed);assert.throws(()=>check(changed));
-	}
+		}
 });

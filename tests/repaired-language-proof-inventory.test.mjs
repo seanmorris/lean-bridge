@@ -1,3 +1,4 @@
+/** @file Check the installed proof-argument inventory by language. */
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
@@ -10,13 +11,16 @@ for(const profile of Object.keys(languageProofReceipts))test(profile+" proof cas
 	assert.throws(()=>check(pair,[ids[0]]));
 	const client=v=>v.repaired.application.installs[1].applications[0];
 	for(const change of [
-		v=>v.repaired=v.earlier,v=>v.repaired.producer.hosted.job++,v=>v.repaired.application.installs.reverse(),
-		v=>v.earlier.producer.rows[1].builds[1].output=v.earlier.producer.rows[0].builds[0].output,
-		v=>{client(v).archive="0".repeat(64);},v=>{client(v).resolution.requested=["wrong"];},
-		v=>{const c=client(v);if(profile==="rust")c.rejected.message="package missing";else c.stages[1].rejected.diagnostic="package missing";},
-		v=>{const c=client(v);if(profile==="rust")c.source="0".repeat(64);else c.caller="0".repeat(64);},
-		v=>{const c=client(v);if(profile==="rust")c.observations.pop();else c.stages.pop();},
-		v=>v.repaired.application.installs[0].applications.pop()
+		v=>v.repaired=v.earlier
+		, v=>v.repaired.producer.hosted.job++
+		, v=>v.repaired.application.installs.reverse()
+		, v=>v.earlier.producer.rows[1].builds[1].output=v.earlier.producer.rows[0].builds[0].output
+		, v=>{client(v).archive="0".repeat(64);}
+		, v=>{client(v).resolution.requested=["wrong"];}
+		, v=>{const c=client(v);if(profile==="rust")c.rejected.message="package missing";else c.stages[1].rejected.diagnostic="package missing";}
+		, v=>{const c=client(v);if(profile==="rust")c.source="0".repeat(64);else c.caller="0".repeat(64);}
+		, v=>{const c=client(v);if(profile==="rust")c.observations.pop();else c.stages.pop();}
+		, v=>v.repaired.application.installs[0].applications.pop()
 	]){const bad=structuredClone(pair);change(bad);assert.throws(()=>check(bad));}
-	await assert.rejects(installedLanguageProof(n=>n===file?Buffer.from(JSON.stringify({...r,positions:[...ids,profile+"/proof/ordinary-source/field"]})):bytes(n),new Set()));
+	await assert.rejects(installedLanguageProof(n=>n===file?Buffer.from(JSON.stringify({...r,positions: [...ids,profile+"/proof/ordinary-source/field"]})):bytes(n),new Set()));
 });

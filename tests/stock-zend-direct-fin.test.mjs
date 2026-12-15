@@ -1,3 +1,4 @@
+/** @file Check direct bounded integer mappings in the Zend extension. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
@@ -11,16 +12,16 @@ test("the exact historical direct-Fin controls independently resolve all three r
 	for(const record of Object.values(r.records))for(const which of ["original","boundary"])assert.equal(record.stock.installed[which].executions.length,12);
 });
 for(const [name,edit] of Object.entries({
-	"wrong producer upload":r=>r.uploads["ordinary-source"].id=1,
-	"missing second compiler pass":r=>r.records["reviewed-ir"].originals.pop(),
-	"wrong boundary source":r=>{const s=r.records["ordinary-source"].stock.installed;s.boundary.program=s.original.program;},
-	"wrong bound result":r=>r.records["ordinary-source"].stock.installed.boundary.executions[0].observation.boundary="accepted out of range",
-	"wrong PHP word size":r=>r.records["ordinary-source"].stock.installed.original.executions[0].observation.word_bits=64,
-	"missing browser mode":r=>r.records["ordinary-source"].stock.installed.original.executions.shift(),
-	"missing library phases":r=>r.records["reviewed-ir"].stock.installed.boundary.phases="0".repeat(64),
-	"changed relocated results":r=>r.records["ordinary-source"].stock.relocated="0".repeat(64),
-	"manually selected runtime":r=>{const v=r.records["ordinary-source"];v.stock.npm.direct[v.packages.zend.coordinates.runtime.name]="1.0.0";},
-	"wrong Composer dependency":r=>r.records["reviewed-ir"].stock.composer.packages["brick/math"].shasum="0".repeat(40)
+	"wrong producer upload": r=>r.uploads["ordinary-source"].id=1
+	, "missing second compiler pass": r=>r.records["reviewed-ir"].originals.pop()
+	, "wrong boundary source": r=>{const s=r.records["ordinary-source"].stock.installed;s.boundary.program=s.original.program;}
+	, "wrong bound result": r=>r.records["ordinary-source"].stock.installed.boundary.executions[0].observation.boundary="accepted out of range"
+	, "wrong PHP word size": r=>r.records["ordinary-source"].stock.installed.original.executions[0].observation.word_bits=64
+	, "missing browser mode": r=>r.records["ordinary-source"].stock.installed.original.executions.shift()
+	, "missing library phases": r=>r.records["reviewed-ir"].stock.installed.boundary.phases="0".repeat(64)
+	, "changed relocated results": r=>r.records["ordinary-source"].stock.relocated="0".repeat(64)
+	, "manually selected runtime": r=>{const v=r.records["ordinary-source"];v.stock.npm.direct[v.packages.zend.coordinates.runtime.name]="1.0.0";}
+	, "wrong Composer dependency": r=>r.records["reviewed-ir"].stock.composer.packages["brick/math"].shasum="0".repeat(40)
 }))test("reject independent direct-Fin control with "+name,()=>{const r=JSON.parse(raw);edit(r);assert.throws(()=>readStockZendFinControl(history,Buffer.from(canonicalJson(r))));});
 const current=read("package-repair-f3376a0/zend-direct-fin-installs.json");
 test("both repaired public packages qualify exactly four direct PHP-Wasm Fin sites, not repeated realms or modes",()=>{
@@ -30,14 +31,14 @@ test("both repaired public packages qualify exactly four direct PHP-Wasm Fin sit
 	assert.throws(()=>installedStockZendFin(Buffer.from(canonicalJson(history)),Buffer.concat([current,Buffer.from("\n")]),new Set()));
 });
 for(const [name,edit] of Object.entries({
-	"old producer":r=>r.product=JSON.parse(raw).product,
-	"wrong hosted upload":r=>r.uploads["reviewed-ir"].id=1,
-	"same author twice":r=>r.records["ordinary-source"].originals[1].capture.author=r.records["ordinary-source"].originals[0].capture.author,
-	"enabled build cache":r=>r.records["ordinary-source"].originals[0].capture.cache.policy="read-write",
-	"wrong author snapshot":r=>r.records["reviewed-ir"].originals[0].capture.manifest.source.lakeSnapshotSha256="0".repeat(64),
-	"wrong package role":r=>r.records["ordinary-source"].originals[1].capture.manifest.packages[0].role="wrong-role",
-	"wrong boundary source":r=>r.records["reviewed-ir"].stock.installed.boundary.program="0".repeat(64),
-	"missing browser mode":r=>r.records["reviewed-ir"].stock.installed.original.executions.shift(),
-	"wrong relocated observation":r=>r.records["ordinary-source"].stock.relocated="0".repeat(64),
-	"manually wired runtime":r=>{const v=r.records["reviewed-ir"];v.stock.npm.direct[v.packages.zend.coordinates.runtime.name]="1.0.0";}
+	"old producer": r=>r.product=JSON.parse(raw).product
+	, "wrong hosted upload": r=>r.uploads["reviewed-ir"].id=1
+	, "same author twice": r=>r.records["ordinary-source"].originals[1].capture.author=r.records["ordinary-source"].originals[0].capture.author
+	, "enabled build cache": r=>r.records["ordinary-source"].originals[0].capture.cache.policy="read-write"
+	, "wrong author snapshot": r=>r.records["reviewed-ir"].originals[0].capture.manifest.source.lakeSnapshotSha256="0".repeat(64)
+	, "wrong package role": r=>r.records["ordinary-source"].originals[1].capture.manifest.packages[0].role="wrong-role"
+	, "wrong boundary source": r=>r.records["reviewed-ir"].stock.installed.boundary.program="0".repeat(64)
+	, "missing browser mode": r=>r.records["reviewed-ir"].stock.installed.original.executions.shift()
+	, "wrong relocated observation": r=>r.records["ordinary-source"].stock.relocated="0".repeat(64)
+	, "manually wired runtime": r=>{const v=r.records["reviewed-ir"];v.stock.npm.direct[v.packages.zend.coordinates.runtime.name]="1.0.0";}
 }))test("reject repaired direct-Fin receipt with "+name,()=>{const r=JSON.parse(current);edit(r);assert.throws(()=>stockZendFinKeys(history,r,new Set()));});

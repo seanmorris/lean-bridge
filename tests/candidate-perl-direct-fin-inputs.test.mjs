@@ -10,11 +10,12 @@ import {perlProofConfigs,perlProofModes} from "../scripts/lib/candidate-perl-pro
 import {repairedPacketSources} from "../scripts/lib/repaired-perl-packet-builds.mjs";
 test("the repaired scalar CPAN inputs retain their original Lean programs and only the approved support changes",()=>{
 	const old=JSON.parse(readFileSync(new URL("../docs/evidence/candidate-226b7fe8/perl-direct-fin.json",import.meta.url)));
-	for(const r of Object.values(old.routes)){
+	for(const r of Object.values(old.routes))
+{
 		const sources=repairedPacketSources(r.group.sources);assert.equal(sha256(canonicalJson(sources)),repairedPerlFinSources);
 		assert.equal(sources["tests/fixtures/onboarding/native-fin/NativeFin.lean"],r.group.sources["tests/fixtures/onboarding/native-fin/NativeFin.lean"]);
 		assert.equal(sources["tests/perl-fin.test.mjs"],r.group.sources["tests/perl-fin.test.mjs"]);
-	}
+}
 });
 
 test("the public Perl scalar Fin caller and boundary client are pinned separately",()=>{
@@ -27,11 +28,13 @@ test("retain the exact component and runtime; preserve four ABIs, two install mo
 	const packages=["runtime","component"].map((role,i)=>({target: "cpan",role,artifacts: [{sha256: String(i).repeat(64)}]})),archives=perlFinArchives(packages);
 	assert.deepEqual(archives,{runtime: packages[0].artifacts[0],component: packages[1].artifacts[0]});
 	assert.throws(()=>perlFinArchives([packages[1],packages[1]]));assert.throws(()=>perlFinArchives(packages.slice(1)));
-	const installs=perlProofConfigs.flatMap(configuration=>perlProofModes.map(mode=>({configuration,mode,caller: perlFinOriginal,probe: perlFinBoundary,checks: 2024,
-		cold: [perlFinOutput,portableFinOutput],relocated: [perlFinOutput,portableFinOutput],
-		traces: Object.fromEntries(Object.entries(archives).map(([k,v])=>[k,{archive: v.sha256,operation: mode==="build-xs"?"generated-xs-only":"prebuilt-xs"}]))})));
+	const installs=perlProofConfigs.flatMap(configuration=>perlProofModes.map(mode=>({
+		configuration,mode,caller: perlFinOriginal,probe: perlFinBoundary,checks: 2024
+		, cold: [perlFinOutput,portableFinOutput]
+		, relocated: [perlFinOutput,portableFinOutput]
+		, traces: Object.fromEntries(Object.entries(archives).map(([k,v])=>[k,{archive: v.sha256,operation: mode==="build-xs"?"generated-xs-only":"prebuilt-xs"}]))})));
 	const client={component: archives.component.sha256,runtime: archives.runtime.sha256,installs};assert.equal(perlDirectFinObserved("perl",client).observations.length,8);
-	const single={...client,installs:installs.slice(0,2)};assert.throws(()=>perlDirectFinObserved("perl",single));
+	const single={...client,installs: installs.slice(0,2)};assert.throws(()=>perlDirectFinObserved("perl",single));
 	assert.equal(perlDirectFinObserved("perl",single,[perlProofConfigs[0]]).observations.length,2);
 	for(const configs of [[],["unknown-abi"],[perlProofConfigs[0],perlProofConfigs[0]]])assert.throws(()=>perlDirectFinObserved("perl",single,configs));
 	for(const edit of [c=>{c.installs.pop();},c=>{c.installs[1]=c.installs[0];},c=>{c.installs[3].relocated.pop();},c=>{c.installs[7].traces.runtime.operation="prebuilt-xs";},c=>{c.runtime=c.component;},c=>{c.installs[2].probe=perlFinOriginal;}])

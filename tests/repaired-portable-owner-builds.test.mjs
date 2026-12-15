@@ -12,11 +12,12 @@ test("the instrumentation changes only the original compiler import, never the c
 	assert.throws(()=>portableOwnerInstrument(source.replace(line,""),"file:///synthetic-capture.mjs"));assert.throws(()=>portableOwnerInstrument(source+"\n"+line,"file:///synthetic-capture.mjs"));
 });
 test("the no-lock compiler mode is explicit and cannot be reported as a dependency snapshot build",()=>{
-	const original={projectRoot:"/synthetic-source",outputRoot:"/synthetic-output",targets:["pypi","rubygems","cargo"],environment:{LANG:"C"}},actual=portableOwnerBuildOptions(original);
-	assert.deepEqual(actual,{...original,cache:{policy:"off",directory:null}});assert.equal(actual.environment,original.environment);assert.equal(actual.lakeSnapshot,undefined);
-	assert.throws(()=>portableOwnerBuildOptions({...original,lakeSnapshot:{sha256:"0".repeat(64)}}));assert.throws(()=>portableOwnerBuildOptions({...original,targets:["pypi"]}));
+	const original={projectRoot: "/synthetic-source",outputRoot: "/synthetic-output",targets: ["pypi","rubygems","cargo"],environment: {LANG: "C"}},actual=portableOwnerBuildOptions(original);
+	assert.deepEqual(actual,{...original,cache: {policy: "off",directory: null}});assert.equal(actual.environment,original.environment);assert.equal(actual.lakeSnapshot,undefined);
+	assert.throws(()=>portableOwnerBuildOptions({...original,lakeSnapshot: {sha256: "0".repeat(64)}}));assert.throws(()=>portableOwnerBuildOptions({...original,targets: ["pypi"]}));
 });
 test("all four ordinary/reviewed and full/result-only author contracts match the authenticated originals",()=>{
-	for(const route of fieldRoutes){const selected=select(route,fieldHosts),pin=portableOwnerBuildPins[route];assert.equal(sha256(canonicalJson(selected.configuration)),pin.config);assert.equal(sha256(canonicalJson(selected.reviewedIr)),pin.review);
+	for(const route of fieldRoutes)
+{const selected=select(route,fieldHosts),pin=portableOwnerBuildPins[route];assert.equal(sha256(canonicalJson(selected.configuration)),pin.config);assert.equal(sha256(canonicalJson(selected.reviewedIr)),pin.review);
 		assert.equal(portableOwnedFieldSites(selected.reviewedIr,!selected.resultOnly)[0].field,"holder");assert.deepEqual(Object.keys(pin.archives).sort(),["cargo","pypi","rubygems"]);}
 });

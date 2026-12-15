@@ -1,3 +1,4 @@
+/** @file Verify Packet fields through installed release archives. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
@@ -14,8 +15,11 @@ for(const [suite,pin] of Object.entries(repairedPacketEvidence))test(suite+" gra
 	const qualify=(r=p,local=installs,existing=new Set())=>repairedPacketPositions(suite,original,control,r,local,pin,existing);
 	const ids=qualify();assert.equal(ids.length,suite==="variants"?12:6);assert.ok(ids.every(k=>k.endsWith("/field")));assert.throws(()=>qualify(p,installs,new Set([ids[0]])));
 	for(const edit of [
-		g=>g.compilations[1].project=g.compilations[0].project,g=>{const a=g.compilations[0].archives;if(Array.isArray(a))a.pop();else delete a.cargo;},
-		g=>g.compilations[0].binding=g.compilations[0].project,g=>g.sources={},g=>g.trials.reverse()
+		g=>g.compilations[1].project=g.compilations[0].project
+		, g=>{const a=g.compilations[0].archives;if(Array.isArray(a))a.pop();else delete a.cargo;}
+		, g=>g.compilations[0].binding=g.compilations[0].project
+		, g=>g.sources={}
+		, g=>g.trials.reverse()
 	]){
 		const bad=structuredClone(p);edit(bad.groups["reviewed-ir"]);bad.comparison=sha256(canonicalJson(Object.fromEntries(Object.entries(bad.groups).map(([k,v])=>[k,sha256(canonicalJson(v))]))));assert.throws(()=>qualify(bad));
 	}
@@ -23,13 +27,14 @@ for(const [suite,pin] of Object.entries(repairedPacketEvidence))test(suite+" gra
 });
 test("the controls reject substituted packages, a missing Python floor, a generic Rust error, and a caller that breaks after moving",()=>{
 	for(const edit of [
-		c=>c.routes.pop(),c=>c.routes[1].origin.upload=c.routes[0].origin.upload,
-		c=>c.routes[0].applications[0].trials.pop(),c=>c.routes[0].applications[1].identities[0].sha256="0".repeat(64),
-		c=>c.routes[0].applications[0].trials[0].resolution.requested=["other==1.0.0"],
-		c=>c.routes[0].applications[1].trials[0].observations[1].outputs=["ok"],
-		c=>c.routes[1].applications[2].trials[0].probes.errors[0].code="E0432",
-		c=>c.routes[1].applications[2].trials[0].resolution.selected["aliases-api-1.0.0"]="0".repeat(64),
-		c=>c.routes[0].receipt.packages[0].artifacts[0].bytes--
+		c=>c.routes.pop(),c=>c.routes[1].origin.upload=c.routes[0].origin.upload
+		, c=>c.routes[0].applications[0].trials.pop()
+		, c=>c.routes[0].applications[1].identities[0].sha256="0".repeat(64)
+		, c=>c.routes[0].applications[0].trials[0].resolution.requested=["other==1.0.0"]
+		, c=>c.routes[0].applications[1].trials[0].observations[1].outputs=["ok"]
+		, c=>c.routes[1].applications[2].trials[0].probes.errors[0].code="E0432"
+		, c=>c.routes[1].applications[2].trials[0].resolution.selected["aliases-api-1.0.0"]="0".repeat(64)
+		, c=>c.routes[0].receipt.packages[0].artifacts[0].bytes--
 	]){
 		const bad=structuredClone(ctl);edit(bad);assert.throws(()=>check(bad),undefined,String(edit));
 	}

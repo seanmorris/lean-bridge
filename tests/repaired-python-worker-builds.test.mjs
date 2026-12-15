@@ -12,16 +12,28 @@ test("Python workers require fresh paired CLI builds on both CPython ABIs for ev
 	assert.equal(sha256(bytes),"f7aab1f68fc2865f370898d1c74e064b036226a09c0f8538227069b73714e9f2");
 	const old=JSON.parse(bytes).evidence,calls=["311","312"].flatMap(floor=>["first","second"].map(pass=>{
 		const {releases}=old[floor].trial,builds=["ordinary","reviewed","peer"].map(route=>{
-			const p=releases[route];return {route,tree:p.source,binding:p.binding,runtime:p.runtime,receipt:p.receipt,packs:{component:p.wheel.sha256,runtime:p.broker.sha256},
-				cache:{policy:"off",directory:null},targets:["pypi"],author:sha256(floor+pass+(route==="peer"?"peer":"author")),output:sha256(floor+pass+route+"-release")};
+			const p=releases[route];return {
+				route
+				, tree: p.source
+				, binding: p.binding
+				, runtime: p.runtime
+				, receipt: p.receipt
+				, packs: {component: p.wheel.sha256,runtime: p.broker.sha256}
+				, cache: {policy: "off",directory: null}
+				, targets: ["pypi"]
+				, author: sha256(floor+pass+(route==="peer"?"peer":"author"))
+				, output: sha256(floor+pass+route+"-release")};
 		});
 		return {floor,pass,builds,releases};
 	}));
 	checkPythonWorkerBuilds(calls);
-	for(const edit of [c=>{c.pop();},c=>{c[1].builds[0].output=c[0].builds[0].output;},
-		c=>{c[2].builds[0].author=c[0].builds[0].author;},c=>{c[0].builds[2].cache.policy="use";},
-		c=>{c[0].builds[1].packs.component=c[0].builds[0].packs.component;},c=>{c[1].builds[0].packs.runtime=c[1].builds[0].packs.component;},
-		c=>{c[2].builds=c[0].builds;}
+	for(const edit of [
+		c=>{c.pop();},c=>{c[1].builds[0].output=c[0].builds[0].output;}
+		, c=>{c[2].builds[0].author=c[0].builds[0].author;}
+		, c=>{c[0].builds[2].cache.policy="use";}
+		, c=>{c[0].builds[1].packs.component=c[0].builds[0].packs.component;}
+		, c=>{c[1].builds[0].packs.runtime=c[1].builds[0].packs.component;}
+		, c=>{c[2].builds=c[0].builds;}
 	]){const value=structuredClone(calls);edit(value);assert.throws(()=>checkPythonWorkerBuilds(value));}
 });
 test("out-of-order build captures and historical Python evidence cannot qualify a repaired wheel",async()=>{
@@ -49,9 +61,10 @@ test("real offline Python installer controls include both applications before an
 test("18 repaired Python cases require both ABIs, two releases, peer and reinstalled callers",async()=>{
 	const r=JSON.parse(await readFile(new URL("../docs/evidence/package-repair-f3376a0/python-workers.json",import.meta.url)));
 	const ids=await repairedPythonWorkerPositions(r);assert.deepEqual([ids.length,new Set(ids).size],[18,18]);
-	for(const mutate of [v=>{v.hosted.artifact++;},v=>{v.evidence["312"]=v.evidence["311"];},
-		v=>{delete v.evidence["311"].independent.reviewed.applications["peers.py"].relocated;},
-		v=>{delete v.evidence["312"].trial.releases.peer;},v=>{v.captures[0].builds[1].packs.component=v.captures[0].builds[2].packs.component;},
-		v=>{v.evidence["312"].independent.reviewed.report.python=[3,11,16];}])
-	{const copy=structuredClone(r);mutate(copy);await assert.rejects(repairedPythonWorkerPositions(copy));}
+	for(const mutate of [
+		v=>{v.hosted.artifact++;},v=>{v.evidence["312"]=v.evidence["311"];}
+		, v=>{delete v.evidence["311"].independent.reviewed.applications["peers.py"].relocated;}
+		, v=>{delete v.evidence["312"].trial.releases.peer;}
+		, v=>{v.captures[0].builds[1].packs.component=v.captures[0].builds[2].packs.component;}
+		, v=>{v.evidence["312"].independent.reviewed.report.python=[3,11,16];}]){const copy=structuredClone(r);mutate(copy);await assert.rejects(repairedPythonWorkerPositions(copy));}
 });

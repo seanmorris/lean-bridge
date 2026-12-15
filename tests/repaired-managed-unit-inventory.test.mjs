@@ -1,3 +1,4 @@
+/** @file Check managed unit callback positions against installed evidence. */
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
@@ -13,10 +14,11 @@ for(const group of ["jvm","nuget"])test(group+" requires the repaired archive, s
 	const old=await bytes(base+p),control=await bytes(base+f),current=await bytes(p),r=JSON.parse(await bytes(f)),jvm=group==="jvm";
 	const check=x=>repairedUnitPositions(group,old,control,current,x,new Set());
 	assert.equal(check(r).length,jvm?4:2);assert.throws(()=>check(JSON.parse(control)));
-	for(const edit of [x=>x.upload++,x=>x.routes.reverse(),x=>x.routes[0].archive=x.routes[1].archive,
-		x=>{if(jvm)x.routes[1].resolved.paths.pop();else x.routes[1].resolution.direct=[];},
-		x=>{if(jvm)x.observation.runs.pop();else x.routes[1].observation.runs[1].sameException=false;},
-		x=>{if(jvm)x.routes[0].classes.kotlin=x.routes[0].classes.java;else x.routes[0].compiled=x.routes[0].assembly;}]){
+	for(const edit of [
+		x=>x.upload++,x=>x.routes.reverse(),x=>x.routes[0].archive=x.routes[1].archive
+		, x=>{if(jvm)x.routes[1].resolved.paths.pop();else x.routes[1].resolution.direct=[];}
+		, x=>{if(jvm)x.observation.runs.pop();else x.routes[1].observation.runs[1].sameException=false;}
+		, x=>{if(jvm)x.routes[0].classes.kotlin=x.routes[0].classes.java;else x.routes[0].compiled=x.routes[0].assembly;}]){
 		const bad=structuredClone(r);edit(bad);assert.throws(()=>check(bad));
-	}
+		}
 });

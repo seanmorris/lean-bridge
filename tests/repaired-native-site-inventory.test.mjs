@@ -11,11 +11,14 @@ for(const [suite,{hosted}] of Object.entries(repairedNativeSitePins))
 		const ids=await installedNativeSiteInventory(suite,raw,new Set());
 		assert.deepEqual(ids,r.positions);await assert.rejects(installedNativeSiteInventory(suite,raw,new Set([ids[0]])));
 		const lane=repairedSiteOrigin(suite,hosted.run,hosted.job);
-		for(const mutate of [v=>{v.installs[2]=v.installs[1];},v=>{delete v.installs[0].relocated.config;},
-			v=>{v.captures[2].author=v.captures[0].author;},v=>{v.installs[0].reoccupied.pkg.stdout=v.rows[0].binding;},
-			v=>{v.hosted.attempt++;},v=>{v.positions=v.positions.slice(1);}]){
+		for(const mutate of [
+			v=>{v.installs[2]=v.installs[1];},v=>{delete v.installs[0].relocated.config;}
+			, v=>{v.captures[2].author=v.captures[0].author;}
+			, v=>{v.installs[0].reoccupied.pkg.stdout=v.rows[0].binding;}
+			, v=>{v.hosted.attempt++;},v=>{v.positions=v.positions.slice(1);}]){
 			const copy=structuredClone(r);mutate(copy);await assert.rejects(repairedSitePositions(copy,suite,lane));
-		}
+			}
 		const wrong=structuredClone(r);wrong.hosted.upload++;await assert.rejects(installedNativeSiteInventory(suite,canonicalJson(wrong),new Set()));
-		if(suite==="specializations"){const copy=structuredClone(r);delete copy.installs[0].controls;await assert.rejects(repairedSitePositions(copy,suite,lane));}
+		if(suite==="specializations")
+{const copy=structuredClone(r);delete copy.installs[0].controls;await assert.rejects(repairedSitePositions(copy,suite,lane));}
 	});

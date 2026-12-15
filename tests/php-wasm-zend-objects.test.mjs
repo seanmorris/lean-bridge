@@ -16,14 +16,16 @@ import {generateJavaScriptHostExports} from "../src/backends/javascript/host-was
 
 test("Zend cursor cancellation returns before its native worker drains", async t => {
 	const php = process.env.LEAN_BRIDGE_PHP ?? "php";
-	try {
+	try
+{
 		const {stdout,stderr} = await promisify(execFile)(php,["tests/fixtures/php-wasm-task-owner/cursor-cancel-state.php"]);
 		assert.equal(stderr,"");
 		assert.match(stdout,/fault precedence and one drain passed/u);
-	} catch (error) {
+} catch(error)
+{
 		if(error.code==="ENOENT" && !process.env.LEAN_BRIDGE_PHP) return t.skip("PHP CLI is not installed");
 		throw error;
-	}
+}
 });
 
 test("Zend root collection drains the old generation when a PHP destructor reenters and throws", async t => {
