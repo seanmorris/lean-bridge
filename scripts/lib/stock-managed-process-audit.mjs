@@ -1,8 +1,9 @@
-/** @file Replay all managed proof or signature reports without discarding path-dependent deployment hashes. */
+/** @file Replay managed reports without discarding path-dependent deployment hashes. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {installedManagedProof} from "./repaired-managed-proof-inventory.mjs";
+import {managedRefinementReceiptCases} from "./repaired-managed-refinement-deliveries.mjs";
 import {installedManagedSignatures} from "./repaired-managed-signature-inventory.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
@@ -10,20 +11,49 @@ const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+
 const clients=app=>app.installs.flatMap(({clients: {dotnet}})=>dotnet?dotnet.results??[dotnet]:[]);
 
 /**
+ * Rebuild the eight historical Maven/Composer controls and compare both repaired four-host reports.
+ * The original local NuGet control already required empty stderr and was not re-executed here.
+ *
+ * @param check - Full fresh report comparison or offline receipt reconstruction.
+ */
+async function recheckCallbacks(check)
+{
+	const raw=await read("managed-refinement-install-controls.json");
+	assert.equal(sha256(raw),"fa41870a25be6b3d71406ca0c08121d7615723dbeb177b1b6da499971f5f732c");
+	const {controls,parents}=JSON.parse(raw),positions=[];
+	for(const kind of ["fin","subtype"])
+	{
+		const file="managed-callback-"+kind+".json";
+		const old=await read("../candidate-226b7fe8/"+file),repaired=await read(file);
+		positions.push(...managedRefinementReceiptCases(kind,old,repaired));
+		const previous=JSON.parse(old);assert.equal(sha256(old),parents[kind]);
+		for(const route of ["ordinary","reviewed"])for(const target of ["maven","php-native"])
+		{
+			const local=controls[kind][route][target==="maven"?"maven":"composer"];
+			const upload=previous.hosted.uploads["first-"+route].upload;
+			const report={scope: "historical-managed-callback-named-"+target,kind,route,parent: parents[kind],product: previous.candidate,upload,local};
+			await check(kind+"-"+route+"-"+target,report,()=>[]);
+		}
+		await check("managed-callback-"+kind,JSON.parse(repaired),report=>
+			["ordinary","reviewed"].map(route=>report.local[route].nuget));
+	}
+	return positions;
+}
+
+/**
  * Compare whole application reports, recording rather than erasing the local deployment digests.
  *
- * @param family - Proof erasure or bounded/default signatures.
+ * @param family - Proof erasure, bounded/default signatures or checked callbacks.
  * @param source - Full fresh client reader during collection, retained receipt during offline verification.
  */
 export async function managedProcessAudit(family,source)
 {
-	assert.ok(["proof","signatures"].includes(family));
-	const proof=family==="proof",full=typeof source==="function",reports={};
-	const positions=await (proof?installedManagedProof:installedManagedSignatures)(read,new Set());
-	const check=async(name,original)=>{
-		const expected=structuredClone(original),traces=clients(expected);
+	assert.ok(["proof","signatures","callbacks"].includes(family));
+	const full=typeof source==="function",reports={};
+	const check=async(name,original,deployments=clients)=>{
+		const expected=structuredClone(original),traces=deployments(expected);
 		const fresh=full?await source(name):null;
-		const deployed=full?clients(fresh).map(c=>c.deployed):source.reports[name].deployed;
+		const deployed=full?deployments(fresh).map(c=>c.deployed):source.reports[name].deployed;
 		assert.equal(deployed.length,traces.length,name);
 		for(const [i,trace] of traces.entries())
 		{
@@ -33,6 +63,22 @@ export async function managedProcessAudit(family,source)
 		if(full)assert.deepEqual(fresh,expected,name);
 		reports[name]={parent: hash(original),deployed,report: hash(expected)};
 	};
+	const positions=await (family==="callbacks"?recheckCallbacks(check):recheckApplications(family,check));
+	const receipt={family,positions,reports};
+	if(!full)assert.deepEqual(receipt,source);
+	return receipt;
+}
+
+/**
+ * Reauthenticate both versions before comparing the standalone applications.
+ *
+ * @param family - Proof erasure or managed signatures.
+ * @param check - Compare fresh reports or reconstruct the recorded observations.
+ */
+async function recheckApplications(family,check)
+{
+	const proof=family==="proof";
+	const positions=await (proof?installedManagedProof:installedManagedSignatures)(read,new Set());
 	for(const group of ["dotnet","jvm"])
 	{
 		if(proof)
@@ -50,7 +96,5 @@ export async function managedProcessAudit(family,source)
 			await check("sig-repaired-"+suite+"-"+group,repaired.application);
 		}
 	}
-	const receipt={family,positions,reports};
-	if(!full)assert.deepEqual(receipt,source);
-	return receipt;
+	return positions;
 }

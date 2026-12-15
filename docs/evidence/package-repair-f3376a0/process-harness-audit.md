@@ -128,6 +128,18 @@ node scripts/reinstall-managed-signatures.mjs "$suite" repaired "$group" "$repai
 
 Collect all twelve fresh applications with `node scripts/collect-stock-managed-process-audit.mjs signatures "$scratch" "$scratch/audit.json"`.
 
+## Checked callbacks on managed hosts and native PHP
+
+The [callback audit](managed-callbacks-process-audit.json) rechecks 40 existing Fin and Subtype positions. All eight historical Maven and Composer reports match exactly. The unchanged historical NuGet launcher already checked terminal stderr and was not rerun in this batch. The repaired runs exercised all four languages. The comparison retains each new .NET deployment hash separately and checks every other field against the authenticated report, including all compiler handoffs, callers and relocated results.
+
+Use the [four-host callback instructions](README.md#checked-callbacks-in-c-java-kotlin-and-native-php) with Maven 3.9.11, JDK 22.0.2, Kotlin 2.2.0 and the locked Maven seed. Maven 3.8.7 also ran the applications successfully but has a different launcher digest and does not qualify here. For each `fin` and `subtype` suite, run this command for both `ordinary` and `reviewed` and both `maven` and `php-native`:
+
+```sh
+node scripts/rehearse-managed-refinement-installs.mjs "$earlier" "$kind" "$route" "$target" "$scratch/$kind-$route-$target.json"
+```
+
+Save the two repaired replays as `managed-callback-fin.json` and `managed-callback-subtype.json` under the same scratch directory. Run `node scripts/collect-stock-managed-process-audit.mjs callbacks "$scratch" "$scratch/audit.json"` to compare all ten records.
+
 ## Native Composer corpus
 
 The [Composer process audit](composer-process-audit.json) checks 24 fresh installations: callables, structured callables, compounds, aliases, collections and variants for both authors on both releases. Each installed weak and strict PHP client ran again after relocation. All twelve reports matched, including the selected package graph, PHP identities and observations. The assembled [repaired corpus](native-php-corpus-hosted.json) reproduced all 270 positions byte-for-byte. This does not cover other Composer families or PHP-Wasm.

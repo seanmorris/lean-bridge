@@ -6,6 +6,39 @@ import {sha256} from "../src/capsule/node.mjs";
 import {managedProcessAudit} from "../scripts/lib/stock-managed-process-audit.mjs";
 
 const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
+test("checked callbacks require both repaired suites and all eight historical Maven/Composer controls",async()=>{
+	const raw=await read("managed-callbacks-process-audit");
+	assert.equal(sha256(raw),"5b3aa777afe17e5c52cdf4abd1ad7071d9ca7932ab5782825b651221a76512f8");
+	const r=JSON.parse(raw);
+	assert.equal(Object.keys(r.reports).length,10);
+	assert.equal((await managedProcessAudit("callbacks",r)).positions.length,40);
+	for(const change of [
+		v=>{delete v.reports["subtype-reviewed-php-native"];}
+		, v=>{v.reports["managed-callback-fin"].deployed.reverse();}
+		, v=>{v.reports["fin-ordinary-maven"].deployed.push("2".repeat(64));}
+	]) {
+		const altered=structuredClone(r);change(altered);
+		await assert.rejects(managedProcessAudit("callbacks",altered));
+	}
+});
+test("a different Maven launcher cannot pass as the original callback toolchain",async()=>{
+	const {controls}=JSON.parse(await read("managed-refinement-install-controls"));
+	const raw=await read("../candidate-226b7fe8/managed-callback-fin"),old=JSON.parse(raw);
+	const local=controls.fin.ordinary.maven;
+	const first={
+		scope: "historical-managed-callback-named-maven"
+		, kind: "fin",route: "ordinary",parent: sha256(raw)
+		, product: old.candidate,upload: old.hosted.uploads["first-ordinary"].upload
+		, local
+	};
+	const calls=[];
+	await assert.rejects(managedProcessAudit("callbacks",async name=>{
+		calls.push(name);return first;
+	}),/fin-ordinary-php-native/u);
+	assert.deepEqual(calls,["fin-ordinary-maven","fin-ordinary-php-native"]);
+	local.versions.maven="52f77c5ec49f787c9c417ebed5d6efd9922f44a202f217376e4f94c0d74f3549";
+	await assert.rejects(managedProcessAudit("callbacks",async()=>first),/fin-ordinary-maven/u);
+});
 test("both guarded managed proof releases reconstruct across all three languages",async()=>{
 	const raw=await read("managed-proof-process-audit");
 	assert.equal(sha256(raw),"5b4871e0d514f0545e2634cf38ac09d8852ee788700d1c54bf20c10bc1ece44b");
