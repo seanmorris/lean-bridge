@@ -6,13 +6,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurfaceContracts } from "./type-surface-contracts.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { nativeForkRepairPath } from "./native-fork-repair-history.mjs";
 import { managedCiIsolationBaseline, managedCiIsolationChangedPaths, managedCiIsolationAddedPaths, reverseManagedCiIsolation } from "./managed-ci-isolation-history.mjs";
 import { beforeOwnedJvmPackages, ownedJvmHistoricalBytes } from "./owned-jvm-source-history.mjs";
 import { moduleAtProducer } from "./producer-module.mjs";
-import { bytesAtProducer } from "./producer-source.mjs";
+import { bytesAtProducer, typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 
 const managedCiIsolationProducer
 	= "c9a99b15536778bc76bf834d8a57c998fd240e4f";
@@ -79,7 +78,7 @@ export const assertManagedCiIsolationEvidence = async record => {
 		assert.match(record.run.text, new RegExp("^# " + key + " " + value + "$", "mu"));
 	assert.doesNotMatch(record.run.text, /^not ok/mu);
 	assert.deepEqual(record.inventory, previous.inventory);
-	const contracts = await readTypeSurfaceContracts();
+	const contracts = typeSurfaceContractsAtProducer(managedCiIsolationProducer);
 	// The loop above already authenticated both inventories.
 	const document = JSON.parse(inventory);
 	const old = JSON.parse(oldInventory);

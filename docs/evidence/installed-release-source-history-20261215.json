@@ -298,6 +298,152 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
+      "currentSha256": "00f0238348b44ace99b89e2a0260bdc380f30f2700408dce508f29abfd289ff4",
+      "edits": [
+        {
+          "start": 256,
+          "current": "import { moduleAtProducerWithSourceReads } from \"./producer-module.mjs\";\nimport { bytesAtProducer } from \"./producer-source.mjs\";\n",
+          "previous": "import { generateOwnedRubyConversions } from \"../../src/backends/ruby/owned-conversions.mjs\";\nimport { historicalOwnedRubyCallbackRuntime as ownedRubyRuntime } from \"./owned-ruby-callback-generated-history.mjs\";\n"
+        },
+        {
+          "start": 498,
+          "current": "// The conversion receipt predates changes to the generated Ruby value classes.\nexport const ownedRubyConversionProducer = \"ab88c3888c3db7d4a1946e79093773233cdfafef\";\nlet conversionModules;\nconst generators = () => conversionModules ??= Promise.all([\n\t\"src/backends/ruby/owned-conversions.mjs\"\n\t, \"src/backends/ruby/owned-runtime.mjs\"\n].map(path => moduleAtProducerWithSourceReads(ownedRubyConversionProducer, path)));\n\n",
+          "previous": ""
+        },
+        {
+          "start": 2584,
+          "current": "\t\tbytesAtProducer(ownedRubyConversionProducer, item.path, item.sha256);\n",
+          "previous": ""
+        },
+        {
+          "start": 3288,
+          "current": "\tconst [{ generateOwnedRubyConversions }, { ownedRubyRuntime }] = await generators();\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/owned-ruby-conversion-evidence.mjs",
+      "previousSha256": "5481fadca1cee5129e9157d0c1bd41f23d0fd1ba42a3558628551d1763d550c1"
+    },
+    {
+      "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
+      "currentSha256": "e714ae33f3b8433ab8ae39cd5d94499acdf7d858c8b5ab122e30c8ba26c1b1fb",
+      "edits": [
+        {
+          "start": 278,
+          "current": "import { assertOwnedRubyConversions, ownedRubyConversionProducer } from \"./helpers/owned-ruby-conversion-evidence.mjs\";\nimport { bytesAtProducer } from \"./helpers/producer-source.mjs\";\n",
+          "previous": "import { assertOwnedRubyConversions } from \"./helpers/owned-ruby-conversion-evidence.mjs\";\n"
+        },
+        {
+          "start": 464,
+          "current": "test(\"Ruby conversion evidence requires compiled failures, complete paths and producer generators\", async () => {\n\tconst path = \"docs/evidence/owned-ruby-conversions-20260927.json\";\n\tconst bytes = await readFile(path);\n\tassert.deepEqual(bytes, bytesAtProducer(ownedRubyConversionProducer, path));\n\tconst record = JSON.parse(bytes);\n",
+          "previous": "test(\"Ruby conversion evidence requires compiled failures, complete paths and current generators\", async () => {\n\tconst record = JSON.parse(await readFile(\"docs/evidence/owned-ruby-conversions-20260927.json\"));\n"
+        },
+        {
+          "start": 1371,
+          "current": "\t\t, value => { value.reports[0].report.valuesSha256 = \"0\".repeat(64); }\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/owned-ruby-conversion-evidence.test.mjs",
+      "previousSha256": "8fb70e08fc5d77527ce803204b9ef64115c5065162e8dd803f4ce4a723f20f63"
+    },
+    {
+      "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
+      "currentSha256": "84470db00f683f2b3e04f3a32f392b5d819abb28a2cb1e1d80fbc3ed5ab7c918",
+      "edits": [
+        {
+          "start": 405,
+          "current": "import { typeSurfaceContractsAtProducer } from \"./producer-source.mjs\";\n",
+          "previous": "import { readTypeSurfaceContracts } from \"./type-surface-contracts.mjs\";\n"
+        },
+        {
+          "start": 28266,
+          "current": "\tconst contracts = typeSurfaceContractsAtProducer(ownedJvmPackageProducer);\n",
+          "previous": "\tconst contracts = await readTypeSurfaceContracts();\n"
+        }
+      ],
+      "path": "tests/helpers/owned-jvm-package-evidence.mjs",
+      "previousSha256": "b548c965831356f2f4a47fe02b611ef80fe672ced701daee4e5c396545efa1fa"
+    },
+    {
+      "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
+      "currentSha256": "21c2fc8cd2b048251f7eda0446b441e8e48866fdd37460dd3c0c2fed869a3278",
+      "edits": [
+        {
+          "start": 239,
+          "current": "",
+          "previous": "import { readTypeSurfaceContracts } from \"./type-surface-contracts.mjs\";\n"
+        },
+        {
+          "start": 740,
+          "current": "import { bytesAtProducer, typeSurfaceContractsAtProducer } from \"./producer-source.mjs\";\n",
+          "previous": "import { bytesAtProducer } from \"./producer-source.mjs\";\n"
+        },
+        {
+          "start": 4376,
+          "current": "\tconst contracts = typeSurfaceContractsAtProducer(managedCiIsolationProducer);\n",
+          "previous": "\tconst contracts = await readTypeSurfaceContracts();\n"
+        }
+      ],
+      "path": "tests/helpers/managed-ci-isolation-evidence.mjs",
+      "previousSha256": "455fd0ba3e8cd40220a9c35663d54b570b6ad7196e052bab51e76f88f31ad712"
+    },
+    {
+      "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
+      "currentSha256": "a0f46c4c61295943172f46b5b3fac56c25a068a371fe8eda88767d05d41252af",
+      "edits": [
+        {
+          "start": 254,
+          "current": "import { typeSurfaceContractsAtProducer } from \"./producer-source.mjs\";\n",
+          "previous": "import { readTypeSurfaceContracts } from \"./type-surface-contracts.mjs\";\n"
+        },
+        {
+          "start": 11988,
+          "current": "\tconst contracts = typeSurfaceContractsAtProducer(ownedDotnetProcessProducer);\n",
+          "previous": "\tconst contracts = await readTypeSurfaceContracts();\n"
+        }
+      ],
+      "path": "tests/helpers/owned-dotnet-process-evidence.mjs",
+      "previousSha256": "8603ce9469a2097eff7d0402336bb14005e58a651e03b84a0004f1d286036a86"
+    },
+    {
+      "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
+      "currentSha256": "172f457202f275720d9937aba6cdb1ed08fac128eb9dcc5f9276a53c8e7b2051",
+      "edits": [
+        {
+          "start": 254,
+          "current": "import { typeSurfaceContractsAtProducer } from \"./producer-source.mjs\";\n",
+          "previous": "import { readTypeSurfaceContracts } from \"./type-surface-contracts.mjs\";\n"
+        },
+        {
+          "start": 25378,
+          "current": "\tconst contracts = typeSurfaceContractsAtProducer(ownedDotnetExecutionProducer);\n",
+          "previous": "\tconst contracts = await readTypeSurfaceContracts();\n"
+        }
+      ],
+      "path": "tests/helpers/owned-dotnet-evidence.mjs",
+      "previousSha256": "cfba53389c0b5c8edf881a2a900ed97716e2ee8a7d09451a3b2af0551cea564e"
+    },
+    {
+      "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
+      "currentSha256": "be0bdf713164fc757321db431ce31632fd46fb22af93c320d7151327dc64bf13",
+      "edits": [
+        {
+          "start": 252,
+          "current": "import { typeSurfaceContractsAtProducer } from \"./producer-source.mjs\";\n",
+          "previous": "import { readTypeSurfaceContracts } from \"./type-surface-contracts.mjs\";\n"
+        },
+        {
+          "start": 27037,
+          "current": "\tconst contracts = typeSurfaceContractsAtProducer(ownedRubyProducer);\n",
+          "previous": "\tconst contracts = await readTypeSurfaceContracts();\n"
+        }
+      ],
+      "path": "tests/helpers/owned-ruby-evidence.mjs",
+      "previousSha256": "742cd70d2d637d895975832b15b917d51d3a11ff4930b6ae46e66fb00bf15370"
+    },
+    {
       "baseline": "0e3f53eb1d5d346537735b0b6d43054864fb11b5",
       "currentSha256": "fca70b075aa017f16dc96f3004fb351d3051e8d3506fc959a965233e2d720ddb",
       "edits": [

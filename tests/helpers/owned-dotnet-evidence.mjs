@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurfaceContracts } from "./type-surface-contracts.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { moduleAtProducerWithSourceReads } from "./producer-module.mjs";
 import { gmpIdentity } from "../../src/backends/c/gmp.mjs";
@@ -351,7 +351,7 @@ export const assertOwnedDotnetIntegration = async record => {
 		if(previous.sourceHashes[path]) assert.equal(sha256(restored[path] ?? current), previous.sourceHashes[path], path);
 		if(record.additions[path]) assert.equal(record.additions[path], record.sourceHashes[path], path);
 	}
-	const contracts = await readTypeSurfaceContracts();
+	const contracts = typeSurfaceContractsAtProducer(ownedDotnetExecutionProducer);
 	// The loop above already authenticated this exact historical inventory.
 	const document = JSON.parse(authenticatedInventory);
 	const old = JSON.parse(restored["docs/type-surface.v1.json"]);

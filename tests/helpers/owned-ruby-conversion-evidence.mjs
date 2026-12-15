@@ -6,9 +6,17 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { generateOwnedRubyConversions } from "../../src/backends/ruby/owned-conversions.mjs";
-import { historicalOwnedRubyCallbackRuntime as ownedRubyRuntime } from "./owned-ruby-callback-generated-history.mjs";
+import { moduleAtProducerWithSourceReads } from "./producer-module.mjs";
+import { bytesAtProducer } from "./producer-source.mjs";
 import { beforeOwnedRubyTransfer, ownedRubyTransferHistoricalBytes } from "./owned-ruby-transfer-history.mjs";
+
+// The conversion receipt predates changes to the generated Ruby value classes.
+export const ownedRubyConversionProducer = "ab88c3888c3db7d4a1946e79093773233cdfafef";
+let conversionModules;
+const generators = () => conversionModules ??= Promise.all([
+	"src/backends/ruby/owned-conversions.mjs"
+	, "src/backends/ruby/owned-runtime.mjs"
+].map(path => moduleAtProducerWithSourceReads(ownedRubyConversionProducer, path)));
 
 export const ownedRubyConversionSources = [
 	"src/backends/ruby/owned-runtime.mjs"
@@ -46,6 +54,7 @@ export const assertOwnedRubyConversions = async record => {
 		const bytes = ownedRubyTransferHistoricalBytes(item.path, await readFile(item.path), item.sha256);
 		assert.equal(item.bytes, Buffer.byteLength(bytes), item.path);
 		assert.equal(item.sha256, sha256(bytes), item.path);
+		bytesAtProducer(ownedRubyConversionProducer, item.path, item.sha256);
 	}
 	const [execution, lint] = record.commands;
 	assert.equal(record.commands.length, 2);
@@ -56,6 +65,7 @@ export const assertOwnedRubyConversions = async record => {
 	assert.equal(lint.stdout, "");
 	const paths = ["ordinary", "reviewed", "scalars-ordinary", "scalars-reviewed"];
 	assert.deepEqual(record.reports.map(item => item.path), paths.map(path => `build/owned-ruby-conversions/${path}.json`));
+	const [{ generateOwnedRubyConversions }, { ownedRubyRuntime }] = await generators();
 	for(const entry of record.reports)
 	{
 		const report = entry.report, source = canonicalJson(report);
