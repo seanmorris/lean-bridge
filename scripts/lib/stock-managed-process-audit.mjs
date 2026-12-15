@@ -8,6 +8,8 @@ import {installedManagedSignatures} from "./repaired-managed-signature-inventory
 import {repairedManagedOwnedPositions} from "./repaired-managed-owned-inventory.mjs";
 import {installedOptionReplyCases} from "./stock-option-reply-installs.mjs";
 import {installedDirectSubtype} from "./repaired-direct-subtype-installs.mjs";
+import {installedStockEnvelope} from "./stock-recursive-envelope-evidence.mjs";
+import {compareNugetDeployments} from "./stock-nuget-path-audit.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
@@ -104,6 +106,47 @@ async function recheckSubtype(check)
 }
 
 /**
+ * Match both source routes, including the unchanged Composer calls in each report.
+ *
+ * @param check - Full report comparison or offline reconstruction.
+ */
+async function recheckEnvelope(check)
+{
+	const positions=await installedStockEnvelope(read,new Set());
+	for(const [age,suffix] of [["control","controls"],["repaired","installs"]])
+	{
+		const {records}=JSON.parse(await read("recursive-envelope-stock-"+suffix+".json"));
+		for(const record of records)
+		{
+			const name="envelope-"+age+"-"+record.route;
+			await check(name,record,value=>[value.stock.dotnet.original,value.stock.dotnet.boundary]);
+		}
+	}
+	return positions;
+}
+
+/**
+ * Keep a complete file index whenever the authenticated source includes one.
+ *
+ * @param trace - Original application trace to reconstruct.
+ * @param entry - Local deployment digest or complete deployment record.
+ */
+function applyDeployment(trace,entry)
+{
+	if(Object.hasOwn(trace,"deployment"))
+	{
+		assert.deepEqual(Object.keys(entry).sort(),["deployed","deployment"]);
+		const {deployed,deployment}=entry;
+		compareNugetDeployments(trace,{...trace,deployed,deployment});
+		trace.deployment=deployment;
+		trace.deployed=deployed;
+		return;
+	}
+	assert.match(entry,/^[a-f0-9]{64}$/u);
+	trace.deployed=entry;
+}
+
+/**
  * Compare whole application reports, recording rather than erasing the local deployment digests.
  *
  * @param family - Installed client family whose original inventory is independently authenticated.
@@ -111,19 +154,20 @@ async function recheckSubtype(check)
  */
 export async function managedProcessAudit(family,source)
 {
-	const handlers={callbacks: recheckCallbacks,ownership: recheckOwnership,"option-fin": recheckOptionReplies,subtype: recheckSubtype};
+	const handlers={
+		callbacks: recheckCallbacks,ownership: recheckOwnership
+		, "option-fin": recheckOptionReplies,subtype: recheckSubtype
+		, envelope: recheckEnvelope
+	};
 	assert.ok(["proof","signatures"].includes(family)||Object.hasOwn(handlers,family));
 	const full=typeof source==="function",reports={};
 	const check=async(name,original,deployments=clients)=>{
 		const expected=structuredClone(original),traces=deployments(expected);
 		const fresh=full?await source(name):null;
-		const deployed=full?deployments(fresh).map(c=>c.deployed):source.reports[name].deployed;
+		const deployed=full?deployments(fresh).map(({deployed,deployment})=>
+			deployment?{deployed,deployment}:deployed):source.reports[name].deployed;
 		assert.equal(deployed.length,traces.length,name);
-		for(const [i,trace] of traces.entries())
-		{
-			assert.match(deployed[i],/^[a-f0-9]{64}$/u);
-			trace.deployed=deployed[i];
-		}
+		for(const [i,trace] of traces.entries())applyDeployment(trace,deployed[i]);
 		if(full)assert.deepEqual(fresh,expected,name);
 		reports[name]={parent: hash(original),deployed,report: hash(expected)};
 	};

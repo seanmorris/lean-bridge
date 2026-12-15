@@ -5,11 +5,36 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
+import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness} from "../scripts/lib/stock-harness-inventory.mjs";
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
 test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));
 test("a real zero-exit shutdown diagnostic cannot hide behind correct-looking stdout",()=>assert.throws(()=>run('process.on("exit",()=>process.stderr.write("ignored shutdown error\\n"));process.stdout.write("ok")'),/stock application emitted diagnostics/u));
+test("Python worker relocation rejects an exit diagnostic after valid JSON but tolerates installer progress",async()=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-worker-shutdown-"));
+	try
+	{
+		const report={observed: pythonWorkerBehavior,python: [3,11,16],installed: {}};
+		for(const noisy of [false,true])
+		{
+			const interpreter=join(root,noisy?"noisy.cjs":"clean.cjs");
+			const source=[
+				"#!"+process.execPath
+				, 'if(process.argv.includes("pip")){process.stderr.write("installer progress");process.exit(0);}'
+				, 'if(!process.argv.includes("public.py"))process.exit(2);'
+				, "process.stdout.write("+JSON.stringify(JSON.stringify(report))+");"
+				, noisy?'if(process.cwd().endsWith("/relocated"))process.on("exit",()=>process.stderr.write("late exception"));':""
+			];
+			await writeFile(interpreter,source.join("\n"),{mode: 0o700});
+			const result=runPythonWorkerClient(interpreter,"311",[root,root],{});
+			if(noisy)await assert.rejects(result,/stock application emitted diagnostics/u);
+			else assert.deepEqual((await result).report,report);
+		}
+	}
+	finally
+	{await rm(root,{recursive: true});}
+});
 test("nonzero exit, signal, spawn error and timeout all reject",()=>{
 	assert.throws(()=>run('process.stdout.write("ok");process.exit(7)'));assert.throws(()=>run('process.stdout.write("ok");process.kill(process.pid,"SIGTERM")'));assert.throws(()=>runCleanStockApplication("/nonexistent/lean-bridge-stock-application",[]));assert.throws(()=>run('setInterval(()=>{},1000)',{timeout: 80}));
 });
@@ -69,6 +94,7 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		, "scripts/lib/candidate-five-replay.mjs": ['runCleanStockApplication(process.execPath,args,{cwd:path','run(path,"typed.mjs")','run(path,"object-node.mjs")','execFileSync(process.execPath,[ts,']
 		, "scripts/lib/candidate-npm-gap-execute.mjs": ['runCleanStockApplication(process.execPath,[file]','invoke("client.mjs")','invoke("typed.mjs")','invoke("original-typed.mjs")','run(app,[tsc,']
 		, "scripts/lib/candidate-ruby-worker-client.mjs": ['runCleanStockApplication(ruby,["public.rb"]','execFileSync(ruby,[join(dirname(ruby),"gem"),"install"']
+		, "scripts/lib/candidate-python-worker-client.mjs": ['runCleanStockApplication(py,["-I","-B",...args]','run(["public.py",','run(["-c","import sys,runpy;','execFileSync(py,["-I","-B","-m","pip"']
 		, "scripts/lib/successor-managed-null-maven.mjs": ['runCleanStockApplication(tools.java,[...args,name]','stdout=invoke(main)','probeRun=invoke("Bounds")']
 		, "scripts/lib/isolated-nuget-deployment.mjs": ['const output=runCleanStockApplication("docker",']
 		, "scripts/lib/repaired-jvm-recursive-installs.mjs": ['return runCleanStockApplication("docker",']

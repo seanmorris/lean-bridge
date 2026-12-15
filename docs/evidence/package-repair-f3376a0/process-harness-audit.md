@@ -302,6 +302,12 @@ Each run captures both npm lockfiles, the Composer project, lock and installed p
 
 Use the original stock installer commands from the [package audit](README.md) and the pinned Chromium executable (SHA-256 `696170a79640ec5b50c7518140ace06c69a49cfb295bf527d4a85e26a12b89a7`). Write each output as `$scratch/guarded-zend-$suite-$author-$mode.json`, with author `ordinary` or `reviewed` and mode `control` or `repair`. Set `LEAN_BRIDGE_ZEND_INSTALL_METADATA` to that absolute output path followed by `.metadata`. Retain the adjacent `.parts` directory when emitted. Run `node scripts/collect-stock-zend-process-audit.mjs "$suite" "$scratch" "$scratch/audit.json.gz"` to validate and compress the four fresh reports.
 
+## PHP proof arguments
+
+The [earlier control](php-proof-control.json) and [repaired installs](php-proof-installs.json) matched byte for byte. This rechecks eight positions across native PHP and PHP-Wasm. Each author route ran the public program and its boundary checks before and after relocation. Native PHP exercised weak and strict callers. PHP-Wasm ran both callers in all twelve execution modes at both locations.
+
+Use the pinned Composer image, browser and PHP-Wasm runtime from the package audit. From the earlier checkout, run `node "$verifier/scripts/reinstall-php-proofs.mjs" --control "$PWD" "$PHP_WASM_0_1_0_TARBALL" "$output" "$historicalUploads"`. From the repaired checkout, run `node "$verifier/scripts/reinstall-php-proofs.mjs" --repair "$PWD" "$PHP_WASM_0_1_0_TARBALL" "$output" 49210264902 151388100131` with a new output file.
+
 ## PHP-Wasm Prices
 
 With the price checker from `1e5d2dc`, the [original installs](zend-prices-install-control.json), [repaired producer](zend-prices-producer.json) and [repaired installs](zend-prices-installs.json) reproduced byte for byte. The stock checker reverified all 16 existing positions. Both the application and its field client passed in Node and Chromium with embedded and Composer loading, at startup and on demand. Across both products, both authors and both locations this gives 128 observations.

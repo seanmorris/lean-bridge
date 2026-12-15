@@ -2,10 +2,41 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {managedProcessAudit} from "../scripts/lib/stock-managed-process-audit.mjs";
 
 const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
+
+test("recomputed Envelope deployment digests cannot mask changed packages or client results",async()=>{
+	const reports={};
+	for(const [age,suffix] of [["control","controls"],["repaired","installs"]])
+	{
+		const {records}=JSON.parse(await read("recursive-envelope-stock-"+suffix));
+		for(const row of records)reports["envelope-"+age+"-"+row.route]=row;
+	}
+	const load=async name=>structuredClone(reports[name]);
+	const audit=await managedProcessAudit("envelope",load);
+	assert.equal(audit.positions.length,4);
+	assert.deepEqual(await managedProcessAudit("envelope",audit),audit);
+	for(const change of [
+		(t)=>{t.deployment["LeanBridge.Recursive.dll"].sha256="2".repeat(64);}
+		, (t)=>{delete t.deployment["Consumer.runtimeconfig.json"];}
+		, (t)=>{t.first="wrong";}
+		, (t,r)=>{delete r.stock["php-native"].original.observations.relocated.strict;}
+	]) {
+		await assert.rejects(managedProcessAudit("envelope",async name=>{
+			const r=await load(name);
+			if(name==="envelope-repaired-reviewed-ir")
+			{
+				const t=r.stock.dotnet.boundary;
+				change(t,r);
+				t.deployed=sha256(canonicalJson(t.deployment));
+			}
+			return r;
+		}));
+	}
+});
+
 test("a local NuGet build cannot hide a different owner, package or relocated result",async()=>{
 	for(const [report,change] of [
 		["owned-nuget-install-controls",row=>{row.trace.relocated="wrong";}]
