@@ -298,6 +298,19 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "8d1db5a95a82364ac4827043406b9aca2d28793a",
+      "currentSha256": "a71f712c84697213a896c0ad1a47f4ce196f7a59cc5fef80bdbf389697cc6b72",
+      "edits": [
+        {
+          "start": 849,
+          "current": "    /docs/evidence/package-repair-f3376a0/*.json.gz\n    /docs/evidence/candidate-226b7fe8/proof-refusal-control.tap\n",
+          "previous": ""
+        }
+      ],
+      "path": ".github/workflows/demos-pages.yml",
+      "previousSha256": "df412e240eee370af932f3dd32c787210fde2c3ea4ad66be4e8ae0c4d8437c28"
+    },
+    {
       "previousCommit": "977b6903ec2ea106741284824b6c6e51359024db",
       "currentSha256": "39d6f3cc010542c94ad714e5d71260a6c31ce10fed152a32dad5cedd5feb4adf",
       "edits": [
