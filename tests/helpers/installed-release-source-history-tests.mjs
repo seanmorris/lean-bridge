@@ -1,0 +1,42 @@
+/**
+ * Verify the installed-release history with the same no-Git reader used by
+ * shallow consumers. A verifier snapshot must not become the default package.
+ *
+ * @file
+ */
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
+import { beforeInstalledReleaseSource, installedReleaseHistoryPath } from "./installed-release-source-history.mjs";
+import { sha256 } from "./source-history-digest.mjs";
+
+const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+test("the verifier branch is reachable only at its exact requested CLI source digest", async () => {
+	assert.equal(history.producer, "cbe7c6c5da156fb999660b65c883891b73438ef2");
+	assert.equal(new Set(history.producerUpdates.map(row => row.path)).size, 12);
+	for(const { path, currentSha256, previousSha256 } of history.producerUpdates)
+	{
+		const source = beforeFinRefinementSource(path, await readFile(path, "utf8"), currentSha256);
+		assert.equal(sha256(source), currentSha256, path);
+		assert.equal(sha256(beforeFinRefinementSource(path, source, previousSha256)), previousSha256, path);
+		const changed = source + "\n";
+		assert.equal(beforeInstalledReleaseSource(path, changed, previousSha256), changed, path);
+		if(path.startsWith("nix/"))
+			assert.notEqual(sha256(beforeInstalledReleaseSource(path, source)), previousSha256, path);
+	}
+});
+
+test("the CLI reader stops at each exact historical version", async () => {
+	const path = "config/cli-package.v1.json";
+	const [repair, candidate] = history.updates.filter(row => row.path === path);
+	assert.equal(repair.previousSha256, candidate.currentSha256);
+	const source = beforeFinRefinementSource(path, await readFile(path, "utf8"), repair.currentSha256);
+	for(const digest of [repair.currentSha256, candidate.currentSha256, candidate.previousSha256])
+	{
+		const historical = beforeFinRefinementSource(path, source, digest);
+		assert.equal(sha256(historical), digest);
+		assert.equal(beforeFinRefinementSource(path, historical, digest), historical);
+	}
+	assert.equal(beforeInstalledReleaseSource("unrelated.json", source, repair.previousSha256), source);
+});

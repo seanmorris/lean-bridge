@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import test from "node:test";
+import "./helpers/installed-release-source-history-tests.mjs";
 import {repairEvidenceWorklist,requireInstalledMatrix} from "../scripts/lib/repair-evidence-worklist.mjs";
 
 const old="rust/task/ordinary-source/result",both="rust/task/reviewed-ir/result",missing="php/record/reviewed-ir/field",fresh="php/record/ordinary-source/field";
