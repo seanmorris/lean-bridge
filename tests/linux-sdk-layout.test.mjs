@@ -9,7 +9,7 @@ import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOpt
 import { sha256 } from "../src/capsule/node.mjs";
 import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
 import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
-import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
+import { assertSdkLibraries, prepareSdkBin, prepareSharedSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { ownedProviderPaths } from "./helpers/owned-native-relocation.mjs";
 import { moveCopiedClient, runCopiedNativeClient } from "./helpers/copied-native-loader.mjs";
 import { variantRun } from "./helpers/variant-sdk-relocation.mjs";
@@ -144,6 +144,11 @@ test("installed applications prefer the moved SDK even when another release occu
 	await rm(build, {recursive: true}); await rm(src, {recursive: true});
 	await mkdir(join(sdk, "lib"), {recursive: true}); await lib(17);
 	assert.equal(run(client, []), "42\n");
+	const loaded = run("ldd", [client]);
+	await assertSdkLibraries(loaded, moved, ["libdemo.so"]);
+	await assert.rejects(assertSdkLibraries(loaded, sdk, ["libdemo.so"]), /libdemo\.so/u);
+	await assert.rejects(assertSdkLibraries(loaded, moved, ["libmissing.so"]), /libmissing\.so/u);
+	await assert.rejects(assertSdkLibraries(loaded + loaded, moved, ["libdemo.so"]), /libdemo\.so/u);
 	for(const entry of ["direct","config","pc"])
 {
 		const bin = join(moved, "bin", entry);
@@ -151,4 +156,40 @@ test("installed applications prefer the moved SDK even when another release occu
 		const paths = [...run("readelf", ["-d", bin]).matchAll(/\((?:RUNPATH|RPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(match => match[1]);
 		assert.deepEqual(paths, ["$ORIGIN/../lib"]);
 }
+});
+
+test("shared deployments use only declared SDK libraries and reject conflicting providers", {skip: process.platform !== "linux"}, async t => {
+	const root = await mkdtemp(join(tmpdir(), "sdk-pair-"));
+	t.after(() => rm(root, {recursive: true, force: true}));
+	const run = (tool, args) => execFileSync(tool, args, {cwd: root, env: {PATH: "/usr/bin:/bin", LC_ALL: "C"}, encoding: "utf8"});
+	const prefixes = [join(root, "one"), join(root, "two")];
+	for(const [index, prefix] of prefixes.entries())
+	{
+		await mkdir(join(prefix, "lib"), {recursive: true});
+		const files = {};
+		for(const name of ["common", index ? "right" : "left", "unused"])
+		{
+			const file = "lib/lib" + name + ".so" + (name === "common" ? ".1" : "");
+			await writeFile(join(root, "value.c"), "int " + name + "(void) { return 14; }");
+			run("cc", ["-shared", "-fPIC", "value.c", "-Wl,-soname," + file.slice(4), "-o", join(prefix, file)]);
+			if(name !== "unused") files[file] = {sha256: sha256(await readFile(join(prefix, file)))};
+		}
+		await writeFile(join(prefix, "lean-bridge-package.json"), JSON.stringify({files}));
+	}
+	const deployment = join(root, "deployment");
+	const bin = await prepareSharedSdkBin(deployment, prefixes);
+	await assert.rejects(readFile(join(deployment, "lib/libunused.so")), {code: "ENOENT"});
+	await writeFile(join(root, "app.c"), "int left(void), right(void), common(void); int main(void) { return left()+right()+common()!=42; }");
+	await writeFile(join(prefixes[0], sdkLayoutFile), sdkLayoutContents);
+	const app = join(bin, "app");
+	run("cc", ["app.c", ...prefixes.map(prefix => "-L" + join(prefix, "lib")), "@" + join(prefixes[0], sdkLayoutFile), "-lleft", "-lright", "-l:libcommon.so.1", "-o", app]);
+	run(app, []);
+	const loaded = run("ldd", [app]);
+	await assertSdkLibraries(loaded, prefixes[0], ["libleft.so", "libcommon.so.1"]);
+	await assertSdkLibraries(loaded, prefixes[1], ["libright.so"]);
+	const path = join(prefixes[1], "lean-bridge-package.json");
+	const manifest = JSON.parse(await readFile(path));
+	manifest.files["lib/libcommon.so.1"].sha256 = "0".repeat(64);
+	await writeFile(path, JSON.stringify(manifest));
+	await assert.rejects(prepareSharedSdkBin(join(root, "conflict"), prefixes), /conflicting SDK libraries/u);
 });

@@ -4,6 +4,7 @@ import test from "node:test";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { nativeArtifactPaths } from "../../src/build/native-artifacts.mjs";
@@ -61,6 +62,7 @@ test("install the verified synchronous WIT CLI archive and call Journal without 
 	}
 	const wasmTools = process.env.LEAN_BRIDGE_WASM_TOOLS ?? "wasm-tools";
 	await run(wasmTools,["component","targets",join(dest,"wit",pkg.name+".wit"),join(dest,"component",pkg.name+".wasm")]);
+	const appBin = await prepareSdkBin(join(cwd, "deployment"), dest);
 	const flags = await run("pkg-config",["--cflags","--libs",pkg.name+"-wit"],{PATH: process.env.PATH,PKG_CONFIG_LIBDIR: join(dest,"lib/pkgconfig")});
 	// All three paths may contain spaces, for which pkg-config writes "\ ".
 	const tokens = flags.stdout.trim().match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
@@ -73,10 +75,10 @@ test("install the verified synchronous WIT CLI archive and call Journal without 
 	}
 	await run(process.env.CC ?? "cc",["-std=c11","-Wall","-Wextra","-Werror"
 		, '-DWIT_HEADER="journal_wasmtime.h"',"-DWIT_PREFIX=journal"
-		, "consumer.c",...tokens,"-o","app"]);
-	const ran = await run(join(cwd,"app"),[],{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
+		, "consumer.c",...tokens,"-o",join(appBin, "app")]);
+	const ran = await run(join(appBin, "app"),[],{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
 	assert.equal(ran.stdout.trim(),"wasmtime-io:27"); assert.equal(ran.stderr,"");
-	await run(process.env.CC ?? "cc",["-std=c11","-Wall","-Wextra","-Werror","custom.c",...tokens,"-o","custom"]);
+	await run(process.env.CC ?? "cc",["-std=c11","-Wall","-Wextra","-Werror","custom.c",...tokens,"-o",join(appBin, "custom")]);
 	const binary = join(dest,"component",pkg.name+".wasm"), wat = await readFile(join(dest,"component",pkg.name+".wat"),"utf8");
 	const bump = api.declarations.findIndex(d=>d.source.declaration==="Journal.bump"); assert.notEqual(bump,-1);
 	const call = "call $f"+bump+"\n", bad = wat.replace(call,call+"      unreachable\n"); assert.notEqual(wat,bad);
@@ -86,7 +88,7 @@ test("install the verified synchronous WIT CLI archive and call Journal without 
 	const stores = {};
 	for(const [file,mode,expected] of [[binary,"success","ready:peer-count:2"],[join(cwd,"trap.wasm"),"trap","trap:discard:peer-retired"]])
 	{
-		const custom = await run(join(cwd,"custom"),[file,iface,mode],{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
+		const custom = await run(join(appBin, "custom"),[file,iface,mode],{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
 		assert.equal(custom.stdout.trim(),"custom-store:"+expected); assert.equal(custom.stderr,""); t.diagnostic(custom.stdout.trim());
 		stores[mode] = custom.stdout.trim();
 	}

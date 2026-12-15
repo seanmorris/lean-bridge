@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { access, copyFile, link, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { buildCliNpmPackage } from "../../src/release/cli-npm-package.mjs";
@@ -56,11 +57,12 @@ const probes=async ({prefix,archive,area,canonical,wasm,tools,env})=>{
 		const world=join(prefix,"wit/watch.wit");
 		assert.match(await readFile(world,"utf8"),/io-failed\(string\)/u);
 		await run(tools,["component","targets",world,join(prefix,"component/watch.wasm")],area,env);
+		const appBin = await prepareSdkBin(join(area, "deployment"), prefix);
 		const ccenv={PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: join(prefix,"lib/pkgconfig")};
 		const args=await run("pkg-config",["--cflags","--libs","watch-wit"],area,ccenv);
 		const flags=args.match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
-		await run("cc",["-std=c11","-Wall","-Wextra","-Werror",join(fixture,"consumer.c"),...flags,"-o","consumer"],area,ccenv);
-		const stdout=await run(join(area,"consumer"),[],area,runtime);
+		await run("cc",["-std=c11","-Wall","-Wextra","-Werror",join(fixture,"consumer.c"),...flags,"-o",join(appBin, "consumer")],area,ccenv);
+		const stdout=await run(join(appBin, "consumer"),[],area,runtime);
 		assert.equal(stdout,"pollable cursor: item, end, IO error, typed error, four closes");
 		return {client: "consumer.c",clientSha256: sha256(await readFile(join(fixture,"consumer.c"))),stdout};
 	}

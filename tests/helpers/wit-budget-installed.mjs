@@ -5,6 +5,7 @@ import {createReadStream} from "node:fs";
 import {copyFile,mkdir,mkdtemp,readFile,rename,rm,stat,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {isAbsolute,join,resolve} from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import {hashBindingIr} from "../../src/binding-ir/canonical.mjs";
 import {canonicalJson} from "../../src/capsule/node.mjs";
@@ -58,20 +59,21 @@ test("installed WIT pollable tasks report a spent permit as a payload-free obser
 		}
 		const component=join(dest,"component/budget.wasm"),world=join(dest,"wit/budget.wit");
 		await run(env.LEAN_BRIDGE_WASM_TOOLS??"wasm-tools",["component","targets",world,component],stage,env);assert.equal(await digest(component),manifest.componentSha256);
+		const appBin = await prepareSdkBin(join(stage, "deployment"), dest);
 		const isolated={PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: join(dest,"lib/pkgconfig")};
 		const flags=(await run("pkg-config",["--cflags","--libs","budget-wit"],stage,isolated)).match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
 		const sources={};for(const f of ["wit-client.c","observer.h"])
 		{
 			await copyFile(join(fixture,f),join(stage,f));sources[f]=await digest(join(stage,f));
 		}
-		await run("cc",["-std=c11","-Wall","-Wextra","-Werror","wit-client.c",...flags,"-ldl","-o","consumer"],stage,isolated);
-		const observation=await run(join(stage,"consumer"),[],stage,{PATH: "/no-author-tools",LEAN_NUM_THREADS: "4",RAYON_NUM_THREADS: "1"},180000);
+		await run("cc",["-std=c11","-Wall","-Wextra","-Werror","wit-client.c",...flags,"-ldl","-o",join(appBin, "consumer")],stage,isolated);
+		const observation=await run(join(appBin, "consumer"),[],stage,{PATH: "/no-author-tools",LEAN_NUM_THREADS: "4",RAYON_NUM_THREADS: "1"},180000);
 		assert.equal(observation,"WIT pollable: 16 worker races; once, guest, typed, factory and terminal failures distinct; both owners destroyed; zero leases");
 		const row={route,archive,sources,observation,runtimeLibraries
 			, runtimeIdentity: pkg.runtimeIdentity
 			, worldSha256: await digest(world)
 			, componentSha256: manifest.componentSha256
-			, executableSha256: await digest(join(stage,"consumer"))
+			, executableSha256: await digest(join(appBin, "consumer"))
 			, receiptSha256: result.receiptSha256
 			, bindingIrSha256: hashBindingIr(api)
 			, sourceTreeSha256: proof.sourceTreeSha256

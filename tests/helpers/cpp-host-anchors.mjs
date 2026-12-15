@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { copyFile, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import { buildCanonicalProject } from "../../src/build/canonical-build.mjs";
 import { canonicalJson } from "../../src/capsule/node.mjs";
@@ -80,13 +81,14 @@ test("installed C++ borrowed members match the declared owner and release strong
 	await run("tar", ["-xzf", join(release, pkg.artifacts[0].path), "--strip-components=1", "-C", stage], root, env);
 	await rename(stage, installed);
 	const pc = { ...env, PKG_CONFIG_PATH: "", PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig") };
+	const binary = join(await prepareSdkBin(join(app, "deployment"), installed), "client");
 	const flags = (await run("pkg-config", ["--cflags", "--libs", "workshop"], app, pc)).split(/\s+/u);
 	await copyFile(join(fixture, "client.cpp"), join(app, "client.cpp"));
-	await run(env.CXX ?? "c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "client.cpp", ...flags, "-o", "client"], app, pc);
+	await run(env.CXX ?? "c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "client.cpp", ...flags, "-o", binary], app, pc);
 	const isolated = { PATH: "/no-producer-tools", LANG: "C", LEAN_NUM_THREADS: "1", LD_LIBRARY_PATH: "" };
 	for(const mode of ["valid", "wrong-receiver", "wrong-parameter", "wrong-control-block"])
 	{
-		const output = await run("./client", [mode], app, isolated);
+		const output = await run(binary, [mode], app, isolated);
 		assert.match(output, mode === "valid" ? /final strong release/u : /retired both bindings/u);
 	}
 	t.diagnostic(JSON.stringify({ receipt: result.receiptSha256, archive: pkg.artifacts[0].sha256, release }));

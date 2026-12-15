@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { cp, readFile, rename, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./copied-fixture-install.mjs";
@@ -83,6 +84,7 @@ endforeach()
 `);
 	const env = { ...copiedCleanEnvironment, PATH: join(root, "tools") };
 	const pcEnv = { ...env, PKG_CONFIG_PATH: "", PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig") };
+	const bin = await prepareSdkBin(join(root, "deployment"), relocated);
 	const flags = await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], root, pcEnv);
 	const cmake = process.env.LEAN_BRIDGE_CMAKE ?? "/usr/bin/cmake";
 	const configure = ["-S", root, "-B", "build", "-G", "Unix Makefiles"
@@ -99,11 +101,11 @@ endforeach()
 	const cmakeResult = parse(lines.join("\n")), evidence = resolve("build/leased-closure-fields-c");
 	for(const [client, expected] of [["exchange", exchanges], ["staged", staged],["host-fields",hostFields]])
 	{
-		const filename = `tariff-${client}.c`, pcBinary = `${client}-pkg-config`;
+		const filename = `tariff-${client}.c`, pcBinary = join(bin, `${client}-pkg-config`);
 		const compile = ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG"
 			, filename, ...flags.stdout.trim().split(/\s+/), "-o", pcBinary];
 		await runCopied("/usr/bin/cc", compile, root, env);
-		const pcRun = await runCopied(join(root, pcBinary), [], root);
+		const pcRun = await runCopied(pcBinary, [], root);
 		assert.equal(pcRun.stderr, "");
 		const pkgConfig = pcRun.stdout.trimEnd().split("\n");
 		assert.deepEqual(pkgConfig, expected);

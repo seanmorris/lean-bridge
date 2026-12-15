@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {access,appendFile,copyFile,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import {canonicalJson} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
@@ -60,13 +61,14 @@ test("offline "+target+" packages return typed Lean functions and revoke one bin
 		await mkdir(dest);await mkdir(client);await run("tar",["-xzf",join(out,pkg.artifacts[0].path),"--strip-components=1","-C",dest],root,env);
 		await rm(out,{recursive: true});await rename(dest,installed);
 		const pc={...env,PKG_CONFIG_PATH: "",PKG_CONFIG_LIBDIR: join(installed,"lib/pkgconfig")};
+		const binary = join(await prepareSdkBin(join(client, "deployment"), installed), "consumer");
 		const flags=(await run("pkg-config",["--cflags","--libs","workshop"],client,pc)).split(/\s+/u);
 		const name="consumer."+target;await copyFile(join(fixture,name),join(client,name));
-		await run(cpp?"c++":"cc",[cpp?"-std=c++20":"-std=c11","-Wall","-Wextra","-Werror","-pthread",...route==="worker"?["-DTEST_WORKER=1"]:[],name,...flags,"-o","consumer"],client,pc);
+		await run(cpp?"c++":"cc",[cpp?"-std=c++20":"-std=c11","-Wall","-Wextra","-Werror","-pthread",...route==="worker"?["-DTEST_WORKER=1"]:[],name,...flags,"-o",binary],client,pc);
 		const isolated={PATH: "/no-tools",LD_LIBRARY_PATH: "",LEAN_NUM_THREADS: "1"};
-		const msg=await run(join(client,"consumer"),[],client,isolated);
+		const msg=await run(binary,[],client,isolated);
 		assert.match(msg,cpp?/exception identity, self-close, foreign destruction/u:/stale copies; two disposals/u);t.diagnostic(route+" "+result.receiptSha256+" "+msg);
-		assert.match(await run(join(client,"consumer"),["poison"],client,isolated),cpp?/captures released after runtime retirement/u:/sibling refused, binding-local captures released once/u);
+		assert.match(await run(binary,["poison"],client,isolated),cpp?/captures released after runtime retirement/u:/sibling refused, binding-local captures released once/u);
 		await rm(client,{recursive: true});
 	}
 });

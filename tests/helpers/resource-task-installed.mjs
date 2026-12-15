@@ -8,6 +8,7 @@ import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { prepareSharedSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import { promisify } from "node:util";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -186,8 +187,9 @@ test("installed C and C++ tasks retain nominal resources independently of the ca
 				assert.ok(prefixes.map(p => join(p, "lib", name)).includes(await loaded(name)), ldd);
 			return (await run(bin, [], client, environment)).trim();
 		};
-		await run(cc, [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", file, ...libs, "-ldl", "-pthread", "-o", "app"], client, host);
-		const output = await check(join(client, "app")); assert.match(output, /passed$/u);
+		const app = join(await prepareSharedSdkBin(join(client, "deployment"), installed), "app");
+		await run(cc, [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", file, ...libs, "-ldl", "-pthread", "-o", app], client, host);
+		const output = await check(app); assert.match(output, /passed$/u);
 		const cmake = env.LEAN_BRIDGE_C_TASK_CMAKE ?? "cmake";
 		await run(cmake, ["-S", ".", "-B", "build", "-DCMAKE_PREFIX_PATH=" + installed.join(";"), "-DRESOURCE_TARGET=" + target], client, host);
 		await run(cmake, ["--build", "build", "--parallel", "1"], client, host);
@@ -210,8 +212,9 @@ test("installed C and C++ tasks retain nominal resources independently of the ca
 			const pair = [firstC.prefix, installed[1]];
 			const mixed = { ...host, PKG_CONFIG_LIBDIR: pair.map(p => join(p, "lib/pkgconfig")).join(":") };
 			const libs = (await run("pkg-config", ["--libs", "--cflags", "depot", "depot-peer"], client, mixed)).trim().split(/\s+/u);
-			await run(env.CC ?? "cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", join(kept, "c-client/consumer.c"), ...libs, "-ldl", "-pthread", "-o", "mixed"], client, mixed);
-			assert.equal(await check(join(client, "mixed"), pair, mixed), firstC.output);
+			const mixedApp = join(await prepareSharedSdkBin(join(client, "mixed-deployment"), pair), "mixed");
+			await run(env.CC ?? "cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", join(kept, "c-client/consumer.c"), ...libs, "-ldl", "-pthread", "-o", mixedApp], client, mixed);
+			assert.equal(await check(mixedApp, pair, mixed), firstC.output);
 			t.diagnostic("unchanged C consumer also passed with the independently installed C++ peer archive");
 			await rm(firstC.prefix, { recursive: true });
 		}

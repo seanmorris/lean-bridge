@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {copyFile,readFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import {sha256} from "../../src/capsule/node.mjs";
 import {saveLakeFile} from "./lake-workspace.mjs";
 import {runNativeTool as run} from "./native-effect-consumers.mjs";
@@ -33,16 +34,17 @@ target_link_libraries(consumer PRIVATE LeanBridge::tariff_quotes_cpp \${CMAKE_DL
 	await saveLakeFile(root,"CMakeLists.txt",cmake);sources["CMakeLists.txt"]=sha256(cmake);
 	const pc={PATH: env.PATH,PKG_CONFIG_LIBDIR: join(install,"lib/pkgconfig")};
 	assert.equal(await run("pkg-config",["--variable=pcfiledir","tariff-quotes"],root,pc),pc.PKG_CONFIG_LIBDIR);
+	const pkgClient = join(await prepareSdkBin(join(root, "deployment"), install), "pkg-consumer");
 	const flags=await run("pkg-config",["--cflags","--libs","tariff-quotes"],root,pc);
 	const tokens=flags.match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
-	await run(env.CXX??"c++",["-std=c++20","-Wall","-Wextra","-Werror","-UNDEBUG",...tickets?[]:["-DTARIFF_FUNCTION_ONLY"],...names,...tokens,"-ldl","-o","pkg-consumer"],root,env);
+	await run(env.CXX??"c++",["-std=c++20","-Wall","-Wextra","-Werror","-UNDEBUG",...tickets?[]:["-DTARIFF_FUNCTION_ONLY"],...names,...tokens,"-ldl","-o",pkgClient],root,env);
 	const cfg="-DLeanBridgeTariffQuotesCpp_DIR="+join(install,"lib/cmake/LeanBridgeTariffQuotesCpp");
 	await run("cmake",["-S",".","-B","cmake",cfg],root,env);
 	await run("cmake",["--build","cmake","--parallel","1"],root,env);
 	const methods={};
-	for(const [tool,path] of [["pkgConfig","pkg-consumer"],["cmake","cmake/consumer"]])
+	for(const [tool,exe] of [["pkgConfig",pkgClient],["cmake",join(root,"cmake/consumer")]])
 	{
-		const exe=join(root,path),output=await run(exe,[],root,{PATH: "/no-author-tools",LEAN_NUM_THREADS: "1",LANG: "C.UTF-8"});
+		const output=await run(exe,[],root,{PATH: "/no-author-tools",LEAN_NUM_THREADS: "1",LANG: "C.UTF-8"});
 		const tail=tickets?["ticket:42:43","ticket42","ticket:71:72","ticket71"]:["registration expired after success","registration expired after failure"];
 		assert.deepEqual(output.split("\n"),["expired","forwarded:42","forward","after-failure:43","nested",...tail,"fresh","identities:1,1,1,1,1,1,0"]);
 		methods[tool]={clientSha256: sha256(await readFile(exe)),output};

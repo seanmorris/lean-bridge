@@ -9,6 +9,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { verifyNativeFiles } from "../../src/build/native-artifacts.mjs";
 import { cIdentifier } from "../../src/backends/c/generate.mjs";
@@ -141,8 +142,8 @@ export const observeCppFinContainerEntry = async ({ consumer, packages, model, e
 	await saveLakeFile(probeRoot, "interposer.c", instrument);
 	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC", "interposer.c", "-ldl", "-o", "libentry.so"], probeRoot, compile);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/u);
-	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "probe.cpp", ...flags, "-ldl", "-o", "probe"], probeRoot, compile);
-	const executable = join(probeRoot, "probe");
+	const executable = join(await prepareSdkBin(join(probeRoot, "deployment"), installed), "probe");
+	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "probe.cpp", ...flags, "-ldl", "-o", executable], probeRoot, compile);
 	// Without the interposer the counter is missing and the probe refuses before any public call.
 	await assert.rejects(runCopied(executable, [], root), error => /exited with status 2/u.test(error.message)
 		&& error.details.stdout === "" && error.details.stderr === cppFinContainerEntryMissing);

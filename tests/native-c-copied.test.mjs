@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import test from "node:test";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
@@ -309,7 +310,7 @@ test("copied native C/C++ packages execute nested records and every primitive ar
 			await saveLakeFile(working, `${p}.${ext}`, target === "cpp" ? cppConsumer(p) : cConsumer(p));
 			const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: join(root, "lib/pkgconfig") };
 			const flags = (await run("pkg-config", ["--cflags", "--libs", receipt.pkgConfig], working, env)).stdout.trim().split(/\s+/);
-			const executable = join(working, `${p}-${target}`);
+			const executable = join(await prepareSdkBin(join(install, "deployment"), root), `${p}-${target}`);
 			await run(target === "cpp" ? "c++" : "cc", [target === "cpp" ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", main, ...flags, "-pthread", "-o", executable], working, env);
 			await run(executable, [], working, env);
 			const cmakeRoot = join(working, `cmake-${p}-${target}`);

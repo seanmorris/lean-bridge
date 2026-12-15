@@ -8,6 +8,7 @@ import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { assertSdkLibraries, prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import { promisify } from "node:util";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
@@ -67,22 +68,22 @@ const exercise = async (work, dir, target, route, fixture) => {
 	const env = { ...process.env, PKG_CONFIG_PATH: "", PKG_CONFIG_LIBDIR: join(prefix, "lib/pkgconfig"), LD_PRELOAD: "", LD_LIBRARY_PATH: "", LEAN_PATH: "", LEAN_SYSROOT: "" };
 	const libs = (await run("pkg-config", ["--libs", "--cflags", "wide"], client, env)).trim().split(/\s+/u);
 	assert.ok(libs.includes(cpp ? "-DBOOST_MP_STANDALONE" : "-l:libgmp.so.10"));
-	await run(bin, [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", file, ...libs, "-o", "app"], client, env);
+	const deploymentBin = await prepareSdkBin(join(client, "deployment"), prefix);
+	await run(bin, [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", file, ...libs, "-o", join(deploymentBin, "app")], client, env);
 	const check = async app => {
-		const loaded = (await run("ldd", [app], client, env)).split("\n").map(v => v.trim());
-		if(cpp) assert.ok(!loaded.some(v => /^libgmp(?:[-.]|$)/u.test(v)), "Boost consumer must not load a GMP DSO");
-		for(const lib of ["liblbc_wide.so", "liblean_bridge_native.so", "libleanshared.so", ...cpp ? [] : ["libgmp.so.10"]])
-			assert.ok(loaded.some(v => v.startsWith(`${lib} => ${prefix}/`)), lib);
+		const loaded = await run("ldd", [app], client, env);
+		if(cpp) assert.ok(!/^\s*libgmp(?:[-.]|$)/mu.test(loaded), "Boost consumer must not load a GMP DSO");
+		await assertSdkLibraries(loaded, prefix, ["liblbc_wide.so", "liblean_bridge_native.so", "libleanshared.so", ...cpp ? [] : ["libgmp.so.10"]]);
 		assert.equal((await run(app, [], client, env)).trim(), "exact installed " + target + " tasks: ok");
 	};
-	await check(join(client, "app"));
+	await check(join(deploymentBin, "app"));
 	const cmake = process.env.LEAN_BRIDGE_C_TASK_CMAKE ?? "cmake";
 	await run(cmake, ["-S", ".", "-B", "build", `-DCMAKE_PREFIX_PATH=${prefix}`, `-DEXACT_TARGET=${target}`], client, env);
 	await run(cmake, ["--build", "build", "--parallel", "1"], client, env);
 	await check(join(client, "build/exact"));
 	await copyFile(join(fixture, "word-boundaries.c"), join(client, "word-boundaries.c"));
-	await run(bin, ["-x", cpp ? "c++" : "c", cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", "word-boundaries.c", ...libs, "-o", "boundaries"], client, env);
-	assert.equal((await run(join(client, "boundaries"), [], client, env)).trim(), "32 exact integer boundaries: ok");
+	await run(bin, ["-x", cpp ? "c++" : "c", cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", "word-boundaries.c", ...libs, "-o", join(deploymentBin, "boundaries")], client, env);
+	assert.equal((await run(join(deploymentBin, "boundaries"), [], client, env)).trim(), "32 exact integer boundaries: ok");
 	const proof = JSON.parse(await readFile(join(out, "host-export-evidence.json")));
 	assert.equal(proof.sourceTreeSha256, receipt.source.treeSha256);
 	const report = { target, route, archive

@@ -889,8 +889,8 @@ const observeDispatch = async (consumer, packages, make) => {
 	await saveLakeFile(root, "probe.c", checkedRecordDispatchProbe(make));
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/u);
 	await runCopied("/usr/bin/cc", [...strict, "-isystem", join(leanPrefix, "include"), "-I", join(installed, "include"), "-shared", "-fPIC", "interposer.c", "-o", "libdispatch.so"], root, compile);
-	await runCopied("/usr/bin/cc", [...strict, "-isystem", join(leanPrefix, "include"), "probe.c", ...flags, "-lleanshared", "-o", "probe"], root, compile);
-	const run = await runCopied(join(root, "probe"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, "libdispatch.so") });
+	await runCopied("/usr/bin/cc", [...strict, "-isystem", join(leanPrefix, "include"), "probe.c", ...flags, "-lleanshared", "-o", "bin/probe"], root, compile);
+	const run = await runCopied(join(root, "bin/probe"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, "libdispatch.so") });
 	assert.equal(run.stderr, "");
 	const observed = run.stdout.trim().split("\n").map(line => {
 		const [step, status, ...counts] = line.split(" ");

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {access,appendFile,copyFile,mkdir,mkdtemp,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
+import { prepareSharedSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {buildCliNpmPackage} from "../../src/release/cli-npm-package.mjs";
@@ -129,7 +130,9 @@ test(label+(replay?" retained host archives replay without Lean":" offline CLI p
 		const executions=[];
 		for(const [first,second] of [["workshop","peer"],["peer","workshop"]])
 		{
-			const dirs=[prefixes[route],prefixes.peer],bin=join(client,"via-pkg-config");
+			const dirs=[prefixes[route],prefixes.peer];
+			const deployment = join(client, route + "-" + first);
+			const bin = join(await prepareSharedSdkBin(deployment, dirs), "via-pkg-config");
 			const pc={...env,PKG_CONFIG_PATH: "",PKG_CONFIG_LIBDIR: dirs.map(d=>join(d,"lib/pkgconfig")).join(":")};
 			const flags=(await run("pkg-config",["--cflags","--libs",first,second],client,pc)).trim().split(/\s+/u);
 			await run(cpp?"c++":"cc",[cpp?"-std=c++20":"-std=c11","-Werror","-Wall","-Wextra",...cpp?["-DCHECK_COPIED_MEMBERS=1"]:[],main,...flags,"-o",bin],client,pc);

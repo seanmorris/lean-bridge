@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {basename, join, resolve} from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import {buildCanonicalProject} from "../../src/build/canonical-build.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
@@ -69,6 +70,7 @@ const exercise = async (root, handoff, route, replay, incoming) => {
 	const world = join(install,"wit/tariff-quotes.wit"), wasm = join(install,"component/tariff-quotes.wasm");
 	assert.equal(sha256(await readFile(wasm)),manifest.componentSha256);
 	await run(process.env.LEAN_BRIDGE_WASM_TOOLS ?? "wasm-tools",["component","targets",world,wasm],root,process.env);
+	const appBin = await prepareSdkBin(join(root, "deployment"), install);
 	const flags = await run("pkg-config",["--cflags","--libs",manifest.pkgConfig],root,
 		{PATH: process.env.PATH,PKG_CONFIG_LIBDIR: join(install,"lib/pkgconfig")});
 	const tokens = flags.match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
@@ -85,8 +87,8 @@ const exercise = async (root, handoff, route, replay, incoming) => {
 			await copyFile(resolve("tests/fixtures/structured-types",file),join(root,file));
 			sources[file]=sha256(await readFile(join(root,file)));
 		}
-		await run(process.env.CC??"cc",["-std=c11","-Wall","-Wextra","-Werror","-UNDEBUG",...files,...tokens,"-ldl","-o","incoming"],root,process.env);
-		const exe=join(root,"incoming");
+		await run(process.env.CC??"cc",["-std=c11","-Wall","-Wextra","-Werror","-UNDEBUG",...files,...tokens,"-ldl","-o",join(appBin, "incoming")],root,process.env);
+		const exe=join(appBin, "incoming");
 		const text=await run(exe,[join(install,"lib/liblean_bridge_native.so")],root,
 			{PATH: "/no-producer-tools",LEAN_NUM_THREADS: "1",RAYON_NUM_THREADS: "1",LANG: "C.UTF-8"});
 		const rows=text.split("\n").map(l=>{const m=/^(\w+):(\d+)$/u.exec(l);assert.ok(m);return [m[1],Number(m[2])];});
@@ -103,8 +105,8 @@ const exercise = async (root, handoff, route, replay, incoming) => {
 			, sources,clientSha256: sha256(await readFile(exe)),counts};
 	}
 	const client = join(root,"client.c"); await copyFile(source,client);
-	await run(process.env.CC ?? "cc",["-std=c11","-Wall","-Wextra","-Werror","client.c",...tokens,"-ldl","-o","client"],root,process.env);
-	const resultText = await run(join(root,"client"),[join(install,"lib/liblean_bridge_native.so")],root,
+	await run(process.env.CC ?? "cc",["-std=c11","-Wall","-Wextra","-Werror","client.c",...tokens,"-ldl","-o",join(appBin, "client")],root,process.env);
+	const resultText = await run(join(appBin, "client"),[join(install,"lib/liblean_bridge_native.so")],root,
 		{PATH: "/no-producer-tools",LEAN_NUM_THREADS: "1",RAYON_NUM_THREADS: "1",LANG: "C.UTF-8"});
 	const observed = JSON.parse(resultText);
 	assert.ok(observed.held>observed.baseline); assert.equal(observed.baseline,observed.after);
@@ -112,7 +114,7 @@ const exercise = async (root, handoff, route, replay, incoming) => {
 	let hostInputs;
 	if(inputs)
 	{
-		const extra=join(root,"inputs.c"), exe=join(root,"inputs");
+		const extra=join(root,"inputs.c"), exe=join(appBin, "inputs");
 		await copyFile(resolve("tests/fixtures/structured-types/tariff-wasmtime-inputs.c"),extra);
 		await run(process.env.CC??"cc",["-std=c11","-Wall","-Wextra","-Werror",extra,...tokens,"-ldl","-o",exe],root,process.env);
 		const counts=JSON.parse(await run(exe,[join(install,"lib/liblean_bridge_native.so")],root,

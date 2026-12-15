@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
@@ -64,7 +65,7 @@ test("WIT structured publisher and consumer documentation execute from installed
 		const compile = { ...copiedCleanEnvironment, PATH: toolDirectory, PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
 		const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", `${pkg.name}-wit`], consumer, compile)).stdout.trim().split(/\s+/u);
 		await saveLakeFile(consumer, "main.c", source);
-		const executable = join(consumer, "structured-example");
+		const executable = join(await prepareSdkBin(join(consumer, "deployment"), installed), "structured-example");
 		await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "main.c", ...flags, "-o", executable], consumer, compile);
 		await rm(handoff, { recursive: true, force: true });
 		for(let repeat = 0; repeat < 2; ++repeat)

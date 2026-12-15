@@ -8,6 +8,7 @@ import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+import { assertSdkLibraries, prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import { promisify } from "node:util";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -63,14 +64,14 @@ const replay = async (dir, root, route, fixture) => {
 	const flags = (await run("pkg-config", ["--cflags", "--libs", "pulse"], client, env)).trim().split(/\s+/u);
 	const cxx = process.env.CXX ?? "c++", cmake = process.env.LEAN_BRIDGE_C_TASK_CMAKE ?? "cmake";
 	assert.ok(flags.includes("-pthread"));
-	await run(cxx, ["-std=c++20", "-Wall", "-Wextra", "-Werror", "consumer.cpp", ...flags, "-o", "app"], client, env);
+	const appPath = join(await prepareSdkBin(join(client, "deployment"), prefix), "app");
+	await run(cxx, ["-std=c++20", "-Wall", "-Wextra", "-Werror", "consumer.cpp", ...flags, "-o", appPath], client, env);
 	const check = async app => {
 		const loaded = await run("ldd", [app], client, env);
-		for(const lib of ["liblbc_pulse.so", "liblean_bridge_native.so", "libleanshared.so"])
-			assert.ok(loaded.split("\n").some(line => line.trim().startsWith(`${lib} => ${prefix}/`)));
+		await assertSdkLibraries(loaded, prefix, ["liblbc_pulse.so", "liblean_bridge_native.so", "libleanshared.so"]);
 		assert.equal((await run(app, [], client, env)).trim(), "installed C++20 tasks, coroutines and pull streams: ok");
 	};
-	await check(join(client, "app"));
+	await check(appPath);
 	await run(cmake, ["-S", ".", "-B", "cmake", `-DCMAKE_PREFIX_PATH=${prefix}`], client, env);
 	await run(cmake, ["--build", "cmake", "--parallel", "1"], client, env);
 	await check(join(client, "cmake/consumer"));

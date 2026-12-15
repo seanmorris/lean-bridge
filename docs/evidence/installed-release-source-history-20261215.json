@@ -298,6 +298,933 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "7d66e6880a58f81cf19d8eca7ca060d83ac81c8c5d46e548fcab9fa134e82cd8",
+      "edits": [
+        {
+          "start": 26239,
+          "current": "          \"sha256\": \"2e66852a5b11f12341275197fb274503fbd564fdee5a3d2599bf7b3cec82f87f\"\n",
+          "previous": "          \"sha256\": \"6641496c3a13b6bb0512c6c5757ebc8bb04be0f9545f67861812c25d4bf78b31\"\n"
+        },
+        {
+          "start": 29621,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 40601,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 44758,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        },
+        {
+          "start": 757874,
+          "current": "          \"sha256\": \"5e6fe05e5728dd3f8d1e72c7041a11e99a0031cc5375b5d07353387b10a6838b\"\n",
+          "previous": "          \"sha256\": \"6c1652954981afd6e8c078e20a85c6830c8fee5f8afe71bee15b1facb2993487\"\n"
+        },
+        {
+          "start": 770263,
+          "current": "          \"sha256\": \"5e6fe05e5728dd3f8d1e72c7041a11e99a0031cc5375b5d07353387b10a6838b\"\n",
+          "previous": "          \"sha256\": \"6c1652954981afd6e8c078e20a85c6830c8fee5f8afe71bee15b1facb2993487\"\n"
+        },
+        {
+          "start": 954493,
+          "current": "          \"sha256\": \"5e6fe05e5728dd3f8d1e72c7041a11e99a0031cc5375b5d07353387b10a6838b\"\n",
+          "previous": "          \"sha256\": \"6c1652954981afd6e8c078e20a85c6830c8fee5f8afe71bee15b1facb2993487\"\n"
+        },
+        {
+          "start": 1175705,
+          "current": "          \"sha256\": \"f85db2d0582e3283ed7ea6b6c8bab9b1b07b0b831f83c354a94815fd50eb4eed\"\n",
+          "previous": "          \"sha256\": \"231194a2e25307616110ce292bbd1db3100770822129f1f39cf5a80ecd6fa31a\"\n"
+        },
+        {
+          "start": 1496611,
+          "current": "          \"sha256\": \"2e66852a5b11f12341275197fb274503fbd564fdee5a3d2599bf7b3cec82f87f\"\n",
+          "previous": "          \"sha256\": \"6641496c3a13b6bb0512c6c5757ebc8bb04be0f9545f67861812c25d4bf78b31\"\n"
+        },
+        {
+          "start": 1519471,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 1523482,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 1526988,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 1530864,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 1534343,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 1537827,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 1541315,
+          "current": "          \"sha256\": \"61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522\"\n",
+          "previous": "          \"sha256\": \"01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80\"\n"
+        },
+        {
+          "start": 1545494,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        },
+        {
+          "start": 1549626,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        },
+        {
+          "start": 1553270,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        },
+        {
+          "start": 1557266,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        },
+        {
+          "start": 1560883,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        },
+        {
+          "start": 1564505,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        },
+        {
+          "start": 1568131,
+          "current": "          \"sha256\": \"15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa\"\n",
+          "previous": "          \"sha256\": \"5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "9ffb6b34fab1f61256ca0eff252c87d76aae50838161762cac7e57bf05b529eb"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "6fbc05b50d8a41e73d5d5d7767c9c38effbcdac67f234458b6800976b760f688",
+      "edits": [
+        {
+          "start": 63724,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n\tconst run = await runCopied(join(root, \"probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n"
+        }
+      ],
+      "path": "tests/checked-records.test.mjs",
+      "previousSha256": "d179446a74f75800b52fe486dd75ff4bb2ccb0c5715129266172c35c024ccc1c"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "1ee4ef166a28c3bcff490288c3b45cf26b077f532e4bd58ae8660c6a2e84cdaa",
+      "edits": [
+        {
+          "start": 228,
+          "current": "import { assertSdkLibraries, prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1143,
+          "current": "\tconst app = join(await prepareSdkBin(join(client, \"deployment\"), prefix), \"app\");\n\tconst cmake = process.env.LEAN_BRIDGE_C_TASK_CMAKE ?? \"cmake\", cmakeBuild = join(client, \"cmake\");\n",
+          "previous": "\tconst app = join(client, \"app\"), cmake = process.env.LEAN_BRIDGE_C_TASK_CMAKE ?? \"cmake\", cmakeBuild = join(client, \"cmake\");\n"
+        },
+        {
+          "start": 1514,
+          "current": "\tawait assertSdkLibraries(deps, prefix, [\"liblbc_pulse.so\", \"liblean_bridge_native.so\", \"libleanshared.so\"]);\n",
+          "previous": "\tfor(const lib of [\"liblbc_pulse.so\", \"liblean_bridge_native.so\", \"libleanshared.so\"])\n\t\tassert.ok(deps.split(\"\\n\").some(line => line.trim().startsWith(`${lib} => ${prefix}/`)), `${lib} did not load from the installed prefix`);\n"
+        }
+      ],
+      "path": "tests/helpers/c-task-consumer.mjs",
+      "previousSha256": "14cb6210ac832e619f4c81d00be136e835b68bfed667ba2b605ba4e62eec7140"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "7cf061fa22e82f57593608f8bac8ec01c837c6b26bedc27a1f85b5f9a048a9e5",
+      "edits": [
+        {
+          "start": 497,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 8995,
+          "current": "\tconst executable = join(await prepareSdkBin(join(probeRoot, \"deployment\"), installed), \"probe\");\n\tawait runCopied(\"/usr/bin/c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", \"probe.cpp\", ...flags, \"-ldl\", \"-o\", executable], probeRoot, compile);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", \"probe.cpp\", ...flags, \"-ldl\", \"-o\", \"probe\"], probeRoot, compile);\n\tconst executable = join(probeRoot, \"probe\");\n"
+        }
+      ],
+      "path": "tests/helpers/cpp-fin-container-entry-probe.mjs",
+      "previousSha256": "445dcadac2d6caea4181457ad7a782732b716c0931ee5155518eda7edbbc0088"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "9cbfbc979b378e895ab68b2e0cc89a088d6a8f9996aab8aee2fa4df84663fc01",
+      "edits": [
+        {
+          "start": 312,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9333,
+          "current": "\tconst executable = join(await prepareSdkBin(join(probeRoot, \"deployment\"), installed), \"probe\");\n\tawait runCopied(\"/usr/bin/c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", \"probe.cpp\", ...flags, \"-ldl\", \"-o\", executable], probeRoot, compile);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", \"probe.cpp\", ...flags, \"-ldl\", \"-o\", \"probe\"], probeRoot, compile);\n\tconst executable = join(probeRoot, \"probe\");\n"
+        }
+      ],
+      "path": "tests/helpers/cpp-fin-dispatch.mjs",
+      "previousSha256": "f19610c6f710366a0ca458eed771810fe7c3f2168c2ced2aff57003e7a1950d3"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "ab1e150a47ac6baf69ff7aa681f972f26a848fa0c7ea265e38cd7d628e56cce8",
+      "edits": [
+        {
+          "start": 375,
+          "current": "import { assertSdkLibraries, prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4288,
+          "current": "\tconst appPath = join(await prepareSdkBin(join(client, \"deployment\"), prefix), \"app\");\n\tawait run(cxx, [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"consumer.cpp\", ...flags, \"-o\", appPath], client, env);\n",
+          "previous": "\tawait run(cxx, [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"consumer.cpp\", ...flags, \"-o\", \"app\"], client, env);\n"
+        },
+        {
+          "start": 4578,
+          "current": "\t\tawait assertSdkLibraries(loaded, prefix, [\"liblbc_pulse.so\", \"liblean_bridge_native.so\", \"libleanshared.so\"]);\n",
+          "previous": "\t\tfor(const lib of [\"liblbc_pulse.so\", \"liblean_bridge_native.so\", \"libleanshared.so\"])\n\t\t\tassert.ok(loaded.split(\"\\n\").some(line => line.trim().startsWith(`${lib} => ${prefix}/`)));\n"
+        },
+        {
+          "start": 4811,
+          "current": "\tawait check(appPath);\n",
+          "previous": "\tawait check(join(client, \"app\"));\n"
+        }
+      ],
+      "path": "tests/helpers/cpp-task-installed.mjs",
+      "previousSha256": "7b36fede94aa2c3ad486792f4be7c84f920862e7a501f7e3979e3d7a0dc79235"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "b3bd8c474c3f1286e4991cecab2db1457ee25a1a530330fd733efd5717907464",
+      "edits": [
+        {
+          "start": 45392,
+          "current": "\t\tconst executable = join(root, \"bin/entry\");\n",
+          "previous": ""
+        },
+        {
+          "start": 45846,
+          "current": "\t\t\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", join(probeRoot, \"entry.c\"), ...flags, \"-ldl\", \"-o\", executable], root, environmentForCompile);\n",
+          "previous": "\t\t\tawait runCopied(\"/usr/bin/cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", join(probeRoot, \"entry.c\"), ...flags, \"-ldl\", \"-o\", join(probeRoot, \"entry\")], root, environmentForCompile);\n"
+        },
+        {
+          "start": 46036,
+          "current": "\t\tpublicHost = await ldPreloaded({ probeRoot, directory, columns, componentId: component.id, argv: [executable], cwd: root, env: copiedCleanEnvironment, compile });\n",
+          "previous": "\t\tpublicHost = await ldPreloaded({ probeRoot, directory, columns, componentId: component.id, argv: [join(probeRoot, \"entry\")], cwd: root, env: copiedCleanEnvironment, compile });\n"
+        }
+      ],
+      "path": "tests/helpers/fin-container-entry-probes.mjs",
+      "previousSha256": "afd4bb5e2126841c2c48571c65e0dd6d2d38f258f919c7f2514e41f24b54fb2d"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "e4f6c6baf0230861d1eb4e130308949f94afa97c8ff0f8276680b8d72363cdb2",
+      "edits": [
+        {
+          "start": 382,
+          "current": "import { prepareSharedSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 12027,
+          "current": "\t\tconst app = join(await prepareSharedSdkBin(join(client, \"deployment\"), installed), \"app\");\n\t\tawait run(cc, [cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", file, ...libs, \"-ldl\", \"-pthread\", \"-o\", app], client, host);\n\t\tconst output = await check(app); assert.match(output, /passed$/u);\n",
+          "previous": "\t\tawait run(cc, [cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", file, ...libs, \"-ldl\", \"-pthread\", \"-o\", \"app\"], client, host);\n\t\tconst output = await check(join(client, \"app\")); assert.match(output, /passed$/u);\n"
+        },
+        {
+          "start": 13804,
+          "current": "\t\t\tconst mixedApp = join(await prepareSharedSdkBin(join(client, \"mixed-deployment\"), pair), \"mixed\");\n\t\t\tawait run(env.CC ?? \"cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", join(kept, \"c-client/consumer.c\"), ...libs, \"-ldl\", \"-pthread\", \"-o\", mixedApp], client, mixed);\n\t\t\tassert.equal(await check(mixedApp, pair, mixed), firstC.output);\n",
+          "previous": "\t\t\tawait run(env.CC ?? \"cc\", [\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", join(kept, \"c-client/consumer.c\"), ...libs, \"-ldl\", \"-pthread\", \"-o\", \"mixed\"], client, mixed);\n\t\t\tassert.equal(await check(join(client, \"mixed\"), pair, mixed), firstC.output);\n"
+        }
+      ],
+      "path": "tests/helpers/resource-task-installed.mjs",
+      "previousSha256": "ee1d7ac76bdc37038cd8230c79a4a2025d87714bda8d50fddab0a7ea11d03001"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "10b0586e2565fabd5288d6c2b901127157706510cf3fe6ffd02fbf891b4ba5a6",
+      "edits": [
+        {
+          "start": 88,
+          "current": "import assert from \"node:assert/strict\";\nimport { mkdir, readFile, realpath, symlink } from \"node:fs/promises\";\n",
+          "previous": "import { mkdir, symlink } from \"node:fs/promises\";\n"
+        },
+        {
+          "start": 794,
+          "current": "\n/**\n * Install two components side by side, sharing only identical libraries.\n * Inputs have already passed the caller's per-file manifest verification.\n *\n * @param deployment - New consumer-owned installation.\n * @param prefixes - Independently verified SDK prefixes.\n */\nexport async function prepareSharedSdkBin(deployment, prefixes)\n{\n\tconst lib = join(deployment, \"lib\"), bin = join(deployment, \"bin\");\n\tawait mkdir(deployment);\n\tawait mkdir(bin);\n\tawait mkdir(lib);\n\tconst libraries = new Map();\n\tfor(const prefix of prefixes)\n\t{\n\t\tconst manifest = JSON.parse(await readFile(join(prefix, \"lean-bridge-package.json\"), \"utf8\"));\n\t\tfor(const [file, entry] of Object.entries(manifest.files))\n\t\t{\n\t\t\tif(!/^lib\\/[^/]+\\.so(?:\\.\\d+)*$/u.test(file)) continue;\n\t\t\tif(libraries.has(file))\n\t\t\t{\n\t\t\t\tassert.equal(libraries.get(file), entry.sha256, \"conflicting SDK libraries: \" + file);\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tlibraries.set(file, entry.sha256);\n\t\t\tawait symlink(relative(lib, join(prefix, file)), join(deployment, file));\n\t\t}\n\t}\n\treturn bin;\n}\n\n/**\n * Resolve the loader's literal bin/../lib path and compare the actual provider.\n *\n * @param output - Complete ldd output.\n * @param prefix - Verified package directory.\n * @param libraries - Required shared object names.\n */\nexport async function assertSdkLibraries(output, prefix, libraries)\n{\n\tconst loads = [...output.matchAll(/^\\s*(\\S+) => (\\/[^\\n]+?) \\(0x[\\da-f]+\\)$/gmu)];\n\tfor(const name of libraries)\n\t{\n\t\tconst entries = loads.filter(match => match[1] === name);\n\t\tassert.equal(entries.length, 1, name + \": \" + output);\n\t\tassert.equal(await realpath(entries[0][2]), await realpath(join(prefix, \"lib\", name)), name);\n\t}\n}\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/sdk-consumer-bin.mjs",
+      "previousSha256": "63dba9fdd48a1faccf3ee6943db835c0d608d1a9c357a753d9281643ccaaf8b6"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "a7a22ba6784fb1b453d4daacc55c439da4cc01f005a2d640f861fde6fd0e00bb",
+      "edits": [
+        {
+          "start": 363,
+          "current": "import { assertSdkLibraries, prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 5031,
+          "current": "\tconst deploymentBin = await prepareSdkBin(join(client, \"deployment\"), prefix);\n\tawait run(bin, [cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", file, ...libs, \"-o\", join(deploymentBin, \"app\")], client, env);\n",
+          "previous": "\tawait run(bin, [cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", file, ...libs, \"-o\", \"app\"], client, env);\n"
+        },
+        {
+          "start": 5286,
+          "current": "\t\tconst loaded = await run(\"ldd\", [app], client, env);\n\t\tif(cpp) assert.ok(!/^\\s*libgmp(?:[-.]|$)/mu.test(loaded), \"Boost consumer must not load a GMP DSO\");\n\t\tawait assertSdkLibraries(loaded, prefix, [\"liblbc_wide.so\", \"liblean_bridge_native.so\", \"libleanshared.so\", ...cpp ? [] : [\"libgmp.so.10\"]]);\n",
+          "previous": "\t\tconst loaded = (await run(\"ldd\", [app], client, env)).split(\"\\n\").map(v => v.trim());\n\t\tif(cpp) assert.ok(!loaded.some(v => /^libgmp(?:[-.]|$)/u.test(v)), \"Boost consumer must not load a GMP DSO\");\n\t\tfor(const lib of [\"liblbc_wide.so\", \"liblean_bridge_native.so\", \"libleanshared.so\", ...cpp ? [] : [\"libgmp.so.10\"]])\n\t\t\tassert.ok(loaded.some(v => v.startsWith(`${lib} => ${prefix}/`)), lib);\n"
+        },
+        {
+          "start": 5694,
+          "current": "\tawait check(join(deploymentBin, \"app\"));\n",
+          "previous": "\tawait check(join(client, \"app\"));\n"
+        },
+        {
+          "start": 6125,
+          "current": "\tawait run(bin, [\"-x\", cpp ? \"c++\" : \"c\", cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"word-boundaries.c\", ...libs, \"-o\", join(deploymentBin, \"boundaries\")], client, env);\n\tassert.equal((await run(join(deploymentBin, \"boundaries\"), [], client, env)).trim(), \"32 exact integer boundaries: ok\");\n",
+          "previous": "\tawait run(bin, [\"-x\", cpp ? \"c++\" : \"c\", cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"word-boundaries.c\", ...libs, \"-o\", \"boundaries\"], client, env);\n\tassert.equal((await run(join(client, \"boundaries\"), [], client, env)).trim(), \"32 exact integer boundaries: ok\");\n"
+        }
+      ],
+      "path": "tests/helpers/task-integer-installed.mjs",
+      "previousSha256": "d56687f259203e3865b64c36e8539a8836cd983dbbdbd1de5696fdb5bb9fa3d6"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "06f92a7d499c1dc455db27b611f52f7b78bf361df980c366cf876600d5efa9c1",
+      "edits": [
+        {
+          "start": 732,
+          "current": "import { assertSdkLibraries, prepareSdkBin, prepareSharedSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n"
+        },
+        {
+          "start": 10492,
+          "current": "\tconst loaded = run(\"ldd\", [client]);\n\tawait assertSdkLibraries(loaded, moved, [\"libdemo.so\"]);\n\tawait assert.rejects(assertSdkLibraries(loaded, sdk, [\"libdemo.so\"]), /libdemo\\.so/u);\n\tawait assert.rejects(assertSdkLibraries(loaded, moved, [\"libmissing.so\"]), /libmissing\\.so/u);\n\tawait assert.rejects(assertSdkLibraries(loaded + loaded, moved, [\"libdemo.so\"]), /libdemo\\.so/u);\n",
+          "previous": ""
+        },
+        {
+          "start": 11178,
+          "current": "\ntest(\"shared deployments use only declared SDK libraries and reject conflicting providers\", {skip: process.platform !== \"linux\"}, async t => {\n\tconst root = await mkdtemp(join(tmpdir(), \"sdk-pair-\"));\n\tt.after(() => rm(root, {recursive: true, force: true}));\n\tconst run = (tool, args) => execFileSync(tool, args, {cwd: root, env: {PATH: \"/usr/bin:/bin\", LC_ALL: \"C\"}, encoding: \"utf8\"});\n\tconst prefixes = [join(root, \"one\"), join(root, \"two\")];\n\tfor(const [index, prefix] of prefixes.entries())\n\t{\n\t\tawait mkdir(join(prefix, \"lib\"), {recursive: true});\n\t\tconst files = {};\n\t\tfor(const name of [\"common\", index ? \"right\" : \"left\", \"unused\"])\n\t\t{\n\t\t\tconst file = \"lib/lib\" + name + \".so\" + (name === \"common\" ? \".1\" : \"\");\n\t\t\tawait writeFile(join(root, \"value.c\"), \"int \" + name + \"(void) { return 14; }\");\n\t\t\trun(\"cc\", [\"-shared\", \"-fPIC\", \"value.c\", \"-Wl,-soname,\" + file.slice(4), \"-o\", join(prefix, file)]);\n\t\t\tif(name !== \"unused\") files[file] = {sha256: sha256(await readFile(join(prefix, file)))};\n\t\t}\n\t\tawait writeFile(join(prefix, \"lean-bridge-package.json\"), JSON.stringify({files}));\n\t}\n\tconst deployment = join(root, \"deployment\");\n\tconst bin = await prepareSharedSdkBin(deployment, prefixes);\n\tawait assert.rejects(readFile(join(deployment, \"lib/libunused.so\")), {code: \"ENOENT\"});\n\tawait writeFile(join(root, \"app.c\"), \"int left(void), right(void), common(void); int main(void) { return left()+right()+common()!=42; }\");\n\tawait writeFile(join(prefixes[0], sdkLayoutFile), sdkLayoutContents);\n\tconst app = join(bin, \"app\");\n\trun(\"cc\", [\"app.c\", ...prefixes.map(prefix => \"-L\" + join(prefix, \"lib\")), \"@\" + join(prefixes[0], sdkLayoutFile), \"-lleft\", \"-lright\", \"-l:libcommon.so.1\", \"-o\", app]);\n\trun(app, []);\n\tconst loaded = run(\"ldd\", [app]);\n\tawait assertSdkLibraries(loaded, prefixes[0], [\"libleft.so\", \"libcommon.so.1\"]);\n\tawait assertSdkLibraries(loaded, prefixes[1], [\"libright.so\"]);\n\tconst path = join(prefixes[1], \"lean-bridge-package.json\");\n\tconst manifest = JSON.parse(await readFile(path));\n\tmanifest.files[\"lib/libcommon.so.1\"].sha256 = \"0\".repeat(64);\n\tawait writeFile(path, JSON.stringify(manifest));\n\tawait assert.rejects(prepareSharedSdkBin(join(root, \"conflict\"), prefixes), /conflicting SDK libraries/u);\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/linux-sdk-layout.test.mjs",
+      "previousSha256": "e789752209e919be121140783ec7ad528f1a3fb481afe9ab55845563c52efb9b"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "5e6fe05e5728dd3f8d1e72c7041a11e99a0031cc5375b5d07353387b10a6838b",
+      "edits": [
+        {
+          "start": 295,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 20489,
+          "current": "\t\t\tconst executable = join(await prepareSdkBin(join(install, \"deployment\"), root), `${p}-${target}`);\n",
+          "previous": "\t\t\tconst executable = join(working, `${p}-${target}`);\n"
+        }
+      ],
+      "path": "tests/native-c-copied.test.mjs",
+      "previousSha256": "6c1652954981afd6e8c078e20a85c6830c8fee5f8afe71bee15b1facb2993487"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "ff89a565baabcbb5484f5ccef40128babaf2e68386e112e51e0a3ec933b90f98",
+      "edits": [
+        {
+          "start": 49938,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n\tawait assert.rejects(() => runCopied(join(root, \"bin/probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n\tawait assert.rejects(() => runCopied(join(root, \"probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n"
+        }
+      ],
+      "path": "tests/native-fin-callbacks.test.mjs",
+      "previousSha256": "342205f9db30bd27ef5096d39a6d27a15a783f37fc118a7ec11e08b101a561a7"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "61d60c4f9a0d39d2013620d9df5794fe043ee1c99558e35f57c44dda33536522",
+      "edits": [
+        {
+          "start": 14850,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n\tconst run = await runCopied(join(root, \"probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n"
+        }
+      ],
+      "path": "tests/native-fin-containers.test.mjs",
+      "previousSha256": "01006ad66b99ba3950891b24ba9b6f6e19ab97c48d062a23089a70f41f252c80"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "21c793e1728981047d90a7a937224efab0fd6028af7ef78df931fdb4583ff1e6",
+      "edits": [
+        {
+          "start": 12674,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n"
+        },
+        {
+          "start": 12922,
+          "current": "\tawait assert.rejects(() => runCopied(join(root, \"bin/probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n",
+          "previous": "\tawait assert.rejects(() => runCopied(join(root, \"probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n"
+        }
+      ],
+      "path": "tests/native-fin-product-arrays.test.mjs",
+      "previousSha256": "7f69c851c7d9a24509aab4e4cbf63abbc0c0a28b1c52445b3f71a8ef1ad90769"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "393b2d51df119ec50800e4fb41cac966be8d5ec994c8aa2007cca2b77e9c4c57",
+      "edits": [
+        {
+          "start": 18633,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n"
+        },
+        {
+          "start": 18881,
+          "current": "\tawait assert.rejects(() => runCopied(join(root, \"bin/probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n",
+          "previous": "\tawait assert.rejects(() => runCopied(join(root, \"probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n"
+        }
+      ],
+      "path": "tests/native-fin-products.test.mjs",
+      "previousSha256": "24c72f7b5eb1f3987bda8d4f953087b7d2c83f65d684516d8c1927e1a90221bb"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "d516bc737183cb7406a58b3bd10a683f6f841b87c7d6f180815483862c4f3fbb",
+      "edits": [
+        {
+          "start": 20686,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n"
+        },
+        {
+          "start": 20934,
+          "current": "\tawait assert.rejects(() => runCopied(join(root, \"bin/probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n",
+          "previous": "\tawait assert.rejects(() => runCopied(join(root, \"probe\"), [], root, copiedCleanEnvironment), /interposer is not loaded/u);\n\tconst run = await runCopied(join(root, \"probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n"
+        }
+      ],
+      "path": "tests/native-fin-records.test.mjs",
+      "previousSha256": "87ea3f60d0dfee7a761e89f60747cda946b1c559293718f8d1032d8969c55240"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "2e66852a5b11f12341275197fb274503fbd564fdee5a3d2599bf7b3cec82f87f",
+      "edits": [
+        {
+          "start": 15003,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n"
+        },
+        {
+          "start": 15430,
+          "current": "\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, preload);\n",
+          "previous": "\tconst run = await runCopied(join(root, \"probe\"), [], root, preload);\n"
+        },
+        {
+          "start": 16864,
+          "current": "",
+          "previous": "\tconst relative = flags.map(flag => flag.startsWith(\"-Wl,-rpath,\") ? `-Wl,-rpath,$ORIGIN/${directory}/lib` : flag);\n"
+        },
+        {
+          "start": 16932,
+          "current": "\t\t, [`-std=${profile === \"cpp\" ? \"c++20\" : \"c11\"}`, \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", `consumer.${profile === \"cpp\" ? \"cpp\" : \"c\"}`, ...flags, \"-o\", \"bin/consumer\"]\n",
+          "previous": "\t\t, [`-std=${profile === \"cpp\" ? \"c++20\" : \"c11\"}`, \"-Wall\", \"-Wextra\", \"-Werror\", \"-UNDEBUG\", `consumer.${profile === \"cpp\" ? \"cpp\" : \"c\"}`, ...relative, \"-o\", \"consumer\"]\n"
+        },
+        {
+          "start": 17126,
+          "current": "\tconst executableSha256 = sha256(await readFile(join(root, \"bin/consumer\")));\n",
+          "previous": "\tconst executableSha256 = sha256(await readFile(join(root, \"consumer\")));\n"
+        },
+        {
+          "start": 17295,
+          "current": "\tconst repeated = await runCopied(join(relocated, \"bin/consumer\"), [], relocated);\n",
+          "previous": "\tconst repeated = await runCopied(join(relocated, \"consumer\"), [], relocated);\n"
+        }
+      ],
+      "path": "tests/native-fin.test.mjs",
+      "previousSha256": "6641496c3a13b6bb0512c6c5757ebc8bb04be0f9545f67861812c25d4bf78b31"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "15f8cf6f4502b38e4156f144ffcbc702aab930f1088d6a650d103b2a35ba49aa",
+      "edits": [
+        {
+          "start": 20069,
+          "current": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"bin/probe\"], root, compile);\n\tconst run = await runCopied(join(root, \"bin/probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n",
+          "previous": "\tawait runCopied(\"/usr/bin/cc\", [...strict, \"-isystem\", join(leanPrefix, \"include\"), \"probe.c\", ...flags, \"-lleanshared\", \"-o\", \"probe\"], root, compile);\n\tconst run = await runCopied(join(root, \"probe\"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, \"libdispatch.so\") });\n"
+        }
+      ],
+      "path": "tests/native-subtype.test.mjs",
+      "previousSha256": "5ae2f8f2464b40f9700aca9450240d94f25bd16ee3f53291cdce879d6f40c331"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "5f35eaed3663830f8ea65426ed579650dc28024b28e9415583cfc42d7f1cf26b",
+      "edits": [
+        {
+          "start": 330,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4595,
+          "current": "\t\tconst binary = join(await prepareSdkBin(join(client, \"deployment\"), installed), \"consumer\");\n",
+          "previous": ""
+        },
+        {
+          "start": 4874,
+          "current": "\t\tawait run(cpp?\"c++\":\"cc\",[cpp?\"-std=c++20\":\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-pthread\",...route===\"worker\"?[\"-DTEST_WORKER=1\"]:[],name,...flags,\"-o\",binary],client,pc);\n",
+          "previous": "\t\tawait run(cpp?\"c++\":\"cc\",[cpp?\"-std=c++20\":\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-pthread\",...route===\"worker\"?[\"-DTEST_WORKER=1\"]:[],name,...flags,\"-o\",\"consumer\"],client,pc);\n"
+        },
+        {
+          "start": 5131,
+          "current": "\t\tconst msg=await run(binary,[],client,isolated);\n",
+          "previous": "\t\tconst msg=await run(join(client,\"consumer\"),[],client,isolated);\n"
+        },
+        {
+          "start": 5345,
+          "current": "\t\tassert.match(await run(binary,[\"poison\"],client,isolated),cpp?/captures released after runtime retirement/u:/sibling refused, binding-local captures released once/u);\n",
+          "previous": "\t\tassert.match(await run(join(client,\"consumer\"),[\"poison\"],client,isolated),cpp?/captures released after runtime retirement/u:/sibling refused, binding-local captures released once/u);\n"
+        }
+      ],
+      "path": "tests/helpers/c-host-closures-installed.mjs",
+      "previousSha256": "1564b99af084eddf0e2f7838429dd4a0efc5a4f1164eb359e364ce6d7e3b9141"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "609d7192f09d59570d5983a36ecce4f77c94d4ee5618d91292006546900016f5",
+      "edits": [
+        {
+          "start": 305,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4197,
+          "current": "\t\tconst binary = join(await prepareSdkBin(join(app, \"deployment\"), install), \"pkg-client\");\n",
+          "previous": ""
+        },
+        {
+          "start": 4391,
+          "current": "\t\tawait run(cpp ? \"c++\" : \"cc\", [cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", file, ...flags, \"-o\", binary], app, pc);\n",
+          "previous": "\t\tawait run(cpp ? \"c++\" : \"cc\", [cpp ? \"-std=c++20\" : \"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", file, ...flags, \"-o\", \"pkg-client\"], app, pc);\n"
+        },
+        {
+          "start": 5424,
+          "current": "\t\t\tconst observed = await run(executable === \"pkg-client\" ? binary : join(app, executable), [], app, {PATH: \"/no-tools\", LEAN_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t\tconst observed = await run(join(app, executable), [], app, {PATH: \"/no-tools\", LEAN_NUM_THREADS: \"1\"});\n"
+        }
+      ],
+      "path": "tests/helpers/c-host-record-installed.mjs",
+      "previousSha256": "ff3ddd35bb874f0408cdebd478d51c41dced040c263c2ec54bf7ad8162be40e1"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "6220d45697c3c776aaecd4b454fcc3450e9a170201592ec26995b520c8f77464",
+      "edits": [
+        {
+          "start": 308,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4489,
+          "current": "\tconst binary = join(await prepareSdkBin(join(app, \"deployment\"), installed), \"client\");\n",
+          "previous": ""
+        },
+        {
+          "start": 4750,
+          "current": "\tawait run(env.CXX ?? \"c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"client.cpp\", ...flags, \"-o\", binary], app, pc);\n",
+          "previous": "\tawait run(env.CXX ?? \"c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"client.cpp\", ...flags, \"-o\", \"client\"], app, pc);\n"
+        },
+        {
+          "start": 5072,
+          "current": "\t\tconst output = await run(binary, [mode], app, isolated);\n",
+          "previous": "\t\tconst output = await run(\"./client\", [mode], app, isolated);\n"
+        }
+      ],
+      "path": "tests/helpers/cpp-host-anchors.mjs",
+      "previousSha256": "35978d6086f14997be3b679b9879af0315a2854a7e3029b163e282504c33fce0"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "50d7b28dd1b868bfdd018aada738aba98cae6b04fe440ebe8db3102b30c54ff3",
+      "edits": [
+        {
+          "start": 241,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1863,
+          "current": "\tconst pkgClient = join(await prepareSdkBin(join(root, \"deployment\"), install), \"pkg-consumer\");\n",
+          "previous": ""
+        },
+        {
+          "start": 2127,
+          "current": "\tawait run(env.CXX??\"c++\",[\"-std=c++20\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-UNDEBUG\",...tickets?[]:[\"-DTARIFF_FUNCTION_ONLY\"],...names,...tokens,\"-ldl\",\"-o\",pkgClient],root,env);\n",
+          "previous": "\tawait run(env.CXX??\"c++\",[\"-std=c++20\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-UNDEBUG\",...tickets?[]:[\"-DTARIFF_FUNCTION_ONLY\"],...names,...tokens,\"-ldl\",\"-o\",\"pkg-consumer\"],root,env);\n"
+        },
+        {
+          "start": 2543,
+          "current": "\tfor(const [tool,exe] of [[\"pkgConfig\",pkgClient],[\"cmake\",join(root,\"cmake/consumer\")]])\n",
+          "previous": "\tfor(const [tool,path] of [[\"pkgConfig\",\"pkg-consumer\"],[\"cmake\",\"cmake/consumer\"]])\n"
+        },
+        {
+          "start": 2636,
+          "current": "\t\tconst output=await run(exe,[],root,{PATH: \"/no-author-tools\",LEAN_NUM_THREADS: \"1\",LANG: \"C.UTF-8\"});\n",
+          "previous": "\t\tconst exe=join(root,path),output=await run(exe,[],root,{PATH: \"/no-author-tools\",LEAN_NUM_THREADS: \"1\",LANG: \"C.UTF-8\"});\n"
+        }
+      ],
+      "path": "tests/helpers/cpp-application-client.mjs",
+      "previousSha256": "3453c1243d40fb8127537823276749e17d3edf3115b61c4d88f0bee2bbeef562"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "a5065153ece0d23128c6ccebd1125bfd5b995fda379f17431471148426861b20",
+      "edits": [
+        {
+          "start": 250,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 5859,
+          "current": "\tconst bin = await prepareSdkBin(join(root, \"deployment\"), relocated);\n",
+          "previous": ""
+        },
+        {
+          "start": 6982,
+          "current": "\t\tconst filename = `tariff-${client}.c`, pcBinary = join(bin, `${client}-pkg-config`);\n",
+          "previous": "\t\tconst filename = `tariff-${client}.c`, pcBinary = `${client}-pkg-config`;\n"
+        },
+        {
+          "start": 7265,
+          "current": "\t\tconst pcRun = await runCopied(pcBinary, [], root);\n",
+          "previous": "\t\tconst pcRun = await runCopied(join(root, pcBinary), [], root);\n"
+        }
+      ],
+      "path": "tests/helpers/leased-closure-field-c-consumer.mjs",
+      "previousSha256": "f29f55119798d25d316e50d3f2d3c6f90e0f3b2890efbd89ad9bdfd44313a745"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "893cc033652cfa5f4a0f67c1b2f475f5fa4c75b999bcf4b8d27554ff24af8da4",
+      "edits": [
+        {
+          "start": 314,
+          "current": "import { prepareSharedSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 8730,
+          "current": "\t\t\tconst dirs=[prefixes[route],prefixes.peer];\n\t\t\tconst deployment = join(client, route + \"-\" + first);\n\t\t\tconst bin = join(await prepareSharedSdkBin(deployment, dirs), \"via-pkg-config\");\n",
+          "previous": "\t\t\tconst dirs=[prefixes[route],prefixes.peer],bin=join(client,\"via-pkg-config\");\n"
+        }
+      ],
+      "path": "tests/helpers/c-host-packages.mjs",
+      "previousSha256": "865ad0a61f61119759d89ba4a67de2f6b0886e36d2aac81348155dad7b4bacff"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "b0e41df3072794b52e624790eabb398865768d36b82be6df012e5edce54cc4b3",
+      "edits": [
+        {
+          "start": 392,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4305,
+          "current": "\t\tconst appBin = await prepareSdkBin(join(stage, \"deployment\"), dest);\n",
+          "previous": ""
+        },
+        {
+          "start": 4779,
+          "current": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"wit-client.c\",...flags,\"-ldl\",\"-o\",join(appBin, \"consumer\")],stage,isolated);\n\t\tconst observation=await run(join(appBin, \"consumer\"),[],stage,{PATH: \"/no-author-tools\",LEAN_NUM_THREADS: \"4\",RAYON_NUM_THREADS: \"1\"},180000);\n",
+          "previous": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"wit-client.c\",...flags,\"-ldl\",\"-o\",\"consumer\"],stage,isolated);\n\t\tconst observation=await run(join(stage,\"consumer\"),[],stage,{PATH: \"/no-author-tools\",LEAN_NUM_THREADS: \"4\",RAYON_NUM_THREADS: \"1\"},180000);\n"
+        },
+        {
+          "start": 5408,
+          "current": "\t\t\t, executableSha256: await digest(join(appBin, \"consumer\"))\n",
+          "previous": "\t\t\t, executableSha256: await digest(join(stage,\"consumer\"))\n"
+        }
+      ],
+      "path": "tests/helpers/wit-budget-installed.mjs",
+      "previousSha256": "3ff6d8a072d728c0c2d57afbcc606810d2cb2eef62f608f0ed8de2e4034a2905"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "cc053880b125c76424d6b784179414617a20006ddb08425bc80e53b440fcd203",
+      "edits": [
+        {
+          "start": 350,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3418,
+          "current": "\t\tconst appBin = await prepareSdkBin(join(area, \"deployment\"), prefix);\n",
+          "previous": ""
+        },
+        {
+          "start": 3743,
+          "current": "\t\tawait exec(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",join(fixture,\"consumer.c\"),...flags,\"-o\",join(appBin, \"consumer\")],{cwd: area,env: clean});\n\t\tconst run=await exec(join(appBin, \"consumer\"),[],{cwd: area,env: {PATH: \"/no-author-tools\",RAYON_NUM_THREADS: \"1\",LEAN_NUM_THREADS: \"1\"},timeout: 20000});\n",
+          "previous": "\t\tawait exec(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",join(fixture,\"consumer.c\"),...flags,\"-o\",\"consumer\"],{cwd: area,env: clean});\n\t\tconst run=await exec(join(area,\"consumer\"),[],{cwd: area,env: {PATH: \"/no-author-tools\",RAYON_NUM_THREADS: \"1\",LEAN_NUM_THREADS: \"1\"},timeout: 20000});\n"
+        }
+      ],
+      "path": "tests/helpers/wit-pollable-bytes.mjs",
+      "previousSha256": "66cc1d0718ce4a42b078d9b874bdb100eb6f3ecd7bf9a46644d91fe026918cc7"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "4b46797eb0000ddebb1c19893eb8c5acf346b2c5db1333ff5324fe7bb8cdcdc4",
+      "edits": [
+        {
+          "start": 337,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3597,
+          "current": "\t\tconst appBin = await prepareSdkBin(join(area, \"deployment\"), prefix);\n",
+          "previous": ""
+        },
+        {
+          "start": 3921,
+          "current": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",join(fixture,\"consumer.c\"),...flags,\"-o\",join(appBin, \"consumer\")],area,ccenv);\n\t\tconst stdout=await run(join(appBin, \"consumer\"),[],area,runtime);\n",
+          "previous": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",join(fixture,\"consumer.c\"),...flags,\"-o\",\"consumer\"],area,ccenv);\n\t\tconst stdout=await run(join(area,\"consumer\"),[],area,runtime);\n"
+        }
+      ],
+      "path": "tests/helpers/wit-cursor-io-packages.mjs",
+      "previousSha256": "8217cd3346a982c4a985f794f8b357e5f22a868d748309021131d3a6042bb191"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "378aa7e98dd53fbab697b107317aff0695c81331a50a96af4adbdd7d0daa7e50",
+      "edits": [
+        {
+          "start": 308,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3424,
+          "current": "\t\tconst appBin = await prepareSdkBin(join(consumer, \"deployment\"), installed);\n",
+          "previous": ""
+        },
+        {
+          "start": 3810,
+          "current": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"client.c\",...flags,\"-o\",join(appBin, \"client\")],consumer,environment);\n",
+          "previous": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"client.c\",...flags,\"-o\",\"client\"],consumer,environment);\n"
+        },
+        {
+          "start": 4010,
+          "current": "\t\t\tconst client=await run(join(appBin, \"client\"),args,consumer,{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t\tconst client=await run(join(consumer,\"client\"),args,consumer,{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        },
+        {
+          "start": 4923,
+          "current": "\t\tconst fault=await run(join(appBin, \"client\"),[\"trap.wasm\",\"trap\"],consumer,{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\tconst fault=await run(join(consumer,\"client\"),[\"trap.wasm\",\"trap\"],consumer,{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        },
+        {
+          "start": 5206,
+          "current": "\t\tconst exit=await run(join(appBin, \"client\"),[\"exit\"],consumer,{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\tconst exit=await run(join(consumer,\"client\"),[\"exit\"],consumer,{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        }
+      ],
+      "path": "tests/helpers/wit-immediate-package.mjs",
+      "previousSha256": "078401e13c7021b59845d32a6c19191e09ddbd620e7ac0a227f32ec5899e14fc"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "4e7d8c586bcd292d4fe7010ccfc9af594761aadee6eb2eff2cf6eb6950d719b5",
+      "edits": [
+        {
+          "start": 331,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3998,
+          "current": "\tconst appBin = await prepareSdkBin(join(cwd, \"deployment\"), dest);\n",
+          "previous": ""
+        },
+        {
+          "start": 4780,
+          "current": "\t\t, \"consumer.c\",...tokens,\"-o\",join(appBin, \"app\")]);\n\tconst ran = await run(join(appBin, \"app\"),[],{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t, \"consumer.c\",...tokens,\"-o\",\"app\"]);\n\tconst ran = await run(join(cwd,\"app\"),[],{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        },
+        {
+          "start": 5006,
+          "current": "\tawait run(process.env.CC ?? \"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"custom.c\",...tokens,\"-o\",join(appBin, \"custom\")]);\n",
+          "previous": "\tawait run(process.env.CC ?? \"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"custom.c\",...tokens,\"-o\",\"custom\"]);\n"
+        },
+        {
+          "start": 5897,
+          "current": "\t\tconst custom = await run(join(appBin, \"custom\"),[file,iface,mode],{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\tconst custom = await run(join(cwd,\"custom\"),[file,iface,mode],{PATH: \"/no-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        }
+      ],
+      "path": "tests/helpers/wit-sync-io-package.mjs",
+      "previousSha256": "a4735626019bbf630007a099bcc1462823c4c1ecffd461bb151dcb6db8814873"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "8b70391260cc6fbf03b955e2e647a0d555610c0a1e30c0a01f9d929dd183ca5a",
+      "edits": [
+        {
+          "start": 298,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4806,
+          "current": "\t\t\tconst appBin = await prepareSdkBin(join(cwd, \"deployment\"), dest);\n",
+          "previous": ""
+        },
+        {
+          "start": 5406,
+          "current": "\t\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",fixture,...flags,...opts,\"-o\",join(appBin, \"probe\")],cwd,clean);\n\t\t\t\tconst result=await run(join(appBin, \"probe\"),[],cwd,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",fixture,...flags,...opts,\"-o\",\"probe\"],cwd,clean);\n\t\t\t\tconst result=await run(join(cwd,\"probe\"),[],cwd,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        },
+        {
+          "start": 6449,
+          "current": "\t\t\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"guide.c\",...flags,\"-o\",join(appBin, \"guide\")],cwd,clean);\n\t\t\t\t\tawait run(join(appBin, \"guide\"),[],cwd,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"guide.c\",...flags,\"-o\",\"guide\"],cwd,clean);\n\t\t\t\t\tawait run(join(cwd,\"guide\"),[],cwd,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        },
+        {
+          "start": 8288,
+          "current": "\t\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"guide.c\",...flags,\"-o\",join(appBin, \"guide\")],cwd,clean);\n\t\t\t\tconst example=await run(join(appBin, \"guide\"),[],cwd,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"guide.c\",...flags,\"-o\",\"guide\"],cwd,clean);\n\t\t\t\tconst example=await run(join(cwd,\"guide\"),[],cwd,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        }
+      ],
+      "path": "tests/helpers/wit-task-package.mjs",
+      "previousSha256": "ed627672a0dec8353b034ccec51c5d7d7721eea9265d99cd0b804771a4d6d4ed"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "104635a5c41c21d57f5b78f54f8806f127d839e942a09cffae761ea7f2e63650",
+      "edits": [
+        {
+          "start": 317,
+          "current": "import { prepareSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4634,
+          "current": "\tconst appBin = await prepareSdkBin(join(root, \"deployment\"), install);\n",
+          "previous": ""
+        },
+        {
+          "start": 5612,
+          "current": "\t\tawait run(process.env.CC??\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-UNDEBUG\",...files,...tokens,\"-ldl\",\"-o\",join(appBin, \"incoming\")],root,process.env);\n\t\tconst exe=join(appBin, \"incoming\");\n",
+          "previous": "\t\tawait run(process.env.CC??\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-UNDEBUG\",...files,...tokens,\"-ldl\",\"-o\",\"incoming\"],root,process.env);\n\t\tconst exe=join(root,\"incoming\");\n"
+        },
+        {
+          "start": 6664,
+          "current": "\tawait run(process.env.CC ?? \"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"client.c\",...tokens,\"-ldl\",\"-o\",join(appBin, \"client\")],root,process.env);\n\tconst resultText = await run(join(appBin, \"client\"),[join(install,\"lib/liblean_bridge_native.so\")],root,\n",
+          "previous": "\tawait run(process.env.CC ?? \"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"client.c\",...tokens,\"-ldl\",\"-o\",\"client\"],root,process.env);\n\tconst resultText = await run(join(root,\"client\"),[join(install,\"lib/liblean_bridge_native.so\")],root,\n"
+        },
+        {
+          "start": 7289,
+          "current": "\t\tconst extra=join(root,\"inputs.c\"), exe=join(appBin, \"inputs\");\n",
+          "previous": "\t\tconst extra=join(root,\"inputs.c\"), exe=join(root,\"inputs\");\n"
+        }
+      ],
+      "path": "tests/helpers/wit-function-fields-installed.mjs",
+      "previousSha256": "46b3e8a2ffa747623ae5ad32381d30f19df1a4c56a6852b832d3db0856a4912b"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "d74ff52b958a7f6455db5be3745f8ea57b15be81023dfa953ce60113cdb66e36",
+      "edits": [
+        {
+          "start": 317,
+          "current": "import { prepareSharedSdkBin } from \"./sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4094,
+          "current": "\t\t\tfor(const [path, file] of Object.entries(manifest.files)) assert.equal(sha256(await read(path)), file.sha256, path);\n",
+          "previous": ""
+        },
+        {
+          "start": 5667,
+          "current": "\t\tconst appBin = await prepareSharedSdkBin(join(phase, \"deployment\"), names.map(n => join(relocated, n)));\n",
+          "previous": ""
+        },
+        {
+          "start": 6067,
+          "current": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-DCHECK_LEDGER\",\"-I.\",\"main.c\",...flags,\"-ldl\",\"-o\",join(appBin, \"consumer-program\")],phase,clean);\n\t\tconst actual=await run(join(appBin, \"consumer-program\"),[],phase,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-DCHECK_LEDGER\",\"-I.\",\"main.c\",...flags,\"-ldl\",\"-o\",\"consumer-program\"],phase,clean);\n\t\tconst actual=await run(join(phase,\"consumer-program\"),[],phase,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        },
+        {
+          "start": 6639,
+          "current": "\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-I.\",source,...flags,\"-ldl\",\"-o\",join(appBin, \"retirement\")],phase,clean);\n",
+          "previous": "\t\t\tawait run(\"cc\",[\"-std=c11\",\"-Wall\",\"-Wextra\",\"-Werror\",\"-I.\",source,...flags,\"-ldl\",\"-o\",\"retirement\"],phase,clean);\n"
+        },
+        {
+          "start": 6815,
+          "current": "\t\t\t\tconst report=await run(join(appBin, \"retirement\"),args,phase,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t\t\tconst report=await run(join(phase,\"retirement\"),args,phase,{PATH: \"/no-producer-tools\",RAYON_NUM_THREADS: \"1\"});\n"
+        }
+      ],
+      "path": "tests/helpers/wit-task-lease-package.mjs",
+      "previousSha256": "21a8d5c92348bfe5b70ec8c172e4a14c8c8ba46e50afd250c7271358cd435462"
+    },
+    {
+      "baseline": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
+      "currentSha256": "f85db2d0582e3283ed7ea6b6c8bab9b1b07b0b831f83c354a94815fd50eb4eed",
+      "edits": [
+        {
+          "start": 297,
+          "current": "import { prepareSdkBin } from \"./helpers/sdk-consumer-bin.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4883,
+          "current": "\t\tconst executable = join(await prepareSdkBin(join(consumer, \"deployment\"), installed), \"structured-example\");\n",
+          "previous": "\t\tconst executable = join(consumer, \"structured-example\");\n"
+        }
+      ],
+      "path": "tests/wit-structured-documentation.test.mjs",
+      "previousSha256": "231194a2e25307616110ce292bbd1db3100770822129f1f39cf5a80ecd6fa31a"
+    },
+    {
       "baseline": "eb4fd5986431dbcc05e8bcd0588f3837c9e4c3e4",
       "currentSha256": "00f0238348b44ace99b89e2a0260bdc380f30f2700408dce508f29abfd289ff4",
       "edits": [

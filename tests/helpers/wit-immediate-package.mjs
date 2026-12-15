@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {access,copyFile,cp,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {processBuildRunner} from "../../src/build/process-runner.mjs";
@@ -52,13 +53,14 @@ test("ordinary and reviewed WIT cursor archives run without producer inputs",asy
 			assert.equal(evidence.reviewedSourceSha256,null);
 			ir.documentation.summary="Independently reviewed Dials iterator interface."; review=JSON.stringify(ir,null,4)+"\n";
 		}
+		const appBin = await prepareSdkBin(join(consumer, "deployment"), installed);
 		const environment={PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: join(installed,"lib/pkgconfig"),RAYON_NUM_THREADS: "1"};
 		const {stdout}=await run("pkg-config",["--cflags","--libs","dials-wit"],consumer,environment);
 		const flags=stdout.trim().match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
-		await run("cc",["-std=c11","-Wall","-Wextra","-Werror","client.c",...flags,"-o","client"],consumer,environment);
+		await run("cc",["-std=c11","-Wall","-Wextra","-Werror","client.c",...flags,"-o",join(appBin, "client")],consumer,environment);
 		for(const args of [[],[join(installed,"component/dials.wasm")]])
 		{
-			const client=await run(join(consumer,"client"),args,consumer,{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
+			const client=await run(join(appBin, "client"),args,consumer,{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
 			assert.equal(client.stdout.trim(),"direct-wit:6 opens;8 pulls;6 closes"); assert.equal(client.stderr,"");
 			assert.equal(await readFile(join(consumer,"state"),"utf8"),"closed"); await rm(join(consumer,"state"));
 		}
@@ -70,10 +72,10 @@ test("ordinary and reviewed WIT cursor archives run without producer inputs",asy
 		const tools=process.env.LEAN_BRIDGE_WASM_TOOLS??"wasm-tools";
 		await run(tools,["parse","trap.wat","-o","trap.wasm"],consumer);
 		await run(tools,["component","targets",join(installed,"wit/dials.wit"),"trap.wasm"],consumer);
-		const fault=await run(join(consumer,"client"),["trap.wasm","trap"],consumer,{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
+		const fault=await run(join(appBin, "client"),["trap.wasm","trap"],consumer,{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
 		assert.equal(fault.stdout.trim(),"direct-wit:trapped;output-unchanged;peer-retired");
 		await assert.rejects(access(join(consumer,"state")),{code: "ENOENT"});
-		const exit=await run(join(consumer,"client"),["exit"],consumer,{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
+		const exit=await run(join(appBin, "client"),["exit"],consumer,{PATH: "/no-tools",RAYON_NUM_THREADS: "1"});
 		assert.equal(exit.stdout.trim(),"direct-wit:abandoned-at-exit");
 		assert.equal(await readFile(join(consumer,"state"),"utf8"),"closed");
 		t.diagnostic(route+" receipt="+receiptHash+" archive="+archive.sha256+"; private and external store consumers passed");

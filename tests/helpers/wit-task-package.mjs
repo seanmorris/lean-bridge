@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { linuxBrokerHeader } from "../../src/backends/native/runtime-broker.mjs";
@@ -60,14 +61,15 @@ test("installed CLI ships typed Wasmtime "+[tasks && "tasks",cursors && "cursors
 			if(review) assert.equal(sha256(await read("share/lean-bridge/reviewed.binding-ir.json")),proof.reviewedSourceSha256);
 			assert.equal(sha256(await read("component/meter.wasm")),manifest.componentSha256);
 			await run(env.LEAN_BRIDGE_WASM_TOOLS,["component","targets",join(dest,"wit/meter.wit"),join(dest,"component/meter.wasm")],cwd);
+			const appBin = await prepareSdkBin(join(cwd, "deployment"), dest);
 			const clean={PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: join(dest,"lib/pkgconfig")};
 			// Only the retirement fault injector uses the private broker snapshot ABI.
 			await writeFile(join(cwd,"lean_bridge_native_runtime.h"),linuxBrokerHeader);
 			const flags=(await run("pkg-config",["--cflags","--libs","meter-wit"],cwd,clean)).stdout.trim().match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
 			const replay=async (name, message, opts=[])=>{
 				const fixture=resolve("tests/fixtures/wit-task-package/"+name+".c");
-				await run("cc",["-std=c11","-Wall","-Wextra","-Werror",fixture,...flags,...opts,"-o","probe"],cwd,clean);
-				const result=await run(join(cwd,"probe"),[],cwd,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
+				await run("cc",["-std=c11","-Wall","-Wextra","-Werror",fixture,...flags,...opts,"-o",join(appBin, "probe")],cwd,clean);
+				const result=await run(join(appBin, "probe"),[],cwd,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
 				assert.equal(result.stdout.trim(),message); assert.equal(result.stderr,""); t.diagnostic(message);
 			};
 			if(callbacks)
@@ -82,8 +84,8 @@ test("installed CLI ships typed Wasmtime "+[tasks && "tasks",cursors && "cursors
 					const guide=await readFile(resolve("docs/consume/wit-wasi.md"),"utf8");
 					const snippet=guide.split("### Give a task a host callback\n")[1].split("\n```c\n")[1].split("\n```")[0];
 					await writeFile(join(cwd,"guide.c"),snippet);
-					await run("cc",["-std=c11","-Wall","-Wextra","-Werror","guide.c",...flags,"-o","guide"],cwd,clean);
-					await run(join(cwd,"guide"),[],cwd,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
+					await run("cc",["-std=c11","-Wall","-Wextra","-Werror","guide.c",...flags,"-o",join(appBin, "guide")],cwd,clean);
+					await run(join(appBin, "guide"),[],cwd,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
 }
 				finally
 {
@@ -117,8 +119,8 @@ int main(void) {
     return meter_wit_close(&s)==meter_wit_OK && valid ? 0 : 1;
 }
 `);
-				await run("cc",["-std=c11","-Wall","-Wextra","-Werror","guide.c",...flags,"-o","guide"],cwd,clean);
-				const example=await run(join(cwd,"guide"),[],cwd,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
+				await run("cc",["-std=c11","-Wall","-Wextra","-Werror","guide.c",...flags,"-o",join(appBin, "guide")],cwd,clean);
+				const example=await run(join(appBin, "guide"),[],cwd,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
 				assert.equal(example.stdout,"0\n1\n"); assert.equal(example.stderr,"pull: 65535\nopen: 7\n");
 }
 			t.diagnostic(canonicalJson({review,archive: pkg.artifacts[0],component: manifest.componentSha256}).trim());

@@ -213,10 +213,10 @@ const observeDispatch = async (consumer, packages, leanPrefix) => {
 	await runCopied("/usr/bin/cc", [...strict, "-shared", "-fPIC", "interposer.c", "-o", "libdispatch.so"], root, compile);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
 	// Raw adapter results are released through the pinned Lean object API.
-	await runCopied("/usr/bin/cc", [...strict, "-isystem", join(leanPrefix, "include"), "probe.c", ...flags, "-lleanshared", "-o", "probe"], root, compile);
+	await runCopied("/usr/bin/cc", [...strict, "-isystem", join(leanPrefix, "include"), "probe.c", ...flags, "-lleanshared", "-o", "bin/probe"], root, compile);
 	await runCopied("/usr/bin/cc", [...strict, "-I", join(consumer, "probe-headers"), "runtime.c", `-L${lib}`, `-Wl,-rpath,${lib}`, "-lnative_fin", "-o", "runtime"], root, compile);
 	const preload = { ...copiedCleanEnvironment, LD_PRELOAD: join(root, "libdispatch.so") };
-	const run = await runCopied(join(root, "probe"), [], root, preload);
+	const run = await runCopied(join(root, "bin/probe"), [], root, preload);
 	assert.equal(run.stderr, "");
 	const observed = run.stdout.trim().split("\n").map(line => {
 		const [step, status, ...counts] = line.split(" ");
@@ -238,14 +238,13 @@ const relocate = async (profile, consumer, packages, observation) => {
 	const receipt = JSON.parse(await readFile(join(installed, "lean-bridge-package.json")));
 	const compile = { ...copiedCleanEnvironment, PATH: join(root, "tools"), PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
-	const relative = flags.map(flag => flag.startsWith("-Wl,-rpath,") ? `-Wl,-rpath,$ORIGIN/${directory}/lib` : flag);
 	await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc"
-		, [`-std=${profile === "cpp" ? "c++20" : "c11"}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG", `consumer.${profile === "cpp" ? "cpp" : "c"}`, ...relative, "-o", "consumer"]
+		, [`-std=${profile === "cpp" ? "c++20" : "c11"}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG", `consumer.${profile === "cpp" ? "cpp" : "c"}`, ...flags, "-o", "bin/consumer"]
 		, root, compile);
-	const executableSha256 = sha256(await readFile(join(root, "consumer")));
+	const executableSha256 = sha256(await readFile(join(root, "bin/consumer")));
 	const relocated = join(consumer, `${profile}-relocated`);
 	await rename(root, relocated);
-	const repeated = await runCopied(join(relocated, "consumer"), [], relocated);
+	const repeated = await runCopied(join(relocated, "bin/consumer"), [], relocated);
 	assert.equal(repeated.stderr, ""); assert.equal(repeated.stdout.trim(), `fin-ok:${observation.checks}`);
 	await verifyNativeFiles(join(relocated, directory), receipt.files);
 	return { relocatedInstallation: true

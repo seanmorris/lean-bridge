@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {access, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
@@ -57,8 +58,9 @@ const checkPackage = target => async t => {
 		await rename(unpacked, install); await rm(release, {recursive: true}); await rm(src, {recursive: true});
 		await copyFile(source, join(app, file));
 		const pc = {...env, PKG_CONFIG_PATH: "", PKG_CONFIG_LIBDIR: join(install, "lib/pkgconfig")};
+		const binary = join(await prepareSdkBin(join(app, "deployment"), install), "pkg-client");
 		const flags = (await run("pkg-config", ["--cflags", "--libs", "workshop"], app, pc)).split(/\s+/u);
-		await run(cpp ? "c++" : "cc", [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", file, ...flags, "-o", "pkg-client"], app, pc);
+		await run(cpp ? "c++" : "cc", [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", file, ...flags, "-o", binary], app, pc);
 		if(!cpp)
 		{
 			await writeFile(join(app, "wrong.c"), '#include "workshop.h"\nvoid wrong(workshop_binding b,workshop_box x,workshop_pair *r,workshop_diagnostic *d){(void)workshop_flip(b,x,r,d);}\n');
@@ -70,7 +72,7 @@ const checkPackage = target => async t => {
 		const observations = [];
 		for(const executable of ["pkg-client", "cmake/cmake-client"])
 		{
-			const observed = await run(join(app, executable), [], app, {PATH: "/no-tools", LEAN_NUM_THREADS: "1"});
+			const observed = await run(executable === "pkg-client" ? binary : join(app, executable), [], app, {PATH: "/no-tools", LEAN_NUM_THREADS: "1"});
 			assert.equal(observed, cpp ? "C++ records: original shared owners, copied values, typed identity, rollback and independent RAII" : "C11 records: original objects, copied bytes and Nat, validation, capture, failed partial output and independent final owners");
 			observations.push({executable, observed});
 		}

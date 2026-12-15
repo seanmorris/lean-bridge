@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { prepareSharedSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import { linuxBrokerHeader } from "../../src/backends/native/runtime-broker.mjs";
 import { processBuildRunner } from "../../src/build/process-runner.mjs";
@@ -59,6 +60,7 @@ test(parked?"installed WIT tasks anchor borrowed objects through cancellation an
 			await run("tar",["-xzf",archive],consumer);
 			const dest=join(consumer,name);await rename(join(consumer,base),dest);
 			const read=path=>readFile(join(dest,path)), manifest=JSON.parse(await read("lean-bridge-package.json"));
+			for(const [path, file] of Object.entries(manifest.files)) assert.equal(sha256(await read(path)), file.sha256, path);
 			const ir=JSON.parse(await read("share/lean-bridge/binding-ir.json"));
 			if(route==="ordinary") reviews[name]=ir; else assert.deepEqual(ir,reviews[name]);
 			assert.equal(Boolean(manifest.reviewedSourceSha256),route==="reviewed");
@@ -79,19 +81,20 @@ test(parked?"installed WIT tasks anchor borrowed objects through cancellation an
 		const relocated=join(phase,"relocated install");await rename(consumer,relocated);
 		await cp(resolve("tests/fixtures/wit-task-package",parked?"parked-leases.c":retained?"retained-leases.c":"leases.c"),join(phase,"main.c"));
 		await writeFile(join(phase,"lean_bridge_native_runtime.h"),linuxBrokerHeader);
+		const appBin = await prepareSharedSdkBin(join(phase, "deployment"), names.map(n => join(relocated, n)));
 		const clean={PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: names.map(n=>join(relocated,n,"lib/pkgconfig")).join(":")};
 		const flags=(await run("pkg-config",["--cflags","--libs",...names.map(n=>n+"-wit")],phase,clean)).stdout.trim().match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
-		await run("cc",["-std=c11","-Wall","-Wextra","-Werror","-DCHECK_LEDGER","-I.","main.c",...flags,"-ldl","-o","consumer-program"],phase,clean);
-		const actual=await run(join(phase,"consumer-program"),[],phase,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
+		await run("cc",["-std=c11","-Wall","-Wextra","-Werror","-DCHECK_LEDGER","-I.","main.c",...flags,"-ldl","-o",join(appBin, "consumer-program")],phase,clean);
+		const actual=await run(join(appBin, "consumer-program"),[],phase,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
 		assert.equal(actual.stderr,"");assert.match(actual.stdout,parked?/Installed WIT leases: .* passed/u:/Independent WIT packages: .* passed/u);
 		t.diagnostic(route+": "+actual.stdout.trim());
 		if(retained)
 {
 			const source=resolve("tests/fixtures/wit-task-package/retained-lease-retire.c");
-			await run("cc",["-std=c11","-Wall","-Wextra","-Werror","-I.",source,...flags,"-ldl","-o","retirement"],phase,clean);
+			await run("cc",["-std=c11","-Wall","-Wextra","-Werror","-I.",source,...flags,"-ldl","-o",join(appBin, "retirement")],phase,clean);
 			for(const args of [[],["--inside"]])
 {
-				const report=await run(join(phase,"retirement"),args,phase,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
+				const report=await run(join(appBin, "retirement"),args,phase,{PATH: "/no-producer-tools",RAYON_NUM_THREADS: "1"});
 				assert.equal(report.stderr,""); assert.equal(report.stdout.trim(),"Retired WIT runtime: both packages refuse work and release existing owners");
 				t.diagnostic(route+" "+(args.length?"inside":"pending")+": "+report.stdout.trim());
 }

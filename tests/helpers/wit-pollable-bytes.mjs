@@ -4,6 +4,7 @@ import {execFile} from "node:child_process";
 import {copyFile,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {basename,join,resolve} from "node:path";
+import { prepareSdkBin } from "./sdk-consumer-bin.mjs";
 import test from "node:test";
 import {promisify} from "node:util";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
@@ -45,10 +46,11 @@ test("installed Wasmtime pollable tasks, streams and owner callbacks copy binary
 		const world=join(prefix,"wit/packet.wit");
 		await exec(process.env.LEAN_BRIDGE_WASM_TOOLS??"wasm-tools",["component","targets",world,join(prefix,"component/packet.wasm")]);
 		assert.match(await readFile(world,"utf8"),/list<u8>/u);
+		const appBin = await prepareSdkBin(join(area, "deployment"), prefix);
 		const clean={PATH: "/usr/bin:/bin",PKG_CONFIG_LIBDIR: join(prefix,"lib/pkgconfig")};
 		const flags=(await exec("pkg-config",["--cflags","--libs","packet-wit"],{env: clean})).stdout.trim().match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
-		await exec("cc",["-std=c11","-Wall","-Wextra","-Werror",join(fixture,"consumer.c"),...flags,"-o","consumer"],{cwd: area,env: clean});
-		const run=await exec(join(area,"consumer"),[],{cwd: area,env: {PATH: "/no-author-tools",RAYON_NUM_THREADS: "1",LEAN_NUM_THREADS: "1"},timeout: 20000});
+		await exec("cc",["-std=c11","-Wall","-Wextra","-Werror",join(fixture,"consumer.c"),...flags,"-o",join(appBin, "consumer")],{cwd: area,env: clean});
+		const run=await exec(join(appBin, "consumer"),[],{cwd: area,env: {PATH: "/no-author-tools",RAYON_NUM_THREADS: "1",LEAN_NUM_THREADS: "1"},timeout: 20000});
 		assert.equal(run.stdout.trim(),"pollable binary delivery: passed");assert.equal(run.stderr,"");
 		t.diagnostic(route+" "+a.bytes+" bytes "+a.sha256);await rm(area,{recursive: true});
 	}
