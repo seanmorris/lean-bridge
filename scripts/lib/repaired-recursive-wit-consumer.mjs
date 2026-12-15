@@ -1,5 +1,6 @@
 /** @file Reinstall the released recursive SDKs in a networkless compiler-free (apart from host C/C++) consumer. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {constants} from "node:fs";
 import {copyFile,mkdir,mkdtemp,open,readFile,rm,writeFile} from "node:fs/promises";
@@ -27,7 +28,7 @@ export async function reinstallRecursiveConsumers(root,rows){
 		const opts={cwd:scratch,timeout:480000,encoding:"utf8",maxBuffer:4<<20};
 		const typed=await readFile(witRecursiveTyped,"utf8"),docs=await witRecursiveCallableDocumentation(),manifest=[],files=["lib","check.mjs","witness.json"];
 		await mkdir(join(scratch,"lib"));
-		await copyFile(new URL("candidate-deployment-digest.mjs",import.meta.url),join(scratch,"lib/candidate-deployment-digest.mjs"));
+		await copyFile(new URL("candidate-deployment-digest.mjs",import.meta.url),join(scratch,"lib/candidate-deployment-digest.mjs"));await copyFile(new URL("stock-clean-exec.mjs",import.meta.url),join(scratch,"lib/stock-clean-exec.mjs"));
 		await copyFile(new URL("../reinstall-recursive-wit-sdk.mjs",import.meta.url),join(scratch,"check.mjs"));
 		for(const [i,r] of rows.entries()){
 			const base=join(root,"first",r.path),{bindingIr}=JSON.parse(await readFile(join(base,"model.json")));
@@ -42,7 +43,7 @@ export async function reinstallRecursiveConsumers(root,rows){
 		execFileSync("/usr/bin/tar",["-cf","payload.tar",...files],opts);
 		const fd=await open(join(scratch,"payload.tar"));try{
 			const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;if(cpu!==undefined)assert.match(cpu,/^\d+$/u);
-			const out=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=2048m","--tmpfs","/tmp:rw,exec,size=1100m","--workdir","/tmp","-i","--entrypoint","/bin/sh",recursiveConsumerImage,"-ec","tar -xf -; exec timeout 420 node check.mjs"],{...opts,stdio:[fd.fd,"pipe","pipe"]});
+			const out=runCleanStockApplication("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=2048m","--tmpfs","/tmp:rw,exec,size=1100m","--workdir","/tmp","-i","--entrypoint","/bin/sh",recursiveConsumerImage,"-ec","tar -xf -; exec timeout 420 node check.mjs"],{...opts,stdio: [fd.fd,"pipe","pipe"]});
 			const installs=JSON.parse(out);checkRecursiveConsumers(installs,rows);return installs;
 		}finally{await fd.close();}
 	}finally{await rm(scratch,{recursive:true});}

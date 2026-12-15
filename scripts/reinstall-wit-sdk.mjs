@@ -1,5 +1,6 @@
 /** @file Standalone consumer: link against installed WIT SDK metadata with no author checkout or Lean toolchain. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {mkdir,readFile,realpath,rename,rm} from "node:fs/promises";
 import {basename,join} from "node:path";
@@ -29,7 +30,7 @@ for(const [i,v] of rows.entries())
 		if(stage==="reoccupied")await rename(other.route,prefix);
 		const exe=join(location,"bin/consumer");assert.equal(await hash(exe),binary);
 		const elf=run("/usr/bin/readelf",["-dW",exe]);assert.deepEqual([...elf.matchAll(/\((?:RPATH|RUNPATH)\)[^\n]+\[([^\]]*)\]/gu)].map(x=>x[1]),["$ORIGIN/../lib"]);
-		const trace=run("/lib64/ld-linux-x86-64.so.2",["--list",exe]),stdout=run(exe,[]),selected={};
+		const trace=run("/lib64/ld-linux-x86-64.so.2",["--list",exe]),stdout=runCleanStockApplication(exe,[],{cwd,env: off,timeout: 180000,maxBuffer: 4<<20}),selected={};
 		let observed;
 		if(v.textOutput===true)observed={stdout};
 		else if(suite==="wit-callables")

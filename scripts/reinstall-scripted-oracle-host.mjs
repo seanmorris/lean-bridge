@@ -1,5 +1,6 @@
 /** @file Run the original Shop or Telemetry application against a relocated, offline, named wheel or gem. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {copyFile,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -45,7 +46,7 @@ try
 		if(relocated)await rename(initial,moved);const dir=relocated?moved:initial;let output,inner;
 		if(python)
 		{
-			const run=(...args)=>execFileSync(join(dir,"venv/bin/python"),["-I","-B",...args],{cwd: app,env,encoding: "utf8",timeout: 120000});
+			const run=(...args)=>runCleanStockApplication(join(dir,"venv/bin/python"),["-I","-B",...args],{cwd: app,env,encoding: "utf8",timeout: 120000});
 			const prefix=join(dir,"venv"),site=join(prefix,"lib/python"+version.split(".").slice(0,2).join(".")+"/site-packages");
 			assert.deepEqual(JSON.parse(run("-c","import importlib,sys,json; print(json.dumps([sys.prefix,importlib.import_module(sys.argv[1]).__file__]))",module)),[prefix,join(site,module,"__init__.py")]);
 			const raw=await readFile(join(site,module,"lean_bridge/package-receipt.json"));inner=sha256(raw);await verifyNativeFiles(site,JSON.parse(raw).files);

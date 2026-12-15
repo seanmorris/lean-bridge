@@ -1,5 +1,6 @@
 /** @file Run the immutable collection caller against only the named wheel or gem before and after relocation. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import {copyFile,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
@@ -32,7 +33,7 @@ try
 			assert.equal(tool,"Python "+version);assert.equal(install.python,version);
 			const hosted=report.installations[index];assert.deepEqual([install.python,install.requires,install.dependency?.sha256??null],[hosted.python,hosted.requires,hosted.dependency?.sha256??null]);
 			const prefix=join(at,"venv"),site=join(prefix,"lib/python"+version.split(".").slice(0,2).join(".")+"/site-packages");
-			const run=(...args)=>execFileSync(join(prefix,"bin/python"),["-I","-B",...args],{cwd: app,env: {PATH: "/no-publisher-tools"},encoding: "utf8",timeout: 180000});
+			const run=(...args)=>runCleanStockApplication(join(prefix,"bin/python"),["-I","-B",...args],{cwd: app,env: {PATH: "/no-publisher-tools"},encoding: "utf8",timeout: 180000});
 			assert.deepEqual(JSON.parse(run("-c","import lean_collections,sys,json;print(json.dumps([sys.prefix,lean_collections.__file__]))")),[prefix,join(site,"lean_collections/__init__.py")]);
 			const raw=await readFile(join(site,"lean_collections/lean_bridge/package-receipt.json"));inner=sha256(raw);const {files}=JSON.parse(raw);await verifyNativeFiles(site,files);
 			observation=JSON.parse(run(caller));assert.deepEqual(observation,hosted.public);await verifyNativeFiles(site,files);

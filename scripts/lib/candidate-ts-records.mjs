@@ -1,5 +1,6 @@
 /** @file Compile and execute the strict TypeScript consumer against an exact offline npm handoff. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdir,mkdtemp,readFile,realpath,rename,rm,symlink,unlink,writeFile } from "node:fs/promises";
@@ -137,7 +138,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 		}
 		, files: ["caller.ts"]}));
 		run([tsc,"--project","tsconfig.json"]);
-		const result = JSON.parse(run(["caller.js"]));
+		const result = JSON.parse(runCleanStockApplication(process.execPath,["caller.js"],{cwd: root,env,timeout: 90000}));
 		if(pkg===dependentPackage) assert.deepEqual(result,dependentOutcome);
 		else if(pkg===finPackage) assert.deepEqual(result,finOutcome);
 		else if(pkg===specializedPackage) assert.deepEqual(result,specializedNode);
@@ -186,7 +187,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 			for(const f of ["node_modules","package.json","caller.js",...helper?[helperName+".js"]:[]])await rename(join(root,f),join(moved,f));
 			assert.equal(sha256(await readFile(join(moved,"caller.js"))),emitted);
 			if(helper)assert.equal(sha256(await readFile(join(moved,helperName+".js"))),emittedHelper);
-			await unlink(join(root,"caller.ts"));assert.deepEqual(JSON.parse(run(["caller.js"],moved)),result);
+			await unlink(join(root,"caller.ts"));assert.deepEqual(JSON.parse(runCleanStockApplication(process.execPath,["caller.js"],{cwd: moved,env,timeout: 90000})),result);
 		}
 		if(pkg===finPackage&&!install)
 		{
@@ -194,7 +195,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 			for(const file of ["node_modules","package.json","caller.js"]) await rename(join(root,file),join(moved,file));
 			await unlink(join(root,"caller.ts"));
 			assert.equal(sha256(await readFile(join(moved,"caller.js"))),emitted);
-			assert.deepEqual(JSON.parse(run(["caller.js"],moved)),result);
+			assert.deepEqual(JSON.parse(runCleanStockApplication(process.execPath,["caller.js"],{cwd: moved,env,timeout: 90000})),result);
 		}
 		return {
 			receiptSha256: checked.receiptSha256

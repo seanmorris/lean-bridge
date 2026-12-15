@@ -1,5 +1,6 @@
 /** Supply a single offline consumer with only the verified SDK, unchanged client, and original rejection probe. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {copyFile,link,mkdir,mkdtemp,open,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -21,15 +22,15 @@ const test=git(signatureTestPath(family,kind),cert.harness??cert.product);assert
 const image=signatureImage,scratch=await mkdtemp(join(tmpdir(),"lb-stock-signature-"));
 try{
 	await mkdir(join(scratch,"lib"));
-	for(const f of ["reinstall-signature-client.mjs","lib/candidate-callback-sdk-move.mjs","lib/candidate-deployment-digest.mjs"])await copyFile(new URL(f,import.meta.url),join(scratch,f));
+	for(const f of ["reinstall-signature-client.mjs","lib/candidate-callback-sdk-move.mjs","lib/candidate-deployment-digest.mjs","lib/stock-clean-exec.mjs"])await copyFile(new URL(f,import.meta.url),join(scratch,f));
 	await writeFile(join(scratch,"caller"),caller);await writeFile(join(scratch,"request.json"),canonicalJson({family,row}));
 	const negative=signatureNegative(family,profile,test);if(negative!==null)await writeFile(join(scratch,"negative"),negative);
 	const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;assert.ok(cpu&&/^\d+$/u.test(cpu));
 	try{await link(join(handoff,row.archive.path),join(scratch,"sdk.tar.gz"));}catch(e){if(e.code!=="EXDEV")throw e;await copyFile(join(handoff,row.archive.path),join(scratch,"sdk.tar.gz"));}
 	execFileSync("tar",["-cf","payload.tar","caller","request.json","sdk.tar.gz","reinstall-signature-client.mjs","lib",...(negative!==null?["negative"]:[])],{cwd:scratch});
-	const input=await open(join(scratch,"payload.tar"));let stdout;try{stdout=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--user","65534:65534","--cap-drop=ALL","--security-opt=no-new-privileges",
+	const input=await open(join(scratch,"payload.tar"));let stdout;try{stdout=runCleanStockApplication("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--user","65534:65534","--cap-drop=ALL","--security-opt=no-new-privileges",
 		"--cpus=1","--cpu-shares=64","--cpuset-cpus="+cpu,"--memory=1536m","--tmpfs","/tmp:rw,exec,size=900m,mode=1777","--workdir","/tmp",
-		"--entrypoint","/bin/sh",image,"-ec","mkdir /tmp/inputs; tar -xf - -C /tmp/inputs; exec nice -n 15 timeout 240 node /tmp/inputs/reinstall-signature-client.mjs"],{stdio:[input.fd,"pipe","pipe"],encoding:"utf8",timeout:300000,maxBuffer:2<<20});}finally{await input.close();}
+		"--entrypoint","/bin/sh",image,"-ec","mkdir /tmp/inputs; tar -xf - -C /tmp/inputs; exec nice -n 15 timeout 240 node /tmp/inputs/reinstall-signature-client.mjs"],{stdio: [input.fd,"pipe","pipe"],encoding: "utf8",timeout: 300000,maxBuffer: 2<<20});}finally{await input.close();}
 	const application=JSON.parse(stdout);
 	const record={schemaVersion:1,family,product:cert.product,hosted:cert.hosted,producer:sha256(bytes),image,application};checkSignatureApplication(family,cert,row,record,test);
 	await writeFile(resolve(out),canonicalJson(record),{flag:"wx"});

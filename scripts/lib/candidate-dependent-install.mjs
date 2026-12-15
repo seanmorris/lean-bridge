@@ -1,5 +1,6 @@
 /** @file Exercise the direct dependent signature through source-free, offline npm installations. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {mkdir,readFile,realpath,rename,symlink,writeFile} from "node:fs/promises";
 import {dirname,join} from "node:path";
@@ -101,8 +102,8 @@ export async function runDependentConsumers({handoff,scratch,load,route,facts,no
 		if(profile==="node-javascript")
 		{
 			const runner='import * as api from '+JSON.stringify(pkg)+';import {executeCorpus} from "./javascript.mjs";console.log(JSON.stringify(executeCorpus('+JSON.stringify(request)+',api)));\n';
-			await writeFile(join(root,"index.mjs"),runner);const observation=JSON.parse(run(root,["index.mjs"]));assert.deepEqual(observation,outcome);
-			const moved=join(scratch,"relocated");await rename(root,moved);await verifyTree(moved);assert.deepEqual(JSON.parse(run(moved,["index.mjs"])),observation);
+			await writeFile(join(root,"index.mjs"),runner);const observation=JSON.parse(runCleanStockApplication(process.execPath,["index.mjs"],{cwd: root,env: clean(root),timeout: 120000}));assert.deepEqual(observation,outcome);
+			const moved=join(scratch,"relocated");await rename(root,moved);await verifyTree(moved);assert.deepEqual(JSON.parse(runCleanStockApplication(process.execPath,["index.mjs"],{cwd: moved,env: clean(moved),timeout: 120000})),observation);
 			profiles[profile]={node: process.version,observation,relocated: true,runner: sha256(runner),...lock?{resolved}:{}};continue;
 		}
 		await writeFile(join(root,"request.json"),canonicalJson(request));

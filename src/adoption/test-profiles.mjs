@@ -1119,6 +1119,8 @@ const profileManifest = Object.freeze({
 		, "repaired-zend-ticket-builds"
 		, "stock-zend-ticket-compilers"
 		, "installed-stock-zend-ticket"
+		, "stock-process-harness-audit"
+		, "stock-wit-process-audit"
 		, "repaired-zend-gauge-builds"
 		, "stock-zend-gauge-compilers"
 		, "installed-stock-zend-gauge"

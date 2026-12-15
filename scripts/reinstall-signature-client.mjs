@@ -1,5 +1,6 @@
 /** Offline stock toolchain worker. Its inputs are one exact SDK and the public client, never an author checkout. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync,spawnSync} from "node:child_process";
 import {access,link,mkdir,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -39,7 +40,7 @@ let rejection=null;
 if(family==="direct-proof-erasure"||(family==="optional-parameter"&&cpp)){
 	const b=await readFile("/tmp/inputs/negative"),file=join(root,cpp?"negative.cpp":"negative.c");await writeFile(file,b);
 	if(wit){
-		const exe=join(moved,"bin/negative");cmd(compiler,[std,file,...flags(moved),"-o",exe],root);const out=cmd(exe,[],root,off).trimEnd();
+		const exe=join(moved,"bin/negative");cmd(compiler,[std,file,...flags(moved),"-o",exe],root);const out=runCleanStockApplication(exe,[],{cwd: root,env: off,timeout: 180000}).trimEnd();
 		assert.equal(out,"direct-proof-wit-rejected:"+row.rejection.diagnostic);rejection={source:hash(b),kind:"wasmtime",out};
 	}else{
 		const o=spawnSync(compiler,[std,"-Werror","-fsyntax-only","-I"+join(moved,"include"),file],{cwd:root,env:build,encoding:"utf8"});

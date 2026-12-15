@@ -1,5 +1,6 @@
 /** @file Launch only the restored application and the stock .NET framework in an offline, source-free host. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {open,rename,rm,writeFile} from "node:fs/promises";
 import {dirname,join} from "node:path";
@@ -43,7 +44,7 @@ export async function runIsolatedNugetDeployment({scratch,root,context,version,i
 	{
 		const affinity=process.env.LEAN_BRIDGE_REPLAY_CPU;
 		if(affinity!==undefined)assert.match(affinity,/^\d+$/u);
-		const output=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...affinity?["--cpuset-cpus="+affinity]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec",runApplication,"nuget-consumer",...modes],{encoding: "utf8",timeout: 240000,maxBuffer: 1<<20,stdio: [fd.fd,"pipe","pipe"]});
+		const output=runCleanStockApplication("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...affinity?["--cpuset-cpus="+affinity]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec",runApplication,"nuget-consumer",...modes],{encoding: "utf8",timeout: 240000,maxBuffer: 1<<20,stdio: [fd.fd,"pipe","pipe"]});
 		const framework="Microsoft.NETCore.App "+version+" [/tmp/shared/Microsoft.NETCore.App]\n";
 		assert.equal(output,framework+expected+expected);
 		const calls=output.slice(framework.length);return {first:calls.slice(0,expected.length),relocated:calls.slice(expected.length)};

@@ -1,5 +1,6 @@
 /** Run inside a network-isolated downstream image, against one Perl ABI and one exact archive set. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {lstat,mkdir,mkdtemp,readFile,rename,rm,symlink,writeFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -48,8 +49,8 @@ try{
 		traces[p.module]={archive:p.archive,operation:trace.operation,receipt:hash(installation),trace:hash(trace),xs:installation.outputSha256};
 	}
 	const exercise=async dir=>{
-		const lib=join(dir,"prefix/lib/perl5"),call=(...a)=>execFileSync(command,["-I"+lib,...a],{...base,cwd:dir,
-			env:{PATH:"/unavailable",PERL5LIB:lib,EXPECT_PERL_LIB:lib,LC_ALL:"C",LD_BIND_NOW:"1",LEAN_NUM_THREADS:"1"}});
+		const lib=join(dir,"prefix/lib/perl5"),call=(...a)=>runCleanStockApplication(command,["-I"+lib,...a],{...base,cwd: dir,
+			env: {PATH: "/unavailable",PERL5LIB: lib,EXPECT_PERL_LIB: lib,LC_ALL: "C",LD_BIND_NOW: "1",LEAN_NUM_THREADS: "1"}});
 		const paths=JSON.parse(call("-MFuture","-MIO::Async::Loop::Poll","-MStruct::Dumb","-MLeanBridge::Workshop","-MLeanBridge::Peer","-MJSON::PP","-e",
 			'print JSON::PP->new->encode({map {$_=>$INC{$_}} qw(Future.pm IO/Async/Loop.pm IO/Async/Loop/Poll.pm Struct/Dumb.pm LeanBridge/Runtime.pm LeanBridge/Workshop.pm LeanBridge/Peer.pm)})'));
 		const modules={};for(const [name,p] of Object.entries(paths)){assert.ok(p.startsWith(lib+"/")&&p.endsWith("/"+name),name);modules[name]=sha256(await readFile(p));}

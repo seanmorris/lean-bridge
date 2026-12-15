@@ -1,5 +1,6 @@
 /** @file Repeat the public PHP programs with a stock, offline Composer install in an isolated application. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {copyFile,mkdtemp,open,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -96,11 +97,11 @@ export async function runStockComposer(dir,files,image){
 		{
 			const cpu=process.env.LEAN_BRIDGE_REPLAY_CPU;
 			if(cpu!==undefined)assert.match(cpu,/^\d+$/u);
-			raw=execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 240 /usr/bin/php worker.php"],{...env,stdio: [fd.fd,"pipe","pipe"]});
+			raw=runCleanStockApplication("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus="+cpu]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 240 /usr/bin/php worker.php"],{...env,stdio: [fd.fd,"pipe","pipe"]});
 		}
 		finally
 		{await fd.close();}
 	}
-	else raw=execFileSync("/usr/bin/php",["worker.php"],env);
+	else raw=runCleanStockApplication("/usr/bin/php",["worker.php"],env);
 	return JSON.parse(raw);
 }

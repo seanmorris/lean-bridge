@@ -1,5 +1,6 @@
 /** @file Standalone installed consumer: only original WIT archives and downstream source enter this process. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {mkdir,readFile,realpath,rename,rm} from "node:fs/promises";
 import {basename,join} from "node:path";
@@ -45,13 +46,13 @@ for(const [i,r] of rows.entries()){
 				const digest=await hash(selected);assert.equal(digest,id.sha256);providers[name][lib]={file:basename(dir)+"/"+p,sha256:digest};
 			}
 		}
-		const invoke=n=>run(join(dir,"bin",n),[]);
+		const invoke=n=>runCleanStockApplication(join(dir,"bin",n),[],{env: offline,timeout: 120000,maxBuffer: 2<<20});
 		const observation={typed:JSON.parse(invoke("consumer")),values:JSON.parse(invoke("values")),documentation:{verbatim:true,stdout:invoke("documentation")}};
 		assert.deepEqual(observation,r.expected);stages[stage]={providers,observation};
 	}
 	const faults=[],boundary=join(moved,"bin/boundary.so");assert.equal(await hash(boundary),probes["boundary.so"].executableSha256);
 	for(const expected of r.faults){
-		const actual=JSON.parse(run(join(moved,"bin/boundary"),[],{...offline,LD_PRELOAD:boundary,LEAN_BRIDGE_WIT_RESULT_FAULT:expected.mode}));
+		const actual=JSON.parse(runCleanStockApplication(join(moved,"bin/boundary"),[],{env: {...offline,LD_PRELOAD: boundary,LEAN_BRIDGE_WIT_RESULT_FAULT: expected.mode},timeout: 120000,maxBuffer: 2<<20}));
 		assert.deepEqual(actual,expected);faults.push(actual);
 	}
 	out.push({path:r.path,archive:r.archive,decoy:other.archive,probes,stages,faults});

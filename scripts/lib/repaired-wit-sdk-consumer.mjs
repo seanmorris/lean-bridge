@@ -1,5 +1,6 @@
 /** @file Resolve the original WIT application from first-build bytes and send only installed inputs to the consumer. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {constants} from "node:fs";
 import {copyFile,mkdir,mkdtemp,open,readFile,rm,writeFile} from "node:fs/promises";
@@ -48,7 +49,7 @@ export async function reinstallWitSdk(suite,ref,root,comparison)
 export async function runStockWitClients(scratch,suite,rows,image){
 	await writeFile(join(scratch,"witness.json"),JSON.stringify({suite,rows}),{flag: "wx"});await mkdir(join(scratch,"lib"));
 	await copyFile(new URL("../reinstall-wit-sdk.mjs",import.meta.url),join(scratch,"check.mjs"));
-	await copyFile(new URL("candidate-deployment-digest.mjs",import.meta.url),join(scratch,"lib/candidate-deployment-digest.mjs"));
+	await copyFile(new URL("candidate-deployment-digest.mjs",import.meta.url),join(scratch,"lib/candidate-deployment-digest.mjs"));await copyFile(new URL("stock-clean-exec.mjs",import.meta.url),join(scratch,"lib/stock-clean-exec.mjs"));
 	const opts={cwd: scratch,timeout: 420000,encoding: "utf8",maxBuffer: 4<<20};let stdout;
 	if(image)
 	{
@@ -57,11 +58,11 @@ export async function runStockWitClients(scratch,suite,rows,image){
 		const fd=await open(join(scratch,"payload.tar"));try
 		{
 			const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;if(cpu!==undefined)assert.match(cpu,/^\d+$/u);
-			stdout=execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1",...cpu?["--cpuset-cpus",cpu]:[],"--cpu-shares=64","--memory=2048m","--tmpfs","/tmp:rw,exec,size=1100m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 360 node check.mjs"],{...opts,stdio: [fd.fd,"pipe","pipe"]});
+			stdout=runCleanStockApplication("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1",...cpu?["--cpuset-cpus",cpu]:[],"--cpu-shares=64","--memory=2048m","--tmpfs","/tmp:rw,exec,size=1100m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec","tar -xf -; exec timeout 360 node check.mjs"],{...opts,stdio: [fd.fd,"pipe","pipe"]});
 		}finally
 		{await fd.close();}
 	}
-	else stdout=execFileSync(process.execPath,["check.mjs"],opts);
+	else stdout=runCleanStockApplication(process.execPath,["check.mjs"],opts);
 	const result=JSON.parse(stdout);assert.equal(result.suite,suite);assert.equal(result.rows.length,2);
 	return result;
 }

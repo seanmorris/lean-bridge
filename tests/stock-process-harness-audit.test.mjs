@@ -1,0 +1,57 @@
+/** @file Exercise real terminal process failures and keep stock-runtime boundary discovery separate from installed acceptance. */
+import assert from "node:assert/strict";
+import {mkdtemp,mkdir,open,readFile,rm,writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import test from "node:test";
+import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
+import {inspectStockHarnessSource,inventoryStockHarness} from "../scripts/lib/stock-harness-inventory.mjs";
+const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
+test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));
+test("a real zero-exit shutdown diagnostic cannot hide behind correct-looking stdout",()=>assert.throws(()=>run('process.on("exit",()=>process.stderr.write("ignored shutdown error\\n"));process.stdout.write("ok")'),/stock application emitted diagnostics/u));
+test("nonzero exit, signal, spawn error and timeout all reject",()=>{
+	assert.throws(()=>run('process.stdout.write("ok");process.exit(7)'));assert.throws(()=>run('process.stdout.write("ok");process.kill(process.pid,"SIGTERM")'));assert.throws(()=>runCleanStockApplication("/nonexistent/lean-bridge-stock-application",[]));assert.throws(()=>run('setInterval(()=>{},1000)',{timeout: 80}));
+});
+test("stdin requests and independent stdout/stderr capture survive the strict guard",async()=>{
+	const source='process.stdin.setEncoding("utf8");let value="";process.stdin.on("data",v=>value+=v);process.stdin.on("end",()=>process.stdout.write(value));';assert.equal(run(source,{input: "exact request\n"}),"exact request\n");assert.throws(()=>run(source,{input: "request",stdio: "inherit"}));const dir=await mkdtemp(join(tmpdir(),"lb-stock-stdin-test-"));let fd;try
+	{
+		const path=join(dir,"request");await writeFile(path,"streamed request\n");fd=await open(path);assert.equal(run(source,{stdio: [fd.fd,"pipe","pipe"]}),"streamed request\n");
+	}finally
+	{await fd?.close();await rm(dir,{recursive: true});}
+});
+test("boundary discovery recognizes named aliases, namespaces, default imports and promisified executors without executing the source",()=>{
+	const source='import {execFileSync as call,execFile as execute} from "node:child_process";import * as cp from "child_process";import child from "node:child_process";import {promisify as makeAsync} from "node:util";const run=makeAsync(execute);function application(){call("client",[]);cp.spawnSync("other",[]);child.fork("worker");}await run("interpreter",[]);';const result=inspectStockHarnessSource("scripts/stock-fixture.mjs",source);assert.deepEqual(result.launches.map(v=>v.api),["execFileSync","spawnSync","fork","execFile"]);assert.deepEqual(result.launches.map(v=>v.owner),["application","application","application",null]);for(const site of result.launches)assert.match(site.sha256,/^[a-f0-9]{64}$/u);
+});
+test("discovery follows executable helper references, not arbitrary historical source citations, and exposes computed module loaders",()=>{
+	const source='import "./real.mjs";export {x} from "./exported.mjs";await load("tests/helpers/actual.mjs");new URL("../worker.mjs",import.meta.url);const old="scripts/a-historical-test.mjs";await load(prefix+name);await import(computed);';const v=inspectStockHarnessSource("scripts/stock-fixture.mjs",source);assert.deepEqual(v.references,["../worker.mjs","./exported.mjs","./real.mjs","tests/helpers/actual.mjs"]);assert.equal(v.dynamic.length,2);assert.ok(v.dynamic.every(d=>d.line===1));
+});
+test("the closed discovery starts from every stock entrypoint and includes explicitly supplied nonstandard roots",async()=>{
+	const root=await mkdtemp(join(tmpdir(),"lb-stock-discovery-test-"));try
+	{
+		await mkdir(join(root,"scripts/lib"),{recursive: true});for(const [path,source]of Object.entries({"scripts/stock-example.mjs": 'import {run} from "./lib/run.mjs";run();',"scripts/reinstall-example.mjs": 'await load("scripts/lib/run.mjs");',"scripts/lib/run.mjs": 'import {spawnSync} from "node:child_process";export const run=()=>spawnSync("client",[]);',"scripts/extra.mjs": 'import "./lib/run.mjs";',"scripts/unrelated.mjs": 'throw new Error("must not execute");'}))await writeFile(join(root,path),source);const v=await inventoryStockHarness(root,["scripts/extra.mjs"]);assert.equal(v.scope,"stock-harness-boundary-discovery-not-acceptance");assert.deepEqual(v.roots,["scripts/extra.mjs","scripts/reinstall-example.mjs","scripts/stock-example.mjs"]);assert.equal(Object.keys(v.files).length,4);assert.equal(v.launches.length,1);assert.equal(v.launches[0].path,"scripts/lib/run.mjs");
+	}finally
+	{await rm(root,{recursive: true});}
+});
+test("the hardened runtime sites use the guard while ordinary build tools retain their existing diagnostic policy",async()=>{
+	for(const [path,required]of Object.entries({
+		"scripts/reinstall-collection-scripted-host.mjs": ['runCleanStockApplication(join(prefix,"bin/python")']
+		, "scripts/reinstall-scripted-oracle-host.mjs": ['runCleanStockApplication(join(dir,"venv/bin/python")']
+		, "scripts/reinstall-cpan-worker-host.mjs": ['call=(...a)=>runCleanStockApplication(command,']
+		, "scripts/reinstall-wit-sdk.mjs": ['stdout=runCleanStockApplication(exe,[]']
+		, "scripts/reinstall-recursive-wit-sdk.mjs": ['const invoke=n=>runCleanStockApplication','JSON.parse(runCleanStockApplication(join(moved,"bin/boundary")']
+		, "scripts/reinstall-signature-client.mjs": ['runCleanStockApplication(exe,[],{cwd:root,env:off']
+		, "scripts/lib/candidate-dependent-install.mjs": ['runCleanStockApplication(process.execPath,["index.mjs"],{cwd:root','runCleanStockApplication(process.execPath,["index.mjs"],{cwd:moved']
+		, "scripts/lib/candidate-ts-records.mjs": ['runCleanStockApplication(process.execPath,["caller.js"],{cwd:root','runCleanStockApplication(process.execPath,["caller.js"],{cwd:moved']
+		, "scripts/lib/isolated-nuget-deployment.mjs": ['const output=runCleanStockApplication("docker",']
+		, "scripts/lib/repaired-jvm-recursive-installs.mjs": ['return runCleanStockApplication("docker",']
+		, "scripts/lib/repaired-composer-install.mjs": ['raw=runCleanStockApplication("docker",','else raw=runCleanStockApplication("/usr/bin/php",']
+	})) {
+		const source=(await readFile(new URL("../"+path,import.meta.url),"utf8")).replace(/\s/gu,"");for(const text of required)assert.ok(source.includes(text.replace(/\s/gu,"")),path+": "+text);assert.ok(source.includes("execFileSync"),path+": tool-only commands remain distinct");
+	}
+});
+test("isolated WIT and signature payloads carry the actual shared guard rather than referring back to the verifier checkout",async()=>{
+	for(const path of ["scripts/lib/repaired-wit-sdk-consumer.mjs","scripts/lib/repaired-recursive-wit-consumer.mjs"])
+	{
+		const source=await readFile(new URL("../"+path,import.meta.url),"utf8");assert.ok(source.includes('join(scratch,"lib/stock-clean-exec.mjs")'));assert.ok(source.includes('runCleanStockApplication("docker",'));
+	}const source=await readFile(new URL("../scripts/reinstall-native-signature.mjs",import.meta.url),"utf8");assert.ok(source.includes('"lib/stock-clean-exec.mjs"'));assert.ok(source.includes('stdout=runCleanStockApplication("docker",'));
+});

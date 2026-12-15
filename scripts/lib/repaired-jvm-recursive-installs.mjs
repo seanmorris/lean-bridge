@@ -1,5 +1,6 @@
 /** Compile the original callers against stock Maven's resolved classpath; send only classes, JARs and java.base to the runtime. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {constants} from "node:fs";
 import {copyFile,mkdir,mkdtemp,open,readFile,realpath,rm,writeFile} from "node:fs/promises";
@@ -40,7 +41,7 @@ export async function runRelocatedJvm(release,scratch,mains,paths){
 	const tar=join(scratch,"runtime.tar");execFileSync("tar",["-cf",tar,"-C",release,"installed","runtime"]);
 	const fd=await open(tar),cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
 	try{
-		return execFileSync("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",runtimeProgram,"run",classpath,...mains],{stdio:[fd.fd,"pipe","pipe"],encoding:"utf8",timeout:360000,maxBuffer:4<<20});
+		return runCleanStockApplication("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",runtimeProgram,"run",classpath,...mains],{stdio: [fd.fd,"pipe","pipe"],encoding: "utf8",timeout: 360000,maxBuffer: 4<<20});
 	}finally{await fd.close();}
 }
 
