@@ -24,12 +24,17 @@ export const exercisePerlCursors = async (dir, fixture, output, receipt) => {
 		try
 		{
 			await mkdir(at);
-			const install = (role, lib = "") => installCpanArchive({archive: join(output, pkg(role).artifacts[0].path),
-				workingRoot: work, prefix: join(at, role), perl, mode: "prebuilt-only", environment: {...process.env, PERL5LIB: lib}});
+			const install = (role, lib = "") => installCpanArchive({archive: join(output, pkg(role).artifacts[0].path)
+				, workingRoot: work
+				, prefix: join(at, role)
+				, perl
+				, mode: "prebuilt-only"
+				, environment: {...process.env, PERL5LIB: lib}});
 			const rt = await install("runtime"); await install("component", rt.perl5lib);
 			await rename(at, moved);
-			const env = {PATH: "/no-build-tools", LANG: "C", LEAN_NUM_THREADS: "1", TMPDIR: work,
-				PERL5LIB: ["component", "runtime"].map(n => join(moved, n, "lib/perl5")).join(":")};
+			const env = {
+				PATH: "/no-build-tools", LANG: "C", LEAN_NUM_THREADS: "1", TMPDIR: work
+				, PERL5LIB: ["component", "runtime"].map(n => join(moved, n, "lib/perl5")).join(":")};
 			for(const mode of ["iterate", "shutdown", "fork"])
 			{
 				await writeFile(join(work, "state"), "open");
@@ -37,6 +42,7 @@ export const exercisePerlCursors = async (dir, fixture, output, receipt) => {
 				assert.equal(result, mode + " passed");
 				assert.equal(await readFile(join(work, "state"), "utf8"), "closed");
 			}
-		} finally { await rm(work, {recursive: true, force: true}); }
+		} finally
+		{ await rm(work, {recursive: true, force: true}); }
 	}
 };

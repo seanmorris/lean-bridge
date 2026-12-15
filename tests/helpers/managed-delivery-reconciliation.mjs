@@ -40,9 +40,11 @@ test("CLR task/cancellation/async-enumerator evidence belongs to both installed 
 		assert.equal(parked.observerSha256,audit);
 		// The terminal replay retained the package identities; assembly and
 		// linker inspections are present only in the original install record.
-		const packages = rowFor(leases,route).packages.filter(p=>["Acme.Desk","Acme.Depot"].includes(p.name)).map(({
-			assembly,assemblySha256,contracts,ledger,nativeSha256,sdk,...identity
-		})=>identity);
+		const packages = rowFor(leases,route).packages.filter(p=>["Acme.Desk","Acme.Depot"].includes(p.name)).map(pkg=>{
+			const identity={...pkg};
+			for(const k of ["assembly","assemblySha256","contracts","ledger","nativeSha256","sdk"]) delete identity[k];
+			return identity;
+		});
 		assert.deepEqual(packages.map(p=>p.name),["Acme.Desk","Acme.Depot"]);
 		assert.deepEqual(terminal.packages,packages);
 		assert.equal(terminal.consumerSha256,await digest("dotnet-task-resources/Terminal.cs"));
@@ -50,12 +52,11 @@ test("CLR task/cancellation/async-enumerator evidence belongs to both installed 
 		original(row.installed.find(p=>p.name==="Acme.Pulse"),route);
 		original(feedback.installed.find(p=>p.route===route),route);
 		for(const [records,expression] of [
-			[row.calls,/genuine await, cancellation, pull backpressure, disposal and retirement; shared owner, 2 components, 0 live identities/u],
-			[parked.observations,/parked token cancellation finalized before disposal; disposal woke a second blocked pull; no late items or live owners/u],
-			[terminal.observations.map(r=>r.observed),/end, typed failure and cancellation finalized before explicit disposal; last error owner usable, zero owner and descriptor delta/u],
-			[feedback.calls,/nested owner reentry, exception identity, revocation, cancellation and shared trap; 2 components, 0 live identities/u]
-		])
-		{
+			[row.calls,/genuine await, cancellation, pull backpressure, disposal and retirement; shared owner, 2 components, 0 live identities/u]
+			, [parked.observations,/parked token cancellation finalized before disposal; disposal woke a second blocked pull; no late items or live owners/u]
+			, [terminal.observations.map(r=>r.observed),/end, typed failure and cancellation finalized before explicit disposal; last error owner usable, zero owner and descriptor delta/u]
+			, [feedback.calls,/nested owner reentry, exception identity, revocation, cancellation and shared trap; 2 components, 0 live identities/u]
+		]){
 			assert.equal(records.length,2);
 			assert.equal(new Set(records.map(s=>s.split(":")[0])).size,2);
 			for(const observation of records) assert.match(observation,expression);

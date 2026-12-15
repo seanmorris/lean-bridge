@@ -52,7 +52,8 @@ test("synchronous iterators publish and run without a task or event loop",async 
 	await writeFile(join(src,"lean-toolchain"),"leanprover/lean4:v4.32.2\n");
 	await writeFile(join(src,"lakefile.toml"),'name = "counting"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Counting"\n');
 	const iterators=[p("numbers","next"),p("checked","checkedNext"),{...p("units","nextUnit"),close: "Counting.writes"}];
-	const cfg={schemaVersion: 1,modules: ["Counting"],nativeEffects: ["filesystem"],iterators
+	const cfg={
+		schemaVersion: 1,modules: ["Counting"],nativeEffects: ["filesystem"],iterators
 		, exports: ["Counting.counts",...iterators.map(p=>p.open)]
 		, targets: {pypi: {name: "lean-counting",version: "1.0.0"}}};
 	const config=join(src,"lean-bridge.exports.json");

@@ -28,8 +28,11 @@ export const exerciseJvmCursors = async (dir, clients, output, receipt) => {
 		await assert.rejects(access(join(repo, coordinate)), {code: "ENOENT"});
 		await writeFile(join(build, "pom.xml"), '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>app</groupId><artifactId>client</artifactId><version>1</version><dependencies><dependency><groupId>org.example</groupId><artifactId>dials</artifactId><version>' + pkg.version + "</version></dependency></dependencies></project>");
 		const flags = ["--offline", "--batch-mode", "--quiet", "--no-transfer-progress", "-s", settings, "-Dmaven.repo.local=" + repo];
-		await run(maven, [...flags, "org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file",
-			"-Dfile=" + join(output, jar.path), "-DpomFile=" + join(output, pom.path)], build, env);
+		await run(maven, [
+			...flags, "org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file"
+
+			, "-Dfile=" + join(output, jar.path)
+			, "-DpomFile=" + join(output, pom.path)], build, env);
 		await run(maven, [...flags, "org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath", "-Dmdep.outputFile=deps"], build, env);
 		const paths = (await readFile(join(build, "deps"), "utf8")).trim().split(delimiter);
 		assert.ok(paths.every(p => p.startsWith(repo + "/") && p.endsWith(".jar")));
@@ -45,9 +48,24 @@ export const exerciseJvmCursors = async (dir, clients, output, receipt) => {
 		await mkdir(classes);
 		const cpArgs = paths.join(delimiter);
 		await run(javac, ["--release", "22", "-proc:none", "-cp", cpArgs, "-d", classes, resolve("tests/fixtures/jvm-tasks/Observe.java"), join(clients, "InstalledCursor.java")], build, env);
-		await run(java, ["-XX:ActiveProcessorCount=1", "-Xmx384m", "-cp", join(sdk, "lib/*"),
-			"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", "-kotlin-home", sdk, "-jdk-home", env.JAVA_HOME, "-no-stdlib", "-no-reflect",
-			"-Werror", "-jvm-target", "22", "-classpath", cpArgs, "-d", classes, join(clients, "InstalledCursor.kt")], build, env);
+		await run(java, [
+			"-XX:ActiveProcessorCount=1", "-Xmx384m", "-cp", join(sdk, "lib/*")
+
+			, "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler"
+			, "-kotlin-home"
+			, sdk
+			, "-jdk-home"
+			, env.JAVA_HOME
+			, "-no-stdlib"
+			, "-no-reflect"
+			, "-Werror"
+			, "-jvm-target"
+			, "22"
+			, "-classpath"
+			, cpArgs
+			, "-d"
+			, classes
+			, join(clients, "InstalledCursor.kt")], build, env);
 		const deployedClasses = join(app, "classes");
 		await rename(classes, deployedClasses); await rename(repo, deploy); await rm(build, {recursive: true});
 		const isolated = {PATH: "/no-build-tools", LANG: "C.UTF-8", TMPDIR: app, LEAN_NUM_THREADS: "1"};
@@ -58,12 +76,23 @@ export const exerciseJvmCursors = async (dir, clients, output, receipt) => {
 			await writeFile(join(app, "state"), "open");
 			try
 			{
-				await run(java, ["-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-Xmx160m", "-Djava.io.tmpdir=" + temp,
-					"--enable-native-access=ALL-UNNAMED", "-cp", classpath, main, mode], app, isolated, 90_000);
+				await run(java, [
+					"-XX:ActiveProcessorCount=1"
+					, "-XX:+UseSerialGC"
+					, "-Xmx160m"
+					, "-Djava.io.tmpdir=" + temp
+
+					, "--enable-native-access=ALL-UNNAMED"
+					, "-cp"
+					, classpath
+					, main
+					, mode], app, isolated, 90_000);
 				assert.equal(await readFile(join(app, "state"), "utf8"), "closed", main + " " + mode);
-			} finally { await rm(temp, {recursive: true, force: true}); }
+			} finally
+			{ await rm(temp, {recursive: true, force: true}); }
 		}
-	} finally {
+	} finally
+	{
 		await rm(build, {recursive: true, force: true}); await rm(app, {recursive: true, force: true});
 	}
 };

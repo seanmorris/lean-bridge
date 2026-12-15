@@ -75,6 +75,14 @@ const inspect = async (root, route, work, retained = false) => {
 		, reviewedSourceSha256: evidence.reviewedSourceSha256 };
 	return { paths, proof };
 };
+/**
+ * Install the selected Maven task or synchronous profile offline.
+ *
+ * @param proj - Consumer project directory.
+ * @param work - Isolated installation directory.
+ * @param packages - Verified Maven packages.
+ * @param tasks - Select the task profile instead of synchronous calls.
+ */
 const install = (proj, work, packages, tasks = true) => installMavenTasks(proj, work, packages, env, tasks);
 const mixed = env.LEAN_BRIDGE_JVM_MIXED_OUTPUT;
 export { inspect as inspectJvmTask, install as installJvmTasks };
