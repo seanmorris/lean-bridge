@@ -1,6 +1,6 @@
 /** @file Bind full mathematical oracle transcripts to the public distributions chosen by pip and RubyGems. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {basename,isAbsolute} from "node:path";
 import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
@@ -68,7 +68,7 @@ export function reinstallScriptedOracle(root,key,row,original)
 	const script=fileURLToPath(new URL("../reinstall-scripted-oracle-host.mjs",import.meta.url));
 	const trials=commands.map((cmd,i)=>{
 		assert.ok(isAbsolute(cmd));const [exe,...args]=[...wrap,process.execPath,script,root,key,host,floors[host][i],cmd,...host==="ruby"?[process.env.LEAN_BRIDGE_GEM]:[]];
-		const r=JSON.parse(execFileSync(exe,args,{env,timeout: 240000,maxBuffer: 4<<20}));assert.equal(r.oracle,hash(row.oracle));
+		const r=JSON.parse(runCleanStockApplication(exe,args,{env,timeout: 240000,maxBuffer: 4<<20}));assert.equal(r.oracle,hash(row.oracle));
 		console.error(key+"/"+row.path+" "+host+" "+r.version+": installed by name and relocated");return r;
 	});
 	checkScriptedOracleInstalls(key,host,original,row.observation,trials);return trials;

@@ -55,3 +55,19 @@ test("isolated WIT and signature payloads carry the actual shared guard rather t
 		const source=await readFile(new URL("../"+path,import.meta.url),"utf8");assert.ok(source.includes('join(scratch,"lib/stock-clean-exec.mjs")'));assert.ok(source.includes('runCleanStockApplication("docker",'));
 	}const source=await readFile(new URL("../scripts/reinstall-native-signature.mjs",import.meta.url),"utf8");assert.ok(source.includes('"lib/stock-clean-exec.mjs"'));assert.ok(source.includes('stdout=runCleanStockApplication("docker",'));
 });
+test("pure replay workers preserve terminal diagnostics independently of their inner application checks",async()=>{
+	for(const path of [
+		"scripts/lib/repaired-collection-installs.mjs"
+		, "scripts/lib/repaired-oracle-scripted-installs.mjs"
+		, "scripts/lib/repaired-python-corpus.mjs"
+		, "scripts/lib/repaired-ruby-corpus.mjs"
+		, "scripts/lib/successor-portable-checked-replay.mjs"
+		, "scripts/lib/repaired-portable-direct-fin.mjs"
+		, "scripts/reinstall-language-proof.mjs"
+		, "scripts/reinstall-iterator-applications.mjs"
+		, "scripts/lib/repaired-callback-sdk-install.mjs"
+	]) {
+		const source=await readFile(new URL("../"+path,import.meta.url),"utf8");assert.ok(source.includes("runCleanStockApplication("),path);assert.ok(source.includes("stock-clean-exec.mjs"),path);
+	}
+	const probe=await readFile(new URL("../scripts/lib/candidate-language-fin-clients.mjs",import.meta.url),"utf8");assert.ok(probe.includes('assert.equal(imported.stderr,"")'));
+});

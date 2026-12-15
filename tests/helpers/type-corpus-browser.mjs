@@ -13,6 +13,7 @@ import { startSiteServer } from "../../site/serve.mjs";
 import { corpusCases } from "../fixtures/type-corpus/cases.mjs";
 import { corpusBrowserSelection, validateCorpusObservation } from "./type-corpus.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
+import { observeInstalledBrowserDiagnostics } from "./installed-browser-diagnostics.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
 const base = "/corpus/nested/";
@@ -64,11 +65,12 @@ const instrumentWorkers = page => page.addInitScript(() => {
 });
 const openPage = async (browser, url, intercept = undefined) => {
 	const context = await browser.newContext({ serviceWorkers: "block" });
+	const diagnostics = observeInstalledBrowserDiagnostics(context);
 	const errors = [], foreignRequests = [], assets = [], pendingAssets = [];
 	await context.route("**/*", async route => {
 		if(!route.request().url().startsWith(url))
 		{ foreignRequests.push(route.request().url()); await route.abort(); return; }
-		if(intercept && route.request().url().endsWith(".wasm")) await intercept(route);
+		if(intercept && route.request().url().endsWith(".wasm")) await intercept(route, diagnostics);
 		else await route.continue();
 	});
 	context.on("response", response => {
@@ -85,7 +87,7 @@ const openPage = async (browser, url, intercept = undefined) => {
 	page.setDefaultTimeout(browserReadyTimeoutMs);
 	page.on("pageerror", error => errors.push(error.message));
 	await instrumentWorkers(page);
-	return { context, page, errors, foreignRequests, assets, pendingAssets };
+	return { context, page, errors, foreignRequests, assets, pendingAssets, diagnostics };
 };
 
 const checkExecution = async ({ browser, engine, variant, url, profile, validate, installedAssets }) => {
@@ -155,14 +157,15 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 		return { engine, variant, observation: first, assets: state.assets, lifecycle };
 	}
 	finally
-	{ await state.context.close(); }
+	{ await state.context.close(); state.diagnostics.assertClean(); }
 };
 
 const checkFailure = async (browser, url, validate, identity) => {
 	let failing = true;
 	const deliveries = [];
-	const state = await openPage(browser, url, route => {
+	const state = await openPage(browser, url, (route, diagnostics) => {
 		deliveries.push([new URL(route.request().url()).pathname, failing ? "injected-404" : "network"]);
+		if(failing) diagnostics.expectMissingWasm(route.request().url());
 		return failing ? route.fulfill({ status: 404, body: "Missing test WASM asset" }) : route.continue();
 	});
 	let phase = "injected failure";
@@ -172,6 +175,7 @@ const checkFailure = async (browser, url, validate, identity) => {
 		await state.page.locator('#result[data-status="error"]').waitFor();
 		assert.notEqual(await state.page.locator("#result").textContent(), "");
 		assert.equal(await state.page.evaluate(() => globalThis.corpusResult), undefined);
+		state.diagnostics.finishInjectedFailure();
 		failing = false;
 		phase = "reload after removing the injected failure";
 		await state.page.reload();
@@ -198,7 +202,7 @@ const checkFailure = async (browser, url, validate, identity) => {
 		throw new Error("Installed browser failure/recovery: " + JSON.stringify(detail), { cause });
 	}
 	finally
-	{ await state.context.close(); }
+	{ await state.context.close(); state.diagnostics.assertClean(); }
 };
 
 const checkPendingUnmount = async (browser, url, variant, validate, identity) => {
@@ -225,7 +229,7 @@ const checkPendingUnmount = async (browser, url, variant, validate, identity) =>
 		return true;
 	}
 	finally
-	{ release(); await state.context.close(); }
+	{ release(); await state.context.close(); state.diagnostics.assertClean(); }
 };
 
 /**

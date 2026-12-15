@@ -1,5 +1,6 @@
 /** @file Execute the immutable public collections clients against named packages through stock package managers. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {mkdtemp,readFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -30,7 +31,7 @@ export async function reinstallCollectionClient(host,row,dir,file)
 		const commands=py?JSON.parse(process.env.LEAN_BRIDGE_COLLECTION_PYTHONS):[process.env.LEAN_BRIDGE_RUBY];
 		assert.equal(commands.length,py?2:1);assert.ok(commands.every(isAbsolute));
 		return (py?[["3.11.18",commands[0],"4.6.0"],["3.11.18",commands[0],"4.16.0"],["3.12.16",commands[1],"4.16.0"]]:[["3.3.12",commands[0],process.env.LEAN_BRIDGE_GEM]]).map(([v,cmd,arg],index)=>{
-			const [exe,...args]=[...wrap,process.execPath,script,dir,host,v,cmd,arg];return JSON.parse(execFileSync(exe,args,{env,input: JSON.stringify({row,source,index}),timeout: 360000,maxBuffer: 1<<20}));
+			const [exe,...args]=[...wrap,process.execPath,script,dir,host,v,cmd,arg];return JSON.parse(runCleanStockApplication(exe,args,{env,input: JSON.stringify({row,source,index}),timeout: 360000,maxBuffer: 1<<20}));
 		});
 	}
 	assert.equal(host,"rust");

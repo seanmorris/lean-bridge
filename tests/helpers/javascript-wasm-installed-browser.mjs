@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { mkdtemp, readFile, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
+import { observeInstalledBrowserDiagnostics } from "./installed-browser-diagnostics.mjs";
 
 const serve = async (consumer, names, isolated) => {
 	const packages = await realpath(join(consumer, "node_modules"));
@@ -116,7 +117,7 @@ export const runInstalledChromium = async options => {
 		})
 		: await serve(consumer, names, isolated);
 	const address = site.url ?? site.origin, origin = new URL(address).origin;
-	let session;
+	let session, checkedDiagnostics;
 	const close = async () => {
 		try
 		{ await session?.close(); } finally
@@ -125,6 +126,7 @@ export const runInstalledChromium = async options => {
 	const execute = async () => {
 		session = await launchInstalledChromium(root);
 		const {browser} = session;
+		checkedDiagnostics = observeInstalledBrowserDiagnostics(browser.contexts()[0]);
 		const page = await browser.contexts()[0].newPage();
 		const diagnostics=[];
 		page.on("console",message => {
@@ -171,5 +173,6 @@ export const runInstalledChromium = async options => {
 		throw consumerError;
 	}
 	await close();
+	checkedDiagnostics.assertClean();
 	return value;
 };

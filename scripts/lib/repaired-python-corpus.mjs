@@ -1,5 +1,6 @@
 /** @file Reinstall the six original wheels under both supported Pythons with a named, offline pip requirement. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {mkdtemp,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -123,5 +124,5 @@ export function replayPythonInstall(checkout,suite,dir,row)
 {
 	const wrapper=JSON.parse(process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON??"[]");assert.ok(Array.isArray(wrapper)&&wrapper.every(v=>typeof v==="string"));if(wrapper.length)assert.ok(isAbsolute(wrapper[0]));
 	const [exe,...args]=[...wrapper,process.execPath,fileURLToPath(new URL("../reinstall-repaired-python.mjs",import.meta.url)),checkout,suite,dir];
-	return JSON.parse(execFileSync(exe,args,{input: canonicalJson(row),timeout: 900000,maxBuffer: 4<<20}));
+	return JSON.parse(runCleanStockApplication(exe,args,{input: canonicalJson(row),timeout: 900000,maxBuffer: 4<<20}));
 }

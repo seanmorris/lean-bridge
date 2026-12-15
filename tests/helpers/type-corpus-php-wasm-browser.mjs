@@ -10,6 +10,7 @@ import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "playwright";
 import { sha256 } from "../../src/capsule/node.mjs";
+import { observeInstalledBrowserDiagnostics } from "./installed-browser-diagnostics.mjs";
 
 /**
  * Exercise a nested deployment URL twice per lexical caller and loading mode.
@@ -54,6 +55,7 @@ export const browserPhpWasmCorpus = async options => {
 			const observe = async () => {
 				requests = []; errors = [];
 				const context = await browser.newContext({ serviceWorkers: "block" });
+				const diagnostics = observeInstalledBrowserDiagnostics(context);
 				const page = await context.newPage(), violations = [];
 				try
 				{
@@ -76,6 +78,7 @@ export const browserPhpWasmCorpus = async options => {
 				finally
 				{
 					await context.close();
+					diagnostics.assertClean();
 				}
 			};
 			const observed = await observe();

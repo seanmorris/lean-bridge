@@ -17,6 +17,7 @@ import {phpProofZendSettings,phpProofRequest} from "./repaired-php-proof-inputs.
 import {zendSubtypeSettings} from "./candidate-zend-subtype.mjs";
 import {zendFinPhases} from "./candidate-zend-direct-fin-replay.mjs";
 import {checkStockZendInstallationResult,checkStockZendExecutions} from "./stock-zend-signature-results.mjs";
+import {browserPhpWasmCorpus} from "../../tests/helpers/type-corpus-php-wasm-browser.mjs";
 const hash=v=>sha256(canonicalJson(v)),run=promisify(execFile);
 const drivers={"driver.mjs":"php-wasm","node.mjs":"php-wasm-node","browser.mjs":"php-wasm-browser"};
 const index='<!doctype html><html><head><link rel="icon" href="data:,"></head><body><script type="module" src="./browser.mjs"></script></body></html>';
@@ -64,7 +65,6 @@ export async function installStockZendSignatures(options)
 	assert.deepEqual([component.name,api.name],[c.npm.name,c.composer.name]);
 	const space=await statfs(tmpdir());assert.ok(space.bavail*space.bsize>2*1024**3,"Need 2 GiB free for a stock PHP-Wasm install");
 	const {brickMathRepository,composerFileUrl}=await inputs.load("tests/helpers/brick-math.mjs");
-	const {browserPhpWasmCorpus}=await inputs.load("tests/helpers/type-corpus-php-wasm-browser.mjs");
 	const root=await mkdtemp(join(tmpdir(),"lb-named-zend-signature-")),app=join(root,"app"),moved=join(root,"moved"),feed=join(root,"feed"),home=join(root,"home");
 	try{
 		await mkdir(app);

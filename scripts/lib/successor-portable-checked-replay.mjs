@@ -1,6 +1,6 @@
 /** @file Compare independent, source-free stock installs with the recorded first-attempt clients. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {readFile} from "node:fs/promises";
 import {isAbsolute,join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -57,7 +57,7 @@ export async function reinstallPortableCheckedRoute(options)
 	for(const [profile,{target}] of Object.entries(finLanguages))
 	{
 		const pkg=packages.find(p=>p.target===target),[exe,...args]=[...profile==="rust"?[]:wrapper,process.execPath,script,cwd,root,suite,profile,...recursive?[]:[reviewFile]];
-		const result=JSON.parse(execFileSync(exe,args,{cwd,env,timeout: 300_000,maxBuffer: 4<<20}));
+		const result=JSON.parse(runCleanStockApplication(exe,args,{cwd,env,timeout: 300_000,maxBuffer: 4<<20}));
 		const each=profile==="python"?result:[result],original=recursive?row.rows[profile].runs:profile==="python"?row.runs.python:[row.runs[profile]];assert.equal(each.length,original.length);
 		for(const [i,trace] of each.entries())
 		{

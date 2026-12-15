@@ -1,6 +1,6 @@
 /** @file Reinstall direct Fin archives by name and verify their selection against the receipt and original applications. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {readFile} from "node:fs/promises";
 import {isAbsolute,join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -55,7 +55,7 @@ export async function reinstallDirectFinRoute(cwd,root,facts,named)
 	{
 		const pkg=receipt.packages.find(v=>v.target===target);
 		const [exe,...args]=[...profile==="rust"?[]:wrap,process.execPath,script,cwd,root,"direct-fin",profile];
-		const value=JSON.parse(execFileSync(exe,args,{env,cwd,timeout: 300000,maxBuffer: 4<<20})),traces=profile==="python"?value:[value];
+		const value=JSON.parse(runCleanStockApplication(exe,args,{env,cwd,timeout: 300000,maxBuffer: 4<<20})),traces=profile==="python"?value:[value];
 		checkDirectFinInstalls(profile,traces,facts,pkg,named);
 		runs[profile]=traces;console.error(profile+" "+facts.group.route+": direct Fin installed, called and relocated");
 	}

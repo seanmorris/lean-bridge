@@ -1,5 +1,6 @@
 /** @file Install the original Ruby corpus with RubyGems by name; exercise its positive and fault clients after moving it. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {copyFile,mkdir,mkdtemp,readFile,rename,rm,rmdir,unlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -108,5 +109,5 @@ export function replayRubyInstall(cwd,suite,dir,row)
 	const wrapper=JSON.parse(process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON??"[]");
 	assert.ok(Array.isArray(wrapper)&&wrapper.every(v=>typeof v==="string"));if(wrapper.length)assert.ok(wrapper[0].startsWith("/"));
 	const [exe,...args]=[...wrapper,process.execPath,fileURLToPath(new URL("../reinstall-repaired-ruby.mjs",import.meta.url)),cwd,suite,dir];
-	return JSON.parse(execFileSync(exe,args,{input: canonicalJson(row),timeout: 600000,maxBuffer: 4<<20}));
+	return JSON.parse(runCleanStockApplication(exe,args,{input: canonicalJson(row),timeout: 600000,maxBuffer: 4<<20}));
 }

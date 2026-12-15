@@ -72,7 +72,7 @@ export async function runLanguageFinClient(options)
 					const {installPythonWheel}=await load("tests/helpers/python-wheel-install.mjs"),{verifyNativeFiles}=await load("src/build/native-artifacts.mjs"),{copiedCleanEnvironment,runCopied}=await load("tests/helpers/copied-fixture-install.mjs");
 					const install=named?(await import("../../tests/helpers/python-wheel-install.mjs")).installPythonWheel:installPythonWheel;
 					const resolved=await install({root: original,archive,python,requestName: named});assert.equal(resolved.resolvedOffline,true);
-					const moduleFile=(await runCopied(resolved.command,["-I","-B","-c","import "+policy.module+" as m; print(m.__file__)"],original,copiedCleanEnvironment)).stdout.trim();
+					const imported=await runCopied(resolved.command,["-I","-B","-c","import "+policy.module+" as m; print(m.__file__)"],original,copiedCleanEnvironment);assert.equal(imported.stderr,"");const moduleFile=imported.stdout.trim();
 					assert.ok(moduleFile.startsWith(join(original,"venv/lib/")));const site=dirname(dirname(moduleFile)),raw=await readFile(join(site,policy.module,"lean_bridge/package-receipt.json"));
 					await verifyNativeFiles(site,JSON.parse(raw).files);assert.equal(sha256(await readFile(archive)),file.sha256);
 					Object.assign(extra,{interpreter: sha256(await readFile(python)),version: resolved.python,inner: sha256(raw),dependency: resolved.dependency,requires: resolved.requires,resolvedOffline: true});

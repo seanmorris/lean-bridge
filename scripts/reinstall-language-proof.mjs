@@ -1,5 +1,6 @@
 /** Reinstall one authenticated language suite by name, without rebuilding Lean or the native runtime. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -58,8 +59,8 @@ for(const [i,route] of ["ordinary","reviewed"].entries()){
 		for(const [j,v] of versions.entries()){
 			const args=[...wrap,process.execPath,script,profile,dir,v,binaries[j],...profile==="ruby"?[env.LEAN_BRIDGE_GEM]:[]];
 			assert.ok(binaries[j]&&isAbsolute(binaries[j]));
-			const [exe,...argv]=args,trace=JSON.parse(execFileSync(exe,argv,{encoding:"utf8",timeout:600000,maxBuffer:8<<20,
-				env:{PATH:"/usr/bin:/bin",LC_ALL:"C.UTF-8",LEAN_NUM_THREADS:"1",...env.TMPDIR?{TMPDIR:env.TMPDIR}:{}}}));
+			const [exe,...argv]=args,trace=JSON.parse(runCleanStockApplication(exe,argv,{encoding: "utf8",timeout: 600000,maxBuffer: 8<<20,
+				env: {PATH: "/usr/bin:/bin",LC_ALL: "C.UTF-8",LEAN_NUM_THREADS: "1",...env.TMPDIR?{TMPDIR: env.TMPDIR}:{}}}));
 			assert.deepEqual([trace.profile,trace.version,trace.archive,trace.caller,trace.negative],[profile,v,a.sha256,c.caller,sha256(invalid)]);
 			applications.push(trace);
 		}

@@ -1,5 +1,6 @@
 /** Install each verified iterator SDK alone in an offline consumer; execute the original cursor programs, including their failure controls. */
 import assert from "node:assert/strict";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {execFileSync} from "node:child_process";
 import {isBuiltin} from "node:module";
 import {copyFile,link,mkdir,mkdtemp,open,readFile,realpath,rm,writeFile} from "node:fs/promises";
@@ -46,9 +47,9 @@ for(const row of cert.installations){
 		await writeFile(join(scratch,"request.json"),canonicalJson({target,route,ref,review:author.review,callerHash:row.caller,wasmHash:wit?wasmHash:null}));
 		execFileSync("tar",["-cf","payload.tar","handoff","request.json","caller","observer.mjs",...wit?["wasm-tools"]:[]],{cwd:scratch});
 		const f=await open(join(scratch,"payload.tar"));let trace;
-		try{trace=JSON.parse(execFileSync("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--user","65534:65534","--cap-drop=ALL","--security-opt=no-new-privileges",
+		try{trace=JSON.parse(runCleanStockApplication("docker",["run","--rm","--pull=never","-i","--network=none","--read-only","--user","65534:65534","--cap-drop=ALL","--security-opt=no-new-privileges",
 			"--cpus=1","--cpu-shares=64","--cpuset-cpus="+cpu,"--memory=1536m","--tmpfs","/tmp:rw,exec,size=900m,mode=1777","--workdir","/tmp","--entrypoint","/bin/sh",signatureImage,
-			"-ec","mkdir /tmp/inputs; tar -xf - -C /tmp/inputs; exec nice -n 15 timeout 300 node /tmp/inputs/observer.mjs"],{stdio:[f.fd,"pipe","pipe"],encoding:"utf8",timeout:360000,maxBuffer:2<<20}));}finally{await f.close();}
+			"-ec","mkdir /tmp/inputs; tar -xf - -C /tmp/inputs; exec nice -n 15 timeout 300 node /tmp/inputs/observer.mjs"],{stdio: [f.fd,"pipe","pipe"],encoding: "utf8",timeout: 360000,maxBuffer: 2<<20}));}finally{await f.close();}
 		const hosted=(wit?cert.wit:cert.native[target]).first[route];assert.deepEqual(trace,hosted,"stock iterator deployment differed on "+target+"/"+route);
 		records.push({target,route,archive:row.archive,receipt:row.receipt,observation:trace});console.log("Verified stock",target,route,row.archive.sha256);
 	}finally{await rm(scratch,{recursive:true,force:true});}
