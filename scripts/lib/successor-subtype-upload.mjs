@@ -55,7 +55,11 @@ export function stockSubtypePositions(r)
 	assert.deepEqual([r.scope,r.candidate,r.verifier,h.run,h.job,h.attempt],["successor-stock-c-family-callback-subtypes",subtypeProduct,subtypeOrigin.verifier,subtypeOrigin.run,subtypeOrigin.job,1]);
 	return checkStockSubtypeObservations(r);
 }
-/** Validate the actual cache, public API and relocation traces after a caller has authenticated the run. */
+/**
+ * Validate the actual cache, public API and relocation traces after a caller has authenticated the run.
+ *
+ * @param r - Installation evidence for the selected release.
+ */
 export function checkStockSubtypeObservations(r)
 {
 	const h=r.hosted,hosts=["c","cpp"],routes=["ordinary","reviewed"];

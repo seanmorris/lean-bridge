@@ -1,4 +1,4 @@
-/** Reopen the authenticated price delivery and install by public package name on both author routes. */
+/** @file Reopen the authenticated price delivery and install by public package name on both author routes. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
@@ -16,15 +16,23 @@ import {corpusPhpEngine} from "./lib/successor-php-wasm-install.mjs";
 const [mode,checkout,enginePath,phpHeaders,emsdk,dest,...rest]=process.argv.slice(2),repair=mode==="--repair";
 assert.ok(dest&&(repair?rest.length===1:mode==="--control"&&!rest.length));
 const cwd=await realpath(checkout);
-async function authenticateRepair(){
+/**
+ * Authenticate the repaired price release before installing it by name.
+ */
+async function authenticateRepair()
+{
 	const scratch=await mkdtemp(join(tmpdir(),"lb-price-origin-"));
-	try{
+	try
+	{
 		const file=join(scratch,"verified.json"),script=fileURLToPath(new URL("./replay-candidate-zend-prices.mjs",import.meta.url));
-		execFileSync(process.execPath,[script,"--repair",cwd,file],{stdio:"inherit",timeout:300000});
+		execFileSync(process.execPath,[script,"--repair",cwd,file],{stdio: "inherit",timeout: 300000});
 		const b=await readFile(file),out=resolve(rest[0]);
-		try{await writeFile(out,b,{flag:"wx"});}catch(e){if(e.code!=="EEXIST")throw e;assert.deepEqual(await readFile(out),b);}
+		try
+		{await writeFile(out,b,{flag: "wx"});}catch(e)
+		{if(e.code!=="EEXIST")throw e;assert.deepEqual(await readFile(out),b);}
 		return JSON.parse(b);
-	}finally{await rm(scratch,{recursive:true});}
+	}finally
+	{await rm(scratch,{recursive: true});}
 }
 const proof=repair?await authenticateRepair():await zendPriceControl(),sha=proof.candidate;
 const git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",sha+":"+p),load=p=>import(pathToFileURL(join(cwd,p)).href);
@@ -35,11 +43,12 @@ assert.equal(a.expired,false);const boundary=await readFile(new URL("./fixtures/
 const phpSource=await realpath(phpHeaders),emsdkRoot=await realpath(emsdk);
 await withBoundedCandidateArchive(a,null,32,async root=>{
 	const b=await readFile(join(root,"comparison.json"));assert.equal(sha256(b),origin.comparison);assert.deepEqual(JSON.parse(b),groups.original);
-	const routes={};for(const route of zendPriceRoutes){
+	const routes={};for(const route of zendPriceRoutes)
+{
 		const row=groups.original.records.first.rows[route],fields=groups.fields.records[route];assert.deepEqual(groups.original.records.second.rows[route],row);
-		assert.equal(fields.receipt,row.receipt);routes[route]=await installZendPrices({handoff:join(root,"first",route),row,fields,sources:groups.original.sources,boundary,boundaryHash:groups.fields.programHash,engine,load,blob,phpSource,emsdkRoot});
-	}
-	const record={schemaVersion:1,product:sha,run:proof.run,job:proof.job,log:proof.log,pins,routes};checkStockPriceApplications(record,proof);
+		assert.equal(fields.receipt,row.receipt);routes[route]=await installZendPrices({handoff: join(root,"first",route),row,fields,sources: groups.original.sources,boundary,boundaryHash: groups.fields.programHash,engine,load,blob,phpSource,emsdkRoot});
+}
+	const record={schemaVersion: 1,product: sha,run: proof.run,job: proof.job,log: proof.log,pins,routes};checkStockPriceApplications(record,proof);
 	const out=canonicalJson(record);
-	await writeFile(resolve(dest),out,{flag:"wx"});console.log("Independent stock Zend price installs: "+sha256(out));
+	await writeFile(resolve(dest),out,{flag: "wx"});console.log("Independent stock Zend price installs: "+sha256(out));
 });

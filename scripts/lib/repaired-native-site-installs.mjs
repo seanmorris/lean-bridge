@@ -6,13 +6,25 @@ import {stockSdkReplaySpec} from "./successor-native-nested-upload.mjs";
 import {checkValueTrial} from "./successor-native-values.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const repairedSiteProducer="85ca11af896161e125fab8852c9fdadfb3c7a8e6";
-/** Select exactly one fixture's hosted job, never a grouped or branch-triggered build. */
+/**
+ * Select exactly one fixture's hosted job, never a grouped or branch-triggered build.
+ *
+ * @param suite - Selected application or signature suite.
+ * @param run - Hosted workflow run metadata.
+ * @param job - Hosted job metadata.
+ */
 export function repairedSiteOrigin(suite,run,job)
 {
 	assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
-	return {...stockSdkReplaySpec(suite).lane,verifier:repairedSiteProducer,artifactProduct:workshopPackageProduct,tag:"repaired-sites-"+suite,run,job};
+	return {...stockSdkReplaySpec(suite).lane,verifier: repairedSiteProducer,artifactProduct: workshopPackageProduct,tag: "repaired-sites-"+suite,run,job};
 }
-/** Check all four original releases in both primary builds and four independent package installations. */
+/**
+ * Check all four original releases in both primary builds and four independent package installations.
+ *
+ * @param r - Installation evidence for the selected release.
+ * @param suite - Selected application or signature suite.
+ * @param origin - Verified producer and upload identities.
+ */
 export async function repairedSitePositions(r,suite,origin)
 {
 	const spec=stockSdkReplaySpec(suite),old=await nativeSiteControl(suite),hash=v=>sha256(canonicalJson(v));

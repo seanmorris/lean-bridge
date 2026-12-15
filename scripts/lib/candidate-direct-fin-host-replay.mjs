@@ -13,17 +13,32 @@ import {assertTrialNames,readTrialJson} from "./candidate-trial-handoff.mjs";
 import {checkDirectFinDeclarations,directFinContract,directFinRoutes} from "./candidate-direct-fin.mjs";
 import {portableFinReview} from "./candidate-direct-fin-portable.mjs";
 const hash=v=>sha256(canonicalJson(v)),passes=["first","second"];
-/** The receipt reader validates paths and bytes; also reject extra siblings at every level of the handoff. */
+/**
+ * The receipt reader validates paths and bytes; also reject extra siblings at every level of the handoff.
+ *
+ * @param root - Root directory for this isolated replay.
+ * @param paths - Expected handoff entries.
+ */
 export async function checkFinHandoffTree(root,paths)
 {
 	const dirs=new Map();
-	for(const path of paths){
+	for(const path of paths)
+	{
 		const parts=path.split("/");assert.ok(parts.every(k=>/^[A-Za-z0-9@._+-]+$/u.test(k)&&k!=="."&&k!==".."));
-		for(let i=0;i<parts.length;++i){const dir=parts.slice(0,i).join("/");if(!dirs.has(dir))dirs.set(dir,new Set());dirs.get(dir).add(parts[i]);}
+		for(let i=0;i<parts.length;++i)
+		{const dir=parts.slice(0,i).join("/");if(!dirs.has(dir))dirs.set(dir,new Set());dirs.get(dir).add(parts[i]);}
 	}
 	for(const [dir,entries] of dirs)await assertTrialNames(join(root,dir),entries);
 }
-/** Package-specific hooks inspect every archive and validate the actual executions, never just a summary. */
+/**
+ * Package-specific hooks inspect every archive and validate the actual executions, never just a summary.
+ *
+ * @param root - Root directory for this isolated replay.
+ * @param route - Ordinary Lean source or reviewed binding route.
+ * @param origin - Verified producer and upload identities.
+ * @param blob - Original archive or retained upload data.
+ * @param lane - Target-specific installation and verification settings.
+ */
 export async function replayDirectFinHostRoute(root,route,origin,blob,lane)
 {
 	assert.ok(directFinRoutes.includes(route));const reviewed=route==="reviewed-ir",handoff=join(root,"handoff"),group=await readTrialJson(join(root,"group.json"));
@@ -50,7 +65,7 @@ export async function replayDirectFinHostRoute(root,route,origin,blob,lane)
 		for(const f of [name,side])assert.deepEqual(await readFile(join(dir,f)),await readFile(join(handoff,f)));
 		assert.deepEqual(await readFile(join(dir,"model.json")),modelBytes);
 		assert.deepEqual(await readTrialJson(join(dir,"lean-bridge.exports.json")),lane.config?.(route)??{schemaVersion: 1,modules: ["NativeFin"],targets: lane.settings});if(reviewed)assert.deepEqual(await readTrialJson(join(dir,"api.binding-ir.json")),review);
-		const t=await readTrialJson(join(dir,"trial.json"));if(lane.checkCapture)lane.checkCapture(t.capture,{route,pass,release,receipt,model,config:await readTrialJson(join(dir,"lean-bridge.exports.json"))});
+		const t=await readTrialJson(join(dir,"trial.json"));if(lane.checkCapture)lane.checkCapture(t.capture,{route,pass,release,receipt,model,config: await readTrialJson(join(dir,"lean-bridge.exports.json"))});
 		const row=await lane.trial(t,route,pass,release,facts,dir,replayContext);
 		assert.deepEqual(row,group.trials[i]);assert.equal(row.semantic,origin.builds[route][i]);originals.push(t);
 	}

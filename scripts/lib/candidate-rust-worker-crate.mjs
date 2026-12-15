@@ -21,10 +21,18 @@ export function rustWorkerCrate(bytes,receipt,name)
 	assert.ok(["workshop","peer"].includes(name));
 	const {facts,files,ir,ev}=openRustHostCrate(bytes,receipt,name,true);
 	assert.equal(ev.selection.staticTaskOwner,"rust");
-	return {...facts,api:rustWorkerApi(files.get("src/lib.rs"),ir),workers:sha256(files.get("lean-bridge/generated-workers.lean"))};
+	return {...facts,api: rustWorkerApi(files.get("src/lib.rs"),ir),workers: sha256(files.get("lean-bridge/generated-workers.lean"))};
 }
-/** Authenticate a host crate's registry dependency, inventory, native payloads and public IR. */
-export function openRustHostCrate(bytes,receipt,name,worker){
+/**
+ * Authenticate a host crate's registry dependency, inventory, native payloads and public IR.
+ *
+ * @param bytes - Original archive or receipt bytes.
+ * @param receipt - Authenticated package receipt.
+ * @param name - Expected package name.
+ * @param worker - Worker configuration supplied by the host.
+ */
+export function openRustHostCrate(bytes,receipt,name,worker)
+{
 	assert.equal(typeof worker,"boolean");assert.ok(["workshop","peer","inspector"].includes(name));assert.equal(receipt.packages.length,2);
 	const component=one(receipt.packages.filter(p=>p.role==="component")),provider=one(receipt.packages.filter(p=>p.role==="runtime"));
 	const runtime="lean-bridge-task-runtime",profile="native-rust-host-v1";
@@ -62,6 +70,16 @@ export function openRustHostCrate(bytes,receipt,name,worker){
 		const elf=files.get(path);assert.deepEqual([...elf.subarray(0,6)],[127,69,76,70,2,1]);
 		assert.equal(elf.readUInt16LE(16),3);assert.equal(elf.readUInt16LE(18),62);
 	}
-	return {files,ir,ev,facts:{component:a,runtime:r,componentIdentity:meta.componentIdentity,support:meta.supportId,binding:meta.bindingIrSha256,publicIr:meta.files["lean-bridge/binding-ir.json"].sha256,
-		compiler:ev.compilerSha256,source:ev.sourceTreeSha256,reviewed:ev.reviewedSourceSha256,libraries:Object.fromEntries(libs.map(p=>[p,meta.files[p].sha256]))}};
+	return {files,ir,ev
+		, facts: {
+			component: a
+			, runtime: r
+			, componentIdentity: meta.componentIdentity
+			, support: meta.supportId
+			, binding: meta.bindingIrSha256
+			, publicIr: meta.files["lean-bridge/binding-ir.json"].sha256
+			, compiler: ev.compilerSha256
+			, source: ev.sourceTreeSha256
+			, reviewed: ev.reviewedSourceSha256
+			, libraries: Object.fromEntries(libs.map(p=>[p,meta.files[p].sha256]))}};
 }

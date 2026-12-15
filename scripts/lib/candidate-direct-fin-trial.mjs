@@ -8,14 +8,22 @@ import {directFinCDispatch} from "./candidate-direct-fin-dispatch.mjs";
 import {directFinChecks,directFinCallers,directFinTrees} from "./candidate-direct-fin.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),digest=h=>assert.match(h,/^[a-f0-9]{64}$/u);
-/** Tie original and relocated executions to the exact archive, actual source, and public API. */
+/**
+ * Tie original and relocated executions to the exact archive, actual source, and public API.
+ *
+ * @param trial - Recorded application trial.
+ * @param route - Ordinary Lean source or reviewed binding route.
+ * @param pass - First or second isolated build.
+ * @param release - Producer record for the selected release.
+ * @param packages - Packages supplied to the installed application.
+ */
 export function directFinTrial(trial,route,pass,release,packages)
 {
 	assert.deepEqual([trial.route,trial.pass,trial.release],[route,pass,release]);assert.equal(release.sourceTree,directFinTrees[route]);
 	assert.deepEqual(Object.keys(trial.clients).sort(),Object.keys(directFinCallers));const normalized={};
 	for(const [h,caller] of Object.entries(directFinCallers))
 	{
-		const {original,relocation:t,dispatch:d}=trial.clients[h],pkg=packages[h],{libraries,...id}=pkg;
+		const {original,relocation: t,dispatch: d}=trial.clients[h],pkg=packages[h],{libraries,...id}=pkg;
 		assert.deepEqual(original,{checks: directFinChecks[h],compilerFreePath: true,offlineInstall: true,consumerSha256: caller});
 		assert.deepEqual([t.profile,t.source,t.binding,t.archive,t.runtime,t.header,t.fileSet,t.manifest],
 			[h,caller,release.binding,release.archives[h].sha256,id.runtime,id.header,id.fileSet,id.manifest]);

@@ -6,7 +6,13 @@ import {directPortable,portableFinBoundCallers,portableFinOutput,portableFinTree
 
 const hash=v=>sha256(canonicalJson(v)),digest=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 export const portableFinApiHashes={python: "09afbfc9343f0ae2fef88f179ce15dba389db8aa47992db3f0e9e5ccf671ca90",ruby: "5f36b5341afe367b87cdd19aa5fdf38a1d6c36edb85b8b8a1f041d744eca26a1",rust: "884b755fab48ab4eaa9ebdb77478e929fe7e7d08ad175c84af347c542e65fc51"};
-/** Match all seven published declarations to their argument and result bounds, including result-only wrap. */
+/**
+ * Match all seven published declarations to their argument and result bounds, including result-only wrap.
+ *
+ * @param profile - Selected host and toolchain profile.
+ * @param text - Public interface text from the installed package.
+ * @param contract - Expected public operation and value types.
+ */
 export function checkPortableFinApi(profile,text,contract=directFinContract)
 {
 	const found={};
@@ -23,8 +29,17 @@ export function checkPortableFinApi(profile,text,contract=directFinContract)
 	return hash(found);
 }
 
-/** Recompute the hosted semantic digest only after checking both installations of every shipped package. */
-export function portableDirectFinTrial(trial,route,pass,release,packages,lane={hosts:directPortable,trees:portableFinTrees,api:portableFinApiHashes,bounds:portableFinBoundCallers,output:portableFinOutput,success:h=>h+"-fin-ok"})
+/**
+ * Recompute the hosted semantic digest only after checking both installations of every shipped package.
+ *
+ * @param trial - Recorded application trial.
+ * @param route - Ordinary Lean source or reviewed binding route.
+ * @param pass - First or second isolated build.
+ * @param release - Producer record for the selected release.
+ * @param packages - Packages supplied to the installed application.
+ * @param lane - Target-specific installation and verification settings.
+ */
+export function portableDirectFinTrial(trial,route,pass,release,packages,lane={hosts: directPortable,trees: portableFinTrees,api: portableFinApiHashes,bounds: portableFinBoundCallers,output: portableFinOutput,success: h=>h+"-fin-ok"})
 {
 	assert.deepEqual([trial.route,trial.pass,trial.release],[route,pass,release]);assert.equal(release.sourceTree,lane.trees[route]);
 	const hosts=Object.keys(lane.hosts).sort();assert.deepEqual(Object.keys(trial.clients).sort(),hosts);const observations={};

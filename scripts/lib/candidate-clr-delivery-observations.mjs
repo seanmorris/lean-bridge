@@ -1,4 +1,4 @@
-/** Bind application launches and their deployed binary closure to each original NuGet build. */
+/** @file Bind application launches and their deployed binary closure to each original NuGet build. */
 import assert from "node:assert/strict";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
@@ -7,12 +7,33 @@ import {clrDonor,clrProject,deliverySourcePins,clrDeliveryOutput} from "./candid
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {repairedClrWorkerReceipt} from "./repaired-clr-worker-builds.mjs";
 export const repairedClrDeliveryVerifier="07a999c6cb2e94f3b7fc0a108d966e1a9a136797";
-export const clrDeliveryLane={run:48285054632,job:148237378570,verifier:"cc383a0d6f0aae486ae29beb926c20b511126be9",title:"Installed C# worker delivery",tag:"clr-worker-delivery",only:"clr-worker-delivery",workflow:"candidate-clr-worker-delivery.yml",requireSuccess:true,maxMiB:2,
-	setup:["Check out the verifier and donor receipt","Check out the frozen C# applications","Verify the SDK, frozen callers and donor identities"],execution:"Restore original NuGet archives and run the relocated C# applications",uploadStep:"Retain standalone CLR delivery observations"};
+export const clrDeliveryLane={
+	run: 48285054632
+	, job: 148237378570
+	, verifier: "cc383a0d6f0aae486ae29beb926c20b511126be9"
+	, title: "Installed C# worker delivery"
+	, tag: "clr-worker-delivery"
+	, only: "clr-worker-delivery"
+	, workflow: "candidate-clr-worker-delivery.yml"
+	, requireSuccess: true
+	, maxMiB: 2
+	, setup: ["Check out the verifier and donor receipt","Check out the frozen C# applications","Verify the SDK, frozen callers and donor identities"]
+	, execution: "Restore original NuGet archives and run the relocated C# applications"
+	, uploadStep: "Retain standalone CLR delivery observations"};
 const hex=s=>assert.match(s,/^[a-f0-9]{64}$/u),hash=v=>sha256(canonicalJson(v)),routes=["ordinary","reviewed"],passes=["first","second"];
-export function checkClrDeliveryReport(v,donor,closure,packageHashes){
+/**
+ * Verify the restored worker files and public calls against the original NuGet deployment.
+ *
+ * @param v - Independent application delivery report.
+ * @param donor - Original worker build records.
+ * @param closure - Expected files present after deployment.
+ * @param packageHashes - Required archive hashes by author route.
+ */
+export function checkClrDeliveryReport(v,donor,closure,packageHashes)
+{
 	const repair=packageHashes!==undefined;
-	if(repair){
+	if(repair)
+	{
 		assert.equal(hash(donor),repairedClrWorkerReceipt);
 		assert.deepEqual(Object.keys(packageHashes).sort(),["ordinary","peer","reviewed"]);
 		for(const h of Object.values(packageHashes))assert.match(h,/^[A-Za-z0-9+/]{86}==$/u);
@@ -24,17 +45,22 @@ export function checkClrDeliveryReport(v,donor,closure,packageHashes){
 	assert.deepEqual(Object.keys(v.site.ordinary.sites).sort(),["Workers.echo","Workers.outcome","Workers.recover","Workers.reject","Workers.relay","Workers.scalar","Workshop.mapped","Workshop.read","Workshop.update"]);
 	assert.equal(v.tools.version,"8.0.424");hex(v.tools.binary);assert.deepEqual(Object.keys(v.tools.versions).sort(),["host/fxr","shared/Microsoft.NETCore.App"]);Object.values(v.tools.versions).forEach(n=>assert.match(n,/^8\.0\.\d+$/u));
 	const lines=[];assert.deepEqual(Object.keys(v.records).sort(),passes);assert.deepEqual(Object.keys(closure).sort(),["ordinary","peer","reviewed"]);
-	for(const pass of passes){
+	for(const pass of passes)
+	{
 		assert.deepEqual(Object.keys(v.records[pass]).sort(),routes);
-		for(const r of routes){
+		for(const r of routes)
+		{
 			const t=v.records[pass][r],selected=[r,"peer"],expected={};
 			assert.deepEqual(t.restored,Object.fromEntries(selected.map(k=>[k,donor.passes[pass].packs[k].archive.sha256])));
-			if(repair){
-				const records={};for(const route of selected){const n=route==="peer"?"Acme.Peer":"Acme.Workshop";
-					records[n]={requested:"[1.0.0, 1.0.0]",resolved:n+"/1.0.0",sha512:packageHashes[route],feed:"prepared-only"};}
+			if(repair)
+			{
+				const records={};for(const route of selected)
+				{const n=route==="peer"?"Acme.Peer":"Acme.Workshop";
+					records[n]={requested: "[1.0.0, 1.0.0]",resolved: n+"/1.0.0",sha512: packageHashes[route],feed: "prepared-only"};}
 				assert.deepEqual(t.resolution,records);
 			}
-			for(const k of selected)for(const [file,digest] of Object.entries(closure[k])){
+			for(const k of selected)for(const [file,digest] of Object.entries(closure[k]))
+			{
 				hex(digest);if(Object.hasOwn(expected,file))assert.equal(expected[file],digest,file);expected[file]=digest;
 			}
 			assert.deepEqual(t.expectedFiles,expected);for(const [k,h] of Object.entries(expected))assert.equal(t.files[k],h,k);

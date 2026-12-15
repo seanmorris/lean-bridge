@@ -44,7 +44,13 @@ export async function readOwnedNugetSurfaces(archives)
 	assert.equal(archives.length,4);
 	return checkOwnedNugetSurfaces(await readPackageMetadata(project,"RecordSurface",archives));
 }
-/** Run an offline verifier-owned metadata reader; do not load packaged code into the CLR. */
+/**
+ * Run an offline verifier-owned metadata reader; do not load packaged code into the CLR.
+ *
+ * @param reader - Archive reader for the selected entry.
+ * @param entry - Package entry to inspect.
+ * @param archives - Release archives indexed by name.
+ */
 export async function readPackageMetadata(reader,entry,archives)
 {
 	const root=await mkdtemp(join(tmpdir(),"managed-assembly-reader-"));

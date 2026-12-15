@@ -15,17 +15,32 @@ import {checkDirectFinDeclarations,directFinCallers,directFinContract,directFinR
 
 export const directFinVerifier="66a7e113174987a08114c8aebc69e14ff3d8730c";
 export const directFinSpec={
-	groups: directFinRoutes,verifier: directFinVerifier,workflow: "candidate-direct-fin.yml",tag: "ci/vo1224-direct-fin/"
+	groups: directFinRoutes
+	, verifier: directFinVerifier
+	, workflow: "candidate-direct-fin.yml"
+	, tag: "ci/vo1224-direct-fin/"
 	, title: "Install both independent fixed-bound Fin builds and relocate their public callers"
-	, start: "clean build and installed Fin callers",finish: "Verified both direct Fin releases: "
-	, steps: ["Check out the verifier","Check out the immutable candidate","Check the exact inputs and install pinned Lean",
-		"Run each original archive installation and its relocated callers","Preserve both original receipts and content-addressed native archives"]
+	, start: "clean build and installed Fin callers"
+	, finish: "Verified both direct Fin releases: "
+	, steps: [
+		"Check out the verifier"
+		, "Check out the immutable candidate"
+		, "Check the exact inputs and install pinned Lean"
+
+		, "Run each original archive installation and its relocated callers"
+		, "Preserve both original receipts and content-addressed native archives"]
 	, uploads: {native: ["c-family-direct-fin-"+corpusCandidate+"-",256]}
 };
 const hash=v=>sha256(canonicalJson(v)),hosts=Object.keys(directFinCallers),passes=["first","second"];
 const review=nativeFinReviewedIr(),pkgCfg={name: "native-fin",version: "1.0.0"},cfg={schemaVersion: 1,modules: ["NativeFin"],targets: {c: pkgCfg,cpp: pkgCfg}};
 
-/** Reconstruct the package/observer agreement independently of the workflow's success conclusion. */
+/**
+ * Reconstruct the package/observer agreement independently of the workflow's success conclusion.
+ *
+ * @param root - Root directory for this isolated replay.
+ * @param origin - Verified producer and upload identities.
+ * @param blob - Original archive or retained upload data.
+ */
 export async function replayDirectFinArchive(root,origin,blob)
 {
 	await assertTrialNames(root,[...directFinRoutes,"archives","comparison.json"]);

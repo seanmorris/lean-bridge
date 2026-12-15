@@ -25,7 +25,16 @@ const blob=path=>execFileSync("git",["show",product+":"+path],{cwd}),environment
 const original=JSON.parse(await readFile(new URL("../docs/evidence/candidate-226b7fe8/direct-proof-php.json",import.meta.url)));
 assert.equal(hash(original),"3c38e524eee50ec3fcf76443df6adbfac4e5083fc648f781d80eeabefce963cd");
 const output=await realpath(dirname(out));assert.equal(output,dirname(out));let provenance;
-/** Bind the new independent installations to their retained compiler records. */
+/**
+ * Bind the new independent installations to their retained compiler records.
+ *
+ * @param route - Ordinary Lean source or reviewed binding route.
+ * @param root - Root directory for this isolated replay.
+ * @param data - Producer outputs for the selected route.
+ * @param components - Published component packages by profile.
+ * @param phpVersion - PHP interpreter version for this trial.
+ * @param inventory - Expected installed package members.
+ */
 async function install(route,root,data,components,phpVersion,inventory)
 {
 	const handoffs={native: join(root,"handoff-native"),zend: join(root,"handoff-zend")};
@@ -51,25 +60,25 @@ if(!repair)
 {const path=join(target,a.path);await mkdir(dirname(path),{recursive: true});await copyFile(join(handoff,prefix+a.path),path);}
 				await writePackageSetReceipt({root: target,component: v.report.receipt.component,source: v.report.receipt.source,profiles: v.report.receipt.profiles.filter(p=>p.id===id),packages});
 				await readVerifiedPackageSetReceipt({receiptPath: join(target,"package-set-receipt.json")});parts[name]={model: await read(join(v.records,"build-0",name==="native"?"native":"php-wasm","model.json"))};
-			}
+}
 			const components=await checkDirectProofErasurePhpComponentRecords(p=>readFile(join(v.records,p)),"build-0/");
 			await install(route,v.records,{...parts,original: {report: sha256(v.raw),receipt: sha256(v.meta),build: v.report.builds[0],derivedSubreceipts: true}},components,"8.3.6");
-		}
+}
 	});
 }else
 {
-	const spec={groups:phpProofRoutes
+	const spec={groups: phpProofRoutes
 		, verifier
-		, workflow:"repaired-php-proofs.yml"
-		, tag:"ci/vo1224-repaired-php-proofs/"
-		, title:"Reproduce both PHP proof releases from ordinary and reviewed sources",
-		start:"clean mixed PHP proof build"
-		, finish:"Verified mixed PHP proof builds: ",
-		steps: ["Check out verifier","Check out the immutable candidate","Check immutable proof inputs and prepare the native tools","Install the locked PHP-Wasm SDK","Restore the authenticated shared runtime if its upload is available","Reproduce all four mixed PHP proof builds with compiler capture",...phpProofRoutes.map(r=>"Retain "+r+" PHP proof packages and both compiler captures")]
+		, workflow: "repaired-php-proofs.yml"
+		, tag: "ci/vo1224-repaired-php-proofs/"
+		, title: "Reproduce both PHP proof releases from ordinary and reviewed sources"
+		, start: "clean mixed PHP proof build"
+		, finish: "Verified mixed PHP proof builds: "
+		, steps: ["Check out verifier","Check out the immutable candidate","Check immutable proof inputs and prepare the native tools","Install the locked PHP-Wasm SDK","Restore the authenticated shared runtime if its upload is available","Reproduce all four mixed PHP proof builds with compiler capture",...phpProofRoutes.map(r=>"Retain "+r+" PHP proof packages and both compiler captures")]
 		, uploads: Object.fromEntries(phpProofRoutes.map(r=>[r,["php-proof-builds-"+r+"-"+product+"-",192]]))};
 	const origin=fetchCandidateTrialOrigin(spec,{run: Number(args[0]),job: Number(args[1])});provenance={kind: "authenticated-repaired-producer",hosted: origin.hosted,log: origin.log,comparison: origin.comparison,uploads: {}};
 	for(const route of phpProofRoutes)
-{
+	{
 		const a=origin.uploads[route];provenance.uploads[route]={id: a.id,bytes: a.size_in_bytes,digest: a.digest};
 		await withBoundedCandidateArchive(a,null,192,async root=>{
 			const group=await read(join(root,"group.json"));assert.deepEqual([group.product,group.verifier,group.route,hash(group.sources)],[product,verifier,route,phpProofPins.sources]);
@@ -81,7 +90,7 @@ if(!repair)
 				const components=await checkDirectProofErasurePhpComponentRecords(p=>readFile(join(dir,p)),"build-0/");assert.deepEqual(components,data.components);
 				assert.deepEqual(await read(join(dir,"build-0/native/model.json")),data.native.model);assert.deepEqual(await read(join(dir,"build-0/php-wasm/model.json")),data.zend.model);
 				trials.push({capture: hash(capture),semantic: hash(data)});stable.push({capture,data});
-			}
+}
 			assert.deepEqual(stable[0].data,stable[1].data);assert.deepEqual(group.trials,trials);assert.deepEqual(trials.map(t=>t.semantic),origin.builds[route]);
 			for(const name of ["native","zend"])
 {const v=await readVerifiedPackageSetReceipt({receiptPath: join(root,"handoff-"+name,"package-set-receipt.json")});assert.deepEqual(v.receipt,stable[0].data[name].receipt);}

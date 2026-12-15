@@ -14,6 +14,11 @@ assert.ok(one && two && !extra.length);
 const first=await realpath(one),second=await realpath(two);
 assert.notEqual(first,second,"need independently located builds");
 
+/**
+ * Open the envelope handoff for one of the two PHP-Wasm builds.
+ *
+ * @param root - Root directory for this isolated replay.
+ */
 async function load(root)
 {
 	const fact=JSON.parse(await readFile(join(root,"build.json")));
@@ -22,7 +27,7 @@ async function load(root)
 	assert.equal(fact.review,fact.route==="reviewed-ir"?envelopePins.review:null);
 	assert.deepEqual(fact.sites,envelopeSite);
 	const release=join(root,"release"),archives={};
-	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(release,"package-set-receipt.json")});
+	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(release,"package-set-receipt.json")});
 	assert.deepEqual([result.receiptSha256,receipt.source.treeSha256],[fact.receipt,fact.tree]);
 	for(const pkg of receipt.packages)
 	{
@@ -39,11 +44,11 @@ const differences=[];
 for(const k of ["api","component","runtime"])
 {
 	if(a.archives[k].equals(b.archives[k]))continue;
-	const unpack=k==="api"?readClosedPackageZip:bytes=>readClosedPackageTarGz(bytes,{root:"package"});
+	const unpack=k==="api"?readClosedPackageZip:bytes=>readClosedPackageTarGz(bytes,{root: "package"});
 	const x=unpack(a.archives[k]),y=unpack(b.archives[k]);
 	const members=[...new Set([...x.keys(),...y.keys()])].sort().filter(n=>!x.has(n)||!y.has(n)||!x.get(n).equals(y.get(n)));
-	differences.push({role:k,first:a.fact.archives[k],second:b.fact.archives[k],members});
+	differences.push({role: k,first: a.fact.archives[k],second: b.fact.archives[k],members});
 }
-console.log(JSON.stringify({route:a.fact.route,tree:a.fact.tree,archives:a.fact.archives,differences},null,2));
+console.log(JSON.stringify({route: a.fact.route,tree: a.fact.tree,archives: a.fact.archives,differences},null,2));
 assert.deepEqual(differences,[],"Relocation changed the original package bytes");
 assert.equal(a.fact.receipt,b.fact.receipt,"Relocation changed the original receipt");

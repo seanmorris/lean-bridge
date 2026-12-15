@@ -42,20 +42,21 @@ export async function reinstallComposer(row,archive,clients,original,application
 	{
 		const recipes={
 			fin: ["lean-bridge/reviewedcallbacks","callback-fin-remaining-ok:19"]
-			, "envelope-original":["lean-bridge/recursive",original.stdout?.trimEnd()]
-			, "envelope-boundary":["lean-bridge/recursive","envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0"]
+			, "envelope-original": ["lean-bridge/recursive",original.stdout?.trimEnd()]
+			, "envelope-boundary": ["lean-bridge/recursive","envelope/empty=0\nenvelope/nested=12\nenvelope/cycle=rejected\nenvelope/recovered=0"]
 			, subtype: ["lean-bridge/callbacksubtypes","callback-subtype-remaining-ok:14"]
-			, "direct-subtype-original":["example/structuralsubtypes",JSON.stringify({checks:4119,rejections:1042,snapshotControls:6})]
-			, "direct-fin-original":["lean-bridge-fixtures/native-fin","php-fin-ok:2028"]
-			, "direct-fin-boundary":["lean-bridge-fixtures/native-fin","direct-fin: 7 0 1180591620717411303423 slot:14"]
-			, "proof-original":["example/directprooferasure","direct-proof-php:1005"]
-			, "proof-boundary":["example/directprooferasure","proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42"]
-			, "option-fin-valid":["lean-bridge/finreplies","option-fin-valid:8"]
-			, "option-fin-bounds":["lean-bridge/finreplies","option-fin-bounds:6-refused:6-recovered:continuation-suppressed"]
-			, "direct-subtype-boundary":["example/structuralsubtypes",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1"]
+			, "direct-subtype-original": ["example/structuralsubtypes",JSON.stringify({checks: 4119,rejections: 1042,snapshotControls: 6})]
+			, "direct-fin-original": ["lean-bridge-fixtures/native-fin","php-fin-ok:2028"]
+			, "direct-fin-boundary": ["lean-bridge-fixtures/native-fin","direct-fin: 7 0 1180591620717411303423 slot:14"]
+			, "proof-original": ["example/directprooferasure","direct-proof-php:1005"]
+			, "proof-boundary": ["example/directprooferasure","proof-boundary:0,2147483647,4294967295;proofs:2;range:2;recovered:42"]
+			, "option-fin-valid": ["lean-bridge/finreplies","option-fin-valid:8"]
+			, "option-fin-bounds": ["lean-bridge/finreplies","option-fin-bounds:6-refused:6-recovered:continuation-suppressed"]
+			, "direct-subtype-boundary": ["example/structuralsubtypes",String((1n<<130n)+7n)+"\ncheckedPositive rejected zero\n1"]
 			, "owned-full": ["leanbridge/owned-checked-records","owned-checked-record-php-native:180"]
 			, "owned-result-only": ["leanbridge/owned-checked-records-result-only","owned-checked-record-result-only-php-native:4"]};
-		for(const [suite,s] of Object.entries(composerSignatures))for(const caller of ["original","boundary"]){
+		for(const [suite,s] of Object.entries(composerSignatures))for(const caller of ["original","boundary"])
+		{
 			assert.ok(s[caller].endsWith("\n"));recipes["signature-"+suite+"-"+caller]=["example/"+s.package,s[caller].slice(0,-1)];
 		}
 		if(application!==null)
@@ -84,8 +85,15 @@ export async function reinstallComposer(row,archive,clients,original,application
 	finally
 	{await rm(dir,{recursive: true});}
 }
-/** Stage only the named archives and downstream client files, never the producer checkout. */
-export async function runStockComposer(dir,files,image){
+/**
+ * Stage only the named archives and downstream client files, never the producer checkout.
+ *
+ * @param dir - Working directory for the selected host.
+ * @param files - Files supplied to the downstream application.
+ * @param image - Pinned container image for the client.
+ */
+export async function runStockComposer(dir,files,image)
+{
 	await copyFile(new URL("../reinstall-composer.php",import.meta.url),join(dir,"worker.php"));let raw;
 	const env={cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 4<<20};
 	if(image)

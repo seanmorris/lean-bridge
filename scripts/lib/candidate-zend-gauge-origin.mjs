@@ -20,7 +20,15 @@ export const gaugeLane={
 	, maxMiB: 32
 };
 
-/** Check the workflow, first-attempt job, log and original archive listing together. */
+/**
+ * Check the workflow, first-attempt job, log and original archive listing together.
+ *
+ * @param run - Command runner for this application.
+ * @param job - Hosted job metadata.
+ * @param list - Uploads listed for the workflow run.
+ * @param artifact - Published package or hosted upload under review.
+ * @param events - Ordered events from the hosted job.
+ */
 export function gaugeUpload(run,job,list,artifact,events)
 {
 	const lane=gaugeLane;
