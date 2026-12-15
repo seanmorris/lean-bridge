@@ -9,6 +9,35 @@ import { sha256 as uncachedSha256 } from "../../src/capsule/node.mjs";
 import { createSourceHistoryDigest, sha256 } from "./source-history-digest.mjs";
 import { createHistorySourceCache } from "./source-history-test-source.mjs";
 import { checkGraphSources, graphReceipt } from "./graph-receipt-pass.mjs";
+import { revisionBatchBytes } from "./source-at-fin-history-milestone.mjs";
+
+test("Git history reads fragmented blobs exactly and preserves the next response", async () => {
+	const payload = Buffer.from("🙂\0\n".repeat(1000));
+	/** Check that each fragment is consumed before requesting the next. */
+	async function* fragments()
+	{
+		for(let i = 1; i < payload.length; i += 13)
+		{
+			assert.equal(batch.buffer.length, 0);
+			yield payload.subarray(i, i + 13);
+		}
+		yield Buffer.from("\n\nend\nnext header\n");
+	}
+	const batch = { buffer: payload.subarray(0, 1), output: fragments(), error: "" };
+	assert.deepEqual(await revisionBatchBytes(batch, payload.length), payload);
+	assert.deepEqual(await revisionBatchBytes(batch, 0), Buffer.alloc(0));
+	assert.equal((await revisionBatchBytes(batch, 3)).toString(), "end");
+	assert.equal(batch.buffer.toString(), "next header\n");
+});
+
+test("Git history rejects short blobs and missing or corrupt separators", async () => {
+	const cases = [["ab", /ended before/u], ["abc", /ended before/u], ["abcX", /response delimiter/u]];
+	for(const [bytes, error] of cases)
+	{
+		const batch = { buffer: Buffer.from(bytes), output: [][Symbol.iterator](), error: "" };
+		await assert.rejects(revisionBatchBytes(batch, 3), error);
+	}
+});
 
 test("graph source tables share only successful receipts and check every individual baseline", async () => {
 	let attempts = 0;

@@ -298,6 +298,32 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "08e570fca1e69d40de73c1bab9d34433825f1f1c",
+      "currentSha256": "3efacc570f9dd36b1bd512c082d25ae6c07e6802eef9721b3e1811a4c11773ca",
+      "edits": [
+        {
+          "start": 2501,
+          "current": "/**\n * Read an exact Git blob without repeatedly copying its accumulated prefix.\n *\n * @param batch - Buffered cat-file output, positioned after the header.\n * @param length - Blob byte count from the validated header.\n */\nexport const revisionBatchBytes = async (batch, length) => {\n\tconst value = Buffer.alloc(length);\n\tlet offset = 0;\n\twhile(offset < length)\n\t{\n\t\tif(!batch.buffer.length) await appendRevisionBatchOutput(batch);\n\t\tconst copied = batch.buffer.copy(value, offset);\n\t\toffset += copied;\n\t\tbatch.buffer = batch.buffer.subarray(copied);\n\t}\n\twhile(!batch.buffer.length) await appendRevisionBatchOutput(batch);\n\tassert.equal(batch.buffer[0], 10, \"git cat-file response delimiter\");\n\tbatch.buffer = batch.buffer.subarray(1);\n",
+          "previous": "const revisionBatchBytes = async (batch, length) => {\n\twhile(batch.buffer.length < length + 1)\n\t\tawait appendRevisionBatchOutput(batch);\n\tconst value = batch.buffer.subarray(0, length);\n\tassert.equal(batch.buffer[length], 10, \"git cat-file response delimiter\");\n\tbatch.buffer = batch.buffer.subarray(length + 1);\n"
+        }
+      ],
+      "path": "tests/helpers/source-at-fin-history-milestone.mjs",
+      "previousSha256": "d35a7322b6a19fceb9fbc32ccbd226fc1ac9b1825d798b32b67a02529c1b23f2"
+    },
+    {
+      "baseline": "08e570fca1e69d40de73c1bab9d34433825f1f1c",
+      "currentSha256": "fac72891fc55e41b8869c293977e46a771fafcdee127e8eae511d7bf64f6d605",
+      "edits": [
+        {
+          "start": 479,
+          "current": "import { revisionBatchBytes } from \"./source-at-fin-history-milestone.mjs\";\n\ntest(\"Git history reads fragmented blobs exactly and preserves the next response\", async () => {\n\tconst payload = Buffer.from(\"🙂\\0\\n\".repeat(1000));\n\t/** Check that each fragment is consumed before requesting the next. */\n\tasync function* fragments()\n\t{\n\t\tfor(let i = 1; i < payload.length; i += 13)\n\t\t{\n\t\t\tassert.equal(batch.buffer.length, 0);\n\t\t\tyield payload.subarray(i, i + 13);\n\t\t}\n\t\tyield Buffer.from(\"\\n\\nend\\nnext header\\n\");\n\t}\n\tconst batch = { buffer: payload.subarray(0, 1), output: fragments(), error: \"\" };\n\tassert.deepEqual(await revisionBatchBytes(batch, payload.length), payload);\n\tassert.deepEqual(await revisionBatchBytes(batch, 0), Buffer.alloc(0));\n\tassert.equal((await revisionBatchBytes(batch, 3)).toString(), \"end\");\n\tassert.equal(batch.buffer.toString(), \"next header\\n\");\n});\n\ntest(\"Git history rejects short blobs and missing or corrupt separators\", async () => {\n\tconst cases = [[\"ab\", /ended before/u], [\"abc\", /ended before/u], [\"abcX\", /response delimiter/u]];\n\tfor(const [bytes, error] of cases)\n\t{\n\t\tconst batch = { buffer: Buffer.from(bytes), output: [][Symbol.iterator](), error: \"\" };\n\t\tawait assert.rejects(revisionBatchBytes(batch, 3), error);\n\t}\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/source-history-digest-tests.mjs",
+      "previousSha256": "0a2908e39c03354971e6368f0c58ede795cec9f598139adc3a0ea086ac49922b"
+    },
+    {
       "baseline": "3963e2acb52186a29f8ce46755bd02cd6bf36db9",
       "currentSha256": "dbc25ffd8bc0696c85657fdc4f88ded79b489e58ceec11d9d6484ee087e7baa5",
       "edits": [
