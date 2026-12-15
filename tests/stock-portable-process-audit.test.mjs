@@ -28,6 +28,16 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
+test("the offline Tariff audit preserves all 16 independent installs and both hosted builds",async()=>{
+	const raw=await read("portable-perl-tariff-process-audit");
+	assert.equal(sha256(raw),"0d4e53544b5fefbf674b9979dfab91f8adc3939b4f51efdc2fde8acb7ac39886");
+	const audit=JSON.parse(raw);
+	assert.deepEqual(await portableProcessAudit("perl-tariff",audit),audit);
+	assert.equal(audit.positions.length,24);
+	audit.reports["perl-tariff"].files.pop();
+	await assert.rejects(portableProcessAudit("perl-tariff",audit));
+});
+
 test("Tariff directory hashes cannot replace caller, relocation or XS evidence",async()=>{
 	const suite="perl-tariff",report=JSON.parse(await read(suite));
 	const [first]=Object.values(report.independent);

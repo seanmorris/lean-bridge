@@ -1,0 +1,53 @@
+{
+  "positions": [
+    "perl/callback/ordinary-source/callback-parameter",
+    "perl/callback/ordinary-source/callback-result",
+    "perl/callback/ordinary-source/field",
+    "perl/callback/ordinary-source/result",
+    "perl/callback/reviewed-ir/callback-parameter",
+    "perl/callback/reviewed-ir/callback-result",
+    "perl/callback/reviewed-ir/field",
+    "perl/callback/reviewed-ir/result",
+    "perl/closure/ordinary-source/callback-parameter",
+    "perl/closure/ordinary-source/callback-result",
+    "perl/closure/ordinary-source/field",
+    "perl/closure/ordinary-source/parameter",
+    "perl/closure/reviewed-ir/callback-parameter",
+    "perl/closure/reviewed-ir/callback-result",
+    "perl/closure/reviewed-ir/field",
+    "perl/closure/reviewed-ir/parameter",
+    "perl/resource/ordinary-source/callback-parameter",
+    "perl/resource/ordinary-source/callback-result",
+    "perl/resource/ordinary-source/parameter",
+    "perl/resource/ordinary-source/result",
+    "perl/resource/reviewed-ir/callback-parameter",
+    "perl/resource/reviewed-ir/callback-result",
+    "perl/resource/reviewed-ir/parameter",
+    "perl/resource/reviewed-ir/result"
+  ],
+  "reports": {
+    "perl-tariff": {
+      "baseline": "e6ddd600d6a44ad8c11b2b1f4daf7aef969a5066ef4bde6eefdcfc0264df9478",
+      "files": [
+        "c97043721e0424495266f5ce909a9c8a3ef16036c84e822e107bc02f6a1c3e5b",
+        "6da2bd1ea32bd4788ae721487787b0580825c6eb6403dff65ff7445ce935e075",
+        "615aa5e53f27dc8c202772788dfab32e4f299d5100a3deec49e33c4983a7db64",
+        "0781824c9cb077cc4f48985bbfee20750e95242b3da46458af418f375aa0ff63",
+        "bfae6f6c36fc9315c23a1eb9b4e0d5dd4fb512572f9eade4177e08fb30672978",
+        "2614bd473c693ec3831e2367e4e7a254596f8df3a24dd0bcb94f5eb883bb42e3",
+        "a098d85e4e93a0d446bcf11865db1fd375af2c56cac9b327d0ec49116c36a963",
+        "262655dbb23de663aef9aea7919d1553936d58410e70d8a960e4db45c1a3768e",
+        "6faa0486ce1bc5faef68dd56ac99c0d9051941e254b5f1de2a04c78c508a1b98",
+        "9a4b10726f2f3fbe1de7faa7f6176a304727d440b37f8e8ed1fac266e2b8b4aa",
+        "46f90a06a098914ef667529fb513ad1481d70d71b0d37ed17639afdff80221c4",
+        "c223feb8986a65ffec24c60f60412a7d75beb086f369ca81dd18f235a6fee53f",
+        "64f5b474839036edd39efd49313db76732285f2d896a35b8ddff32374a9cf630",
+        "5b5f7eaf216ef1e04ad2640c8cebd511c74b23fe1c8e9a9c00f810aa74b7d29e",
+        "696d404a8204dd272cc2813c1b69a2592b3239ae9b12da40e75153b2e7b717f3",
+        "999aef1fafdfd3f9b88431280ffa0327d698e4bba837ea79bb44ba5520b47553"
+      ],
+      "observed": "124dd0e3e324d24eb187a0bb4161caf5397cf6fa5e21f763552b1d5dc1085ce2"
+    }
+  },
+  "suite": "perl-tariff"
+}

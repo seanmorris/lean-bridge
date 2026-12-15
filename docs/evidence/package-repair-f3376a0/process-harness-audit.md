@@ -421,6 +421,12 @@ node scripts/run-candidate-jvm-worker-delivery.mjs --repair "$repaired" "$scratc
 node scripts/collect-stock-managed-process-audit.mjs jvm-workers "$scratch" "$scratch/audit.json"
 ```
 
+## Perl Tariff callbacks and resources
+
+The [guarded Tariff replay](portable-perl-tariff-process-audit.json) rechecks 24 positions using 16 independent installs: both authors, four Perl ABIs and two XS modes. All application observations, relocations, runtime and component install receipts and XS traces agree with the [original comparison](perl-tariff.json). Only the installation directory hashes differ. The verifier checks both hosted builds against each independent install.
+
+The compiler environment matters. A separate compatibility-host run matched the prebuilt mode but produced different local XS build traces. It was not used. Reproduce the accepted run with the [Tariff commands](README.md#installing-the-cpan-packages) and `LEAN_BRIDGE_TARIFF_REPLAY_IMAGE=sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6`. Collect the full report with `node scripts/collect-stock-portable-process-audit.mjs perl-tariff "$scratch" "$scratch/audit.json"`.
+
 ## Installed Perl packets
 
 The [guarded packet audit](perl-packet-process-audit.json) covers 96 installations: compounds, aliases and variants on both releases, both author routes, four Perl ABIs and two XS delivery modes. Each application ran before and after relocation. The collector reconstructed all twelve full reports from the original releases and the new installation-directory digests, including the trial hashes. The public calls, boundaries, XS identities and relocation results matched. This rechecks existing cases, without adding inventory credit.
