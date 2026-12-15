@@ -3,8 +3,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {originalManagedControl} from "../scripts/lib/managed-signature-controls.mjs";
+import {managedSignatureFacts,relocatedBuildFacts} from "../scripts/lib/relocated-build-facts.mjs";
 import {checkManagedSignatureApplication,readManagedSignatureControl,managedSignatureControlReceipts,installedManagedSignatures,managedSignatureInstallPins,managedSignaturePositions} from "../scripts/lib/repaired-managed-signature-inventory.mjs";
 const bytes=s=>readFile(new URL("../docs/evidence/package-repair-f3376a0/managed-"+s+"-install-controls.json",import.meta.url));
+test("relocation leaves every package fact comparable, including newly recorded fields",()=>{
+	const first={author: "a".repeat(64),output: "b".repeat(64),pass: "first",archive: "one",extra: {runtime: "v1"}};
+	const second={...first,author: "c".repeat(64),output: "d".repeat(64),pass: "second"};
+	assert.deepEqual(managedSignatureFacts(first),managedSignatureFacts(second));
+	assert.notDeepEqual(relocatedBuildFacts(first),relocatedBuildFacts(second));
+	assert.deepEqual(relocatedBuildFacts(first),{pass: "first",archive: "one",extra: {runtime: "v1"}});
+	assert.notDeepEqual(managedSignatureFacts(first),managedSignatureFacts({...second,extra: {runtime: "v2"}}));
+	for(const change of [{author: undefined},{output: "bad"},{output: first.author},{pass: "third"}])
+		assert.throws(()=>managedSignatureFacts({...first,...change}),{code: "ERR_ASSERTION"});
+});
 for(const suite of Object.keys(managedSignatureControlReceipts))test(suite+" controls authenticate original packages, stock resolutions and both installed callers",async()=>{
 	const h=await originalManagedControl(suite),b=await bytes(suite);
 	for(const g of ["dotnet","jvm"])

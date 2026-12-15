@@ -1,5 +1,6 @@
 /** @file Build the frozen, immediate Dials cursor interface twice by each author route, without a shared build cache. */
 import assert from "node:assert/strict";
+import {relocatedBuildFacts} from "./lib/relocated-build-facts.mjs";
 import {execFile} from "node:child_process";
 import {mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -34,7 +35,8 @@ api.errors=api.errors.filter(e=>e.id!=="error:Step.TicketPulls.tickets");api.typ
 assert.ok(!JSON.stringify(api).includes("TicketPulls"));checkDialsProtocols(dialsSites(api,target));
 const repair=revision===workshopPackageProduct,preflight=output==="--preflight",review=canonicalJson(api),rows={},captures={};
 let control,inspect;
-if(repair){
+if(repair)
+{
 	const raw=await readFile(new URL("../docs/evidence/successor-c601940/systems-iterators.json",import.meta.url));
 	assert.equal(sha256(raw),"e43445d191f51d87bfb29c6e3add36c6698a1e3797c96bfa985071bc1ecd8151");control=JSON.parse(raw);
 	inspect=(await load("src/analyze/lean-project.mjs")).inspectLeanProject;
@@ -65,25 +67,34 @@ for(const pass of preflight?["first"]:["first","second"])for(const route of ["or
 			[1,"dials",target,"native-"+(target==="wit-wasi"?"wit":target)+"-io-v1",[],"embedded",1,"archives/dials-1.0.0-"+target+".tar.gz"]);
 		const ir=JSON.parse(await readFile(join(built,"binding-ir.json")));checkDialsProtocols(dialsSites(ir,target));
 		(rows[pass]??={})[route]={archive: a.sha256,receipt: receiptSha256,tree: receipt.source.treeSha256,binding: receipt.profiles[0].bindingIrSha256};
-		if(repair){
+		if(repair)
+		{
 			const c=JSON.parse(call.stdout);
 			assert.deepEqual([c.command,c.status,c.exitCode,c.project,c.selection.targets,c.cache,c.result.output,c.result.targets],
-				["build","ok",0,src,[target],{policy:"off",directory:null},built,[target]]);
+				["build","ok",0,src,[target],{policy: "off",directory: null},built,[target]]);
 			const r=rows[pass][route];assert.deepEqual([r.tree,r.binding],[baseline.tree,baseline.binding]);
-			(captures[pass]??={})[route]={...r,package:a,author:sha256(src),output:sha256(built),config:sha256(canonicalJson(cfg)),review:route==="reviewed"?sha256(review):null,
-				cache:c.cache,cli:sha256(call.stdout),runtime:pkg.runtimeIdentity};
+			(captures[pass]??={})[route]={...r
+				, package: a
+				, author: sha256(src)
+				, output: sha256(built)
+				, config: sha256(canonicalJson(cfg))
+				, review: route==="reviewed"?sha256(review):null
+				, cache: c.cache,cli: sha256(call.stdout),runtime: pkg.runtimeIdentity};
 		}
 		console.log(pass+" "+route+": "+a.sha256);
 	}
 	finally
 	{await rm(scratch,{recursive: true,force: true});}
 }
-if(preflight){console.log(target,"verified both iterator author trees and the public caller; no builds claimed");process.exit(0);}
+if(preflight)
+{console.log(target,"verified both iterator author trees and the public caller; no builds claimed");process.exit(0);}
 assert.deepEqual(rows.first,rows.second);
 assert.notEqual(rows.first.ordinary.tree,rows.first.reviewed.tree);assert.notEqual(rows.first.ordinary.archive,rows.first.reviewed.archive);
 assert.equal(await git("status","--porcelain","--untracked-files=no"),"");
-if(repair){
+if(repair)
+{
 	const all=Object.values(captures).flatMap(Object.values);assert.equal(new Set(all.flatMap(v=>[v.author,v.output])).size,8);
-	for(const route of ["ordinary","reviewed"]){const stable=({author,output,cli,...v})=>v;assert.deepEqual(stable(captures.first[route]),stable(captures.second[route]));}
+	for(const route of ["ordinary","reviewed"])
+	{const stable=capture=>{const {cli,...facts}=relocatedBuildFacts(capture);assert.match(cli,/^[a-f0-9]{64}$/u);return facts;};assert.deepEqual(stable(captures.first[route]),stable(captures.second[route]));}
 }
 await writeFile(join(dest,"author.json"),canonicalJson({candidate: revision,source: Object.fromEntries(Object.entries(files).map(([n,d])=>[n,sha256(d)])),reviewSource: perlDialsReviewSha,review: sha256(review),rows,...repair?{captures}:{}}),{flag: "wx"});
