@@ -77,6 +77,18 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		const source=(await readFile(new URL("../"+path,import.meta.url),"utf8")).replace(/\s/gu,"");for(const text of required)assert.ok(source.includes(text.replace(/\s/gu,"")),path+": "+text);assert.ok(source.includes("execFileSync"),path+": tool-only commands remain distinct");
 	}
 });
+test("Dials checks each isolated JVM and CLR application separately from build tools",async()=>{
+	for(const [host,call,tool] of [
+		["jvm","runtime,args","run(maven,"]
+		, ["clr",'host,[join(app,"Client.dll"),m]',"run(dotnet,"]
+	]) {
+		const file="../scripts/lib/candidate-"+host+"-immediate-install.mjs";
+		const code=await readFile(new URL(file,import.meta.url),"utf8");
+		assert.ok(code.includes("runCleanStockApplication("+call+","));
+		assert.ok(code.includes(tool));
+		assert.doesNotMatch(code,/await run\((?:host,|runtime,\["-XX:)/u);
+	}
+});
 test("PHP-Wasm prices use the verifier's Node and Chromium guards instead of the historical SDK launchers",async()=>{
 	const code=await readFile(new URL("../scripts/lib/repaired-zend-price-installs.mjs",import.meta.url),"utf8");
 	assert.ok(code.includes('runCleanStockApplication(process.execPath,["installed-node.mjs"'));
