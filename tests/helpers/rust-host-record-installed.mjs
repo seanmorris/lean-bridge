@@ -6,7 +6,7 @@ import {join,resolve} from "node:path";
 import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
 import {installOfflineAuthor} from "./offline-author-cli.mjs";
 import {installRustHostApp} from "./rust-host-installed-app.mjs";
@@ -71,7 +71,7 @@ test("installed Cargo records preserve application Rc identity and reclaim incom
 		const observations=[];
 		for(const order of ["workshop-first","peer-first"])
 		{
-			const observed=await run(app.bin,[order],app.runtime,isolated);
+			const observed=await runNativeApplication(app.bin,[order],app.runtime,isolated);
 			assert.equal(observed,order+": original Rc and error, copied fields, partial export rollback, independent peer retains final owner");
 			observations.push({order,observed});
 		}

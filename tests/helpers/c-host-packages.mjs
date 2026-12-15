@@ -8,7 +8,7 @@ import test from "node:test";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {buildCliNpmPackage} from "../../src/release/cli-npm-package.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
 import {addStaticWorkerJobs} from "./static-worker-project.mjs";
 import {checkHostErrorInterface} from "./check-host-error-interface.mjs";
@@ -152,7 +152,7 @@ test(label+(replay?" retained host archives replay without Lean":" offline CLI p
 			};
 			await loaded(bin);
 			const observe=async (file,linker)=>{
-				const stdout=await run(file,[],client,isolated);assert.match(stdout,success);
+				const stdout=await runNativeApplication(file,[],client,isolated);assert.match(stdout,success);
 				if(workers)
 				{
 					const rows=stdout.split("\n").filter(row=>row.startsWith("object positions:"));

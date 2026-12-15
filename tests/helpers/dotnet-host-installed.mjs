@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { resolveDotnetHost, runNativeTool as run } from "./native-effect-consumers.mjs";
+import { resolveDotnetHost, runNativeApplication, runNativeTool as run } from "./native-effect-consumers.mjs";
 
 /**
  * Install via PackageReference, then launch without the project or NuGet cache.
@@ -57,7 +57,7 @@ export const runDotnetHostConsumers = async (root, feed, workers = false, lastOw
 		await rename(join(proj, "bin/Release/net8.0"), moved); await rm(proj, { recursive: true }); await rm(cache, { recursive: true });
 		const native = join(moved, "runtimes/linux-x64/native");
 		assert.equal((await readdir(native)).filter(f => f.startsWith("liblb_dotnet_host_")).length, 3);
-		const launch = arg => run(dotnet, [join(moved, "Client.dll"), arg], moved, { PATH: "/no-publisher-tools", LANG: "C.UTF-8", LEAN_NUM_THREADS: "1", DOTNET_PROCESSOR_COUNT: "1" });
+		const launch = arg => runNativeApplication(dotnet, [join(moved, "Client.dll"), arg], moved, { PATH: "/no-publisher-tools", LANG: "C.UTF-8", LEAN_NUM_THREADS: "1", DOTNET_PROCESSOR_COUNT: "1" });
 		const results = [];
 		const repeats = workers ? Number(process.env.LEAN_BRIDGE_DOTNET_WORKER_REPLAYS ?? 1) : 1;
 		assert.ok(Number.isInteger(repeats) && repeats >= 1 && repeats <= 20);

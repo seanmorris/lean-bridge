@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {beforeInstalledReleaseSource} from "../../tests/helpers/installed-release-source-history.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-import {phpWorkerSources} from "./candidate-php-worker-contract.mjs";
+import {phpWorkerSources,phpWorkerTest} from "./candidate-php-worker-contract.mjs";
 import {phpWorkerInstall,phpWorkerLane} from "./candidate-php-worker-replay.mjs";
 const hex=x=>assert.match(x,/^[a-f0-9]{64}$/u),hash=x=>sha256(canonicalJson(x)),routes=["ordinary","reviewed"];
 /**
@@ -21,10 +21,14 @@ export function phpWorkerKeys(r)
 	// and f3376a0. Authenticate both ends, not whichever digest was reported.
 	const runner="tests/helpers/native-effect-consumers.mjs";
 	const repaired="3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285";
+	// Both historical runs used the client from before the stderr guard.
+	const client="32931ea54a9cfec6bbe7776b867c12b01deb7cd57728671f0ce83b6ed97c5f00";
 	const sources=phpWorkerSources(path=>{
 		const bytes=readFileSync(new URL("../../"+path,import.meta.url));
+		if(path===phpWorkerTest)return beforeInstalledReleaseSource(path,bytes,client);
 		return path===runner?beforeInstalledReleaseSource(path,bytes,repaired):bytes;
 	});
+	assert.equal(sources[phpWorkerTest],client);
 	assert.equal(sources[runner],repaired);
 	assert.deepEqual(c.pins,{...sources,[runner]: "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651"});
 	const keys=["control",...["first","second"].flatMap(p=>routes.map(v=>p+"-"+v))];

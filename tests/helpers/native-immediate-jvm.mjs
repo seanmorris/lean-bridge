@@ -4,7 +4,7 @@ import { constants } from "node:fs";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { basename, delimiter, join, relative, resolve } from "node:path";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { runNativeTool as run } from "./native-effect-consumers.mjs";
+import { runNativeApplication, runNativeTool as run } from "./native-effect-consumers.mjs";
 
 /**
  * Verify a relocated Maven install from both languages without the producer or a runtime scheduler.
@@ -76,7 +76,7 @@ export const exerciseJvmCursors = async (dir, clients, output, receipt) => {
 			await writeFile(join(app, "state"), "open");
 			try
 			{
-				await run(java, [
+				await runNativeApplication(java, [
 					"-XX:ActiveProcessorCount=1"
 					, "-XX:+UseSerialGC"
 					, "-Xmx160m"

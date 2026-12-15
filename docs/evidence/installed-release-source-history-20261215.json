@@ -298,6 +298,403 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "5a9bf92de53e6591f6a6fa1abd4ccf7ba02fcc0758ca6f7f615b0f6b5a5181ee",
+      "edits": [
+        {
+          "start": 414,
+          "current": "import {phpWorkerSources,phpWorkerTest} from \"./candidate-php-worker-contract.mjs\";\n",
+          "previous": "import {phpWorkerSources} from \"./candidate-php-worker-contract.mjs\";\n"
+        },
+        {
+          "start": 1534,
+          "current": "\t// Both historical runs used the client from before the stderr guard.\n\tconst client=\"32931ea54a9cfec6bbe7776b867c12b01deb7cd57728671f0ce83b6ed97c5f00\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1795,
+          "current": "\t\tif(path===phpWorkerTest)return beforeInstalledReleaseSource(path,bytes,client);\n",
+          "previous": ""
+        },
+        {
+          "start": 1962,
+          "current": "\tassert.equal(sources[phpWorkerTest],client);\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/lib/candidate-php-worker-cells.mjs",
+      "previousSha256": "86008cb5068f8473c77809f503b26c1d08abb36f2c0fb52fd50ad28e4a208635"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "2ab543a017321ea21e1fcf7329e1d663838a324d4b3d31504072aa5b0cc74f34",
+      "edits": [
+        {
+          "start": 2255,
+          "current": "\t\t, x=>{x.pins[\"tests/helpers/php-host-task-installed.mjs\"]=sha256(readFileSync(\"tests/helpers/php-host-task-installed.mjs\"));}\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/candidate-php-worker-ledger-checks.mjs",
+      "previousSha256": "9469f13746a11fadfe105ceef953f4dfc8df19d9844847fa353a86d1cfd5ab99"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "27c7679a673c9c23747ed1a81c93d3f7f082705c16808fa5fa11bc1899f9a7a7",
+      "edits": [
+        {
+          "start": 483,
+          "current": "const toolModule=\"tests/helpers/native-effect-consumers.mjs\";\nconst trackedHelpers=new Map([\n\t[toolModule,[\"runNativeTool\",\"runNativeApplication\"]]\n\t, [\"scripts/lib/stock-clean-exec.mjs\",[\"runCleanStockApplication\"]]\n",
+          "previous": "const stockGuards=new Map([\n\t[\"scripts/lib/stock-clean-exec.mjs\",[\"runCleanStockApplication\"]]\n"
+        },
+        {
+          "start": 2085,
+          "current": "\tconst helpersByName=new Map(),helperNamespaces=new Map(),guardCalls=[],toolCalls=[];\n",
+          "previous": "\tconst guards=new Map(),guardNamespaces=new Map(),guardCalls=[];\n"
+        },
+        {
+          "start": 2914,
+          "current": "\t\t\tconst helpers=module.startsWith(\".\")&&trackedHelpers.get(posix.join(posix.dirname(path),module));\n",
+          "previous": "\t\t\tconst helpers=module.startsWith(\".\")&&stockGuards.get(posix.join(posix.dirname(path),module));\n"
+        },
+        {
+          "start": 3045,
+          "current": "\t\t\t\tif(ts.isNamespaceImport(bindings))helperNamespaces.set(bindings.name.text,helpers);\n",
+          "previous": "\t\t\t\tif(ts.isNamespaceImport(bindings))guardNamespaces.set(bindings.name.text,helpers);\n"
+        },
+        {
+          "start": 3247,
+          "current": "\t\t\t\t\tif(helpers.includes(name))helpersByName.set(binding.name.text,name);\n",
+          "previous": "\t\t\t\t\tif(helpers.includes(name))guards.set(binding.name.text,name);\n"
+        },
+        {
+          "start": 5140,
+          "current": "\t\t// Replays can load the original tool helper from a candidate checkout.\n\t\tif(!ts.isVariableDeclaration(node)||!node.initializer)return;\n\t\tif(ts.isObjectBindingPattern(node.name)&&ts.isAwaitExpression(node.initializer))\n\t\t{\n\t\t\tconst load=node.initializer.expression;\n\t\t\tif(!ts.isCallExpression(load)||text(load.expression)!==\"inputs.load\"\n\t\t\t\t||load.arguments.length!==1||!ts.isStringLiteralLike(load.arguments[0])\n\t\t\t\t||load.arguments[0].text!==toolModule)return;\n\t\t\tfor(const binding of node.name.elements)\n\t\t\t\tif((binding.propertyName??binding.name).text===\"runNativeTool\")\n\t\t\t\t\thelpersByName.set(binding.name.text,\"runNativeTool\");\n\t\t}\n\t\tif(ts.isIdentifier(node.name))\n",
+          "previous": "\t\tif(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.initializer)\n"
+        },
+        {
+          "start": 8783,
+          "current": "\t\tlet helper=ts.isIdentifier(callee)?helpersByName.get(callee.text):undefined;\n",
+          "previous": "\t\tlet guard=ts.isIdentifier(callee)?guards.get(callee.text):undefined;\n"
+        },
+        {
+          "start": 8941,
+          "current": "\t\t\t&&helperNamespaces.get(callee.expression.text)?.includes(callee.name.text))helper=callee.name.text;\n\t\tconst api=helper??apiOf(callee)??promised(callee)??(ts.isIdentifier(callee)?asyncLaunchers.get(callee.text):undefined);\n",
+          "previous": "\t\t\t&&guardNamespaces.get(callee.expression.text)?.includes(callee.name.text))guard=callee.name.text;\n\t\tconst api=guard??apiOf(callee)??promised(callee)??(ts.isIdentifier(callee)?asyncLaunchers.get(callee.text):undefined);\n"
+        },
+        {
+          "start": 9892,
+          "current": "\t\tif(helper===\"runNativeTool\")toolCalls.push({...site,stderr: \"tool-policy-review\"});\n\t\telse if(helper)guardCalls.push({...site,stderr: helper===\"runCheckedStockProcess\"?\"caller-must-check\":\"require-empty\"});\n",
+          "previous": "\t\tif(guard)guardCalls.push({...site,stderr: guard===\"runCheckedStockProcess\"?\"caller-must-check\":\"require-empty\"});\n"
+        },
+        {
+          "start": 10134,
+          "current": "\treturn {sha256: sha256(source),references: [...references].sort(),dynamic,launches,guardCalls,toolCalls};\n",
+          "previous": "\treturn {sha256: sha256(source),references: [...references].sort(),dynamic,launches,guardCalls};\n"
+        },
+        {
+          "start": 12666,
+          "current": "\t\t, launches: sites(\"launches\"),guardCalls: sites(\"guardCalls\")\n\t\t, toolCalls: sites(\"toolCalls\")};\n",
+          "previous": "\t\t, launches: sites(\"launches\"),guardCalls: sites(\"guardCalls\")};\n"
+        }
+      ],
+      "path": "scripts/lib/stock-harness-inventory.mjs",
+      "previousSha256": "8a51235f7c729bafe1a1c3a5e8ea425f954bdb65e773517d4da2c4f2c82269e9"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "dbd28827232c425d37e772f32da7f52ce3ded597a4220881518f45a6dd386040",
+      "edits": [
+        {
+          "start": 1009,
+          "current": "\t, toolCalls: result.toolCalls.length\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/inventory-stock-harness.mjs",
+      "previousSha256": "fa6dea19936de4fa45cc9bd33fdbe9acdea9e1d6817c9ed9c7fcf67f7405fa8d"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "cac32fb908f9a26a536516dd3a81535628c2da243e6fb1fb112b80e8b6622019",
+      "edits": [
+        {
+          "start": 493,
+          "current": "import {runNativeApplication,runNativeTool,runPythonEffectClient} from \"./helpers/native-effect-consumers.mjs\";\n",
+          "previous": "import {runPythonEffectClient} from \"./helpers/native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 2545,
+          "current": "test(\"tool progress never authorizes a diagnostic from an installed client\",async()=>{\n\tconst call=(launch,source,limit)=>launch(process.execPath,[\"-e\",source],process.cwd(),{PATH: \"/no-tools\"},limit);\n\tconst clean='console.log(\"complete\")',late=clean+';process.on(\"exit\",()=>process.stderr.write(\"late failure\"))';\n\tassert.equal(await call(runNativeTool,late),\"complete\");\n\tassert.equal(await call(runNativeApplication,clean),\"complete\");\n\tawait assert.rejects(call(runNativeApplication,late),/late failure/u);\n\tawait assert.rejects(call(runNativeApplication,clean+';process.exitCode=3'),error=>error.cause.code===3);\n\tawait assert.rejects(call(runNativeApplication,'setInterval(()=>{},1000)',100),/wall-clock limit 100 ms/u);\n});\n\ntest(\"stock discovery separates imported and historical tool calls from checked clients\",()=>{\n\tconst code=[\n\t\t'import {runNativeTool as build,runNativeApplication as app} from \"./native-effect-consumers.mjs\";'\n\t\t, 'import * as tools from \"./native-effect-consumers.mjs\";'\n\t\t, 'import {runNativeTool as fake} from \"./other/native-effect-consumers.mjs\";'\n\t\t, 'const {runNativeTool: prior}=await inputs.load(\"tests/helpers/native-effect-consumers.mjs\");'\n\t\t, 'build(\"cc\",[]); tools.runNativeTool(\"npm\",[]); prior(\"mvn\",[]); fake(\"bad\",[]); app(\"client\",[]);'\n\t].join(\"\\n\");\n\tconst report=inspectStockHarnessSource(\"tests/helpers/test.mjs\",code);\n\tassert.deepEqual(report.toolCalls.map(site=>site.executable),[\"cc\",\"npm\",\"mvn\"]);\n\tassert.deepEqual(report.guardCalls.map(site=>site.executable),[\"client\"]);\n\tassert.deepEqual(report.launches,[]);\n});\n\ntest(\"installed client calls do not use the compiler and installer output policy\",async()=>{\n\tconst clients=[\n\t\t[\"c-host-packages\",\"file,[]\"]\n\t\t, [\"dotnet-host-installed\",\"Client.dll\"]\n\t\t, [\"javascript-ledger-delivery\",\"compiled/consumer.mjs\"]\n\t\t, [\"native-immediate-dotnet\",\"program,mode\"]\n\t\t, [\"native-immediate-jvm\",\"classpath,main,mode\"]\n\t\t, [\"native-immediate-perl\",\"consumer.pl\"]\n\t\t, [\"npm-candidate-consumer\",'n+\".mjs\"']\n\t\t, [\"npm-five-installed\",\"./calls.mjs\",\"typed.mjs\"]\n\t\t, [\"php-host-task-installed\",\"client.php\"]\n\t\t, [\"php-wasm-tariff-installed\",\"installed-node.mjs\"]\n\t\t, [\"python-host-record-installed\",\"consumer.py\"]\n\t\t, [\"rust-host-record-installed\",\"app.bin\"]\n\t];\n\tfor(const [name,...commands] of clients)\n\t{\n\t\tconst path=\"tests/helpers/\"+name+\".mjs\";\n\t\tconst {guardCalls,toolCalls}=inspectStockHarnessSource(path,await readFile(path,\"utf8\"));\n\t\tfor(const command of commands)\n\t\t{\n\t\t\tconst matches=site=>site.call.replace(/\\s+/gu,\"\").includes(command);\n\t\t\tassert.ok(guardCalls.some(site=>site.stderr===\"require-empty\"&&matches(site)),path+\" \"+command);\n\t\t\tassert.ok(!toolCalls.some(matches),path+\" \"+command);\n\t\t}\n\t}\n});\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "23325bab725080ecb4e0e8f7b600d35274c87ba26d118a5a1f4c2a660757d6bf"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "b0391d137b81db71173c71d3c7416cb639d7f0d113d8199fad1cade67f63d1e5",
+      "edits": [
+        {
+          "start": 768,
+          "current": " * Capture both streams until exit and preserve diagnostics on failure.\n",
+          "previous": " * Run an installed-client tool and preserve its diagnostics on failure.\n"
+        },
+        {
+          "start": 1057,
+          "current": "const capture = async (cmd, args, cwd, env, timeout = 600_000) => {\n",
+          "previous": "const run = async (cmd, args, cwd, env, timeout = 600_000) => {\n"
+        },
+        {
+          "start": 1130,
+          "current": "\t{ return await exec(cmd, args, { cwd, env, timeout, maxBuffer: 4 << 20 }); }\n",
+          "previous": "\t{ return (await exec(cmd, args, { cwd, env, timeout, maxBuffer: 4 << 20 })).stdout.trim(); }\n"
+        },
+        {
+          "start": 1435,
+          "current": "/**\n * Allow successful compilers and installers to report progress on stderr.\n *\n * @param args - Executable, argv, working directory, environment and optional timeout.\n */\nconst run = async (...args) => (await capture(...args)).stdout.trim();\n\n/**\n * Require an installed application to finish cleanly before reading its answer.\n *\n * @param args - Same executable, argv, directory, environment and timeout as the tool runner.\n */\nexport const runNativeApplication = async (...args) => {\n\tconst {stdout, stderr} = await capture(...args);\n\tassert.equal(stderr, \"\", \"Unexpected installed application diagnostic: \" + stderr);\n\treturn stdout.trim();\n};\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/native-effect-consumers.mjs",
+      "previousSha256": "9fe494335334844ea69181b3816135185da03d29b323246795b534482cadccf2"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "6e8c8ad7042d2751b8a697b241b43cb5f38e4444ed6e7c40cbf6625df1399c40",
+      "edits": [
+        {
+          "start": 634,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 10230,
+          "current": "\t\t\t\tconst stdout=await runNativeApplication(file,[],client,isolated);assert.match(stdout,success);\n",
+          "previous": "\t\t\t\tconst stdout=await run(file,[],client,isolated);assert.match(stdout,success);\n"
+        }
+      ],
+      "path": "tests/helpers/c-host-packages.mjs",
+      "previousSha256": "893cc033652cfa5f4a0f67c1b2f475f5fa4c75b999bcf4b8d27554ff24af8da4"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "b7fa0382f832e248c787e04da6d66776c3b27030254d317ac11c11d8f3e1fe0e",
+      "edits": [
+        {
+          "start": 279,
+          "current": "import { resolveDotnetHost, runNativeApplication, runNativeTool as run } from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import { resolveDotnetHost, runNativeTool as run } from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 4479,
+          "current": "\t\tconst launch = arg => runNativeApplication(dotnet, [join(moved, \"Client.dll\"), arg], moved, { PATH: \"/no-publisher-tools\", LANG: \"C.UTF-8\", LEAN_NUM_THREADS: \"1\", DOTNET_PROCESSOR_COUNT: \"1\" });\n",
+          "previous": "\t\tconst launch = arg => run(dotnet, [join(moved, \"Client.dll\"), arg], moved, { PATH: \"/no-publisher-tools\", LANG: \"C.UTF-8\", LEAN_NUM_THREADS: \"1\", DOTNET_PROCESSOR_COUNT: \"1\" });\n"
+        }
+      ],
+      "path": "tests/helpers/dotnet-host-installed.mjs",
+      "previousSha256": "65e831336781a47dde9667a613442d147d66e24c69b36180ddf822cc1d0a2be6"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "2ecdb37a1e9790647950f05c750d9b95a6c287e4db29074963cb6a421d6ee670",
+      "edits": [
+        {
+          "start": 541,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 2753,
+          "current": "\tconst typescript = JSON.parse(await runNativeApplication(process.execPath, [\"compiled/consumer.mjs\"], consumer, env));\n",
+          "previous": "\tconst typescript = JSON.parse(await run(process.execPath, [\"compiled/consumer.mjs\"], consumer, env));\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-ledger-delivery.mjs",
+      "previousSha256": "2cf34879ed3fc1a520007a9bd7528316070078a5d7ce17de71d8ec39db27e1f9"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "79a2bda6c8a02d6cc76682f0ae4068642d2b8314ea155d996e1bc1f4a3dc438b",
+      "edits": [
+        {
+          "start": 313,
+          "current": "import {resolveDotnetHost, runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {resolveDotnetHost, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 2825,
+          "current": "\t\tassert.equal(await runNativeApplication(dotnet,[program,mode],cwd,leanFree),mode===\"ordinary\"?\"7 opens, 11 pulls, 7 closes\":\"\");\n",
+          "previous": "\t\tassert.equal(await run(dotnet,[program,mode],cwd,leanFree),mode===\"ordinary\"?\"7 opens, 11 pulls, 7 closes\":\"\");\n"
+        }
+      ],
+      "path": "tests/helpers/native-immediate-dotnet.mjs",
+      "previousSha256": "c27d03afbcb9b73c94d6335f187c421fd913873e04c3e864bbf6f39a8c7d9abe"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "40a717ede6b62cb5b33cdea765d6b06e2778c5f8e58b29fbddc3de8312e8c988",
+      "edits": [
+        {
+          "start": 402,
+          "current": "import { runNativeApplication, runNativeTool as run } from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import { runNativeTool as run } from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 4709,
+          "current": "\t\t\t\tawait runNativeApplication(java, [\n",
+          "previous": "\t\t\t\tawait run(java, [\n"
+        }
+      ],
+      "path": "tests/helpers/native-immediate-jvm.mjs",
+      "previousSha256": "a6a9a753f78220b1bcbe08ef1529ecd5f4fd9eef9064ebdc525c2850fb8d1d6e"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "6bbe0ebf172d0c1608d8bed7df3e11ffecbfb8434b4ee13a4d6bde49d27e1e06",
+      "edits": [
+        {
+          "start": 332,
+          "current": "import { runNativeApplication, runNativeTool as run } from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import { runNativeTool as run } from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 1985,
+          "current": "\t\t\t\tconst result = await runNativeApplication(perl, [join(fixture, \"consumer.pl\"), mode], work, env, 45_000);\n",
+          "previous": "\t\t\t\tconst result = await run(perl, [join(fixture, \"consumer.pl\"), mode], work, env, 45_000);\n"
+        }
+      ],
+      "path": "tests/helpers/native-immediate-perl.mjs",
+      "previousSha256": "31cfc072fac25f99a10a1fe2f5358390732b2c7e4a16c9de0e727cd78bd4c604"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "e85bc1f620cd314bdab3fee48473d27032e652ef0197c1f2700d7059cbbc4551",
+      "edits": [
+        {
+          "start": 495,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 4310,
+          "current": "\t\t\tconst observed = JSON.parse(await runNativeApplication(process.execPath,[n+\".mjs\"],moved,env));\n",
+          "previous": "\t\t\tconst observed = JSON.parse(await run(process.execPath,[n+\".mjs\"],moved,env));\n"
+        }
+      ],
+      "path": "tests/helpers/npm-candidate-consumer.mjs",
+      "previousSha256": "4b14698d57a26bb2bf87d051b9b0801df9b69d2b8854c24e117dff7115cbb56d"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "015a16410b3ad6abeee3a7b65f139ed29dd912426f4f80ddbe01d314b8c15ed9",
+      "edits": [
+        {
+          "start": 551,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 2621,
+          "current": "\tconst node=JSON.parse(await runNativeApplication(process.execPath,[\"--input-type=module\",\"-e\",'import {exercise} from \"./calls.mjs\"; console.log(JSON.stringify(exercise(false)))'],app,noTools));\n",
+          "previous": "\tconst node=JSON.parse(await run(process.execPath,[\"--input-type=module\",\"-e\",'import {exercise} from \"./calls.mjs\"; console.log(JSON.stringify(exercise(false)))'],app,noTools));\n"
+        },
+        {
+          "start": 3104,
+          "current": "\tconst typescript=JSON.parse(await runNativeApplication(process.execPath,[\"typed.mjs\"],app,noTools));\n",
+          "previous": "\tconst typescript=JSON.parse(await run(process.execPath,[\"typed.mjs\"],app,noTools));\n"
+        }
+      ],
+      "path": "tests/helpers/npm-five-installed.mjs",
+      "previousSha256": "8cc00e166e150da85c9ea4b3ecc31efb583b46ba713c559c7470c389994ad999"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "8c33aa8e92ecee8a535e6de29cb282e0a1d445aed852870d96d460ce458f02cf",
+      "edits": [
+        {
+          "start": 533,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 3460,
+          "current": "\t\t\t\tconst record=JSON.parse(await runNativeApplication(php,[...flags,\"-d\",\"ffi.enable=1\",\"client.php\"],deploy,isolated));\n",
+          "previous": "\t\t\t\tconst record=JSON.parse(await run(php,[...flags,\"-d\",\"ffi.enable=1\",\"client.php\"],deploy,isolated));\n"
+        }
+      ],
+      "path": "tests/helpers/php-host-task-installed.mjs",
+      "previousSha256": "32931ea54a9cfec6bbe7776b867c12b01deb7cd57728671f0ce83b6ed97c5f00"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "bdd4c380ae3473ea236c30999e2a7ac8a2a80728143fef15c97195ebc1e091c4",
+      "edits": [
+        {
+          "start": 644,
+          "current": "import {runNativeApplication} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 8684,
+          "current": "\t\t\tconst text = await runNativeApplication(process.execPath,[\"installed-node.mjs\",mode,loading],app,{PATH: \"/no-author-tools\",LANG: \"C.UTF-8\",TMPDIR: work},120000);\n",
+          "previous": "\t\t\tconst text = await run(process.execPath,[\"installed-node.mjs\",mode,loading],app,{PATH: \"/no-author-tools\",LANG: \"C.UTF-8\",TMPDIR: work},120000);\n"
+        }
+      ],
+      "path": "tests/helpers/php-wasm-tariff-installed.mjs",
+      "previousSha256": "045f7fd30f892ce1203a18892ca14b03ec332eeab73be53e515b06d11ca46da2"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "f526e0ee3076b480fb2128ab66990df5324dd981716dd4899257d3e38dc28184",
+      "edits": [
+        {
+          "start": 573,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 4862,
+          "current": "\t\tconst observed = await runNativeApplication(join(installed, \"bin/python\"), [\"-I\", \"consumer.py\"], installed, {LANG: \"C.UTF-8\", PATH: \"/no-author-tools\"});\n",
+          "previous": "\t\tconst observed = await run(join(installed, \"bin/python\"), [\"-I\", \"consumer.py\"], installed, {LANG: \"C.UTF-8\", PATH: \"/no-author-tools\"});\n"
+        }
+      ],
+      "path": "tests/helpers/python-host-record-installed.mjs",
+      "previousSha256": "dcbccdd39251f32e0438b0cafcf9dbe6938bd674da5aba642a7b2d5b0d1e1e6a"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "769792a4ea08419e4f95081fcb3f593b7be80949350b3ec4035e657a147090b7",
+      "edits": [
+        {
+          "start": 497,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 5217,
+          "current": "\t\t\tconst observed=await runNativeApplication(app.bin,[order],app.runtime,isolated);\n",
+          "previous": "\t\t\tconst observed=await run(app.bin,[order],app.runtime,isolated);\n"
+        }
+      ],
+      "path": "tests/helpers/rust-host-record-installed.mjs",
+      "previousSha256": "2deba4d18ac85ca5e82f0d783efe35a79c68255cab7a7af1ee8f85760636d185"
+    },
+    {
+      "baseline": "ccad518e434ee8e477df6932eeeb93c8c4307080",
+      "currentSha256": "8dd4f8615e511d0211e0941109ff9a79f53c8293c80a1a80035d30c778be2e7e",
+      "edits": [
+        {
+          "start": 8557,
+          "current": "### Build tools and installed clients\n\nThe discovery report lists calls to `runNativeTool` in `toolCalls`, separate\nfrom the underlying child processes and the checked application calls. Review\nthe command and arguments: installers, compilers and tool probes may report\nprogress, but an installed client must finish with empty stderr. A single\nlauncher can serve both roles.\n\nThe current C/C++ host, .NET host, cursor, Node, emitted TypeScript, PHP,\nPHP-Wasm, Python and Rust clients in this audit use `runNativeApplication`\nwhere they previously used the tool runner. Run\n`node --test tests/stock-process-harness-audit.test.mjs` to check the call\nsites and the separate handling of tool progress, shutdown errors and timeouts.\nDiscovery follows the verifier's source. An older checkout loaded for replay\nstill needs its own application evidence.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "6de48769f6632bce7a84923cc2ac8b0248a7e11c89636f807e8c14aea521967f"
+    },
+    {
       "baseline": "c1d166228f14d504be8e271930af5f6bdea24e2c",
       "currentSha256": "65726fd29addf5974b3ec38a3c114a945685275c5945f6659a6593d5d0fdb534",
       "edits": [

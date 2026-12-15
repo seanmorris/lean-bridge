@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {copyPackageSetHandoff} from "./package-set.mjs";
 
 const require = createRequire(import.meta.url);
@@ -68,7 +68,7 @@ export async function checkNpmCandidateConsumer(handoff, selection)
 		const clients = {};
 		for(const n of names)
 		{
-			const observed = JSON.parse(await run(process.execPath,[n+".mjs"],moved,env));
+			const observed = JSON.parse(await runNativeApplication(process.execPath,[n+".mjs"],moved,env));
 			assert.deepEqual(observed,cases[n]);
 			clients[n] = {sourceSha256: sha256(await readFile(join(moved,n+".mts")))
 				, emittedSha256: sha256(await readFile(join(moved,n+".mjs"))), observed};

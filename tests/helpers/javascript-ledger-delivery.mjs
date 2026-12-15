@@ -8,7 +8,7 @@ import {build} from "vite";
 import {sha256} from "../../src/capsule/node.mjs";
 import {saveLakeFile} from "./lake-workspace.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 
 const require = createRequire(import.meta.url), fixtures = fileURLToPath(new URL("../fixtures/javascript-ledger/", import.meta.url));
 const frameworks = ["react", "react-dom", "scheduler"];
@@ -56,7 +56,7 @@ export const ledgerDelivery = async ({root, consumer, node, sourceTreeSha256}) =
 	await saveLakeFile(consumer, "tsconfig.json", JSON.stringify(tsconfig));
 	const env = {LANG: "C.UTF-8", PATH: "/no-author-tools", TMPDIR: root};
 	await run(process.execPath, [require.resolve("typescript/bin/tsc"), "-p", "tsconfig.json"], consumer, env);
-	const typescript = JSON.parse(await run(process.execPath, ["compiled/consumer.mjs"], consumer, env));
+	const typescript = JSON.parse(await runNativeApplication(process.execPath, ["compiled/consumer.mjs"], consumer, env));
 	assert.deepEqual(typescript, {common: node, branch: 4000000000, after: 4});
 	const deps = join(consumer, "node_modules"), component = join(deps, "@example/ledger-io");
 	const meta = JSON.parse(await readFile(join(component, "metadata/compiler.json")));

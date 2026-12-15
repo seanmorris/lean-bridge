@@ -6,7 +6,7 @@ import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {runInstalledJvm} from "../scripts/lib/stock-jvm-application.mjs";
-import {runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
+import {runNativeApplication,runNativeTool,runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
 import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
@@ -25,6 +25,58 @@ test("installed JVM applications reject even whitespace at shutdown and keep the
 	{
 		const {guardCalls}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
 		assert.equal(guardCalls.filter(site=>site.api==="runInstalledJvm"&&site.stderr==="require-empty").length,count,path);
+	}
+});
+
+test("tool progress never authorizes a diagnostic from an installed client",async()=>{
+	const call=(launch,source,limit)=>launch(process.execPath,["-e",source],process.cwd(),{PATH: "/no-tools"},limit);
+	const clean='console.log("complete")',late=clean+';process.on("exit",()=>process.stderr.write("late failure"))';
+	assert.equal(await call(runNativeTool,late),"complete");
+	assert.equal(await call(runNativeApplication,clean),"complete");
+	await assert.rejects(call(runNativeApplication,late),/late failure/u);
+	await assert.rejects(call(runNativeApplication,clean+';process.exitCode=3'),error=>error.cause.code===3);
+	await assert.rejects(call(runNativeApplication,'setInterval(()=>{},1000)',100),/wall-clock limit 100 ms/u);
+});
+
+test("stock discovery separates imported and historical tool calls from checked clients",()=>{
+	const code=[
+		'import {runNativeTool as build,runNativeApplication as app} from "./native-effect-consumers.mjs";'
+		, 'import * as tools from "./native-effect-consumers.mjs";'
+		, 'import {runNativeTool as fake} from "./other/native-effect-consumers.mjs";'
+		, 'const {runNativeTool: prior}=await inputs.load("tests/helpers/native-effect-consumers.mjs");'
+		, 'build("cc",[]); tools.runNativeTool("npm",[]); prior("mvn",[]); fake("bad",[]); app("client",[]);'
+	].join("\n");
+	const report=inspectStockHarnessSource("tests/helpers/test.mjs",code);
+	assert.deepEqual(report.toolCalls.map(site=>site.executable),["cc","npm","mvn"]);
+	assert.deepEqual(report.guardCalls.map(site=>site.executable),["client"]);
+	assert.deepEqual(report.launches,[]);
+});
+
+test("installed client calls do not use the compiler and installer output policy",async()=>{
+	const clients=[
+		["c-host-packages","file,[]"]
+		, ["dotnet-host-installed","Client.dll"]
+		, ["javascript-ledger-delivery","compiled/consumer.mjs"]
+		, ["native-immediate-dotnet","program,mode"]
+		, ["native-immediate-jvm","classpath,main,mode"]
+		, ["native-immediate-perl","consumer.pl"]
+		, ["npm-candidate-consumer",'n+".mjs"']
+		, ["npm-five-installed","./calls.mjs","typed.mjs"]
+		, ["php-host-task-installed","client.php"]
+		, ["php-wasm-tariff-installed","installed-node.mjs"]
+		, ["python-host-record-installed","consumer.py"]
+		, ["rust-host-record-installed","app.bin"]
+	];
+	for(const [name,...commands] of clients)
+	{
+		const path="tests/helpers/"+name+".mjs";
+		const {guardCalls,toolCalls}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+		for(const command of commands)
+		{
+			const matches=site=>site.call.replace(/\s+/gu,"").includes(command);
+			assert.ok(guardCalls.some(site=>site.stderr==="require-empty"&&matches(site)),path+" "+command);
+			assert.ok(!toolCalls.some(matches),path+" "+command);
+		}
 	}
 });
 

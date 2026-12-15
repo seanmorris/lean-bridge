@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { installCpanArchive } from "../../src/release/cpan-install.mjs";
-import { runNativeTool as run } from "./native-effect-consumers.mjs";
+import { runNativeApplication, runNativeTool as run } from "./native-effect-consumers.mjs";
 
 /**
  * Run the original runtime and component distributions from an install for each selected ABI.
@@ -38,7 +38,7 @@ export const exercisePerlCursors = async (dir, fixture, output, receipt) => {
 			for(const mode of ["iterate", "shutdown", "fork"])
 			{
 				await writeFile(join(work, "state"), "open");
-				const result = await run(perl, [join(fixture, "consumer.pl"), mode], work, env, 45_000);
+				const result = await runNativeApplication(perl, [join(fixture, "consumer.pl"), mode], work, env, 45_000);
 				assert.equal(result, mode + " passed");
 				assert.equal(await readFile(join(work, "state"), "utf8"), "closed");
 			}

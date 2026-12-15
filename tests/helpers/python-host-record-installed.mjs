@@ -8,7 +8,7 @@ import test from "node:test";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {saveLakeFile} from "./lake-workspace.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {retainPackageSetEvidence} from "./package-set.mjs";
 
 const fixture = new URL("../fixtures/python-host-record/", import.meta.url);
@@ -79,7 +79,7 @@ test("installed Python application records preserve their original host objects"
 		await rename(env, installed);
 		const source = await readFile(new URL("consumer.py", fixture));
 		await saveLakeFile(installed, "consumer.py", source);
-		const observed = await run(join(installed, "bin/python"), ["-I", "consumer.py"], installed, {LANG: "C.UTF-8", PATH: "/no-author-tools"});
+		const observed = await runNativeApplication(join(installed, "bin/python"), ["-I", "consumer.py"], installed, {LANG: "C.UTF-8", PATH: "/no-author-tools"});
 		assert.equal(observed, "installed Python record: identity, aliasing, input validation, exception identity, disposal");
 		await mkdir(report, {recursive: true});
 		await saveLakeFile(report, route + ".package-set.json", canonicalJson(receipt));

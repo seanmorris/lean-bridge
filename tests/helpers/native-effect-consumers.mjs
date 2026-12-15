@@ -15,7 +15,7 @@ import { checkEffectHandoff } from "./native-effect-packages.mjs";
 
 const exec = promisify(execFile), clients = resolve("tests/fixtures/native-effect-clients");
 /**
- * Run an installed-client tool and preserve its diagnostics on failure.
+ * Capture both streams until exit and preserve diagnostics on failure.
  *
  * @param cmd - Executable to launch.
  * @param args - Command arguments.
@@ -23,14 +23,31 @@ const exec = promisify(execFile), clients = resolve("tests/fixtures/native-effec
  * @param env - Consumer environment.
  * @param timeout - Maximum duration in milliseconds.
  */
-const run = async (cmd, args, cwd, env, timeout = 600_000) => {
+const capture = async (cmd, args, cwd, env, timeout = 600_000) => {
 	try
-	{ return (await exec(cmd, args, { cwd, env, timeout, maxBuffer: 4 << 20 })).stdout.trim(); }
+	{ return await exec(cmd, args, { cwd, env, timeout, maxBuffer: 4 << 20 }); }
 	catch(e)
 	{
 		const termination = e.signal ? `Terminated by ${e.signal} (wall-clock limit ${timeout} ms)` : null;
 		throw new Error([e.message, termination, e.stdout, e.stderr].filter(Boolean).join("\n"), { cause: e });
 	}
+};
+/**
+ * Allow successful compilers and installers to report progress on stderr.
+ *
+ * @param args - Executable, argv, working directory, environment and optional timeout.
+ */
+const run = async (...args) => (await capture(...args)).stdout.trim();
+
+/**
+ * Require an installed application to finish cleanly before reading its answer.
+ *
+ * @param args - Same executable, argv, directory, environment and timeout as the tool runner.
+ */
+export const runNativeApplication = async (...args) => {
+	const {stdout, stderr} = await capture(...args);
+	assert.equal(stderr, "", "Unexpected installed application diagnostic: " + stderr);
+	return stdout.trim();
 };
 const ext = { c: "c", cpp: "cpp", pypi: "py", cargo: "rs", rubygems: "rb", "php-native": "php" };
 export { run as runNativeTool };

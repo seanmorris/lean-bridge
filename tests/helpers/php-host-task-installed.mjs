@@ -7,7 +7,7 @@ import test from "node:test";
 import {buildCanonicalProject} from "../../src/build/canonical-build.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {installPhpIOComponents} from "./php-io-install.mjs";
 import {schedulerRepositories} from "./php-task-feed.mjs";
 
@@ -54,7 +54,7 @@ test("installed PHP bindings deliver Lean workers through Amp and Revolt", {time
 			{
 				const isolated={PATH: "/no-tools",LEAN_NUM_THREADS: "1",LANG: "C.UTF-8",TMPDIR: stage};
 				const flags=(await run(php,["-n","-r","echo (int)extension_loaded('ffi');"],deploy,isolated))==="1"?["-n"]:["-n","-d","extension=ffi"];
-				const record=JSON.parse(await run(php,[...flags,"-d","ffi.enable=1","client.php"],deploy,isolated));
+				const record=JSON.parse(await runNativeApplication(php,[...flags,"-d","ffi.enable=1","client.php"],deploy,isolated));
 				assert.equal(record.livePhpReferences,0); assert.ok(record.checks>0);
 				results.push(record);t.diagnostic(route+" / PHP "+record.php+": "+record.checks+" checks");
 			}

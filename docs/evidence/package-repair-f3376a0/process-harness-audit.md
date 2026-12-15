@@ -83,6 +83,22 @@ diagnostic from an exit handler only when tracing is enabled. The observer
 must reject both noisy runs. This control tests the observer; it does not
 replace a fresh installation of either package.
 
+### Build tools and installed clients
+
+The discovery report lists calls to `runNativeTool` in `toolCalls`, separate
+from the underlying child processes and the checked application calls. Review
+the command and arguments: installers, compilers and tool probes may report
+progress, but an installed client must finish with empty stderr. A single
+launcher can serve both roles.
+
+The current C/C++ host, .NET host, cursor, Node, emitted TypeScript, PHP,
+PHP-Wasm, Python and Rust clients in this audit use `runNativeApplication`
+where they previously used the tool runner. Run
+`node --test tests/stock-process-harness-audit.test.mjs` to check the call
+sites and the separate handling of tool progress, shutdown errors and timeouts.
+Discovery follows the verifier's source. An older checkout loaded for replay
+still needs its own application evidence.
+
 ### Java and Kotlin application diagnostics
 
 The installed host and worker clients, lease witness, tamper probes and moved

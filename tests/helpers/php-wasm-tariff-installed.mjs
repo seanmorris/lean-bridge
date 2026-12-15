@@ -8,7 +8,7 @@ import {buildCanonicalProject} from "../../src/build/canonical-build.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {readVerifiedPhpWasmCopiedPackageSet} from "../../src/release/php-wasm-copied-package.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication} from "./native-effect-consumers.mjs";
 import {buildOwnedPhpWasmObserver} from "./owned-php-wasm-observer.mjs";
 import {copyPackageSetHandoff} from "./package-set.mjs";
 import {bindPhpWasmReceiptArchives,installPhpWasmGraphPackages} from "./php-wasm-graph-packages.mjs";
@@ -142,7 +142,7 @@ test("both installed PHP-Wasm packages round-trip callable fields and directly r
 		const observations=[];
 		for(const mode of ["embedded","composer"]) for(const loading of ["startup","lazy"])
 		{
-			const text = await run(process.execPath,["installed-node.mjs",mode,loading],app,{PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: work},120000);
+			const text = await runNativeApplication(process.execPath,["installed-node.mjs",mode,loading],app,{PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: work},120000);
 			checkResult(text,inputs,incoming,application); observations.push({host: "Node",mode,loading,result: JSON.parse(text)});
 		}
 		const browser=await exerciseInstalledIOBrowser({app,host: join(app,"node_modules/php-wasm"),t,component,observer: true,checkResult: text=>checkResult(text,inputs,incoming,application)});

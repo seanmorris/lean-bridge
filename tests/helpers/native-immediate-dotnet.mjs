@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {copyFile, link, mkdir, readFile, rename, rm, writeFile} from "node:fs/promises";
 import {basename, join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
-import {resolveDotnetHost, runNativeTool as run} from "./native-effect-consumers.mjs";
+import {resolveDotnetHost, runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 
 /**
  * Compile against the exact offline package, then remove the build and NuGet
@@ -37,7 +37,7 @@ export const exerciseDotnetCursors = async (dir,fixture,output,receipt) => {
 	for(const mode of ["ordinary","shutdown"])
 	{
 		const cwd=join(dir,"run-"+mode); await mkdir(cwd);
-		assert.equal(await run(dotnet,[program,mode],cwd,leanFree),mode==="ordinary"?"7 opens, 11 pulls, 7 closes":"");
+		assert.equal(await runNativeApplication(dotnet,[program,mode],cwd,leanFree),mode==="ordinary"?"7 opens, 11 pulls, 7 closes":"");
 		assert.equal(await readFile(join(cwd,"state"),"utf8"),"closed");
 	}
 	await rm(moved,{recursive: true});

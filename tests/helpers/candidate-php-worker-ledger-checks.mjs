@@ -29,6 +29,7 @@ test("PHP worker replay authenticates the repaired launcher and leaves unknown e
 test("a fabricated comparison cannot replace a missing observation, different library, or duplicate upload",()=>{
 	for(const mutate of [
 		x=>{x.trials.pop();}
+		, x=>{x.pins["tests/helpers/php-host-task-installed.mjs"]=sha256(readFileSync("tests/helpers/php-host-task-installed.mjs"));}
 		, x=>{x.pins["tests/helpers/native-effect-consumers.mjs"]=sha256(readFileSync("tests/helpers/native-effect-consumers.mjs"));}
 		, x=>{x.hosted.uploads["second-reviewed"].upload=x.hosted.uploads["first-reviewed"].upload;}
 		, x=>{for(const t of x.trials)delete t.packs.ordinary.libraries["liblb_php_host_"+t.packs.ordinary.component+".so"];}

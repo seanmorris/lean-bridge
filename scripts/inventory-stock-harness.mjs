@@ -19,6 +19,7 @@ console.log(JSON.stringify({
 	roots: result.roots.length,files: Object.keys(result.files).length
 	, launches: result.launches.length
 	, guardCalls: result.guardCalls.length
+	, toolCalls: result.toolCalls.length
 	, callerMustCheckStderr: result.guardCalls.filter(site=>site.stderr==="caller-must-check").length
 	, dynamic: Object.values(result.files).reduce((n,v)=>n+v.dynamic.length,0)
 	, sha256: sha256(raw)
