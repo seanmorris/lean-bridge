@@ -11,6 +11,29 @@ import {readConsumerSupport} from "../../src/adoption/consumer-support.mjs";
 const workflowPath = ".github/workflows/consumer-matrix.yml";
 const revision = "a".repeat(40);
 
+// A package-suite failure must not erase the independent five-profile npm
+// contribution to the optional-parameter matrix, or turn the job green.
+const checkOptionalNpmProducer = workflow => {
+	const job = workflow.split("\n  node-consumers:\n")[1].split(/^ {2}[\w-]+:$/mu)[0];
+	const steps = job.split(/^ {6}- name: /mu);
+	const inputs = steps.find(step => step.includes("id: npm_package_inputs\n"));
+	const packages = steps.find(step => step.includes("node --test tests/generic-records.test.mjs"));
+	const producer = steps.find(step => step.includes("id: optional_parameters_npm\n"));
+	assert.ok(inputs && packages && producer);
+	assert.ok(steps.indexOf(inputs) < steps.indexOf(packages) && steps.indexOf(packages) < steps.indexOf(producer));
+	for(const step of [inputs, packages, producer]) assert.doesNotMatch(step, /^ {8}continue-on-error:/mu);
+	assert.doesNotMatch(inputs, /^ {8}if:/mu);
+	for(const file of ["main.mjs", "main.wasm"])
+		assert.ok(inputs.includes("test -s build/consumer-ci-runtime/lazy/" + file + "\n"));
+	assert.ok(inputs.includes("test -x build/locked-lake-engine/bin/lean-bridge-component-engine\n"));
+	assert.ok(producer.includes("if: ${{ !cancelled() && steps.npm_package_inputs.outcome == 'success' }}\n"));
+	assert.match(producer, /^ {8}run: bash scripts\/run-optional-parameter-npm-ci\.sh$/mu);
+	const upload = steps[steps.indexOf(producer) + 1];
+	assert.match(upload, /^ {8}if: always\(\)$/mu);
+	assert.ok(upload.includes("name: optional-parameter-node-browser-${{ github.sha }}"));
+	assert.match(upload, /^ {10}if-no-files-found: error$/mu);
+};
+
 const observation = item => ({
 	schemaVersion: 2
 	, consumer: item.id
@@ -38,6 +61,7 @@ const observation = item => ({
 export async function checkMatrixReport(evidence)
 {
 	const workflow = await readFile(workflowPath, "utf8");
+	checkOptionalNpmProducer(workflow);
 	const summary = workflow.split("\n  support-summary:\n")[1];
 	assert.match(summary, /merge-multiple: false/u);
 	assert.match(summary, /LEAN_BRIDGE_CONSUMER_NEEDS: \$\{\{ toJSON\(needs\) \}\}/u);
@@ -51,6 +75,8 @@ export async function checkMatrixReport(evidence)
 	const aggregate = context => aggregateConsumerMatrix({result: "passed"}, workflow, JSON.stringify(context), revision, inventory);
 	const good = aggregate(needs);
 	assert.equal(good.result, "passed");
+	for(const job of ["node-consumers", "optional-parameter-matrix"])
+		assert.equal(aggregate({...needs, [job]: {result: "failure"}}).result, "failed");
 	assert.deepEqual(Object.keys(good.jobs).sort(), ids.sort());
 	assert.doesNotMatch(JSON.stringify(good), /do-not-export/u);
 	for(const result of ["failure", "skipped", "cancelled"])

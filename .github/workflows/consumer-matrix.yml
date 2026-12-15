@@ -1601,6 +1601,13 @@ jobs:
         env:
           LEAN_BRIDGE_DOCUMENTATION_BROWSERS: chromium,firefox,webkit
         run: npm run test:consumer:node
+      - name: Prepare shared npm package acceptance inputs
+        id: npm_package_inputs
+        run: |
+          test -s build/consumer-ci-runtime/lazy/main.mjs
+          test -s build/consumer-ci-runtime/lazy/main.wasm
+          nix build .#component-build-engine --out-link build/locked-lake-engine
+          test -x build/locked-lake-engine/bin/lean-bridge-component-engine
       - name: Prepare the standalone CLI archive with its prebuilt runtime
         run: npm run build:cli-package -- --output build/cli-package --runtime build/consumer-ci-runtime/lazy
       - name: Compile locked and dependency-free projects and install relocated npm releases offline
@@ -1610,7 +1617,6 @@ jobs:
           LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
           LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy
         run: |
-          nix build .#component-build-engine --out-link build/locked-lake-engine
           node --test tests/component-publication.test.mjs
           node --test tests/lake-wasm.test.mjs
           node --test tests/unlocked-component.test.mjs
@@ -1659,6 +1665,9 @@ jobs:
           retention-days: 30
       - name: Require optional parameters in Node, TypeScript and three browsers
         id: optional_parameters_npm
+        # The 17-profile reconciliation needs this independent shard even if
+        # another package test failed. Never run without the verified inputs.
+        if: ${{ !cancelled() && steps.npm_package_inputs.outcome == 'success' }}
         timeout-minutes: 90
         env:
           LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
