@@ -539,6 +539,7 @@ export const corpusIdentity = async (repository, catalog) => {
 		, ...catalog.libraries.flatMap(library => [library.oracle, `${library.module.replaceAll(".", "/")}.lean`, `${library.pendingModule.replaceAll(".", "/")}.lean`])]
 		.map(path => `tests/fixtures/type-corpus/${path}`);
 	paths.push("tests/helpers/type-corpus.mjs", "tests/helpers/type-corpus-native.mjs", "tests/helpers/type-corpus-source.mjs", "tests/helpers/type-corpus-node.mjs", "tests/helpers/lake-workspace.mjs", "tests/type-corpus.test.mjs");
+	paths.push("tests/helpers/installed-sdk-application.mjs");
 	paths.push("tests/helpers/type-corpus-browser.mjs", "tests/helpers/type-corpus-browser-build.mjs");
 	paths.push("tests/helpers/type-corpus-rust.mjs", "tests/helpers/type-corpus-rust-source.mjs");
 	paths.push("tests/helpers/type-corpus-c-source.mjs", "tests/helpers/type-corpus-c-family.mjs", "tests/helpers/type-corpus-compiler.mjs", "tests/fixtures/type-corpus/consumers/c-family.h");

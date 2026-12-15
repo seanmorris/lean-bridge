@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { copyFile, mkdir, readFile, readdir, realpath, rename, rm, symlink } from "node:fs/promises";
 import { isAbsolute, join, resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -125,7 +126,7 @@ export const installedWitCorpus = async ({ library, consumer, handoff, pkg, envi
 	const observations = [];
 	for(let attempt = 0; attempt < 2; attempt++)
 	{
-		const observation = JSON.parse((await run(executable, [], deployment, clean)).stdout);
+		const observation = JSON.parse((await runCorpusApplication(executable, [], deployment, clean)).stdout);
 		observation.loadedLibraries = await Promise.all(observation.loadedLibraries.map(path => isAbsolute(path) ? realpath(path) : path));
 		const paths = Object.keys(libraries).map(path => join(deployment, path));
 		assert.equal(new Set(observation.loadedLibraries).size, observation.loadedLibraries.length);

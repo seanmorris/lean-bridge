@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { cp, mkdir, readFile, readdir, realpath, rename, rm } from "node:fs/promises";
 import { basename, delimiter, dirname, join, relative, resolve } from "node:path";
 import { sha256 } from "../../src/capsule/node.mjs";
@@ -225,11 +226,10 @@ export const installedJvmCorpus = async ({ library, profile, consumer, handoff, 
 	for(let i = 0; i < 2; ++i)
 	{
 		assert.deepEqual(await readdir(temp), []);
-		const execution = await jvmRun(runtimeJava, ["--enable-native-access=ALL-UNNAMED", `-Djava.io.tmpdir=${temp}`, "-classpath", runtimeClasspath.join(delimiter), javaProfile ? "Consumer" : "ConsumerKt"], deployment, runtimeEnv);
+		const execution = await runCorpusApplication(runtimeJava, ["--enable-native-access=ALL-UNNAMED", `-Djava.io.tmpdir=${temp}`, "-classpath", runtimeClasspath.join(delimiter), javaProfile ? "Consumer" : "ConsumerKt"], deployment, runtimeEnv);
 		observations.push(JSON.parse(execution.stdout));
 		if(fixture?.captureRuntimeExecutions)
 		{
-			assert.equal(execution.stderr, "");
 			runtimeExecutions.push({ ...execution, observation: structuredClone(observations.at(-1)) });
 		}
 		assert.deepEqual(await readdir(temp), [], "Normal exit must remove extracted native assets");

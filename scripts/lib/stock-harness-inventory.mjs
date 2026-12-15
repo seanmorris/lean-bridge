@@ -8,7 +8,7 @@ const childApis=new Set(["exec","execSync","execFile","execFileSync","spawn","sp
 const toolModule="tests/helpers/native-effect-consumers.mjs";
 const trackedHelpers=new Map([
 	[toolModule,["runNativeTool","runNativeApplication"]]
-	, ["tests/helpers/installed-sdk-application.mjs",["runSdkApplication"]]
+	, ["tests/helpers/installed-sdk-application.mjs",["runSdkApplication","runCorpusApplication"]]
 	, ["scripts/lib/stock-clean-exec.mjs",["runCleanStockApplication"]]
 	, ["scripts/lib/stock-jvm-application.mjs",["runInstalledJvm"]]
 	, ["scripts/lib/stock-checked-child.mjs",["runCheckedStockChild","runCheckedStockProcess"]]

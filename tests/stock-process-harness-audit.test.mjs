@@ -6,7 +6,7 @@ import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {runInstalledJvm} from "../scripts/lib/stock-jvm-application.mjs";
-import {runSdkApplication} from "./helpers/installed-sdk-application.mjs";
+import {runCorpusApplication,runSdkApplication} from "./helpers/installed-sdk-application.mjs";
 import {runNativeApplication,runNativeTool,runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
@@ -29,6 +29,30 @@ test("installed JVM applications reject even whitespace at shutdown and keep the
 	}
 });
 
+test("installed corpus output cannot hide diagnostics at exit, even without recording a receipt",async()=>{
+	const source='console.log(JSON.stringify([process.argv[1],process.env.PATH]));';
+	const run=end=>runCorpusApplication(process.execPath,["-e",source+end,"request.json"],process.cwd(),{PATH: "/no-tools"});
+	assert.deepEqual(await run(""),{code: 0,stdout: '["request.json","/no-tools"]\n',stderr: ""});
+	for(const late of ["late failure"," ","\n"])
+		await assert.rejects(run('process.on("exit",()=>process.stderr.write('+JSON.stringify(late)+'))'),/Unexpected diagnostic/u);
+	await assert.rejects(run("process.exitCode=2"),/exited with status 2/u);
+});
+test("corpus applications use the checked launcher for initial and repeated observations",async()=>{
+	for(const [profile,commands] of [
+		["node",["process.execPath, [program"]]
+		, ["native",["interpreter","ruby","perl","perl"]]
+		, ["c-family",["executable","executable"]]
+		, ["rust",["executable","executable"]]
+		, ["dotnet",["runtimeHost"]],["wit",["executable"]],["jvm",["runtimeJava"]]
+	]) {
+		const path="tests/helpers/type-corpus-"+profile+".mjs";
+		const {guardCalls}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+		const sites=guardCalls.filter(site=>site.api==="runCorpusApplication"&&site.stderr==="require-empty");
+		assert.equal(sites.length,commands.length,path);
+		for(const [index,command] of commands.entries())
+			assert.ok(sites[index].call.startsWith("runCorpusApplication("+command),path+": "+sites[index].call);
+	}
+});
 test("native SDK programs reject shutdown diagnostics after successful public output",async t=>{
 	const dir=await mkdtemp(join(tmpdir(),"stock-sdk-terminal-"));
 	t.after(()=>rm(dir,{recursive: true,force: true}));

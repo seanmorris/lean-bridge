@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { copyFile, mkdir, readFile, readdir, realpath, rename, rm, symlink } from "node:fs/promises";
@@ -145,7 +146,7 @@ export const installedCFamilyCorpus = async ({ library, profile, consumer, hando
 		await rename(join(project, path), executable);
 		executables[name] = await digest(executable);
 		stock[name] = { installed: await checkLoader(installed, executable) };
-		before[name] = (await run(executable, [], root, clean)).stdout;
+		before[name] = (await runCorpusApplication(executable, [], root, clean)).stdout;
 		await rename(executable, join(deployment, "bin", `consumer-${name}`));
 	}
 	cFamily.executables = executables;
@@ -160,7 +161,7 @@ export const installedCFamilyCorpus = async ({ library, profile, consumer, hando
 		assert.deepEqual(stock[name].relocated, stock[name].installed);
 		for(let attempt = 0; attempt < 2; attempt++)
 		{
-			const stdout = (await run(executable, [], root, clean)).stdout;
+			const stdout = (await runCorpusApplication(executable, [], root, clean)).stdout;
 			assert.equal(stdout, before[name]); observations.push(JSON.parse(stdout));
 		}
 		stock[name].stdout = sha256(before[name]);

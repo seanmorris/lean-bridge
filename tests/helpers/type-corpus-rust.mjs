@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { chmod, mkdir, readFile, readdir, realpath, rename, rm, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -163,8 +164,8 @@ export const installedRustCorpus = async ({ library, consumer, handoff, pkg, dep
 	await rm(project, { recursive: true, force: true });
 	assert.deepEqual(await readdir(root), ["relocated-consumer"]);
 	const registryBefore = (await readdir("/tmp")).filter(name => /^lean-bridge-rust-(?:v1|assets)-/.test(name)).sort();
-	const actual = JSON.parse((await run(executable, [], root, { ...clean, CARGO_HOME: "/unavailable", RUSTC: "/unavailable" })).stdout);
-	const repeated = JSON.parse((await run(executable, [], root, { ...clean, CARGO_HOME: "/unavailable", RUSTC: "/unavailable" })).stdout);
+	const actual = JSON.parse((await runCorpusApplication(executable, [], root, { ...clean, CARGO_HOME: "/unavailable", RUSTC: "/unavailable" })).stdout);
+	const repeated = JSON.parse((await runCorpusApplication(executable, [], root, { ...clean, CARGO_HOME: "/unavailable", RUSTC: "/unavailable" })).stdout);
 	assert.deepEqual(actual, repeated);
 	assert.deepEqual((await readdir("/tmp")).filter(name => /^lean-bridge-rust-(?:v1|assets)-/.test(name)).sort(), registryBefore);
 	rust.normalExitCleanup = true;

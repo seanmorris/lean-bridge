@@ -298,6 +298,408 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "da3e7f3984ba7da2bc942c8561a5023cdf373a22f5a0794e0a312680fa0fc44a",
+      "edits": [
+        {
+          "start": 124419,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 161692,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 175215,
+          "current": "          \"sha256\": \"cf1aa44c92032c05f29df33c9c22f4715d61abaa881a1d031eefafb41846bb04\"\n",
+          "previous": "          \"sha256\": \"1d496909b1e2691eb234c7139fc4860cb0b944c9887dcfa83d81201e9785c18b\"\n"
+        },
+        {
+          "start": 217366,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 228588,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 282233,
+          "current": "          \"sha256\": \"cf1aa44c92032c05f29df33c9c22f4715d61abaa881a1d031eefafb41846bb04\"\n",
+          "previous": "          \"sha256\": \"1d496909b1e2691eb234c7139fc4860cb0b944c9887dcfa83d81201e9785c18b\"\n"
+        },
+        {
+          "start": 333453,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 354559,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 387535,
+          "current": "          \"sha256\": \"cf1aa44c92032c05f29df33c9c22f4715d61abaa881a1d031eefafb41846bb04\"\n",
+          "previous": "          \"sha256\": \"1d496909b1e2691eb234c7139fc4860cb0b944c9887dcfa83d81201e9785c18b\"\n"
+        },
+        {
+          "start": 428308,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 445122,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 479194,
+          "current": "          \"sha256\": \"cf1aa44c92032c05f29df33c9c22f4715d61abaa881a1d031eefafb41846bb04\"\n",
+          "previous": "          \"sha256\": \"1d496909b1e2691eb234c7139fc4860cb0b944c9887dcfa83d81201e9785c18b\"\n"
+        },
+        {
+          "start": 540083,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 558447,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 629316,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 647360,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 686686,
+          "current": "          \"sha256\": \"62723dba38a5f89f27af6dc9eda66e9b4cca3d4cc3f0290b49440a24ac9bc0b2\"\n",
+          "previous": "          \"sha256\": \"7d95467dbd22a2458ffaafb2109501fa79920100b3521570f7ac33033ddbbc0e\"\n"
+        },
+        {
+          "start": 686845,
+          "current": "          \"sha256\": \"27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23\"\n",
+          "previous": "          \"sha256\": \"d76e871b4f76c524d44a2be6fda23d73a9b3162d9bca9eafe113f1a38f9f4f43\"\n"
+        },
+        {
+          "start": 687164,
+          "current": "          \"sha256\": \"e2d61c6468db22f4287297b093e6eecc746494cdd131ca50cfad8be27605b0af\"\n",
+          "previous": "          \"sha256\": \"d07eabf8ec820e77e57f9d72b5b44965f7652d212c037769e92944205404f7ab\"\n"
+        },
+        {
+          "start": 732880,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 747266,
+          "current": "          \"sha256\": \"6839fbaca854c369cd162a59ccb52360842172c7520f4717816a242e577245be\"\n",
+          "previous": "          \"sha256\": \"a6a229e5c8cfa2d4b07decbbbdce6daebf23459f78c778e43bd1786d224649b3\"\n"
+        },
+        {
+          "start": 758210,
+          "current": "          \"sha256\": \"9cd417e2271b58d8e13caf81349087a20fa532cda36a2f63ae4975d603736828\"\n",
+          "previous": "          \"sha256\": \"224755b00b134b64b3b51adb39f7eb4c3ebf8a9245478b3c0a32e6b30d9d4611\"\n"
+        },
+        {
+          "start": 758369,
+          "current": "          \"sha256\": \"27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23\"\n",
+          "previous": "          \"sha256\": \"d76e871b4f76c524d44a2be6fda23d73a9b3162d9bca9eafe113f1a38f9f4f43\"\n"
+        },
+        {
+          "start": 769777,
+          "current": "          \"sha256\": \"9cd417e2271b58d8e13caf81349087a20fa532cda36a2f63ae4975d603736828\"\n",
+          "previous": "          \"sha256\": \"224755b00b134b64b3b51adb39f7eb4c3ebf8a9245478b3c0a32e6b30d9d4611\"\n"
+        },
+        {
+          "start": 781372,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 836586,
+          "current": "          \"sha256\": \"e2d61c6468db22f4287297b093e6eecc746494cdd131ca50cfad8be27605b0af\"\n",
+          "previous": "          \"sha256\": \"d07eabf8ec820e77e57f9d72b5b44965f7652d212c037769e92944205404f7ab\"\n"
+        },
+        {
+          "start": 905371,
+          "current": "          \"sha256\": \"cf1aa44c92032c05f29df33c9c22f4715d61abaa881a1d031eefafb41846bb04\"\n",
+          "previous": "          \"sha256\": \"1d496909b1e2691eb234c7139fc4860cb0b944c9887dcfa83d81201e9785c18b\"\n"
+        },
+        {
+          "start": 1121367,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        },
+        {
+          "start": 1246261,
+          "current": "          \"sha256\": \"8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9\"\n",
+          "previous": "          \"sha256\": \"7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53\"\n"
+        },
+        {
+          "start": 1368155,
+          "current": "          \"sha256\": \"2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a\"\n",
+          "previous": "          \"sha256\": \"ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "0565959cbe7be65fa962c1331f69b587797ff512d5206db502ef60806ce9bd7c"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "62723dba38a5f89f27af6dc9eda66e9b4cca3d4cc3f0290b49440a24ac9bc0b2",
+      "edits": [
+        {
+          "start": 144,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 8740,
+          "current": "\tconst observation = JSON.parse((await runCorpusApplication(process.execPath, [program, \"request.json\"], root, clean)).stdout);\n",
+          "previous": "\tconst observation = JSON.parse((await run(process.execPath, [program, \"request.json\"], root, clean)).stdout);\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-node.mjs",
+      "previousSha256": "7d95467dbd22a2458ffaafb2109501fa79920100b3521570f7ac33033ddbbc0e"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "9f3559b9c97fe403faba99ff48b234dd3ca8dfc4aca15b60bede58c44652493b",
+      "edits": [
+        {
+          "start": 143,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4141,
+          "current": "\t\texecuted = await runCorpusApplication(interpreter, [\"-I\", source, \"request.json\"], root, clean);\n",
+          "previous": "\t\texecuted = await run(interpreter, [\"-I\", source, \"request.json\"], root, clean);\n"
+        },
+        {
+          "start": 4757,
+          "current": "\t\texecuted = await runCorpusApplication(ruby, [source, \"request.json\"], root, env);\n",
+          "previous": "\t\texecuted = await run(ruby, [source, \"request.json\"], root, env);\n"
+        },
+        {
+          "start": 5725,
+          "current": "\t\t\tconst loaded = await runCorpusApplication(perl, [`-M${module}`, \"-e\", `print $INC{${JSON.stringify(file)}}`], root, { ...clean, PERL5LIB: perl5lib });\n",
+          "previous": "\t\t\tconst loaded = await run(perl, [`-M${module}`, \"-e\", `print $INC{${JSON.stringify(file)}}`], root, { ...clean, PERL5LIB: perl5lib });\n"
+        },
+        {
+          "start": 6225,
+          "current": "\t\texecuted = await runCorpusApplication(perl, [source, \"request.json\"], root, { ...clean, PERL5LIB: perl5lib });\n",
+          "previous": "\t\texecuted = await run(perl, [source, \"request.json\"], root, { ...clean, PERL5LIB: perl5lib });\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-native.mjs",
+      "previousSha256": "a186fdabc9fdf87b077e37615a649b0fb7e71ae0de9c3f384ad20eaec57e97e4"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "9cd417e2271b58d8e13caf81349087a20fa532cda36a2f63ae4975d603736828",
+      "edits": [
+        {
+          "start": 146,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 10553,
+          "current": "\t\tbefore[name] = (await runCorpusApplication(executable, [], root, clean)).stdout;\n",
+          "previous": "\t\tbefore[name] = (await run(executable, [], root, clean)).stdout;\n"
+        },
+        {
+          "start": 11244,
+          "current": "\t\t\tconst stdout = (await runCorpusApplication(executable, [], root, clean)).stdout;\n",
+          "previous": "\t\t\tconst stdout = (await run(executable, [], root, clean)).stdout;\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-c-family.mjs",
+      "previousSha256": "224755b00b134b64b3b51adb39f7eb4c3ebf8a9245478b3c0a32e6b30d9d4611"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "8e71830df09fb01d1b03dade6b0ee76f79554dddccd7a8eafcc8304aed51a8a9",
+      "edits": [
+        {
+          "start": 148,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 10951,
+          "current": "\tconst actual = JSON.parse((await runCorpusApplication(executable, [], root, { ...clean, CARGO_HOME: \"/unavailable\", RUSTC: \"/unavailable\" })).stdout);\n\tconst repeated = JSON.parse((await runCorpusApplication(executable, [], root, { ...clean, CARGO_HOME: \"/unavailable\", RUSTC: \"/unavailable\" })).stdout);\n",
+          "previous": "\tconst actual = JSON.parse((await run(executable, [], root, { ...clean, CARGO_HOME: \"/unavailable\", RUSTC: \"/unavailable\" })).stdout);\n\tconst repeated = JSON.parse((await run(executable, [], root, { ...clean, CARGO_HOME: \"/unavailable\", RUSTC: \"/unavailable\" })).stdout);\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-rust.mjs",
+      "previousSha256": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "cf1aa44c92032c05f29df33c9c22f4715d61abaa881a1d031eefafb41846bb04",
+      "edits": [
+        {
+          "start": 143,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9267,
+          "current": "\t\tconst observation = JSON.parse((await runCorpusApplication(executable, [], deployment, clean)).stdout);\n",
+          "previous": "\t\tconst observation = JSON.parse((await run(executable, [], deployment, clean)).stdout);\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-wit.mjs",
+      "previousSha256": "1d496909b1e2691eb234c7139fc4860cb0b944c9887dcfa83d81201e9785c18b"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "6839fbaca854c369cd162a59ccb52360842172c7520f4717816a242e577245be",
+      "edits": [
+        {
+          "start": 147,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 13393,
+          "current": "\tfor(let i = 0; i < 2; ++i) observations.push(JSON.parse((await runCorpusApplication(runtimeHost, [\"Consumer.dll\"], deployment, runtimeEnv)).stdout));\n",
+          "previous": "\tfor(let i = 0; i < 2; ++i) observations.push(JSON.parse((await run(runtimeHost, [\"Consumer.dll\"], deployment, runtimeEnv)).stdout));\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-dotnet.mjs",
+      "previousSha256": "a6a229e5c8cfa2d4b07decbbbdce6daebf23459f78c778e43bd1786d224649b3"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "2f2f5b5f1194ff008b41d1db597d189e34245140b0fd9cc6a7b1f8af68decc5a",
+      "edits": [
+        {
+          "start": 150,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 14764,
+          "current": "\t\tconst execution = await runCorpusApplication(runtimeJava, [\"--enable-native-access=ALL-UNNAMED\", `-Djava.io.tmpdir=${temp}`, \"-classpath\", runtimeClasspath.join(delimiter), javaProfile ? \"Consumer\" : \"ConsumerKt\"], deployment, runtimeEnv);\n",
+          "previous": "\t\tconst execution = await jvmRun(runtimeJava, [\"--enable-native-access=ALL-UNNAMED\", `-Djava.io.tmpdir=${temp}`, \"-classpath\", runtimeClasspath.join(delimiter), javaProfile ? \"Consumer\" : \"ConsumerKt\"], deployment, runtimeEnv);\n"
+        },
+        {
+          "start": 15101,
+          "current": "",
+          "previous": "\t\t\tassert.equal(execution.stderr, \"\");\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-jvm.mjs",
+      "previousSha256": "ad47015a25a7ac117bd17a2f591e7df39c96ddfb79dbd07f4848837c44da4143"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "d8301c266b4e448a4ecb11f7f34f809f9cb58b29734597c42f7c393f1fbc7e71",
+      "edits": [
+        {
+          "start": 221,
+          "current": "const checkedApplication = async options => {\n\tconst result = await processBuildRunner.capture(options);\n\tassert.equal(result.stderr, \"\", `Unexpected diagnostic from ${options.command}: ${result.stderr}`);\n\treturn result;\n};\n\n/**\n * Keep the full execution record for corpus receipts, including JVM replays.\n *\n * @param command - Installed consumer or runtime host.\n * @param args - Arguments for this consumer invocation.\n * @param cwd - Consumer directory.\n * @param env - Original isolated runtime environment.\n */\nexport function runCorpusApplication(command, args, cwd, env)\n{\n\treturn checkedApplication({ command, args, cwd, env, timeoutMs: 180_000 });\n}\n\n",
+          "previous": ""
+        },
+        {
+          "start": 1418,
+          "current": "\tconst { stdout } = await checkedApplication({\n",
+          "previous": "\tconst { stdout, stderr } = await processBuildRunner.capture({\n"
+        },
+        {
+          "start": 1531,
+          "current": "",
+          "previous": "\tassert.equal(stderr, \"\", `Unexpected diagnostic from ${command}: ${stderr}`);\n"
+        }
+      ],
+      "path": "tests/helpers/installed-sdk-application.mjs",
+      "previousSha256": "3a7c10378c5d33e981ba389d6d9b9ecccb0636be3b40523ab747e84a96bf61ac"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "b91d56b7142b59bcbf1608586a2c155d665a2e7ba73a0c3417a99555ebc8c872",
+      "edits": [
+        {
+          "start": 631,
+          "current": "\t, [\"tests/helpers/installed-sdk-application.mjs\",[\"runSdkApplication\",\"runCorpusApplication\"]]\n",
+          "previous": "\t, [\"tests/helpers/installed-sdk-application.mjs\",[\"runSdkApplication\"]]\n"
+        }
+      ],
+      "path": "scripts/lib/stock-harness-inventory.mjs",
+      "previousSha256": "ff7bcf2199171869635e166af59b52c32dd461f7018d56d2837ba01c9357c9d0"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "6457dd6ebe09d978739c87ddb3f94387dd06bf51add191ae0d599e4211d0febf",
+      "edits": [
+        {
+          "start": 518,
+          "current": "import {runCorpusApplication,runSdkApplication} from \"./helpers/installed-sdk-application.mjs\";\n",
+          "previous": "import {runSdkApplication} from \"./helpers/installed-sdk-application.mjs\";\n"
+        },
+        {
+          "start": 2666,
+          "current": "test(\"installed corpus output cannot hide diagnostics at exit, even without recording a receipt\",async()=>{\n\tconst source='console.log(JSON.stringify([process.argv[1],process.env.PATH]));';\n\tconst run=end=>runCorpusApplication(process.execPath,[\"-e\",source+end,\"request.json\"],process.cwd(),{PATH: \"/no-tools\"});\n\tassert.deepEqual(await run(\"\"),{code: 0,stdout: '[\"request.json\",\"/no-tools\"]\\n',stderr: \"\"});\n\tfor(const late of [\"late failure\",\" \",\"\\n\"])\n\t\tawait assert.rejects(run('process.on(\"exit\",()=>process.stderr.write('+JSON.stringify(late)+'))'),/Unexpected diagnostic/u);\n\tawait assert.rejects(run(\"process.exitCode=2\"),/exited with status 2/u);\n});\ntest(\"corpus applications use the checked launcher for initial and repeated observations\",async()=>{\n\tfor(const [profile,commands] of [\n\t\t[\"node\",[\"process.execPath, [program\"]]\n\t\t, [\"native\",[\"interpreter\",\"ruby\",\"perl\",\"perl\"]]\n\t\t, [\"c-family\",[\"executable\",\"executable\"]]\n\t\t, [\"rust\",[\"executable\",\"executable\"]]\n\t\t, [\"dotnet\",[\"runtimeHost\"]],[\"wit\",[\"executable\"]],[\"jvm\",[\"runtimeJava\"]]\n\t]) {\n\t\tconst path=\"tests/helpers/type-corpus-\"+profile+\".mjs\";\n\t\tconst {guardCalls}=inspectStockHarnessSource(path,await readFile(path,\"utf8\"));\n\t\tconst sites=guardCalls.filter(site=>site.api===\"runCorpusApplication\"&&site.stderr===\"require-empty\");\n\t\tassert.equal(sites.length,commands.length,path);\n\t\tfor(const [index,command] of commands.entries())\n\t\t\tassert.ok(sites[index].call.startsWith(\"runCorpusApplication(\"+command),path+\": \"+sites[index].call);\n\t}\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "b090a27f467a39f2f2c979d9cff03ea838332c7e43fae39897b98a70adbc6519"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "6ba5d11208ed7e19192a99662aee473d29844dc5739a61d0071af3fc25a575e1",
+      "edits": [
+        {
+          "start": 8577,
+          "current": "### Installed type corpus\n\nThe Node, Python, Ruby, Perl, C/C++, Rust, .NET, JVM and WIT runners check\neach installed application for a successful exit and empty stderr before\nreading its output. This includes the Perl module probes, both sides of C/C++\nrelocation and JVM runs without detailed receipt capture. Compilers, installers\nand version probes retain their own diagnostic policies.\n\nThe regression test sends valid JSON followed by a shutdown diagnostic.\nRejecting that process checks the launcher; it does not retroactively certify\nan earlier package run. Installed acceptance requires fresh executions.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "e39ef67b85a4434d97533b37749a190c44f188b58c07e518a9e438bde15cb5b3"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23",
+      "edits": [
+        {
+          "start": 35481,
+          "current": "\tpaths.push(\"tests/helpers/installed-sdk-application.mjs\");\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/type-corpus.mjs",
+      "previousSha256": "d76e871b4f76c524d44a2be6fda23d73a9b3162d9bca9eafe113f1a38f9f4f43"
+    },
+    {
+      "baseline": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
+      "currentSha256": "e2d61c6468db22f4287297b093e6eecc746494cdd131ca50cfad8be27605b0af",
+      "edits": [
+        {
+          "start": 23886,
+          "current": "\tassert.equal(identity.files.length, 60);\n\tassert.equal(new Set(identity.files.map(file => file.path)).size, 60);\n\tassert.ok(identity.files.some(file => file.path === \"tests/helpers/installed-sdk-application.mjs\"));\n",
+          "previous": "\tassert.equal(identity.files.length, 59);\n\tassert.equal(new Set(identity.files.map(file => file.path)).size, 59);\n"
+        }
+      ],
+      "path": "tests/type-corpus.test.mjs",
+      "previousSha256": "d07eabf8ec820e77e57f9d72b5b44965f7652d212c037769e92944205404f7ab"
+    },
+    {
       "previousCommit": "7dfc3741511cebc508e45009ef470b704c343b71",
       "currentSha256": "0565959cbe7be65fa962c1331f69b587797ff512d5206db502ef60806ce9bd7c",
       "edits": [

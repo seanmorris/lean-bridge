@@ -82,6 +82,18 @@ stop after the first file and leave the aggregate absent. With clean exits
 the owned-record and recursive matrices run 16 and 8 workers respectively
 before collection. This tests the launchers, not the installed packages.
 
+### Installed type corpus
+
+The Node, Python, Ruby, Perl, C/C++, Rust, .NET, JVM and WIT runners check
+each installed application for a successful exit and empty stderr before
+reading its output. This includes the Perl module probes, both sides of C/C++
+relocation and JVM runs without detailed receipt capture. Compilers, installers
+and version probes retain their own diagnostic policies.
+
+The regression test sends valid JSON followed by a shutdown diagnostic.
+Rejecting that process checks the launcher; it does not retroactively certify
+an earlier package run. Installed acceptance requires fresh executions.
+
 ### Native task and copied-value applications
 
 The installed C and C++ programs must exit with empty stderr, including
