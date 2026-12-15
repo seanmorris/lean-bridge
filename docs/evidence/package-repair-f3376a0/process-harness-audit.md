@@ -190,6 +190,21 @@ done
 
 From the repaired checkout, repeat the Dials and Station commands with `--repair` and fresh output names. For each signature suite run `node "$verifier/scripts/reinstall-repaired-composer-signatures.mjs" "$PWD" "$suite" 49070690801 150943307393 "$scratch/composer-$suite-installs.json"`.
 
+## Native PHP values and workers
+
+The guarded Composer replays rechecked 46 positions on the original and repaired archives. Every report matched byte for byte. Run the verifier scripts below with the package audit's pinned PHP consumer image, a new output file per invocation and a clean product checkout for each release.
+
+| Contract | Earlier release | Repaired release | Positions |
+| --- | --- | --- | ---: |
+| Recursive values and alias callbacks | [Control](php-recursive-install-control.json) | [Installs](php-recursive-installs.json) | 12 |
+| Direct Fin arguments and results | [Original handoffs](../candidate-226b7fe8/php-direct-fin.json) | [Installs](php-direct-fin-installs.json) | 4 |
+| Nullable values | [Control](php-native-null-control.json) | [Installs](php-native-null.json) | 10 |
+| Native PHP workers | [Control](php-worker-install-control.json) | [Installs](php-workers.json) | 20 |
+
+For recursive values, run `node scripts/reinstall-recursive-composer.mjs control "$output"` and repeat with `repaired`. For direct Fin, run `node "$verifier/scripts/reinstall-native-php-direct-fin.mjs" --control "$output"` from the earlier checkout and use `--repair` from the repaired checkout. The earlier independent report has SHA-256 `c4e61028ca8509f73fd9f7206fc03dfc55c130948be2b474b0e1ee98648f617f`. Each route reproduced the original handoff and the same public and boundary observations as its repaired counterpart, including both PHP strictness modes after relocation.
+
+For nullable values run `node "$verifier/scripts/replay-candidate-php-host-null.mjs" "$PWD" php-native "$output" --control` from the earlier checkout and repeat with `--repair` from the repaired checkout. For workers, set `LEAN_BRIDGE_PHP_SCHEDULER_CACHE` to the two [verified scheduler distributions](../../../.github/workflows/candidate-php-workers.yml). Run `node "$verifier/scripts/replay-candidate-php-workers.mjs" --install-control "$PWD" "$output"` from the earlier checkout. From the repaired checkout, replace `--install-control` with `--repair 49034084315 150824668849`.
+
 ## Ruby worker clients
 
 The guarded public Ruby application reproduced the [original](ruby-worker-install-control.json) and [repaired](ruby-workers.json) worker-pair receipts byte-for-byte on both author routes. Run `node scripts/replay-candidate-ruby-workers.mjs --rehearse-repair "$historicalUploads" "$scratch/control.json"` and `node scripts/replay-candidate-ruby-workers.mjs --repair 49029738608 150810617460 "$repairedUploads" "$scratch/repair.json"` with the pinned MRI and compare the outputs to those receipts.

@@ -5,6 +5,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {installedManagedProof} from "./repaired-managed-proof-inventory.mjs";
 import {managedRefinementReceiptCases} from "./repaired-managed-refinement-deliveries.mjs";
 import {installedManagedSignatures} from "./repaired-managed-signature-inventory.mjs";
+import {repairedManagedOwnedPositions} from "./repaired-managed-owned-inventory.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
@@ -41,14 +42,36 @@ async function recheckCallbacks(check)
 }
 
 /**
+ * Reauthenticate the full and result-only ownership packages for each installer.
+ *
+ * @param check - Compare the complete fresh reports or reconstruct the recorded observations.
+ */
+async function recheckOwnership(check)
+{
+	const positions=[];
+	for(const [group,manager] of [["dotnet","nuget"],["jvm","maven"],["php","composer"]])
+	{
+		const stem="owned-"+manager;
+		const old=await read("../candidate-226b7fe8/owned-"+(group==="php"?"native-php":manager)+".json");
+		const control=await read(stem+"-install-controls.json"),fresh=await read(stem+"-installs.json");
+		const builds=await read(stem+".json");
+		positions.push(...repairedManagedOwnedPositions(group,old,control,builds,fresh,new Set(positions)));
+		const deployments=report=>group==="dotnet"?report.installs.map(row=>row.trace):[];
+		await check(stem+"-install-controls",JSON.parse(control),deployments);
+		await check(stem+"-installs",JSON.parse(fresh),deployments);
+	}
+	return positions;
+}
+
+/**
  * Compare whole application reports, recording rather than erasing the local deployment digests.
  *
- * @param family - Proof erasure, bounded/default signatures or checked callbacks.
+ * @param family - Proof erasure, bounded/default signatures, ownership or checked callbacks.
  * @param source - Full fresh client reader during collection, retained receipt during offline verification.
  */
 export async function managedProcessAudit(family,source)
 {
-	assert.ok(["proof","signatures","callbacks"].includes(family));
+	assert.ok(["proof","signatures","callbacks","ownership"].includes(family));
 	const full=typeof source==="function",reports={};
 	const check=async(name,original,deployments=clients)=>{
 		const expected=structuredClone(original),traces=deployments(expected);
@@ -63,7 +86,8 @@ export async function managedProcessAudit(family,source)
 		if(full)assert.deepEqual(fresh,expected,name);
 		reports[name]={parent: hash(original),deployed,report: hash(expected)};
 	};
-	const positions=await (family==="callbacks"?recheckCallbacks(check):recheckApplications(family,check));
+	const handlers={callbacks: recheckCallbacks,ownership: recheckOwnership};
+	const positions=await (Object.hasOwn(handlers,family)?handlers[family](check):recheckApplications(family,check));
 	const receipt={family,positions,reports};
 	if(!full)assert.deepEqual(receipt,source);
 	return receipt;

@@ -6,6 +6,24 @@ import {sha256} from "../src/capsule/node.mjs";
 import {managedProcessAudit} from "../scripts/lib/stock-managed-process-audit.mjs";
 
 const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
+test("a local NuGet build cannot hide a different owner, package or relocated result",async()=>{
+	for(const [report,change] of [
+		["owned-nuget-install-controls",row=>{row.trace.relocated="wrong";}]
+		, ["owned-nuget-installs",row=>{row.trace.api="1".repeat(64);}]
+		, ["owned-maven-install-controls",row=>{delete row.clients.kotlin;}]
+		, ["owned-maven-installs",row=>{row.clients.java.relocated="wrong";}]
+		, ["owned-composer-install-controls",row=>{row.trace.archive="2".repeat(64);}]
+		, ["owned-composer-installs",row=>{delete row.trace.calls;}]
+	]) {
+		await assert.rejects(managedProcessAudit("ownership",async name=>{
+			const value=JSON.parse(await read(name));
+			if(name.startsWith("owned-nuget-"))value.installs[3].trace.deployed="3".repeat(64);
+			if(name===report)change(value.installs[3]);
+			return value;
+		}),new RegExp(report,"u"));
+	}
+});
+
 test("checked callbacks require both repaired suites and all eight historical Maven/Composer controls",async()=>{
 	const raw=await read("managed-callbacks-process-audit");
 	assert.equal(sha256(raw),"5b3aa777afe17e5c52cdf4abd1ad7071d9ca7932ab5782825b651221a76512f8");
