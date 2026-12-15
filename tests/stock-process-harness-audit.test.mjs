@@ -77,6 +77,12 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		const source=(await readFile(new URL("../"+path,import.meta.url),"utf8")).replace(/\s/gu,"");for(const text of required)assert.ok(source.includes(text.replace(/\s/gu,"")),path+": "+text);assert.ok(source.includes("execFileSync"),path+": tool-only commands remain distinct");
 	}
 });
+test("PHP-Wasm prices use the verifier's Node and Chromium guards instead of the historical SDK launchers",async()=>{
+	const code=await readFile(new URL("../scripts/lib/repaired-zend-price-installs.mjs",import.meta.url),"utf8");
+	assert.ok(code.includes('runCleanStockApplication(process.execPath,["installed-node.mjs"'));
+	assert.ok(code.includes('import {exerciseInstalledIOBrowser} from "../../tests/helpers/php-wasm-io-installed-browser.mjs"'));
+	assert.doesNotMatch(code,/runNativeTool|load\("tests\/helpers\/php-wasm-io-installed-browser/u);
+});
 test("isolated WIT and signature payloads carry the actual shared guard rather than referring back to the verifier checkout",async()=>{
 	for(const path of ["scripts/lib/repaired-wit-sdk-consumer.mjs","scripts/lib/repaired-recursive-wit-consumer.mjs"])
 	{
