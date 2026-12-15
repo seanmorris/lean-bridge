@@ -1,0 +1,33 @@
+{
+  "authors": {
+    "ordinary-source": {
+      "configuration": "9a0e0254d14bfc70c3351887b363800c1835b024cab21df36263a93ddf40241f",
+      "review": null,
+      "snapshot": "75b6e7ec3644316265b42e592fe52b90f49f4dc06b24457cb50d01ec52ca9b4a",
+      "tree": "52970157fe7d07da3d9de123af8eef376a93606acb156c10c3135063a338925a"
+    },
+    "reviewed-ir": {
+      "configuration": "1143810a2909bc65dbdd25f7f4c74464cbb97779c511fed7f4c6e4a6747f7820",
+      "review": "4a8ffb84aedf7343141afa6ad07ca7e2e7aa004611e49b205c88d1e35eb63511",
+      "snapshot": "391aeb1bc1ee5cee4de5f4673bfe9905f859f064a0b19674cc545d88f77fe112",
+      "tree": "2a53ec648028721af90e87514368c3792f85c0ed2ea258ce262bb6cf3f78bad8"
+    }
+  },
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "review": "4a8ffb84aedf7343141afa6ad07ca7e2e7aa004611e49b205c88d1e35eb63511",
+  "sources": {
+    "generated:Recursive.lean": "69402eaba7ec7eddd53767782327f8aeaafb429ee160208a74e9fea5201a9c11",
+    "tests/fixtures/onboarding/npm-recursive/Recursive.lean": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+    "tests/fixtures/onboarding/npm-recursive/lakefile.toml": "b239924759d92c81602411eff6fed58516504a385e430b0d766d87c5f4f63fc7",
+    "tests/fixtures/onboarding/npm-recursive/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+    "tests/helpers/native-recursive-cpp.mjs": "84dd7cd6a1511446fff4efca5bd5a327c59093e321b250866f9ac7da31b5374f",
+    "tests/helpers/native-recursive-gmp.mjs": "8f01fb2c5ccd8bf4b8eaa9b90091e3c20dc18c4384f7070cc8f68d3fd998af10",
+    "tests/helpers/native-recursive-reviewed.mjs": "110c4cd45b95b3f0660cac0aae48f0db3af989b21e79fec83aa3baad75d3e439",
+    "tests/helpers/native-recursive-transport.mjs": "f6fa961b51501f6c287c614f351ad32746a3be82645517cd87d855e6fcbbc6eb",
+    "tests/helpers/recursive-carriers.mjs": "ab60b62a8ce5a47350946ff12d6a4de4bab1d682f8b79473c2b45dd0dbc899cd",
+    "tests/helpers/recursive-fixture.mjs": "18973bd78828c2bf98b3cf26191f2ff1b5d8fa32ab1d16dad31374b59a928dbb",
+    "verifier:candidate-zend-envelope/consumer.php": "9b5ecb40adb0016ac3652e3fc9737cf49ef96346d15f5af06b9ae71f1c3e0b03",
+    "verifier:candidate-zend-envelope/installed.mjs": "390d510636a76de70b6483b1cdcd1fd4623a8285ea36b8fa05fe4d74ed3afa02"
+  }
+}
