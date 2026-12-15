@@ -6,6 +6,8 @@ import {installedManagedProof} from "./repaired-managed-proof-inventory.mjs";
 import {managedRefinementReceiptCases} from "./repaired-managed-refinement-deliveries.mjs";
 import {installedManagedSignatures} from "./repaired-managed-signature-inventory.mjs";
 import {repairedManagedOwnedPositions} from "./repaired-managed-owned-inventory.mjs";
+import {installedOptionReplyCases} from "./stock-option-reply-installs.mjs";
+import {installedDirectSubtype} from "./repaired-direct-subtype-installs.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
@@ -64,14 +66,53 @@ async function recheckOwnership(check)
 }
 
 /**
+ * Compare both public programs per callback result, including strict and weak PHP.
+ *
+ * @param check - Full report comparison or offline reconstruction.
+ */
+async function recheckOptionReplies(check)
+{
+	const positions=await installedOptionReplyCases(read,new Set());
+	for(const group of ["dotnet","jvm","php-native"])for(const suffix of ["install-control","installs"])
+	{
+		const name="managed-option-fin-"+group+"-"+suffix;
+		await check(name,JSON.parse(await read(name+".json")),report=>
+			group==="dotnet"?report.rows.flatMap(row=>row.results.map(result=>result.trace)):[]);
+	}
+	return positions;
+}
+
+/**
+ * Recheck the three changed transports, excluding the separate unchanged Rust launcher.
+ *
+ * @param check - Full report comparison or offline reconstruction.
+ */
+async function recheckSubtype(check)
+{
+	const original=await installedDirectSubtype(read,new Set());
+	const profiles=["dotnet","php-native","ruby"];
+	for(const age of ["control","repaired"])
+	{
+		const suffix=age==="control"?"install-control":"installs";
+		const {apps}=JSON.parse(await read("direct-subtype-"+suffix+".json"));
+		for(const profile of profiles)await check("direct-subtype-"+age+"-"+profile,apps[profile],report=>
+			profile==="dotnet"?report.rows.flatMap(row=>row.app.applications):[]);
+	}
+	const positions=original.filter(id=>profiles.includes(id.split("/")[0]));
+	assert.equal(positions.length,6);
+	return positions;
+}
+
+/**
  * Compare whole application reports, recording rather than erasing the local deployment digests.
  *
- * @param family - Proof erasure, bounded/default signatures, ownership or checked callbacks.
+ * @param family - Installed client family whose original inventory is independently authenticated.
  * @param source - Full fresh client reader during collection, retained receipt during offline verification.
  */
 export async function managedProcessAudit(family,source)
 {
-	assert.ok(["proof","signatures","callbacks","ownership"].includes(family));
+	const handlers={callbacks: recheckCallbacks,ownership: recheckOwnership,"option-fin": recheckOptionReplies,subtype: recheckSubtype};
+	assert.ok(["proof","signatures"].includes(family)||Object.hasOwn(handlers,family));
 	const full=typeof source==="function",reports={};
 	const check=async(name,original,deployments=clients)=>{
 		const expected=structuredClone(original),traces=deployments(expected);
@@ -86,7 +127,6 @@ export async function managedProcessAudit(family,source)
 		if(full)assert.deepEqual(fresh,expected,name);
 		reports[name]={parent: hash(original),deployed,report: hash(expected)};
 	};
-	const handlers={callbacks: recheckCallbacks,ownership: recheckOwnership};
 	const positions=await (Object.hasOwn(handlers,family)?handlers[family](check):recheckApplications(family,check));
 	const receipt={family,positions,reports};
 	if(!full)assert.deepEqual(receipt,source);

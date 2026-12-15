@@ -127,6 +127,12 @@ node scripts/collect-signature-applications.mjs "$family" "$stage" "$reports" "$
 
 Compare the earlier output with its complete control file and the repaired output with the canonical `applications` object in its receipt.
 
+## C, C++ and Wasmtime iterators
+
+The guarded offline launcher reproduced all six deployed iterator clients on each product. Both outputs matched the [iterator receipt](iterator-sdks.json) byte for byte, including the bundled observer, package identities and failure controls. The SHA-256 digests are `b715d5d1930cb531ed3390bd2242eb3fbffb4729c6365fd9cb7d4cab67964815` for the canonical `previousStock` object and `8905dde86cea72b3f87549cc40bf08de9e37465c31dca7d941b07dd0b6a3cf69` for `apps`. This rechecks six positions.
+
+Run `node scripts/check-successor-iterator-upload.mjs --stage --control "$stage"` and then `LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-iterator-applications.mjs "$stage" "$output"`. Repeat with `--repair` and new paths. Each application consumes only its own SDK in a network-disabled container.
+
 ## Managed iterator shutdown
 
 The guarded Dials applications use the original 90-second deadline and output budget. Java and Kotlin run both iteration and shutdown in a fresh working directory. The repaired client runs each again after relocation, with only the Java base module available. The [earlier Maven receipt](../candidate-226b7fe8/jvm-immediate.json) reproduced byte for byte. The repaired report matched the full `result` in the [Maven iterator receipt](maven-iterator-installs.json), SHA-256 `882321f280948341b63d9bae6de659f7e14ed083040eeb8cd4b46069f3549998` for that result. These are four existing positions.

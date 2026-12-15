@@ -24,6 +24,41 @@ test("a local NuGet build cannot hide a different owner, package or relocated re
 	}
 });
 
+test("optional Fin replies retain negative calls and the exact installed package on every host",async()=>{
+	for(const [report,change] of [
+		["managed-option-fin-dotnet-installs",result=>{result.trace.relocated="wrong";}]
+		, ["managed-option-fin-jvm-install-control",result=>{delete result.trace.resolution;}]
+		, ["managed-option-fin-php-native-installs",result=>{delete result.trace.observations.relocated;}]
+	]) {
+		await assert.rejects(managedProcessAudit("option-fin",async name=>{
+			const value=JSON.parse(await read(name));
+			if(name.includes("-dotnet-"))value.rows[0].results[0].trace.deployed="4".repeat(64);
+			if(name===report)change(value.rows[0].results[1]);
+			return value;
+		}),new RegExp(report,"u"));
+	}
+});
+
+test("direct Subtype rechecks include exactly the changed launchers and both public programs",async()=>{
+	const load=async name=>{
+		const source=name.includes("-control-")?"direct-subtype-install-control":"direct-subtype-installs";
+		return JSON.parse(await read(source)).apps[name.replace(/^direct-subtype-(control|repaired)-/u,"")];
+	};
+	const audit=await managedProcessAudit("subtype",load);
+	assert.deepEqual([...new Set(audit.positions.map(id=>id.split("/")[0]))].sort(),["dotnet","php-native","ruby"]);
+	assert.equal(audit.positions.length,6);
+	assert.equal(Object.keys(audit.reports).length,6);
+	for(const profile of ["dotnet","php-native","ruby"])
+	{
+		const target="direct-subtype-repaired-"+profile;
+		await assert.rejects(managedProcessAudit("subtype",async name=>{
+			const report=await load(name);
+			if(name===target)report.rows[1].sources.pop();
+			return report;
+		}),new RegExp(target,"u"));
+	}
+});
+
 test("checked callbacks require both repaired suites and all eight historical Maven/Composer controls",async()=>{
 	const raw=await read("managed-callbacks-process-audit");
 	assert.equal(sha256(raw),"5b3aa777afe17e5c52cdf4abd1ad7071d9ca7932ab5782825b651221a76512f8");
