@@ -17,20 +17,30 @@ const hash=x=>sha256(canonicalJson(x));
  * @param old - Earlier independent replay, used to check the caller behavior, not to supply credit.
  * @param evidence - Authenticated producer and independent reinstaller.
  * @param occupied - Previously credited positions.
+ * @param target - Package ecosystem to check, either Maven or NuGet.
  */
 export function repairedManagedIteratorKeys(old,evidence,occupied,target)
 {
 	assert.ok(["nuget","maven"].includes(target));const jvm=target==="maven";
 	const ids=jvm?jvmImmediateKeys(old):clrImmediateKeys(old),{result: r,replay}=evidence;
 	assert.deepEqual([replay.run,replay.job,replay.attempt,replay.verifier,replay.upload.id],jvm?[
-		49196183862,151342593047,1,"378d219e18dfeef0aeeb20eee4035039e9815d20",16710247969
+		49196183862
+		, 151342593047
+		, 1
+		, "378d219e18dfeef0aeeb20eee4035039e9815d20"
+		, 16710247969
 	]:[
 		49194213346,151336247535,1,"648df7fbb6b74b96fa3c5ec7ebce1041f678cebb"
 		, 16709586732
 	]);
 	assert.equal(replay.receipt,hash(r));
 	assert.deepEqual([r.candidate,r.scope,r.verifier,r.hosted.run,r.hosted.job,r.hosted.attempt],jvm?[
-		workshopPackageProduct,old.scope,"eac9b9fed7619b1d4544a910d43c401c046c110e",49195447006,151340191720,1
+		workshopPackageProduct
+		, old.scope
+		, "eac9b9fed7619b1d4544a910d43c401c046c110e"
+		, 49195447006
+		, 151340191720
+		, 1
 	]:[
 		workshopPackageProduct,old.scope,"d84f4241b6b04b4ba3653485ebce33f13a347dec"
 		, 49193651278,151334438597,1
@@ -83,6 +93,13 @@ export function installedRepairedClrIterators(control,installed,occupied)
 	return repairedManagedIteratorKeys(JSON.parse(control),JSON.parse(installed),occupied,"nuget");
 }
 
+/**
+ * Validate the repaired JVM iterator consumers and return their distinct positions.
+ *
+ * @param control - Original installation results used as the comparison baseline.
+ * @param installed - Observed deployment of the published package.
+ * @param occupied - Matrix positions already credited by another receipt.
+ */
 export function installedRepairedJvmIterators(control,installed,occupied)
 {
 	assert.equal(sha256(control),"41cf583a73fb8b2e83cbe90f358836b6f39b29eae2e2948ad2240088259ede1c");
