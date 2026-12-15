@@ -12,6 +12,7 @@ import jsdocPlugin, { jsdoc } from 'eslint-plugin-jsdoc';
 import { recommended as smNoSaccadeRecommended } from 'sm-no-saccade-style';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
+import { installedReleaseStyle } from './scripts/lib/installed-release-style.mjs';
 
 const sourceFiles = ['**/*.{js,mjs,cjs,ts,tsx,mts,cts}'];
 // A signature parameter or a constructor parameter property is not an
@@ -118,6 +119,7 @@ export default [
 		]
 	}
 	, js.configs.recommended
+	, installedReleaseStyle
 	, ...smNoSaccadeRecommended
 	, jsdoc({
 		config: 'flat/recommended'

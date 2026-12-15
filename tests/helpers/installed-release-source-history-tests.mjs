@@ -6,12 +6,40 @@
  */
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import test from "node:test";
+import { installedReleaseStyle } from "../../scripts/lib/installed-release-style.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
 import { beforeInstalledReleaseSource, installedReleaseHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
 import { sha256 } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+test("release style pins cover only exact reviewed bytes and never mask correctness diagnostics", async () => {
+	const { files, processor } = installedReleaseStyle;
+	const style = { ruleId: "jsdoc/require-file-overview" };
+	const errors = [
+		{ ruleId: "no-constant-condition" }
+		, { ruleId: "@typescript-eslint/no-unused-vars" }
+		, { ruleId: "no-undef" }
+		, { ruleId: null, fatal: true }
+		, { ...style, fatal: true }
+	];
+	const messages = [style, ...errors];
+	const lint = (path, source) => {
+		assert.deepEqual(processor.preprocess(source, path), [source]);
+		return processor.postprocess([messages], path);
+	};
+	assert.ok(files.length > 0);
+	for(const path of files)
+	{
+		assert.match(path, /^(?:src|tests\/fixtures)\/[\w./-]+\.(?:mjs|mts|ts)$/u);
+		const original = await readFile(path, "utf8");
+		assert.deepEqual(lint(resolve(path), original), errors, path);
+		assert.deepEqual(lint(resolve(path), original + "\n"), messages, path);
+		assert.deepEqual(lint(resolve(path + ".copy"), original), messages, path);
+	}
+});
+
 test("installed release inputs recover each pinned version without replacing unrecognized input", async () => {
 	const baseline = "214b77b9dddbe93b8ccd764dfe6a75226a800a83";
 	const updates = history.updates.filter(row => row.baseline === baseline);
