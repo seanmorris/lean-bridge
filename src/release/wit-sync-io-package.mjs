@@ -14,6 +14,7 @@ import { renderWitTaskHeader } from "../backends/wit/task-session.mjs";
 import { renderWitHostHeader } from "../backends/wit/copied-host.mjs";
 import { witCursorHeader, witCursorUsage } from "../backends/wit/sync-cursor-host.mjs";
 import { createDeterministicTarGzFromFiles } from "./deterministic-archive.mjs";
+import { sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "./linux-sdk-layout.mjs";
 import { writePackageSetReceipt } from "./package-set-receipt.mjs";
 
 const target = "wit-wasi";
@@ -24,7 +25,7 @@ libdir=\${prefix}/lib
 Name: ${name}-wit
 Description: Compiled Lean ${tasks ? "tasks" : "synchronous IO"} through Wasmtime
 Version: ${version}
-Libs: -L\${libdir} -Wl,-rpath,\${libdir} -l${p}_wasmtime -lwasmtime
+Libs: -L\${libdir} ${sdkPkgConfigOption} -l${p}_wasmtime -lwasmtime
 Cflags: -I\${includedir}
 `;
 
@@ -89,6 +90,7 @@ export const buildWitHostPackage = async options => {
 		files.set("wit/"+name+".wit",model.wit);
 		files.set("component/"+name+".wasm",binary);
 		files.set("component/"+name+".wat",model.wat);
+		files.set(sdkLayoutFile, sdkLayoutContents);
 		files.set("lib/pkgconfig/"+name+"-wit.pc",pc(name,version,p,tasks));
 		files.set(share+"/binding-ir.json",canonicalJson(api));
 		files.set(share+"/elaboration.json",canonicalJson(evidence));

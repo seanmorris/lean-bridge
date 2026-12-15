@@ -20,6 +20,7 @@ import { witCallableGraphPackageReadme } from "../backends/wit/callable-graph-pa
 import { witAliasReadme } from "../backends/wit/copied-aliases.mjs";
 import { witVariantReadme } from "../backends/wit/copied-variants.mjs";
 import { createDeterministicTarGzFromFiles } from "./deterministic-archive.mjs";
+import { sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "./linux-sdk-layout.mjs";
 import { witFinReadme } from "../backends/wit/fin-refinements.mjs";
 
 /**
@@ -73,6 +74,7 @@ export const packageOrdinaryWasi = async options => {
 	for(const [path, bytes] of (await readVerifiedSourceNotices(nativeRoot, model.sourceIdentity)).files) await save(`share/lean-bridge/licenses/${path}`, bytes);
 	await copy(fileURLToPath(new URL("../../LICENSE", import.meta.url)), "share/lean-bridge/licenses/LeanBridge-LICENSE");
 	await save("package-metadata.json", canonicalJson(compiledPackageMetadata(model.sourceIdentity)));
+	await save(sdkLayoutFile, sdkLayoutContents);
 	await save(`lib/pkgconfig/${name}-wit.pc`, `prefix=\${pcfiledir}/../..
 includedir=\${prefix}/include
 libdir=\${prefix}/lib
@@ -80,7 +82,7 @@ libdir=\${prefix}/lib
 Name: ${name}-wit
 Description: Compiled Lean WIT API and Wasmtime 42.0.1 host
 Version: ${version}
-Libs: -L\${libdir} -Wl,-rpath,\${libdir} -l${p}_wasmtime -lwasmtime
+Libs: -L\${libdir} ${sdkPkgConfigOption} -l${p}_wasmtime -lwasmtime
 Cflags: -I\${includedir}
 `);
 	await saveReadme(`# ${name} ${version}\n\nWIT API compiled from ${model.component.id}. Linux x86-64, glibc ${glibcMinimumVersion} or newer. The archive includes Wasmtime 42.0.1 and the compiled native Lean runtime. Consumers do not install Lean. Keep lib/ and include/ together.\n\nUse pkg-config ${name}-wit, include ${p}_wasmtime.h, open a session with ${p}_wasmtime_open, and call a WIT function by name with ${p}_wasmtime_call. Calls cross the embedded Component Model component. ${p}_wasmtime_link supplies the native import to custom Wasmtime embeddings loading component/${name}.wasm. The component requires its native host; it is not a standalone WASI command. The host helper embeds exactly the same component bytes.\n\nArguments borrow caller-owned Wasmtime C values. Delete each owned result with wasmtime_component_val_delete; results remain valid after closing the session. Errors return an owned wasmtime_error_t and leave the result unchanged. Delete errors with wasmtime_error_delete. Close sessions with ${p}_wasmtime_close. Do not call one session concurrently. Separate sessions and components share the native Lean runtime automatically.\n\nUnit is enum { unit }, including arguments, results and fields. Nat is list<u32>, least-significant limb first; [] is zero. Int is { negative: bool, limbs: list<u32> }. Reject trailing zero limbs and negative zero. Fixed-width values use their WIT scalar widths. Float values preserve NaN classification, infinities and signed zero. Strings are UTF-8 including NUL; bytes are list<u8>. Options use option<T>, results use result<Success, Error>, and binary products use nested tuple<A, B>. Unit stays a single-case enum even inside an option or result, preserving present Unit and nested options. Lean Lists and Arrays both use canonical WIT \`list<T>\`, preserving order, duplicates and empty sequences. They retain distinct IR constructors and native C types. Returned sequences own independent storage. List parameters, results and record fields are supported; List callback payloads are not. Compound payloads compose with arrays, Lists and acyclic records, at most 32 types deep; empty records use a single-case enum { empty }. Record entries follow WIT field order. No resources, callbacks or effectful exports are admitted here.\n\nThe adapter enforces a 16 MiB conversion budget, counting Wasmtime slots and native scratch copies; the native C adapter also enforces its combined input/output budget. Canonical-ABI scratch memory is capped at 64 MiB and reset after each successful call. The session helper replaces a trapped store before reuse; custom embeddings must discard a trapped instance. These limits do not bound Lean algorithm or Wasmtime engine working memory. Native scratch allocation failures return errors and free scratch buffers. Wasmtime's allocation API does not expose recoverable out-of-memory errors.\n\n${surfaceList(projection)}\n`);

@@ -67,6 +67,10 @@ An ordinary `wit-wasi` release includes generated WIT, a Component Model binary,
 Packages containing resources use the [typed ownership-aware API](#packages-containing-resources).
 The copied-value Cobalt example below uses Wasmtime's public value types.
 
+When linking a native application with the SDK's pkg-config file, put the executable
+in `bin/` next to the SDK's `lib/` directory. Move those directories together.
+An application deployed separately needs its own library search path.
+
 For the Cobalt example, [authenticate the release](receive-package.md), then extract its original archive:
 
 ```sh
@@ -117,8 +121,9 @@ Compile your application with a C compiler and pkg-config, then run it:
 
 ```sh
 export PKG_CONFIG_PATH="$COBALT_WIT_PACKAGE/lib/pkgconfig"
-cc main.c $(pkg-config --cflags --libs cobalt-api-wit) -o cobalt-example
-./cobalt-example
+mkdir -p "$COBALT_WIT_PACKAGE/bin"
+cc main.c $(pkg-config --cflags --libs cobalt-api-wit) -o "$COBALT_WIT_PACKAGE/bin/cobalt-example"
+"$COBALT_WIT_PACKAGE/bin/cobalt-example"
 ```
 
 The program prints `42`. It calls `echo-u32` through the embedded component. The archive also contains the same bytes as `component/cobalt-api.wasm`. Custom Wasmtime hosts can load that file and call `cobalt_wasmtime_link` to supply its native imports.
@@ -535,9 +540,11 @@ int main(void)
 Compile using the package's metadata:
 
 ```sh
-export PKG_CONFIG_PATH=/absolute/path/to/owned-values-1.2.3-wit-wasi/lib/pkgconfig
-cc main.c $(pkg-config --cflags --libs owned-values-wit) -o owned-example
-./owned-example
+export OWNED_WIT_PACKAGE=/absolute/path/to/owned-values-1.2.3-wit-wasi
+export PKG_CONFIG_PATH="$OWNED_WIT_PACKAGE/lib/pkgconfig"
+mkdir -p "$OWNED_WIT_PACKAGE/bin"
+cc main.c $(pkg-config --cflags --libs owned-values-wit) -o "$OWNED_WIT_PACKAGE/bin/owned-example"
+"$OWNED_WIT_PACKAGE/bin/owned-example"
 ```
 
 The program prints `42`. pkg-config supplies the host and bundled GMP; the host
@@ -1081,8 +1088,10 @@ Set `PKG_CONFIG_PATH` to the extracted package's `lib/pkgconfig` directory, then
 compile and run:
 
 ```sh
-cc main.c $(pkg-config --cflags --libs recursive-wit) -o recursive-example
-./recursive-example
+sdk=$(pkg-config --variable=prefix recursive-wit)
+mkdir -p "$sdk/bin"
+cc main.c $(pkg-config --cflags --libs recursive-wit) -o "$sdk/bin/recursive-example"
+"$sdk/bin/recursive-example"
 ```
 
 The program prints `next(leaf(71))`. The package loads its native Lean runtime
@@ -1206,8 +1215,9 @@ Compile against the extracted package:
 ```sh
 export STRUCTURED_WIT_PACKAGE=/absolute/path/to/structured-1.0.0-wit-wasi
 export PKG_CONFIG_PATH="$STRUCTURED_WIT_PACKAGE/lib/pkgconfig"
-cc main.c $(pkg-config --cflags --libs structured-wit) -o structured-example
-./structured-example
+mkdir -p "$STRUCTURED_WIT_PACKAGE/bin"
+cc main.c $(pkg-config --cflags --libs structured-wit) -o "$STRUCTURED_WIT_PACKAGE/bin/structured-example"
+"$STRUCTURED_WIT_PACKAGE/bin/structured-example"
 ```
 
 The program prints `echo` after releasing the input, callback and session. Its empty `rows` list, zero `Nat` and absent `nested` option remain distinct fields. For other packages, use the resource and export names in their WIT declarations and generated header.
@@ -1294,8 +1304,9 @@ Compile against the extracted package, without a Lean toolchain:
 ```sh
 export STRUCTURED_WIT_PACKAGE=/absolute/path/to/structured-1.0.0-wit-wasi
 export PKG_CONFIG_PATH="$STRUCTURED_WIT_PACKAGE/lib/pkgconfig"
-cc main.c $(pkg-config --cflags --libs structured-wit) -o recursive-callables
-./recursive-callables
+mkdir -p "$STRUCTURED_WIT_PACKAGE/bin"
+cc main.c $(pkg-config --cflags --libs structured-wit) -o "$STRUCTURED_WIT_PACKAGE/bin/recursive-callables"
+"$STRUCTURED_WIT_PACKAGE/bin/recursive-callables"
 ```
 
 The program prints `branch(leaf(42))` after closing both functions and the session.

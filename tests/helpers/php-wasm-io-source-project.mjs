@@ -64,6 +64,8 @@ test("public PHP-Wasm build authenticates a reviewed IO API, source notices and 
 	assert.equal(receipt.packages.length,3);
 	const root = join(output,"php-wasm/component");
 	const component = await readPhpWasmIOProjectComponent(root, receipt.profiles[0].runtimeIdentity);
+	const extension = await readFile(join(root,component.receipt.library));
+	assert.ok(!extension.includes(".lean-bridge-php-wasm-project-"), "Zend extension retained a random compiler staging path");
 	assert.equal(component.model.sourceIdentity.reviewedBindingIr.semanticSha256,receipt.profiles[0].bindingIrSha256);
 	assert.deepEqual(component.model.bindingIr,api);
 	const source = JSON.parse(await readFile(join(root,"source-notices.json")));

@@ -46,8 +46,7 @@ export const checkCppCallableInstallation = async ({ consumer, packages, command
 		assert.ok(diagnostics.length > 0 && diagnostics.every(item => item.locations.some(location => location.caret.file === `${name}.cpp`)), failure.stderr);
 		rejected.push({ name, sourceSha256: sha256(source), diagnostics: diagnostics.length });
 	}
-	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "consumer.cpp", ...flags, "-Wl,-rpath,$ORIGIN/lib", "-o", command], root, env);
-	const deployment = join(consumer, "relocated"), executable = join(deployment, "consumer");
+	const deployment = join(consumer, "relocated"), executable = join(deployment, "bin/consumer");
 	await cp(join(installed, "lib"), join(deployment, "lib"), { recursive: true });
 	await cp(command, executable);
 	await rm(root, { recursive: true, force: true });

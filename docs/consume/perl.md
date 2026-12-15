@@ -1159,6 +1159,12 @@ success. A returned Lean closure with checked `Subtype` arguments needs no
 recovery. Its `call` validates those arguments first, preserves rejected caller
 values and remains usable until `close`.
 
+For a callback that returns `Option (Fin n)`, absence is a valid reply. A
+present value must be strictly below `n`. Returning `Some(5)` for
+`Option (Fin 5)` makes the enclosing Perl call die; it does not turn the
+reply into a successful absence. Later callbacks in that call do not run,
+and the next independent call can still succeed.
+
 A host callback that replies with a checked record uses the same
 `Runtime::Callback` wrapper with a generated record as its recovery, for
 example `Interval->new(lo => ..., hi => ...)` carrying payload fields only.

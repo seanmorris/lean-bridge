@@ -1398,7 +1398,8 @@ const profileManifest = Object.freeze({
 		, "php-zend-extension"
 	])
 	, native: Object.freeze([
-		"dotnet-callables"
+		"linux-sdk-layout"
+		, "dotnet-callables"
 		, "dotnet-structured-callables"
 		, "dotnet-recursive-callables"
 		, "dotnet-compounds"

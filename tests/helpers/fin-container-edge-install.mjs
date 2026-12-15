@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { withFixtureRpath } from "./sdk-fixture-layout.mjs";
 import { access, cp, lstat, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
@@ -139,9 +140,8 @@ export const prepareFinContainerEdgeExecutable = async ({ profile, root, directo
 	const installed = join(root, directory), command = join(root, "consumer");
 	const compile = { ...copiedCleanEnvironment, PATH: join(root, "tools"), PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", pkgConfig], root, compile)).stdout.trim().split(/\s+/u);
-	assert.equal(flags.filter(flag => flag.startsWith("-Wl,-rpath,")).length, 1, "expected the installed package runtime search path");
 	const runtimeSearchPath = `$ORIGIN/${directory}/lib`;
-	const relativeFlags = flags.map(flag => flag.startsWith("-Wl,-rpath,") ? `-Wl,-rpath,${runtimeSearchPath}` : flag);
+	const relativeFlags = withFixtureRpath(flags, installed, runtimeSearchPath);
 	await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc"
 		, [`-std=${profile === "cpp" ? "c++20" : "c11"}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG", `consumer.${profile === "cpp" ? "cpp" : "c"}`, ...relativeFlags, "-o", command]
 		, root, compile);

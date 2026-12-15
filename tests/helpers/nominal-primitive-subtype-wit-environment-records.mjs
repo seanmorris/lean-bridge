@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { normalizeSdkOption, sdkFixtureOption, withFixtureRpath } from "./sdk-fixture-layout.mjs";
 import { posix } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { copiedCleanEnvironment } from "./copied-fixture-install.mjs";
@@ -67,10 +68,10 @@ export const checkNominalPrimitiveSubtypeWitEnvironmentRecords = async ({ read, 
 	const library = "-l" + nominalPrimitiveSubtypeWitLibrary.slice(3, -3);
 	assert.deepEqual(flags.map(flag => {
 		if(flag.startsWith("-I") || flag.startsWith("-L")) return flag.slice(0, 2) + posix.normalize(flag.slice(2));
-		if(flag.startsWith("-Wl,-rpath,")) return "-Wl,-rpath," + posix.normalize(flag.slice(11));
+		if(flag.startsWith("@") || flag.startsWith("-Wl,-rpath,")) return normalizeSdkOption(flag);
 		return flag;
-	}), [`-I${installed}/include`, `-L${installed}/lib`, `-Wl,-rpath,${installed}/lib`, library, "-lwasmtime"]);
-	const relative = flags.map(flag => flag.startsWith("-Wl,-rpath,") ? "-Wl,-rpath," + search : flag);
+	}), [`-I${installed}/include`, `-L${installed}/lib`, sdkFixtureOption(packaged.files, `${installed}/lib`), library, "-lwasmtime"]);
+	const relative = withFixtureRpath(flags, installed, search);
 	assert.deepEqual(commands[6].args, ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "consumer.c", ...relative, "-o", posix.join(root, "consumer")]);
 	assert.equal(commands[6].run.stdout, "");
 	assert.deepEqual(commands[7].args, ["--dynamic", posix.join(root, "consumer")]);

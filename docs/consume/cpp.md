@@ -6,6 +6,8 @@ The Alpha C++20 package provides typed values and move-only RAII wrappers over t
 
 ## Use a prepared release
 
+For a relocatable ordinary-source Linux SDK, install the executable in `bin/` beside the SDK’s `lib/` directory and move both together. Link through the supplied CMake target or pkg-config file. If you deploy the application separately, configure library discovery for that layout.
+
 ### Requirements and package
 
 Use a C++20 compiler, CMake 3.20 or newer, and tar on Linux x86-64 with glibc 2.38 or newer. The [support contract](../consumer-support.v1.json) records the tested profile.

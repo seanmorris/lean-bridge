@@ -1,6 +1,6 @@
 /** @file Run the same function-forwarding application against installed native C and Wasmtime packages. */
 import assert from "node:assert/strict";
-import {copyFile,mkdir,mkdtemp,readFile,rename,rm} from "node:fs/promises";
+import {mkdir,mkdtemp,readFile,rename,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {basename,join,resolve} from "node:path";
 import test from "node:test";
@@ -13,10 +13,9 @@ import {runNativeTool as run} from "./native-effect-consumers.mjs";
 import {copyPackageSetHandoff} from "./package-set.mjs";
 import {checkStagedQuoteIdentities,checkApplicationFunctionPositions,checkTicketExchangePositions,prepareStagedQuoteProject} from "./staged-quote-project.mjs";
 
-import {runCppApplication} from "./cpp-application-client.mjs";
+import {exerciseTariffSdk} from "./stock-tariff-sdk.mjs";
 
 const targets=["c","cpp","wit-wasi"],json=async path=>JSON.parse(await readFile(path));
-const sources=["tariff-application-function.c","tariff-ticket-exchange.c","tariff-application-observer.c"];
 const app=async ({root,handoff,pkg,profile,route,env})=>{
 	const wit=pkg.target==="wit-wasi";assert.equal(pkg.artifacts.length,1);
 	const [archive]=pkg.artifacts,top=basename(archive.path,".tar.gz");
@@ -24,7 +23,7 @@ const app=async ({root,handoff,pkg,profile,route,env})=>{
 	const path=join(handoff,archive.path),entries=(await run("tar",["-tzf",path],root,env)).split("\n");
 	assert.ok(entries.length&&entries.every(p=>p.startsWith(top+"/")&&!p.split("/").includes("..")));
 	await run("tar",["-xzf",path],root,env);
-	const install=join(root,"relocated");await rename(join(root,top),install);
+	const install=join(root,"installed sdk");await rename(join(root,top),install);
 	const manifest=await json(join(install,"lean-bridge-package.json"));
 	assert.equal(manifest.kind,wit?"lean-bridge-owned-wit-package":"lean-bridge-native-"+pkg.target+"-package");
 	assert.equal(manifest.pkgConfig,wit?"tariff-quotes-wit":"tariff-quotes");
@@ -38,8 +37,6 @@ const app=async ({root,handoff,pkg,profile,route,env})=>{
 	if(pkg.target==="cpp")
 	{
 		assert.equal(manifest.cmakePackage,"LeanBridgeTariffQuotesCpp");assert.equal(manifest.cmakeTarget,"LeanBridge::tariff_quotes_cpp");
-		const client=await runCppApplication(root,install,env);
-		return {target: pkg.target,...pins,leanSourceSha256: author.sha256,runtimeIdentity: pkg.runtimeIdentity,archive,...client};
 	}
 	let componentSha256;
 	if(wit)
@@ -48,28 +45,14 @@ const app=async ({root,handoff,pkg,profile,route,env})=>{
 		componentSha256=sha256(await readFile(wasm));assert.equal(componentSha256,manifest.componentSha256);
 		await run(env.LEAN_BRIDGE_WASM_TOOLS??"wasm-tools",["component","targets",world,wasm],root,env);
 	}
-	const hashes={};
-	for(const f of sources)
-	{
-		await copyFile(resolve("tests/fixtures/structured-types",f),join(root,f));
-		hashes[f]=sha256(await readFile(join(root,f)));
-	}
-	const flags=await run("pkg-config",["--cflags","--libs",manifest.pkgConfig],root,{PATH: env.PATH,PKG_CONFIG_LIBDIR: join(install,"lib/pkgconfig")});
-	const tokens=flags.match(/(?:\\.|[^\s\\])+/gu).map(s=>s.replace(/\\(.)/gu,"$1"));
-	await run(env.CC??"cc",["-std=c11","-Wall","-Wextra","-Werror","-UNDEBUG",wit?"-DTARIFF_WIT":"-DTARIFF_NATIVE_C",...sources,...tokens,"-ldl","-o","consumer"],root,env);
-	const exe=join(root,"consumer");
-	const output=await run(exe,[join(install,"lib/liblean_bridge_native.so")],root,{PATH: "/no-author-tools",LEAN_NUM_THREADS: "1",RAYON_NUM_THREADS: "1",LANG: "C.UTF-8"});
-	const expected=["expired","forward","reply","nested","failure","control"].map(n=>n+":1");
-	assert.deepEqual(output.split("\n"),[...expected,"exchange:42:43","ticket42:1","exchange:71:72","ticket71:1","afterShutdown:0"]);
+	const client=await exerciseTariffSdk(root,install,manifest,pkg);
 	return {target: pkg.target
 		, ...pins
 		, leanSourceSha256: author.sha256
 		, runtimeIdentity: pkg.runtimeIdentity
 		, archive
 		, ...wit?{componentSha256}:{}
-		, sources: hashes
-		, clientSha256: sha256(await readFile(exe))
-		, output};
+		, ...client};
 };
 
 test("installed native and Wasmtime packages forward the actual application function on both author routes",{timeout: 7_200_000},async t=>{

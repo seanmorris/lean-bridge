@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { nominalSubtypeWitGenerator } from "./nominal-subtype-wit-generators.mjs";
 import { assertNominalSubtypeWitIdentity, nominalSubtypeWitReceipt, nominalSubtypeWitNativeEvidence } from "./nominal-subtype-wit-package.mjs";
@@ -68,7 +69,7 @@ export const checkNominalSubtypeWitPackageRecords = async ({ read, json, model, 
 		, "binding-manifest.json": canonicalJson(projection.manifest)
 		, "src/nominalsubtypes_wasmtime.c": generator.guardWitHostSource(generator.renderWitHostSource(projection, bytes), projection.surface.prefix, evidence.dependencies) }))
 		assert.equal((await read("package/" + path)).toString(), source, path);
-	const pkgConfig = "prefix=${pcfiledir}/../..\nincludedir=${prefix}/include\nlibdir=${prefix}/lib\n\nName: nominalsubtypes-wit\nDescription: Compiled Lean WIT API and Wasmtime 42.0.1 host\nVersion: 1.0.0\nLibs: -L${libdir} -Wl,-rpath,${libdir} -lnominalsubtypes_wasmtime -lwasmtime\nCflags: -I${includedir}\n";
+	const pkgConfig = "prefix=${pcfiledir}/../..\nincludedir=${prefix}/include\nlibdir=${prefix}/lib\n\nName: nominalsubtypes-wit\nDescription: Compiled Lean WIT API and Wasmtime 42.0.1 host\nVersion: 1.0.0\nLibs: -L${libdir} " + sdkFixtureOption(packageReceipt.files, "${libdir}") + " -lnominalsubtypes_wasmtime -lwasmtime\nCflags: -I${includedir}\n";
 	assert.equal((await read("package/lib/pkgconfig/nominalsubtypes-wit.pc")).toString(), pkgConfig);
 	const closure = { receiptSha256: sha256(receiptBytes), packageFileSetSha256: sha256(canonicalJson(paths)) };
 	assert.deepEqual(packaged.closure, closure);

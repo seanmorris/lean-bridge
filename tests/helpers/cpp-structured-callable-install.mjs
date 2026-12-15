@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { cp, readFile, rm } from "node:fs/promises";
+import { cp, readFile, realpath, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { boostIdentity, boostSources } from "../../src/backends/cpp/boost.mjs";
@@ -95,9 +95,13 @@ export const checkStructuredCppInstallation = async ({ consumer, handoff, packag
 	const sanitizedEnvironment = { ...env, ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1", LSAN_OPTIONS: "exitcode=0", UBSAN_OPTIONS: "halt_on_error=1" };
 	const startup = await runCopied(executable, ["--startup-only"], root, sanitizedEnvironment);
 	const executed = await runCopied(executable, [], root, sanitizedEnvironment);
+	// The loader may print the application's lib/ symlink rather than the SDK prefix.
+	// Normalize it only after proving it selects this installation.
+	assert.equal(await realpath(join(root, "lib")), await realpath(join(installed, "lib")));
 	const normalize = text => text.replace(/==\d+==/gu, "==PID==").replace(/0x[0-9a-f]+/gu, "ADDRESS")
 		.replaceAll(`${installed}/lib/pkgconfig/../../lib/`, "<libraries>/")
 		.replaceAll(`${installed}/lib/`, "<libraries>/")
+		.replaceAll(`${root}/lib/`, "<libraries>/")
 		.replaceAll(`${deployment}/lib/`, "<libraries>/");
 	assert.equal(normalize(executed.stderr), normalize(startup.stderr), "C++ structured conversions changed the startup leak report");
 	assert.doesNotMatch(executed.stderr, /ERROR: AddressSanitizer|runtime error:/u);

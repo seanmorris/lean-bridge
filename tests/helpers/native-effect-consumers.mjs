@@ -51,8 +51,10 @@ export const runEffectConsumers = async (work, releases, target, env, sample = {
 		const { report, receipt, api } = await (sample.check ?? checkEffectHandoff)(handoff, ordinary); ordinary ??= api;
 		const component = receipt.packages.find(p => p.role === "component");
 		const build = await mkdtemp(join(work, "install-")), app = await mkdtemp(join(work, "deployed-"));
-		const bin = join(app, "client"), isolated = { PATH: "/unavailable", LANG: "C", LEAN_NUM_THREADS: "1", LEAN_BRIDGE_EFFECT_BOOT: "from-app", TMPDIR: app };
-		const cmakeClient = sample.cmakeProject ? join(app, "client-cmake") : null;
+		const nativeSdk = target === "c" || target === "cpp";
+		const bin = nativeSdk ? join(app, "installed/bin/client") : join(app, "client");
+		const isolated = { PATH: "/unavailable", LANG: "C", LEAN_NUM_THREADS: "1", LEAN_BRIDGE_EFFECT_BOOT: "from-app", TMPDIR: app };
+		const cmakeClient = sample.cmakeProject ? join(app, "installed/bin/client-cmake") : null;
 		let installed;
 		try
 		{
@@ -135,7 +137,8 @@ export const runEffectConsumers = async (work, releases, target, env, sample = {
 					const pc = { ...env, PKG_CONFIG_PATH: "", PKG_CONFIG_LIBDIR: join(prefix, "lib/pkgconfig") };
 					const flags = (await run("pkg-config", ["--cflags", "--libs", component.name], build, pc)).split(/\s+/u);
 					const cpp = target === "cpp";
-					await run(cpp ? env.CXX ?? "c++" : env.CC ?? "cc", [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", client, ...flags, ...cpp ? [] : ["-pthread"], "-ldl", "-o", bin], build, env);
+					await mkdir(join(prefix, "bin"), {recursive: true});
+					await run(cpp ? env.CXX ?? "c++" : env.CC ?? "cc", [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", client, ...flags, ...cpp ? [] : ["-pthread"], "-ldl", "-o", join(prefix, "bin/client")], build, env);
 					if(cmakeClient)
 					{
 						const cmake = env.LEAN_BRIDGE_CMAKE ?? env.LEAN_BRIDGE_C_TASK_CMAKE ?? "cmake";
@@ -143,9 +146,9 @@ export const runEffectConsumers = async (work, releases, target, env, sample = {
 						await copyFile(client, join(build, cpp ? "main.cpp" : "main.c"));
 						await run(cmake, ["-S", ".", "-B", "cmake-out", "-DCMAKE_PREFIX_PATH=" + prefix], build, env);
 						await run(cmake, ["--build", "cmake-out", "--parallel", "1"], build, env);
-						await rename(join(build, "cmake-out/client"), cmakeClient);
+						await run(cmake, ["--install", "cmake-out", "--prefix", prefix], build, env);
 					}
-					await rename(prefix, join(app, "installed")); isolated.LD_LIBRARY_PATH = join(app, "installed/lib");
+					await rename(prefix, join(app, "installed"));
 				}
 				// The executable cannot rely on the Cargo tree / build prefix or producer tools.
 				await rm(build, { recursive: true }); await writeFile(join(app, "state"), "open");

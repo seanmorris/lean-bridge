@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
 import { resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { wasmtimeCapiIdentity } from "../../src/build/native-wit-artifacts.mjs";
@@ -113,7 +114,7 @@ export const validateWitInstallation = (run, library, fixture = null) => {
 	const installed = resolve(evidence.deploymentRoot, "../project/package", receipt.name + "-" + receipt.version + "-wit-wasi");
 	assert.equal(resolve(flags[0].slice(2)), installed + "/include");
 	assert.equal(resolve(flags[1].slice(2)), installed + "/lib");
-	assert.deepEqual(flags.slice(2), ["-Wl,-rpath," + flags[1].slice(2), `-l${p}_wasmtime`, "-lwasmtime"]);
+	assert.deepEqual(flags.slice(2), [sdkFixtureOption(files,flags[1].slice(2)), `-l${p}_wasmtime`, "-lwasmtime"]);
 };
 
 /** The corpus claims copy survival; direct scalar fixtures only claim their observed call results. */

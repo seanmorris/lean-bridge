@@ -195,7 +195,8 @@ const consume = async (working, build, name) => {
 		await saveLakeFile(working, `${p}.${ext}`, target === "cpp" ? consumerCpp(p) : consumerC(p));
 		const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: join(packageRoot, "lib/pkgconfig") };
 		const flags = (await run("pkg-config", ["--cflags", "--libs", receipt.pkgConfig], working, env)).stdout.trim().split(/\s+/);
-		const executable = join(working, `${p}-${target}`);
+		await mkdir(join(packageRoot, "bin"), {recursive: true});
+		const executable = join(packageRoot, "bin", `${p}-${target}`);
 		await run(target === "cpp" ? "c++" : "cc", [target === "cpp" ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", source, ...flags, "-pthread", "-o", executable], working, env);
 		await run(executable, [], working, env);
 		const cmakeRoot = join(working, `cmake-${p}-${target}`);

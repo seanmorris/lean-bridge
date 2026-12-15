@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
+import { cp, link, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -408,14 +408,15 @@ test("ordinary WIT archives reproduce and execute all copied types after install
 		const clean = { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: join(root, "lib/pkgconfig"), LEAN_BRIDGE_LEAN_PREFIX: "/missing/lean", LEAN_BRIDGE_NATIVE_ROOT: "/must/not/use/overrides" };
 		const flags = (await run("pkg-config", ["--cflags", "--libs", `${name.toLowerCase()}-api-wit`], consumer, clean)).stdout.trim().split(/\s+/);
 		await saveLakeFile(consumer, "consumer.c", consumerSource(name));
-		await run("cc", ["-std=c11", "-Wall", "-Wextra", "consumer.c", ...flags, "-o", "consumer"], consumer, clean);
-		assert.match((await run(join(consumer, "consumer"), [join(root, "component", `${name.toLowerCase()}-api.wasm`)], consumer, clean)).stdout, /failure cleanup passed/);
+		const bin = join(root, "bin"); await mkdir(bin, {recursive: true});
+		await run("cc", ["-std=c11", "-Wall", "-Wextra", "consumer.c", ...flags, "-o", join(bin, "consumer")], consumer, clean);
+		assert.match((await run(join(bin, "consumer"), [join(root, "component", `${name.toLowerCase()}-api.wasm`)], consumer, clean)).stdout, /failure cleanup passed/);
 		if(name === "Cobalt")
 		{
 			await allocationFaultCheck(root, consumer, compileCopiedWitModel(JSON.parse(await readFile(join(builds[0].output, "native/component/binding-ir.json"), "utf8"))));
 			await cp(new URL("./fixtures/documentation/consumers/wit-wasi/ordinary.c", import.meta.url), join(consumer, "example.c"));
-			await run("cc", ["example.c", ...flags, "-o", "example"], consumer, clean);
-			assert.equal((await run(join(consumer, "example"), [], consumer, clean)).stdout.trim(), "42");
+			await run("cc", ["example.c", ...flags, "-o", join(bin, "example")], consumer, clean);
+			assert.equal((await run(join(bin, "example"), [], consumer, clean)).stdout.trim(), "42");
 		}
 		await run("wasm-tools", ["validate", join(root, "component", `${name.toLowerCase()}-api.wasm`)], consumer);
 		installed.push(root);
@@ -443,8 +444,21 @@ int main(void) {
 }
 `);
 	const flags = (await run("pkg-config", ["--cflags", "--libs", "cobalt-api-wit", "saffron-api-wit"], working, { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: installed.map(root => join(root, "lib/pkgconfig")).join(":") })).stdout.trim().split(/\s+/);
-	await run("cc", ["composition.c", ...flags, "-L", join(installed[0], "lib"), "-llean_bridge_native", "-o", "composition"], working);
-	assert.match((await run(join(working, "composition"), [], working, { PATH: "/usr/bin:/bin" })).stdout, /share one Lean runtime/);
+	// Deploy both components in one application. A shared SONAME must denote the same bytes.
+	const libraries = new Map(); await mkdir(join(working, "bin")); await mkdir(join(working, "lib"));
+	for(const sdk of installed)
+	{
+		const receipt = JSON.parse(await readFile(join(sdk, "lean-bridge-package.json")));
+		for(const [path, identity] of Object.entries(receipt.files).filter(([path]) => /^lib\/[^/]+\.so(?:\.\d+)*$/u.test(path)))
+		{
+			if(libraries.has(path)) assert.deepEqual(libraries.get(path), identity, path);
+			else
+{ await link(join(sdk, path), join(working, path)); libraries.set(path, identity); }
+		}
+	}
+	const app = join(working, "bin/composition");
+	await run("cc", ["composition.c", ...flags, "-L", join(installed[0], "lib"), "-llean_bridge_native", "-o", app], working);
+	assert.match((await run(app, [], working, { PATH: "/usr/bin:/bin" })).stdout, /share one Lean runtime/);
 });
 
 test("ordinary WIT compilation fails atomically when its pinned engine is absent", { skip: !enabled, timeout: 600_000 }, async t => {
