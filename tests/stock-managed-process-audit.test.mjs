@@ -12,6 +12,7 @@ for(const [family,digest,count,positions] of [
 	, ["subtype","b1355bbb8ae00b1faa6248dcf8e0413544bd7232809b13a89e11b3ba65921a09",6,6]
 	, ["option-fin","14fd0d4faadaa0e87a82c917cd6d8e65b965b47c2a1da697fb7194f3bfc16dbb",6,8]
 	, ["jvm-workers","4572667ef07ee63ef4009270f313b7fbf9392e497b02ad3ba7301a0863a3fe88",2,40]
+	, ["specializations","fc8dbe2e7b568b39ec0608833a6681d4f1ef99fb9e0597997a6c3b4776769de8",3,18]
 ]) {
 	test(family+" replays reconstruct every guarded application on both products",async()=>{
 		const raw=await read("managed-"+family+"-process-audit");

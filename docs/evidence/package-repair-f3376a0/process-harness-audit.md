@@ -385,6 +385,20 @@ All 64 relocated calls reproduced the [independent iterator receipt](php-wasm-it
 
 Repeat the [iterator replay](README.md#php-wasm-iterator-lifecycle) with the original `php-wasm@0.1.0` tarball and Chrome for Testing 151.0.7922.34. The complete receipt SHA-256 is `023523eaa4be7508ff501b7a87dd0f8cdb9d401d43ce02b321ead285910fdbf8`.
 
+## Managed specializations
+
+The [guarded comparison](managed-specializations-process-audit.json) rechecks 18 existing Java, Kotlin and C# positions. The [ordinary control](managed-specializations-ordinary-source-control.json), [reviewed control](managed-specializations-reviewed-ir-control.json) and [repaired applications](managed-specializations.json) agree with the original reports except for the eight locally built C# deployment hashes. The audit retains each new hash. Archive identities, installed library hashes, original and boundary callers, outputs and relocation results matched.
+
+Use the managed toolchains in the [package guide](README.md) and an empty scratch directory. Run from the verifier checkout:
+
+```sh
+for route in ordinary-source reviewed-ir; do
+  node scripts/rehearse-portable-specializations.mjs "$historical" "$route" "$scratch/managed-specializations-$route-control.json" managed
+done
+node scripts/replay-candidate-native-specializations.mjs --repair "$repaired" 49044579584 150858754178 "$scratch/managed-specializations.json" managed
+node scripts/collect-stock-managed-process-audit.mjs specializations "$scratch" "$scratch/audit.json"
+```
+
 ## Nested Maven records and JVM workers
 
 The [nested controls](nested-maven-stock-controls.json), [repaired nested installs](nested-maven-stock-installs.json) and [word-field probes](maven-subtype-fields.json) reproduced byte for byte under the guarded launcher. The nested suite accounts for 16 positions after excluding the four Fin fields already counted by the refinement suite. The separate `Packet.word` probes cover four more. Repeat the [nested Maven installations](README.md#nested-checked-records-in-java-and-kotlin) and the `--word-field` pass in the package audit.
