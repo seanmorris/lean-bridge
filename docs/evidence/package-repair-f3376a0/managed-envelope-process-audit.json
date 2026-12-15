@@ -1,0 +1,203 @@
+{
+  "family": "envelope",
+  "positions": [
+    "dotnet/recursive/ordinary-source/field",
+    "php-native/recursive/ordinary-source/field",
+    "dotnet/recursive/reviewed-ir/field",
+    "php-native/recursive/reviewed-ir/field"
+  ],
+  "reports": {
+    "envelope-control-ordinary-source": {
+      "deployed": [
+        "862dfb28b5bbc1c768c84723e9319344e2dc75cd1dc16f9dbb72f102f2d05503",
+        "68feaa04d9ac15a7cff07ac66729ba58b965990da3b28e4929997187262dd15c"
+      ],
+      "parent": "fd31251550110a9a9ed82a6d3e454745de524a97e525bbe44540e211931995c3",
+      "report": "8ab824647e271e0a93ed4b06bf341c9ca4edcfac56c4271281f9d37bc0cdfb46"
+    },
+    "envelope-control-reviewed-ir": {
+      "deployed": [
+        "ea7e1b8325f6e890cede7d565c50fe698a11b1b98f4f4048321de2be9a11922e",
+        "e62c3b165ca35bc8371fd6d09ca8a7c440339d791c26552769e4a1573c7eaa17"
+      ],
+      "parent": "1201a3767535a9e4e41fccc6d3ee2ecc88f2512a8d9bc52eb02ac04a6dd72b5e",
+      "report": "9212b68cf12371e43e4ce4187586333deb4d5db8e1547003d36d62ddcd0a6f58"
+    },
+    "envelope-repaired-ordinary-source": {
+      "deployed": [
+        {
+          "deployed": "d07b2e2db6b4e548b9bac97d7bcc731c44eb657345c3974c06274e30ba623c3a",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1742,
+              "sha256": "beb757e78f834568638814b245f229adee3d5e54c700bb17ec69c13875ab74a8"
+            },
+            "Consumer.dll": {
+              "bytes": 12800,
+              "sha256": "8870e720624c9086a65afaf18f344a27d2457878aa7e3f78eafa89f5c5562e9e"
+            },
+            "Consumer.pdb": {
+              "bytes": 15596,
+              "sha256": "142a9739d42557bf8b4070fe630fb2b494ac6555c470195a6954618e36b3edd5"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.Recursive.dll": {
+              "bytes": 172544,
+              "sha256": "f33d8496de3a60d146494468811cbc1fac601086ce9fc9e997281f782f6ef5f2"
+            },
+            "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+              "bytes": 2051456,
+              "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "runtimes/linux-x64/native/librecursive.so": {
+              "bytes": 228952,
+              "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+            }
+          }
+        },
+        {
+          "deployed": "ff456c9a632f50cb030da375089104a449accea2e9b887e9b6ec5ab0551d8e3b",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1742,
+              "sha256": "beb757e78f834568638814b245f229adee3d5e54c700bb17ec69c13875ab74a8"
+            },
+            "Consumer.dll": {
+              "bytes": 6144,
+              "sha256": "7535eccb044d1f283e96e46c7ebe76156aa5b3aff59ef8907de729878c6b6a2d"
+            },
+            "Consumer.pdb": {
+              "bytes": 12540,
+              "sha256": "f607bf09d67ac0bfdaa91a2a301778fb973f9cc4061e1561d206c255878e739a"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.Recursive.dll": {
+              "bytes": 172544,
+              "sha256": "f33d8496de3a60d146494468811cbc1fac601086ce9fc9e997281f782f6ef5f2"
+            },
+            "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+              "bytes": 2051456,
+              "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "runtimes/linux-x64/native/librecursive.so": {
+              "bytes": 228952,
+              "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+            }
+          }
+        }
+      ],
+      "parent": "ced25bd6bda4fa4ef50f87f398bc81e733e1e0d6bbccaccafb74e038c3a5231a",
+      "report": "04a8ac59681386bf3a43a25a81ce1aa75aa4604cf1ebf1f4ff685c0aa862c161"
+    },
+    "envelope-repaired-reviewed-ir": {
+      "deployed": [
+        {
+          "deployed": "5f11f9e1f04a89dc014365fb47413e7ff415b9253964c8cae0de28f2ce68f727",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1742,
+              "sha256": "8470701b02195bc2462d697fcb26cc07294c911e1a9f050c07c84ab18aece877"
+            },
+            "Consumer.dll": {
+              "bytes": 12800,
+              "sha256": "42f22d00f15943cd4a123a8b3444c4d5fbf1fc68c063dc2a2cb21df4184dab73"
+            },
+            "Consumer.pdb": {
+              "bytes": 15596,
+              "sha256": "92efb81915e7587a3ae30f4aa231ec8e0568071bf2d1bd4c336d301b0fb7e7fc"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.Recursive.dll": {
+              "bytes": 172544,
+              "sha256": "385971ec81552397a0a160a3d69f67943afa31d97841d281322f1cf82f7ed859"
+            },
+            "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+              "bytes": 2051456,
+              "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "runtimes/linux-x64/native/librecursive.so": {
+              "bytes": 228952,
+              "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+            }
+          }
+        },
+        {
+          "deployed": "f5d3d7876721ca1cd347c963d864dfdb8ca139016e0f813e1d5612879a4f897f",
+          "deployment": {
+            "Consumer.deps.json": {
+              "bytes": 1742,
+              "sha256": "8470701b02195bc2462d697fcb26cc07294c911e1a9f050c07c84ab18aece877"
+            },
+            "Consumer.dll": {
+              "bytes": 6144,
+              "sha256": "0f767663a670b2ec7af81bfaf8c910dfa145c6fa62e471c77cf4850f89aac49f"
+            },
+            "Consumer.pdb": {
+              "bytes": 12540,
+              "sha256": "20e0d246af559e57861e8ef128b15a6d97b00d0991af30f6b7e212f860a4c75c"
+            },
+            "Consumer.runtimeconfig.json": {
+              "bytes": 257,
+              "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+            },
+            "LeanBridge.Recursive.dll": {
+              "bytes": 172544,
+              "sha256": "385971ec81552397a0a160a3d69f67943afa31d97841d281322f1cf82f7ed859"
+            },
+            "runtimes/linux-x64/native/libcomponent_715ae96a00c066a4ae1e.so": {
+              "bytes": 2051456,
+              "sha256": "31465dbc8c63fc32cb2336c1360e2db407f93925a9bb481e4f78197fb426c222"
+            },
+            "runtimes/linux-x64/native/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "runtimes/linux-x64/native/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "runtimes/linux-x64/native/librecursive.so": {
+              "bytes": 228952,
+              "sha256": "b3c66013c0b4bdd9a1699c13e3616abb0fb765a51d66c49ca4f20149f106f84b"
+            }
+          }
+        }
+      ],
+      "parent": "a8967df466f885b4c32a70ae5c8e82adb59e1140b661ba7ef497882c6d01589c",
+      "report": "5171ed3bea340839928c4ad9633889988180a14182166df31932fe5a9a41232e"
+    }
+  }
+}

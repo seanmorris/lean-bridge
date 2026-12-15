@@ -151,6 +151,22 @@ The guarded C# replay verified two positions. The [original NuGet report](../can
 
 Follow the [C# replay workflow](../../../.github/workflows/candidate-clr-immediate-replay.yml) with SDK 8.0.424, .NET 8.0.30 and the `dotnet` launcher from the Linux x64 10.0.16 runtime (SHA-256 `288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf` for the launcher). Use a private `TMPDIR` **outside any Git checkout**. MSBuild adds the enclosing checkout's revision to the caller's informational version, even with path mapping and debug output disabled. An identical probe returned `1.0.0+<commit>` inside a checkout and `1.0.0` outside it. Moving the scratch directory restored the original caller hashes without changing any comparison.
 
+## Recursive envelopes and direct Subtype calls
+
+The [Envelope audit](managed-envelope-process-audit.json) rechecks four positions in C# and native PHP. Both author routes ran the original and boundary callers before and after relocation on both releases. The comparison checks the whole report, recording local C# deployment hashes separately. For the repaired release it also compares the deployment file manifests, including the packaged assembly, native libraries and runtime configuration.
+
+For each `ordinary-source` and `reviewed-ir` route, run the two commands below using the corresponding earlier upload. Collect all four reports together.
+
+```sh
+node scripts/reinstall-recursive-envelope.mjs --control "$earlier" "$route" "$scratch/envelope-control-$route.json" "$routeZip"
+node scripts/reinstall-recursive-envelope.mjs --repair "$repaired" "$route" "$scratch/envelope-repaired-$route.json" 49092805573 151012941334
+node scripts/collect-stock-managed-process-audit.mjs envelope "$scratch" "$scratch/envelope-audit.json"
+```
+
+The [direct Subtype audit](managed-subtype-process-audit.json) rechecks six positions across C#, native PHP and Ruby. Each release ran both public programs for both author routes. This batch covers the three changed launchers; the Rust launcher was already guarded.
+
+Stage each release with `scripts/stage-direct-subtype-releases.mjs` as in the [package audit](README.md). Run `node scripts/reinstall-direct-subtype.mjs "$stage" "$profile" "$scratch/direct-subtype-$age-$profile.json"` with each age (`control`, `repaired`) and profile (`dotnet`, `php-native`, `ruby`). Run `node scripts/collect-stock-managed-process-audit.mjs subtype "$scratch" "$scratch/subtype-audit.json"` once all six reports exist.
+
 ## Managed proof erasure
 
 The [guarded proof audit](managed-proof-process-audit.json) rechecks 12 existing positions across C#, Java and Kotlin. The four replays include the public application and the compiler's rejection of the extra proof argument for each author. Both JVM reports matched byte-for-byte. For .NET, each new downstream deployment digest is recorded separately. The verifier reconstructs the full report using that digest and requires every other field, including the selected assembly, native runtime, caller, diagnostics and relocated output, to match the pinned application. The proof reports retain combined deployment hashes rather than the file indexes used by the separate HostNull path experiment.
