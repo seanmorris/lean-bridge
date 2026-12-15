@@ -46,6 +46,17 @@ Run `node scripts/replay-stock-npm-signature-clients.mjs <fixture-checkout> <con
 
 The `ci/vo1224-stock-npm-signatures/<verifier-sha>` tag runs these replays with two concurrent suites at most. The five suites are HostNull, optional parameters, direct dependent arguments, Fin callbacks and specializations. A failed original run does not suppress the repaired run or the other suites. A separate job runs `reinstall-repaired-structural-npm.mjs` for both structural Subtype authors. Each completed receipt must still be independently checked before accepting the audit.
 
+[All six jobs](https://github.com/seanmorris/lean-bridge/actions/runs/49459390062) passed. The [guarded signature reports](npm-signature-process-audit.json.gz) bind the successful steps, logs and ZIP digests to each first-attempt job. Both author routes reproduced the exact five-host clients for each of the five original and five repaired releases. Structural Subtype reproduced both authors on the repaired product. No version substitution was needed. Where the original receipt recorded browser profiles by digest, the archive also includes the full profiles recovered from the producer comparison. The offline check authenticates them against both products and rejects incomplete phases.
+
+To reproduce, use the clean repaired fixture checkout and an empty scratch directory. The first command checks the hosted jobs against the original releases; the collector reopens the three producer comparisons whose browser profiles were stored by digest.
+
+```sh
+for suite in host-null optional-parameter direct-dependent fin-callbacks specializations structural-subtype; do
+  node scripts/check-stock-npm-signature-audit.mjs "$PRODUCT" "$suite" "$scratch/sig-$suite.json" || exit 1
+done
+node scripts/collect-stock-npm-signature-audit.mjs "$scratch" "$scratch/npm-signature-process-audit.json.gz"
+```
+
 ## Five-host corpus
 
 [Both jobs](https://github.com/seanmorris/lean-bridge/actions/runs/49460272085) independently installed the callables, structured-callables and records packages for both authors. The [guarded replay receipt](npm-corpus-process-audit.json) keeps each job, upload, log and producer separate. The original and repaired jobs reproduced the same six complete [client rows](npm-named-corpus.json), including package resolution, Node and emitted TypeScript calls, and Chromium, Firefox and WebKit page, worker and React observations before and after relocation. The compact receipt omits those duplicate rows. Reconstructing them must reproduce both full report digests. These checks repeat 1,330 existing positions; they add no inventory credit.
