@@ -25,7 +25,7 @@ export const nativeCiProfiles = {
 	}
 	, rust: {
 		consumers: ["rust"], ordinary: "ordinary_rust", corpus: "type_corpus_rust"
-		, additional: ["direct_proof_language", "optional_parameters_language"]
+		, additional: ["rust_tasks", "direct_proof_language", "optional_parameters_language"]
 		, upload: "Upload installed Rust corpus observations"
 	}
 };

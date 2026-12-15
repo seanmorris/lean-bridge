@@ -5687,7 +5687,7 @@ jobs:
           overwrite: true
           retention-days: 30
       - name: Record managed consumer observations
-        if: always()
+        if: always() && (matrix.profile == 'dotnet' || matrix.profile == 'jvm')
         shell: bash
         run: |
           for consumer in ${{ matrix.profile }}; do
@@ -5768,6 +5768,16 @@ jobs:
                 executed=false
               fi
             fi
+            node scripts/consumer-ci.mjs record --consumer "$consumer" --output "build/consumer-ci/results/$consumer.json" --performance "build/consumer-ci/performance/$consumer.json" --test-result "$test_result" --package-installation "$executed" --real-lean-execution "$executed" --command "$consumer_command"
+          done
+      - name: Record Ruby consumer observations
+        if: always() && matrix.profile == 'ruby'
+        shell: bash
+        run: |
+          for consumer in ${{ matrix.profile }}; do
+            consumer_command="npm run test:consumer:managed"
+            test_result="${{ steps.consumer.outcome == 'success' && 'passed' || 'failed' }}"
+            executed="${{ steps.consumer.outcome == 'success' && 'true' || 'false' }}"
             if [ "$consumer" = ruby ]; then
               consumer_command="$consumer_command && LEAN_BRIDGE_NATIVE_RUBY_TEST=1 node --test tests/native-ruby.test.mjs && npm run test:type-corpus:ruby && LEAN_BRIDGE_REVIEWED_NATIVE_PROFILES=ruby node --test tests/type-corpus-reviewed-native.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_RUBY_CALLABLE_TEST=1 node --test tests/ruby-callables.test.mjs"

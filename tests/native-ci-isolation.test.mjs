@@ -93,7 +93,7 @@ test("native recording scripts emit only selected rows and reject every incomple
 			++runs; rows += parsed.length;
 		}
 	}
-	assert.equal(runs, 48); assert.equal(rows, 64);
+	assert.equal(runs, 51); assert.equal(rows, 67);
 	t.diagnostic(`${runs} actual Bash recording runs checked ${rows} result rows.`);
 });
 

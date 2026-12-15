@@ -51,6 +51,27 @@ export const withoutNominalSubtypePerlWorkflow = source => source.includes("run-
 	? disableNominalSubtypePerlWorkflow(source) : source;
 
 /**
+ * Accept only the dedicated manual resource run as an alternative to the full
+ * workflow. Earlier workflows have no suite selector or checked-record job guard.
+ *
+ * @param source - Complete Perl workflow.
+ */
+export const assertPerlCheckedRecordRouting = source => {
+	const conditions = name => {
+		const body = source.split("\n  " + name + ":\n")[1]?.split(/\n {2}[a-z][a-z0-9-]*:\n/u)[0];
+		assert.equal(typeof body, "string", name);
+		return [...body.matchAll(/^ {4}if:(.*)$/gmu)].map(match => match[1].trim());
+	};
+	const standalone = source.includes("\n  standalone-resources:\n");
+	const full = "inputs.suite != 'standalone-resources'";
+	assert.deepEqual(conditions("checked-records"), standalone ? [full] : []);
+	if(!standalone) return;
+	assert.match(source, /^ {2}workflow_call:\n {2}workflow_dispatch:\n {4}inputs:\n {6}suite:\n {8}description: [^\n]+\n {8}type: choice\n {8}default: full\n {8}options:\n {10}- full\n {10}- standalone-resources$/mu);
+	assert.deepEqual(conditions("standalone-resources"), ["github.event_name == 'workflow_dispatch' && inputs.suite == 'standalone-resources'"]);
+	assert.deepEqual(conditions("perl-summary"), ["always() && " + full]);
+};
+
+/**
  * Refuse skipped jobs, changed toolchains, narrowed uploads and tolerated failures.
  *
  * @param source - Actual live workflow, not a reconstructed predecessor.
@@ -64,7 +85,8 @@ export const assertNominalSubtypePerlWorkflow = source => {
 	assert.equal(typeof body, "string");
 	assert.match(body, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(body, /^ {4}timeout-minutes: 120$/mu);
-	assert.doesNotMatch(body, /continue-on-error:|set \+e|\|\| true|^ {4}if:/mu);
+	assertPerlCheckedRecordRouting(source);
+	assert.doesNotMatch(body, /continue-on-error:|set \+e|\|\| true/u);
 	assert.doesNotMatch(body, /LEAN_BRIDGE_(?:(?:NATIVE|PERL)_TEST_GLIBC_FLOOR|NOMINAL_SUBTYPE_PERLS|PERLS|CORPUS_PERL)/u);
 	const command = "          bash scripts/run-nominal-subtype-perl-ci.sh\n";
 	assert.equal(source.split(command).length, 2);
