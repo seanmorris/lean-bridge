@@ -1115,6 +1115,7 @@ const profileManifest = Object.freeze({
 		, "repaired-perl-cursor"
 		, "repaired-zend-callback-builds"
 		, "repaired-zend-subtype-builds"
+		, "repaired-zend-envelope-builds"
 		, "stock-zend-callback-compilers"
 		, "stock-zend-subtype-compilers"
 		, "installed-stock-zend-subtype"
