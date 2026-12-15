@@ -213,6 +213,12 @@ Each run captures both npm lockfiles, the Composer project, lock and installed p
 
 Use the original stock installer commands from the [package audit](README.md) and the pinned Chromium executable (SHA-256 `696170a79640ec5b50c7518140ace06c69a49cfb295bf527d4a85e26a12b89a7`). Write each output as `$scratch/guarded-zend-$suite-$author-$mode.json`, with author `ordinary` or `reviewed` and mode `control` or `repair`. Set `LEAN_BRIDGE_ZEND_INSTALL_METADATA` to that absolute output path followed by `.metadata`. Retain the adjacent `.parts` directory when emitted. Run `node scripts/collect-stock-zend-process-audit.mjs "$suite" "$scratch" "$scratch/audit.json.gz"` to validate and compress the four fresh reports.
 
+## PHP-Wasm Prices
+
+With the price checker from `1e5d2dc`, the [original installs](zend-prices-install-control.json), [repaired producer](zend-prices-producer.json) and [repaired installs](zend-prices-installs.json) reproduced byte for byte. The stock checker reverified all 16 existing positions. Both the application and its field client passed in Node and Chromium with embedded and Composer loading, at startup and on demand. Across both products, both authors and both locations this gives 128 observations.
+
+Use the [Prices replay commands](README.md) with Chromium SHA-256 `beb61b1a9964548e47c20b0aeb63020209dfcbbb5d038a082d7109a882266fcd` and Emscripten 3.1.68. Only the separate test observer is compiled. The verifier checks Node's terminal stderr and Chromium diagnostics through session shutdown. The observer, release archives and public clients still come from the authenticated inputs.
+
 ## Installed Perl packets
 
 The [guarded packet audit](perl-packet-process-audit.json) covers 96 installations: compounds, aliases and variants on both releases, both author routes, four Perl ABIs and two XS delivery modes. Each application ran before and after relocation. The collector reconstructed all twelve full reports from the original releases and the new installation-directory digests, including the trial hashes. The public calls, boundaries, XS identities and relocation results matched. This rechecks existing cases, without adding inventory credit.
