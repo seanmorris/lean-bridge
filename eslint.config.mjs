@@ -32,6 +32,8 @@ const browserFiles = [
 	, 'scripts/test-browser-package-consumer.mjs'
 	, 'tests/fixtures/browser-consumer/**/*.{js,mjs}'
 	, 'tests/fixtures/javascript-ledger/{react,worker}.mjs'
+	, 'tests/fixtures/javascript-once-callback/page.mjs'
+	, 'tests/fixtures/javascript-parked-reader/{page,worker}.mjs'
 	, 'tests/fixtures/javascript-wasm-callback-io/react.mjs'
 	, 'tests/fixtures/documentation/consumers/browser/main.js'
 	, 'tests/fixtures/type-corpus/consumers/browser/*.mjs'
