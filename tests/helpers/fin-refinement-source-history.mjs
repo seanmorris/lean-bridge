@@ -2876,7 +2876,10 @@ const normalizeExactTypeSurfaceHistory = (source, expected) => {
 };
 
 export const finRefinementNormalizationPaths = Object.freeze([...new Set([
-	...vo1220PhpWasmFailureMetadataContractNormalizationPaths
+	// Earlier JVM receipt readers filter on this list before following the
+	// installed-release transition for the independent identity probe.
+	"tests/helpers/owned-jvm-conversion-calls.mjs"
+	, ...vo1220PhpWasmFailureMetadataContractNormalizationPaths
 	, ...vo1220ComponentCloneSourceMetadataRepairNormalizationPaths
 	, ...vo1220DemoJobScopeRepairNormalizationPaths
 	, ...vo1220DemoSiteContractScopeRepairNormalizationPaths

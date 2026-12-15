@@ -54,6 +54,16 @@ test("installed release inputs recover each pinned version without replacing unr
 	}
 });
 
+test("the JVM conversion probe retains the original producer and rejects altered equality calls", async () => {
+	const path = "tests/helpers/owned-jvm-conversion-calls.mjs";
+	const prior = "a8b0cc081a48a7f5a69676b5d1556e6bed6b02376a319451947415cd145d9bb4";
+	const source = await readFile(path, "utf8");
+	assert.equal(sha256(beforeFinRefinementSource(path, source, prior)), prior);
+	const changed = source.replace("ticket.sameIdentity(other)", "false");
+	assert.notEqual(changed, source);
+	assert.equal(beforeFinRefinementSource(path, changed, prior), changed);
+});
+
 test("pre-Fin graph readers can reverse release-only changes before applying their own edits", async () => {
 	for(const path of [
 		"tests/php-wasm-ordinary.test.mjs"
