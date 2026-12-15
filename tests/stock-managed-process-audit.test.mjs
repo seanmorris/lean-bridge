@@ -23,6 +23,24 @@ for(const [family,digest,count,positions] of [
 	});
 }
 
+test("a JVM worker verifier revision cannot hide a changed class, missing peer or dropped call",async()=>{
+	const load=async name=>({...JSON.parse(await read(name)),verifier: "1".repeat(40)});
+	const audit=await managedProcessAudit("jvm-workers",load);
+	assert.equal(audit.positions.length,40);
+	assert.deepEqual(await managedProcessAudit("jvm-workers",audit),audit);
+	for(const change of [
+		s=>{s.outputs.pop();}
+		, s=>{delete s.compiled["Installed.class"];}
+		, s=>{delete s.closure[Object.keys(s.closure).find(k=>k.includes("workshop-peer"))];}
+	]) {
+		await assert.rejects(managedProcessAudit("jvm-workers",async name=>{
+			const row=await load(name);
+			if(name==="jvm-worker-installs")change(row.groups.reviewed[1].semantic);
+			return row;
+		}),/jvm-worker-installs/u);
+	}
+});
+
 test("recomputed Envelope deployment digests cannot mask changed packages or client results",async()=>{
 	const reports={};
 	for(const [age,suffix] of [["control","controls"],["repaired","installs"]])

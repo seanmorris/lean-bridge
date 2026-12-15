@@ -275,6 +275,12 @@ The same check covers [checked-record callbacks](portable-callback-checked-recor
 
 The [Ticket audit](portable-ticket-process-audit.json) rechecks 72 positions. It records a third Rust executable for the ownership observer. Use the two named-install commands from the Ticket section, keeping `old-portable-installs.json` and `portable-installs.json`. The [specialization audit](portable-specializations-process-audit.json) rechecks 18 positions, including Cargo's rejection of all four uninstantiated names and recovery with the valid program. Keep both `control-$route.json` files and `repaired-portable.json`. Use the same collector with suite `ticket` or `specializations`.
 
+## Rust workers
+
+The [worker audit](portable-rust-workers-process-audit.json) rechecks 18 positions on the earlier and repaired releases. On both author routes Cargo resolved the primary and peer components against one provider. The provider crate includes the prebuilt `liblean_bridge_native.so` and `libleanshared.so` libraries. Cargo compiled the Rust bindings and downstream program. The application ran without the build tree and ran again after moving the executable.
+
+The comparison retains each local executable digest separately. It checks the full remaining reports, including the runtime and component archives, resolved provider, lockfile, registry checksums, source hashes and both outputs. To reproduce, follow the [Rust worker instructions](README.md) with Cargo and rustc 1.90.0. Keep the two fresh reports as `rust-worker-install-control.json` and `rust-workers.json`. Run `node scripts/collect-stock-portable-process-audit.mjs rust-workers "$scratch" "$scratch/rust-audit.json"`.
+
 ## Nullable values in Python, Ruby and Perl
 
 The [HostNull process audit](portable-scripting-null-process-audit.json) rechecks 30 positions. Each product and author route used two Python versions, one Ruby and four Perl configurations in both prebuilt-only and XS-only modes. All 44 installations ran the 36 assertions before and after relocation.

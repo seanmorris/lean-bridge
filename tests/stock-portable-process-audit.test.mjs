@@ -28,6 +28,27 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
+test("both guarded Rust worker reports replay across all eighteen positions",async()=>{
+	const raw=await read("portable-rust-workers-process-audit");
+	assert.equal(sha256(raw),"97192bea8d57480ddb21321b696dec21f8173f8d257fea6318bfc6a01a2bda5b");
+	const audit=JSON.parse(raw);
+	assert.equal((await portableProcessAudit("rust-workers",audit)).positions.length,18);
+	delete audit.reports["rust-worker-install-control"].binaries.ordinary;
+	await assert.rejects(portableProcessAudit("rust-workers",audit));
+});
+
+test("worker binary digests cannot stand in for the original provider, locks or relocated call",async()=>{
+	for(const field of ["provider","lock","registry","relocated"])
+	{
+		await assert.rejects(portableProcessAudit("rust-workers",async name=>{
+			const record=JSON.parse(await read(name)),caller=record.extraConsumers.reviewed;
+			caller.binary="4".repeat(64);
+			if(name==="rust-workers")delete caller.evidence[field];
+			return record;
+		}),/rust-workers/u);
+	}
+});
+
 test("the interpreter proof audit binds both Python environments and both Ruby releases",async()=>{
 	const raw=await read("portable-language-proof-process-audit");
 	assert.equal(sha256(raw),"7ded535b8ef5d42aa8696228e8816ff173818d9bcc6c0b04d62c989706183861");

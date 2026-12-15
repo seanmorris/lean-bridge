@@ -10,6 +10,7 @@ import {installedOptionReplyCases} from "./stock-option-reply-installs.mjs";
 import {installedDirectSubtype} from "./repaired-direct-subtype-installs.mjs";
 import {installedStockEnvelope} from "./stock-recursive-envelope-evidence.mjs";
 import {compareNugetDeployments} from "./stock-nuget-path-audit.mjs";
+import {repairedJvmWorkerPositions} from "./repaired-jvm-worker-inventory.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
@@ -147,6 +148,39 @@ function applyDeployment(trace,entry)
 }
 
 /**
+ * Every class, dependency, invocation and output must match. The verifier revision
+ * identifies the new launcher, not the immutable release it tested.
+ *
+ * @param source - Fresh worker reports or the retained comparison.
+ */
+async function jvmWorkerAudit(source)
+{
+	const earlier=key=>read("../candidate-226b7fe8/jvm-"+key+".json");
+	const current=key=>read("jvm-worker-"+key+".json");
+	const control=await current("install-controls"),fresh=await current("installs");
+	assert.equal(sha256(fresh),"3c8abc19128293f83e572c2dd7484d21d6fd8caf66c35edbc4790b57b263c0bd");
+	const positions=repairedJvmWorkerPositions({
+		old: await earlier("workers"),delivery: await earlier("worker-delivery")
+		, oldCursors: await earlier("async-iterators"),builds: await current("builds")
+		, cursors: await current("cursor-interfaces"),control,fresh
+	},new Set());
+	const full=typeof source==="function",reports={};
+	for(const [name,raw] of [["jvm-worker-install-controls",control],["jvm-worker-installs",fresh]])
+	{
+		const original=JSON.parse(raw),observed=full?await source(name):null;
+		const verifier=full?observed.verifier:source.reports[name].verifier;
+		assert.match(verifier,/^[0-9a-f]{40}$/u);
+		assert.notEqual(verifier,original.verifier);
+		const expected={...original,verifier};
+		if(full)assert.deepEqual(observed,expected,name);
+		reports[name]={parent: sha256(raw),verifier,report: hash(expected)};
+	}
+	const receipt={family: "jvm-workers",positions,reports};
+	if(!full)assert.deepEqual(receipt,source);
+	return receipt;
+}
+
+/**
  * Compare whole application reports, recording rather than erasing the local deployment digests.
  *
  * @param family - Installed client family whose original inventory is independently authenticated.
@@ -154,6 +188,7 @@ function applyDeployment(trace,entry)
  */
 export async function managedProcessAudit(family,source)
 {
+	if(family==="jvm-workers")return jvmWorkerAudit(source);
 	const handlers={
 		callbacks: recheckCallbacks,ownership: recheckOwnership
 		, "option-fin": recheckOptionReplies,subtype: recheckSubtype

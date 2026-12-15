@@ -11,6 +11,7 @@ import {repairedPortableTicketPositions} from "./repaired-portable-ticket-invent
 import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
 import {scriptingNullProcessAudit} from "./stock-scripting-null-process-audit.mjs";
 import {languageProofPositions,languageProofReceipts} from "./repaired-language-proof-inventory.mjs";
+import {installedRustWorkerInventory} from "./repaired-rust-worker-installs.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
 const hash=value=>sha256(canonicalJson(value));
@@ -159,6 +160,35 @@ async function proofWorkers(source)
 }
 
 /**
+ * Verify both Cargo consumers without replacing their package graph or either run.
+ *
+ * @param source - Fresh application reports or the retained worker comparison.
+ */
+async function rustWorkerAudit(source)
+{
+	const control=await read("rust-worker-install-control"),current=await read("rust-workers");
+	assert.equal(sha256(control),"92bc8a79c203ee61ee481ddf3de5370a3ec574a2c15c06e8c96436dd9da1342a");
+	const positions=await installedRustWorkerInventory(current,new Set());
+	const full=typeof source==="function",reports={};
+	for(const [name,raw] of [["rust-worker-install-control",control],["rust-workers",current]])
+	{
+		const expected=JSON.parse(raw),fresh=full?await source(name):null,binaries={};
+		for(const route of ["ordinary","reviewed"])
+		{
+			const binary=full?fresh.extraConsumers[route].binary:source.reports[name].binaries[route];
+			assert.match(binary,/^[a-f0-9]{64}$/u);
+			binaries[route]=binary;
+			expected.extraConsumers[route].binary=binary;
+		}
+		if(full)assert.deepEqual(fresh,expected,name);
+		reports[name]={baseline: sha256(raw),binaries,observed: hash(expected)};
+	}
+	const receipt={suite: "rust-workers",positions,reports};
+	if(!full)assert.deepEqual(receipt,source);
+	return receipt;
+}
+
+/**
  * Require every original record with only the specified local output identities substituted.
  *
  * @param suite - Named portable application family.
@@ -168,6 +198,7 @@ export async function portableProcessAudit(suite,source)
 {
 	if(suite==="scripting-null")return scriptingNullProcessAudit(source);
 	if(suite==="language-proof")return proofWorkers(source);
+	if(suite==="rust-workers")return rustWorkerAudit(source);
 	const handlers={nested,"direct-fin": directFin,ticket,specializations,recursive: callback,"alias-callbacks": callback};
 	assert.ok(Object.hasOwn(handlers,suite)||Object.hasOwn(repairedPortableReceipts,suite));
 	const full=typeof source==="function",reports={};
