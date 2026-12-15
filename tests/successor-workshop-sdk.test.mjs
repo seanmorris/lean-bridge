@@ -57,13 +57,29 @@ test("the live observer checks the two actual ELF providers and their requested 
 		execFileSync("/usr/bin/cc",["-shared","-fPIC","-Wl,-soname,"+name,source,"-o",join(lib,name)]);
 		manifest.files["lib/"+name]={sha256: callbackBytes(await readFile(join(lib,name)))};
 	}
-	const main=join(root,"client.c");await writeFile(main,"int provider0(void); int provider1(void); int main(void) { return provider0()+provider1()!=1; }\n");
+	const main=join(root,"client.c");
+	await writeFile(main,`#include <stdio.h>
+#include <stdlib.h>
+int provider0(void); int provider1(void);
+static void shutdown_probe(void) {
+    if (getenv("LD_DEBUG")) fputs("late client diagnostic\\n", stderr);
+}
+int main(void) {
+#ifdef CHECK_SHUTDOWN
+    if (atexit(shutdown_probe)) return 2;
+#endif
+    return provider0()+provider1()!=1;
+}
+`);
 	const row={stdout: callbackBytes(""),libraries: names,checks: 1};
 	for(const order of [names,names.toReversed()])
 	{
-		execFileSync("/usr/bin/cc",[main,"-L"+lib,...order.map(n=>"-l:"+n),"-Wl,-rpath,$ORIGIN/../lib","-o",bin]);
+		const build=[main,"-L"+lib,...order.map(n=>"-l:"+n),"-Wl,-rpath,$ORIGIN/../lib","-o",bin];
+		execFileSync("/usr/bin/cc",build);
 		const call=expectedNeeded=>observeSdkClient(bin,sdk,root,row,manifest,{traceInitializers: true,expectedNeeded});
 		const observed=await call(order);assert.deepEqual(observed.initialized,names.map(n=>"sdk with spaces/lib/"+n).sort());
 		await assert.rejects(call(order.toReversed()),/requested component order/u);
+		execFileSync("/usr/bin/cc",["-DCHECK_SHUTDOWN",...build]);
+		await assert.rejects(call(order),/late client diagnostic/u);
 	}
 });

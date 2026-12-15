@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {access,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,writeFile} from "node:fs/promises";
+import {access,lstat,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {basename,dirname,join,relative} from "node:path";
 import {deploymentFileHash} from "./candidate-deployment-digest.mjs";
@@ -15,6 +15,27 @@ const off={LANG: "C",LC_ALL: "C",PATH: "/no-author-tools"},build={...off,PATH: "
  */
 export const callbackBytes=b=>createHash("sha256").update(b).digest("hex");
 const cmd=(bin,args,cwd,env)=>spawnSync(bin,args,{cwd,env,encoding: "utf8",timeout: 180000,maxBuffer: 4<<20});
+// The loader normally writes to stderr. Keep its output separate so even a
+// zero-exit diagnostic from an application finalizer invalidates this run.
+const traceClient=async(bin,cwd,root,stdout)=>{
+	const dir=await mkdtemp(join(root,"loader-"));
+	try
+	{
+		const traced=cmd(bin,[],cwd,{...off,LD_DEBUG: "libs",LD_DEBUG_OUTPUT: join(dir,"trace")});
+		assert.ifError(traced.error);
+		assert.deepEqual([traced.status,traced.signal,traced.stdout],[0,null,stdout]);
+		assert.equal(traced.stderr,"");
+		const name="trace."+traced.pid;
+		assert.deepEqual(await readdir(dir),[name]);
+		const path=join(dir,name),info=await lstat(path);
+		assert.ok(info.isFile()&&info.size>0&&info.size<=(4<<20),"Missing or oversized loader trace");
+		return await readFile(path,"utf8");
+	}
+	finally
+	{
+		await rm(dir,{recursive: true,force: true});
+	}
+};
 const sourceName=profile=>{
 	assert.ok(["c","cpp","wit-wasi"].includes(profile),"Unsupported stock consumer: "+profile);
 	return profile==="cpp"?"consumer.cpp":"consumer.c";
@@ -125,9 +146,9 @@ export async function observeSdkClient(bin,sdk,root,row,manifest,stock)
 	{
 		const needed=[...elf.matchAll(/\(NEEDED\)\s+Shared library: \[([^\]]+)\]/gu)].map(m=>m[1]).filter(n=>stock.expectedNeeded.includes(n));
 		assert.deepEqual(needed,stock.expectedNeeded,"The linked executable does not use the requested component order");live.componentOrder=needed;
-		const traced=cmd(bin,[],cwd,{...off,LD_DEBUG: "libs"});assert.ifError(traced.error);assert.deepEqual([traced.status,traced.signal,traced.stdout],[0,null,call.stdout]);
+		const trace=await traceClient(bin,cwd,root,call.stdout);
 		const initialized=[];
-		for(const [,path] of traced.stderr.matchAll(/^\s*\d+:\s+calling init: (.+)$/gmu))
+		for(const [,path] of trace.matchAll(/^\s*\d+:\s+calling init: (.+)$/gmu))
 		{
 			const name=basename(path);if(!/^lib(?:lb_|lean)/u.test(name))continue;
 			const file=await realpath(path);assert.equal(file,join(sdk,"lib",name));initialized.push(relative(root,file));

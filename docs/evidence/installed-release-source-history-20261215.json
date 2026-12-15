@@ -298,6 +298,70 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "1e8f8421fd6656d4137185907a2b988346e93094",
+      "currentSha256": "c1f852670822b00bd7b9682348ee0549bafdf75d9ec3871f9fc17675512b3a97",
+      "edits": [
+        {
+          "start": 239,
+          "current": "import {access,lstat,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,writeFile} from \"node:fs/promises\";\n",
+          "previous": "import {access,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,writeFile} from \"node:fs/promises\";\n"
+        },
+        {
+          "start": 926,
+          "current": "// The loader normally writes to stderr. Keep its output separate so even a\n// zero-exit diagnostic from an application finalizer invalidates this run.\nconst traceClient=async(bin,cwd,root,stdout)=>{\n\tconst dir=await mkdtemp(join(root,\"loader-\"));\n\ttry\n\t{\n\t\tconst traced=cmd(bin,[],cwd,{...off,LD_DEBUG: \"libs\",LD_DEBUG_OUTPUT: join(dir,\"trace\")});\n\t\tassert.ifError(traced.error);\n\t\tassert.deepEqual([traced.status,traced.signal,traced.stdout],[0,null,stdout]);\n\t\tassert.equal(traced.stderr,\"\");\n\t\tconst name=\"trace.\"+traced.pid;\n\t\tassert.deepEqual(await readdir(dir),[name]);\n\t\tconst path=join(dir,name),info=await lstat(path);\n\t\tassert.ok(info.isFile()&&info.size>0&&info.size<=(4<<20),\"Missing or oversized loader trace\");\n\t\treturn await readFile(path,\"utf8\");\n\t}\n\tfinally\n\t{\n\t\tawait rm(dir,{recursive: true,force: true});\n\t}\n};\n",
+          "previous": ""
+        },
+        {
+          "start": 9060,
+          "current": "\t\tconst trace=await traceClient(bin,cwd,root,call.stdout);\n",
+          "previous": "\t\tconst traced=cmd(bin,[],cwd,{...off,LD_DEBUG: \"libs\"});assert.ifError(traced.error);assert.deepEqual([traced.status,traced.signal,traced.stdout],[0,null,call.stdout]);\n"
+        },
+        {
+          "start": 9143,
+          "current": "\t\tfor(const [,path] of trace.matchAll(/^\\s*\\d+:\\s+calling init: (.+)$/gmu))\n",
+          "previous": "\t\tfor(const [,path] of traced.stderr.matchAll(/^\\s*\\d+:\\s+calling init: (.+)$/gmu))\n"
+        }
+      ],
+      "path": "scripts/lib/candidate-callback-sdk-move.mjs",
+      "previousSha256": "5df45c4174e7ec9930ada6689d101d4640802dc725f7d69920493d01b79a446f"
+    },
+    {
+      "baseline": "1e8f8421fd6656d4137185907a2b988346e93094",
+      "currentSha256": "1daa67f9cce4d3c64d3c883296979bb7b84abcfafb9eb60a63983eba80db463e",
+      "edits": [
+        {
+          "start": 4209,
+          "current": "\tconst main=join(root,\"client.c\");\n\tawait writeFile(main,`#include <stdio.h>\n#include <stdlib.h>\nint provider0(void); int provider1(void);\nstatic void shutdown_probe(void) {\n    if (getenv(\"LD_DEBUG\")) fputs(\"late client diagnostic\\\\n\", stderr);\n}\nint main(void) {\n#ifdef CHECK_SHUTDOWN\n    if (atexit(shutdown_probe)) return 2;\n#endif\n    return provider0()+provider1()!=1;\n}\n`);\n",
+          "previous": "\tconst main=join(root,\"client.c\");await writeFile(main,\"int provider0(void); int provider1(void); int main(void) { return provider0()+provider1()!=1; }\\n\");\n"
+        },
+        {
+          "start": 4708,
+          "current": "\t\tconst build=[main,\"-L\"+lib,...order.map(n=>\"-l:\"+n),\"-Wl,-rpath,$ORIGIN/../lib\",\"-o\",bin];\n\t\texecFileSync(\"/usr/bin/cc\",build);\n",
+          "previous": "\t\texecFileSync(\"/usr/bin/cc\",[main,\"-L\"+lib,...order.map(n=>\"-l:\"+n),\"-Wl,-rpath,$ORIGIN/../lib\",\"-o\",bin]);\n"
+        },
+        {
+          "start": 5153,
+          "current": "\t\texecFileSync(\"/usr/bin/cc\",[\"-DCHECK_SHUTDOWN\",...build]);\n\t\tawait assert.rejects(call(order),/late client diagnostic/u);\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/successor-workshop-sdk.test.mjs",
+      "previousSha256": "50b35eb53038e2dd2d653ed21c436510688b1dba1d36a197f80ced3fe9643022"
+    },
+    {
+      "baseline": "1e8f8421fd6656d4137185907a2b988346e93094",
+      "currentSha256": "f4b2ccd9303f830aa9c758551507c6de66bf3d0283f8c9c6e439c9f1dd2ad64c",
+      "edits": [
+        {
+          "start": 7696,
+          "current": "### C and C++ loader traces\n\nThe Workshop and Gauge observers run the installed client again to identify\nthe shared libraries that actually initialize. The observer directs glibc's\nloader trace to a private file named for the child PID. The client must exit\nsuccessfully, repeat its original stdout and leave stderr empty. A shutdown\nmessage cannot hide among the loader's diagnostics. The observer checks the\ninitializer paths against the selected libraries and removes the trace even\nwhen the client fails.\n\nRun `node --test tests/successor-workshop-sdk.test.mjs` on Linux x86-64 with\nGCC and glibc. A compiled control exercises both link orders, then prints a\ndiagnostic from an exit handler only when tracing is enabled. The observer\nmust reject both noisy runs. This control tests the observer; it does not\nreplace a fresh installation of either package.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "d825c5aff9bc2210be30508e22fd73277c52206871a6139d3d280753e0661fb5"
+    },
+    {
       "baseline": "8d1db5a95a82364ac4827043406b9aca2d28793a",
       "currentSha256": "a71f712c84697213a896c0ad1a47f4ce196f7a59cc5fef80bdbf389697cc6b72",
       "edits": [

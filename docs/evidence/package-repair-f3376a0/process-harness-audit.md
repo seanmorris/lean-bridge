@@ -67,6 +67,22 @@ rehearsal delegates execution to the managed fields runner, which checks
 stderr after each application exits. These counts describe the reviewed
 sources, not a pass condition for future revisions.
 
+### C and C++ loader traces
+
+The Workshop and Gauge observers run the installed client again to identify
+the shared libraries that actually initialize. The observer directs glibc's
+loader trace to a private file named for the child PID. The client must exit
+successfully, repeat its original stdout and leave stderr empty. A shutdown
+message cannot hide among the loader's diagnostics. The observer checks the
+initializer paths against the selected libraries and removes the trace even
+when the client fails.
+
+Run `node --test tests/successor-workshop-sdk.test.mjs` on Linux x86-64 with
+GCC and glibc. A compiled control exercises both link orders, then prints a
+diagnostic from an exit handler only when tracing is enabled. The observer
+must reject both noisy runs. This control tests the observer; it does not
+replace a fresh installation of either package.
+
 ### Native effects, Rust tasks and Zend Prices
 
 The native effects runner checks deployed C, C++, Cargo, Ruby, PHP and
