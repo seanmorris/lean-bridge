@@ -1,0 +1,55 @@
+{
+  "family": "option-fin",
+  "positions": [
+    "dotnet/fin/ordinary-source/callback-result",
+    "dotnet/fin/reviewed-ir/callback-result",
+    "java/fin/ordinary-source/callback-result",
+    "kotlin/fin/ordinary-source/callback-result",
+    "java/fin/reviewed-ir/callback-result",
+    "kotlin/fin/reviewed-ir/callback-result",
+    "php-native/fin/ordinary-source/callback-result",
+    "php-native/fin/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "managed-option-fin-dotnet-install-control": {
+      "deployed": [
+        "dc1165e9b5759de2fe161794d17841e9b271f92eaefab79814da0eac1fc8b848",
+        "4a3ee55c8cdc98749dd39dc3503d044c0908ea655a17622c0606c335b0941810",
+        "3c5a010258d4d70d60a3d6cfcbbbd1eb97d535d4bd617709482f6c8121bb3099",
+        "cbebe1cabd179dd6b2d944e7a27a16bf5309aa6eba21222899916bf7ee234ec3"
+      ],
+      "parent": "53b39ed2bbcb5e46b56d0762cdf879e99f6274c8378e38516d5d30c3e1f85656",
+      "report": "93c51f4cb23207aa35f373944e03ac0fad9257ccf494e2aea88bbb3a08e52d3e"
+    },
+    "managed-option-fin-dotnet-installs": {
+      "deployed": [
+        "767263a5e8f4f25b7607f4da06554c80fb658213278f818da8911ef27b126e1e",
+        "c5254cc0e8ba2172acb6d7ec907ac7700a078dacd2e90796a56ac0ad00cffba1",
+        "cd488ac07d9f1fdcf4c6277546873620f407ed4286fdf50c0290fb69f76979f4",
+        "d9e3f2d824c70a549a1575392b2a21667f7c24102d0702337cc60e475c0e25e8"
+      ],
+      "parent": "b3348a293eaade453bb9d8281c39c121d8c154c788aabb7970c943f98a38b494",
+      "report": "3b1fb5cf79f3a0f2c04197b6c6d3d1687adfc4a9b48c35d595499069c925b164"
+    },
+    "managed-option-fin-jvm-install-control": {
+      "deployed": [],
+      "parent": "c64d1fe6160199b17bfceb51b0616942ce0851479af4e62c5c08e60ca5b49346",
+      "report": "c64d1fe6160199b17bfceb51b0616942ce0851479af4e62c5c08e60ca5b49346"
+    },
+    "managed-option-fin-jvm-installs": {
+      "deployed": [],
+      "parent": "6ceaf7398216d7a170f766d3c5ff1303046a7fc4df09acd39305eba59a6d75ae",
+      "report": "6ceaf7398216d7a170f766d3c5ff1303046a7fc4df09acd39305eba59a6d75ae"
+    },
+    "managed-option-fin-php-native-install-control": {
+      "deployed": [],
+      "parent": "786c80974ab270b7440352beae284ac6e2a68a191c5829cce5a65b06fcbd4a7d",
+      "report": "786c80974ab270b7440352beae284ac6e2a68a191c5829cce5a65b06fcbd4a7d"
+    },
+    "managed-option-fin-php-native-installs": {
+      "deployed": [],
+      "parent": "4b50e5bf1f94bfe8b2f284dc37270202a785b7cad8c7eefb31003087fdb65e2c",
+      "report": "4b50e5bf1f94bfe8b2f284dc37270202a785b7cad8c7eefb31003087fdb65e2c"
+    }
+  }
+}

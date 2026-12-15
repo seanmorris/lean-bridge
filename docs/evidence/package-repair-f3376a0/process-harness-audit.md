@@ -167,6 +167,14 @@ The [direct Subtype audit](managed-subtype-process-audit.json) rechecks six posi
 
 Stage each release with `scripts/stage-direct-subtype-releases.mjs` as in the [package audit](README.md). Run `node scripts/reinstall-direct-subtype.mjs "$stage" "$profile" "$scratch/direct-subtype-$age-$profile.json"` with each age (`control`, `repaired`) and profile (`dotnet`, `php-native`, `ruby`). Run `node scripts/collect-stock-managed-process-audit.mjs subtype "$scratch" "$scratch/subtype-audit.json"` once all six reports exist.
 
+The separate [Maven Subtype report](maven-direct-subtype-installs.json) matched byte for byte. Both author routes ran the Java and Kotlin public and boundary callers before and after relocation. Those four direct parameter positions do not include Subtype fields. Follow the [scalar Maven recipe](README.md#maven-direct-subtype-parameters) from the repaired checkout, using the verifier's installer.
+
+## Optional bounded callback results
+
+The [optional Fin audit](managed-option-fin-process-audit.json) rechecks eight callback results across C#, Java, Kotlin and native PHP. The original packages and the repaired packages passed valid calls, refusals and recovery on both author routes, including after relocation. The comparison records local .NET deployment digests separately and checks every other field against the original. These observations concern the value a host callback returns to Lean.
+
+Stage both releases as described in the [package audit](README.md). Run `node scripts/reinstall-managed-option-fin.mjs "$stage" "$group" "$scratch/managed-option-fin-$group-$suffix.json"` for each group (`dotnet`, `jvm`, `php-native`), using `install-control` for the earlier release and `installs` for the repaired release. Compare the six fresh reports with `node scripts/collect-stock-managed-process-audit.mjs option-fin "$scratch" "$scratch/replies.json"`.
+
 ## Unit callback arguments
 
 The .NET and JVM launchers check the attached Docker process for diagnostics, timeouts and abnormal exits, then check the guest exit code separately. The application runs before and after relocation. The checks include the five callback arguments, exception identity and a successful call after the exception.
