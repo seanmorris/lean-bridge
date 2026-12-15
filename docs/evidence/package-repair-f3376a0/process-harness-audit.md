@@ -388,6 +388,41 @@ they neither regenerate the receipts nor count new positions.
 
 ## Managed installations
 
+### Managed corpus replay
+
+The Maven and NuGet package comparisons check dependency resolution and the
+original hosted callers. The [managed corpus audit](managed-corpus-process-audit.json)
+also runs those callers again. It authenticates the earlier and repaired
+uploads separately. Both build reports must agree on the archives and
+public observations. Each distinct handoff is then installed offline for
+both author routes. Java and Kotlin run on a Java-base-only runtime and
+C# runs without the SDK. The applications must finish with clean stderr.
+
+Use the [pinned Maven tools and third-party feed](README.md#replaying-the-jvm-and-npm-corpus)
+and [NuGet SDK](README.md#replaying-the-c-corpus). From the repository root,
+set `scratch` to a fresh directory. Each replay accepts an optional final
+argument naming an already downloaded original Actions ZIP. Its size and
+digest must match the selected product.
+
+```sh
+for mode in historical repaired; do
+  node scripts/replay-stock-jvm-corpus.mjs "$mode" "$scratch/jvm-$mode.json" || exit 1
+  node scripts/replay-stock-nuget-corpus.mjs "$mode" "$scratch/nuget-$mode.json" || exit 1
+done
+node scripts/collect-stock-managed-corpus-audit.mjs \
+  "$scratch/jvm-historical.json" "$scratch/jvm-repaired.json" \
+  "$scratch/nuget-historical.json" "$scratch/nuget-repaired.json" \
+  "$scratch/audit.json"
+cmp "$scratch/audit.json" docs/evidence/package-repair-f3376a0/managed-corpus-process-audit.json
+```
+
+The collector compares all 36 client reports with the corresponding
+release, including archive identities, caller sources, compiler refusals
+and public outcomes. Only the 432 repaired JVM and 218 repaired C# positions
+enter the process index. The controls do not add positions.
+
+### Host fields and recursive packages
+
 The guarded NuGet host-object field replay reproduced the [complete repaired receipt](nuget-host-field-installs.json) byte-for-byte. For each author it checked both build archives, installed the first archive in a clean project, required the wrong-type caller to fail with CS1503 and ran the public caller before and after relocation. Run `node scripts/replay-candidate-clr-host-fields.mjs "$scratch/nuget-host-field-installs.json" --repair` with the pinned .NET tools and compare the complete output to the linked file.
 
 The corresponding Java and Kotlin installations reproduced the [complete Maven receipt](maven-host-field-installs.json) byte-for-byte. Both author routes passed the compiler rejection controls and the installed and relocated calls. Reproduce with `node scripts/replay-candidate-jvm-host-fields.mjs "$scratch/maven-host-field-installs.json" --repair` and the pinned offline Maven seed.
@@ -661,6 +696,24 @@ The Chromium launcher observes the default context from connection through shutd
 Run `CHROMIUM_PATH=/absolute/browser node scripts/check-stock-browser-diagnostics.mjs /absolute/new/control-report.json` to exercise nine controls in a real browser. Seven use independent contexts: clean output, window warning, window error, uncaught exception, dedicated-worker warning, unregistered missing asset and explicitly injected missing asset. Two check the default context: a warning followed by a clean page must fail at shutdown, and a new clean session must pass. These controls validate the observation policy; they do not qualify an installed package, replace full browser replays or add cases to the 6,698-case inventory.
 
 ## PHP-Wasm application sessions
+
+### Replaying embedded callable clients
+
+Use the original `php-wasm@0.1.0` tarball and the Chromium executable recorded by the callable archives.
+Set `CHROMIUM_PATH` if Playwright's default executable differs. Choose two new output paths:
+
+```sh
+node scripts/replay-stock-php-wasm-callers.mjs historical "$PHP_WASM_0_1_0_TARBALL" "$scratch/php-historical.json"
+node scripts/replay-stock-php-wasm-callers.mjs repaired "$PHP_WASM_0_1_0_TARBALL" "$scratch/php-repaired.json"
+```
+
+Each command checks both builds of the callable and structured callable suites, for ordinary source and reviewed IR.
+It reinstalls the recorded npm graph offline, moves the installation and runs the archived callers in Node and Chromium.
+Each host exercises weak and strict PHP at startup and on lazy initialization. A browser warning, error or uncaught
+exception through context shutdown fails the run. The report retains one set of results only after the second build
+matches it. These commands do not exercise Composer or add installed cases.
+
+### Gauge, Ticket and Envelope
 
 The [Gauge session audit](zend-gauge-process-audit.json.gz) retains four independent installs of Gauge and Sidekick. Each exercised embedded and Composer loading in Node and Chromium before and after relocation. All 32 observations passed. The audit rechecks the two existing field positions and the twelve original compiler handoffs, including the peer.
 

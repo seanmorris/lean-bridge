@@ -298,6 +298,139 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "fb5815ff4fde7c1c6f2138422b96d7f1b7bff040",
+      "currentSha256": "984ae6b4a15306e7ec5db22feaa9314bc9e47b6e00a5fc4a13ca830f81715f05",
+      "edits": [
+        {
+          "start": 707486,
+          "current": "          \"sha256\": \"7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532\"\n",
+          "previous": "          \"sha256\": \"9afc409736a716196eb988b4389f7bebc9db18a2528ad598b86313cad0640e85\"\n"
+        },
+        {
+          "start": 835946,
+          "current": "          \"sha256\": \"7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532\"\n",
+          "previous": "          \"sha256\": \"9afc409736a716196eb988b4389f7bebc9db18a2528ad598b86313cad0640e85\"\n"
+        },
+        {
+          "start": 852287,
+          "current": "          \"sha256\": \"7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532\"\n",
+          "previous": "          \"sha256\": \"9afc409736a716196eb988b4389f7bebc9db18a2528ad598b86313cad0640e85\"\n"
+        },
+        {
+          "start": 1061221,
+          "current": "          \"sha256\": \"7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532\"\n",
+          "previous": "          \"sha256\": \"9afc409736a716196eb988b4389f7bebc9db18a2528ad598b86313cad0640e85\"\n"
+        },
+        {
+          "start": 1160069,
+          "current": "          \"sha256\": \"7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532\"\n",
+          "previous": "          \"sha256\": \"9afc409736a716196eb988b4389f7bebc9db18a2528ad598b86313cad0640e85\"\n"
+        },
+        {
+          "start": 1403648,
+          "current": "          \"sha256\": \"7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532\"\n",
+          "previous": "          \"sha256\": \"9afc409736a716196eb988b4389f7bebc9db18a2528ad598b86313cad0640e85\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "a7842cd932257eacf0df1906bcdac7bf56b829aa63b8b2af53a8f49c111e2e8b"
+    },
+    {
+      "baseline": "fb5815ff4fde7c1c6f2138422b96d7f1b7bff040",
+      "currentSha256": "60093175d21bd956bfe9dc78ad8812a35c59ce056039311331e421169e2f4ed3",
+      "edits": [
+        {
+          "start": 32752,
+          "current": "### Managed corpus replay\n\nThe Maven and NuGet package comparisons check dependency resolution and the\noriginal hosted callers. The [managed corpus audit](managed-corpus-process-audit.json)\nalso runs those callers again. It authenticates the earlier and repaired\nuploads separately. Both build reports must agree on the archives and\npublic observations. Each distinct handoff is then installed offline for\nboth author routes. Java and Kotlin run on a Java-base-only runtime and\nC# runs without the SDK. The applications must finish with clean stderr.\n\nUse the [pinned Maven tools and third-party feed](README.md#replaying-the-jvm-and-npm-corpus)\nand [NuGet SDK](README.md#replaying-the-c-corpus). From the repository root,\nset `scratch` to a fresh directory. Each replay accepts an optional final\nargument naming an already downloaded original Actions ZIP. Its size and\ndigest must match the selected product.\n\n```sh\nfor mode in historical repaired; do\n  node scripts/replay-stock-jvm-corpus.mjs \"$mode\" \"$scratch/jvm-$mode.json\" || exit 1\n  node scripts/replay-stock-nuget-corpus.mjs \"$mode\" \"$scratch/nuget-$mode.json\" || exit 1\ndone\nnode scripts/collect-stock-managed-corpus-audit.mjs \\\n  \"$scratch/jvm-historical.json\" \"$scratch/jvm-repaired.json\" \\\n  \"$scratch/nuget-historical.json\" \"$scratch/nuget-repaired.json\" \\\n  \"$scratch/audit.json\"\ncmp \"$scratch/audit.json\" docs/evidence/package-repair-f3376a0/managed-corpus-process-audit.json\n```\n\nThe collector compares all 36 client reports with the corresponding\nrelease, including archive identities, caller sources, compiler refusals\nand public outcomes. Only the 432 repaired JVM and 218 repaired C# positions\nenter the process index. The controls do not add positions.\n\n### Host fields and recursive packages\n\n",
+          "previous": ""
+        },
+        {
+          "start": 73651,
+          "current": "### Replaying embedded callable clients\n\nUse the original `php-wasm@0.1.0` tarball and the Chromium executable recorded by the callable archives.\nSet `CHROMIUM_PATH` if Playwright's default executable differs. Choose two new output paths:\n\n```sh\nnode scripts/replay-stock-php-wasm-callers.mjs historical \"$PHP_WASM_0_1_0_TARBALL\" \"$scratch/php-historical.json\"\nnode scripts/replay-stock-php-wasm-callers.mjs repaired \"$PHP_WASM_0_1_0_TARBALL\" \"$scratch/php-repaired.json\"\n```\n\nEach command checks both builds of the callable and structured callable suites, for ordinary source and reviewed IR.\nIt reinstalls the recorded npm graph offline, moves the installation and runs the archived callers in Node and Chromium.\nEach host exercises weak and strict PHP at startup and on lazy initialization. A browser warning, error or uncaught\nexception through context shutdown fails the run. The report retains one set of results only after the second build\nmatches it. These commands do not exercise Composer or add installed cases.\n\n### Gauge, Ticket and Envelope\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "67b8f4a94ce584e6460a16bdab44926d60b4a1a817b5b5deddd28348c9156d6b"
+    },
+    {
+      "baseline": "fb5815ff4fde7c1c6f2138422b96d7f1b7bff040",
+      "currentSha256": "03821c840b0244d35aedfcead3c8e326cae5dc42829ba71b2d138caa16efdf64",
+      "edits": [
+        {
+          "start": 367,
+          "current": "import {managedCorpusAudit} from \"../scripts/lib/stock-managed-corpus-audit.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 560,
+          "current": "test(\"stock managed corpus observations cannot move between build routes or releases\",async()=>{\n\tconst bytes=await read(\"managed-corpus-process-audit\");\n\tconst audit=JSON.parse(bytes);\n\tassert.equal(sha256(bytes),\"28ad50248576ab887aba5bbb0783a05bbf9c44ffba4a97426ef6780b388dd9fe\");\n\tconst {record,positions}=await managedCorpusAudit(audit);\n\tassert.equal(positions.length,650);\n\tassert.deepEqual(record,audit);\n\tfor(const mutate of [\n\t\tr=>{delete r.reports[\"jvm-historical\"];}\n\t\t, r=>{r.reports[\"nuget-repaired\"]=r.reports[\"nuget-historical\"];}\n\t\t, r=>{r.reports[\"jvm-repaired\"].sha256=\"a\".repeat(64);}\n\t\t, r=>{r.reports[\"jvm-repaired\"].clients--;}\n\t\t, r=>{r.positions=sha256(canonicalJson(positions.slice(1)));}\n\t]) {\n\t\tconst changed=structuredClone(audit);\n\t\tmutate(changed);\n\t\tawait assert.rejects(managedCorpusAudit(changed),assert.AssertionError);\n\t}\n});\n\ntest(\"the managed collector rejects an empty, truncated or cross-release transcript\",async()=>{\n\tfor(const input of [\"\", \"{}\", canonicalJson({mode: \"repaired\",observations: []})])\n\t\tawait assert.rejects(managedCorpusAudit(async()=>input),/jvm-historical original callers/u);\n});\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-managed-process-audit.test.mjs",
+      "previousSha256": "ce2e2b5b5859befdec36d3954243aabf747f8bf0f230d3160217530c72b12b8a"
+    },
+    {
+      "baseline": "fb5815ff4fde7c1c6f2138422b96d7f1b7bff040",
+      "currentSha256": "c12b14758cb44a6d10789a2aff6200451a8c8e505345dde77371060e53439311",
+      "edits": [
+        {
+          "start": 1215,
+          "current": "import {managedCorpusAudit} from \"./stock-managed-corpus-audit.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3243,
+          "current": "\t, \"managed-corpus\": async record=>(await managedCorpusAudit(record)).positions\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/lib/stock-process-reconciliation.mjs",
+      "previousSha256": "0fa4a9eee25d97567b371a3868806712c2c868daf76a57aa39fc9ba505492830"
+    },
+    {
+      "baseline": "fb5815ff4fde7c1c6f2138422b96d7f1b7bff040",
+      "currentSha256": "3c25512f8e9adcd1db4b6c8359f801fd18788f9290ada96f52397d8ca1e83cfc",
+      "edits": [
+        {
+          "start": 311,
+          "current": "import {runCopiedPhpWasmPage} from \"./helpers/copied-fixture-php-wasm.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1626,
+          "current": "test(\"copied PHP-Wasm closes its context before accepting the public result\",async()=>{\n\tconst result={checks: 42},url=\"http://localhost:4040/copied/\";\n\tconst run=async onClose=>{\n\t\tconst events=[],context=new EventEmitter();\n\t\tcontext.route=async()=>{};\n\t\tcontext.newPage=async()=>({\n\t\t\tgoto: async target=>assert.equal(target,url+\"?loading=lazy&mode=strict\")\n\t\t\t, waitForFunction: async()=>{}\n\t\t\t, evaluate: async()=>{events.push(\"result\");return {result};}\n\t\t});\n\t\tcontext.close=async()=>{events.push(\"close\");onClose(context);};\n\t\ttry\n\t\t{return await runCopiedPhpWasmPage({newContext: async()=>context},url,\"lazy\",\"strict\");}\n\t\tfinally\n\t\t{assert.deepEqual(events,[\"result\",\"close\"]);}\n\t};\n\tassert.deepEqual(await run(()=>{}),result);\n\tfor(const event of [\n\t\tc=>c.emit(\"console\",message(\"warning\",\"shutdown warning\",url))\n\t\t, c=>c.emit(\"console\",message(\"error\",\"worker failure\",url+\"worker.mjs\"))\n\t\t, c=>c.emit(\"weberror\",{error: ()=>new Error(\"late exception\"),page: ()=>null})\n\t])await assert.rejects(run(event),/unexpected console or execution diagnostics/u);\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-browser-diagnostics.test.mjs",
+      "previousSha256": "8d891629cf7a35bda55d53e68d0a491c72c6d4efc73111245f7443c907e7a61e"
+    },
+    {
+      "baseline": "fb5815ff4fde7c1c6f2138422b96d7f1b7bff040",
+      "currentSha256": "7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532",
+      "edits": [
+        {
+          "start": 556,
+          "current": "import { observeInstalledBrowserDiagnostics } from \"./installed-browser-diagnostics.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 11207,
+          "current": "\t\t\tconst result = await runCopiedPhpWasmPage(browser, server.url, loading, mode);\n\t\t\texecutions.push({ realm: \"chromium\", arrangement: \"bundled\", ...result });\n",
+          "previous": "\t\t\tconst context = await browser.newContext({ serviceWorkers: \"block\" });\n\t\t\ttry\n\t\t\t{\n\t\t\t\tawait context.route(\"**/*\", route => route.request().url().startsWith(server.url) ? route.continue() : route.abort());\n\t\t\t\tconst page = await context.newPage(), errors = []; page.on(\"pageerror\", error => errors.push(error.message));\n\t\t\t\tawait page.goto(`${server.url}?loading=${loading}&mode=${mode}`);\n\t\t\t\tawait page.waitForFunction(() => globalThis.copiedResult || globalThis.copiedError, null, { timeout: 90_000 });\n\t\t\t\tassert.equal(await page.evaluate(() => globalThis.copiedError), undefined); assert.deepEqual(errors, []);\n\t\t\t\texecutions.push({ realm: \"chromium\", arrangement: \"bundled\", ...await page.evaluate(() => globalThis.copiedResult) });\n\t\t\t}\n\t\t\tfinally\n\t\t\t{ await context.close(); }\n"
+        },
+        {
+          "start": 12470,
+          "current": "\n/**\n * Keep listening for application and worker diagnostics until the context closes.\n *\n * @param browser - Installed Chromium instance.\n * @param url - Local server base for the bundled client.\n * @param loading - Startup or lazy library loading.\n * @param mode - Weak or strict PHP typing.\n */\nexport async function runCopiedPhpWasmPage(browser, url, loading, mode)\n{\n\tconst context = await browser.newContext({ serviceWorkers: \"block\" });\n\tconst diagnostics = observeInstalledBrowserDiagnostics(context);\n\ttry\n\t{\n\t\tawait context.route(\"**/*\", route => route.request().url().startsWith(url) ? route.continue() : route.abort());\n\t\tconst page = await context.newPage();\n\t\tawait page.goto(`${url}?loading=${loading}&mode=${mode}`);\n\t\tawait page.waitForFunction(() => globalThis.copiedResult || globalThis.copiedError, null, { timeout: 90_000 });\n\t\tconst { error, result } = await page.evaluate(() => ({ error: globalThis.copiedError, result: globalThis.copiedResult }));\n\t\tassert.equal(error, undefined);\n\t\tassert.ok(result);\n\t\treturn result;\n\t}\n\tfinally\n\t{\n\t\tawait context.close();\n\t\tdiagnostics.assertClean();\n\t}\n}\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/copied-fixture-php-wasm.mjs",
+      "previousSha256": "9afc409736a716196eb988b4389f7bebc9db18a2528ad598b86313cad0640e85"
+    },
+    {
       "previousCommit": "6838325f865d7d6377e76f674f16d6643997bb3a",
       "currentSha256": "a7842cd932257eacf0df1906bcdac7bf56b829aa63b8b2af53a8f49c111e2e8b",
       "edits": [

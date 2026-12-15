@@ -11,6 +11,7 @@ import { build as buildVite } from "vite";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { nativeArtifactPaths } from "../../src/build/native-artifacts.mjs";
 import { startSiteServer } from "../../site/serve.mjs";
+import { observeInstalledBrowserDiagnostics } from "./installed-browser-diagnostics.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { brickMathRepository } from "./brick-math.mjs";
 import { createDeterministicTarGz } from "../../src/release/deterministic-archive.mjs";
@@ -153,18 +154,8 @@ try {globalThis.copiedResult=await checkPhp(PhpWeb,api,mode,loading,await(await 
 		for(const loading of ["startup", "lazy"])
 		for(const mode of ["weak", "strict"])
 		{
-			const context = await browser.newContext({ serviceWorkers: "block" });
-			try
-			{
-				await context.route("**/*", route => route.request().url().startsWith(server.url) ? route.continue() : route.abort());
-				const page = await context.newPage(), errors = []; page.on("pageerror", error => errors.push(error.message));
-				await page.goto(`${server.url}?loading=${loading}&mode=${mode}`);
-				await page.waitForFunction(() => globalThis.copiedResult || globalThis.copiedError, null, { timeout: 90_000 });
-				assert.equal(await page.evaluate(() => globalThis.copiedError), undefined); assert.deepEqual(errors, []);
-				executions.push({ realm: "chromium", arrangement: "bundled", ...await page.evaluate(() => globalThis.copiedResult) });
-			}
-			finally
-			{ await context.close(); }
+			const result = await runCopiedPhpWasmPage(browser, server.url, loading, mode);
+			executions.push({ realm: "chromium", arrangement: "bundled", ...result });
 		}
 	}
 	finally
@@ -187,3 +178,33 @@ try {globalThis.copiedResult=await checkPhp(PhpWeb,api,mode,loading,await(await 
 		, ...deployment ? { deployment, unchangedDeployment: true, handoffRemovedBeforeExecution: fixture.removeHandoff === true } : {}
 		, ...fixture.phpDocumentation ? { documentationSha256: sha256(fixture.phpDocumentation), documentationExecutions: executions.length } : {} };
 };
+
+/**
+ * Keep listening for application and worker diagnostics until the context closes.
+ *
+ * @param browser - Installed Chromium instance.
+ * @param url - Local server base for the bundled client.
+ * @param loading - Startup or lazy library loading.
+ * @param mode - Weak or strict PHP typing.
+ */
+export async function runCopiedPhpWasmPage(browser, url, loading, mode)
+{
+	const context = await browser.newContext({ serviceWorkers: "block" });
+	const diagnostics = observeInstalledBrowserDiagnostics(context);
+	try
+	{
+		await context.route("**/*", route => route.request().url().startsWith(url) ? route.continue() : route.abort());
+		const page = await context.newPage();
+		await page.goto(`${url}?loading=${loading}&mode=${mode}`);
+		await page.waitForFunction(() => globalThis.copiedResult || globalThis.copiedError, null, { timeout: 90_000 });
+		const { error, result } = await page.evaluate(() => ({ error: globalThis.copiedError, result: globalThis.copiedResult }));
+		assert.equal(error, undefined);
+		assert.ok(result);
+		return result;
+	}
+	finally
+	{
+		await context.close();
+		diagnostics.assertClean();
+	}
+}

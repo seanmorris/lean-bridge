@@ -4,8 +4,34 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {managedProcessAudit} from "../scripts/lib/stock-managed-process-audit.mjs";
+import {managedCorpusAudit} from "../scripts/lib/stock-managed-corpus-audit.mjs";
 
 const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
+
+test("stock managed corpus observations cannot move between build routes or releases",async()=>{
+	const bytes=await read("managed-corpus-process-audit");
+	const audit=JSON.parse(bytes);
+	assert.equal(sha256(bytes),"28ad50248576ab887aba5bbb0783a05bbf9c44ffba4a97426ef6780b388dd9fe");
+	const {record,positions}=await managedCorpusAudit(audit);
+	assert.equal(positions.length,650);
+	assert.deepEqual(record,audit);
+	for(const mutate of [
+		r=>{delete r.reports["jvm-historical"];}
+		, r=>{r.reports["nuget-repaired"]=r.reports["nuget-historical"];}
+		, r=>{r.reports["jvm-repaired"].sha256="a".repeat(64);}
+		, r=>{r.reports["jvm-repaired"].clients--;}
+		, r=>{r.positions=sha256(canonicalJson(positions.slice(1)));}
+	]) {
+		const changed=structuredClone(audit);
+		mutate(changed);
+		await assert.rejects(managedCorpusAudit(changed),assert.AssertionError);
+	}
+});
+
+test("the managed collector rejects an empty, truncated or cross-release transcript",async()=>{
+	for(const input of ["", "{}", canonicalJson({mode: "repaired",observations: []})])
+		await assert.rejects(managedCorpusAudit(async()=>input),/jvm-historical original callers/u);
+});
 
 for(const [family,digest,count,positions] of [
 	["envelope","7f2e4c4d8c0d7c83fa87ed3b4433b746f50c0cdfc383ad6cc209c72c669f85ca",4,4]

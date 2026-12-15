@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {EventEmitter} from "node:events";
 import test from "node:test";
 import {observeInstalledBrowserDiagnostics} from "./helpers/installed-browser-diagnostics.mjs";
+import {runCopiedPhpWasmPage} from "./helpers/copied-fixture-php-wasm.mjs";
 import {checkMemberTrap} from "./helpers/javascript-threaded-host-browsers.mjs";
 import {nominalSubtypeEntryBrowserWarnings} from "./helpers/nominal-subtype-entry.mjs";
 import {runFiveBrowserEngines} from "../scripts/lib/candidate-five-browser.mjs";
@@ -24,6 +25,29 @@ test("only the injected owner fault may trap once in a verified threaded probe",
 	])assert.throws(()=>checkMemberTrap(events,url,[hash]));
 });
 const message=(type,text,url,lineNumber)=>({type: ()=>type,text: ()=>text,location: ()=>({url,lineNumber})});
+test("copied PHP-Wasm closes its context before accepting the public result",async()=>{
+	const result={checks: 42},url="http://localhost:4040/copied/";
+	const run=async onClose=>{
+		const events=[],context=new EventEmitter();
+		context.route=async()=>{};
+		context.newPage=async()=>({
+			goto: async target=>assert.equal(target,url+"?loading=lazy&mode=strict")
+			, waitForFunction: async()=>{}
+			, evaluate: async()=>{events.push("result");return {result};}
+		});
+		context.close=async()=>{events.push("close");onClose(context);};
+		try
+		{return await runCopiedPhpWasmPage({newContext: async()=>context},url,"lazy","strict");}
+		finally
+		{assert.deepEqual(events,["result","close"]);}
+	};
+	assert.deepEqual(await run(()=>{}),result);
+	for(const event of [
+		c=>c.emit("console",message("warning","shutdown warning",url))
+		, c=>c.emit("console",message("error","worker failure",url+"worker.mjs"))
+		, c=>c.emit("weberror",{error: ()=>new Error("late exception"),page: ()=>null})
+	])await assert.rejects(run(event),/unexpected console or execution diagnostics/u);
+});
 const missing="Failed to load resource: the server responded with a status of 404 (Not Found)";
 test("the five-host runner waits for context shutdown and refuses late diagnostics or foreign requests",async()=>{
 	const run=async event=>{
