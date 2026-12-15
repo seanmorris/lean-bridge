@@ -37,6 +37,31 @@ test("installed corpus output cannot hide diagnostics at exit, even without reco
 		await assert.rejects(run('process.on("exit",()=>process.stderr.write('+JSON.stringify(late)+'))'),/Unexpected diagnostic/u);
 	await assert.rejects(run("process.exitCode=2"),/exited with status 2/u);
 });
+test("an installed Fin preload cannot hide shutdown diagnostics behind valid output",async t=>{
+	const {runReviewedFinWasmEntryNodeOutput}=await import("./helpers/reviewed-fin-wasm-entry-producer.mjs");
+	const dir=await mkdtemp(join(tmpdir(),"fin-preload-"));
+	t.after(()=>rm(dir,{recursive: true,force: true}));
+	await writeFile(join(dir,"consumer.mjs"),'console.log(JSON.stringify({checks: 42}));');
+	const preload=join(dir,"entry-preload.mjs");
+	await writeFile(preload,"");
+	assert.equal(await runReviewedFinWasmEntryNodeOutput(dir,"consumer.mjs"),'{"checks":42}\n');
+	await writeFile(preload,'process.on("exit",()=>console.error("late failure"));');
+	await assert.rejects(runReviewedFinWasmEntryNodeOutput(dir,"consumer.mjs"),/Unexpected diagnostic.*late failure/u);
+	await assert.rejects(runCorpusApplication(process.execPath,["-e","setInterval(()=>{},1000)"],dir,{},100),{code: "build-timeout"});
+});
+test("npm application checks cover both load orders, workers and emitted TypeScript",async()=>{
+	for(const [name,entries] of [
+		["javascript-wasm-task-cli-harness",["run.mjs","worker.mjs"]]
+		, ["javascript-host-package-flow",["run.mjs","reverse.mjs"]]
+		, ["component-scalar-install",["run.mjs","index.js"]]
+	]) {
+		const path="tests/helpers/"+name+".mjs";
+		const {guardCalls}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+		for(const file of entries)
+			assert.ok(guardCalls.some(site=>site.api==="runCorpusApplication"&&site.stderr==="require-empty"
+				&&site.call.includes(JSON.stringify(file))),path+" "+file);
+	}
+});
 test("corpus applications use the checked launcher for initial and repeated observations",async()=>{
 	for(const [profile,commands] of [
 		["node",["process.execPath, [program"]]

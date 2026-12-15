@@ -15,10 +15,11 @@ const checkedApplication = async options => {
  * @param args - Arguments for this consumer invocation.
  * @param cwd - Consumer directory.
  * @param env - Original isolated runtime environment.
+ * @param timeoutMs - Preserve the caller's deadline for the installed program.
  */
-export function runCorpusApplication(command, args, cwd, env)
+export function runCorpusApplication(command, args, cwd, env, timeoutMs = 180_000)
 {
-	return checkedApplication({ command, args, cwd, env, timeoutMs: 180_000 });
+	return checkedApplication({ command, args, cwd, env, timeoutMs });
 }
 
 /**

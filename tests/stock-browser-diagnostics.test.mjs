@@ -3,8 +3,26 @@ import assert from "node:assert/strict";
 import {EventEmitter} from "node:events";
 import test from "node:test";
 import {observeInstalledBrowserDiagnostics} from "./helpers/installed-browser-diagnostics.mjs";
+import {checkMemberTrap} from "./helpers/javascript-threaded-host-browsers.mjs";
 import {nominalSubtypeEntryBrowserWarnings} from "./helpers/nominal-subtype-entry.mjs";
 import {runFiveBrowserEngines} from "../scripts/lib/candidate-five-browser.mjs";
+
+test("only the injected owner fault may trap once in a verified threaded probe",()=>{
+	const url="http://127.0.0.1:1234/installed/probe/";
+	const hash="85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3";
+	const location={url: url+"task.wasm",line: 0,column: 0x236f79};
+	const trap={kind: "RuntimeError",message: "unreachable",page: url,location};
+	checkMemberTrap([trap],url,[hash]);
+	for(const hashes of [[],[""],[hash,"0".repeat(64)]])
+		assert.throws(()=>checkMemberTrap([trap],url,hashes));
+	for(const events of [
+		[],[trap,trap],[trap,{kind: "warning",message: "late"}]
+		, [{...trap,page: url+"other"}],[{...trap,kind: "Error"}]
+		, [{...trap,message: "different"}]
+		, [{...trap,location: {...location,column: location.column+1}}]
+		, [{...trap,location: {...location,url: url+"other.wasm"}}]
+	])assert.throws(()=>checkMemberTrap(events,url,[hash]));
+});
 const message=(type,text,url,lineNumber)=>({type: ()=>type,text: ()=>text,location: ()=>({url,lineNumber})});
 const missing="Failed to load resource: the server responded with a status of 404 (Not Found)";
 test("the five-host runner waits for context shutdown and refuses late diagnostics or foreign requests",async()=>{

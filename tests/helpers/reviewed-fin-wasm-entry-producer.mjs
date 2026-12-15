@@ -22,6 +22,7 @@ import { verifyComponentPackageReceipt } from "../../src/release/component-packa
 import { lakeInputState, saveLakeFile } from "./lake-workspace.mjs";
 import { refinementEngineTransport } from "./refinement-engine.mjs";
 import { installReviewedFinWasm } from "./reviewed-fin-wasm-install.mjs";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { reviewedFinBrowserProfiles } from "./reviewed-fin-wasm-browser.mjs";
 import { reviewedFinWasmPreFieldTypeScript, reviewedFinWasmTypeScript } from "./reviewed-fin-wasm-typescript.mjs";
 import { installedBrowserCorpus, browserFrameworkArchives } from "./type-corpus-browser.mjs";
@@ -136,7 +137,7 @@ export const reviewedFinWasmEntryNodeIndex = "import { executeCorpus } from \"./
  * @param root - Prepared consumer root.
  * @param entry - Consumer entry relative to the root.
  */
-export const runReviewedFinWasmEntryNodeOutput = async (root, entry) => (await run(process.execPath, ["--import", "./entry-preload.mjs", entry], root)).stdout;
+export const runReviewedFinWasmEntryNodeOutput = async (root, entry) => (await runCorpusApplication(process.execPath, ["--import", "./entry-preload.mjs", entry], root, clean)).stdout;
 
 /**
  * Run one prepared Node consumer and parse its measured run.

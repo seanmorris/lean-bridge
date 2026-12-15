@@ -30,7 +30,9 @@ test("install exact npm archives offline and use the same public package in Node
 	await copyFile(new URL("./javascript-wasm-io-calls.mjs", import.meta.url), join(consumer, "calls.mjs"));
 	const source = `import * as api from ${JSON.stringify(pkg.name)};\nimport {exercise} from "./calls.mjs";\nconsole.log(JSON.stringify(exercise(api)));\n`;
 	await writeFile(join(consumer, "consume.mjs"), source);
-	const node = JSON.parse((await run(process.execPath, ["consume.mjs"], {cwd: consumer})).stdout);
+	const { stdout, stderr } = await run(process.execPath, ["consume.mjs"], {cwd: consumer});
+	assert.equal(stderr, "");
+	const node = JSON.parse(stdout);
 	assert.equal(node.scalarKinds, 19); assert.ok(node.checks >= 40); assert.equal(node.counter, 3);
 	const chromium = await runInstalledChromium({root, consumer
 		, names: [pkg.name], argument: pkg.name

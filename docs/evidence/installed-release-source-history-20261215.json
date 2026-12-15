@@ -298,6 +298,302 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "1625e659af83eaa866b99e796c424e08545025166b7aefbeb92445e2dd4bc7ae",
+      "edits": [
+        {
+          "start": 142337,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 463553,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 470781,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 580135,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 671009,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 679232,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 686522,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 689966,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 835605,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        },
+        {
+          "start": 1145658,
+          "current": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
+          "previous": "          \"sha256\": \"407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "459bf47ae59c270179e58c360473ba043ad4f34960596a6139484b5c200f0f2e"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638",
+      "edits": [
+        {
+          "start": 1128,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\nimport { observeInstalledBrowserDiagnostics } from \"./installed-browser-diagnostics.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 7084,
+          "current": "\t\t\t\tconst diagnostics = observeInstalledBrowserDiagnostics(context), assets = [], pending = [];\n\t\t\t\tcontext.on(\"response\", response => {\n\t\t\t\t\tif(response.status() === 200 && response.url().endsWith(\".wasm\"))\n\t\t\t\t\t\tpending.push(response.body().then(bytes => {\n\t\t\t\t\t\t\tassets.push({ status: response.status(), sha256: sha256(bytes) });\n\t\t\t\t\t\t}).catch(error => errors.push(error.message)));\n\t\t\t\t});\n",
+          "previous": ""
+        },
+        {
+          "start": 8042,
+          "current": "\t\t\t\t{ error.message += `; engine: ${name}; page errors: ${JSON.stringify(errors)}; progress: ${JSON.stringify(traces)}`; throw error; }\n",
+          "previous": "\t\t\t\t{ error.message += `; page errors: ${JSON.stringify(errors)}; progress: ${JSON.stringify(traces)}`; throw error; }\n"
+        },
+        {
+          "start": 8414,
+          "current": "\t\t\t\tawait Promise.all(pending);\n\t\t\t\tawait context.close();\n\t\t\t\tawait Promise.all(pending);\n\t\t\t\tdiagnostics.assertClean(assets);\n",
+          "previous": ""
+        },
+        {
+          "start": 13712,
+          "current": "\t\tconst result = JSON.parse((await runCorpusApplication(process.execPath, [\"run.mjs\"], root, clean)).stdout);\n",
+          "previous": "\t\tconst result = JSON.parse((await run(process.execPath, [\"run.mjs\"], root, clean)).stdout);\n"
+        },
+        {
+          "start": 13917,
+          "current": "\t\t// A scratch directory below the repository must not inherit the site's ambient types.\n\t\tawait run(process.execPath, [join(repository, \"node_modules/typescript/lib/tsc.js\"), \"--strict\", \"--skipLibCheck\", \"false\", \"--typeRoots\", \"./node_modules/@types\", \"--target\", \"ES2022\", \"--module\", \"NodeNext\", \"--lib\", \"ES2022,DOM,ESNext.Disposable\", \"index.ts\"], root, clean);\n\t\tawait runCorpusApplication(process.execPath, [\"index.js\"], root, clean);\n",
+          "previous": "\t\tawait run(process.execPath, [join(repository, \"node_modules/typescript/lib/tsc.js\"), \"--strict\", \"--skipLibCheck\", \"false\", \"--target\", \"ES2022\", \"--module\", \"NodeNext\", \"--lib\", \"ES2022,DOM,ESNext.Disposable\", \"index.ts\"], root, clean);\n\t\tawait run(process.execPath, [\"index.js\"], root, clean);\n"
+        }
+      ],
+      "path": "tests/helpers/component-scalar-install.mjs",
+      "previousSha256": "407c165547c2144ffb5778d7027def64a64b54d9f1185c83a342762b565738a9"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "746314f721822430a89b2c54b180e4d072e978464ba825b385e88188965e7399",
+      "edits": [
+        {
+          "start": 736,
+          "current": " * @param timeoutMs - Preserve the caller's deadline for the installed program.\n",
+          "previous": ""
+        },
+        {
+          "start": 820,
+          "current": "export function runCorpusApplication(command, args, cwd, env, timeoutMs = 180_000)\n",
+          "previous": "export function runCorpusApplication(command, args, cwd, env)\n"
+        },
+        {
+          "start": 905,
+          "current": "\treturn checkedApplication({ command, args, cwd, env, timeoutMs });\n",
+          "previous": "\treturn checkedApplication({ command, args, cwd, env, timeoutMs: 180_000 });\n"
+        }
+      ],
+      "path": "tests/helpers/installed-sdk-application.mjs",
+      "previousSha256": "d8301c266b4e448a4ecb11f7f34f809f9cb58b29734597c42f7c393f1fbc7e71"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "e78edf670449ce079d57a87439715ad28c4fff553e2955a0fe7109d5018a2296",
+      "edits": [
+        {
+          "start": 790,
+          "current": "import {runCorpusApplication} from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 6720,
+          "current": "\t\tconst runtime={...env,...noTools};\n\t\tconst node=JSON.parse((await runCorpusApplication(process.execPath,[\"run.mjs\"],consumer,runtime,1_800_000)).stdout);\n",
+          "previous": "\t\tconst node=JSON.parse((await run(process.execPath,[\"run.mjs\"],consumer,noTools)).stdout);\n"
+        },
+        {
+          "start": 7146,
+          "current": "\t\tassert.deepEqual(JSON.parse((await runCorpusApplication(process.execPath,[\"reverse.mjs\"],consumer,runtime,1_800_000)).stdout),node);\n",
+          "previous": "\t\tassert.deepEqual(JSON.parse((await run(process.execPath,[\"reverse.mjs\"],consumer,noTools)).stdout),node);\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-host-package-flow.mjs",
+      "previousSha256": "8fcfdb9fe0542df7df116b5a2c866ff8c84324044aac4d33115318e8c0db1bd4"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "cb57b9cd113fbd6a6212a33fc03933c8c506adf002b8b6548c71028d1b83a5fd",
+      "edits": [
+        {
+          "start": 255,
+          "current": "import {launchInstalledChromium} from \"./javascript-wasm-installed-browser.mjs\";\nimport {collectModuleClosure} from \"./module-closure.mjs\";\nimport {startSiteServer} from \"../../site/serve.mjs\";\nimport {sha256} from \"../../src/capsule/node.mjs\";\n\n/**\n * The final member case intentionally poisons the owner and crashes one requesting pthread.\n *\n * @param events - All warnings and errors through context shutdown.\n * @param url - Origin and prefix of this isolated probe.\n * @param hashes - Digests of successful task.wasm responses in this context.\n */\nexport const checkMemberTrap=(events,url,hashes)=>{\n\tassert.ok(hashes.length>0);\n\tfor(const hash of hashes)assert.equal(hash,\"85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3\");\n\tassert.deepEqual(events,[{\n\t\tkind: \"RuntimeError\",message: \"unreachable\",page: url\n\t\t, location: {url: url+\"task.wasm\",line: 0,column: 0x236f79}\n\t}]);\n};\n\nconst memberProbe=async (browser,url,worker,evaluate)=>{\n\tconst context=await browser.newContext({serviceWorkers: \"block\"}),events=[];\n\tconst pending=[];\n\tcontext.on(\"response\",response=>{\n\t\tif(response.url()===url+\"task.wasm\"&&response.status()===200)\n\t\t\tpending.push(response.body().then(sha256).catch(error=>events.push({kind: \"response\",message: error.message})));\n\t});\n\tcontext.on(\"console\",m=>{\n\t\tif([\"warning\",\"error\"].includes(m.type()))events.push({kind: m.type(),message: m.text()});\n\t});\n\tcontext.on(\"weberror\",e=>events.push({kind: e.error().name,message: e.error().message,page: e.page()?.url(),location: e.location()}));\n\tlet count,timer;\n\ttry\n\t{\n\t\tawait context.route(\"**/*\",route=>route.request().url().startsWith(url)?route.continue():route.abort());\n\t\tconst page=await context.newPage();\n\t\tawait page.goto(url);\n\t\tconst deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(\"Member probe timed out\")),90000);});\n\t\tcount=await Promise.race([page.evaluate(evaluate,worker),deadline]);\n\t\tawait Promise.all(pending);\n\t} finally\n\t{clearTimeout(timer);await context.close();}\n\tcheckMemberTrap(events,url,await Promise.all(pending));\n\treturn count;\n};\n",
+          "previous": "import {runInstalledChromium} from \"./javascript-wasm-installed-browser.mjs\";\n"
+        },
+        {
+          "start": 2727,
+          "current": "\tconst files=await collectModuleClosure(\"tests/fixtures/javascript-threaded-host/member-cases.mjs\");\n",
+          "previous": "\tconst files=[\"tests/fixtures/javascript-threaded-host/member-cases.mjs\"\n\t\t, \"src/runtime/wasm-task-host-members.mjs\"\n\t\t, \"src/runtime/wasm-task-notifications.mjs\"\n\t\t, \"src/runtime/wasm-host-wire.mjs\"\n\t\t, \"src/runtime/wasm-host-domain.mjs\"\n\t\t, \"src/runtime/wasm-host-members.mjs\"\n\t\t, \"src/abi/component-scalars.mjs\"\n\t\t, \"src/release/component-scalar-codec.mjs\"];\n"
+        },
+        {
+          "start": 2857,
+          "current": "\t\tassert.match(file,/^(?:tests\\/fixtures\\/javascript-threaded-host|src\\/(?:abi|runtime|release))\\/[\\w.-]+\\.mjs$/u);\n",
+          "previous": ""
+        },
+        {
+          "start": 3986,
+          "current": "\tconst evaluate=async useWorker=>{\n\t\tif(!useWorker)return (await import(\"/installed/probe/start.mjs\")).check();\n",
+          "previous": "\tconst evaluate=async ()=>{\n\t\tconst page=await (await import(\"/installed/probe/start.mjs\")).check();\n"
+        },
+        {
+          "start": 4398,
+          "current": "\t\t\treturn workerChecks;\n",
+          "previous": "\t\t\treturn {page,worker: workerChecks};\n"
+        },
+        {
+          "start": 4462,
+          "current": "\tawait writeFile(join(pkg,\"index.html\"),\"<!doctype html>\");\n\tconst site=await startSiteServer({root: pkg,base: \"/installed/probe/\",isolated: true});\n\ttry\n\t{\n\t\tconst session=await launchInstalledChromium(cwd);\n\t\ttry\n\t\t{\n\t\t\tconst probe=worker=>memberProbe(session.browser,site.url,worker,evaluate);\n\t\t\tconst result={page: await probe(false),worker: await probe(true)};\n\t\t\tassert.deepEqual(result,{page: checks,worker: checks});\n\t\t\treturn result;\n\t\t} finally\n\t\t{await session.close();}\n\t} finally\n\t{await site.close();}\n",
+          "previous": "\tconst result=await runInstalledChromium({root: cwd,consumer: cwd,names: [\"probe\"],isolated: true,timeoutMs: 90000,evaluate});\n\tassert.deepEqual(result,{page: checks,worker: checks});\n\treturn result;\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-threaded-host-browsers.mjs",
+      "previousSha256": "bf26a62083c7dcc0434bcf106a3124cdb4f38c285895876b7d4b2e3c9b5a6429"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "990996bdcfdf398c70ea30d67779ba9f867c3fb6c80da4e2ee1cf7bcd9944c37",
+      "edits": [
+        {
+          "start": 5686,
+          "current": "\tconst owner=await run(process.execPath,[join(fixture,\"owner.mjs\"),resolve(kit),cwd],{cwd,env,timeout: 45000});\n\tassert.equal(owner.stderr,\"\");\n\tassert.match(owner.stdout,/worker identity and retirement verified/u);\n",
+          "previous": "\tconst {stdout}=await run(process.execPath,[join(fixture,\"owner.mjs\"),resolve(kit),cwd],{cwd,env,timeout: 45000});\n\tassert.match(stdout,/worker identity and retirement verified/u);\n"
+        },
+        {
+          "start": 6022,
+          "current": "\tassert.equal(result.stderr,\"\");\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/javascript-threaded-host-identity.mjs",
+      "previousSha256": "1f445cfc1be3fc56cf024427ac51c7d4894d5343649029552929f3f3daa2f577"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "6c9745f6781380f52928b939c4a8e6918cc7e1c160415014b7aae400825fadc9",
+      "edits": [
+        {
+          "start": 2221,
+          "current": "\tconst { stdout, stderr } = await run(process.execPath, [\"consume.mjs\"], {cwd: consumer});\n\tassert.equal(stderr, \"\");\n\tconst node = JSON.parse(stdout);\n",
+          "previous": "\tconst node = JSON.parse((await run(process.execPath, [\"consume.mjs\"], {cwd: consumer})).stdout);\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-wasm-io-installed.mjs",
+      "previousSha256": "e37e8d9e4a5b2726b6d66031dc1275426f6c6d683ccec7e84a654cb25a4f10f5"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "3296a02e91985af6e9133c05ba301663b7eb073ff92751e6b13f8f2e80aabe24",
+      "edits": [
+        {
+          "start": 2166,
+          "current": "\t\tassert.equal(report.stderr, \"\");\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/javascript-wasm-io-package-flow.mjs",
+      "previousSha256": "098bf0305ea0df391e46d7c146f6b51f57a749ec0a66aa0dc4a55f13b04950e5"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "361be3e8ddfb97b01d5cfa1d48b8e427e52ed2462e254213969f6c8c1b7b3d1a",
+      "edits": [
+        {
+          "start": 701,
+          "current": "import {runCorpusApplication} from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 5810,
+          "current": "\t\tconst node=JSON.parse((await runCorpusApplication(process.execPath,[\"run.mjs\"],consumer,environment,60000)).stdout);\n",
+          "previous": "\t\tconst node=JSON.parse((await run(process.execPath,[\"run.mjs\"],consumer,60000)).stdout);\n"
+        },
+        {
+          "start": 5965,
+          "current": "\t\tconst worker=JSON.parse((await runCorpusApplication(process.execPath,[\"worker.mjs\"],consumer,environment,60000)).stdout);\n",
+          "previous": "\t\tconst worker=JSON.parse((await run(process.execPath,[\"worker.mjs\"],consumer,60000)).stdout);\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-wasm-task-cli-harness.mjs",
+      "previousSha256": "69bb3d12b602a26d0a3e22603e1fab58ddb30a15ba230673a0d2e2ad6581eee8"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "444c942e5ba757aa3654b758a76eed93afa05761ca4fabde1c8ec95bcecc416c",
+      "edits": [
+        {
+          "start": 1652,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9084,
+          "current": "export const runReviewedFinWasmEntryNodeOutput = async (root, entry) => (await runCorpusApplication(process.execPath, [\"--import\", \"./entry-preload.mjs\", entry], root, clean)).stdout;\n",
+          "previous": "export const runReviewedFinWasmEntryNodeOutput = async (root, entry) => (await run(process.execPath, [\"--import\", \"./entry-preload.mjs\", entry], root)).stdout;\n"
+        }
+      ],
+      "path": "tests/helpers/reviewed-fin-wasm-entry-producer.mjs",
+      "previousSha256": "fbfdf10fbe91fc587dcf7c4ed4c306e61167242048bddef546d437fce7a7097e"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "8d891629cf7a35bda55d53e68d0a491c72c6d4efc73111245f7443c907e7a61e",
+      "edits": [
+        {
+          "start": 311,
+          "current": "import {checkMemberTrap} from \"./helpers/javascript-threaded-host-browsers.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 561,
+          "current": "\ntest(\"only the injected owner fault may trap once in a verified threaded probe\",()=>{\n\tconst url=\"http://127.0.0.1:1234/installed/probe/\";\n\tconst hash=\"85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3\";\n\tconst location={url: url+\"task.wasm\",line: 0,column: 0x236f79};\n\tconst trap={kind: \"RuntimeError\",message: \"unreachable\",page: url,location};\n\tcheckMemberTrap([trap],url,[hash]);\n\tfor(const hashes of [[],[\"\"],[hash,\"0\".repeat(64)]])\n\t\tassert.throws(()=>checkMemberTrap([trap],url,hashes));\n\tfor(const events of [\n\t\t[],[trap,trap],[trap,{kind: \"warning\",message: \"late\"}]\n\t\t, [{...trap,page: url+\"other\"}],[{...trap,kind: \"Error\"}]\n\t\t, [{...trap,message: \"different\"}]\n\t\t, [{...trap,location: {...location,column: location.column+1}}]\n\t\t, [{...trap,location: {...location,url: url+\"other.wasm\"}}]\n\t])assert.throws(()=>checkMemberTrap(events,url,[hash]));\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-browser-diagnostics.test.mjs",
+      "previousSha256": "3044adce7990cb8317cee96b43793f07c3bc7fc3f7131f0d8927b1880803bc67"
+    },
+    {
+      "baseline": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
+      "currentSha256": "251d2276f2366db7abc0bd7f16e96f2a9a492fabec8dcb16aa4145a734317a47",
+      "edits": [
+        {
+          "start": 3326,
+          "current": "test(\"an installed Fin preload cannot hide shutdown diagnostics behind valid output\",async t=>{\n\tconst {runReviewedFinWasmEntryNodeOutput}=await import(\"./helpers/reviewed-fin-wasm-entry-producer.mjs\");\n\tconst dir=await mkdtemp(join(tmpdir(),\"fin-preload-\"));\n\tt.after(()=>rm(dir,{recursive: true,force: true}));\n\tawait writeFile(join(dir,\"consumer.mjs\"),'console.log(JSON.stringify({checks: 42}));');\n\tconst preload=join(dir,\"entry-preload.mjs\");\n\tawait writeFile(preload,\"\");\n\tassert.equal(await runReviewedFinWasmEntryNodeOutput(dir,\"consumer.mjs\"),'{\"checks\":42}\\n');\n\tawait writeFile(preload,'process.on(\"exit\",()=>console.error(\"late failure\"));');\n\tawait assert.rejects(runReviewedFinWasmEntryNodeOutput(dir,\"consumer.mjs\"),/Unexpected diagnostic.*late failure/u);\n\tawait assert.rejects(runCorpusApplication(process.execPath,[\"-e\",\"setInterval(()=>{},1000)\"],dir,{},100),{code: \"build-timeout\"});\n});\ntest(\"npm application checks cover both load orders, workers and emitted TypeScript\",async()=>{\n\tfor(const [name,entries] of [\n\t\t[\"javascript-wasm-task-cli-harness\",[\"run.mjs\",\"worker.mjs\"]]\n\t\t, [\"javascript-host-package-flow\",[\"run.mjs\",\"reverse.mjs\"]]\n\t\t, [\"component-scalar-install\",[\"run.mjs\",\"index.js\"]]\n\t]) {\n\t\tconst path=\"tests/helpers/\"+name+\".mjs\";\n\t\tconst {guardCalls}=inspectStockHarnessSource(path,await readFile(path,\"utf8\"));\n\t\tfor(const file of entries)\n\t\t\tassert.ok(guardCalls.some(site=>site.api===\"runCorpusApplication\"&&site.stderr===\"require-empty\"\n\t\t\t\t&&site.call.includes(JSON.stringify(file))),path+\" \"+file);\n\t}\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "b6e92684c77c817191e27b3998dd5999341ad4f4293bf117c32583df586bb69c"
+    },
+    {
       "previousCommit": "5cec7b891fbbd7861aed6ebff466b0a29a2352e1",
       "currentSha256": "459bf47ae59c270179e58c360473ba043ad4f34960596a6139484b5c200f0f2e",
       "edits": [

@@ -96,9 +96,11 @@ test("real Lean pthreads preserve JavaScript host identity, member results, exce
 		await writeFile(join(cwd,"model.json"),JSON.stringify(gen.model));
 		await link(id,["-I.","-include","renames.h"],["host.c","Workshop.c","GeneratedProbe.c","externs.c",join(fixture,"members.c")]);
 }
-	const {stdout}=await run(process.execPath,[join(fixture,"owner.mjs"),resolve(kit),cwd],{cwd,env,timeout: 45000});
-	assert.match(stdout,/worker identity and retirement verified/u);
+	const owner=await run(process.execPath,[join(fixture,"owner.mjs"),resolve(kit),cwd],{cwd,env,timeout: 45000});
+	assert.equal(owner.stderr,"");
+	assert.match(owner.stdout,/worker identity and retirement verified/u);
 	const result=await run(process.execPath,[join(fixture,"member-owner.mjs"),resolve(kit),cwd],{cwd,env,timeout: 45000});
+	assert.equal(result.stderr,"");
 	const count=Number(/threaded member calls verified: (\d+)/u.exec(result.stdout)?.[1]);
 	assert.ok(count>30);t.diagnostic(JSON.stringify({node: count,...await checkThreadedHostBrowsers(cwd,kit,count)}));
 });

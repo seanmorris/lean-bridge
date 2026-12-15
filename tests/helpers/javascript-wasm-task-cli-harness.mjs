@@ -8,6 +8,7 @@ import {processBuildRunner} from "../../src/build/process-runner.mjs";
 import {readTaskInputs} from "../../src/release/javascript-wasm-task-inputs.mjs";
 import {packageSetReceiptName,readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
+import {runCorpusApplication} from "./installed-sdk-application.mjs";
 
 /**
  * Package the actual authoring CLI, then build and verify each fixture with it.
@@ -76,9 +77,9 @@ export const installedTaskHarness=async (t,fixtures) => {
 		await writeFile(join(consumer,"tsconfig.json"),JSON.stringify({files: ["calls.mts"],compilerOptions: {strict: true,noEmit: true,module: "NodeNext",target: "ES2022",types: []}}));
 		await run(process.execPath,[createRequire(import.meta.url).resolve("typescript/bin/tsc"),"--project","tsconfig.json"],consumer);
 		await writeFile(join(consumer,"run.mjs"),'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(await exercise()));\n');
-		const node=JSON.parse((await run(process.execPath,["run.mjs"],consumer,60000)).stdout);
+		const node=JSON.parse((await runCorpusApplication(process.execPath,["run.mjs"],consumer,environment,60000)).stdout);
 		assert.equal(node.checks,checks);
-		const worker=JSON.parse((await run(process.execPath,["worker.mjs"],consumer,60000)).stdout);
+		const worker=JSON.parse((await runCorpusApplication(process.execPath,["worker.mjs"],consumer,environment,60000)).stdout);
 		assert.deepEqual(worker,node);
 		const evaluate=async () => {
 			let last="loading packages", timer;

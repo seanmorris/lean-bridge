@@ -11,6 +11,7 @@ import {processBuildRunner} from "../../src/build/process-runner.mjs";
 import {buildCliNpmPackage} from "../../src/release/cli-npm-package.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
+import {runCorpusApplication} from "./installed-sdk-application.mjs";
 
 test("packed author CLI and offline installed independent npm host classes",async t=>{
 	const functions=process.env.LEAN_BRIDGE_TEST_JS_FUNCTIONS==="1";
@@ -77,11 +78,12 @@ test("packed author CLI and offline installed independent npm host classes",asyn
 			+'\nimport {exercise} from "./calls.mjs";\nexport const result=exercise(p0,p1);\n';
 		await writeFile(join(consumer,"run.mjs"),entries(names)+"console.log(JSON.stringify(result));");
 		const noTools={PATH: join(root,"no-author-tools"),LEAN_BRIDGE_LEAN_PREFIX: "/absent",LEAN_BRIDGE_RUNTIME_ROOT: "/absent",LEAN_BRIDGE_JS_EMSDK: "/absent"};
-		const node=JSON.parse((await run(process.execPath,["run.mjs"],consumer,noTools)).stdout);
+		const runtime={...env,...noTools};
+		const node=JSON.parse((await runCorpusApplication(process.execPath,["run.mjs"],consumer,runtime,1_800_000)).stdout);
 		assert.equal(node.reading,31);assert.equal(node.typedOutcomes,true);
 		if(functions) assert.equal(node.returnedFunctions,true);
 		const reversed=names.toReversed();await writeFile(join(consumer,"reverse.mjs"),entries(reversed)+"console.log(JSON.stringify(result));");
-		assert.deepEqual(JSON.parse((await run(process.execPath,["reverse.mjs"],consumer,noTools)).stdout),node);
+		assert.deepEqual(JSON.parse((await runCorpusApplication(process.execPath,["reverse.mjs"],consumer,runtime,1_800_000)).stdout),node);
 		const types=`import {withHosts} from "${names[0]}";
 class Box { constructor(public level: number){} read(){return this.level;} identity(){return this;} extra(){return 1;} }
 const api=withHosts({Box}), box: Box=api.make(7);

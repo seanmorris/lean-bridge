@@ -24,6 +24,7 @@ test("compile, reproduce, install and check ordinary and reviewed JS IO releases
 		const apiRoot = join(release, "packages/npm");
 		const {receipt, result} = await readVerifiedPackageSetReceipt({receiptPath: join(apiRoot, "package-set-receipt.json")});
 		const report = await run(process.execPath, ["--test", resolve("tests/helpers/javascript-wasm-io-installed.mjs")], {LEAN_BRIDGE_JS_IO_RELEASE: apiRoot});
+		assert.equal(report.stderr, "");
 		const summary = report.stdout.split("\n").find(line => line.startsWith("# {\"node\":"));
 		assert.ok(summary, "installed consumer must report both hosts rather than skipping");
 		const {node, chromium, ui, typescript, packageSetSha256, route} = JSON.parse(summary.slice(2));
