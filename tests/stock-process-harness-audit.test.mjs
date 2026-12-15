@@ -7,10 +7,31 @@ import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
+import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoots} from "../scripts/lib/stock-harness-inventory.mjs";
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
 test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));
 test("a real zero-exit shutdown diagnostic cannot hide behind correct-looking stdout",()=>assert.throws(()=>run('process.on("exit",()=>process.stderr.write("ignored shutdown error\\n"));process.stdout.write("ok")'),/stock application emitted diagnostics/u));
+test("both CPAN workers reject a wrapper that prints valid JSON but fails at shutdown",t=>{
+	const env=process.env;
+	for(const key of ["LEAN_BRIDGE_TARIFF_REPLAY_IMAGE","LEAN_BRIDGE_PERL_RUNNER_JSON"])
+	{
+		const previous=env[key];
+		t.after(()=>{
+			if(previous===undefined)delete env[key];
+			else env[key]=previous;
+		});
+		delete env[key];
+	}
+	for(const worker of [runCpanConsumer,runTariffConsumer])
+	{
+		const script='process.stdout.write(JSON.stringify({ok:true}));';
+		env.LEAN_BRIDGE_PERL_RUNNER_JSON=JSON.stringify([process.execPath,"-e",script]);
+		assert.deepEqual(worker(),{ok: true});
+		env.LEAN_BRIDGE_PERL_RUNNER_JSON=JSON.stringify([process.execPath,"-e",script+'process.on("exit",()=>process.stderr.write("late diagnostic"));']);
+		assert.throws(()=>worker(),/stock application emitted diagnostics/u);
+	}
+});
 test("Python worker relocation rejects an exit diagnostic after valid JSON but tolerates installer progress",async()=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-worker-shutdown-"));
 	try
