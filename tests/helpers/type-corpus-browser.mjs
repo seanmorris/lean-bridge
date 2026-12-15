@@ -160,7 +160,36 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 	{ await state.context.close(); state.diagnostics.assertClean(); }
 };
 
-const checkFailure = async (browser, url, validate, identity) => {
+// Resolve the exact runtime asset and diagnostic sites from the verified Vite deployment.
+const failureSource = async (root, deployment, runtime) => {
+	const assets = deployment.files.filter(file => file.path.endsWith(".wasm") && file.sha256 === runtime.sha256);
+	assert.equal(assets.length, 1);
+	const wasm = assets[0].path, loaders = [];
+	for(const file of deployment.files.filter(f => f.path.endsWith(".js")))
+	{
+		const bytes = await readFile(join(root, file.path));
+		assert.equal(sha256(bytes), file.sha256);
+		const source = bytes.toString();
+		if(!source.includes(base + wasm) || !source.includes("wasm streaming compile failed:")) continue;
+		const code = source.split("\n");
+		const sites = [
+			"wasm streaming compile failed:"
+			, "falling back to ArrayBuffer instantiation"
+			, "failed to asynchronously prepare wasm:"
+			, "err(what);"
+		];
+		const lines = sites.map(fragment => {
+			const matches = code.flatMap((line, i) => line.includes(fragment) ? [i] : []);
+			assert.equal(matches.length, 1, fragment);
+			return matches[0];
+		});
+		loaders.push({ wasm, loader: file.path, lines });
+	}
+	assert.equal(loaders.length, 1);
+	return loaders[0];
+};
+
+const checkFailure = async (browser, url, validate, identity, source, worker) => {
 	let failing = true;
 	const deliveries = [];
 	const state = await openPage(browser, url, (route, diagnostics) => {
@@ -173,9 +202,13 @@ const checkFailure = async (browser, url, validate, identity) => {
 	{
 		await state.page.goto(url);
 		await state.page.locator('#result[data-status="error"]').waitFor();
-		assert.notEqual(await state.page.locator("#result").textContent(), "");
+		const dom = await state.page.locator("#result").textContent();
 		assert.equal(await state.page.evaluate(() => globalThis.corpusResult), undefined);
-		state.diagnostics.finishInjectedFailure();
+		state.diagnostics.finishInjectedFailure({
+			engine: identity.engine, worker, dom, lines: source.lines
+			, wasm: new URL(source.wasm, url).href
+			, loader: new URL(source.loader, url).href
+		});
 		failing = false;
 		phase = "reload after removing the injected failure";
 		await state.page.reload();
@@ -269,7 +302,7 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 		const bytes = await readFile(join(root, path));
 		installedAssets.push({ path, bytes: bytes.length, sha256: sha256(bytes) });
 	}
-	const deployments = [];
+	const deployments = [], failureSources = new Map();
 	for(const variant of variants)
 	{
 		const output = await processBuildRunner.capture({ command: process.execPath
@@ -277,6 +310,7 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 			, cwd: root, env: environment, timeoutMs: 120_000 });
 		const deployment = JSON.parse(output.stdout);
 		assert.deepEqual(deployment.files.filter(file => file.path.endsWith(".wasm")).map(file => file.sha256).sort(), installedAssets.map(file => file.sha256).sort());
+		failureSources.set(variant, await failureSource(join(root, `dist-${variant}`), deployment, installedAssets[1]));
 		deployments.push(deployment);
 	}
 	// A consumer may inspect the installation once more, after bundling and before it is removed.
@@ -297,7 +331,7 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 				try
 				{
 					const execution = await checkExecution({ browser, engine, variant, url: server.url, profile, validate, installedAssets });
-					execution.failedAssetRecovery = await checkFailure(browser, server.url, validate, { engine, variant });
+					execution.failedAssetRecovery = await checkFailure(browser, server.url, validate, { engine, variant }, failureSources.get(variant), profile === "browser-worker");
 					if(profile === "browser-react") execution.pendingUnmount = await checkPendingUnmount(browser, server.url, variant, validate, { engine, variant });
 					executions.push(execution);
 				}
