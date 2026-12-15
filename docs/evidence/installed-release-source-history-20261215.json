@@ -298,6 +298,24 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "1f52f3ee0b32e7f5a44ded387917d47f023a0c82",
+      "currentSha256": "9e186b606f97c142d594e7b565fb416384bcd7656c6a219084cb8bc41d954000",
+      "edits": [
+        {
+          "start": 313700,
+          "current": "\t// Older readers may need an intermediate release predecessor before\n\t// reversing their own edits, even for paths never touched by Fin.\n",
+          "previous": ""
+        },
+        {
+          "start": 313891,
+          "current": "\t\treturn beforeInstalledReleaseSource(path, source, expected);\n",
+          "previous": "\t\treturn expected === undefined ? source : beforeInstalledReleaseSource(path, source, expected);\n"
+        }
+      ],
+      "path": "tests/helpers/fin-refinement-source-history.mjs",
+      "previousSha256": "c807b45a73006cae194e6442f3d323846c5cef27f9969f6f3e33d95df82452e3"
+    },
+    {
       "baseline": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
       "currentSha256": "8dc31b2023ff512b002e284ea68ca7de9a763ad441cb494e44747e5e6900ad08",
       "edits": [

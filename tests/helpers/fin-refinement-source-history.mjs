@@ -4163,8 +4163,10 @@ export const finRefinementNormalizationPaths = Object.freeze([...new Set([
  * @param expected - Optional exact stopping SHA-256.
  */
 export const beforeFinRefinementSource = (path, source, expected) => {
+	// Older readers may need an intermediate release predecessor before
+	// reversing their own edits, even for paths never touched by Fin.
 	if(!finRefinementNormalizationPaths.includes(path))
-		return expected === undefined ? source : beforeInstalledReleaseSource(path, source, expected);
+		return beforeInstalledReleaseSource(path, source, expected);
 	let text = source.toString();
 	const input = text;
 	if(expected !== undefined && sha256(text) === expected) return source;

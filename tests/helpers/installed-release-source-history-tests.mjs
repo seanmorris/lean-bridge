@@ -54,6 +54,25 @@ test("installed release inputs recover each pinned version without replacing unr
 	}
 });
 
+test("pre-Fin graph readers can reverse release-only changes before applying their own edits", async () => {
+	for(const path of [
+		"tests/php-wasm-ordinary.test.mjs"
+		, "src/backends/native/runtime-broker.mjs"
+		, "src/backends/perl/Runtime.xs"
+		, "src/backends/rust/copied-assets.mjs"
+		, "src/release/package-set-receipt.mjs"
+		, "tests/helpers/python-wheel-install.mjs"
+	]) {
+		const chain = history.updates.filter(row => row.path === path);
+		const source = await readFile(path, "utf8");
+		assert.equal(sha256(source), chain[0].currentSha256, path);
+		assert.equal(sha256(beforeFinRefinementSource(path, source)), chain.at(-1).previousSha256, path);
+		assert.equal(beforeFinRefinementSource(path, source, sha256(source)), source, path);
+		const drift = source + "\n";
+		assert.equal(beforeFinRefinementSource(path, drift), drift, path);
+	}
+});
+
 test("relocated Perl and PHP-Wasm replays recover only the authenticated installer and verifier", async () => {
 	const { updates } = JSON.parse(await readFile(replayHistoryPath, "utf8"));
 	assert.deepEqual(updates.map(update => update.path), [
