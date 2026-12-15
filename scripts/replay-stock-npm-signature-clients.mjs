@@ -10,15 +10,19 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {npmContractArchive,npmContractSuites} from "./lib/candidate-npm-contracts.mjs";
-import {reinstallRecordClients} from "./lib/repaired-npm-record-clients.mjs";
+import {checkRecordClientTrace,reinstallRecordClients} from "./lib/repaired-npm-record-clients.mjs";
 import {signatureBaseline} from "./lib/repaired-npm-signature-deliveries.mjs";
 import {signatureReceiptInputs} from "./lib/repaired-npm-signature-inputs.mjs";
 import {npmSignatureSuites,signatureLane} from "./lib/successor-npm-signature-origin.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 
-const [checkout,product,suite,out,...extra]=process.argv.slice(2);
+const args=process.argv.slice(2),verify=args[0]==="--verify";
+if(verify)args.shift();
+const [checkout,product,suite,out,...extra]=args;
 assert.ok(out&&!extra.length&&["control","repair"].includes(product)&&npmSignatureSuites.includes(suite));
 const repair=product==="repair",inspect=out==="--inspect";
+assert.ok(!verify||!inspect);
+const saved=verify?await readFile(out,"utf8"):null;
 const relative=repair?"package-repair-f3376a0/npm-signatures.json":"successor-c601940/npm-signatures-hosted.json";
 const raw=await readFile(new URL("../docs/evidence/"+relative,import.meta.url));
 const parent=repair?"2be5f79d97c2efcb92d701a4f0b1c57fa443e5f20c3ce8f8efa00b36b122f4f5":signatureBaseline;
@@ -69,6 +73,13 @@ await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 		}
 		rows.push({route,facts,hosted: sha256(canonicalJson(clients))});
 		if(inspect)continue;
+		if(verify)
+		{
+			const trace=JSON.parse(saved).traces[route];
+			checkRecordClientTrace(clients,trace);
+			traces[route]=trace;
+			continue;
+		}
 		const scratch=await mkdtemp(join(tmpdir(),"lb-stock-signature-"));
 		try
 		{
@@ -94,6 +105,7 @@ else
 		, kit: workshopPackageProduct,upload: h.upload,comparison: r.comparison
 		, rows,traces
 	});
-	await writeFile(out,receipt,{flag: "wx"});
-	console.log("Installed signature process audit",sha256(receipt));
+	if(verify)assert.equal(sha256(saved),sha256(receipt));
+	else await writeFile(out,receipt,{flag: "wx"});
+	console.log(verify?"Reconstructed signature process audit":"Installed signature process audit",sha256(receipt));
 }
