@@ -46,6 +46,22 @@ Run `node scripts/replay-stock-npm-signature-clients.mjs <fixture-checkout> <con
 
 The `ci/vo1224-stock-npm-signatures/<verifier-sha>` tag runs these replays with two concurrent suites at most. The five suites are HostNull, optional parameters, direct dependent arguments, Fin callbacks and specializations. A failed original run does not suppress the repaired run or the other suites. A separate job runs `reinstall-repaired-structural-npm.mjs` for both structural Subtype authors. Each completed receipt must still be independently checked before accepting the audit.
 
+## Five-host corpus
+
+[Both jobs](https://github.com/seanmorris/lean-bridge/actions/runs/49460272085) independently installed the callables, structured-callables and records packages for both authors. The [guarded replay receipt](npm-corpus-process-audit.json) keeps each job, upload, log and producer separate. The original and repaired jobs reproduced the same six complete [client rows](npm-named-corpus.json), including package resolution, Node and emitted TypeScript calls, and Chromium, Firefox and WebKit page, worker and React observations before and after relocation. The compact receipt omits those duplicate rows. Reconstructing them must reproduce both full report digests. These checks repeat 1,330 existing positions; they add no inventory credit.
+
+Run the following from a checkout containing both product revisions. The first two commands reopen both original builds and match every component and runtime to the client reports. The final command requires both verified reports in the same scratch directory.
+
+```sh
+node scripts/check-stock-npm-corpus-audit.mjs historical "$scratch/corpus-historical.json"
+node scripts/check-stock-npm-corpus-audit.mjs repaired "$scratch/corpus-repaired.json"
+node scripts/collect-stock-npm-corpus-audit.mjs "$scratch" "$scratch/npm-corpus-process-audit.json"
+```
+
+## Recursive NuGet
+
+The guarded recursive installer reproduced the [historical](nuget-recursive-install-control.json) and [repaired](nuget-recursive-installs.json) receipts byte-for-byte. On each product both author routes passed the cold-start refusal, public recursive calls and acyclic checks in the isolated runtime before and after relocation. Reproduce with the recursive NuGet commands in the [package audit](README.md#recursive-c-values-and-nested-aliases) and compare both outputs to their respective receipts. This checks the recursive installer only; it does not qualify other NuGet callers.
+
 ## Shop and Telemetry
 
 The [guarded oracle receipt](oracle-process-audit.json) covers both applications, both authors and both releases. Python 3.11.18, Python 3.12.16 and Ruby 3.3.12 reproduced all original results before and after relocation. The C and C++ programs used both pkg-config and CMake. Each program ran with the SDK installed, moved, and moved with the old prefix occupied again. The checks compare the actual selected libraries, loader paths, errors and results.

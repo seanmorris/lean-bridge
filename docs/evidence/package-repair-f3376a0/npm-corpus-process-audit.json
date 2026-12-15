@@ -1,0 +1,58 @@
+{
+  "historical": {
+    "hosted": {
+      "bytes": 7577,
+      "digest": "sha256:181262e6dd8804a17b53b44226f8c1ae17d94bc29fe7e07415ec3c9d38ca0e1c",
+      "job": 152255322183,
+      "log": "157d3fcdda44a8e67f14fab968c8ac2bfcc6fe7dea383a659a3a945a48e5787c",
+      "run": 49460272085,
+      "upload": 16843211686,
+      "verifier": "fb5b0e3f30ea8d7ba086f0b0b5aa60668875baea"
+    },
+    "mode": "historical",
+    "named": {
+      "hosted": {
+        "bytes": 20607905,
+        "digest": "sha256:47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218",
+        "job": 150468416310,
+        "log": "5531861c421db758721bf4d4548fd13f5ab2c8b09841aff55fb98f088bee4a3d",
+        "run": 48923570644,
+        "upload": 16597085438
+      },
+      "producer": "42aaaeaf9c8af05f0e195d83246fc540f3407367",
+      "product": "c601940973e36c37c08b118f29538180f435b2ae",
+      "schemaVersion": 1,
+      "scope": "historical-stock-npm-corpus-controls"
+    },
+    "parent": "8282b47c2eff1d3bf537c7742fee95eaf0eef74ce347ad6004428a23646cd2cc",
+    "scope": "hosted-stock-npm-corpus-process-audit"
+  },
+  "repaired": {
+    "hosted": {
+      "bytes": 7574,
+      "digest": "sha256:74761132466bee65917207a1a0f55fdead055d13ee6a0c4f3191ce5ad7a58199",
+      "job": 152255321723,
+      "log": "9650499563e42bf473853fa1373359da8b1cddc84b90db7249498f69d767b52e",
+      "run": 49460272085,
+      "upload": 16841784401,
+      "verifier": "fb5b0e3f30ea8d7ba086f0b0b5aa60668875baea"
+    },
+    "mode": "repaired",
+    "named": {
+      "hosted": {
+        "bytes": 20607905,
+        "digest": "sha256:c4132253b11b06d1e229ed5b0efbc34b619fb36de2250fb699e862275a75bba5",
+        "job": 150590830066,
+        "log": "c8e6c50fb87a381fb38e4b0cad7e8bfd40780ae58864caac7c74818b49e05e52",
+        "run": 48961281323,
+        "upload": 16613052767
+      },
+      "producer": "0c6e63fa47691a4a35d55da2aa56d5b19dcdd387",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "schemaVersion": 1,
+      "scope": "named-repaired-npm-corpus-clients"
+    },
+    "parent": "198317ec5df2218aefc90cca0adad4ff407be4a93b54c4f07eb538c2d8b22438",
+    "scope": "hosted-stock-npm-corpus-process-audit"
+  }
+}

@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusPackages} from "./candidate-npm-corpus.mjs";
 import {npmCorpusClaims,repairedNpmLane,successorNpmLane} from "./successor-npm-corpus.mjs";
-import {checkNamedCorpusRow} from "./repaired-npm-client-observations.mjs";
+import {checkNamedCorpusRow,repairedNamedReceiptPositions} from "./repaired-npm-client-observations.mjs";
 
 /**
  * Load the exact producer record and rederive its position claims before checking any new client.
@@ -47,4 +47,38 @@ export function checkStockCorpusClients(origin,named,facts)
 	assert.deepEqual(named.rows.map(r=>r.suite+"/"+r.route).sort(),keys);
 	for(const row of named.rows)checkNamedCorpusRow(parent,row,facts[row.suite+"/"+row.route]);
 	assert.equal(new Set(named.rows.map(r=>sha256(canonicalJson(r.calls)))).size,keys.length);
+}
+
+const pins={
+	historical: "61485ebcd78f463c08ff867311f02598dbedaa8695016894dc02cfe6e0565a95"
+	, repaired: "fe2ca4e1860dda6b13fe9c8ebdf5dcdeaa1994de4bfdcfe3bb7805a93e1326ef"
+};
+
+/**
+ * Restore the twelve verified installations from the identical original client rows.
+ * Keep product-specific producer and downstream upload identities separate.
+ *
+ * @param receipts - Complete verified reports, or their compact form without duplicate rows.
+ */
+export async function stockCorpusAudit(receipts)
+{
+	const base=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
+	const bytes=await readFile(new URL("npm-named-corpus.json",base));
+	assert.equal(sha256(bytes),"319b77ca120be3c7c3478aa476d94dc3277eb3a1a51fc366965aa6e64b845e17");
+	const original=JSON.parse(bytes),compact={};
+	const positions=repairedNamedReceiptPositions(await readFile(new URL("npm-original-corpus.json",base)),original);
+	assert.deepEqual(Object.keys(receipts).sort(),Object.keys(pins));
+	for(const mode of Object.keys(pins))
+	{
+		const origin=await stockCorpusParent(mode),record=receipts[mode];
+		assert.deepEqual(origin.parent.positions,positions);
+		assert.deepEqual([record.mode,record.parent],[mode,origin.digest]);
+		const {rows=original.named.rows,...header}=record.named;
+		const named={...header,rows};
+		checkStockCorpusClients(origin,named,original.facts);
+		assert.deepEqual(rows,original.named.rows);
+		assert.equal(sha256(canonicalJson({...record,named})),pins[mode]);
+		compact[mode]={...record,named: header};
+	}
+	return compact;
 }
