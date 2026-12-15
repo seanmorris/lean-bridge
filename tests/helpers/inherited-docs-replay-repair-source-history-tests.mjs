@@ -23,7 +23,11 @@ import {
 	beforeFinRefinementSource, finRefinementNormalizationPaths
 } from "./fin-refinement-source-history.mjs";
 import { sha256 } from "./source-history-digest.mjs";
-import { sourceAtFinHistoryMilestone } from "./source-at-fin-history-milestone.mjs";
+import { sourceAtFinHistoryRecordSource } from "./source-at-fin-history-milestone.mjs";
+
+const sourceAt = (path, expected, reader) => sourceAtFinHistoryRecordSource(
+	inheritedDocsReplayRepairHistoryPath, path, expected, reader
+);
 
 const git = args => execFileSync("git", args
 	, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
@@ -43,7 +47,7 @@ test("inherited docs replay repair restores every source", async () => {
 		, inheritedDocsReplayRepairAddedPaths);
 	for(const update of record.updates)
 	{
-		const current = await sourceAtFinHistoryMilestone(update.path
+		const current = await sourceAt(update.path
 			, update.currentSha256, beforeInheritedDocsReplayRepairSource);
 		const previous = git(["show"
 			, `${inheritedDocsReplayRepairPredecessor}:${update.path}`]);
@@ -55,7 +59,7 @@ test("inherited docs replay repair restores every source", async () => {
 	}
 	for(const update of record.integrationUpdates)
 	{
-		const current = await sourceAtFinHistoryMilestone(update.path
+		const current = await sourceAt(update.path
 			, update.currentSha256, beforeInheritedDocsReplayRepairSource);
 		const previous = git(["show"
 			, `${inheritedDocsReplayRepairImplementation}:${update.path}`]);
@@ -64,7 +68,7 @@ test("inherited docs replay repair restores every source", async () => {
 		assert.ok(finRefinementNormalizationPaths.includes(update.path));
 	}
 	for(const addition of record.additions)
-		assert.equal(sha256(await sourceAtFinHistoryMilestone(
+		assert.equal(sha256(await sourceAt(
 			addition.path, addition.currentSha256))
 		, addition.currentSha256, addition.path);
 });
@@ -84,7 +88,7 @@ test("inherited docs replay repair rejects alteration", async () => {
 	const record = JSON.parse(await readFile(
 		inheritedDocsReplayRepairHistoryPath, "utf8"));
 	const update = structuredClone(record.updates[0]);
-	const current = await sourceAtFinHistoryMilestone(update.path
+	const current = await sourceAt(update.path
 		, update.currentSha256, beforeInheritedDocsReplayRepairSource);
 	update.currentSha256 = "0".repeat(64);
 	assert.throws(() => reverseInheritedDocsReplayRepairUpdate(current, update));

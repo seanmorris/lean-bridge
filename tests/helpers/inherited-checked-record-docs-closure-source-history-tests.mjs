@@ -20,7 +20,13 @@ import {
 	, reverseInheritedCheckedRecordDocsClosureUpdate
 } from "./inherited-checked-record-docs-closure-source-history.mjs";
 import { sha256 } from "./source-history-digest.mjs";
-import { sourceAtFinHistoryMilestone } from "./source-at-fin-history-milestone.mjs";
+import { sourceAtFinHistoryRecordSource } from "./source-at-fin-history-milestone.mjs";
+
+// This ledger was introduced with the exact sources it authenticates.
+// Do not walk every subsequent revision of the type inventory to find it.
+const sourceAt = (path, expected, reader) => sourceAtFinHistoryRecordSource(
+	inheritedCheckedRecordDocsClosureHistoryPath, path, expected, reader
+);
 
 const git = args => execFileSync("git", args, {
 	encoding: "utf8", maxBuffer: 512 * 1024 * 1024
@@ -57,7 +63,7 @@ test("inherited checked-record docs closure has one exact reversible lineage", a
 		inheritedCheckedRecordDocsClosureChangedPaths)));
 	for(const update of record.updates)
 	{
-		const current = await sourceAtFinHistoryMilestone(
+		const current = await sourceAt(
 			update.path, update.currentSha256
 			, beforeInheritedCheckedRecordDocsClosureSource
 		);
@@ -96,7 +102,7 @@ test("inherited checked-record docs closure authenticates its additions", async 
 		inheritedCheckedRecordDocsClosureHistoryPath, "utf8"));
 	for(const addition of record.additions)
 	{
-		assert.equal(sha256(await sourceAtFinHistoryMilestone(
+		assert.equal(sha256(await sourceAt(
 			addition.path, addition.currentSha256
 		))
 			, addition.currentSha256, addition.path);
@@ -112,7 +118,7 @@ test("inherited checked-record docs closure refreshes only matching source pins"
 	const updates = new Map(record.updates.map(update => [update.path, update]));
 	const inventoryPath = "docs/type-surface.v1.json";
 	const inventoryUpdate = updates.get(inventoryPath);
-	const current = JSON.parse(await sourceAtFinHistoryMilestone(
+	const current = JSON.parse(await sourceAt(
 		inventoryPath, inventoryUpdate.currentSha256
 		, beforeInheritedCheckedRecordDocsClosureSource
 	));
