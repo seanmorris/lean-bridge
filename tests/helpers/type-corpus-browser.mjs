@@ -157,7 +157,7 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 		return { engine, variant, observation: first, assets: state.assets, lifecycle };
 	}
 	finally
-	{ await state.context.close(); state.diagnostics.assertClean(); }
+	{ await state.context.close(); state.diagnostics.assertClean(state.assets); }
 };
 
 // Resolve the exact runtime asset and diagnostic sites from the verified Vite deployment.
@@ -235,7 +235,7 @@ const checkFailure = async (browser, url, validate, identity, source, worker) =>
 		throw new Error("Installed browser failure/recovery: " + JSON.stringify(detail), { cause });
 	}
 	finally
-	{ await state.context.close(); state.diagnostics.assertClean(); }
+	{ await state.context.close(); state.diagnostics.assertClean(state.assets); }
 };
 
 const checkPendingUnmount = async (browser, url, variant, validate, identity) => {
@@ -262,7 +262,7 @@ const checkPendingUnmount = async (browser, url, variant, validate, identity) =>
 		return true;
 	}
 	finally
-	{ release(); await state.context.close(); state.diagnostics.assertClean(); }
+	{ release(); await state.context.close(); state.diagnostics.assertClean(state.assets); }
 };
 
 /**

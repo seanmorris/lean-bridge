@@ -3,8 +3,28 @@ import assert from "node:assert/strict";
 import {EventEmitter} from "node:events";
 import test from "node:test";
 import {observeInstalledBrowserDiagnostics} from "./helpers/installed-browser-diagnostics.mjs";
+import {nominalSubtypeEntryBrowserWarnings} from "./helpers/nominal-subtype-entry.mjs";
 const message=(type,text,url,lineNumber)=>({type: ()=>type,text: ()=>text,location: ()=>({url,lineNumber})});
 const missing="Failed to load resource: the server responded with a status of 404 (Not Found)";
+test("Firefox's legacy WASM compiler warning requires the actual runtime response and engine location",()=>{
+	const [text]=nominalSubtypeEntryBrowserWarnings.firefox;
+	const asset={status: 200,sha256: "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"};
+	const check=({engine="firefox",assets=[asset],url="",lineNumber=0,columnNumber=1,kind="warning",content=text}={})=>{
+		const context=new EventEmitter();
+		context.browser=()=>({browserType: ()=>({name: ()=>engine})});
+		const guard=observeInstalledBrowserDiagnostics(context);
+		context.emit("console",{type: ()=>kind,text: ()=>content,location: ()=>({url,lineNumber,columnNumber})});
+		guard.assertClean(assets);
+	};
+	check();
+	for(const change of [
+		{engine: "webkit"},{engine: "chromium"},{assets: []}
+		, {assets: [{...asset,status: 404}]}
+		, {assets: [{...asset,sha256: "0".repeat(64)}]}
+		, {url: "http://local/app.js"},{lineNumber: 1},{columnNumber: 2}
+		, {kind: "error"},{content: text+" "}
+	])assert.throws(()=>check(change),/unexpected console or execution diagnostics/u);
+});
 test("browser console warnings/errors and execution errors cannot hide behind correct observations",()=>{
 	for(const event of [
 		c=>c.emit("console",message("warning","shutdown warning","http://local/app.mjs"))

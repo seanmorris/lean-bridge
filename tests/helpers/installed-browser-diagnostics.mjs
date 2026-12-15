@@ -1,6 +1,8 @@
 /** @file Keep browser diagnostics through shutdown; validate deliberate loader failures separately from ordinary execution. */
 import assert from "node:assert/strict";
+import {nominalSubtypeEntryBrowserWarnings} from "./nominal-subtype-entry.mjs";
 
+const legacyRuntime="a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95";
 const network404="Failed to load resource: the server responded with a status of 404 (Not Found)";
 const streaming={
 	chromium: "Failed to execute 'compile' on 'WebAssembly': HTTP status code is not ok"
@@ -39,13 +41,23 @@ const checkLoaderFailure=(events,requests,{engine,worker,wasm,loader,lines,dom})
 export function observeInstalledBrowserDiagnostics(context)
 {
 	const diagnostics=[],missingWasm=[];
+	const firefox=context.browser?.()?.browserType().name()==="firefox";
 	context.on("console",message=>{
-		if(["warning","error"].includes(message.type()))diagnostics.push({kind: message.type(),text: message.text(),url: message.location().url,line: message.location().lineNumber});
+		const kind=message.type();
+		if(!["warning","error"].includes(kind))return;
+		const {url,lineNumber: line,columnNumber: column}=message.location();
+		diagnostics.push({kind,text: message.text(),url,line,...kind==="warning"?{column}:{}});
 	});
 	context.on("weberror",event=>diagnostics.push({kind: "weberror",text: event.error().message,url: event.page()?.url()??""}));
 	const expectMissingWasm=url=>{assert.ok(new URL(url).pathname.endsWith(".wasm"));missingWasm.push(url);};
-	const assertClean=()=>{
-		const unexpected=diagnostics.filter(d=>!(d.kind==="error"&&missingWasm.includes(d.url)&&d.text===network404));
+	const assertClean=(assets=[])=>{
+		// Firefox emits this location-free compiler diagnostic, unlike an application's console.warn.
+		// Require a captured response with the exact legacy runtime bytes, not just a .wasm URL.
+		const loaded=firefox&&assets.some(a=>a.status===200&&a.sha256===legacyRuntime);
+		const unexpected=diagnostics.filter(d=>{
+			if(d.kind==="error"&&missingWasm.includes(d.url)&&d.text===network404)return false;
+			return !(loaded&&d.kind==="warning"&&d.url===""&&d.line===0&&d.column===1&&d.text===nominalSubtypeEntryBrowserWarnings.firefox[0]);
+		});
 		assert.deepEqual(unexpected,[],"installed browser emitted unexpected console or execution diagnostics");
 	};
 	// End only a validated failure phase; recovery has no diagnostic exemption.

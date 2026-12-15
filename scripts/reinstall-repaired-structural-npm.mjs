@@ -33,11 +33,13 @@ for(const engine of ["chromium","firefox","webkit"])
 	let browser;
 	try
 	{
-		browser=await playwright[engine].launch({headless:true,...engine==="chromium"?{args:["--no-sandbox"]}:{}});
+		browser=await playwright[engine].launch({headless: true,...engine==="chromium"?{args: ["--no-sandbox"]}:{}});
 		const page=await browser.newPage();assert.equal(await page.evaluate(()=>6*7),42);checkedEngines[engine]=browser.version();
 	}
-	catch(error){throw new Error("Cannot launch the locked "+engine+" engine; check PLAYWRIGHT_BROWSERS_PATH and system dependencies.",{cause:error});}
-	finally{await browser?.close();}
+	catch(error)
+	{throw new Error("Cannot launch the locked "+engine+" engine; check PLAYWRIGHT_BROWSERS_PATH and system dependencies.",{cause: error});}
+	finally
+	{await browser?.close();}
 }
 if(out==="--preflight")
 {console.log("Verified the original JS, strict TS and browser applications, and launched",checkedEngines);process.exit(0);}
@@ -57,6 +59,7 @@ const lane={
 };
 const {a,events,log}=singleSuccessorUpload(lane);
 const result=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
+	delete process.env.GH_TOKEN;delete process.env.GITHUB_TOKEN;
 	const bytes=await readFile(join(root,"comparison.json")),c=JSON.parse(bytes);assert.equal(bytes.toString(),canonicalJson(c));
 	assert.deepEqual([c.product,c.verifier,c.input,c.rootHash],[workshopPackageProduct,lane.verifier,hash(structuralNpmInputs),checkStructuralNpmRoots(c.routes)]);
 	const {structuralSubtypeReview}=await load("tests/helpers/structural-subtype-installed-fixture.mjs");assert.deepEqual(c.site,structuralNpmArgument(structuralSubtypeReview()));

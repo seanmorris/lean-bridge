@@ -38,11 +38,13 @@ The new hardening addresses verifier gaps. It does not claim that an algorithm p
 
 ## Browser failure controls and signature replays
 
+The legacy shared runtime contains the WebAssembly exception-handling instruction `try`. Firefox warns that this instruction is deprecated. The observer classifies only the exact engine warning already recorded by the nominal Subtype entry tests, with Firefox's empty source URL, line 0 and column 1, when the context received HTTP 200 and the runtime bytes hash to `a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95`. A warning from application code, another engine, an unknown runtime or a failed response still rejects the run. The pinned product bytes are unchanged.
+
 The installed loader reports a streaming failure, retries via ArrayBuffer, reports the failed preparation and aborts. A page makes two requests for the missing runtime. A dedicated worker also tries synchronous XHR and attempts to compile the injected 404 body. The control checks the exact request count and URL, the four ordered engine-specific errors at their source lines in the hashed JavaScript bundle, and the resulting application error. Browsers vary in whether they also report the network 404. Only the exact response diagnostic for the injected runtime URL is allowed, at most once per request. No exception applies to recovery or shutdown.
 
 Run `node scripts/replay-stock-npm-signature-clients.mjs <fixture-checkout> <control|repair> <suite> <new-output.json>` with the locked Playwright engines. Both products use the downstream tools from the clean `f3376a0` checkout. The command authenticates the product-specific upload and both author handoffs, then runs Node, emitted TypeScript, a page, a worker and React. It compares the fresh observations against the authenticated browser phases and named installations, recording host versions separately. Use `--inspect` in place of the output path for an input-only check; this does not qualify an installation.
 
-The `ci/vo1224-stock-npm-signatures/<verifier-sha>` tag runs these replays with two concurrent suites at most. The five suites are HostNull, optional parameters, direct dependent arguments, Fin callbacks and specializations. A failed original run does not suppress the repaired run or the other suites. Each completed receipt must still be independently checked before accepting the audit.
+The `ci/vo1224-stock-npm-signatures/<verifier-sha>` tag runs these replays with two concurrent suites at most. The five suites are HostNull, optional parameters, direct dependent arguments, Fin callbacks and specializations. A failed original run does not suppress the repaired run or the other suites. A separate job runs `reinstall-repaired-structural-npm.mjs` for both structural Subtype authors. Each completed receipt must still be independently checked before accepting the audit.
 
 ## Python collections: exact guarded replays
 
