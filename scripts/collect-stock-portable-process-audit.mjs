@@ -1,4 +1,4 @@
-/** @file Collect and independently reconstruct the named Python, Ruby and Rust applications. */
+/** @file Collect and independently reconstruct the named Python, Ruby, Perl and Rust applications. */
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";

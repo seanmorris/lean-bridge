@@ -1,4 +1,4 @@
-/** @file Reject any drift outside the locally built Rust executables. */
+/** @file Reject drift outside the separately retained local build and directory identities. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
@@ -27,6 +27,22 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		report.executables[0].consumer="5".repeat(64);
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
+
+test("fresh HostNull install directories cannot mask changed interpreters, XS traces or results",async()=>{
+	const raw=await read("scripting-null-ordinary-control");
+	for(const change of [
+		v=>{v.python[0].closure.interpreterSha256="3".repeat(64);}
+		, v=>{v.perl[0].row.traces.runtime.trace="4".repeat(64);}
+		, v=>{v.ruby[0].relocated=null;}
+		, v=>{v.perl[1].row.mode="prebuilt-only";}
+	]) {
+		const report=JSON.parse(raw),v=report.fresh;
+		v.python[0].closure.environmentSha256="1".repeat(64);
+		v.perl[0].row.files="2".repeat(64);
+		change(v);
+		await assert.rejects(portableProcessAudit("scripting-null",async()=>report),/scripting-null-ordinary-control/u);
+	}
+});
 
 test("a new local Cargo build cannot mask a changed named install, caller or result",async()=>{
 	const previous=await read("../candidate-226b7fe8/portable-nested-records");
