@@ -69,6 +69,12 @@ node scripts/check-stock-npm-corpus-audit.mjs repaired "$scratch/corpus-repaired
 node scripts/collect-stock-npm-corpus-audit.mjs "$scratch" "$scratch/npm-corpus-process-audit.json"
 ```
 
+## Five-host record clients
+
+The [direct-proof job](https://github.com/seanmorris/lean-bridge/actions/runs/49461871806/job/152260662277) installed and relocated both authors from each original producer. The [guarded direct-proof receipt](npm-direct-proof-process-audit.json) binds the first-attempt upload to the two application reports. They reproduce the earlier [historical control](npm-direct-proof-install-control.json) and [repaired release](npm-direct-proof.json) byte-for-byte. The checked runtime and proof-erasure behavior are those of these named programs.
+
+Run `node scripts/check-stock-npm-record-audit.mjs direct-proof "$scratch/direct-proof.json"` to verify the Actions log and both uploaded reports. The offline test rederives the public positions from the pinned releases and checks the resulting digest.
+
 ## Recursive NuGet
 
 The guarded recursive installer reproduced the [historical](nuget-recursive-install-control.json) and [repaired](nuget-recursive-installs.json) receipts byte-for-byte. On each product both author routes passed the cold-start refusal, public recursive calls and acyclic checks in the isolated runtime before and after relocation. Reproduce with the recursive NuGet commands in the [package audit](README.md#recursive-c-values-and-nested-aliases) and compare both outputs to their respective receipts. This checks the recursive installer only; it does not qualify other NuGet callers.
