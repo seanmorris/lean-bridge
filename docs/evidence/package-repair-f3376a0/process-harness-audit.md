@@ -49,6 +49,19 @@ The verifier never executes branch selectors during discovery.
 
 ### Which calls enforce the application policy?
 
+Use `captureCalls` to review `runCopied` and `processBuildRunner.capture`
+separately from raw subprocesses and guarded applications. Both helpers
+return stderr even on success. Follow each result to the caller that accepts
+it: a full comparison with an already checked result can enforce the policy,
+but reading stdout alone cannot. Keep compiler, installer and version probes
+separate from application runs.
+
+The scanner includes destructured worker arguments and historical imports
+by name. Those are review leads, not proof of the binding or its behavior.
+The summary's `callerMustCheckStderr` includes these captures and guards
+that delegate diagnostics to the caller. A wrapper can appear once here and
+serve many callers. Do not count these sites as failures or installed cases.
+
 At `fca887d` the inventory covers 382 entrypoints, 2,745 files, 599 subprocess
 launches and 568 dynamic references. It lists 68 application guard calls in
 54 files separately: a shared launcher can serve many callers. The 61

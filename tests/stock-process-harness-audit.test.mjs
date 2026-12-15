@@ -109,6 +109,32 @@ test("stock discovery separates imported and historical tool calls from checked 
 	assert.deepEqual(report.launches,[]);
 });
 
+test("shared captures are review sites, not checked applications or raw launches",()=>{
+	const code=[
+		'import {runCopied as execute} from "./copied-fixture-install.mjs";'
+		, 'import * as copied from "./copied-fixture-install.mjs";'
+		, 'import {processBuildRunner as runner} from "../../src/build/process-runner.mjs";'
+		, 'import * as build from "../../src/build/process-runner.mjs";'
+		, 'const {runCopied: replay}=await load("tests/helpers/copied-fixture-install.mjs");'
+		, 'const {processBuildRunner: old}=await inputs.load("src/build/process-runner.mjs");'
+		, 'execute("one");copied.runCopied("two");replay("three");'
+		, 'runner.capture(opts);build.processBuildRunner.capture(opts);old.capture(opts);'
+		, 'install(async ({runCopied: injected})=>injected("four"));'
+		, 'import {runCopied} from "./other.mjs";runCopied("unrelated");'
+		, 'other.capture(opts);runner.other(opts);execute.capture(opts);'
+	].join("\n");
+	const report=inspectStockHarnessSource("tests/helpers/test.mjs",code);
+	assert.deepEqual(report.captureCalls.map(site=>site.launcher),[
+		"execute","copied.runCopied","replay","runner.capture"
+		, "build.processBuildRunner.capture","old.capture","injected"
+	]);
+	assert.ok(report.captureCalls.every(site=>site.stderr==="caller-must-check"));
+	assert.deepEqual([...report.guardCalls,...report.toolCalls,...report.launches],[]);
+	const local=inspectStockHarnessSource("tests/helpers/copied-fixture-install.mjs",
+		'export const runCopied=()=>{};runCopied("app");');
+	assert.equal(local.captureCalls.length,1);
+});
+
 test("installed client calls do not use the compiler and installer output policy",async()=>{
 	const clients=[
 		["c-host-packages","file,[]"]

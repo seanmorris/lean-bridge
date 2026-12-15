@@ -20,7 +20,8 @@ console.log(JSON.stringify({
 	, launches: result.launches.length
 	, guardCalls: result.guardCalls.length
 	, toolCalls: result.toolCalls.length
-	, callerMustCheckStderr: result.guardCalls.filter(site=>site.stderr==="caller-must-check").length
+	, captureCalls: result.captureCalls.length
+	, callerMustCheckStderr: result.captureCalls.length+result.guardCalls.filter(site=>site.stderr==="caller-must-check").length
 	, dynamic: Object.values(result.files).reduce((n,v)=>n+v.dynamic.length,0)
 	, sha256: sha256(raw)
 }));

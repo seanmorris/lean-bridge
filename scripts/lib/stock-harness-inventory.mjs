@@ -6,8 +6,13 @@ import ts from "typescript";
 import {sha256} from "../../src/capsule/node.mjs";
 const childApis=new Set(["exec","execSync","execFile","execFileSync","spawn","spawnSync","fork"]);
 const toolModule="tests/helpers/native-effect-consumers.mjs";
+const copiedModule="tests/helpers/copied-fixture-install.mjs";
+const runnerModule="src/build/process-runner.mjs";
+const captures=new Set(["runCopied","processBuildRunner"]);
 const trackedHelpers=new Map([
 	[toolModule,["runNativeTool","runNativeApplication"]]
+	, [copiedModule,["runCopied"]]
+	, [runnerModule,["processBuildRunner"]]
 	, ["tests/helpers/installed-sdk-application.mjs",["runSdkApplication","runCorpusApplication"]]
 	, ["scripts/lib/stock-clean-exec.mjs",["runCleanStockApplication"]]
 	, ["scripts/lib/stock-jvm-application.mjs",["runInstalledJvm"]]
@@ -38,7 +43,7 @@ const scriptValues=(node,bindings)=>{
  */
 export function inspectStockHarnessSource(path,source)
 {
-	const helpersByName=new Map(),helperNamespaces=new Map(),guardCalls=[],toolCalls=[];
+	const helpersByName=new Map(),helperNamespaces=new Map(),guardCalls=[],toolCalls=[],captureCalls=[];
 	const file=ts.createSourceFile(path,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS),apis=new Map(),namespaces=new Set(),promisifiers=new Set(),asyncLaunchers=new Map(),references=new Set(),dynamic=[];
 	const walk=(node,visit)=>{visit(node);ts.forEachChild(node,child=>walk(child,visit));};
 	const line=node=>file.getLineAndCharacterOfPosition(node.getStart(file)).line+1;
@@ -77,14 +82,30 @@ export function inspectStockHarnessSource(path,source)
 	const promised=node=>ts.isCallExpression(node)&&ts.isIdentifier(node.expression)&&promisifiers.has(node.expression.text)
 		?apiOf(node.arguments[0]):undefined;
 	walk(file,node=>{
-		// Replays can load the original tool helper from a candidate checkout.
+		// Follow the helper passed into worker callbacks as well as the
+		// defining module's own calls. These always require caller review.
+		if(ts.isParameter(node)||ts.isVariableDeclaration(node))
+		{
+			if(ts.isObjectBindingPattern(node.name))
+			{
+				for(const binding of node.name.elements)
+				{
+					const key=(binding.propertyName??binding.name).text;
+					if(captures.has(key)&&ts.isIdentifier(binding.name))helpersByName.set(binding.name.text,key);
+				}
+			}
+			else if(ts.isIdentifier(node.name)&&trackedHelpers.get(path)?.includes(node.name.text)
+				&&captures.has(node.name.text))helpersByName.set(node.name.text,node.name.text);
+		}
+		// A historical import identifies the helper, not its validation policy.
 		if(!ts.isVariableDeclaration(node)||!node.initializer)return;
 		if(ts.isObjectBindingPattern(node.name)&&ts.isAwaitExpression(node.initializer))
 		{
 			const load=node.initializer.expression;
-			if(!ts.isCallExpression(load)||text(load.expression)!=="inputs.load"
-				||load.arguments.length!==1||!ts.isStringLiteralLike(load.arguments[0])
-				||load.arguments[0].text!==toolModule)return;
+			if(!ts.isCallExpression(load)||!["inputs.load","load"].includes(text(load.expression))
+				||load.arguments.length!==1||!ts.isStringLiteralLike(load.arguments[0]))return;
+			const module=load.arguments[0].text;
+			if(module!==toolModule)return;
 			for(const binding of node.name.elements)
 				if((binding.propertyName??binding.name).text==="runNativeTool")
 					helpersByName.set(binding.name.text,"runNativeTool");
@@ -148,9 +169,13 @@ export function inspectStockHarnessSource(path,source)
 		}
 		if(!ts.isCallExpression(node))return;
 		const callee=node.expression;
-		let helper=ts.isIdentifier(callee)?helpersByName.get(callee.text):undefined;
-		if(ts.isPropertyAccessExpression(callee)&&ts.isIdentifier(callee.expression)
-			&&helperNamespaces.get(callee.expression.text)?.includes(callee.name.text))helper=callee.name.text;
+		const capture=ts.isPropertyAccessExpression(callee)&&callee.name.text==="capture";
+		const ref=capture?callee.expression:callee;
+		let helper=ts.isIdentifier(ref)?helpersByName.get(ref.text):undefined;
+		if(ts.isPropertyAccessExpression(ref)&&ts.isIdentifier(ref.expression)
+			&&helperNamespaces.get(ref.expression.text)?.includes(ref.name.text))helper=ref.name.text;
+		if(capture)helper=helper==="processBuildRunner"?"processBuildRunner.capture":undefined;
+		else if(helper==="processBuildRunner")return;
 		const api=helper??apiOf(callee)??promised(callee)??(ts.isIdentifier(callee)?asyncLaunchers.get(callee.text):undefined);
 		if(!api)return;
 		let owner=node.parent;
@@ -161,11 +186,13 @@ export function inspectStockHarnessSource(path,source)
 		const command=node.arguments[0];
 		const executable=command&&ts.isStringLiteralLike(command)?command.text:null;
 		const site={line: line(node),api,launcher: callee.getText(file),owner: name,sha256: sha256(expression),call: text(node).slice(0,600),executable};
-		if(helper==="runNativeTool")toolCalls.push({...site,stderr: "tool-policy-review"});
+		if(helper==="runCopied"||helper==="processBuildRunner.capture")
+			captureCalls.push({...site,stderr: "caller-must-check"});
+		else if(helper==="runNativeTool")toolCalls.push({...site,stderr: "tool-policy-review"});
 		else if(helper)guardCalls.push({...site,stderr: helper==="runCheckedStockProcess"?"caller-must-check":"require-empty"});
 		else launches.push(site);
 	});
-	return {sha256: sha256(source),references: [...references].sort(),dynamic,launches,guardCalls,toolCalls};
+	return {sha256: sha256(source),references: [...references].sort(),dynamic,launches,guardCalls,toolCalls,captureCalls};
 }
 /**
  * Include the documented producer, installer and verifier commands in discovery.
@@ -215,5 +242,5 @@ export async function inventoryStockHarness(root,additional=[])
 		, scope: "stock-harness-boundary-discovery-not-acceptance"
 		, roots,files: Object.fromEntries(ordered)
 		, launches: sites("launches"),guardCalls: sites("guardCalls")
-		, toolCalls: sites("toolCalls")};
+		, toolCalls: sites("toolCalls"),captureCalls: sites("captureCalls")};
 }

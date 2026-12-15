@@ -298,6 +298,98 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "5718eb30dcfdcab39a7a670b2cfb7c3128450587",
+      "currentSha256": "5838aecf1871b45d7e601d8a9d11850c24d6e499b69da911f7f80e34c022d4ab",
+      "edits": [
+        {
+          "start": 1047,
+          "current": "\t, captureCalls: result.captureCalls.length\n\t, callerMustCheckStderr: result.captureCalls.length+result.guardCalls.filter(site=>site.stderr===\"caller-must-check\").length\n",
+          "previous": "\t, callerMustCheckStderr: result.guardCalls.filter(site=>site.stderr===\"caller-must-check\").length\n"
+        }
+      ],
+      "path": "scripts/inventory-stock-harness.mjs",
+      "previousSha256": "dbd28827232c425d37e772f32da7f52ce3ded597a4220881518f45a6dd386040"
+    },
+    {
+      "baseline": "5718eb30dcfdcab39a7a670b2cfb7c3128450587",
+      "currentSha256": "1a2b27fe4d6bdb965651dc7a56e70e64051d9be3bcb8aab595c70a8f67bf4e4c",
+      "edits": [
+        {
+          "start": 545,
+          "current": "const copiedModule=\"tests/helpers/copied-fixture-install.mjs\";\nconst runnerModule=\"src/build/process-runner.mjs\";\nconst captures=new Set([\"runCopied\",\"processBuildRunner\"]);\n",
+          "previous": ""
+        },
+        {
+          "start": 805,
+          "current": "\t, [copiedModule,[\"runCopied\"]]\n\t, [runnerModule,[\"processBuildRunner\"]]\n",
+          "previous": ""
+        },
+        {
+          "start": 2428,
+          "current": "\tconst helpersByName=new Map(),helperNamespaces=new Map(),guardCalls=[],toolCalls=[],captureCalls=[];\n",
+          "previous": "\tconst helpersByName=new Map(),helperNamespaces=new Map(),guardCalls=[],toolCalls=[];\n"
+        },
+        {
+          "start": 5499,
+          "current": "\t\t// Follow the helper passed into worker callbacks as well as the\n\t\t// defining module's own calls. These always require caller review.\n\t\tif(ts.isParameter(node)||ts.isVariableDeclaration(node))\n\t\t{\n\t\t\tif(ts.isObjectBindingPattern(node.name))\n\t\t\t{\n\t\t\t\tfor(const binding of node.name.elements)\n\t\t\t\t{\n\t\t\t\t\tconst key=(binding.propertyName??binding.name).text;\n\t\t\t\t\tif(captures.has(key)&&ts.isIdentifier(binding.name))helpersByName.set(binding.name.text,key);\n\t\t\t\t}\n\t\t\t}\n\t\t\telse if(ts.isIdentifier(node.name)&&trackedHelpers.get(path)?.includes(node.name.text)\n\t\t\t\t&&captures.has(node.name.text))helpersByName.set(node.name.text,node.name.text);\n\t\t}\n\t\t// A historical import identifies the helper, not its validation policy.\n",
+          "previous": "\t\t// Replays can load the original tool helper from a candidate checkout.\n"
+        },
+        {
+          "start": 6415,
+          "current": "\t\t\tif(!ts.isCallExpression(load)||![\"inputs.load\",\"load\"].includes(text(load.expression))\n\t\t\t\t||load.arguments.length!==1||!ts.isStringLiteralLike(load.arguments[0]))return;\n\t\t\tconst module=load.arguments[0].text;\n\t\t\tif(module!==toolModule)return;\n",
+          "previous": "\t\t\tif(!ts.isCallExpression(load)||text(load.expression)!==\"inputs.load\"\n\t\t\t\t||load.arguments.length!==1||!ts.isStringLiteralLike(load.arguments[0])\n\t\t\t\t||load.arguments[0].text!==toolModule)return;\n"
+        },
+        {
+          "start": 9840,
+          "current": "\t\tconst capture=ts.isPropertyAccessExpression(callee)&&callee.name.text===\"capture\";\n\t\tconst ref=capture?callee.expression:callee;\n\t\tlet helper=ts.isIdentifier(ref)?helpersByName.get(ref.text):undefined;\n\t\tif(ts.isPropertyAccessExpression(ref)&&ts.isIdentifier(ref.expression)\n\t\t\t&&helperNamespaces.get(ref.expression.text)?.includes(ref.name.text))helper=ref.name.text;\n\t\tif(capture)helper=helper===\"processBuildRunner\"?\"processBuildRunner.capture\":undefined;\n\t\telse if(helper===\"processBuildRunner\")return;\n",
+          "previous": "\t\tlet helper=ts.isIdentifier(callee)?helpersByName.get(callee.text):undefined;\n\t\tif(ts.isPropertyAccessExpression(callee)&&ts.isIdentifier(callee.expression)\n\t\t\t&&helperNamespaces.get(callee.expression.text)?.includes(callee.name.text))helper=callee.name.text;\n"
+        },
+        {
+          "start": 11197,
+          "current": "\t\tif(helper===\"runCopied\"||helper===\"processBuildRunner.capture\")\n\t\t\tcaptureCalls.push({...site,stderr: \"caller-must-check\"});\n\t\telse if(helper===\"runNativeTool\")toolCalls.push({...site,stderr: \"tool-policy-review\"});\n",
+          "previous": "\t\tif(helper===\"runNativeTool\")toolCalls.push({...site,stderr: \"tool-policy-review\"});\n"
+        },
+        {
+          "start": 11571,
+          "current": "\treturn {sha256: sha256(source),references: [...references].sort(),dynamic,launches,guardCalls,toolCalls,captureCalls};\n",
+          "previous": "\treturn {sha256: sha256(source),references: [...references].sort(),dynamic,launches,guardCalls,toolCalls};\n"
+        },
+        {
+          "start": 14430,
+          "current": "\t\t, toolCalls: sites(\"toolCalls\"),captureCalls: sites(\"captureCalls\")};\n",
+          "previous": "\t\t, toolCalls: sites(\"toolCalls\")};\n"
+        }
+      ],
+      "path": "scripts/lib/stock-harness-inventory.mjs",
+      "previousSha256": "b91d56b7142b59bcbf1608586a2c155d665a2e7ba73a0c3417a99555ebc8c872"
+    },
+    {
+      "baseline": "5718eb30dcfdcab39a7a670b2cfb7c3128450587",
+      "currentSha256": "9daba424355219111284b853d01811410abba21d19ee2e20a55edaa1270c53e4",
+      "edits": [
+        {
+          "start": 7462,
+          "current": "test(\"shared captures are review sites, not checked applications or raw launches\",()=>{\n\tconst code=[\n\t\t'import {runCopied as execute} from \"./copied-fixture-install.mjs\";'\n\t\t, 'import * as copied from \"./copied-fixture-install.mjs\";'\n\t\t, 'import {processBuildRunner as runner} from \"../../src/build/process-runner.mjs\";'\n\t\t, 'import * as build from \"../../src/build/process-runner.mjs\";'\n\t\t, 'const {runCopied: replay}=await load(\"tests/helpers/copied-fixture-install.mjs\");'\n\t\t, 'const {processBuildRunner: old}=await inputs.load(\"src/build/process-runner.mjs\");'\n\t\t, 'execute(\"one\");copied.runCopied(\"two\");replay(\"three\");'\n\t\t, 'runner.capture(opts);build.processBuildRunner.capture(opts);old.capture(opts);'\n\t\t, 'install(async ({runCopied: injected})=>injected(\"four\"));'\n\t\t, 'import {runCopied} from \"./other.mjs\";runCopied(\"unrelated\");'\n\t\t, 'other.capture(opts);runner.other(opts);execute.capture(opts);'\n\t].join(\"\\n\");\n\tconst report=inspectStockHarnessSource(\"tests/helpers/test.mjs\",code);\n\tassert.deepEqual(report.captureCalls.map(site=>site.launcher),[\n\t\t\"execute\",\"copied.runCopied\",\"replay\",\"runner.capture\"\n\t\t, \"build.processBuildRunner.capture\",\"old.capture\",\"injected\"\n\t]);\n\tassert.ok(report.captureCalls.every(site=>site.stderr===\"caller-must-check\"));\n\tassert.deepEqual([...report.guardCalls,...report.toolCalls,...report.launches],[]);\n\tconst local=inspectStockHarnessSource(\"tests/helpers/copied-fixture-install.mjs\",\n\t\t'export const runCopied=()=>{};runCopied(\"app\");');\n\tassert.equal(local.captureCalls.length,1);\n});\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "6457dd6ebe09d978739c87ddb3f94387dd06bf51add191ae0d599e4211d0febf"
+    },
+    {
+      "baseline": "5718eb30dcfdcab39a7a670b2cfb7c3128450587",
+      "currentSha256": "db507c4c6e805a3c307523eab06af13f8d1c13b595bf05f7e7bbd689fbf2acce",
+      "edits": [
+        {
+          "start": 6573,
+          "current": "Use `captureCalls` to review `runCopied` and `processBuildRunner.capture`\nseparately from raw subprocesses and guarded applications. Both helpers\nreturn stderr even on success. Follow each result to the caller that accepts\nit: a full comparison with an already checked result can enforce the policy,\nbut reading stdout alone cannot. Keep compiler, installer and version probes\nseparate from application runs.\n\nThe scanner includes destructured worker arguments and historical imports\nby name. Those are review leads, not proof of the binding or its behavior.\nThe summary's `callerMustCheckStderr` includes these captures and guards\nthat delegate diagnostics to the caller. A wrapper can appear once here and\nserve many callers. Do not count these sites as failures or installed cases.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "6ba5d11208ed7e19192a99662aee473d29844dc5739a61d0071af3fc25a575e1"
+    },
+    {
       "previousCommit": "6a3e8f509e71d60237a91884d7af9ec3994625d5",
       "currentSha256": "da3e7f3984ba7da2bc942c8561a5023cdf373a22f5a0794e0a312680fa0fc44a",
       "edits": [
