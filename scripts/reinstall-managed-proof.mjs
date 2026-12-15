@@ -1,7 +1,7 @@
-/** Resolve Maven and NuGet proof APIs by name. Recompile the forbidden calls as well as running the shipped positive programs. */
+/** @file Resolve Maven and NuGet proof APIs by name. Recompile the forbidden calls as well as running the shipped positive programs. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
+import {mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {dirname,join,resolve} from "node:path";
 import {tmpdir} from "node:os";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
@@ -30,49 +30,72 @@ assert.deepEqual([a.name,a.workflow_run.id,a.digest,a.size_in_bytes,sha256(log)]
 checkUploadEvent(events,a);assert.deepEqual(events.filter(e=>e.startsWith("Managed proof "+group+" paired ")),["Managed proof "+group+" paired "+comparison]);
 const source=p=>execFileSync("git",["show",product+":"+p]),test=source("tests/direct-proof-erasure-managed-installed.test.mjs");assert.equal(sha256(test),managedProofTest);
 const negatives=managedProofNegatives(test);
-async function rejected(profile,compile,scratch){
-	try{await compile();}catch(e){
+/**
+ * Verify that the downstream compiler rejects the forbidden proof caller.
+ *
+ * @param profile - Downstream consumer profile.
+ * @param compile - Compile the forbidden application against the installed package.
+ * @param scratch - Temporary workspace for the replay.
+ */
+async function rejected(profile,compile,scratch)
+{
+	try
+	{await compile();}catch(e)
+	{
 		assert.equal(e.details?.exitCode,1,e.message);assert.ok(e.details.signal==null);
 		const output=[e.details.stdout,e.details.stderr].filter(Boolean).join("\n");assert.match(output,directProofErasureManagedDiagnosticPattern(profile));
 		const matched=output.match(directProofErasureManagedDiagnosticPattern(profile))[0].replaceAll(scratch,"<consumer>");
-		return {exit:1,diagnostic:matched,source:sha256(negatives[profile])};
+		return {exit: 1,diagnostic: matched,source: sha256(negatives[profile])};
 	}
 	assert.fail(profile+" unexpectedly accepted an erased proof argument");
 }
 const installs=[];
-async function run(install){
-	for(const [i,route] of ["ordinary","reviewed"].entries()){
-		const s=record.rows[i],dir=join(root,route),handoff=join(dir,"handoff"),{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
+/**
+ * Reinstall the managed proof packages and exercise the public clients.
+ *
+ * @param install - Install the package and invoke the downstream checks.
+ */
+async function run(install)
+{
+	for(const [i,route] of ["ordinary","reviewed"].entries())
+	{
+		const s=record.rows[i],dir=join(root,route),handoff=join(dir,"handoff"),{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 		assert.deepEqual([s.group,s.route,receipt.source.treeSha256,s.builds.length],[group,route,managedProofTrees[group][route],2]);
 		const rp=await readFile(join(dir,"report.json"));assert.equal(sha256(rp),s.report);assert.deepEqual(JSON.parse(rp).receipt,receipt);
 		assert.equal(receipt.packages.length,1);const [pkg]=receipt.packages;assert.deepEqual([pkg.name,pkg.version,pkg.role,pkg.runtimeDelivery],[jvm?"org.leanbridge:directprooferasure":"DirectProofErasure.Api","1.0.0","component","embedded"]);
-		for(const b of s.builds){assert.equal(result.receiptSha256,b.receipt);assert.deepEqual(b.archives,pkg.artifacts);}
-		const clients={};for(const profile of jvm?["java","kotlin"]:["dotnet"]){
+		for(const b of s.builds)
+		{assert.equal(result.receiptSha256,b.receipt);assert.deepEqual(b.archives,pkg.artifacts);}
+		const clients={};for(const profile of jvm?["java","kotlin"]:["dotnet"])
+		{
 			const [ext,pin]=managedProofCallers[profile],caller=await readFile(join(dir,profile,"consumer."+ext));assert.equal(sha256(caller),pin);
 			assert.deepEqual(caller,source("tests/fixtures/direct-proof-erasure-consumers/"+profile+"."+ext));assert.deepEqual(await readFile(join(dir,profile,"proof-argument-negative."+ext)),negatives[profile]);
 			const scratch=await mkdtemp(join(tmpdir(),"managed-proof-negative-"));
-			try{
-				if(jvm){
-					const [jar,pom]=pkg.artifacts,expected={archiveSha256:jar.sha256,pomSha256:pom.sha256,resolvedDependencies:Object.entries(callbackJvmLibraries).map(([mavenPath,sha256])=>({mavenPath,sha256}))};
+			try
+			{
+				if(jvm)
+				{
+					const [jar,pom]=pkg.artifacts,expected={archiveSha256: jar.sha256,pomSha256: pom.sha256,resolvedDependencies: Object.entries(callbackJvmLibraries).map(([mavenPath,sha256])=>({mavenPath,sha256}))};
 					clients[profile]=await install("directprooferasure",handoff,expected,async v=>{
 						const java=profile==="java",n=java?"Consumer.java":"Consumer.kt",path=v.resolution.paths.map(p=>join(v.deploy,p)).join(":");
-						await writeFile(join(scratch,n),negatives[profile]);const clean={HOME:scratch,PATH:"/no-author-tools",LC_ALL:"C.UTF-8"},kHome=java?null:dirname(dirname(await realpath(process.env.LEAN_BRIDGE_KOTLINC)));
-						const negative=await rejected(profile,()=>java?jvmRun(v.tools.javac,["-J-XX:ActiveProcessorCount=1","-cp",path,n],scratch,clean):
-							jvmRun(v.tools.java,["-XX:ActiveProcessorCount=1","-Xmx512m","-classpath",join(kHome,"lib/*"),"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler","-kotlin-home",kHome,"-jdk-home",v.tools.jdk,"-classpath",path,n],scratch,clean),scratch);
+						await writeFile(join(scratch,n),negatives[profile]);const clean={HOME: scratch,PATH: "/no-author-tools",LC_ALL: "C.UTF-8"},kHome=java?null:dirname(dirname(await realpath(process.env.LEAN_BRIDGE_KOTLINC)));
+						const negative=await rejected(profile,()=>java?jvmRun(v.tools.javac,["-J-XX:ActiveProcessorCount=1","-cp",path,n],scratch,clean)
+							:jvmRun(v.tools.java,["-XX:ActiveProcessorCount=1","-Xmx512m","-classpath",join(kHome,"lib/*"),"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler","-kotlin-home",kHome,"-jdk-home",v.tools.jdk,"-classpath",path,n],scratch,clean),scratch);
 						return {...await compileResolvedMavenClient(v,profile,caller,"direct-proof-"+profile+":1005\n"),negative};
 					});
-				}else{
+				}else
+				{
 					const [a]=pkg.artifacts,file=join(handoff,a.path),command=await realpath(process.env.LEAN_BRIDGE_DOTNET);
 					await writeFile(join(scratch,"consumer.cs"),negatives[profile]);
-					const negative=await rejected(profile,()=>installFinContainerEdgeDotnet({root:scratch,archive:file,archiveSha256:a.sha256,command}),scratch);
-					const trace=await runNamedNullNuget({load:p=>import(new URL("../"+p,import.meta.url)),file,archive:a.sha256,caller,command,runtimeImage:signatureImage,isolated:true},"direct-proof");
+					const negative=await rejected(profile,()=>installFinContainerEdgeDotnet({root: scratch,archive: file,archiveSha256: a.sha256,command}),scratch);
+					const trace=await runNamedNullNuget({load: p=>import(new URL("../"+p,import.meta.url)),file,archive: a.sha256,caller,command,runtimeImage: signatureImage,isolated: true},"direct-proof");
 					clients[profile]={...trace,negative};
 				}
-			}finally{await rm(scratch,{recursive:true,force:true});}
+			}finally
+			{await rm(scratch,{recursive: true,force: true});}
 			console.log("Verified stock proof client",product,profile,route);
 		}
-		installs.push({route,receipt:result.receiptSha256,archives:pkg.artifacts,clients});
+		installs.push({route,receipt: result.receiptSha256,archives: pkg.artifacts,clients});
 	}
 }
 if(jvm)await withRepairedMavenInstaller(run);else await run(null);
-const data=canonicalJson({scope:"installed-proof-free-managed-signature",group,product,producer:sha256(raw),hosted,installs});await writeFile(resolve(dest),data,{flag:"wx"});console.log(group,"completed",sha256(data));
+const data=canonicalJson({scope: "installed-proof-free-managed-signature",group,product,producer: sha256(raw),hosted,installs});await writeFile(resolve(dest),data,{flag: "wx"});console.log(group,"completed",sha256(data));

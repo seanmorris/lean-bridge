@@ -1,5 +1,6 @@
 /** @file Bind both CPAN Tariff distributions to their source, independent builds, and original installed callers. */
 import assert from "node:assert/strict";
+import {withoutEvidenceFields} from "./evidence-comparison.mjs";
 import {readFile} from "node:fs/promises";
 import {sha256} from "../../src/capsule/node.mjs";
 import {successorPerlTariffPositions} from "./successor-perl-tariff.mjs";
@@ -29,7 +30,7 @@ export function checkPerlTariffBuilds(captures,facts)
 		for(const p of [c.author,c.output])
 		{assert.match(p,/^[a-f0-9]{64}$/u);assert.ok(!roots.has(p),"reused CPAN build directory");roots.add(p);}
 		const f=facts[c.pass][c.route];assert.deepEqual(c.identity,f.identity);
-		assert.deepEqual([c.targets,c.cache,c.receipt,c.component,c.runtime],[["cpan"],{policy:"off",directory:null},f.receipt,f.packages.component.archive,f.packages.runtime.archive]);
+		assert.deepEqual([c.targets,c.cache,c.receipt,c.component,c.runtime],[["cpan"],{policy: "off",directory: null},f.receipt,f.packages.component.archive,f.packages.runtime.archive]);
 	}
 	return [...roots];
 }
@@ -51,7 +52,7 @@ export function compareTariffInstall(local,row,packages,receipt)
 	assert.deepEqual(row.cold,row.relocated);
 	assert.equal(tariffHash(local.observed),local.relocated,"independent execution after relocation");
 	const business=r=>{
-		const {version,arch,threads,installReceiptSha256,...fields}=r.fields;
+		const fields=withoutEvidenceFields(r.fields,"version","arch","threads","installReceiptSha256");
 		return {...r,fields};
 	};
 	assert.deepEqual(business(local.observed),business(row.cold));
@@ -75,20 +76,20 @@ export async function repairedTariffPositions(r)
 	assert.deepEqual([r.hosted.run,r.hosted.job],[49024854729,150794872435]);
 	assert.equal(r.log,"dce48ffa714503018f93d869f30f306e29e7c869aa590346801d5c954f53dc93");
 	assert.deepEqual(r.hosted.uploads,{
-		control:{upload:16638269135,bytes:257678,digest:"sha256:fe22888947032430b792c9c634d140ef61b498e48947eb4e61ae687b916ea5c9"},
-		"first-ordinary":{upload:16639300720,bytes:54633086,digest:"sha256:1d0975efb2fc43058e91132fe6a1c3ee842d240f92e56a0131b60b1b2a079bd8"},
-		"first-reviewed":{upload:16639375641,bytes:54635926,digest:"sha256:d7625a7c6fb3c449d334c290ed346b0a1daf9da7634b21cae867a7a88a860e65"}
+		control: {upload: 16638269135,bytes: 257678,digest: "sha256:fe22888947032430b792c9c634d140ef61b498e48947eb4e61ae687b916ea5c9"}
+		, "first-ordinary": {upload: 16639300720,bytes: 54633086,digest: "sha256:1d0975efb2fc43058e91132fe6a1c3ee842d240f92e56a0131b60b1b2a079bd8"}
+		, "first-reviewed": {upload: 16639375641,bytes: 54635926,digest: "sha256:d7625a7c6fb3c449d334c290ed346b0a1daf9da7634b21cae867a7a88a860e65"}
 	});
 	assert.deepEqual(positions,successorPerlTariffPositions(prior));
 	assert.deepEqual(r.facts,prior.facts,"author trees, ownership model, archive and package-set identities");
-	const facts={first:r.facts,second:r.facts},installs={first:{ordinary:[],reviewed:[]},second:{ordinary:[],reviewed:[]}},seen=new Set(),interpreters=new Map();
+	const facts={first: r.facts,second: r.facts},installs={first: {ordinary: [],reviewed: []},second: {ordinary: [],reviewed: []}},seen=new Set(),interpreters=new Map();
 	checkPerlTariffBuilds(r.captures,facts);
 	for(const x of r.observations)
 	{
 		const {pass,route,configuration,mode,files,traces,resolution}=x,caller=r.clients["tariff-fields.pl"];
 		const id=[route,configuration,mode].join("/"),local=r.independent[id];
 		assert.ok(local,id);seen.add(id);assertCheckedRecordPerlIdentity(configuration,x.identity);
-		const row={configuration,mode,files,traces,resolution,caller,interpreter:{configuration,identity:x.identity,executableSha256:x.interpreter},cold:x.observed,relocated:x.observed};
+		const row={configuration,mode,files,traces,resolution,caller,interpreter: {configuration,identity: x.identity,executableSha256: x.interpreter},cold: x.observed,relocated: x.observed};
 		assert.equal(tariffHash(x.observed),x.execution,id);assert.equal(tariffHash(row),x.report,id);
 		compareTariffInstall(local,row,r.resolver.packages[route],r.facts[route].receipt);
 		if(interpreters.has(configuration))assert.equal(interpreters.get(configuration),local.interpreter.executableSha256);

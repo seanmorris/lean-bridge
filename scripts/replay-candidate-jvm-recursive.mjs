@@ -1,5 +1,6 @@
 /** @file Reconstruct the immutable authors and verify the actual installed JAR, POM and runtime-only consumer reports. */
 import assert from "node:assert/strict";
+import {withoutEvidenceFields} from "./lib/evidence-comparison.mjs";
 import {execFileSync} from "node:child_process";
 import {mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -72,22 +73,29 @@ finally
 {await rm(scratch,{recursive: true});}
 assert.notEqual(author.ordinary.tree,author.reviewed.tree);
 const control=installing?await recursiveJvmControl():null;
-if(control){assert.deepEqual(inputs,control.inputs);assert.equal(hash(review),control.reviewSha);assert.deepEqual(routes.map(r=>author[r].tree),control.routes.map(r=>r.tree));}
+if(control)
+{assert.deepEqual(inputs,control.inputs);assert.equal(hash(review),control.reviewSha);assert.deepEqual(routes.map(r=>author[r].tree),control.routes.map(r=>r.tree));}
 if(dest==="--preflight")
 {console.log(JSON.stringify(Object.fromEntries(routes.map(k=>[k,author[k].tree]))));process.exit(0);}
 const api=p=>JSON.parse(corpusApi(p)),run=api("runs/"+runId),job=singleAttemptJob(api,run),list=api("runs/"+runId+"/artifacts?per_page=100");
 const log=corpusApi("jobs/"+jobId+"/logs"),events=log.toString().split(/\r?\n/u).filter(s=>/^\d{4}-\d\d-\d\dT[\d:.]+Z /u.test(s)).map(s=>s.slice(s.indexOf("Z ")+2));
 const verified=[],roots=new Set(),wire=installing?git("show",candidate+":tests/fixtures/type-corpus/consumers/Wire.java").toString("utf8"):null;
-async function replay(install){
-for(const route of routes)
+/**
+ * Replay both recursive JVM author routes and their installed applications.
+ *
+ * @param install - Install the package and invoke the downstream checks.
+ */
+async function replay(install)
 {
-	const suite="jvm-recursive-"+route,tag=repair?"repaired-jvm-recursive":"jvm-recursive",execution="Rebuild twice and exercise the installed "+route+" JAR",uploadStep="Retain "+route+" original Maven package and caller observations";
-	const lane={verifier,run: runId,job: jobId,host: "jvm",artifactProduct:candidate,tag,only: suite,requireSuccess: true,workflow: "candidate-jvm-recursive.yml",title: "Installed recursive callbacks in Java and Kotlin",setup: ["Check out the verifier","Check out the immutable candidate","Install the pinned tools and verify both original fixtures",...repair?["Verify the offline third-party Maven repository"]:[],execution],execution: "Require both installed routes",uploadStep,maxMiB: 160};
-	const choices=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+candidate+"-"+verifier);assert.equal(choices.length,1);
-	const a=api("artifacts/"+choices[0].id);assert.equal(a.id,choices[0].id);checkInstalledSuiteOrigin(lane,suite,run,job,a);checkUploadEvent(events,a);
-	assert.ok(job.steps.find(s=>s.name===execution).number<job.steps.find(s=>s.name===uploadStep).number);
-	assert.deepEqual(events.filter(s=>s.startsWith(route+"/")),[...["first","second"].map(p=>route+"/"+p+": building original Maven package"),...profiles.map(p=>route+"/"+p+": offline install, compile, remove handoff, run and relocate")]);
-	const checked=await withBoundedCandidateArchive(a,null,lane.maxMiB,async dir=>{
+	for(const route of routes)
+	{
+		const suite="jvm-recursive-"+route,tag=repair?"repaired-jvm-recursive":"jvm-recursive",execution="Rebuild twice and exercise the installed "+route+" JAR",uploadStep="Retain "+route+" original Maven package and caller observations";
+		const lane={verifier,run: runId,job: jobId,host: "jvm",artifactProduct: candidate,tag,only: suite,requireSuccess: true,workflow: "candidate-jvm-recursive.yml",title: "Installed recursive callbacks in Java and Kotlin",setup: ["Check out the verifier","Check out the immutable candidate","Install the pinned tools and verify both original fixtures",...repair?["Verify the offline third-party Maven repository"]:[],execution],execution: "Require both installed routes",uploadStep,maxMiB: 160};
+		const choices=list.artifacts.filter(a=>a.name==="candidate-"+suite+"-"+candidate+"-"+verifier);assert.equal(choices.length,1);
+		const a=api("artifacts/"+choices[0].id);assert.equal(a.id,choices[0].id);checkInstalledSuiteOrigin(lane,suite,run,job,a);checkUploadEvent(events,a);
+		assert.ok(job.steps.find(s=>s.name===execution).number<job.steps.find(s=>s.name===uploadStep).number);
+		assert.deepEqual(events.filter(s=>s.startsWith(route+"/")),[...["first","second"].map(p=>route+"/"+p+": building original Maven package"),...profiles.map(p=>route+"/"+p+": offline install, compile, remove handoff, run and relocate")]);
+		const checked=await withBoundedCandidateArchive(a,null,lane.maxMiB,async dir=>{
 		const read=p=>readFile(join(dir,p)),c=json(await read("comparison.json"));
 		assert.deepEqual([c.schemaVersion,c.candidate,c.verifier,c.route,c.inputs],[1,candidate,verifier,route,inputs]);
 		const dirSet=join(dir,"handoff"),{receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(dirSet,"package-set-receipt.json")});
@@ -109,38 +117,41 @@ for(const route of routes)
 		if(route==="reviewed") assert.deepEqual(json(await read("structured.binding-ir.json")),review);
 		const facts={sourceTreeSha256: tree,receiptSha256: result.receiptSha256,modelSha256: sha256(raw),bindingIrSha256: model.bindingIrSha256,packages: receipt.packages};
 		assert.deepEqual(c.builds,[facts,facts]);const callers={},aliases={},installs={};
-		const row={route,tree,archive:jar.sha256,pom:pom.sha256,receipt:facts.receiptSha256,runtime:pkg.runtimeIdentity,manifest:manifestSha,model:facts.modelSha256,binding:facts.bindingIrSha256,comparison:hash(c),observations:c.observations,callers};
-		if(repair){
+		const row={route,tree,archive: jar.sha256,pom: pom.sha256,receipt: facts.receiptSha256,runtime: pkg.runtimeIdentity,manifest: manifestSha,model: facts.modelSha256,binding: facts.bindingIrSha256,comparison: hash(c),observations: c.observations,callers};
+		if(repair)
+{
 			checkRecursiveJvmBuilds(c.captures,row,control,author[route].config,roots);
 			assert.equal(events.filter(s=>s==="Verified recursive Maven author captures: "+hash(c.captures)).length,1);
-		}
+}
 		assert.deepEqual(Object.keys(c.observations).sort(),profiles);
 		for(const p of profiles)
 		{
 			const r=json(await read(p+".json"));assert.equal(hash(r),c.observations[p]);
 			callers[p]=checkRecursiveJvmCaller(r,p,original[p],{jar,pom,manifest: m,manifestSha,ir,review});
 			if(selection||install)aliases[p]=jvmNestedAliasWitness({profile: p,program: original[p].program,result: r,ir,review,files,caller: callers[p]});
-			if(install){
+			if(install)
+{
 				checkJvmHostedResolution("structured-callables",r.jvm,pkg,jar,pom);
 				installs[p]=await installRecursiveJvmCaller(install,dirSet,r,p,original[p],wire);
-			}
+}
 		}
 		const paths=["comparison.json","model.json","lean-bridge.exports.json",...profiles.map(p=>p+".json"),...route==="reviewed"?["structured.binding-ir.json"]:[],...["package-set-receipt.json","package-set-receipt.json.sha256",...expected].map(p=>"handoff/"+p)];
 		assert.deepEqual(await nativeArtifactPaths(dir),paths.sort());
-		return {...row,...selection||install?{aliases}:{},...install?{installs}:{},...repair?{captures:c.captures}:{}};
-	});
-	verified.push({...checked,upload: a.id,bytes: a.size_in_bytes,digest: a.digest});
-}
+		return {...row,...selection||install?{aliases}:{},...install?{installs}:{},...repair?{captures: c.captures}:{}};
+		});
+		verified.push({...checked,upload: a.id,bytes: a.size_in_bytes,digest: a.digest});
+	}
 }
 if(installing)await withRepairedMavenInstaller(replay);else await replay();
 for(const key of ["tree","archive","receipt","model","binding","upload","comparison"]) assert.notEqual(verified[0][key],verified[1][key],key);
 assert.equal(verified[0].runtime,verified[1].runtime);clean();
 if(repair)assert.equal(roots.size,8);
-if(installing&&!repair){
+if(installing&&!repair)
+{
 	const aliasRaw=await readFile(new URL("../docs/evidence/candidate-226b7fe8/jvm-nested-alias.json",import.meta.url));
 	assert.equal(sha256(aliasRaw),"650a9553aea2d51f15932d80b9fcad2437f643d997d03d1ddc711e6bad3d7b16");
-	assert.deepEqual(verified.map(({aliases,installs,...row})=>row),control.routes);
-	assert.deepEqual(verified.map(({installs,...row})=>row),JSON.parse(aliasRaw).routes);
+	assert.deepEqual(verified.map(row=>withoutEvidenceFields(row,"aliases","installs")),control.routes);
+	assert.deepEqual(verified.map(row=>withoutEvidenceFields(row,"installs")),JSON.parse(aliasRaw).routes);
 	assert.equal(sha256(log),control.log);
 }
 const scope=installing?(repair?"repaired-installed-recursive-jvm":"historical-recursive-jvm-installer-control"):selection?"installed-jvm-nested-alias":"installed-jvm-recursive";

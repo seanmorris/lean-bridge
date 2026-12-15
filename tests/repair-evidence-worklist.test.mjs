@@ -3,7 +3,20 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import test from "node:test";
 import "./helpers/installed-release-source-history-tests.mjs";
+import {withoutEvidenceFields} from "../scripts/lib/evidence-comparison.mjs";
 import {repairEvidenceWorklist,requireInstalledMatrix} from "../scripts/lib/repair-evidence-worklist.mjs";
+
+test("independent builds omit only the named local fields without mutating the evidence",()=>{
+	const stable=record=>withoutEvidenceFields(record,"binaries","deployed");
+	const sample=Object.freeze({binaries: "first",deployed: "/local",calls: {binaries: "linked",count: 2}});
+	const moved={...sample,binaries: "second",deployed: "/moved"};
+	assert.deepEqual(stable(sample),stable(moved));
+	assert.deepEqual(stable(sample),{calls: sample.calls});
+	assert.notDeepEqual(stable(sample),stable({...moved,extra: true}));
+	assert.notDeepEqual(stable(sample),stable({...moved,calls: {...sample.calls,binaries: "changed"}}));
+	assert.notDeepEqual(stable(sample),stable({...moved,calls: {...sample.calls,count: 1}}));
+	for(const invalid of [null,undefined,[],false]) assert.throws(()=>stable(invalid));
+});
 
 const old="rust/task/ordinary-source/result",both="rust/task/reviewed-ir/result",missing="php/record/reviewed-ir/field",fresh="php/record/ordinary-source/field";
 const prior={[old]: ["b.json","a.json"],[both]: ["b.json"]},gaps=[{id: fresh,previousSources: []},{id: missing,previousSources: ["a.json"]}];
