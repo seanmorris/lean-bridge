@@ -28,6 +28,7 @@ import {installedStockZendFin} from "./lib/stock-zend-direct-fin-keys.mjs";
 import {installedStockCallbackCases} from "./lib/stock-zend-callback-keys.mjs";
 import {installedStockScalarSubtypeCases} from "./lib/stock-zend-subtype-keys.mjs";
 import {installedStockZendEnvelopeCases} from "./lib/stock-zend-envelope-keys.mjs";
+import {installedStockGaugeFieldCases} from "./lib/stock-zend-gauge-keys.mjs";
 import {installedPhpProofCases} from "./lib/php-proof-keys.mjs";
 import {installedPerlProofCases} from "./lib/perl-proof-keys.mjs";
 import {installedPerlCheckedCases} from "./lib/perl-checked-keys.mjs";
@@ -347,6 +348,7 @@ current.push(...installedStockZendFin(await bytes("../candidate-226b7fe8/zend-di
 current.push(...await installedStockCallbackCases(bytes,new Set(current)));
 current.push(...installedStockScalarSubtypeCases(await bytes("zend-subtype-installs.json"),new Set(current)));
 current.push(...installedStockZendEnvelopeCases(await bytes("zend-envelope-installs.json"),new Set(current)));
+current.push(...await installedStockGaugeFieldCases(await bytes("zend-gauge-installs.json"),new Set(current)));
 current.push(...installedPhpProofCases(await bytes("php-proof-control.json"),await bytes("php-proof-installs.json"),new Set(current)));
 current.push(...installedPerlProofCases(await bytes("perl-proof-control.json"),await bytes("perl-proof-installs.json"),new Set(current)));
 current.push(...installedPerlCheckedCases(await bytes("perl-checked-control.json"),await bytes("perl-checked-installs.json"),new Set(current)));
