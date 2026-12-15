@@ -6,6 +6,7 @@ import {checkZendSignatureExecutions} from "./candidate-zend-signatures.mjs";
 import {checkZendFinExecutions} from "./candidate-zend-direct-fin.mjs";
 import {checkPhpProofExecutions} from "./repaired-php-proof-inputs.mjs";
 import {checkZendCallbackRows} from "./candidate-zend-callback-clients.mjs";
+import {checkZendSubtypeExecutions} from "./candidate-zend-subtype.mjs";
 /**
  * Check every observed loading context against its independent behavioral contract.
  *
@@ -13,7 +14,7 @@ import {checkZendCallbackRows} from "./candidate-zend-callback-clients.mjs";
  * @param which - Original or boundary program.
  * @param executions - Actual public program observations keyed by execution context.
  */
-export const checkStockZendExecutions=(id,which,executions)=>id.startsWith("callback-")?checkZendCallbackRows(id.slice(9),which,executions):id==="proof"?checkPhpProofExecutions(which,executions):id==="direct-fin"?checkZendFinExecutions(which,executions):checkZendSignatureExecutions(id,which,executions);
+export const checkStockZendExecutions=(id,which,executions)=>id.startsWith("callback-")?checkZendCallbackRows(id.slice(9),which,executions):id==="direct-subtype"?checkZendSubtypeExecutions(which,executions):id==="proof"?checkPhpProofExecutions(which,executions):id==="direct-fin"?checkZendFinExecutions(which,executions):checkZendSignatureExecutions(id,which,executions);
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 /**
  * Preserve the existing historical-trial interface without altering its evidence semantics.
