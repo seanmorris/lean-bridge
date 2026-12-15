@@ -26,6 +26,27 @@ For Workshop, follow `workshopClient` through the returned `launch` function. Th
 
 The dynamic list includes evidence URLs and data reads as well as module imports. Inspect the actual host branch: the CPAN dispatcher selects the corpus or Tariff interpreter worker, while the PHP-Wasm iterator uses the shared Chromium session and separately checks Node stderr. The Perl recursive, ownership and portable Fin coordinators inherit progress output and read receipt files. The inner consumer, not those progress messages, supplies the application observation.
 
+### Computed WIT and PHP-Wasm commands
+
+The previous scan missed the WIT object probes because the checker builds
+their names from the suite. It also missed PHP-Wasm commands passed through a
+local launcher and two inline `promisify(execFile)` calls. Following the finite
+alternatives adds eight modules and 24 launches without losing any of the
+previous 574. These are process sites, not additional installed cases.
+
+| Added sites | What the installer checks |
+| --- | --- |
+| 4 WIT application and failure-probe calls | Exchange and Meters require empty stderr for successful guests. Workshop checks the original guest's output and empty stderr, then requires exit 1, no signal, empty stdout and the expected diagnostic for each deliberate rejection or provider trap. |
+| 18 Git, tar, readelf and Wasm tool calls | Source and archive inspection, extraction, parsing, validation, component construction and interface checks. These commands do not supply application results. |
+| 2 inline npm and Cargo calls | Offline author CLI installation and locked dependency fetching. |
+
+The newly reached dynamic references select WIT templates, binding data and
+the closed tar reader, or load the PHP compound, structured callable, alias
+and variant fixtures and the Zend adapter generator from the product checkout.
+The PHP-Wasm launcher selects separate packet, field and corpus replays; its
+installed execution goes through `check-successor-php-wasm-install.mjs`.
+The verifier never executes branch selectors during discovery.
+
 ## Hardening and replay checklist
 
 | Boundary | Hardening | Required verification |

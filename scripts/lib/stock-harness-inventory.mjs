@@ -5,6 +5,23 @@ import {dirname,join,relative,resolve,sep} from "node:path";
 import ts from "typescript";
 import {sha256} from "../../src/capsule/node.mjs";
 const childApis=new Set(["exec","execSync","execFile","execFileSync","spawn","spawnSync","fork"]);
+
+// Follow only finite literal alternatives, without evaluating application
+// code. An unknown operand must not turn a partial path into a real script.
+const scriptValues=(node,bindings)=>{
+	if(ts.isStringLiteralLike(node))return [node.text];
+	if(ts.isIdentifier(node))return [...bindings.get(node.text)??[]];
+	if(ts.isParenthesizedExpression(node))return scriptValues(node.expression,bindings);
+	if(ts.isConditionalExpression(node))
+		return [...scriptValues(node.whenTrue,bindings),...scriptValues(node.whenFalse,bindings)];
+	if(ts.isBinaryExpression(node)&&node.operatorToken.kind===ts.SyntaxKind.PlusToken)
+	{
+		const left=scriptValues(node.left,bindings),right=scriptValues(node.right,bindings);
+		assert.ok(left.length*right.length<=256,"Review large computed script dispatch explicitly");
+		return left.flatMap(prefix=>Array.from(right,suffix=>prefix+suffix));
+	}
+	return [];
+};
 /**
  * List real subprocess APIs, including aliases and promisified launchers; this is discovery, not proof that diagnostics are checked.
  *
@@ -37,22 +54,51 @@ export function inspectStockHarnessSource(path,source)
 		}
 	});
 	const apiOf=node=>!node?undefined:ts.isIdentifier(node)?apis.get(node.text):ts.isPropertyAccessExpression(node)&&ts.isIdentifier(node.expression)&&namespaces.has(node.expression.text)&&childApis.has(node.name.text)?node.name.text:undefined;
+	const promised=node=>ts.isCallExpression(node)&&ts.isIdentifier(node.expression)&&promisifiers.has(node.expression.text)
+		?apiOf(node.arguments[0]):undefined;
 	walk(file,node=>{
-		if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.initializer&&ts.isCallExpression(node.initializer)&&ts.isIdentifier(node.initializer.expression)&&promisifiers.has(node.initializer.expression.text))
-		{const api=apiOf(node.initializer.arguments[0]);if(api)asyncLaunchers.set(node.name.text,api);}
+		if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.initializer)
+		{
+			const api=promised(node.initializer);
+			if(api)asyncLaunchers.set(node.name.text,api);
+		}
 	});
 	// Node entrypoints may be passed as argv, without an import. Keep all literal
 	// bindings for a name so shadowing cannot hide a possible command target.
-	const literals=new Map();
-	walk(file,node=>{
-		if(!ts.isVariableDeclaration(node)||!ts.isIdentifier(node.name)||!node.initializer||!ts.isStringLiteralLike(node.initializer))return;
-		const name=node.name.text;
+	const literals=new Map(),siblingDirs=new Set(),dispatchers=new Map();
+	const bind=(name,values)=>{
+		if(!values.length)return;
 		if(!literals.has(name))literals.set(name,new Set());
-		literals.get(name).add(node.initializer.text);
+		for(const value of values)literals.get(name).add(value);
+	};
+	walk(file,node=>{
+		if(!ts.isVariableDeclaration(node)||!ts.isIdentifier(node.name))return;
+		const name=node.name.text;
+		const parent=node.parent.parent;
+		if(ts.isForOfStatement(parent)&&ts.isArrayLiteralExpression(parent.expression))
+			bind(name,parent.expression.elements.filter(ts.isStringLiteralLike).map(value=>value.text));
+		if(!node.initializer)return;
+		const init=node.initializer;
+		if(ts.isStringLiteralLike(init))bind(name,[init.text]);
+		else if(ts.isBinaryExpression(init)&&ts.isStringLiteralLike(init.right)&&init.right.text.endsWith(".mjs"))
+			bind(name,scriptValues(init,literals));
+		else if(ts.isCallExpression(init)&&/^fileURLToPath\(new URL\(["']\.\/["'],\s*import\.meta\.url\)\)$/u.test(text(init)))
+			siblingDirs.add(name);
+		else if(ts.isArrowFunction(init)&&init.parameters.length&&ts.isIdentifier(init.parameters[0].name))
+		{
+			if(!ts.isCallExpression(init.body)||!apiOf(init.body.expression)||init.body.arguments[0]?.getText(file)!=="process.execPath")return;
+			const args=init.body.arguments[1];
+			const entry=args&&ts.isArrayLiteralExpression(args)&&args.elements[0];
+			if(!entry||!ts.isCallExpression(entry)||entry.expression.getText(file)!=="join"||entry.arguments.length!==2)return;
+			if(!siblingDirs.has(entry.arguments[0].getText(file)))return;
+			dispatchers.set(name,{parameter: init.parameters[0].name.text,target: entry.arguments[1]});
+		}
 	});
 	const commandTarget=node=>{
-		if(ts.isStringLiteralLike(node))reference(node.text);
-		if(ts.isIdentifier(node))for(const value of literals.get(node.text)??[])reference(value);
+		for(const value of scriptValues(node,literals))reference(value);
+		if(ts.isCallExpression(node)&&node.expression.getText(file)==="join"&&node.arguments.length===2
+			&&text(node.arguments[0])==="dirname(fileURLToPath(import.meta.url))")
+			for(const value of scriptValues(node.arguments[1],literals))reference("./"+value);
 	};
 	const launches=[];walk(file,node=>{
 		if(ts.isCallExpression(node)&&node.arguments.length)
@@ -60,8 +106,21 @@ export function inspectStockHarnessSource(path,source)
 			const [command,args]=node.arguments;
 			if(command.getText(file)==="process.execPath"&&args)walk(args,commandTarget);
 			else if(ts.isIdentifier(node.expression)&&node.expression.text==="run")commandTarget(command);
+			const dispatcher=ts.isIdentifier(node.expression)&&dispatchers.get(node.expression.text);
+			if(dispatcher)
+			{
+				const bindings=new Map(literals);
+				bindings.set(dispatcher.parameter,scriptValues(command,literals));
+				for(const value of scriptValues(dispatcher.target,bindings))reference("./"+value);
+			}
 		}
-		if(!ts.isCallExpression(node))return;const api=apiOf(node.expression)??(ts.isIdentifier(node.expression)?asyncLaunchers.get(node.expression.text):undefined);if(!api)return;let owner=node.parent;while(owner&&!ts.isFunctionDeclaration(owner)&&!ts.isArrowFunction(owner)&&!ts.isFunctionExpression(owner))owner=owner.parent;const name=owner?.name?.text??(owner?.parent&&ts.isVariableDeclaration(owner.parent)?owner.parent.name.getText(file):null),expression=node.getText(file);launches.push({line: line(node),api,launcher: node.expression.getText(file),owner: name,sha256: sha256(expression),call: text(node).slice(0,600)});
+		if(!ts.isCallExpression(node))return;
+		const api=apiOf(node.expression)??promised(node.expression)??(ts.isIdentifier(node.expression)?asyncLaunchers.get(node.expression.text):undefined);
+		if(!api)return;
+		let owner=node.parent;
+		while(owner&&!ts.isFunctionDeclaration(owner)&&!ts.isArrowFunction(owner)&&!ts.isFunctionExpression(owner))owner=owner.parent;
+		const name=owner?.name?.text??(owner?.parent&&ts.isVariableDeclaration(owner.parent)?owner.parent.name.getText(file):null),expression=node.getText(file);
+		launches.push({line: line(node),api,launcher: node.expression.getText(file),owner: name,sha256: sha256(expression),call: text(node).slice(0,600)});
 	});return {sha256: sha256(source),references: [...references].sort(),dynamic,launches};
 }
 /**

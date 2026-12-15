@@ -109,6 +109,47 @@ test("discovery follows Node command arguments and sibling verifier scripts with
 	assert.equal(result.launches.length,2);
 });
 
+test("discovery follows computed Node dispatch without running selectors or assigning sibling data files",()=>{
+	const source=[
+		'import {execFile as execute,execFileSync as invoke} from "node:child_process";'
+		, 'import {promisify as wrap} from "node:util";'
+		, 'for(const suite of ["first","second"]){'
+		, '  const target="scripts/probe-"+suite+".mjs";'
+		, '  invoke(process.execPath,[join(repo,target)]);'
+		, '}'
+		, 'const scripts=fileURLToPath(new URL("./",import.meta.url));'
+		, 'const launch=(name,...opts)=>invoke(process.execPath,[join(scripts,name+".mjs"),...opts]);'
+		, 'launch("read-"+(choose()?"a":other?"b":"c"),"ignored.mjs");'
+		, 'invoke(process.execPath,[join(dirname(fileURLToPath(import.meta.url)),"sibling.mjs")]);'
+		, 'await wrap(execute)("cargo",["fetch"]);'
+		, 'invoke("git",["show","scripts/not-a-command.mjs"]);'
+	].join("\n");
+	const discovered=inspectStockHarnessSource("scripts/stock-example.mjs",source);
+	assert.deepEqual(discovered.references,[
+		"./read-a.mjs","./read-b.mjs","./read-c.mjs","./sibling.mjs"
+		, "scripts/probe-first.mjs","scripts/probe-second.mjs"
+	]);
+	assert.deepEqual(discovered.launches.map(site=>site.api),["execFileSync","execFileSync","execFileSync","execFile","execFileSync"]);
+});
+
+test("WIT object and PHP-Wasm replay dispatch covers each real guest and verifier",async()=>{
+	const inspect=async path=>inspectStockHarnessSource(path,await readFile(path,"utf8"));
+	const wit=await inspect("scripts/check-successor-wit-object-upload.mjs");
+	for(const name of ["exchange","meters"])
+	{
+		const path="scripts/run-candidate-wit-"+name+".mjs";
+		assert.ok(wit.references.includes(path),path);
+		const guest=await inspect(path);
+		assert.ok(guest.launches.some(site=>site.api==="execFile"&&site.call.includes("LEAN_NUM_THREADS")),path);
+	}
+	const php=await inspect("scripts/replay-repaired-php-wasm-pair.mjs");
+	for(const name of [
+		"check-repaired-php-wasm-inputs","check-successor-php-wasm-install"
+		, "assemble-successor-php-wasm-corpus","replay-candidate-zend-packets"
+		, "replay-candidate-php-wasm-fields","replay-candidate-php-wasm-corpus"
+	])assert.ok(php.references.includes("./"+name+".mjs"),name);
+});
+
 test("the closed discovery starts from every stock entrypoint and includes explicitly supplied nonstandard roots",async()=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-stock-discovery-test-"));try
 	{
