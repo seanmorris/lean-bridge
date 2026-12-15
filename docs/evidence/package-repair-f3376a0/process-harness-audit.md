@@ -167,6 +167,14 @@ The [direct Subtype audit](managed-subtype-process-audit.json) rechecks six posi
 
 Stage each release with `scripts/stage-direct-subtype-releases.mjs` as in the [package audit](README.md). Run `node scripts/reinstall-direct-subtype.mjs "$stage" "$profile" "$scratch/direct-subtype-$age-$profile.json"` with each age (`control`, `repaired`) and profile (`dotnet`, `php-native`, `ruby`). Run `node scripts/collect-stock-managed-process-audit.mjs subtype "$scratch" "$scratch/subtype-audit.json"` once all six reports exist.
 
+## Unit callback arguments
+
+The .NET and JVM launchers check the attached Docker process for diagnostics, timeouts and abnormal exits, then check the guest exit code separately. The application runs before and after relocation. The checks include the five callback arguments, exception identity and a successful call after the exception.
+
+Both the [earlier NuGet control](../successor-c601940/nuget-unit-restore.json) and the [repaired NuGet report](nuget-unit-restore.json) matched byte for byte. For these two C# positions we reproduced the original caller from a temporary project under a parent Git checkout at `3acd57b990b9f883ead5c26d23a64c7ec89796e7`. A control run outside Git changed only the downstream `UnitCaller.dll` digest on both routes. Repeating under that parent revision restored the exact hash without changing the released package or the verifier.
+
+For exact reproduction, set `TMPDIR` to a fresh scratch directory inside a separate checkout at that parent revision. Run the [earlier](../successor-c601940/README.md) and [repaired](README.md#unit-callback-arguments-in-c-java-and-kotlin) NuGet commands from the verifier checkout, using the original ZIP for each release. Never substitute a new caller digest in either receipt.
+
 ## Managed proof erasure
 
 The [guarded proof audit](managed-proof-process-audit.json) rechecks 12 existing positions across C#, Java and Kotlin. The four replays include the public application and the compiler's rejection of the extra proof argument for each author. Both JVM reports matched byte-for-byte. For .NET, each new downstream deployment digest is recorded separately. The verifier reconstructs the full report using that digest and requires every other field, including the selected assembly, native runtime, caller, diagnostics and relocated output, to match the pinned application. The proof reports retain combined deployment hashes rather than the file indexes used by the separate HostNull path experiment.

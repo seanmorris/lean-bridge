@@ -120,6 +120,8 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		, "scripts/lib/candidate-python-worker-client.mjs": ['runCleanStockApplication(py,["-I","-B",...args]','run(["public.py",','run(["-c","import sys,runpy;','execFileSync(py,["-I","-B","-m","pip"']
 		, "scripts/lib/successor-managed-null-maven.mjs": ['runCleanStockApplication(tools.java,[...args,name]','stdout=invoke(main)','probeRun=invoke("Bounds")']
 		, "scripts/lib/isolated-nuget-deployment.mjs": ['const output=runCleanStockApplication("docker",']
+		, "scripts/replay-candidate-dotnet-unit.mjs": ['runCleanStockApplication("docker",["start","-a",container],{timeout: 120000','assert.equal(docker(["inspect","--format","{{.State.ExitCode}}",container]),"0")']
+		, "scripts/replay-candidate-jvm-unit.mjs": ['runCleanStockApplication("docker",["start","-a",container],{timeout: 180000','assert.equal(docker(["inspect","--format","{{.State.ExitCode}}",container]),"0")']
 		, "scripts/lib/repaired-jvm-recursive-installs.mjs": ['return runCleanStockApplication("docker",']
 		, "scripts/lib/repaired-composer-install.mjs": ['raw=runCleanStockApplication("docker",','else raw=runCleanStockApplication("/usr/bin/php",']
 	})) {

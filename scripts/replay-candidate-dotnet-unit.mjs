@@ -9,6 +9,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {hashBindingIr} from "../src/binding-ir/canonical.mjs";
 import {verifyPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {archiveDigest} from "./lib/candidate-oracle-handoff.mjs";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {unitCallbackContract,unitRoutes,unitImage} from "./lib/candidate-jvm-unit.mjs";
 import {checkDotnetUnitLog} from "./lib/candidate-dotnet-unit.mjs";
@@ -85,7 +86,8 @@ try
 		const assets=JSON.parse(await readFile(join(project,"obj/project.assets.json")));assert.deepEqual(Object.keys(assets.libraries),["Lean.Callables/1.0.0"]);assert.deepEqual(assets.project.restore.sources,{[feed]: {}});
 		assert.equal(await archiveDigest(join(cache,"lean.callables/1.0.0/lean.callables.1.0.0.nupkg")),item.sha256);
 		let resolution;
-		if(repair){
+		if(repair)
+		{
 			assert.deepEqual(Object.keys(assets.project.frameworks["net8.0"].dependencies),["Lean.Callables"]);
 			const direct=Object.keys(assets.libraries),nugetSha512=assets.libraries[direct[0]].sha512;
 			assert.equal(nugetSha512,(await readFile(join(cache,"lean.callables/1.0.0/lean.callables.1.0.0.nupkg.sha512"),"utf8")).trim());
@@ -101,8 +103,11 @@ try
 		let container;
 		try
 		{
-			container=docker(["create","--pull=never","--network=none","--cpus=1","--memory=512m","--pids-limit=96","--cap-drop=ALL","--security-opt=no-new-privileges","--user","65534:65534",unitImage,"/bin/sh","/input/run.sh"]);assert.match(container,/^[a-f0-9]{64}$/u);
-			docker(["cp",input,container+":/input"]);const stdout=docker(["start","-a",container],120000);assert.equal(docker(["inspect","--format","{{.State.ExitCode}}",container]),"0");
+			const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
+			container=docker(["create","--pull=never","--network=none","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=512m","--pids-limit=96","--cap-drop=ALL","--security-opt=no-new-privileges","--user","65534:65534",unitImage,"/bin/sh","/input/run.sh"]);assert.match(container,/^[a-f0-9]{64}$/u);
+			docker(["cp",input,container+":/input"]);
+			const stdout=runCleanStockApplication("docker",["start","-a",container],{timeout: 120000,maxBuffer: 2<<20}).trimEnd();
+			assert.equal(docker(["inspect","--format","{{.State.ExitCode}}",container]),"0");
 			routes.push({route,archive: item.sha256,receipt: old.receipt,model: old.model,binding: old.bindingIr,runtime: old.runtime,inner: old.facts.inner,assembly,compiled,contract,files,...repair?{resolution}:{},stdout: sha256(stdout),observation: checkDotnetUnitLog(stdout,files)});
 		}
 		finally

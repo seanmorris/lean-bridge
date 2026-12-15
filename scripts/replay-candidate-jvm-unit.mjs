@@ -9,6 +9,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {hashBindingIr} from "../src/binding-ir/canonical.mjs";
 import {verifyPackageSetReceipt} from "../src/release/package-set-receipt.mjs";
 import {archiveDigest} from "./lib/candidate-oracle-handoff.mjs";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {checkJvmUnitLog,unitCallbackContract,unitRoutes,unitImage} from "./lib/candidate-jvm-unit.mjs";
 import {fetchUnitMavenSeed,installUnitMaven} from "./lib/successor-jvm-unit-install.mjs";
@@ -34,12 +35,14 @@ else
 }
 const a=successor?{id: base.hosted.upload,apiDigest: base.hosted.digest,sha256: base.hosted.digest.slice(7)}:base.hosted.artifact;
 assert.equal("sha256:"+await archiveDigest(zip),a.apiDigest);assert.equal(a.apiDigest,"sha256:"+a.sha256);
-if(repair){
+if(repair)
+{
 	const raw=execFileSync("unzip",["-p",zip,"callables/second/shared-archives.json"]),refs=JSON.parse(raw);
 	assert.equal(sha256(raw),base.sharedArchives.callables);assert.equal(raw.toString(),canonicalJson(refs));
 	assert.deepEqual(refs,Object.fromEntries(base.results.callables.flatMap(r=>r.artifacts.map(({path,...facts})=>[r.path+"/handoff/"+path,facts]))));
-	const entries=execFileSync("unzip",["-Z1",zip],{encoding:"utf8"}).trimEnd().split("\n");
-	for(const p of Object.keys(refs)){
+	const entries=execFileSync("unzip",["-Z1",zip],{encoding: "utf8"}).trimEnd().split("\n");
+	for(const p of Object.keys(refs))
+	{
 		assert.equal(entries.filter(e=>e==="callables/first/"+p).length,1);assert.ok(!entries.includes("callables/second/"+p));
 	}
 }
@@ -89,10 +92,17 @@ try
 			{
 				const target=join(handoff,item.path);
 				// The repaired archive's authenticated second-build manifest references the identical first-build bytes.
-				if(!repair||pass==="first"){
+				if(!repair||pass==="first")
+				{
 					const fd=await open(target,pass==="first"?"wx":"w");
-					try{execFileSync("unzip",["-p",zip,prefix+"handoff/"+item.path],{stdio:["ignore",fd.fd,"pipe"]});}
-					finally{await fd.close();}
+					try
+					{
+						execFileSync("unzip",["-p",zip,prefix+"handoff/"+item.path],{stdio: ["ignore",fd.fd,"pipe"]});
+					}
+					finally
+					{
+						await fd.close();
+					}
 				}
 				assert.equal(await archiveDigest(target),item.sha256);if(!successor&&pass==="first") await cp(target,join(repo,basename(target)));
 			}
@@ -108,8 +118,11 @@ try
 		run(java,[...jvmArgs,"-cp",join(kotlin,"lib/*"),"org.jetbrains.kotlin.cli.jvm.K2JVMCompiler","-kotlin-home",kotlin,"-jdk-home",jdk,"-no-stdlib","-no-reflect","-Werror","-jvm-target","22","-classpath",classpath??installed+":"+stdlib,"-d",classes,join(fixtures,"UnitCaller.kt")]);
 		routes.push({route,archive: jar.sha256,pom: pom.sha256,receipt: old.receipt,model: old.model,binding: old.bindingIr,runtime: old.runtime,contract,...resolved?{resolved}:{},classes: {java: sha256(await readFile(join(classes,"UnitCaller.class"))),kotlin: sha256(await readFile(join(classes,"UnitCallerKt.class")))}});
 	}
-	container=docker(["create","--pull=never","--network=none","--cpus=1","--memory=768m","--pids-limit=96","--cap-drop=ALL","--security-opt=no-new-privileges","--user","65534:65534",unitImage,"/bin/sh","/input/run.sh"]);assert.match(container,/^[a-f0-9]{64}$/u);
-	docker(["cp",input,container+":/input"]);const stdout=docker(["start","-a",container],180000);assert.equal(docker(["inspect","--format","{{.State.ExitCode}}",container]),"0");
+	const cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
+	container=docker(["create","--pull=never","--network=none","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=768m","--pids-limit=96","--cap-drop=ALL","--security-opt=no-new-privileges","--user","65534:65534",unitImage,"/bin/sh","/input/run.sh"]);assert.match(container,/^[a-f0-9]{64}$/u);
+	docker(["cp",input,container+":/input"]);
+	const stdout=runCleanStockApplication("docker",["start","-a",container],{timeout: 180000,maxBuffer: 2<<20}).trimEnd();
+	assert.equal(docker(["inspect","--format","{{.State.ExitCode}}",container]),"0");
 	const observation=checkJvmUnitLog(stdout,routes),tools={jdk: run(java,["--version"]).split("\n")[0],javac: run(javac,["--version"]).trim(),stdlib: await archiveDigest(stdlib),kotlinCompiler: await archiveDigest(join(kotlin,"lib/kotlin-compiler.jar"))};
 	if(successor)tools.mavenBoot=await archiveDigest(select.boot);
 	const b=canonicalJson({schemaVersion: 1,candidate: successor?base.product:corpusCandidate,scope: (repair?"repaired":successor?"successor":"installed")+"-jvm-unit-callback-parameter",parent: sha256(baseBytes),upload: a.id,zip: a.sha256,image,distribution: unitImage,tools,caller,routes,stdout: sha256(stdout),observation});
