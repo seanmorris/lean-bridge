@@ -161,9 +161,15 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 };
 
 // Resolve the exact runtime asset and diagnostic sites from the verified Vite deployment.
-const failureSource = async (root, deployment, runtime) => {
-	const assets = deployment.files.filter(file => file.path.endsWith(".wasm") && file.sha256 === runtime.sha256);
+const failureSource = async (root, deployment, installedAssets, componentIntegrity) => {
+	// Fin authenticates the component before importing the runtime. Select
+	// the expected failure from the verified installation, never the error.
+	const preflight = componentIntegrity !== undefined;
+	const target = installedAssets[preflight ? 0 : 1];
+	if(preflight) assert.equal(componentIntegrity, target.sha256);
+	const assets = deployment.files.filter(file => file.path.endsWith(".wasm") && file.sha256 === target.sha256);
 	assert.equal(assets.length, 1);
+	if(preflight) return { wasm: assets[0].path, preflight };
 	const wasm = assets[0].path, loaders = [];
 	for(const file of deployment.files.filter(f => f.path.endsWith(".js")))
 	{
@@ -207,7 +213,8 @@ const checkFailure = async (browser, url, validate, identity, source, worker) =>
 		state.diagnostics.finishInjectedFailure({
 			engine: identity.engine, worker, dom, lines: source.lines
 			, wasm: new URL(source.wasm, url).href
-			, loader: new URL(source.loader, url).href
+			, preflight: source.preflight
+			, loader: source.loader && new URL(source.loader, url).href
 		});
 		failing = false;
 		phase = "reload after removing the injected failure";
@@ -310,7 +317,7 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 			, cwd: root, env: environment, timeoutMs: 120_000 });
 		const deployment = JSON.parse(output.stdout);
 		assert.deepEqual(deployment.files.filter(file => file.path.endsWith(".wasm")).map(file => file.sha256).sort(), installedAssets.map(file => file.sha256).sort());
-		failureSources.set(variant, await failureSource(join(root, `dist-${variant}`), deployment, installedAssets[1]));
+		failureSources.set(variant, await failureSource(join(root, `dist-${variant}`), deployment, installedAssets, consumer?.componentIntegrity));
 		deployments.push(deployment);
 	}
 	// A consumer may inspect the installation once more, after bundling and before it is removed.
@@ -336,7 +343,7 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 					executions.push(execution);
 				}
 				catch(cause)
-				{ throw new Error(`${engine}/${profile}/${variant}: installed browser execution failed`, { cause }); }
+				{ throw new Error(`${engine}/${profile}/${variant}: installed browser execution failed: ${cause.message.slice(0, 1024)}`, { cause }); }
 				finally
 				{ await server.close(); }
 			}

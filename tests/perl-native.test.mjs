@@ -310,6 +310,8 @@ done_testing;
 		await writeFile(join(nativeRoot, "artifacts.json"), canonicalJson(artifacts));
 		await assert.rejects(() => stageCpanPackage({ componentRoot: nativeRoot
 			, runtimeRoot: join(releases[0].outputRoot, "native/runtime"), leanPrefix
+			, runtimePackageRoot: join(releases[0].outputRoot, "packages/runtime")
+			, glibcMinimumVersion: floor
 			, outputRoot: join(context.working, `forged-${mode}`) }), mode === "application"
 			? /native component differs from compiler metadata or runtime/ : /violates its configured export contract/);
 	}
@@ -441,7 +443,11 @@ test("native shared metadata preserves checked aliases, docs and proof relations
 		artifacts.files[path] = { bytes: bytes.length, sha256: sha256(bytes) };
 	}
 	await writeFile(join(outputRoot, "artifacts.json"), canonicalJson(artifacts));
-	await assert.rejects(() => stageCpanPackage({ ...context, componentRoot: outputRoot, outputRoot: join(context.working, "package") }), /native component differs from compiler metadata or runtime/);
+	const runtimePackageRoot = join(context.working, "runtime-package");
+	await stageCpanPackage({ runtimeRoot: context.runtimeRoot, leanPrefix, outputRoot: runtimePackageRoot, glibcMinimumVersion: floor });
+	await assert.rejects(() => stageCpanPackage({ ...context, componentRoot: outputRoot
+		, runtimePackageRoot, glibcMinimumVersion: floor
+		, outputRoot: join(context.working, "package") }), /native component differs from compiler metadata or runtime/);
 });
 
 test("native extraction rejects forged reports, interface drift and ABI disagreement without releasing output", { skip: !enabled, timeout: 300_000 }, async t => {

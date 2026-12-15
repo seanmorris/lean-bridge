@@ -49,9 +49,10 @@ test("installed release inputs recover each pinned version without replacing unr
 	assert.equal(surface.edits.length, 35);
 	for(const { path, currentSha256, previousSha256 } of updates)
 	{
-		const source = await readFile(path, "utf8");
+		const checkout = await readFile(path, "utf8");
+		const source = beforeInstalledReleaseSource(path, checkout, currentSha256);
 		assert.equal(sha256(source), currentSha256, path);
-		assert.equal(sha256(beforeInstalledReleaseSource(path, source, previousSha256)), previousSha256, path);
+		assert.equal(sha256(beforeInstalledReleaseSource(path, checkout, previousSha256)), previousSha256, path);
 		const forged = source + "\n";
 		assert.equal(beforeInstalledReleaseSource(path, forged, previousSha256), forged, path);
 	}

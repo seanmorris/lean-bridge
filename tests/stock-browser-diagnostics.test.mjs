@@ -100,6 +100,29 @@ test("only the precise registered injected WASM 404 is allowed, never unrelated 
 test("recovery clears the injected-failure exemption and messages remain observed through shutdown",()=>{
 	const context=new EventEmitter(),guard=observeInstalledBrowserDiagnostics(context),url="http://local/failure.wasm";guard.expectMissingWasm(url);context.emit("console",message("error",missing,url));guard.finishInjectedFailure();guard.assertClean();context.emit("console",message("error",missing,url));assert.throws(()=>guard.assertClean());
 });
+test("component preflight requires one authenticated asset failure and clean recovery",()=>{
+	const wasm="http://local/component.wasm",other="http://local/main.wasm";
+	const dom="side-module bytes are not the selected component";
+	const network=message("error",missing,wasm);
+	const replay=(events,requests=[wasm],change={})=>{
+		const context=new EventEmitter(),guard=observeInstalledBrowserDiagnostics(context);
+		for(const url of requests)guard.expectMissingWasm(url);
+		for(const event of events)context.emit("console",event);
+		guard.finishInjectedFailure({engine: "chromium",preflight: true,wasm,dom,...change});
+		guard.assertClean();
+		context.emit("console",network);
+		assert.throws(()=>guard.assertClean());
+	};
+	replay([]);
+	replay([network]);
+	for(const requests of [[],[other],[wasm,wasm]])assert.throws(()=>replay([],requests));
+	for(const change of [{dom: "unrelated"},{engine: "unknown"},{preflight: false}])
+		assert.throws(()=>replay([],undefined,change));
+	for(const events of [
+		[network,network],[message("error",missing,other)]
+		, [message("warning",missing,wasm)],[message("error","unexpected",wasm)]
+	])assert.throws(()=>replay(events));
+});
 test("missing runtime requires the exact loader sites, retries, abort and engine; recovery stays strict",()=>{
 	const wasm="http://local/main.wasm",loader="http://local/component.js";
 	const reason="both async and sync fetching of the wasm failed";

@@ -17,8 +17,18 @@ const invalidBody={
 	, firefox: "wasm validation error: at offset 4: failed to match magic number"
 	, webkit: "WebAssembly.Module doesn't parse at byte 0: module doesn't start with '\\0asm'"
 };
-const checkLoaderFailure=(events,requests,{engine,worker,wasm,loader,lines,dom})=>{
+const checkLoaderFailure=(events,requests,{engine,worker,wasm,loader,lines,dom,preflight})=>{
 	assert.ok(Object.hasOwn(streaming,engine));
+	if(preflight)
+	{
+		assert.deepEqual(requests,[wasm]);
+		assert.equal(dom,"side-module bytes are not the selected component");
+		// Some engines also report the injected 404 as a resource error.
+		assert.ok(events.length<=1);
+		for(const event of events)
+			assert.deepEqual([event.kind,event.url,event.text],["error",wasm,network404]);
+		return;
+	}
 	assert.deepEqual(requests,Array(worker?3:2).fill(wasm));
 	const reason=worker?"CompileError: "+invalidBody[engine]:"both async and sync fetching of the wasm failed";
 	const abort="Aborted("+reason+")";

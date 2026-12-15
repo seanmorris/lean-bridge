@@ -298,6 +298,116 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "3641bb6b7dc998cb8888c22aedcd0ac289add854",
+      "currentSha256": "9ffb6b34fab1f61256ca0eff252c87d76aae50838161762cac7e57bf05b529eb",
+      "edits": [
+        {
+          "start": 981363,
+          "current": "          \"sha256\": \"3ea86470511212e9d489657ec13a396d656f168fafbf4e690812abf8271c382c\"\n",
+          "previous": "          \"sha256\": \"ff7704dc70f6a304f41183b8c8b22878d590ed5a6820849c2f7eb11b3ba3ebd3\"\n"
+        },
+        {
+          "start": 1452781,
+          "current": "          \"sha256\": \"7addd7cae3132df68dd255041a08eff24c9f9bf1dd5541b379a05dd6c4bff654\"\n",
+          "previous": "          \"sha256\": \"8fb96dd9fe10f2fdbb952e5e4202ff0871bd57000bf3623559fbfd50dccd1585\"\n"
+        },
+        {
+          "start": 1460928,
+          "current": "          \"sha256\": \"3ea86470511212e9d489657ec13a396d656f168fafbf4e690812abf8271c382c\"\n",
+          "previous": "          \"sha256\": \"ff7704dc70f6a304f41183b8c8b22878d590ed5a6820849c2f7eb11b3ba3ebd3\"\n"
+        },
+        {
+          "start": 1910074,
+          "current": "          \"sha256\": \"7addd7cae3132df68dd255041a08eff24c9f9bf1dd5541b379a05dd6c4bff654\"\n",
+          "previous": "          \"sha256\": \"8fb96dd9fe10f2fdbb952e5e4202ff0871bd57000bf3623559fbfd50dccd1585\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "25b543daa0650130a6d83ec6f1ef8477669ee189056ef0960d5077633add0e8d"
+    },
+    {
+      "baseline": "3641bb6b7dc998cb8888c22aedcd0ac289add854",
+      "currentSha256": "fbfdf10fbe91fc587dcf7c4ed4c306e61167242048bddef546d437fce7a7097e",
+      "edits": [
+        {
+          "start": 27552,
+          "current": "\t\t\t, consumer: { packageSource, validateObservation, beforeInstallRemoval, componentIntegrity: selected.integrity }\n",
+          "previous": "\t\t\t, consumer: { packageSource, validateObservation, beforeInstallRemoval }\n"
+        }
+      ],
+      "path": "tests/helpers/reviewed-fin-wasm-entry-producer.mjs",
+      "previousSha256": "e76c344b164cd03b6d1ffbe40901cc07a26c3f1fe89baa314cadcdceb98984f9"
+    },
+    {
+      "baseline": "3641bb6b7dc998cb8888c22aedcd0ac289add854",
+      "currentSha256": "7addd7cae3132df68dd255041a08eff24c9f9bf1dd5541b379a05dd6c4bff654",
+      "edits": [
+        {
+          "start": 7396,
+          "current": "const failureSource = async (root, deployment, installedAssets, componentIntegrity) => {\n\t// Fin authenticates the component before importing the runtime. Select\n\t// the expected failure from the verified installation, never the error.\n\tconst preflight = componentIntegrity !== undefined;\n\tconst target = installedAssets[preflight ? 0 : 1];\n\tif(preflight) assert.equal(componentIntegrity, target.sha256);\n\tconst assets = deployment.files.filter(file => file.path.endsWith(\".wasm\") && file.sha256 === target.sha256);\n",
+          "previous": "const failureSource = async (root, deployment, runtime) => {\n\tconst assets = deployment.files.filter(file => file.path.endsWith(\".wasm\") && file.sha256 === runtime.sha256);\n"
+        },
+        {
+          "start": 7945,
+          "current": "\tif(preflight) return { wasm: assets[0].path, preflight };\n",
+          "previous": ""
+        },
+        {
+          "start": 9786,
+          "current": "\t\t\t, preflight: source.preflight\n\t\t\t, loader: source.loader && new URL(source.loader, url).href\n",
+          "previous": "\t\t\t, loader: new URL(source.loader, url).href\n"
+        },
+        {
+          "start": 16122,
+          "current": "\t\tfailureSources.set(variant, await failureSource(join(root, `dist-${variant}`), deployment, installedAssets, consumer?.componentIntegrity));\n",
+          "previous": "\t\tfailureSources.set(variant, await failureSource(join(root, `dist-${variant}`), deployment, installedAssets[1]));\n"
+        },
+        {
+          "start": 17655,
+          "current": "\t\t\t\t{ throw new Error(`${engine}/${profile}/${variant}: installed browser execution failed: ${cause.message.slice(0, 1024)}`, { cause }); }\n",
+          "previous": "\t\t\t\t{ throw new Error(`${engine}/${profile}/${variant}: installed browser execution failed`, { cause }); }\n"
+        }
+      ],
+      "path": "tests/helpers/type-corpus-browser.mjs",
+      "previousSha256": "8fb96dd9fe10f2fdbb952e5e4202ff0871bd57000bf3623559fbfd50dccd1585"
+    },
+    {
+      "baseline": "3641bb6b7dc998cb8888c22aedcd0ac289add854",
+      "currentSha256": "1dc69550346439eb50f1a035b28dff6a6efef632d318d66a55c0f20b1650f388",
+      "edits": [
+        {
+          "start": 1334,
+          "current": "const checkLoaderFailure=(events,requests,{engine,worker,wasm,loader,lines,dom,preflight})=>{\n",
+          "previous": "const checkLoaderFailure=(events,requests,{engine,worker,wasm,loader,lines,dom})=>{\n"
+        },
+        {
+          "start": 1473,
+          "current": "\tif(preflight)\n\t{\n\t\tassert.deepEqual(requests,[wasm]);\n\t\tassert.equal(dom,\"side-module bytes are not the selected component\");\n\t\t// Some engines also report the injected 404 as a resource error.\n\t\tassert.ok(events.length<=1);\n\t\tfor(const event of events)\n\t\t\tassert.deepEqual([event.kind,event.url,event.text],[\"error\",wasm,network404]);\n\t\treturn;\n\t}\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/installed-browser-diagnostics.mjs",
+      "previousSha256": "5cc32edbbfdd3252791d4fa99aa074ec021706bf461585b0633cd44d5840d416"
+    },
+    {
+      "baseline": "3641bb6b7dc998cb8888c22aedcd0ac289add854",
+      "currentSha256": "3ea86470511212e9d489657ec13a396d656f168fafbf4e690812abf8271c382c",
+      "edits": [
+        {
+          "start": 18249,
+          "current": "\t\t\t, runtimePackageRoot: join(releases[0].outputRoot, \"packages/runtime\")\n\t\t\t, glibcMinimumVersion: floor\n",
+          "previous": ""
+        },
+        {
+          "start": 26458,
+          "current": "\tconst runtimePackageRoot = join(context.working, \"runtime-package\");\n\tawait stageCpanPackage({ runtimeRoot: context.runtimeRoot, leanPrefix, outputRoot: runtimePackageRoot, glibcMinimumVersion: floor });\n\tawait assert.rejects(() => stageCpanPackage({ ...context, componentRoot: outputRoot\n\t\t, runtimePackageRoot, glibcMinimumVersion: floor\n\t\t, outputRoot: join(context.working, \"package\") }), /native component differs from compiler metadata or runtime/);\n",
+          "previous": "\tawait assert.rejects(() => stageCpanPackage({ ...context, componentRoot: outputRoot, outputRoot: join(context.working, \"package\") }), /native component differs from compiler metadata or runtime/);\n"
+        }
+      ],
+      "path": "tests/perl-native.test.mjs",
+      "previousSha256": "ff7704dc70f6a304f41183b8c8b22878d590ed5a6820849c2f7eb11b3ba3ebd3"
+    },
+    {
       "previousCommit": "214b77b9dddbe93b8ccd764dfe6a75226a800a83",
       "currentSha256": "25b543daa0650130a6d83ec6f1ef8477669ee189056ef0960d5077633add0e8d",
       "edits": [

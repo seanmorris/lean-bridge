@@ -419,7 +419,7 @@ export const checkReviewedFinWasmEntry = async (t, selection, reviewed, mode, { 
 			, root
 			, framework
 			, environment: { ...clean, PATH: join(root, "bin") }
-			, consumer: { packageSource, validateObservation, beforeInstallRemoval }
+			, consumer: { packageSource, validateObservation, beforeInstallRemoval, componentIntegrity: selected.integrity }
 		});
 		assert.ok(bundledManifest, `${profile} inspected the installation before its removal`);
 		const executions = result.browser.executions.map(({ engine, variant, lifecycle, failedAssetRecovery, pendingUnmount, assets, observation }) => ({ engine, variant, lifecycle, failedAssetRecovery, pendingUnmount, assets, transcriptSha256: retain(canonicalJson(observation)) }));
