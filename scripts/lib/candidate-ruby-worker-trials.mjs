@@ -35,6 +35,7 @@ const hash=o=>sha256(canonicalJson(o));
  * @param origin - Authenticated GitHub identities and trial digests.
  * @param releases - Receipt data computed from the three original gems.
  * @param read - Read candidate input bytes by repository path.
+ * @param opts - Product and verifier revisions for a repaired Ruby worker replay.
  */
 export async function replayRubyWorkerTrials(dir,origin,releases,read,opts={})
 {
@@ -66,9 +67,10 @@ export async function replayRubyWorkerTrials(dir,origin,releases,read,opts={})
 			observations[route]={positions,errors};
 		}
 		assert.deepEqual(trial,{releases,observations});
-		passes.push({buildTap: sha256(buildTap),positionsTap: sha256(posTap),trial: hash(trial),...opts.product?{buildTerminal:buildTap.toString(),positionTerminal:posTap.toString()}:{}});
+		passes.push({buildTap: sha256(buildTap),positionsTap: sha256(posTap),trial: hash(trial),...opts.product?{buildTerminal: buildTap.toString(),positionTerminal: posTap.toString()}:{}});
 	}
 	assert.notEqual(passes[0].buildTap,passes[1].buildTap);assert.notEqual(passes[0].positionsTap,passes[1].positionsTap);
-	if(opts.product){checkRubyWorkerBuilds(c.captures,releases);assert.deepEqual(origin.captures,Object.fromEntries(c.captures.map(p=>[p.pass,hash(p.builds)])));}
-	return {inputs,observations: c.trials[0].observations,passes,...opts.product?{captures:c.captures}:{}};
+	if(opts.product)
+	{checkRubyWorkerBuilds(c.captures,releases);assert.deepEqual(origin.captures,Object.fromEntries(c.captures.map(p=>[p.pass,hash(p.builds)])));}
+	return {inputs,observations: c.trials[0].observations,passes,...opts.product?{captures: c.captures}:{}};
 }

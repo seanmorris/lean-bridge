@@ -16,7 +16,8 @@ const [output,saved,...extra]=args;assert.ok(output&&!extra.length);
 const product=repair?workshopPackageProduct:recursiveSdkProduct,image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;
 if(repair)assert.match(image,/^sha256:[a-f0-9]{64}$/u);
 const lane={
-	...repair?recursiveRepairOrigin:recursiveOrigin,artifactPrefix: "",artifactProduct: product
+	...repair?recursiveRepairOrigin:recursiveOrigin
+	, artifactPrefix: "",artifactProduct: product
 	, tag: (repair?"repaired":"unified")+"-recursive-sdk",only: recursiveSdkSuite
 	, workflow: "successor-recursive-sdk.yml"
 	, title: "Recursive C and C++ callers using pkg-config and CMake"

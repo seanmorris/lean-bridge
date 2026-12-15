@@ -20,6 +20,7 @@ const paths=[
  * Verify the exact authored project and the compiler-facing and installed tests from the candidate.
  *
  * @param read - Reader supplying bytes at the immutable candidate revision.
+ * @param repair - Use the repaired producer and verification records instead of the original control.
  */
 export async function rustWorkerInputs(read,repair=false)
 {

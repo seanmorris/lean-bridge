@@ -40,6 +40,7 @@ const routes=["ordinary","reviewed"],kinds=["native","wit"],hash=v=>sha256(canon
  * Credit only the six original installed signatures, with their public callers and actual provider paths.
  *
  * @param rows - Independently replayed package observations.
+ * @param product - Immutable product revision that supplied this package set.
  */
 export function defaultsPositions(rows,product=defaultsProduct)
 {

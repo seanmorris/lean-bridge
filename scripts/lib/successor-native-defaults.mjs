@@ -50,6 +50,7 @@ export function checkDefaultsMove(row)
  * @param root - One route's evidence directory; sibling TAP belongs to the same job.
  * @param kind - Original native or WIT test.
  * @param route - Original author form.
+ * @param product - Immutable product revision that supplied this package set.
  */
 export async function inspectDefaultsRoute(root,kind,route,product=defaultsProduct)
 {
@@ -63,6 +64,7 @@ export async function inspectDefaultsRoute(root,kind,route,product=defaultsProdu
  * @param root - Physical evidence directory.
  * @param kind - Native or WIT test family.
  * @param route - Required author route.
+ * @param product - Immutable product revision that supplied this package set.
  */
 export async function inspectDefaultsRecords(root,kind,route,product=defaultsProduct)
 {
@@ -84,11 +86,12 @@ export async function inspectDefaultsRecords(root,kind,route,product=defaultsPro
  * @param kind - Native C/C++ or WIT.
  * @param route - Mandatory author form.
  * @param spec - Pinned fixture-specific identities, compiler checks, controls and observations.
+ * @param product - Immutable product revision that supplied this package set.
  */
 export async function inspectSignatureRecords(root,kind,route,spec,product=defaultsProduct)
 {
 	assert.ok([defaultsProduct,workshopPackageProduct].includes(product));
-	const wit=kind==="wit",read=p=>readFile(join(root,p)),args={route,producerCommit:product};
+	const wit=kind==="wit",read=p=>readFile(join(root,p)),args={route,producerCommit: product};
 	const summary=await spec.check(read,args);
 	const bytes=await read("report.json"),report=JSON.parse(bytes),profiles=defaultsProfiles(kind),tree=spec.tree;
 	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(root,"handoff/package-set-receipt.json")});

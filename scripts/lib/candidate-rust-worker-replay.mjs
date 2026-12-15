@@ -31,6 +31,7 @@ const hash=v=>sha256(canonicalJson(v));
  * @param origin - Independently verified workflow, attempts, log and upload metadata.
  * @param read - Git blob reader for the immutable candidate and verifier revisions.
  * @param env - Optional local Cargo 1.90 environment with a prepared offline third-party cache.
+ * @param options - Product and verifier revisions for a repaired Rust worker replay.
  */
 export async function replayRustWorkerArchive(root,origin,read,env,options={})
 {
@@ -73,7 +74,7 @@ export async function replayRustWorkerArchive(root,origin,read,env,options={})
 			checkRustWorkerBuilds(c.captures,semantic.releases);
 			assert.deepEqual(Object.fromEntries(c.captures.map(c=>[c.pass,hash(c.builds)])),origin.captures);
 		}
-		return {schemaVersion: 1,scope: repair?"reinstalled-repaired-rust-workers":"replayed-installed-rust-workers",candidate: product,verifier,client: sha256(main),inputs,tools: c.tools,semantic,passes,crates: inventory,comparison: hash(c),...env?{extraConsumers: local}:{},...repair?{captures:c.captures}:{}};
+		return {schemaVersion: 1,scope: repair?"reinstalled-repaired-rust-workers":"replayed-installed-rust-workers",candidate: product,verifier,client: sha256(main),inputs,tools: c.tools,semantic,passes,crates: inventory,comparison: hash(c),...env?{extraConsumers: local}:{},...repair?{captures: c.captures}:{}};
 	}finally
 	{await rm(tmp,{recursive: true,force: true});}
 }

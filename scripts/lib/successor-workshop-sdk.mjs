@@ -33,6 +33,7 @@ export const workshopOutput={
  * @param host - Installed target.
  * @param route - Ordinary Workshop, Peer, or reviewed Workshop.
  * @param pass - First or second fresh author root.
+ * @param archivePass - Build pass supplying the archive bytes for this SDK inspection.
  */
 export async function workshopSdk(root,host,route,pass,archivePass="first")
 {

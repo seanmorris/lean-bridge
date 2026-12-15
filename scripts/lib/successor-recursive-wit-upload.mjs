@@ -9,7 +9,7 @@ import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 import {checkRecursiveWitStages,inspectRecursiveWitBuild,recursiveWitHarness,recursiveWitOverlay,recursiveWitProduct,recursiveWitReference,recursiveWitTest} from "./successor-wit-recursive-sdk.mjs";
 
 export const recursiveWitOrigin={verifier: "f6a357e1d7464c0dc756d710866625f991f4c81e",run: 48895088338,job: 150371383116};
-export const repairedRecursiveWitOrigin={verifier:"e7d1a76f3d12e4939329a6af5c8b568a037bf5ac",run:49031120733,job:150815101998};
+export const repairedRecursiveWitOrigin={verifier: "e7d1a76f3d12e4939329a6af5c8b568a037bf5ac",run: 49031120733,job: 150815101998};
 export const recursiveWitLane={
 	...recursiveWitOrigin
 	, only: "recursive-wit-sdk"
@@ -24,7 +24,7 @@ export const recursiveWitLane={
 	, requireSuccess: true
 	, maxMiB: 200
 };
-export const repairedRecursiveWitLane={...recursiveWitLane,...repairedRecursiveWitOrigin,artifactProduct:workshopPackageProduct,tag:"repaired-recursive-wit"};
+export const repairedRecursiveWitLane={...recursiveWitLane,...repairedRecursiveWitOrigin,artifactProduct: workshopPackageProduct,tag: "repaired-recursive-wit"};
 const hash=v=>sha256(canonicalJson(v)),hex=v=>assert.match(v,/^[0-9a-f]{64}$/u),routes=["ordinary-source","reviewed-ir"];
 /**
  * Count only the exercised signatures: no field is implied by a recursive argument.
@@ -58,6 +58,7 @@ export async function recursiveWitPositions(rows)
  * @param root - Downloaded, digest-checked ZIP extraction.
  * @param events - Original first-attempt job log events.
  * @param read - Read a Git blob at the specified immutable commit.
+ * @param repair - Use the repaired producer and verification records instead of the original control.
  */
 export async function replayRecursiveWitUpload(root,events,read,repair=false)
 {

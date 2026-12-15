@@ -34,6 +34,7 @@ const definition=s=>Object.hasOwn(phpContainerSuites,s)?[phpContainerSuites[s][2
  * @param inner - Receipt parsed from the original Composer ZIP.
  * @param source - Unmodified structured caller (the other two have their own factories).
  * @param collection - Candidate collection caller, request and documentation factories when selected.
+ * @param ir - Public binding declarations for this corpus suite.
  */
 export function phpCorpusFacts(suite,row,inner,source="",collection,ir)
 {

@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import {checkTrialBuildOrder} from "./candidate-trial-origin.mjs";
 import {rubyWorkerSpec} from "./candidate-ruby-worker-trials.mjs";
 export const repairedRubyWorkerProducer="81d1e227b5cb3b590e708062ed0046ab796db0a6";
-export const repairedRubyWorkerSpec={...rubyWorkerSpec,verifier:repairedRubyWorkerProducer,tag:"ci/vo1224-repaired-ruby-workers/",
-	checkOrder:events=>{
+export const repairedRubyWorkerSpec={...rubyWorkerSpec
+	, verifier: repairedRubyWorkerProducer,tag: "ci/vo1224-repaired-ruby-workers/"
+	, checkOrder: events=>{
 		const {group,start,finish}=rubyWorkerSpec,result=checkTrialBuildOrder(events,[group],start,finish),captures={};
 		assert.equal(events.filter(s=>s.startsWith("Ruby worker CLI builds ")).length,2);
 		for(const pass of ["first","second"])
@@ -14,4 +15,5 @@ export const repairedRubyWorkerSpec={...rubyWorkerSpec,verifier:repairedRubyWork
 			assert.ok(events.indexOf(group+"/"+pass+": "+start)<at&&at<events.findIndex(s=>s.startsWith(group+"/"+pass+" verified ")));captures[pass]=id;
 		}
 		return {...result,captures};
-	}};
+	}
+};

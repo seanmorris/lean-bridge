@@ -19,6 +19,7 @@ export const managedRoutes=["ordinary","reviewed"],managedPositions=["parameter"
  * @param group - The exact selected ecosystem.
  * @param successor - Require the fixed-product package-manager workflow.
  * @param [selection] - Original run and job, required only for the new Maven lane.
+ * @param repair - Use the repaired producer and verification records instead of the original control.
  */
 export function managedNullOrigin(group,successor=false,selection,repair=false)
 {

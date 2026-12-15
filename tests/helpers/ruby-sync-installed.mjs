@@ -50,8 +50,15 @@ test("only a real callback-taking Ruby task exposes block or callable delivery",
 	await assert.rejects(generateRubySyncSources({ name: "retained-callback", wire }), /Reserved Ruby task namespace/u);
 });
 test("Ruby immediate iterators expose no scheduler entrypoints", async () => {
-	const entry = { name: "sequence", declaration: "Dials.sequence", delivery: "iterator", effect: "IO",
-		parameters: [], result: { kind: "primitive", name: "unit" }, stepIO: true, protocol: { next: "Dials.pull" } };
+	const entry = {
+		name: "sequence"
+		, declaration: "Dials.sequence"
+		, delivery: "iterator"
+		, effect: "IO"
+		, parameters: []
+		, result: { kind: "primitive", name: "unit" }
+		, stepIO: true
+		, protocol: { next: "Dials.pull" } };
 	const wire = generateSyncWire("lbc_dials", [entry]), method = wire.methods[0];
 	assert.deepEqual(Object.keys(method.names).sort(), ["close", "next", "open"]);
 	assert.equal(method.stepDeclaration, "Dials.pull"); assert.equal(wire.wait, undefined);

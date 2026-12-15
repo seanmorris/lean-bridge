@@ -26,6 +26,7 @@ const json=async path=>{const bytes=await readFile(path),v=JSON.parse(bytes);ass
  * @param root - Authenticated original archive, already unpacked.
  * @param name - Pinned worker or record suite.
  * @param events - Original job log lines without Actions timestamps.
+ * @param repair - Use the repaired producer and verification records instead of the original control.
  */
 export async function replayNativeHost(root,name,events,repair=false)
 {
@@ -53,19 +54,22 @@ export async function replayNativeHost(root,name,events,repair=false)
 	}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	const retained=await json(join(root,"comparison.json"));
-	if(repair&&field){
+	if(repair&&field)
+	{
 		const old=await originalGaugeSdk(),roots=new Set();assert.equal(retained.builds.length,8);
 		let i=0;for(const pass of ["first","second"])for(const entry of passes[pass])checkGaugeRebuild(old,pass,entry,retained.builds[i++],roots);
 		assert.equal(roots.size,24);
 	}
-	if(repair&&!field){
+	if(repair&&!field)
+	{
 		const old=await originalNativeWorker(h),roots=new Set();assert.equal(retained.captures.length,6);let i=0;
-		for(const pass of ["first","second"]){
+		for(const pass of ["first","second"])
+		{
 			for(const b of passes[pass].builds)checkWorkerRebuild(old,pass,b,retained.captures[i++],roots);
 			for(const pair of passes[pass].pairs)checkWorkerPair(old,pass,pair);
 		}assert.equal(roots.size,18);
 	}
-	const result={product:repair?workshopPackageProduct:product,verifier,...field?{}:{host: h},passes,...repair?(field?{builds:retained.builds}:{captures:retained.captures}):{}};assert.deepEqual(retained,result);
+	const result={product: repair?workshopPackageProduct:product,verifier,...field?{}:{host: h},passes,...repair?(field?{builds: retained.builds}:{captures: retained.captures}):{}};assert.deepEqual(retained,result);
 	const comparison=workerHash(result);order.push(label+" paired "+comparison);assert.deepEqual(events.filter(l=>l.startsWith(label+" ")),order);
 	return {...result,comparison,positions: field?gaugePositions(passes):workerPositions(passes,h)};
 }

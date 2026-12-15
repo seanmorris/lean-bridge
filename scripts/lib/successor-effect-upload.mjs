@@ -23,6 +23,7 @@ const hash=v=>sha256(canonicalJson(v)),passes=["first","second"];
  * @param root - Digest-verified original upload.
  * @param events - Its authenticated job log lines.
  * @param read - Immutable product Git reader.
+ * @param checkCapture - Optional validator that authenticates the build captures against both author rows.
  */
 export async function replayEffectUpload(selection,root,events,read,checkCapture)
 {
@@ -48,8 +49,14 @@ export async function replayEffectUpload(selection,root,events,read,checkCapture
 			order.push(prefix+"verified "+hash({row,trial}));
 		}
 	}
-	const checked={product:checkCapture?lane.artifactProduct:product,verifier: lane.verifier,roots: c.roots,rows,trials,
-		...checkCapture?{captures:c.captures,captureHash:checkCapture(c.captures,rows)}:{}};
+	const checked={
+		product: checkCapture?lane.artifactProduct:product
+		, verifier: lane.verifier
+		, roots: c.roots
+		, rows
+		, trials
+		,
+		...checkCapture?{captures: c.captures,captureHash: checkCapture(c.captures,rows)}:{}};
 	assert.equal(raw.toString(),canonicalJson(checked));const comparison=sha256(raw);
 	order.push(spec.module+" paired "+comparison);const selected=events.filter(l=>["first","second","paired"].some(w=>l.startsWith(spec.module+" "+w+" ")));assert.deepEqual(selected,order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	return {...checked,comparison,deployments,positions: deliveryPositions(spec,rows,deployments)};

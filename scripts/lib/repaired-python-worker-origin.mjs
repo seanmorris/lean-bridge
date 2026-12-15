@@ -4,9 +4,11 @@ import {pythonWorkerSpec} from "./candidate-python-worker-replay.mjs";
 import {checkTrialBuildOrder} from "./candidate-trial-origin.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const repairedPythonWorkerProducer="041b343caabd3782ef515be9a2d942f07b15c2b6";
-export const repairedPythonWorkerSpec={...pythonWorkerSpec,verifier:repairedPythonWorkerProducer,tag:"ci/vo1224-repaired-python-workers/",
-	uploads:{wheels:["python-worker-wheels-"+workshopPackageProduct+"-",144]},
-	checkOrder:events=>{
+export const repairedPythonWorkerSpec={...pythonWorkerSpec
+	, verifier: repairedPythonWorkerProducer
+	, tag: "ci/vo1224-repaired-python-workers/"
+	, uploads: {wheels: ["python-worker-wheels-"+workshopPackageProduct+"-",144]}
+	, checkOrder: events=>{
 		const {groups,start,finish}=pythonWorkerSpec,result=checkTrialBuildOrder(events,groups,start,finish),captures={};
 		let previous=-1;
 		for(const floor of ["311","312"])

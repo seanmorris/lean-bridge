@@ -4,9 +4,10 @@ import {checkTrialBuildOrder} from "./candidate-trial-origin.mjs";
 import {rustWorkerSpec} from "./candidate-rust-worker-replay.mjs";
 import {workshopPackageProduct} from "./workshop-package-repair.mjs";
 export const repairedRustWorkerProducer="2bfa3f1d86f22aadd200b70721732356ee884faa";
-export const repairedRustWorkerSpec={...rustWorkerSpec,verifier:repairedRustWorkerProducer,tag:"ci/vo1224-repaired-rust-workers/",
-	uploads:{crates:["rust-worker-crates-"+workshopPackageProduct+"-",112]},
-	checkOrder:events=>{
+export const repairedRustWorkerSpec={...rustWorkerSpec
+	, verifier: repairedRustWorkerProducer,tag: "ci/vo1224-repaired-rust-workers/"
+	, uploads: {crates: ["rust-worker-crates-"+workshopPackageProduct+"-",112]}
+	, checkOrder: events=>{
 		const {group,start,finish}=rustWorkerSpec,result=checkTrialBuildOrder(events,[group],start,finish),captures={};
 		assert.equal(events.filter(s=>s.startsWith("Rust worker CLI builds ")).length,2);
 		for(const pass of ["first","second"])
@@ -17,4 +18,5 @@ export const repairedRustWorkerSpec={...rustWorkerSpec,verifier:repairedRustWork
 			captures[pass]=id;
 		}
 		return {...result,captures};
-	}};
+	}
+};

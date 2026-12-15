@@ -40,7 +40,11 @@ test("real JVM workers carry classes but cannot call their members on Lean threa
 			assert.notEqual(dotnetWorkerKinds(foreign)[0].hash, kinds[0].hash);
 			const renamed = structuredClone(args.ir); renamed.component.id += ".other";
 			assert.notEqual(jvmWorkerKinds(renamed)[0].hash, kinds[0].hash);
-			const options = { name: "jvm-probe", modules: cfg.modules, entries, componentIdentity: sha256(canonicalJson(checked.api))
+			const options = {
+				name: "jvm-probe"
+				, modules: cfg.modules
+				, entries
+				, componentIdentity: sha256(canonicalJson(checked.api))
 				, jvmDelivery: true, integerMode: "words", jvmHostKinds: kinds };
 			const gen = generateCTaskExports(options), wire = generateSyncWire(gen.prefix, entries, { tasks: true, jvmHostKinds: kinds });
 			assert.throws(() => generateCTaskExports({ ...options, dotnetDelivery: true }), /exclusive native JVM/u);
@@ -53,8 +57,13 @@ test("real JVM workers carry classes but cannot call their members on Lean threa
 			await writeFile(join(app, "BridgeCAsync.lean"), gen.entryLean);
 			await run(join(leanPrefix, "bin/lean"), ["-j1", "-c", "worker.c", "BridgeCAsync.lean"], app, checked.env);
 			await writeFile(join(app, "entry-abi.c"), '#include "worker.c"\n' + gen.declarations + "\n");
-			await run(process.env.CC ?? "cc", ["-std=gnu11", "-O0", "-fPIC", "-Werror=incompatible-pointer-types"
-				, "-I" + join(leanPrefix, "include"), "-c", "entry-abi.c", "-o", "entry-abi.o"], app, checked.env);
+			await run(process.env.CC ?? "cc", [
+				"-std=gnu11", "-O0", "-fPIC", "-Werror=incompatible-pointer-types"
+				, "-I" + join(leanPrefix, "include")
+				, "-c"
+				, "entry-abi.c"
+				, "-o"
+				, "entry-abi.o"], app, checked.env);
 			return checked;
 		} finally
 		{ await source.dispose(); }

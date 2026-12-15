@@ -97,20 +97,32 @@ export async function reprojectZendGauge(dir,route,load)
 		const identity=javaScriptHostBuildIdentity({api,ir,compiler,evidence,inputs}),abi=javaScriptHostIOAbi(api,ir,identity,true);
 		const binary=app.get("internal/component.wasm"),broker=app.get("internal/host-domain.wasm");
 		const out=join(root,"reprojected");await mkdir(out);
-		await writeJavaScriptIOPackages({...source,root: out,phpWasm: true,configuration: cfg
+		await writeJavaScriptIOPackages({...source
+			, root: out,phpWasm: true,configuration: cfg
 			, compilation: {api,abi,evidence,compiler,inputs,binary,broker,integrity: sha256(binary),brokerIntegrity: sha256(broker)}
-			, mainModule: rt.get("internal/main.mjs"),mainWasm: rt.get("internal/main.wasm")});
+			, mainModule: rt.get("internal/main.mjs")
+			, mainWasm: rt.get("internal/main.wasm")});
 		await source.verify();
 		const {receipt: rebuilt}=await readVerifiedPackageSetReceipt({receiptPath: join(out,"package-set-receipt.json")});
 		const projected={...receipt,packages: receipt.packages.map(p=>({...p,artifacts: p.artifacts.map(a=>({...a,path: basename(a.path)}))}))};
 		assert.deepEqual(rebuilt,projected);
 		for(const p of rebuilt.packages)assert.deepEqual(await readFile(join(out,p.artifacts[0].path)),archives[p.role],p.role+" archive");
-		return {tree: inventory.sourceTreeSha256,receipt: result.receiptSha256,archives: hashes(archives)
-			, identity,runtime: roles.runtime.runtimeIdentity,binding: abi.bindingIrSha256,site
-			, core: sha256(binary),broker: sha256(broker),review: evidence.reviewedSourceSha256};
+		return {
+			tree: inventory.sourceTreeSha256
+			, receipt: result.receiptSha256
+			, archives: hashes(archives)
+			, identity
+			, runtime: roles.runtime.runtimeIdentity
+			, binding: abi.bindingIrSha256
+			, site
+			, core: sha256(binary)
+			, broker: sha256(broker)
+			, review: evidence.reviewedSourceSha256};
 	}
 	finally
 	{
-		try{await source?.dispose();}finally{await rm(root,{recursive: true,force: true});}
+		try
+		{await source?.dispose();}finally
+		{await rm(root,{recursive: true,force: true});}
 	}
 }

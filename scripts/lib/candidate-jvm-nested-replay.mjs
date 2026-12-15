@@ -44,6 +44,7 @@ export function jvmNestedWitness(ir,host,mode,api,source)
  * @param suite - Selected producer step.
  * @param events - Authenticated hosted job log.
  * @param cwd - Exact release candidate.
+ * @param product - Immutable product revision that supplied this package set.
  */
 export async function replayJvmNested(root,suite,events,cwd,product=corpusCandidate)
 {
@@ -60,7 +61,7 @@ export async function replayJvmNested(root,suite,events,cwd,product=corpusCandid
 	assert.equal(events.filter(e=>e.startsWith(sha256(bytes)+"  /") && e.endsWith(tail)).length,1);
 	await verifyPackageSetReceipt({receiptPath: join(base,"handoff/package-set-receipt.json")});
 	const original=await inspectNestedCheckedRecordJvmCiHandoff(read,{floor: "2.38",mode}),tools=verified.tools;
-	const options={route,mode,producer:product,directory:base,tap:join(root,"run.tap"),glibc:"2.38",java:tools.java.command,javac:tools.javac.command,kotlinc:tools.kotlinc.command};
+	const options={route,mode,producer: product,directory: base,tap: join(root,"run.tap"),glibc: "2.38",java: tools.java.command,javac: tools.javac.command,kotlinc: tools.kotlinc.command};
 	const facts=await checkNestedCheckedRecordJvmCiRecords(options,{tap,read: original.read,tools,runtime: {platform: "linux",arch: "x64",glibc: "2.39"},archiveSha256: original.archiveSha256});
 	assert.deepEqual(facts,verified);assert.deepEqual(await nativeArtifactPaths(base),[...facts.records.filter(p=>!p.startsWith("package/")),original.archivePath].sort());
 	const model=JSON.parse(await read("build-0/model.json")),report=JSON.parse(await read("report.json")),build=report.builds[0],callers={};

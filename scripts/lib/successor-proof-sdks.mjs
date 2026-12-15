@@ -54,6 +54,7 @@ export function checkProofDeployment(row)
  * @param root - Route records with sibling TAP.
  * @param kind - C/C++ or Wasmtime.
  * @param route - Ordinary or reviewed.
+ * @param product - Immutable product revision that supplied this package set.
  */
 export async function inspectProofRoute(root,kind,route,product=defaultsProduct)
 {
@@ -81,6 +82,7 @@ export async function inspectProofRoute(root,kind,route,product=defaultsProduct)
  * Credit proof/parameter and proof/signature, not a value parameter, proof result or compiler refusal.
  *
  * @param rows - Six deployed packages.
+ * @param product - Immutable product revision that supplied this package set.
  */
 export function proofPositions(rows,product=defaultsProduct)
 {
@@ -97,7 +99,7 @@ export function proofPositions(rows,product=defaultsProduct)
 			assert.equal(r.tree,tree);assert.equal(r.archive.path,"archives/"+r.stem+".tar.gz");assert.ok(Number.isSafeInteger(r.archive.bytes)&&r.archive.bytes>0);
 			for(const id of [r.header,r.runtime,r.manifest,r.binding,r.receipt,r.model,r.report,r.archive.sha256])hex(id);
 			const facts=kind==="wit"?{profile: "wit-wasi",checks: 1005,executions: 2,rejectedProofArguments: 1}:{profiles,checks: 2010,executions: 4,rejectedProofArguments: 2};
-			assert.equal(canonicalJson(r.summary),canonicalJson({route,producerCommit:product,...facts}));checkProofDeployment(r);
+			assert.equal(canonicalJson(r.summary),canonicalJson({route,producerCommit: product,...facts}));checkProofDeployment(r);
 			for(const site of ["parameter","signature"])ids.push([r.profile,"proof",route==="ordinary"?"ordinary-source":"reviewed-ir",site].join("/"));
 		}
 	}
