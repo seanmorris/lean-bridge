@@ -38,7 +38,9 @@ The new hardening addresses verifier gaps. It does not claim that an algorithm p
 
 ## Browser failure controls and signature replays
 
-The legacy shared runtime contains the WebAssembly exception-handling instruction `try`. Firefox warns that this instruction is deprecated. The observer classifies only the exact engine warning already recorded by the nominal Subtype entry tests, with Firefox's empty source URL, line 0 and column 1, when the context received HTTP 200 and the runtime bytes hash to `a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95`. A warning from application code, another engine, an unknown runtime or a failed response still rejects the run. The pinned product bytes are unchanged.
+The legacy shared runtimes contain the WebAssembly exception-handling instruction `try`. Firefox warns that this instruction is deprecated. The observer recognizes the exact compiler warning from the nominal Subtype entry tests, with Firefox's empty source URL, line 0 and column 1. It requires an HTTP 200 response with SHA-256 `a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95` (ordinary) or `85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3` (threaded).
+
+For the threaded runtime, Firefox also reports the warning at the pthread's `new WebAssembly.Instance` call. The isolated runner checks the actual task script response: status 200, the same URL as the warning, the exact generated instantiation statement on line 286, and the engine's matching location at column 54. The bundle filename varies with the build. A different line, message, runtime or engine still rejects the observation. The pinned product bytes are unchanged.
 
 The installed loader reports a streaming failure, retries via ArrayBuffer, reports the failed preparation and aborts. A page makes two requests for the missing runtime. A dedicated worker also tries synchronous XHR and attempts to compile the injected 404 body. The control checks the exact request count and URL, the four ordered engine-specific errors at their source lines in the hashed JavaScript bundle, and the resulting application error. Browsers vary in whether they also report the network 404. Only the exact response diagnostic for the injected runtime URL is allowed, at most once per request. No exception applies to recovery or shutdown.
 
@@ -84,6 +86,8 @@ The guarded NuGet host-object field replay reproduced the [complete repaired rec
 The corresponding Java and Kotlin installations reproduced the [complete Maven receipt](maven-host-field-installs.json) byte-for-byte. Both author routes passed the compiler rejection controls and the installed and relocated calls. Reproduce with `node scripts/replay-candidate-jvm-host-fields.mjs "$scratch/maven-host-field-installs.json" --repair` and the pinned offline Maven seed.
 
 The guarded recursive installer reproduced the [historical](nuget-recursive-install-control.json) and [repaired](nuget-recursive-installs.json) receipts byte-for-byte. On each product both author routes passed the cold-start refusal, public recursive calls and acyclic checks in the isolated runtime before and after relocation. Reproduce with the recursive NuGet commands in the [package audit](README.md#recursive-c-values-and-nested-aliases) and compare both outputs to their respective receipts. This checks the recursive installer only; it does not qualify other NuGet callers.
+
+The guarded recursive Maven replay also matched the [control](jvm-recursive-install-control.json) and [repaired release](jvm-recursive-installs.json) byte-for-byte. Use the Java/Kotlin recursive install commands in the package audit and compare the entire receipts, including both placements.
 
 ## Shop and Telemetry
 

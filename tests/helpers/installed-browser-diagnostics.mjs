@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {nominalSubtypeEntryBrowserWarnings} from "./nominal-subtype-entry.mjs";
 
 const legacyRuntime="a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95";
+const threadedRuntime="85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3";
+const instantiateThread="\t\tif (ENVIRONMENT_IS_PTHREAD) return receiveInstance(new WebAssembly.Instance(wasmModule, getWasmImports()), wasmModule);";
 const network404="Failed to load resource: the server responded with a status of 404 (Not Found)";
 const streaming={
 	chromium: "Failed to execute 'compile' on 'WebAssembly': HTTP status code is not ok"
@@ -53,10 +55,17 @@ export function observeInstalledBrowserDiagnostics(context)
 	const assertClean=(assets=[])=>{
 		// Firefox emits this location-free compiler diagnostic, unlike an application's console.warn.
 		// Require a captured response with the exact legacy runtime bytes, not just a .wasm URL.
-		const loaded=firefox&&assets.some(a=>a.status===200&&a.sha256===legacyRuntime);
+		const threaded=firefox&&assets.some(a=>a.status===200&&a.sha256===threadedRuntime);
+		const loaded=threaded||firefox&&assets.some(a=>a.status===200&&a.sha256===legacyRuntime);
+		const [warning]=nominalSubtypeEntryBrowserWarnings.firefox;
 		const unexpected=diagnostics.filter(d=>{
 			if(d.kind==="error"&&missingWasm.includes(d.url)&&d.text===network404)return false;
-			return !(loaded&&d.kind==="warning"&&d.url===""&&d.line===0&&d.column===1&&d.text===nominalSubtypeEntryBrowserWarnings.firefox[0]);
+			if(!loaded||d.kind!=="warning")return true;
+			if(d.url===""&&d.line===0&&d.column===1&&d.text===warning)return false;
+			// Firefox also points at the generated pthread instantiation site. Bundle names vary by build.
+			if(!threaded||d.line!==286||d.column!==54)return true;
+			if(!assets.some(a=>a.status===200&&a.url===d.url&&a.taskLine===instantiateThread))return true;
+			return d.text!==warning.slice(0,-1)+' {file: "'+d.url+'" line: 286}]';
 		});
 		assert.deepEqual(unexpected,[],"installed browser emitted unexpected console or execution diagnostics");
 	};

@@ -56,6 +56,29 @@ test("Firefox's legacy WASM compiler warning requires the actual runtime respons
 		, {kind: "error"},{content: text+" "}
 	])assert.throws(()=>check(change),/unexpected console or execution diagnostics/u);
 });
+test("Firefox's pthread warning requires both the threaded runtime and its exact served instantiation site",()=>{
+	const [warning]=nominalSubtypeEntryBrowserWarnings.firefox;
+	const runtime={status: 200,sha256: "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"};
+	const url="http://127.0.0.1:4111/assets/task-Dnis0NNP.js";
+	const task={url,status: 200,taskLine: "\t\tif (ENVIRONMENT_IS_PTHREAD) return receiveInstance(new WebAssembly.Instance(wasmModule, getWasmImports()), wasmModule);"};
+	const text=warning.slice(0,-1)+' {file: "'+url+'" line: 286}]';
+	const check=({engine="firefox",assets=[runtime,task],lineNumber=286,columnNumber=54,content=text,kind="warning"}={})=>{
+		const context=new EventEmitter();
+		context.browser=()=>({browserType: ()=>({name: ()=>engine})});
+		const guard=observeInstalledBrowserDiagnostics(context);
+		context.emit("console",{type: ()=>kind,text: ()=>content,location: ()=>({url,lineNumber,columnNumber})});
+		guard.assertClean(assets);
+	};
+	check();
+	for(const change of [
+		{engine: "chromium"},{assets: [runtime]},{assets: [task]}
+		, {kind: "error"},{lineNumber: 285},{columnNumber: 55}
+		, {assets: [runtime,{...task,status: 404}]}
+		, {assets: [runtime,{...task,url: url+"x"}]}
+		, {assets: [runtime,{...task,taskLine: "console.warn(text)"}]}
+		, {content: text+" "},{content: warning}
+	])assert.throws(()=>check(change),/unexpected console or execution diagnostics/u);
+});
 test("browser console warnings/errors and execution errors cannot hide behind correct observations",()=>{
 	for(const event of [
 		c=>c.emit("console",message("warning","shutdown warning","http://local/app.mjs"))

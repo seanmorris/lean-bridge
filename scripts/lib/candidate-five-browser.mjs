@@ -14,8 +14,13 @@ const checkContext=async (browser,site,isolated,executionMs,name,check)=>{
 			foreign.push(url);return route.abort();
 		});
 		context.on("response",response=>{
-			if(!new URL(response.url()).pathname.endsWith(".wasm"))return;
-			pending.push(response.body().then(bytes=>({status: response.status(),sha256: sha256(bytes)})).catch(error=>({error})));
+			const url=response.url(),{pathname}=new URL(url);
+			const task=isolated&&name==="firefox"&&/^\/assets\/task-[\w-]+\.js$/u.test(pathname);
+			if(!task&&!pathname.endsWith(".wasm"))return;
+			pending.push(response.body().then(bytes=>({
+				url,status: response.status(),sha256: sha256(bytes)
+				,...task?{taskLine: bytes.toString().split("\n",286)[285]}:{}
+			})).catch(error=>({error})));
 		});
 		const page=await context.newPage();await page.goto(site.url,{timeout: 90000});
 		if(isolated && !await page.evaluate(()=>globalThis.crossOriginIsolated && typeof globalThis.SharedArrayBuffer==="function"))throw new Error(name+" installed site cannot use the threaded runtime");
