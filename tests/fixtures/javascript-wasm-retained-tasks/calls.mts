@@ -5,9 +5,22 @@ const begin: Retained_uint32_to_uint32 = n => Promise.resolve(twice(n));
 const task = worker(3,begin);
 const cancelled: boolean = task.cancel();
 const output: string = await text("Hi", s => s.trim());
-try { await checked(true,begin); } catch(e) {
-	if(e instanceof JavaScriptCallbackError) { const phase: "factory" | "task" = e.phase; void phase; }
-	if(e instanceof EIO_Relay_checked) { const code: number = e.payload; void code; }
+try
+{
+	await checked(true,begin);
+}
+catch(e)
+{
+	if(e instanceof JavaScriptCallbackError)
+	{
+		const phase: "factory" | "task" = e.phase;
+		void phase;
+	}
+	if(e instanceof EIO_Relay_checked)
+	{
+		const code: number = e.payload;
+		void code;
+	}
 }
 // @ts-expect-error The callback must return a number or PromiseLike<number>.
 worker(3,async () => "three");

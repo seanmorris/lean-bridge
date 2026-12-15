@@ -6,7 +6,12 @@ const shared: PeerTicket = await bump(local,3);
 const clone: Ticket = shared.retain();
 const identical: boolean = clone.same(local);
 for await(const next of stream(shared,false)) next.dispose();
-try { await checked(true,local); } catch(e) {
+try
+{
+	await checked(true,local);
+}
+catch(e)
+{
 	if(e instanceof EIO_Depot_checked || e instanceof AsyncStep_Depot_stream) e.payload.dispose();
 }
 // @ts-expect-error Different nominal Lean type with the same representation.

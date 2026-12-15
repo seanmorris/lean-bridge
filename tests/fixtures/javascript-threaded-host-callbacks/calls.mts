@@ -1,9 +1,29 @@
+/** @file Check callback arguments and results supplied by the application against the public declarations. */
 import {withHosts} from "@lean-bridge/workshop-host-example";
-class Box {
-	constructor(public level: number) {}
-	read() {return this.level;}
-	identity(): this {return this;}
-	extra(): true {return true;}
+/** Application class supplied to the generated host bindings. */
+class Box
+{
+	/** Value read by the host. */
+	public level: number;
+
+	/**
+	 * Create a box with the level requested by the host.
+	 *
+	 * @param level - Value returned by the reader.
+	 */
+	constructor(level: number)
+	{
+		this.level = level;
+	}
+
+	/** Read the value passed to the constructor. */
+	read() { return this.level; }
+
+	/** Return the same application instance. */
+	identity(): this { return this; }
+
+	/** Exercise a method available only on the supplied class. */
+	extra(): true { return true; }
 }
 const w=withHosts({Box}),b=await w.start(2);
 const result:Box=await w.map_box(b,async value=>{value.extra();return value;});
