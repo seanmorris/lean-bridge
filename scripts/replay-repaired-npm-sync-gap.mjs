@@ -1,6 +1,6 @@
 /** @file Download one original repaired npm upload; rerun all five named clients without rebuilding any component. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {readFile,readdir,realpath,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -20,7 +20,7 @@ const result=await withBoundedCandidateArchive(a,null,80,async root=>{
 	for(const b of builds.rows)once(b.module+" "+b.route+" repeated release "+sha256(canonicalJson(b)));
 	for(const group of ["node","browser"])for(const r of h.groups[group])once(module+"/"+group+"/"+r.route+" named consumers "+sha256(canonicalJson(r)));
 	const file=join(root,"independent.json"),env={...process.env,GITHUB_SHA: repairedSyncGapProducer};delete env.GITHUB_TOKEN;delete env.GH_TOKEN;
-	execFileSync(process.execPath,[fileURLToPath(new URL("./qualify-repaired-npm-gap-consumers.mjs",import.meta.url)),cwd,module,root,file],{cwd,env,stdio: "inherit",timeout: 900000});
+	process.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL("./qualify-repaired-npm-gap-consumers.mjs",import.meta.url)),cwd,module,root,file],{cwd,env,timeout: 900000}));
 	const independent=JSON.parse(await readFile(file));compareGapExecutions(h,independent);
 	return {builds,hosted: h,independent};
 });

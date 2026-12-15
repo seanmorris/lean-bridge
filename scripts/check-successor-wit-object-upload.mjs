@@ -1,6 +1,7 @@
 /** @file Independently repack the five hosted WIT handoffs, install them, and compare the real moved callers. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
@@ -59,7 +60,7 @@ const tools=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 		{
 			const probe="scripts/run-candidate-wit-"+suite+".mjs",receipt=join(scratch,"observed.json");
 			assert.deepEqual(await readFile(join(repo,probe)),git(repo,"show",lane.verifier+":"+probe));
-			execFileSync(process.execPath,[join(repo,probe),candidate,first,receipt,mode],{timeout: 480000});
+			runCleanStockApplication(process.execPath,[join(repo,probe),candidate,first,receipt,mode],{timeout: 480000,maxBuffer: 1<<20});
 			const observed=await readFile(receipt);assert.deepEqual(observed,await readFile(join(first,"client.json")));
 			suites[suite]={author,client,archives,positions,independent: sha256(observed),...repair?{captures}:{}};
 		}

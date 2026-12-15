@@ -67,6 +67,21 @@ rehearsal delegates execution to the managed fields runner, which checks
 stderr after each application exits. These counts describe the reviewed
 sources, not a pass condition for future revisions.
 
+### When a worker writes a receipt before exiting
+
+A receipt on disk does not mean its worker finished cleanly. The portable Fin,
+WIT object, managed Ticket, cursor pressure, npm sync gap and PHP-Wasm iterator
+replays check the worker's exit and stderr before reading its result. Both
+Perl record matrices apply the same check before advancing to the next ABI
+or starting the collector. The inner application checks still apply.
+
+Run `node --test tests/stock-process-harness-audit.test.mjs`. The two real
+Perl matrix launchers run against a substitute worker that writes a receipt,
+prints the success message, then writes to stderr at exit. Each matrix must
+stop after the first file and leave the aggregate absent. With clean exits
+the owned-record and recursive matrices run 16 and 8 workers respectively
+before collection. This tests the launchers, not the installed packages.
+
 ### C and C++ loader traces
 
 The Workshop and Gauge observers run the installed client again to identify

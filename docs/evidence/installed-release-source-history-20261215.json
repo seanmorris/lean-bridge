@@ -298,6 +298,181 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "aff54859e5f12c2d60059147544c10fc6b8806a9481cc9e0f469615c0d113c1a",
+      "edits": [
+        {
+          "start": 188,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": "import {execFileSync} from \"node:child_process\";\n"
+        },
+        {
+          "start": 2198,
+          "current": "\t\t\tprocess.stdout.write(runCleanStockApplication(process.execPath,[worker,root,profile,dest],{timeout: 900000}));\n",
+          "previous": "\t\t\texecFileSync(process.execPath,[worker,root,profile,dest],{stdio: [\"ignore\",\"inherit\",\"inherit\"],timeout: 900000});\n"
+        }
+      ],
+      "path": "scripts/reinstall-stock-portable-fin.mjs",
+      "previousSha256": "89f62742ac4b773d162b80c43cd635d5cef9afe8adcf7ea1062ccc8ebecef777"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "b3a17f6e6de3b1851f26357801400cf112478f01cc645497aa973b145008275e",
+      "edits": [
+        {
+          "start": 204,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 5144,
+          "current": "\t\t\trunCleanStockApplication(process.execPath,[join(repo,probe),candidate,first,receipt,mode],{timeout: 480000,maxBuffer: 1<<20});\n",
+          "previous": "\t\t\texecFileSync(process.execPath,[join(repo,probe),candidate,first,receipt,mode],{timeout: 480000});\n"
+        }
+      ],
+      "path": "scripts/check-successor-wit-object-upload.mjs",
+      "previousSha256": "9a61b5683e4221296da2622aa718a875eb8d6e9d5f0de036e9fa1e50f2cfa99d"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "970342f0c9e2d12929353d11f4f13d51b98abba79802fefa39a79efc679a7274",
+      "edits": [
+        {
+          "start": 153,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": "import {execFileSync} from \"node:child_process\";\n"
+        },
+        {
+          "start": 564,
+          "current": "const run=(script,args)=>process.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),...args],{timeout: 0}));\n",
+          "previous": "const run=(script,args)=>execFileSync(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),...args],{stdio: \"inherit\"});\n"
+        }
+      ],
+      "path": "scripts/reinstall-perl-recursive.mjs",
+      "previousSha256": "84206ae1e188dc77958add958de3cc17ef66fb4c102593e44f332d08b07fd6b6"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "09e95f115f79e98561f3ccd94fbbdf95fdfd2c26a9fb5d81c5eda174ca7a4923",
+      "edits": [
+        {
+          "start": 149,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": "import {execFileSync} from \"node:child_process\";\n"
+        },
+        {
+          "start": 649,
+          "current": "const run=(script,args)=>process.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),...args],{timeout: 0}));\n",
+          "previous": "const run=(script,args)=>execFileSync(process.execPath,[fileURLToPath(new URL(script,import.meta.url)),...args],{stdio: \"inherit\"});\n"
+        }
+      ],
+      "path": "scripts/reinstall-perl-owned-record-matrix.mjs",
+      "previousSha256": "f32b58d5197a30be4ad5d3930ab11b9adf8ad5e403e389fa844961c9c40af8b9"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "91682655fc958757034d830085b2868ce54be13f72675e29d9b781e2b074c3a3",
+      "edits": [
+        {
+          "start": 174,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": "import {execFileSync} from \"node:child_process\";\n"
+        },
+        {
+          "start": 2162,
+          "current": "\tprocess.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL(\"./run-installed-cursor-pressure.mjs\",import.meta.url)),\"--hosted\",cwd,out,root],{cwd,env,timeout: 900000}));\n",
+          "previous": "\texecFileSync(process.execPath,[fileURLToPath(new URL(\"./run-installed-cursor-pressure.mjs\",import.meta.url)),\"--hosted\",cwd,out,root],{cwd,env,timeout: 900000,stdio: \"inherit\"});\n"
+        }
+      ],
+      "path": "scripts/replay-repaired-cursor-pressure.mjs",
+      "previousSha256": "08f81753dba19bd4292b982d71f2b2ffcc017be7dbf87b192bf43a217e3ea7fd"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "1719cb9a96923313de0324a401e715ec59e1e7528d7b75b0780529d0d5ef5abe",
+      "edits": [
+        {
+          "start": 160,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": "import {execFileSync} from \"node:child_process\";\n"
+        },
+        {
+          "start": 2044,
+          "current": "\tprocess.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL(\"./qualify-repaired-npm-gap-consumers.mjs\",import.meta.url)),cwd,module,root,file],{cwd,env,timeout: 900000}));\n",
+          "previous": "\texecFileSync(process.execPath,[fileURLToPath(new URL(\"./qualify-repaired-npm-gap-consumers.mjs\",import.meta.url)),cwd,module,root,file],{cwd,env,stdio: \"inherit\",timeout: 900000});\n"
+        }
+      ],
+      "path": "scripts/replay-repaired-npm-sync-gap.mjs",
+      "previousSha256": "ac445ff3294448c33507d0dc3a9038508982e57ec22c39c3ef087f17789ee7bd"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "f806616ec1604319eb62f83fc1e019750ec300add728e991256d9e05c23e8bc3",
+      "edits": [
+        {
+          "start": 153,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": "import {execFileSync} from \"node:child_process\";\n"
+        },
+        {
+          "start": 6533,
+          "current": "\tprocess.stdout.write(runCleanStockApplication(process.execPath,[cmd,root,resolve(tarball),dest,\"--pins\",manifest,sha256(pins)],{timeout: 0}));\n",
+          "previous": "\texecFileSync(process.execPath,[cmd,root,resolve(tarball),dest,\"--pins\",manifest,sha256(pins)],{stdio: \"inherit\"});\n"
+        }
+      ],
+      "path": "scripts/replay-successor-php-wasm-iterators.mjs",
+      "previousSha256": "246d951fcc7aef7d3eaa230e9ce6834d51d6c8dc22c657f510e23dd5eda4c328"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "1d53e0e44eb1865e61281405af0de2af54bcac7e9a38c10b635ef5aebc51981f",
+      "edits": [
+        {
+          "start": 225,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3769,
+          "current": "\t\t\t\t\tprocess.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL(\"./run-candidate-managed-fields.mjs\",import.meta.url)),\"--historical-control\",cwd,group,root,out,route],{cwd,env,timeout: 900000}));\n",
+          "previous": "\t\t\t\t\texecFileSync(process.execPath,[fileURLToPath(new URL(\"./run-candidate-managed-fields.mjs\",import.meta.url)),\"--historical-control\",cwd,group,root,out,route],{cwd,env,timeout: 900000,stdio: \"inherit\"});\n"
+        }
+      ],
+      "path": "scripts/rehearse-managed-ticket-installs.mjs",
+      "previousSha256": "cc00adf58166e0d480a0298c75b62cab79166bd11b5aa76dbf21e048b564c52e"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "8f8b3fed2c8c4d009206516ef85a758387b92c08464a6fd3a20cbfc0f007222c",
+      "edits": [
+        {
+          "start": 172,
+          "current": "import {copyFile,mkdtemp,mkdir,open,readFile,readdir,rm,symlink,writeFile} from \"node:fs/promises\";\n",
+          "previous": "import {mkdtemp,mkdir,open,readFile,rm,writeFile} from \"node:fs/promises\";\n"
+        },
+        {
+          "start": 26643,
+          "current": "test(\"a record worker that writes a receipt before a shutdown error cannot advance either CPAN matrix\",async t=>{\n\tconst root=await mkdtemp(join(tmpdir(),\"cpan-matrix-guard-\")),scripts=join(root,\"scripts\");\n\tt.after(()=>rm(root,{recursive: true,force: true}));\n\tawait mkdir(scripts);\n\tawait symlink(new URL(\"../scripts/lib\",import.meta.url),join(scripts,\"lib\"),\"dir\");\n\tawait symlink(new URL(\"./\",import.meta.url),join(root,\"tests\"),\"dir\");\n\tawait writeFile(join(scripts,\"reinstall-perl-owned-records.mjs\"),`\n\t\timport {writeFileSync} from \"node:fs\";\n\t\twriteFileSync(process.argv[6],'{\"installed\":true}');\n\t\tconsole.log(\"installed\");\n\t\tif(process.argv[2]===\"noisy\")process.on(\"exit\",()=>process.stderr.write(\"late error\"));\n\t`);\n\tfor(const [matrix,collector,initial,count] of [\n\t\t[\"reinstall-perl-owned-record-matrix\",\"collect-perl-owned-records\",[],16]\n\t\t, [\"reinstall-perl-recursive\",\"collect-perl-recursive-installs\",[\"producer\"],8]\n\t]) {\n\t\tconst launcher=join(scripts,matrix+\".mjs\");\n\t\tawait copyFile(new URL(\"../scripts/\"+matrix+\".mjs\",import.meta.url),launcher);\n\t\tawait writeFile(join(scripts,collector+\".mjs\"),'import {writeFileSync} from \"node:fs\";writeFileSync(process.argv.at(-1),\"collected\");');\n\t\tconst receipts=join(root,matrix),out=receipts+\".json\";\n\t\tconst invoke=mode=>runCleanStockApplication(process.execPath,[launcher,...initial,mode,\"bins\",receipts+mode,out]);\n\t\tassert.throws(()=>invoke(\"noisy\"),/stock application emitted diagnostics/u);\n\t\tconst files=await readdir(receipts+\"noisy\");\n\t\tassert.equal(files.length,1);\n\t\tassert.equal(await readFile(join(receipts+\"noisy\",files[0]),\"utf8\"),'{\"installed\":true}');\n\t\tawait assert.rejects(readFile(out),{code: \"ENOENT\"});\n\t\tassert.equal(invoke(\"clean\"),\"installed\\n\".repeat(count));\n\t\tassert.equal(await readFile(out,\"utf8\"),\"collected\");\n\t}\n});\ntest(\"each receipt-producing worker must exit cleanly before its result is used\",async()=>{\n\tfor(const name of [\n\t\t\"reinstall-stock-portable-fin\",\"check-successor-wit-object-upload\"\n\t\t, \"reinstall-perl-recursive\",\"reinstall-perl-owned-record-matrix\"\n\t\t, \"replay-repaired-cursor-pressure\",\"replay-repaired-npm-sync-gap\"\n\t\t, \"replay-successor-php-wasm-iterators\",\"rehearse-managed-ticket-installs\"\n\t]) {\n\t\tconst path=\"scripts/\"+name+\".mjs\";\n\t\tconst {guardCalls,launches}=inspectStockHarnessSource(path,await readFile(path,\"utf8\"));\n\t\tassert.ok(guardCalls.some(site=>site.stderr===\"require-empty\"&&site.call.includes(\"process.execPath\")),path);\n\t\tassert.ok(!launches.some(site=>site.call.includes(\"process.execPath\")),path);\n\t}\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "cac32fb908f9a26a536516dd3a81535628c2da243e6fb1fb112b80e8b6622019"
+    },
+    {
+      "baseline": "faad69098dc7616ee59f93b3f30537c5de4f248a",
+      "currentSha256": "6a04f9e711558aa663705e226fa918200785926983203240f830780dcb372639",
+      "edits": [
+        {
+          "start": 7696,
+          "current": "### When a worker writes a receipt before exiting\n\nA receipt on disk does not mean its worker finished cleanly. The portable Fin,\nWIT object, managed Ticket, cursor pressure, npm sync gap and PHP-Wasm iterator\nreplays check the worker's exit and stderr before reading its result. Both\nPerl record matrices apply the same check before advancing to the next ABI\nor starting the collector. The inner application checks still apply.\n\nRun `node --test tests/stock-process-harness-audit.test.mjs`. The two real\nPerl matrix launchers run against a substitute worker that writes a receipt,\nprints the success message, then writes to stderr at exit. Each matrix must\nstop after the first file and leave the aggregate absent. With clean exits\nthe owned-record and recursive matrices run 16 and 8 workers respectively\nbefore collection. This tests the launchers, not the installed packages.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "8dd4f8615e511d0211e0941109ff9a79f53c8293c80a1a80035d30c778be2e7e"
+    },
+    {
       "baseline": "fdf7845c8718cd4cee36eef9990560fc1187be01",
       "currentSha256": "473513cfc49c8dd4e2ab4d0f05e32c5b548cb9dc06b2ff10c75707af511c7330",
       "edits": [

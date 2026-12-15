@@ -1,6 +1,6 @@
 /** @file Exercise real terminal process failures and keep stock-runtime boundary discovery separate from installed acceptance. */
 import assert from "node:assert/strict";
-import {mkdtemp,mkdir,open,readFile,rm,writeFile} from "node:fs/promises";
+import {copyFile,mkdtemp,mkdir,open,readFile,readdir,rm,symlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
@@ -390,6 +390,49 @@ test("isolated WIT and signature payloads carry the actual shared guard rather t
 	{
 		const source=await readFile(new URL("../"+path,import.meta.url),"utf8");assert.ok(source.includes('join(scratch,"lib/stock-clean-exec.mjs")'));assert.ok(source.includes('runCleanStockApplication("docker",'));
 	}const source=await readFile(new URL("../scripts/reinstall-native-signature.mjs",import.meta.url),"utf8");assert.ok(source.includes('"lib/stock-clean-exec.mjs"'));assert.ok(source.includes('stdout=runCleanStockApplication("docker",'));
+});
+test("a record worker that writes a receipt before a shutdown error cannot advance either CPAN matrix",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"cpan-matrix-guard-")),scripts=join(root,"scripts");
+	t.after(()=>rm(root,{recursive: true,force: true}));
+	await mkdir(scripts);
+	await symlink(new URL("../scripts/lib",import.meta.url),join(scripts,"lib"),"dir");
+	await symlink(new URL("./",import.meta.url),join(root,"tests"),"dir");
+	await writeFile(join(scripts,"reinstall-perl-owned-records.mjs"),`
+		import {writeFileSync} from "node:fs";
+		writeFileSync(process.argv[6],'{"installed":true}');
+		console.log("installed");
+		if(process.argv[2]==="noisy")process.on("exit",()=>process.stderr.write("late error"));
+	`);
+	for(const [matrix,collector,initial,count] of [
+		["reinstall-perl-owned-record-matrix","collect-perl-owned-records",[],16]
+		, ["reinstall-perl-recursive","collect-perl-recursive-installs",["producer"],8]
+	]) {
+		const launcher=join(scripts,matrix+".mjs");
+		await copyFile(new URL("../scripts/"+matrix+".mjs",import.meta.url),launcher);
+		await writeFile(join(scripts,collector+".mjs"),'import {writeFileSync} from "node:fs";writeFileSync(process.argv.at(-1),"collected");');
+		const receipts=join(root,matrix),out=receipts+".json";
+		const invoke=mode=>runCleanStockApplication(process.execPath,[launcher,...initial,mode,"bins",receipts+mode,out]);
+		assert.throws(()=>invoke("noisy"),/stock application emitted diagnostics/u);
+		const files=await readdir(receipts+"noisy");
+		assert.equal(files.length,1);
+		assert.equal(await readFile(join(receipts+"noisy",files[0]),"utf8"),'{"installed":true}');
+		await assert.rejects(readFile(out),{code: "ENOENT"});
+		assert.equal(invoke("clean"),"installed\n".repeat(count));
+		assert.equal(await readFile(out,"utf8"),"collected");
+	}
+});
+test("each receipt-producing worker must exit cleanly before its result is used",async()=>{
+	for(const name of [
+		"reinstall-stock-portable-fin","check-successor-wit-object-upload"
+		, "reinstall-perl-recursive","reinstall-perl-owned-record-matrix"
+		, "replay-repaired-cursor-pressure","replay-repaired-npm-sync-gap"
+		, "replay-successor-php-wasm-iterators","rehearse-managed-ticket-installs"
+	]) {
+		const path="scripts/"+name+".mjs";
+		const {guardCalls,launches}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+		assert.ok(guardCalls.some(site=>site.stderr==="require-empty"&&site.call.includes("process.execPath")),path);
+		assert.ok(!launches.some(site=>site.call.includes("process.execPath")),path);
+	}
 });
 test("pure replay workers preserve terminal diagnostics independently of their inner application checks",async()=>{
 	for(const path of [

@@ -1,6 +1,6 @@
 /** @file Authenticate the hosted PHP-Wasm successor and independently reinstall its four real package sets. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {readFile,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -72,7 +72,7 @@ await withBoundedCandidateArchive(a,null,160,async root=>{
 	assert.deepEqual([host.verdict.status,host.verdict.changed,host.verdict.installedRuns],["passed-local-check",{},64]);
 	if(repair)checkPullsDeployments(old,trusted,host);
 	const dest=join(root,"independent-replay.json"),cmd=fileURLToPath(new URL("./check-candidate-zend-pulls-install.mjs",import.meta.url));
-	execFileSync(process.execPath,[cmd,root,resolve(tarball),dest,"--pins",manifest,sha256(pins)],{stdio: "inherit"});
+	process.stdout.write(runCleanStockApplication(process.execPath,[cmd,root,resolve(tarball),dest,"--pins",manifest,sha256(pins)],{timeout: 0}));
 	const replayBytes=await readFile(dest),local=JSON.parse(replayBytes);
 	assert.deepEqual([local.revision,local.pins,local.clients,local.sources,local.trace,local.reports,local.verdict],
 		[host.revision,host.pins,host.clients,host.sources,host.trace,host.reports,host.verdict]);

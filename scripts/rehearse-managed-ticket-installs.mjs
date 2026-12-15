@@ -1,6 +1,7 @@
 /** @file Independently compile and run the four installed Ticket field callers from one authenticated historical upload at a time. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {access,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -54,7 +55,7 @@ for(const route of ["ordinary","reviewed"])
 				}
 				else
 				{
-					execFileSync(process.execPath,[fileURLToPath(new URL("./run-candidate-managed-fields.mjs",import.meta.url)),"--historical-control",cwd,group,root,out,route],{cwd,env,timeout: 900000,stdio: "inherit"});
+					process.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL("./run-candidate-managed-fields.mjs",import.meta.url)),"--historical-control",cwd,group,root,out,route],{cwd,env,timeout: 900000}));
 					bytes=await readFile(join(out,"report.json"));
 				}
 				const record=JSON.parse(bytes);assert.equal(record.scope,"historical-installed-ticket-control");results[group]=record;

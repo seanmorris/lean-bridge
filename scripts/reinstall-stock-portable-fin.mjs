@@ -1,6 +1,6 @@
 /** @file Run independent pip, RubyGems and Cargo applications on one authenticated callback route, never sending the compiler into a consumer. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
@@ -26,7 +26,7 @@ const result=await withBoundedCandidateArchive(upload,saved,maxMiB,async extract
 		for(const profile of ["python","ruby","rust"])
 {
 			const worker=fileURLToPath(new URL("reinstall-portable-packet.mjs",import.meta.url)),dest=join(scratch,profile+".json");
-			execFileSync(process.execPath,[worker,root,profile,dest],{stdio: ["ignore","inherit","inherit"],timeout: 900000});
+			process.stdout.write(runCleanStockApplication(process.execPath,[worker,root,profile,dest],{timeout: 900000}));
 			const row=JSON.parse(await readFile(dest));assert.deepEqual([row.product,row.profile,row.suite,row.route,row.receipt,row.image],
 				[product,profile,suite,route,base.receipt,"sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6"]);
 			await checkStockFinApplications(suite,profile,base,data.packages[profile],data.vendor,row.trials,repair?data.producerRuns[profile]:undefined);hosts[profile]=row;

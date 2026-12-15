@@ -1,6 +1,6 @@
 /** @file Reinstall four original threaded Workshop handoffs; reject a successful build without the in-flight demand observation. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {readFile,readdir,realpath,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -20,7 +20,7 @@ const r=await withBoundedCandidateArchive(a,null,64,async root=>{
 	for(const f of builds.rows)once("Workshop "+f.route+" repeated release "+hash(f));
 	for(const row of hosted.rows)for(const group of ["node","browser"])once(row.route+" "+row.pass+" "+group+" cursor pressure "+hash(row[group]));
 	const out=join(root,"independent.json"),env={...process.env,GITHUB_SHA: repairedCursorProducer};delete env.GITHUB_TOKEN;delete env.GH_TOKEN;
-	execFileSync(process.execPath,[fileURLToPath(new URL("./run-installed-cursor-pressure.mjs",import.meta.url)),"--hosted",cwd,out,root],{cwd,env,timeout: 900000,stdio: "inherit"});
+	process.stdout.write(runCleanStockApplication(process.execPath,[fileURLToPath(new URL("./run-installed-cursor-pressure.mjs",import.meta.url)),"--hosted",cwd,out,root],{cwd,env,timeout: 900000}));
 	const independent=await load("independent.json");checkInstalledCursorPressure(previous,independent,false);compareCursorPressure(hosted,independent);
 	return {scope: "reinstalled-repaired-cursor-pressure",hosted,independent,provenance: {run,job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)}};
 });const raw=canonicalJson(r);await writeFile(dest,raw,{flag: "wx"});console.log("Independent cursor release "+sha256(raw));
