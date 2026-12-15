@@ -8,7 +8,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {deployThreadedWorkshop,withInstalledThreadedWorkshop} from "./javascript-threaded-delivery-clients.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
 import {saveLakeFile} from "./lake-workspace.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 
 const require=createRequire(import.meta.url),name="@lean-bridge/workshop-host-example";
 const fixture=resolve("tests/fixtures/javascript-threaded-host-callbacks");
@@ -29,7 +29,7 @@ const exercise=async({root,app,site,copy,metadata,frameworkVersions,env})=>{
 	{
 		await copyFile(join(fixture,original),join(app,dest));sources[original]=sha256(await readFile(join(app,dest)));
 	}
-	const noTools=async args=>JSON.parse(await run(process.execPath,args,app,env,90000));
+	const noTools=async args=>JSON.parse(await runNativeApplication(process.execPath,args,app,env,90000));
 	const js=await noTools(["object-node.mjs"]);
 	assert.deepEqual(js,expected);
 	const compilerOptions={strict: true,types: [],module: "NodeNext",target: "ES2022",lib: ["ES2024","DOM"]};

@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { promisify } from "node:util";
+import { runCleanStockApplication } from "../../scripts/lib/stock-clean-exec.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { buildOwnedJavaScriptWasmComponent } from "../../src/build/javascript-wasm-owned-component.mjs";
 import { buildOwnedJavaScriptNpmPackages } from "../../src/release/owned-javascript-npm-package.mjs";
@@ -85,7 +86,7 @@ test("installed callbacks preserve host and IO exceptions; a swallowed guest tra
 		const options = {ioName: io.name, ownedName: owned.name, order, integrity, propagate};
 		requests.push(options);
 		if(deliveryOnly) continue;
-		const node = JSON.parse((await run(process.execPath, ["consume.mjs", JSON.stringify(options)], {cwd: consumer})).stdout);
+		const node = JSON.parse(runCleanStockApplication(process.execPath, ["consume.mjs", JSON.stringify(options)], {cwd: consumer, maxBuffer: 1 << 20}));
 		const browser = await runInstalledChromium({root, consumer
 			, names: [io.name, owned.name], argument: options
 			, evaluate: async opts => (await import("/calls.mjs")).exercise(opts)});
@@ -95,7 +96,7 @@ test("installed callbacks preserve host and IO exceptions; a swallowed guest tra
 		t.diagnostic(JSON.stringify({node, chromium: browser, diagnosticWasm: integrity}));
 		if(order === "owned-first" && propagate)
 		{
-			const isolated = JSON.parse((await run(process.execPath, ["worker.mjs", JSON.stringify(options)], {cwd: consumer})).stdout);
+			const isolated = JSON.parse(runCleanStockApplication(process.execPath, ["worker.mjs", JSON.stringify(options)], {cwd: consumer, maxBuffer: 1 << 20}));
 			assert.deepEqual(isolated.worker, node); assert.equal(isolated.parentCounter, 21);
 			realms.nodeWorker = isolated;
 			t.diagnostic("An independent Node worker retired its own heap; the live parent retained its ticket and advanced its counter to 21.");

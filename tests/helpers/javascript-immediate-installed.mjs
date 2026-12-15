@@ -11,7 +11,7 @@ import {build} from "vite";
 import {buildCanonicalProject} from "../../src/build/canonical-build.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
 import {assertJavaScriptIOAbi, javaScriptIOAbi, componentImmediateIOAbi} from "../../src/abi/component-sync-io.mjs";
 
@@ -22,13 +22,13 @@ const exerciseInstalled=async (root,app)=>{
 	const env={PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: root};
 	await copyFile(join(fixture,"calls.mjs"),join(app,"calls.mjs"));
 	await writeFile(join(app,"node.mjs"),src+"console.log(JSON.stringify(exercise(api)));");
-	const js=JSON.parse(await run(process.execPath,["node.mjs"],app,env));
+	const js=JSON.parse(await runNativeApplication(process.execPath,["node.mjs"],app,env));
 	assert.deepEqual(js,want);
 	await writeFile(join(app,"shutdown.mjs"),src+`
 const held=[api.sequence(1),api.sequence(2)]; held[1].next();
 process.on("exit",()=>{if(api.counts()!==102 || held.some(it=>!it.next().done))throw new Error("Node shutdown did not finalize both cursors");console.log("102");});
 `);
-	assert.equal(await run(process.execPath,["shutdown.mjs"],app,env),"102");
+	assert.equal(await runNativeApplication(process.execPath,["shutdown.mjs"],app,env),"102");
 	await writeFile(join(app,"consumer.mts"),`import {sequence, checked, EIO_Pulls_checked, Step_Pulls_checked} from "${pkg}";
 const nums: IterableIterator<number> & {return(): IteratorResult<number>} = sequence(4);
 const saved: number[] = [];
@@ -49,7 +49,7 @@ console.log("typed client passed");
 `);
 	await writeFile(join(app,"tsconfig.json"),JSON.stringify({files: ["consumer.mts"],compilerOptions: {strict: true,types: [],module: "NodeNext",target: "ES2022"}}));
 	await run(process.execPath,[require.resolve("typescript/bin/tsc"),"-p","tsconfig.json"],app,env);
-	assert.equal(await run(process.execPath,["consumer.mjs"],app,env),"typed client passed");
+	assert.equal(await runNativeApplication(process.execPath,["consumer.mjs"],app,env),"typed client passed");
 	await writeFile(join(app,"worker.mjs"),`import {exercise} from "./calls.mjs";
 self.onmessage=async()=>{try{ self.postMessage({value:exercise(await import("${pkg}"))}); }
 catch(error){ self.postMessage({error:error.stack??String(error)}); }};`);

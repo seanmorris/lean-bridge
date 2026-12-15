@@ -8,7 +8,7 @@ import test from "node:test";
 import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {selectedTicketArchive} from "./resource-position-archives.mjs";
 
 const require=createRequire(import.meta.url);
@@ -54,12 +54,12 @@ test("strict TypeScript executes Ticket inputs and results from the two original
 		await writeFile(join(moved,"tsconfig.json"),JSON.stringify({files: ["ticket.mts","field.mts"],compilerOptions: options}));
 		const env={PATH: "/without-producer-tools",LANG: "C"};
 		await run(process.execPath,[require.resolve("typescript/bin/tsc"),"-p","tsconfig.json"],moved,env);
-		const observed=JSON.parse(await run(process.execPath,["ticket.mjs"],moved,env));
+		const observed=JSON.parse(await runNativeApplication(process.execPath,["ticket.mjs"],moved,env));
 		assert.deepEqual(observed,{serial: ((1n<<90n)+7n).toString(),retained: true,staleRejected: true,closed: true});
 		const typescript=require("typescript/package.json").version;
 		const report={route,revision: lane.revision,receipt: result.receiptSha256
 			, artifacts,bindingIrSha256,package: name,sourceSha256,typescript,observed};
-		const field=JSON.parse(await run(process.execPath,["field.mjs"],moved,env));
+		const field=JSON.parse(await runNativeApplication(process.execPath,["field.mjs"],moved,env));
 		assert.deepEqual(field,{received: 41,returned: 73,rollback: true,transferred: true,calls: 1,closed: true});
 		const fieldReport={...report,sourceSha256: sha256(await readFile(join(moved,"field.mts"))),observed: field};
 		if(process.env.LEAN_BRIDGE_TS_TICKET_OUTPUT)

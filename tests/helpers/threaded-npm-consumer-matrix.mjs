@@ -10,7 +10,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
 import {installedTaskHarness} from "./javascript-wasm-task-cli-harness.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {copyPackageSetHandoff} from "./package-set.mjs";
 
 const require=createRequire(import.meta.url), runtime="@lean-bridge/runtime", hash=async path=>sha256(await readFile(path));
@@ -83,11 +83,11 @@ export const testThreadedNpmClients=({title,fixture,cfg,summary,envPrefix,defaul
 		{
 			await copyFile(clientFiles[file]??join(fixture,file),join(app,file)); sources[file]=await hash(join(app,file));
 		}
-		const node=JSON.parse(await run(process.execPath,["node.mjs"],app,env,120000));
+		const node=JSON.parse(await runNativeApplication(process.execPath,["node.mjs"],app,env,120000));
 		check(node);
 		await writeFile(join(app,"tsconfig.json"),JSON.stringify({files: ["typed.mts"],compilerOptions: {strict: true,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2024","DOM"]}}));
 		await run(process.execPath,[require.resolve("typescript/bin/tsc"),"-p","tsconfig.json"],app,env);
-		const typescript=JSON.parse(await run(process.execPath,["typed.mjs"],app,env,120000)); check(typescript);
+		const typescript=JSON.parse(await runNativeApplication(process.execPath,["typed.mjs"],app,env,120000)); check(typescript);
 		await writeFile(join(app,"index.html"),'<main></main><script>globalThis.readerReady=Promise.withResolvers();onerror=e=>readerReady.reject(String(e));onunhandledrejection=e=>readerReady.reject(String(e.reason))</script><script type="module" src="./page.mjs"></script>');
 		await build({root: app,configFile: false,publicDir: false,envDir: false,logLevel: "error",worker: {format: "es"},build: {target: "esnext",assetsInlineLimit: 0}});
 		const installedBytes=[await hash(join(component,"internal/component.wasm")),await hash(join(app,"node_modules",runtime,"internal/task.wasm"))].sort();

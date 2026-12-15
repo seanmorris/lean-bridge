@@ -298,6 +298,224 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "4c8f0e8bb73ccb72dbdf4938a39f311885634aa6c465ae522b808e96f2515728",
+      "edits": [
+        {
+          "start": 772,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 6889,
+          "current": "\t\tconst node=JSON.parse(await runNativeApplication(process.execPath,[\"--input-type=module\",\"-e\",'import {exercise} from \"./calls.mjs\"; console.log(JSON.stringify(exercise(false)))'],consumer,noTools));\n",
+          "previous": "\t\tconst node=JSON.parse(await run(process.execPath,[\"--input-type=module\",\"-e\",'import {exercise} from \"./calls.mjs\"; console.log(JSON.stringify(exercise(false)))'],consumer,noTools));\n"
+        },
+        {
+          "start": 7432,
+          "current": "\t\tconst typed=await runNativeApplication(process.execPath,[\"typed.mjs\"],consumer,noTools);assert.equal(typed,\"typed record reached independent peer\");\n",
+          "previous": "\t\tconst typed=await run(process.execPath,[\"typed.mjs\"],consumer,noTools);assert.equal(typed,\"typed record reached independent peer\");\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-host-record-installed.mjs",
+      "previousSha256": "9130319d62e030d0f20484f9b1433eafb59f36f509866d70b364c0f3f1b0e37b"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "961f3d64f5f3a13b3eeca96ee4ea5f7540daf9fda51f40076513358a83660695",
+      "edits": [
+        {
+          "start": 720,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 5098,
+          "current": "\t\tconst node=JSON.parse(await runNativeApplication(process.execPath,[\"node.mjs\"],app,env,120000));\n",
+          "previous": "\t\tconst node=JSON.parse(await run(process.execPath,[\"node.mjs\"],app,env,120000));\n"
+        },
+        {
+          "start": 5497,
+          "current": "\t\tconst typescript=JSON.parse(await runNativeApplication(process.execPath,[\"typed.mjs\"],app,env,120000)); check(typescript);\n",
+          "previous": "\t\tconst typescript=JSON.parse(await run(process.execPath,[\"typed.mjs\"],app,env,120000)); check(typescript);\n"
+        }
+      ],
+      "path": "tests/helpers/threaded-npm-consumer-matrix.mjs",
+      "previousSha256": "5e35fe08ba21a29d5c479a1d2daf3ca95c27692291ffbef68305c4124b42f05a"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "9c663afce16ad53ee324c043e00229748fd3af074e8b4c19e5968585d44f8096",
+      "edits": [
+        {
+          "start": 492,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 3026,
+          "current": "\t\tconst actual = JSON.parse(await runNativeApplication(process.execPath, [\"compiled/consumer.mjs\", JSON.stringify(request)], consumer, env));\n",
+          "previous": "\t\tconst actual = JSON.parse(await run(process.execPath, [\"compiled/consumer.mjs\", JSON.stringify(request)], consumer, env));\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-callback-io-delivery.mjs",
+      "previousSha256": "c871a4b952709950f43398c98dd974cb9fe5c622a7694da20a15e10405a15c4f"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "9ac731e707bf92e25463797a785b5fd2b984e83f0a505c1a9d1623082fe7a9d7",
+      "edits": [
+        {
+          "start": 622,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 2008,
+          "current": "\tconst noTools=async args=>JSON.parse(await runNativeApplication(process.execPath,args,app,env,90000));\n",
+          "previous": "\tconst noTools=async args=>JSON.parse(await run(process.execPath,args,app,env,90000));\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-host-object-positions.mjs",
+      "previousSha256": "a519d8d809d709ef76c27450a9bdba702469205a23614d170a36bcb88e6cdce6"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "3d14e0b5386731abb97ffe79f4586ebf50fed28ca941a3f4b5467df6c76c53b6",
+      "edits": [
+        {
+          "start": 744,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 1538,
+          "current": "\tconst js=JSON.parse(await runNativeApplication(process.execPath,[\"node.mjs\"],app,env));\n",
+          "previous": "\tconst js=JSON.parse(await run(process.execPath,[\"node.mjs\"],app,env));\n"
+        },
+        {
+          "start": 1934,
+          "current": "\tassert.equal(await runNativeApplication(process.execPath,[\"shutdown.mjs\"],app,env),\"102\");\n",
+          "previous": "\tassert.equal(await run(process.execPath,[\"shutdown.mjs\"],app,env),\"102\");\n"
+        },
+        {
+          "start": 3320,
+          "current": "\tassert.equal(await runNativeApplication(process.execPath,[\"consumer.mjs\"],app,env),\"typed client passed\");\n",
+          "previous": "\tassert.equal(await run(process.execPath,[\"consumer.mjs\"],app,env),\"typed client passed\");\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-immediate-installed.mjs",
+      "previousSha256": "bcc40159dceb8e62c43e65907425166de6aae3e408fdccc0fa2025d443c9fbd8"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "10f3bc99a2bf154d00d1a5c2164c3ed55ec095d90d51263eee77c1e0f75c5418",
+      "edits": [
+        {
+          "start": 662,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 6167,
+          "current": "\tconst typescript = JSON.parse(await runNativeApplication(process.execPath, [\"installed-delivery.mjs\"], app, env, 90000));\n",
+          "previous": "\tconst typescript = JSON.parse(await run(process.execPath, [\"installed-delivery.mjs\"], app, env, 90000));\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-threaded-delivery-clients.mjs",
+      "previousSha256": "09c89d1f984a1d3392e7205809c456b535d4ff29e07e98354496dc5ea1b5c690"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "1748e96f80031eec3af6ca24cf9fb1e6f8335769f25fc2e1fccf014ee4df8914",
+      "edits": [
+        {
+          "start": 681,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 5725,
+          "current": "\t\tconst observed=JSON.parse(await runNativeApplication(process.execPath,[\"client.mjs\"],moved,clean));\n",
+          "previous": "\t\tconst observed=JSON.parse(await run(process.execPath,[\"client.mjs\"],moved,clean));\n"
+        }
+      ],
+      "path": "tests/helpers/typescript-receiver-lifetime-installed.mjs",
+      "previousSha256": "e529c41aaf485d97531fd459e0acc016210edddb547a60319b1abd46d1959dc8"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "ad627d5f1f83b45912ea504e87e1dc853e9b62a588c9c1369ba6e8347d3ed978",
+      "edits": [
+        {
+          "start": 605,
+          "current": "import {runNativeApplication, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 4072,
+          "current": "\t\tconst observed=JSON.parse(await runNativeApplication(process.execPath,[\"ticket.mjs\"],moved,env));\n",
+          "previous": "\t\tconst observed=JSON.parse(await run(process.execPath,[\"ticket.mjs\"],moved,env));\n"
+        },
+        {
+          "start": 4505,
+          "current": "\t\tconst field=JSON.parse(await runNativeApplication(process.execPath,[\"field.mjs\"],moved,env));\n",
+          "previous": "\t\tconst field=JSON.parse(await run(process.execPath,[\"field.mjs\"],moved,env));\n"
+        }
+      ],
+      "path": "tests/helpers/typescript-ticket-positions-installed.mjs",
+      "previousSha256": "7dc3fc0e2e7862d463802023e88f9d65a83b13f29108f216f243196c2483b58f"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "b6e92684c77c817191e27b3998dd5999341ad4f4293bf117c32583df586bb69c",
+      "edits": [
+        {
+          "start": 9248,
+          "current": "\t\t, [\"javascript-host-record-installed\",\"./calls.mjs\",\"typed.mjs\"]\n\t\t, [\"threaded-npm-consumer-matrix\",\"node.mjs\",\"typed.mjs\"]\n\t\t, [\"javascript-callback-io-delivery\",\"compiled/consumer.mjs\"]\n\t\t, [\"javascript-wasm-callback-io-installed\",\"consume.mjs\",\"worker.mjs\"]\n\t\t, [\"javascript-host-object-positions\",\"process.execPath,args,app,env,90000\"]\n\t\t, [\"javascript-immediate-installed\",\"node.mjs\",\"shutdown.mjs\",\"consumer.mjs\"]\n\t\t, [\"javascript-threaded-delivery-clients\",\"installed-delivery.mjs\"]\n\t\t, [\"typescript-receiver-lifetime-installed\",\"client.mjs\"]\n\t\t, [\"typescript-ticket-positions-installed\",\"ticket.mjs\",\"field.mjs\"]\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "9daba424355219111284b853d01811410abba21d19ee2e20a55edaa1270c53e4"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "2b920559a3bb02581ae8e064b072d847fd8be2bf1e2f4698f1c495287f4161ce",
+      "edits": [
+        {
+          "start": 465,
+          "current": "import { runCleanStockApplication } from \"../../scripts/lib/stock-clean-exec.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 6100,
+          "current": "\t\tconst node = JSON.parse(runCleanStockApplication(process.execPath, [\"consume.mjs\", JSON.stringify(options)], {cwd: consumer, maxBuffer: 1 << 20}));\n",
+          "previous": "\t\tconst node = JSON.parse((await run(process.execPath, [\"consume.mjs\", JSON.stringify(options)], {cwd: consumer})).stdout);\n"
+        },
+        {
+          "start": 6759,
+          "current": "\t\t\tconst isolated = JSON.parse(runCleanStockApplication(process.execPath, [\"worker.mjs\", JSON.stringify(options)], {cwd: consumer, maxBuffer: 1 << 20}));\n",
+          "previous": "\t\t\tconst isolated = JSON.parse((await run(process.execPath, [\"worker.mjs\", JSON.stringify(options)], {cwd: consumer})).stdout);\n"
+        }
+      ],
+      "path": "tests/helpers/javascript-wasm-callback-io-installed.mjs",
+      "previousSha256": "496bd6ddaab615e26c43673e58ad56d9e4606c88c27b45261990397619f23327"
+    },
+    {
+      "baseline": "3db1ac09cfa3e22cb541947ee29d2ac012f25a51",
+      "currentSha256": "ba815357aa5c22e42386a85b87719206dffdcfde63d0a509a7e5801575240b24",
+      "edits": [
+        {
+          "start": 12567,
+          "current": "### Installed JavaScript and emitted TypeScript\n\nThe record, iterator, callback, object, receiver and Ticket clients check\nstderr before accepting a result, including the iterator shutdown process\nand the independent Node worker. A successful compiler or installer can\nstill print progress. A successful client cannot.\n\nUse the Lean, Emscripten, browser and runtime settings from the downstream\nworkflow's owned JavaScript job. The Ticket replay also reads its original\narchives from Git history. Run each command separately:\n\n```sh\nnode --test tests/helpers/javascript-host-record-installed.mjs\nnode --test tests/helpers/javascript-immediate-installed.mjs\nnode --test tests/helpers/typescript-receiver-lifetime-installed.mjs\nnode --test tests/helpers/typescript-ticket-positions-installed.mjs\nLEAN_BRIDGE_JS_CALLBACK_IO_TEST=1 node --test tests/helpers/javascript-wasm-callback-io-installed.mjs\n```\n\nThe threaded clients need separate inputs. Set `LEAN_BRIDGE_JS_OBJECT_HANDOFFS`\nto the directory containing the two Workshop releases. Use the pinned\nthreaded kit in `LEAN_BRIDGE_TEST_TASK_INPUTS` for the callback client.\n\n```sh\nnode --test tests/helpers/javascript-host-object-positions.mjs\nnode --test tests/helpers/javascript-once-callback-installed.mjs\n```\n\nThese checks exercise the current runners. They do not add positions to\nthe retained matrix or replace the exact-archive replays below.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "dbc25ffd8bc0696c85657fdc4f88ded79b489e58ceec11d9d6484ee087e7baa5"
+    },
+    {
       "baseline": "08e570fca1e69d40de73c1bab9d34433825f1f1c",
       "currentSha256": "3efacc570f9dd36b1bd512c082d25ae6c07e6802eef9721b3e1811a4c11773ca",
       "edits": [

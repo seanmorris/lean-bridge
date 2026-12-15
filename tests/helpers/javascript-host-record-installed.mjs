@@ -10,7 +10,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {generateJavaScriptHostExports} from "../../src/backends/javascript/host-wasm-exports.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {installOfflineAuthor} from "./offline-author-cli.mjs";
 
 const require=createRequire(import.meta.url),fx=resolve("tests/fixtures/javascript-host-record");
@@ -98,11 +98,11 @@ test("compiled npm host records preserve application objects in five installed c
 	{
 		const consumer=join(root,"app-"+route),site=join(root,"site-"+route);
 		const expected=peerFirst=>({copy: true,originalError: true,partialResultRejected: true,peerLevel: 24,peerFirst});
-		const node=JSON.parse(await run(process.execPath,["--input-type=module","-e",'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(exercise(false)))'],consumer,noTools));
+		const node=JSON.parse(await runNativeApplication(process.execPath,["--input-type=module","-e",'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(exercise(false)))'],consumer,noTools));
 		assert.deepEqual(node,expected(false));
 		await writeFile(join(consumer,"tsconfig.json"),JSON.stringify({files: ["typed.mts"],compilerOptions: {strict: true,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2024","DOM"]}}));
 		await run(process.execPath,[require.resolve("typescript/bin/tsc"),"-p","tsconfig.json"],consumer,noTools);
-		const typed=await run(process.execPath,["typed.mjs"],consumer,noTools);assert.equal(typed,"typed record reached independent peer");
+		const typed=await runNativeApplication(process.execPath,["typed.mjs"],consumer,noTools);assert.equal(typed,"typed record reached independent peer");
 		await writeFile(join(consumer,"index.html"),'<main></main><script>globalThis.recordReady=Promise.withResolvers();addEventListener("error",e=>recordReady.reject(e.message));</script><script type="module" src="./page.mjs"></script>');
 		await bundle({root: consumer,configFile: false,envDir: false,publicDir: false,logLevel: "error",worker: {format: "es"},build: {target: "esnext",assetsInlineLimit: 0,minify: false}});
 		await rename(join(consumer,"dist"),site);

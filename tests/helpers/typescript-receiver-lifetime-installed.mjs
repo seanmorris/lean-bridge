@@ -9,7 +9,7 @@ import {buildCanonicalProject} from "../../src/build/canonical-build.mjs";
 import {canonicalizeJsonValue} from "../../src/binding-ir/canonical.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {ownedRustReceiverConfiguration,ownedRustReceiverReviewedIr,ownedRustReceiverSource} from "./owned-rust-receiver-fixture.mjs";
 import {copyPackageSetHandoff,retainPackageSetEvidence} from "./package-set.mjs";
 
@@ -80,7 +80,7 @@ test("emitted strict TypeScript honors receiver and parameter anchors and consum
 		const clean={PATH: "/no-author-tools",LANG: "C"};
 		await writeFile(join(moved,"tsconfig.json"),JSON.stringify({files: ["client.mts"],compilerOptions: {types: [],strict: true,noEmitOnError: true,module: "NodeNext",target: "ES2022",skipLibCheck: false}}));
 		await run(process.execPath,[require.resolve("typescript/bin/tsc"),"-p","tsconfig.json"],moved,clean);
-		const observed=JSON.parse(await run(process.execPath,["client.mjs"],moved,clean));
+		const observed=JSON.parse(await runNativeApplication(process.execPath,["client.mjs"],moved,clean));
 		const {counts,...publicResults}=observed;
 		assert.deepEqual(publicResults,{retained: "41",parameter: "73",transferred: "99",expiredViews: 6,closed: true});
 		assert.ok(Number.isSafeInteger(counts.baseline)&&counts.baseline>=0&&Number.isSafeInteger(counts.held)&&counts.held>counts.baseline);

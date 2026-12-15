@@ -9,7 +9,7 @@ import {sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
 import {saveLakeFile} from "./lake-workspace.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {retainPackageSetEvidence} from "./package-set.mjs";
 
 const require = createRequire(import.meta.url), fixture = resolve("tests/fixtures/javascript-threaded-host");
@@ -112,7 +112,7 @@ export const checkThreadedDeliveryClients = (handoff,route) => withInstalledThre
 	const compilerOptions = {strict: true, types: [], module: "NodeNext", target: "ES2022", lib: ["ES2024", "DOM"]};
 	await saveLakeFile(app, "tsconfig.json", JSON.stringify({files: [typed], compilerOptions}));
 	await run(process.execPath, [require.resolve("typescript/bin/tsc"), "-p", "tsconfig.json"], app, env);
-	const typescript = JSON.parse(await run(process.execPath, ["installed-delivery.mjs"], app, env, 90000));
+	const typescript = JSON.parse(await runNativeApplication(process.execPath, ["installed-delivery.mjs"], app, env, 90000));
 	const nested = ["outer", "inner-error", "caught-original", "inner-success", "resumed"];
 	const terminal = {reason: "operation-cancelled", visits: 1, successes: 0, failures: 1, state: "closed", drained: true};
 	const finalized = {level: 0, writes: 1, reads: 1};

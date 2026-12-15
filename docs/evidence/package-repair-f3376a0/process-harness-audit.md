@@ -157,6 +157,37 @@ sites and the separate handling of tool progress, shutdown errors and timeouts.
 Discovery follows the verifier's source. An older checkout loaded for replay
 still needs its own application evidence.
 
+### Installed JavaScript and emitted TypeScript
+
+The record, iterator, callback, object, receiver and Ticket clients check
+stderr before accepting a result, including the iterator shutdown process
+and the independent Node worker. A successful compiler or installer can
+still print progress. A successful client cannot.
+
+Use the Lean, Emscripten, browser and runtime settings from the downstream
+workflow's owned JavaScript job. The Ticket replay also reads its original
+archives from Git history. Run each command separately:
+
+```sh
+node --test tests/helpers/javascript-host-record-installed.mjs
+node --test tests/helpers/javascript-immediate-installed.mjs
+node --test tests/helpers/typescript-receiver-lifetime-installed.mjs
+node --test tests/helpers/typescript-ticket-positions-installed.mjs
+LEAN_BRIDGE_JS_CALLBACK_IO_TEST=1 node --test tests/helpers/javascript-wasm-callback-io-installed.mjs
+```
+
+The threaded clients need separate inputs. Set `LEAN_BRIDGE_JS_OBJECT_HANDOFFS`
+to the directory containing the two Workshop releases. Use the pinned
+threaded kit in `LEAN_BRIDGE_TEST_TASK_INPUTS` for the callback client.
+
+```sh
+node --test tests/helpers/javascript-host-object-positions.mjs
+node --test tests/helpers/javascript-once-callback-installed.mjs
+```
+
+These checks exercise the current runners. They do not add positions to
+the retained matrix or replace the exact-archive replays below.
+
 ### Java and Kotlin application diagnostics
 
 The installed host and worker clients, lease witness, tamper probes and moved

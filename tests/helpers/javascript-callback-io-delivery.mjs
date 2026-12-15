@@ -7,7 +7,7 @@ import {build} from "vite";
 import {sha256} from "../../src/capsule/node.mjs";
 import {saveLakeFile} from "./lake-workspace.mjs";
 import {runInstalledChromium} from "./javascript-wasm-installed-browser.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication, runNativeTool as run} from "./native-effect-consumers.mjs";
 
 const require = createRequire(import.meta.url);
 const fixtures = new URL("../fixtures/javascript-wasm-callback-io/", import.meta.url);
@@ -50,7 +50,7 @@ export const checkCallbackDelivery = async options => {
 	const typescript = [];
 	for(const request of requests)
 	{
-		const actual = JSON.parse(await run(process.execPath, ["compiled/consumer.mjs", JSON.stringify(request)], consumer, env));
+		const actual = JSON.parse(await runNativeApplication(process.execPath, ["compiled/consumer.mjs", JSON.stringify(request)], consumer, env));
 		assert.deepEqual(actual, {common: expected(request), entries: 1, rejected: true});
 		typescript.push(actual);
 	}
