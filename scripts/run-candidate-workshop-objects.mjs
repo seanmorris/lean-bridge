@@ -69,7 +69,7 @@ for(const route of routes)
 			const run=(...args)=>execFileSync(process.execPath,args,{cwd: app,env,encoding: "utf8",timeout: 90000});
 			const node=JSON.parse(run("object-node.mjs"));await save(app,"tsconfig.json",{files: ["typed.mts"],compilerOptions: {strict: true,types: [],module: "NodeNext",target: "ES2022",lib: ["ES2024","DOM"]}});
 			run(req.resolve("typescript/bin/tsc"),"-p","tsconfig.json");const emitted=sha256(await readFile(join(app,"typed.mjs"))),typescript=JSON.parse(run("typed.mjs"));
-			await writeFile(join(app,"index.html"),'<div id="component"></div><script>globalThis.recordReady=Promise.withResolvers()</script><script type="module">import("./object-react.mjs").then(m=>recordReady.resolve(m.exercisePage),recordReady.reject)</script>',{flag: "wx"});
+			await writeFile(join(app,"index.html"),'<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><div id="component"></div><script>globalThis.recordReady=Promise.withResolvers()</script><script type="module">import("./object-react.mjs").then(m=>recordReady.resolve(m.exercisePage),recordReady.reject)</script>',{flag: "wx"});
 			const deployed=await deployThreadedWorkshop(app,site);await assert.rejects(stat(app),{code: "ENOENT"});
 			const engines=await runFiveBrowserEngines(site,pw,startSiteServer,checkWorkshopObjectsBrowser,true);
 			assert.deepEqual(node,engines.chromium.observations.page);assert.deepEqual(typescript,node);

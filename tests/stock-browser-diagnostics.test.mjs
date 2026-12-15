@@ -4,8 +4,39 @@ import {EventEmitter} from "node:events";
 import test from "node:test";
 import {observeInstalledBrowserDiagnostics} from "./helpers/installed-browser-diagnostics.mjs";
 import {nominalSubtypeEntryBrowserWarnings} from "./helpers/nominal-subtype-entry.mjs";
+import {runFiveBrowserEngines} from "../scripts/lib/candidate-five-browser.mjs";
 const message=(type,text,url,lineNumber)=>({type: ()=>type,text: ()=>text,location: ()=>({url,lineNumber})});
 const missing="Failed to load resource: the server responded with a status of 404 (Not Found)";
+test("the five-host runner waits for context shutdown and refuses late diagnostics or foreign requests",async()=>{
+	const run=async event=>{
+		const closed=[];
+		const engine={launch: async()=>({
+			version: ()=>"1.0",close: async()=>{closed.push("browser");}
+			, newContext: async()=>{
+				const context=new EventEmitter();
+				context.route=async (_,route)=>{context.intercept=route;};
+				context.newPage=async()=>({
+					goto: async()=>{},waitForFunction: async()=>{},evaluate: async()=>42
+				});
+				context.close=async()=>{closed.push("context");await event(context);};
+				return context;
+			}
+		})};
+		const serve=async()=>({url: "http://local/",close: async()=>{closed.push("server");}});
+		const pw={chromium: engine,firefox: engine,webkit: engine};
+		try
+		{return await runFiveBrowserEngines(".",pw,serve,n=>assert.equal(n,42));}
+		finally
+		{assert.deepEqual(closed.slice(-3),["context","browser","server"]);}
+	};
+	assert.deepEqual(Object.keys(await run(()=>{})),["chromium","firefox","webkit"]);
+	await assert.rejects(run(c=>c.emit("console",message("warning","late","http://local/app.js"))),/unexpected console/u);
+	await assert.rejects(run(c=>c.intercept({request: ()=>({url: ()=>"https://foreign.invalid/"}),abort: async()=>{}})),/foreign.invalid/u);
+	await assert.rejects(run(c=>c.emit("response",{
+		url: ()=>"http://local/module.wasm",status: ()=>200
+		, body: async()=>{throw new Error("incomplete body");}
+	})),/incomplete body/u);
+});
 test("Firefox's legacy WASM compiler warning requires the actual runtime response and engine location",()=>{
 	const [text]=nominalSubtypeEntryBrowserWarnings.firefox;
 	const asset={status: 200,sha256: "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"};

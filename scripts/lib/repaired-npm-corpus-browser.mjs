@@ -48,7 +48,7 @@ export async function relocatedNpmCorpusBrowsers(options)
 		const {entry,worker}=corpusBrowserEntries(suite,kind);
 		if(worker)await writeFile(join(app,"worker.mjs"),worker);
 		await writeFile(join(app,"entry.mjs"),entry);
-		await writeFile(join(app,"index.html"),'<main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./entry.mjs"></script>');
+		await writeFile(join(app,"index.html"),'<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./entry.mjs"></script>');
 		const modules=new Set(),prefix=join(app,"node_modules")+sep;
 		const checkModule=id=>{
 			if(!id.startsWith("\0")&&id.includes(sep+"node_modules"+sep))

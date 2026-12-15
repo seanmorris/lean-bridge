@@ -50,7 +50,7 @@ export async function runNamedExchangeBrowsers({cwd,handoff,files,pkg,report,eng
 			const entrySha256=sha256(await readFile(join(app,entry)));
 			const script=workshop&&react?'<script type="module">import {exercisePage} from "./object-react.mjs";recordReady.resolve(exercisePage)</script>':'<script type="module" src="./'+entry+'"></script>';
 			const mount=workshop?'<main id="component"></main>':'<main></main>';
-			await writeFile(join(app,"index.html"),mount+'<script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script>'+script,{flag: "wx"});
+			await writeFile(join(app,"index.html"),'<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">'+mount+'<script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script>'+script,{flag: "wx"});
 			const imported=new Set(),installed=join(app,"node_modules")+sep;
 			const checkImport=id=>{
 				if(!id.startsWith("\0")&&id.includes(sep+"node_modules"+sep))

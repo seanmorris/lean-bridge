@@ -81,7 +81,7 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 	const installed={before,after,emitted,driver: sha256(driver),sources,compiler: sha256(await readFile(req.resolve("typescript/lib/_tsc.js"))),tsc: req("typescript/package.json").version,...named?{resolved}:{}};
 	if(nodeOnly) return installed;
 	const deps=join(moved,"node_modules")+sep,audit=()=>({name: "gap-installed-only",load: id=>{if(!id.startsWith("\0") && id.includes(sep+"node_modules"+sep)) assert.ok(id.startsWith(deps),id);return null;}});
-	await writeFile(join(moved,"index.html"),'<main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./page.mjs"></script>');
+	await writeFile(join(moved,"index.html"),'<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./page.mjs"></script>');
 	const {build}=await import(pathToFileURL(req.resolve("vite")).href);
 	await build({root: moved,configFile: false,publicDir: false,envDir: false,logLevel: "error",plugins: [audit()],worker: {format: "es",plugins: ()=>[audit()]},build: {target: "esnext",minify: false,assetsInlineLimit: 0}});
 	await rename(join(moved,"dist"),site);await rm(moved,{recursive: true});

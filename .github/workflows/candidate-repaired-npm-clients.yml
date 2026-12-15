@@ -5,12 +5,21 @@ permissions:
   actions: read
 jobs:
   clients:
-    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-npm-clients/{0}', github.sha) }}
-    name: Reinstall six repaired npm releases across five hosts
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-repaired-npm-clients/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-corpus/{0}', github.sha))
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        product: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-stock-npm-corpus/') && '["historical","repaired"]' || '["repaired"]') }}
+    name: Reinstall six ${{ matrix.product }} npm releases across five hosts
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
-      PRODUCT: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      PRODUCT: ${{ matrix.product == 'historical' && 'c601940973e36c37c08b118f29538180f435b2ae' || 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' }}
+      AUDIT: ${{ matrix.product == 'historical' && '--audit-control' || '' }}
       LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
     steps:
       - name: Check out the named-install verifier
@@ -19,23 +28,31 @@ jobs:
           path: verifier
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            src
-            schema
-            site
-            tests/helpers
-            tests/fixtures
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /site/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/successor-c601940/npm-corpus-hosted.json
       - name: Check out the exact downstream fixtures
         uses: actions/checkout@v6
         with:
           path: candidate
           ref: ${{ env.PRODUCT }}
           persist-credentials: false
-          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/docs/evidence/
+            .github/actions/bounded-apt
+            scripts
+            src
+            schema
+            site
+            tests/helpers
+            tests/fixtures
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -48,13 +65,13 @@ jobs:
           set -euo pipefail
           npm ci --ignore-scripts --no-audit --no-fund
           ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
-          node ../verifier/scripts/run-repaired-npm-corpus-clients.mjs "$PWD" --preflight
+          node ../verifier/scripts/run-repaired-npm-corpus-clients.mjs ${AUDIT:+"$AUDIT"} "$PWD" --preflight
           bash scripts/install-playwright-browsers.sh chromium firefox webkit
       - name: Verify original packages and run the relocated named clients
         working-directory: candidate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node ../verifier/scripts/run-repaired-npm-corpus-clients.mjs "$PWD" "$GITHUB_WORKSPACE/named.json"
+        run: node ../verifier/scripts/run-repaired-npm-corpus-clients.mjs ${AUDIT:+"$AUDIT"} "$PWD" "$GITHUB_WORKSPACE/named.json"
       - name: Retain the named-client results
         uses: actions/upload-artifact@v7
         with:

@@ -16,8 +16,11 @@ import {repairedNpmLane,successorNpmLane} from "./lib/successor-npm-corpus.mjs";
 import {relocatedNpmCorpusBrowsers} from "./lib/repaired-npm-corpus-browser.mjs";
 import {checkNamedCorpusRow} from "./lib/repaired-npm-client-observations.mjs";
 
-const [checkout,dest,filter,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);
-const control=dest==="--node-control"||dest==="--browser-control",preflight=dest==="--preflight",lane=control?successorNpmLane:repairedNpmLane;
+const args=process.argv.slice(2),audit=args[0]==="--audit-control";
+if(audit)args.shift();
+const [checkout,dest,filter,...extra]=args;assert.ok(checkout&&dest&&!extra.length);
+if(audit)assert.ok(!filter&&(dest==="--preflight"||!dest.startsWith("--")));
+const control=audit||dest==="--node-control"||dest==="--browser-control",preflight=dest==="--preflight",lane=control?successorNpmLane:repairedNpmLane;
 if(filter)assert.ok(control&&Object.hasOwn(corpusPackages,filter));
 const cwd=await realpath(checkout),git=(...a)=>execFileSync("git",a,{cwd}),product=lane.artifactProduct;
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
@@ -32,7 +35,7 @@ if(preflight)
 {console.log("Authenticated downstream callers:",Object.fromEntries(Object.entries(clients).map(([k,c])=>[k,sha256(c)])));process.exit(0);}
 const {a,log}=singleSuccessorUpload(lane),rows=[];
 let historical;
-if(dest==="--browser-control")
+if(audit||dest==="--browser-control")
 {
 	const path="docs/evidence/successor-c601940/npm-corpus-hosted.json";
 	const bytes=await readFile(new URL("../"+path,import.meta.url)).catch(err=>{
@@ -72,16 +75,16 @@ await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 		}
 	}
 });
-clean();if(!control)
+clean();if(!control||audit)
 {
 	assert.equal(rows.length,6);
 	const receipt=canonicalJson({
 		schemaVersion: 1
-		, scope: "named-repaired-npm-corpus-clients"
+		, scope: audit?"historical-stock-npm-corpus-controls":"named-repaired-npm-corpus-clients"
 		, product
 		, producer: lane.verifier
 		, hosted: {run: lane.run,job: lane.job,upload: a.id,digest: a.digest,bytes: a.size_in_bytes,log: sha256(log)}
 		, rows
 	});
-	await writeFile(resolve(dest),receipt,{flag: "wx"});console.log("Repaired npm corpus client report",sha256(receipt));
+	await writeFile(resolve(dest),receipt,{flag: "wx"});console.log(audit?"Historical npm corpus control":"Repaired npm corpus client report",sha256(receipt));
 }

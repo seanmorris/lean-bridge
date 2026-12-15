@@ -42,7 +42,7 @@ export const runFiveInstalledNpm=async o=>{
 	await writeFile(join(app,"tsconfig.json"),JSON.stringify({files: ["typed.mts"],compilerOptions: {strict: true,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2024","DOM"]}}));
 	await run(process.execPath,[require.resolve("typescript/bin/tsc"),"-p","tsconfig.json"],app,noTools);
 	const typescript=JSON.parse(await run(process.execPath,["typed.mjs"],app,noTools));
-	await writeFile(join(app,"index.html"),'<main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./page.mjs"></script>');
+	await writeFile(join(app,"index.html"),'<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><main></main><script>globalThis.recordReady=Promise.withResolvers();onerror=e=>recordReady.reject(String(e));onunhandledrejection=e=>recordReady.reject(String(e.reason))</script><script type="module" src="./page.mjs"></script>');
 	await build({root: app,configFile: false,envDir: false,publicDir: false,logLevel: "error",worker: {format: "es"},build: {target: "esnext",assetsInlineLimit: 0,minify: false}});
 	const installedBytes=[await hash(join(installed,"internal/component.so.wasm")),await hash(join(app,"node_modules/@lean-bridge/runtime/internal/main.wasm"))].sort();
 	await rename(join(app,"dist"),site);await rm(app,{recursive: true});

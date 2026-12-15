@@ -54,7 +54,7 @@ await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>{
 				assert.deepEqual(node,expected);assert.deepEqual(typescript,expected);runs.push({relocated: path===moved,node,typescript});
 			}
 			if(mode) return {runs,emitted};
-			await writeFile(join(moved,"index.html"),'<div id="component"></div><script>globalThis.recordReady=Promise.withResolvers()</script><script type="module">import("./react.mjs").then(m=>recordReady.resolve(m.exercisePage),recordReady.reject)</script>',{flag: "wx"});
+			await writeFile(join(moved,"index.html"),'<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><div id="component"></div><script>globalThis.recordReady=Promise.withResolvers()</script><script type="module">import("./react.mjs").then(m=>recordReady.resolve(m.exercisePage),recordReady.reject)</script>',{flag: "wx"});
 			const deployed=await deployThreadedWorkshop(moved,site);assert.deepEqual(deployed,[row.core,row.main].sort());
 			await assert.rejects(stat(moved),{code: "ENOENT"});
 			const engines=await runFiveBrowserEngines(site,req("playwright"),startSiteServer,progress,true);
