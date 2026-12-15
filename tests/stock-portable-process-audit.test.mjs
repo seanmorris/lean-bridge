@@ -10,6 +10,12 @@ const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+fil
 const pins={
 	nested: ["82bffa5bcf8524e2e5fc7782efc22718ecc533ebba46834f9937106bfd38793e",30]
 	, "direct-fin": ["31fe766de4043057bfdbc3b3aede2ba5916d69ae1eb2c400b72df87c42fef0f8",12]
+	, "callback-checked-record": ["6e0cbd15c468f2c5d4bcb54a1af8f99af5a35c234ae2f990160e0a70d2e8f8f8",24]
+	, "callback-subtype": ["bc79f2d07b6d06bef3958b5bb707db647cbbf5e28c3afcc5d5d8a306c1385967",12]
+	, recursive: ["0013e88c65be3ce36afe75b027de9e737bbf76e9d973fa8d579f38205e193281",24]
+	, "alias-callbacks": ["26ad3f46414bd5a15a5b73ff95f71a125f1f97742465d393909511826e301aa9",12]
+	, ticket: ["03fe9a80acc922531cef15985e1c747eaa0a9ab34046f6218293bb33ac285084",72]
+	, specializations: ["4cd5d674fa4fcee276e3052d023850cf86b5b05caa795fe372a4b56df50e55ba",18]
 };
 for(const [suite,[pin,count]] of Object.entries(pins))
 	test(suite+" reconstructs every guarded portable install",async()=>{

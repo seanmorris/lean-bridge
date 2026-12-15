@@ -1,0 +1,59 @@
+{
+  "positions": [
+    "python/generic/ordinary-source/signature",
+    "python/generic/reviewed-ir/signature",
+    "python/implicit/ordinary-source/signature",
+    "python/implicit/reviewed-ir/signature",
+    "python/instance/ordinary-source/signature",
+    "python/instance/reviewed-ir/signature",
+    "ruby/generic/ordinary-source/signature",
+    "ruby/generic/reviewed-ir/signature",
+    "ruby/implicit/ordinary-source/signature",
+    "ruby/implicit/reviewed-ir/signature",
+    "ruby/instance/ordinary-source/signature",
+    "ruby/instance/reviewed-ir/signature",
+    "rust/generic/ordinary-source/signature",
+    "rust/generic/reviewed-ir/signature",
+    "rust/implicit/ordinary-source/signature",
+    "rust/implicit/reviewed-ir/signature",
+    "rust/instance/ordinary-source/signature",
+    "rust/instance/reviewed-ir/signature"
+  ],
+  "reports": {
+    "control-ordinary-source": {
+      "baseline": "5462bd3d1fc19ea1458b176af2c939486aa9b5a60323172945630adbc305b089",
+      "executables": [
+        {
+          "bounds": "d16b61987b6aa226ef254c014e8675e6078a8737b4010d380d522112e2963a8f",
+          "consumer": "31ec468a119a9cf3435ba19df9b40ed3216569869582969c27a16f47cfa5bd4c"
+        }
+      ],
+      "observed": "521a22e9bdb0f8dc97676ed4e01accfe1f469e67c7ceea84c3791ce928be33a7"
+    },
+    "control-reviewed-ir": {
+      "baseline": "5c7fb87d7530e091978fd4def0564d945469824f762f0ed037dc94dc3e0ebce9",
+      "executables": [
+        {
+          "bounds": "5b8c3561f4861bf8d98f38a1578a45a83b5ab76ba5791d27f02087a16bbc33a5",
+          "consumer": "ca3e4c626936c33b91713e66348253cb072c04b5b26532f50bd474a8fb38a7e7"
+        }
+      ],
+      "observed": "062e2bf1613689829cac4dd2d8d325dfb2bb9306302a9164ade3108c45db131c"
+    },
+    "repaired-portable": {
+      "baseline": "dfd4245967008a396bd2e05567759b3bee1ab8762abbd52e27fa10ce7e381c92",
+      "executables": [
+        {
+          "bounds": "b5cc21b82ddb95a6c374a74fe5e602b9f62149f0f254aa7e68a14cb4e425d41b",
+          "consumer": "2d1869f43456d47143aa9cd529baa45db207404912f225e9557d0178cb15e3cc"
+        },
+        {
+          "bounds": "0487142e065eb3135e96d839219ab13312242a8c9148491a90678beea533900f",
+          "consumer": "9cdda0c7e5c0f770168e5170b085082f06aeb5fcc4f0787654494292b3e8e524"
+        }
+      ],
+      "observed": "040dae5c7fcf8ac8d8baf9bacbce3c6b09fe3c60829f51af883c1ce7057eb572"
+    }
+  },
+  "suite": "specializations"
+}

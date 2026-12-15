@@ -7,6 +7,8 @@ import {verifiedRepairedNestedCases} from "./repaired-portable-nested-observatio
 import {repairedPortableReceipts,verifiedPortableRepairCases} from "./repaired-portable-receipts.mjs";
 import {repairedRecursiveReceiptPositions} from "./repaired-portable-recursive-receipt.mjs";
 import {repairedPortableAliasCases} from "./repaired-portable-alias.mjs";
+import {repairedPortableTicketPositions} from "./repaired-portable-ticket-inventory.mjs";
+import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
 const hash=value=>sha256(canonicalJson(value));
@@ -51,6 +53,46 @@ async function directFin(check)
 }
 
 /**
+ * Check the Ticket exchange, field and ownership programs against both authenticated products.
+ *
+ * @param check - Compare the full named installations, including the ownership probe.
+ */
+async function ticket(check)
+{
+	const earlier={
+		base: await read("../successor-c601940/portable-exchange-base-hosted")
+		, fields: await read("../successor-c601940/portable-fields-hosted")
+		, control: await read("portable-ticket-install-controls")
+	};
+	const raw=await read("portable-ticket-installs");
+	assert.equal(sha256(raw),"7e7a53ac265b72b36da9f5f6d7d7d09c8d23c358e5e1eb6b3da4bcf9ef51ea45");
+	const current=JSON.parse(raw);
+	const positions=repairedPortableTicketPositions(earlier,await read("managed-exchange"),await read("portable-ticket-hosted"),current,new Set());
+	const outputs=v=>Object.values(v.rows).map(row=>row.rust[0].witness.executables);
+	await check("old-portable-installs",JSON.parse(earlier.control),outputs);
+	await check("portable-installs",current,outputs);
+	return positions;
+}
+
+/**
+ * Verify the original uninstantiated-name refusals as well as all valid specializations.
+ *
+ * @param check - Compare the fresh control and repaired named installations.
+ */
+async function specializations(check)
+{
+	const positions=await installedSpecializationCases("portable",file=>read(file.slice(0,-5)),new Set());
+	const current=JSON.parse(await read("portable-specializations"));
+	for(const {route} of current.routes)
+	{
+		const control=JSON.parse(await read("portable-specializations-"+route+"-control"));
+		await check("control-"+route,control,v=>[rust(v.installed.runs)]);
+	}
+	await check("repaired-portable",current,v=>v.routes.map(row=>rust(row.installed.runs)));
+	return positions;
+}
+
+/**
  * Match the fresh installed callbacks to the exact release, leaving hosted executables untouched.
  *
  * @param check - Compare each full report with its original.
@@ -85,26 +127,28 @@ async function callback(check,suite)
  */
 export async function portableProcessAudit(suite,source)
 {
-	assert.ok(["nested","direct-fin","recursive","alias-callbacks"].includes(suite)||Object.hasOwn(repairedPortableReceipts,suite));
+	const handlers={nested,"direct-fin": directFin,ticket,specializations,recursive: callback,"alias-callbacks": callback};
+	assert.ok(Object.hasOwn(handlers,suite)||Object.hasOwn(repairedPortableReceipts,suite));
 	const full=typeof source==="function",reports={};
 	const check=async(name,baseline,outputs)=>{
 		const expected=structuredClone(baseline),targets=outputs(expected),fresh=full?await source(name):null;
 		const executables=full?outputs(fresh):source.reports[name].executables;
 		assert.equal(executables.length,targets.length,name);
-		for(const [i,pair] of executables.entries())
+		for(const [i,binaries] of executables.entries())
 		{
-			assert.deepEqual(Object.keys(pair).sort(),["bounds","consumer"]);
-			assert.notEqual(pair.bounds,pair.consumer);
-			for(const key of ["bounds","consumer"])
+			const names=suite==="ticket"?["bounds","consumer","observed"]:["bounds","consumer"];
+			assert.deepEqual(Object.keys(binaries).sort(),names);
+			assert.equal(new Set(Object.values(binaries)).size,names.length);
+			for(const key of names)
 			{
-				assert.match(pair[key],/^[0-9a-f]{64}$/u);
-				targets[i][key]=pair[key];
+				assert.match(binaries[key],/^[0-9a-f]{64}$/u);
+				targets[i][key]=binaries[key];
 			}
 		}
 		if(full)assert.deepEqual(fresh,expected,name);
 		reports[name]={baseline: hash(baseline),executables,observed: hash(expected)};
 	};
-	const qualify=suite==="nested"?nested:suite==="direct-fin"?directFin:callback;
+	const qualify=handlers[suite]??callback;
 	const positions=await qualify(check,suite);
 	const receipt={suite,positions,reports};
 	if(!full)assert.deepEqual(receipt,source);
