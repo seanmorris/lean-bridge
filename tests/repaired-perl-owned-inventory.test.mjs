@@ -1,3 +1,4 @@
+/** @file Verify repaired Perl ownership coverage and reject forged compiler comparisons. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
@@ -15,10 +16,16 @@ test("both compiler trials and fresh CPAN applications qualify exactly twenty ne
 	assert.throws(()=>qualify(first,second,installs,new Set([...previous,ids[0]])));
 });
 test("rehashing an altered compiler comparison cannot excuse shared build paths, a corrupt runtime, or a missing compiler trial",()=>{
-	for(const edit of [t=>t.captures[0].author=first.captures[0].author,t=>t.captures[0].packs.runtime.archive.sha256="0".repeat(64),
-		t=>t.producer.routes[1].archives=1,t=>delete t.sites.rows[2].clients.perl.xs.images["5.38.2-unthreaded"],
-		t=>t.captures[2].cpan=t.captures[2].native,t=>t.authors["reviewed-full"].review=null,t=>t.hosted.upload=first.hosted.upload]){
-		const bad=structuredClone(second);edit(bad);const {hosted,comparison,...remaining}=bad;bad.comparison=sha256(canonicalJson(remaining));assert.throws(()=>qualify(first,bad));
-	}
+	for(const edit of [
+		t=>t.captures[0].author=first.captures[0].author
+		, t=>t.captures[0].packs.runtime.archive.sha256="0".repeat(64)
+
+		, t=>t.producer.routes[1].archives=1
+		, t=>delete t.sites.rows[2].clients.perl.xs.images["5.38.2-unthreaded"]
+		, t=>t.captures[2].cpan=t.captures[2].native
+		, t=>t.authors["reviewed-full"].review=null
+		, t=>t.hosted.upload=first.hosted.upload]){
+		const bad=structuredClone(second);edit(bad);const remaining={...bad};delete remaining.hosted;delete remaining.comparison;bad.comparison=sha256(canonicalJson(remaining));assert.throws(()=>qualify(first,bad));
+		}
 	assert.throws(()=>qualify(first,first));assert.throws(()=>qualify(first,second,control));
 });

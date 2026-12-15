@@ -1,3 +1,4 @@
+/** @file Require authentic npm and Composer builds for PHP-Wasm price applications. */
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
@@ -15,22 +16,26 @@ test("only 16 new public positions follow from both authentic builds and their r
 	const ids=await installedZendPricePositions(read,new Set());assert.equal(ids.length,16);
 	await assert.rejects(()=>installedZendPricePositions(read,new Set([ids[0]])));
 	for(const edit of [
-		(p,s,d)=>p.groups.original.captures.reverse(),(p,s,d)=>p.log=proof.log,
-		(p,s,d)=>d.rows["reviewed-ir"].component.changed["compiled/php-wasm-component.json"].diffs["/phpHeadersSha256"].reverse(),
-		(p,s,d)=>delete d.rows["ordinary-source"].api.changed["composer.json"],(p,s,d)=>s.routes.reviewed=initial.routes.reviewed
+		p=>p.groups.original.captures.reverse(),p=>p.log=proof.log
+		, (p,s,d)=>d.rows["reviewed-ir"].component.changed["compiled/php-wasm-component.json"].diffs["/phpHeadersSha256"].reverse()
+		, (p,s,d)=>delete d.rows["ordinary-source"].api.changed["composer.json"]
+		, (p,s)=>s.routes.reviewed=initial.routes.reviewed
 	]){
 		const args=structuredClone([p,s,d]);edit(...args);assert.throws(()=>checkRepairedPrices(proof,initial,...args));
 	}
 });
 test("price evidence cannot substitute a runtime, an observer, a compiler route, or a loading mode",()=>{
 	for(const edit of [
-		s=>s.routes.reviewed=s.routes.ordinary,s=>s.routes.ordinary.observer.runtimeIdentity=s.routes.ordinary.tree,
-		s=>s.routes.reviewed.npm.direct["php-wasm"]="0.1.0",s=>s.routes.ordinary.npm.packages["php-wasm"].files="0".repeat(64),
-		s=>delete s.routes.reviewed.composer.packages["brick/math"],s=>s.routes.ordinary.npm.packages["@example/tariff-quotes"].dependencies={},
-		s=>s.routes.reviewed.clients.application=s.routes.reviewed.clients["installed.mjs"],
-		s=>s.routes.reviewed.stages.relocated=s.routes.ordinary.tree,
-		s=>{const st=s.routes.reviewed.stages;st.installed.fields.observations.pop();st.relocated=sha256(canonicalJson(st.installed));},
-		s=>{const st=s.routes.ordinary.stages;st.installed.application.observations[0].result.application[0]="41";st.relocated=sha256(canonicalJson(st.installed));}
+		s=>s.routes.reviewed=s.routes.ordinary
+		, s=>s.routes.ordinary.observer.runtimeIdentity=s.routes.ordinary.tree
+		, s=>s.routes.reviewed.npm.direct["php-wasm"]="0.1.0"
+		, s=>s.routes.ordinary.npm.packages["php-wasm"].files="0".repeat(64)
+		, s=>delete s.routes.reviewed.composer.packages["brick/math"]
+		, s=>s.routes.ordinary.npm.packages["@example/tariff-quotes"].dependencies={}
+		, s=>s.routes.reviewed.clients.application=s.routes.reviewed.clients["installed.mjs"]
+		, s=>s.routes.reviewed.stages.relocated=s.routes.ordinary.tree
+		, s=>{const st=s.routes.reviewed.stages;st.installed.fields.observations.pop();st.relocated=sha256(canonicalJson(st.installed));}
+		, s=>{const st=s.routes.ordinary.stages;st.installed.application.observations[0].result.application[0]="41";st.relocated=sha256(canonicalJson(st.installed));}
 	]){
 		const bad=structuredClone(initial);edit(bad);assert.throws(()=>check(bad),undefined,String(edit));
 	}

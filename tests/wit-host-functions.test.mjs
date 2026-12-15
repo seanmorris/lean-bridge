@@ -45,7 +45,9 @@ const fixture = async () => {
 		, nativeEffects: []
 		, asyncIterators: []};
 	return {...reconcileHostExports({component, ir, metadata, selection}), ir
-		, descriptor: witApplicationHostImports(ir), name: component.name, version: component.version};
+		, descriptor: witApplicationHostImports(ir)
+		, name: component.name
+		, version: component.version};
 };
 
 test("WIT callers receive nominal functions, not integer tickets or host callback registrations", async () => {
@@ -82,4 +84,5 @@ test("real component tooling accepts the function resource methods, repr convers
 		await run(["component", "embed", "wit", "--world", "bridge", "api.wat", "-o", "api.core"]);
 		await run(["component", "new", "api.core", "-o", "api.wasm"]);
 		await run(["validate", "api.wasm"]);
-	});
+	}
+);
