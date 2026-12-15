@@ -1934,7 +1934,7 @@ jobs:
       - name: Check documentation API captures through compiler-backed public analysis
         run: LEAN_BRIDGE_BUILD_BACKEND=nix node scripts/capture-reference-apis.mjs
       - name: Build and consume a Lean project through the tarball-installed CLI
-        run: npm run acceptance:cli-package -- --candidate build/cli-package --output build/cli-package-acceptance --backend nix
+        run: npm run acceptance:cli-package -- --candidate build/cli-package --runtime build/consumer-ci-runtime/lazy --output build/cli-package-acceptance --backend nix
       - name: Install the disposable npm registry
         run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0
       - name: Publish through the installed CLI and consume only the component
@@ -1942,6 +1942,7 @@ jobs:
           node scripts/check-local-npm-release.mjs
           --verdaccio build/registry-tools/node_modules/.bin/verdaccio
           --candidate build/cli-package --output build/cli-registry-acceptance
+          --runtime build/consumer-ci-runtime/lazy
           --backend nix --browsers chromium,firefox,webkit
       - name: Preserve the CLI candidate and installed-author evidence
         if: always()

@@ -298,6 +298,710 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "86008cb5068f8473c77809f503b26c1d08abb36f2c0fb52fd50ad28e4a208635",
+      "edits": [
+        {
+          "start": 251,
+          "current": "import {beforeInstalledReleaseSource} from \"../../tests/helpers/installed-release-source-history.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1228,
+          "current": "",
+          "previous": "\tconst sources=phpWorkerSources(p=>readFileSync(new URL(\"../../\"+p,import.meta.url)));\n"
+        },
+        {
+          "start": 1436,
+          "current": "\tconst repaired=\"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285\";\n\tconst sources=phpWorkerSources(path=>{\n\t\tconst bytes=readFileSync(new URL(\"../../\"+path,import.meta.url));\n\t\treturn path===runner?beforeInstalledReleaseSource(path,bytes,repaired):bytes;\n\t});\n\tassert.equal(sources[runner],repaired);\n",
+          "previous": "\tassert.equal(sources[runner],\"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285\");\n"
+        }
+      ],
+      "path": "scripts/lib/candidate-php-worker-cells.mjs",
+      "previousSha256": "c6da2f1b534d2d1e01ad9665c8fca0f39d09e1c29aef00212164ed2c9805b2c9"
+    },
+    {
+      "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "9469f13746a11fadfe105ceef953f4dfc8df19d9844847fa353a86d1cfd5ab99",
+      "edits": [
+        {
+          "start": 651,
+          "current": "import {beforeInstalledReleaseSource} from \"./installed-release-source-history.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1568,
+          "current": "test(\"PHP worker replay authenticates the repaired launcher and leaves unknown edits untouched\",()=>{\n\tconst path=\"tests/helpers/native-effect-consumers.mjs\";\n\tconst bytes=readFileSync(new URL(\"../../\"+path,import.meta.url));\n\tconst repaired=\"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285\";\n\tassert.equal(sha256(beforeInstalledReleaseSource(path,bytes,repaired)),repaired);\n\tconst edited=Buffer.concat([bytes,Buffer.from(\"\\n\")]);\n\tassert.equal(beforeInstalledReleaseSource(path,edited,repaired),edited);\n});\n",
+          "previous": ""
+        },
+        {
+          "start": 2255,
+          "current": "\t\t, x=>{x.pins[\"tests/helpers/native-effect-consumers.mjs\"]=sha256(readFileSync(\"tests/helpers/native-effect-consumers.mjs\"));}\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/candidate-php-worker-ledger-checks.mjs",
+      "previousSha256": "bfe4842ccc75ba6e3fea8a1bcd8258fa2ac51690eb65230389407a4997adda68"
+    },
+    {
+      "previousCommit": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "2e8c73738f4ea17a39255df1aa10c86c11283624315d97bda6d137c4dbf75e82",
+      "edits": [
+        {
+          "start": 78134,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 95329,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 111630,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 126398,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 135680,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 145305,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 168689,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 181658,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 196553,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 209337,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 222557,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 231090,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 239520,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 248537,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 256911,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 276191,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 286030,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 298165,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 316763,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 326059,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 338742,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 347997,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 357280,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 366413,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 375272,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 382659,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 390583,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 401229,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 415335,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 422433,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 432662,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 440406,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 446780,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 452943,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 459040,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 465561,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 473227,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 482521,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 493743,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 503440,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 524575,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 533140,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 544148,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 576033,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 582662,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 592921,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 613794,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 622317,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 633267,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 664785,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 674004,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 681344,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 693627,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 700487,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 709515,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 723541,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 734583,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 748631,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 759377,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 771448,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 782736,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 791319,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 797777,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 806163,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 823753,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 844749,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 900090,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1012152,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1072393,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1079787,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1086385,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1093487,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1100987,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1108037,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1115647,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1137621,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1149508,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1157379,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1167344,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1167818,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1177458,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1177932,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1189219,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1189868,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1221780,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1222429,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1252059,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1252708,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1285045,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1285859,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1324846,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1325962,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1351422,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1352382,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1373959,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1375062,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1393626,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1394729,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1417014,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1417817,
+          "current": "          \"sha256\": \"71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980\"\n",
+          "previous": "          \"sha256\": \"93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5\"\n"
+        },
+        {
+          "start": 1428642,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1451788,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        },
+        {
+          "start": 1951925,
+          "current": "          \"sha256\": \"50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d\"\n",
+          "previous": "          \"sha256\": \"9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "0f67418cb7ea6afd8eb17ce915047cab6e983793142018094cb18b69f085f3a7"
+    },
+    {
+      "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "50ca1255c0ba124889d4b10e51a0a47d13a170b23db227ca6faa3c0f02770f8d",
+      "edits": [
+        {
+          "start": 94730,
+          "current": "        run: npm run acceptance:cli-package -- --candidate build/cli-package --runtime build/consumer-ci-runtime/lazy --output build/cli-package-acceptance --backend nix\n",
+          "previous": "        run: npm run acceptance:cli-package -- --candidate build/cli-package --output build/cli-package-acceptance --backend nix\n"
+        },
+        {
+          "start": 95355,
+          "current": "          --runtime build/consumer-ci-runtime/lazy\n",
+          "previous": ""
+        }
+      ],
+      "path": ".github/workflows/consumer-matrix.yml",
+      "previousSha256": "9b867ee8ed506e735f4e477e4b444d9d19acd0a4ccc595d7c99f519e2cf21690"
+    },
+    {
+      "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "71331a497a9b0f3a2543627b2878d9acdeae769dc68be4bd393d454e2ac9a980",
+      "edits": [
+        {
+          "start": 169405,
+          "current": "  --runtime build/consumer-ci-runtime/lazy \\\n",
+          "previous": ""
+        },
+        {
+          "start": 169858,
+          "current": "Pass the same prepared runtime and any optional compiler input flags to packaging and acceptance. The verifier rebuilds the CLI in a fresh directory from this checkout, then checks the entire report and every byte of the candidate tarball. An old archive with its own valid report fails when the sources or runtime differ. The installed CLI never receives these build inputs.\n\n",
+          "previous": ""
+        },
+        {
+          "start": 173149,
+          "current": "  --runtime build/consumer-ci-runtime/lazy \\\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/contributing/testing.md",
+      "previousSha256": "93c4eb5f2c6fe1581205656f5af1ff354ba592a85d3efa20ee855f74ba651ae5"
+    },
+    {
+      "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "8a3301e43b79453225a469823b9d9974b66bbdf591f22b05a2eb1a2f0c69b80b",
+      "edits": [
+        {
+          "start": 633,
+          "current": "import { cliInputFlags, verifyCliCandidate } from \"./lib/verify-cli-candidate.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 918,
+          "current": "\tif(![\"--archive\", \"--candidate\", \"--output\", \"--backend\", \"--registry\", ...cliInputFlags].includes(key) || options.has(key) || !value || value.startsWith(\"--\"))\n\t\tthrow new Error(\"Usage: check-cli-package.mjs (--archive CLI_TARBALL | --candidate PACKAGE_DIRECTORY --runtime PREPARED_RUNTIME) --output NEW_DIRECTORY [--backend docker|nix]\");\n",
+          "previous": "\tif(![\"--archive\", \"--candidate\", \"--output\", \"--backend\", \"--registry\"].includes(key) || options.has(key) || !value || value.startsWith(\"--\"))\n\t\tthrow new Error(\"Usage: check-cli-package.mjs (--archive CLI_TARBALL | --candidate PACKAGE_DIRECTORY) --output NEW_DIRECTORY [--backend docker|nix]\");\n"
+        },
+        {
+          "start": 2477,
+          "current": "const bytes = await readFile(archive);\nconst archiveSha256 = createHash(\"sha256\").update(bytes).digest(\"hex\");\nif(candidate !== null)\n\tawait verifyCliCandidate(bytes, record, {\n\t\truntimeRoot: options.get(\"--runtime\")\n\t\t, phpWasmInputsRoot: options.get(\"--php-wasm-inputs\")\n\t\t, javascriptWasmInputsRoot: options.get(\"--javascript-wasm-inputs\")\n\t\t, javascriptTaskInputsRoot: options.get(\"--javascript-task-inputs\")\n\t});\nelse assert.ok(!registry && !cliInputFlags.some(flag => options.has(flag)), \"Registry rehearsal and build inputs require --candidate\");\n",
+          "previous": "const archiveSha256 = createHash(\"sha256\").update(await readFile(archive)).digest(\"hex\");\nif(record !== null) assert.equal(archiveSha256, record.archive.sha256, \"CLI archive differs from its packaging report\");\n"
+        },
+        {
+          "start": 4981,
+          "current": "\tconst verifiedArchive = join(scratch, basename(archive));\n\tawait writeFile(verifiedArchive, bytes, { flag: \"wx\" });\n\tlet cliCoordinate = verifiedArchive;\n",
+          "previous": "\tlet cliCoordinate = archive;\n"
+        },
+        {
+          "start": 5383,
+          "current": "\t\tawait client.publish({ archivePath: verifiedArchive, registry, token, coordinate: cliCoordinate, tag: \"next\", access: \"public\" });\n",
+          "previous": "\t\tawait client.publish({ archivePath: archive, registry, token, coordinate: cliCoordinate, tag: \"next\", access: \"public\" });\n"
+        },
+        {
+          "start": 12008,
+          "current": "\tconst resultCall = await run(\"Call the generated public API\", process.execPath, [\"--input-type=module\", \"-e\", invocation], consumer);\n\tassert.equal(resultCall.stderr, \"\", \"Installed component emitted diagnostics\");\n\tconst calls = JSON.parse(resultCall.stdout);\n",
+          "previous": "\tconst calls = JSON.parse((await run(\"Call the generated public API\", process.execPath, [\"--input-type=module\", \"-e\", invocation], consumer)).stdout);\n"
+        },
+        {
+          "start": 12544,
+          "current": "\t\t, candidateReproduced: candidate !== null\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/check-cli-package.mjs",
+      "previousSha256": "d7bb8bbc7b4644fb7caee34a0f3fabd5840c7ab265a9f88cf1dec7888698435d"
+    },
+    {
+      "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "ca1d35da6b40ba8965e03790ad71d22c0f0937630f11ac4d6aa20200bdb8cd2c",
+      "edits": [
+        {
+          "start": 479,
+          "current": "import { cliInputFlags } from \"./lib/verify-cli-candidate.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 708,
+          "current": "\tassert.ok([\"--candidate\", \"--output\", \"--verdaccio\", \"--backend\", \"--browsers\", ...cliInputFlags].includes(name) && !options.has(name) && value && !value.startsWith(\"--\"), \"Unknown, duplicate, or incomplete rehearsal option\");\n",
+          "previous": "\tassert.ok([\"--candidate\", \"--output\", \"--verdaccio\", \"--backend\", \"--browsers\"].includes(name) && !options.has(name) && value && !value.startsWith(\"--\"), \"Unknown, duplicate, or incomplete rehearsal option\");\n"
+        },
+        {
+          "start": 965,
+          "current": "assert.ok(options.has(\"--candidate\") && options.has(\"--output\") && options.has(\"--runtime\"), \"Supply --candidate, --runtime and a new --output directory\");\nconst inputs = cliInputFlags.filter(flag => options.has(flag)).flatMap(flag => [flag, resolve(options.get(flag))]);\n",
+          "previous": "assert.ok(options.has(\"--candidate\") && options.has(\"--output\"), \"Supply --candidate and a new --output directory\");\n"
+        },
+        {
+          "start": 3270,
+          "current": "\tconst child = spawn(process.execPath, [resolve(\"scripts/check-cli-package.mjs\"), \"--candidate\", resolve(options.get(\"--candidate\")), ...inputs, \"--output\", resolve(options.get(\"--output\")), \"--registry\", registry, \"--backend\", options.get(\"--backend\") ?? \"docker\"], {\n",
+          "previous": "\tconst child = spawn(process.execPath, [resolve(\"scripts/check-cli-package.mjs\"), \"--candidate\", resolve(options.get(\"--candidate\")), \"--output\", resolve(options.get(\"--output\")), \"--registry\", registry, \"--backend\", options.get(\"--backend\") ?? \"docker\"], {\n"
+        }
+      ],
+      "path": "scripts/check-local-npm-release.mjs",
+      "previousSha256": "1d68df8b42af70d3ac790ac441494b9700779f7253daff902800fba122acb700"
+    },
+    {
+      "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
+      "currentSha256": "e638dd60282848a99e6b32c319c8dc71a5ba23286ebf5446c67859427e6f58cc",
+      "edits": [
+        {
+          "start": 220,
+          "current": "import { spawnSync } from \"node:child_process\";\nimport { access, appendFile, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from \"node:fs/promises\";\n",
+          "previous": "import { mkdtemp, readFile, rm } from \"node:fs/promises\";\n"
+        },
+        {
+          "start": 555,
+          "current": "import { verifyCliCandidate } from \"../../scripts/lib/verify-cli-candidate.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 2138,
+          "current": "test(\"a valid earlier CLI report cannot vouch for different release sources or runtime bytes\", async t => {\n\tconst scratch = await mkdtemp(join(tmpdir(), \"cli-candidate-check-\"));\n\tt.after(() => rm(scratch, { recursive: true, force: true }));\n\tconst runtimeRoot = join(scratch, \"runtime\");\n\tawait mkdir(runtimeRoot);\n\tawait writeFile(join(runtimeRoot, \"main.wasm\"), Buffer.from(\"0061736d01000000\", \"hex\"));\n\tawait writeFile(join(runtimeRoot, \"main.mjs\"), \"export default 1;\\n\");\n\tconst current = await buildCliNpmPackage({ runtimeRoot, outputRoot: join(scratch, \"current\") });\n\tconst bytes = await readFile(current.archive);\n\tconst verify = (data, report) => verifyCliCandidate(data, report, { runtimeRoot });\n\tawait verify(bytes, current.report);\n\tawait assert.rejects(verifyCliCandidate(bytes, current.report, {}), /prepared --runtime/u);\n\tawait assert.rejects(verify(bytes.subarray(1), current.report), /differs from its packaging report/u);\n\tawait assert.rejects(verify(bytes, { ...current.report, productionApproved: true }), /report does not match/u);\n\n\t// Recreate the source-only drift behind #116 without changing the checkout.\n\tconst manifest = \"config/cli-package.v1.json\";\n\tawait mkdir(join(current.directory, \"config\"), { recursive: true });\n\tawait copyFile(manifest, join(current.directory, manifest));\n\tawait appendFile(join(current.directory, \"nix/perl-engine-source-boundary.json\"), \"\\n\");\n\tconst stale = await buildCliNpmPackage({\n\t\tprojectRoot: current.directory, runtimeRoot\n\t\t, outputRoot: join(scratch, \"older\")\n\t});\n\tconst other = await readFile(stale.archive);\n\tassert.equal(sha256(other), stale.report.archive.sha256);\n\tconst output = join(scratch, \"unexpected-install\");\n\tconst rejected = spawnSync(process.execPath, [\n\t\t\"scripts/check-cli-package.mjs\", \"--candidate\", stale.output\n\t\t, \"--runtime\", runtimeRoot, \"--output\", output\n\t], { encoding: \"utf8\", timeout: 90_000 });\n\tassert.ifError(rejected.error);\n\tassert.equal(rejected.status, 1);\n\tassert.match(rejected.stderr, /CLI archive does not reproduce/u);\n\tawait assert.rejects(access(output), { code: \"ENOENT\" });\n\tawait writeFile(join(runtimeRoot, \"main.mjs\"), \"export default 2;\\n\");\n\tawait assert.rejects(verify(bytes, current.report), /does not reproduce/u);\n});\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/installed-release-cli-tests.mjs",
+      "previousSha256": "17fd22fc6255b58ba4194ef75194d92341ecbdc65f73cd4a905108469ba3b109"
+    },
+    {
       "baseline": "74c768d745741083df3d55c8ff851692114430b2",
       "currentSha256": "9fe494335334844ea69181b3816135185da03d29b323246795b534482cadccf2",
       "edits": [

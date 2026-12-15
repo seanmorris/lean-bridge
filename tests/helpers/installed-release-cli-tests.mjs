@@ -5,11 +5,13 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { access, appendFile, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, posix } from "node:path";
 import test from "node:test";
 import { buildCliNpmPackage } from "../../src/release/cli-npm-package.mjs";
+import { verifyCliCandidate } from "../../scripts/lib/verify-cli-candidate.mjs";
 import { readClosedPackageTarGz } from "./closed-package-tar.mjs";
 import { moduleSpecifiers } from "./module-closure.mjs";
 import { sha256 } from "./source-history-digest.mjs";
@@ -49,6 +51,45 @@ test("engine validation distinguishes an omitted archive member from a filtered 
 		assert.throws(() => checkEngine(files, filtered), { actual: [module + " needs " + omitted] });
 		assert.throws(() => checkEngine(truncated, complete), { actual: ["archive omits " + omitted] });
 	}
+});
+
+test("a valid earlier CLI report cannot vouch for different release sources or runtime bytes", async t => {
+	const scratch = await mkdtemp(join(tmpdir(), "cli-candidate-check-"));
+	t.after(() => rm(scratch, { recursive: true, force: true }));
+	const runtimeRoot = join(scratch, "runtime");
+	await mkdir(runtimeRoot);
+	await writeFile(join(runtimeRoot, "main.wasm"), Buffer.from("0061736d01000000", "hex"));
+	await writeFile(join(runtimeRoot, "main.mjs"), "export default 1;\n");
+	const current = await buildCliNpmPackage({ runtimeRoot, outputRoot: join(scratch, "current") });
+	const bytes = await readFile(current.archive);
+	const verify = (data, report) => verifyCliCandidate(data, report, { runtimeRoot });
+	await verify(bytes, current.report);
+	await assert.rejects(verifyCliCandidate(bytes, current.report, {}), /prepared --runtime/u);
+	await assert.rejects(verify(bytes.subarray(1), current.report), /differs from its packaging report/u);
+	await assert.rejects(verify(bytes, { ...current.report, productionApproved: true }), /report does not match/u);
+
+	// Recreate the source-only drift behind #116 without changing the checkout.
+	const manifest = "config/cli-package.v1.json";
+	await mkdir(join(current.directory, "config"), { recursive: true });
+	await copyFile(manifest, join(current.directory, manifest));
+	await appendFile(join(current.directory, "nix/perl-engine-source-boundary.json"), "\n");
+	const stale = await buildCliNpmPackage({
+		projectRoot: current.directory, runtimeRoot
+		, outputRoot: join(scratch, "older")
+	});
+	const other = await readFile(stale.archive);
+	assert.equal(sha256(other), stale.report.archive.sha256);
+	const output = join(scratch, "unexpected-install");
+	const rejected = spawnSync(process.execPath, [
+		"scripts/check-cli-package.mjs", "--candidate", stale.output
+		, "--runtime", runtimeRoot, "--output", output
+	], { encoding: "utf8", timeout: 90_000 });
+	assert.ifError(rejected.error);
+	assert.equal(rejected.status, 1);
+	assert.match(rejected.stderr, /CLI archive does not reproduce/u);
+	await assert.rejects(access(output), { code: "ENOENT" });
+	await writeFile(join(runtimeRoot, "main.mjs"), "export default 2;\n");
+	await assert.rejects(verify(bytes, current.report), /does not reproduce/u);
 });
 
 test("the packed CLI supplies every filtered Nix engine and its literal assets", async t => {

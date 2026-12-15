@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {beforeInstalledReleaseSource} from "../../tests/helpers/installed-release-source-history.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 import {phpWorkerSources} from "./candidate-php-worker-contract.mjs";
 import {phpWorkerInstall,phpWorkerLane} from "./candidate-php-worker-replay.mjs";
@@ -16,11 +17,15 @@ export function phpWorkerKeys(r)
 	const {scope,hosted,comparison,log,...c}=r;
 	assert.deepEqual([scope,c.schemaVersion,c.candidate,c.verifier,hosted.run,hosted.job,hosted.attempt],["installed-composer-workers",1,corpusCandidate,phpWorkerLane.verifier,phpWorkerLane.run,phpWorkerLane.job,1]);hex(log);
 	assert.equal(comparison,hash(c));
-	const sources=phpWorkerSources(p=>readFileSync(new URL("../../"+p,import.meta.url)));
 	// The shared runner changed only its C/C++ SDK layout between 226b7fe8
 	// and f3376a0. Authenticate both ends, not whichever digest was reported.
 	const runner="tests/helpers/native-effect-consumers.mjs";
-	assert.equal(sources[runner],"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285");
+	const repaired="3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285";
+	const sources=phpWorkerSources(path=>{
+		const bytes=readFileSync(new URL("../../"+path,import.meta.url));
+		return path===runner?beforeInstalledReleaseSource(path,bytes,repaired):bytes;
+	});
+	assert.equal(sources[runner],repaired);
 	assert.deepEqual(c.pins,{...sources,[runner]: "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651"});
 	const keys=["control",...["first","second"].flatMap(p=>routes.map(v=>p+"-"+v))];
 	assert.deepEqual(Object.keys(hosted.uploads).sort(),keys.sort());

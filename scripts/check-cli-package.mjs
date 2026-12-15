@@ -13,6 +13,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { createNpmCliRegistryClient } from "../src/release/npm-registry-adapter.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
+import { cliInputFlags, verifyCliCandidate } from "./lib/verify-cli-candidate.mjs";
 
 const execute = promisify(execFile);
 const options = new Map();
@@ -20,8 +21,8 @@ for(let index = 2; index < process.argv.length; index += 2)
 {
 	const key = process.argv[index];
 	const value = process.argv[index + 1];
-	if(!["--archive", "--candidate", "--output", "--backend", "--registry"].includes(key) || options.has(key) || !value || value.startsWith("--"))
-		throw new Error("Usage: check-cli-package.mjs (--archive CLI_TARBALL | --candidate PACKAGE_DIRECTORY) --output NEW_DIRECTORY [--backend docker|nix]");
+	if(!["--archive", "--candidate", "--output", "--backend", "--registry", ...cliInputFlags].includes(key) || options.has(key) || !value || value.startsWith("--"))
+		throw new Error("Usage: check-cli-package.mjs (--archive CLI_TARBALL | --candidate PACKAGE_DIRECTORY --runtime PREPARED_RUNTIME) --output NEW_DIRECTORY [--backend docker|nix]");
 	options.set(key, value);
 }
 assert.ok(options.has("--archive") !== options.has("--candidate") && options.has("--output"), "Choose one --archive or --candidate, and supply --output");
@@ -40,8 +41,16 @@ const backend = options.get("--backend") ?? "docker";
 const registry = options.get("--registry");
 if(registry) assert.ok(new URL(registry).protocol === "http:" && ["localhost", "127.0.0.1"].includes(new URL(registry).hostname), "Rehearsal registry must be loopback HTTP");
 assert.ok(["docker", "nix"].includes(backend), "--backend must be docker or nix");
-const archiveSha256 = createHash("sha256").update(await readFile(archive)).digest("hex");
-if(record !== null) assert.equal(archiveSha256, record.archive.sha256, "CLI archive differs from its packaging report");
+const bytes = await readFile(archive);
+const archiveSha256 = createHash("sha256").update(bytes).digest("hex");
+if(candidate !== null)
+	await verifyCliCandidate(bytes, record, {
+		runtimeRoot: options.get("--runtime")
+		, phpWasmInputsRoot: options.get("--php-wasm-inputs")
+		, javascriptWasmInputsRoot: options.get("--javascript-wasm-inputs")
+		, javascriptTaskInputsRoot: options.get("--javascript-task-inputs")
+	});
+else assert.ok(!registry && !cliInputFlags.some(flag => options.has(flag)), "Registry rehearsal and build inputs require --candidate");
 await mkdir(dirname(output), { recursive: true });
 await mkdir(output);
 const scratch = await mkdtemp(join(dirname(output), ".lean-bridge-installed-cli-"));
@@ -87,14 +96,16 @@ try
 	await writeFile(join(scratch, "global-npmrc"), "");
 	for(const directory of [author, consumer])
 		await writeFile(join(directory, "package.json"), JSON.stringify({ name: "cli-release-acceptance", version: "1.0.0", private: true }));
-	let cliCoordinate = archive;
+	const verifiedArchive = join(scratch, basename(archive));
+	await writeFile(verifiedArchive, bytes, { flag: "wx" });
+	let cliCoordinate = verifiedArchive;
 	if(registry)
 	{
 		const client = createNpmCliRegistryClient();
 		const token = process.env.LEAN_BRIDGE_REHEARSAL_TOKEN;
 		assert.ok(token, "Local registry token is required");
 		cliCoordinate = `${record.package.name}@${record.package.version}`;
-		await client.publish({ archivePath: archive, registry, token, coordinate: cliCoordinate, tag: "next", access: "public" });
+		await client.publish({ archivePath: verifiedArchive, registry, token, coordinate: cliCoordinate, tag: "next", access: "public" });
 		const { privateKey, publicKey } = generateKeyPairSync("ed25519");
 		await writeFile(join(scratch, "public.pem"), publicKey.export({ type: "spki", format: "pem" }));
 		await writeFile(join(project, "lean-bridge.cli.json"), JSON.stringify({
@@ -172,13 +183,16 @@ try
 		'import { add, isEmpty } from "onboarding-small";'
 		, 'console.log(JSON.stringify({ add: String(add(100n, 23n)), empty: isEmpty(""), nonempty: isEmpty("browser") }));'
 	].join("\n");
-	const calls = JSON.parse((await run("Call the generated public API", process.execPath, ["--input-type=module", "-e", invocation], consumer)).stdout);
+	const resultCall = await run("Call the generated public API", process.execPath, ["--input-type=module", "-e", invocation], consumer);
+	assert.equal(resultCall.stderr, "", "Installed component emitted diagnostics");
+	const calls = JSON.parse(resultCall.stdout);
 	assert.deepEqual(calls, { add: "123", empty: true, nonempty: false });
 	await writeFile(join(output, "acceptance.json"), `${JSON.stringify({
 		schemaVersion: 1
 		, kind: "lean-bridge-installed-cli-acceptance"
 		, status: "passed"
 		, archiveSha256, version, backend, calls
+		, candidateReproduced: candidate !== null
 		, checkoutInstalled: false
 		, runtimeOverride: false
 		, installationScripts: false

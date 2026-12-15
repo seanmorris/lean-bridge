@@ -9,6 +9,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {corpusCandidate} from "../../scripts/lib/candidate-npm-corpus.mjs";
 import {checkPhpWorkerAuthor} from "../../scripts/lib/candidate-php-worker-author.mjs";
 import {addPhpWorkerCells,phpWorkerKeys} from "../../scripts/lib/candidate-php-worker-cells.mjs";
+import {beforeInstalledReleaseSource} from "./installed-release-source-history.mjs";
 const read=f=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+f+".json",import.meta.url)),ledger=JSON.parse(read("ledger"));
 test("twenty distinct native PHP cells; fields, sync iterators, independently installed peers and PHP-Wasm stay out",()=>{
 	const want=["ordinary-source","reviewed-ir"].flatMap(route=>[
@@ -17,9 +18,18 @@ test("twenty distinct native PHP cells; fields, sync iterators, independently in
 	const m=new Map();assert.equal(addPhpWorkerCells(m,ledger,read),20);assert.deepEqual([...m.keys()].sort(),want.sort());
 	const collision=new Map([[want.at(-1),"prior"]]);assert.throws(()=>addPhpWorkerCells(collision,ledger,read));assert.equal(collision.size,1);
 });
+test("PHP worker replay authenticates the repaired launcher and leaves unknown edits untouched",()=>{
+	const path="tests/helpers/native-effect-consumers.mjs";
+	const bytes=readFileSync(new URL("../../"+path,import.meta.url));
+	const repaired="3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285";
+	assert.equal(sha256(beforeInstalledReleaseSource(path,bytes,repaired)),repaired);
+	const edited=Buffer.concat([bytes,Buffer.from("\n")]);
+	assert.equal(beforeInstalledReleaseSource(path,edited,repaired),edited);
+});
 test("a fabricated comparison cannot replace a missing observation, different library, or duplicate upload",()=>{
 	for(const mutate of [
 		x=>{x.trials.pop();}
+		, x=>{x.pins["tests/helpers/native-effect-consumers.mjs"]=sha256(readFileSync("tests/helpers/native-effect-consumers.mjs"));}
 		, x=>{x.hosted.uploads["second-reviewed"].upload=x.hosted.uploads["first-reviewed"].upload;}
 		, x=>{for(const t of x.trials)delete t.packs.ordinary.libraries["liblb_php_host_"+t.packs.ordinary.component+".so"];}
 		, x=>{for(const t of x.trials)t.packs.ordinary.sites.checked.errors=[];}

@@ -2646,10 +2646,13 @@ For the full author check, prepare the existing shared runtime, then package tha
 npm run build:cli-package -- \
   --runtime build/consumer-ci-runtime/lazy --output build/cli-package
 npm run acceptance:cli-package -- \
+  --runtime build/consumer-ci-runtime/lazy \
   --candidate build/cli-package --output build/cli-package-acceptance --backend nix
 ```
 
 `build/consumer-ci-runtime/lazy` is the `universal-core-artifacts` runtime prepared by `npm run test:consumer:node`. Another reviewed runtime directory can be supplied explicitly. Select `--backend docker` when using Docker. The daemon must see the same filesystem paths as the CLI installation and acceptance output.
+
+Pass the same prepared runtime and any optional compiler input flags to packaging and acceptance. The verifier rebuilds the CLI in a fresh directory from this checkout, then checks the entire report and every byte of the candidate tarball. An old archive with its own valid report fails when the sources or runtime differ. The installed CLI never receives these build inputs.
 
 The acceptance runner installs the original CLI tarball with scripts disabled, creates an independent committed Lake project, builds and reproduces its packages without a runtime-path override, then calls the generated exports from a separate installed consumer. It retains the candidate reports and command logs, and removes its own scratch directory after success. It performs no registry upload.
 
@@ -2681,6 +2684,7 @@ npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund 
 node scripts/check-local-npm-release.mjs \
   --verdaccio build/registry-tools/node_modules/.bin/verdaccio \
   --candidate build/cli-package --output build/cli-registry-acceptance \
+  --runtime build/consumer-ci-runtime/lazy \
   --backend nix --browsers chromium,firefox,webkit
 ```
 
