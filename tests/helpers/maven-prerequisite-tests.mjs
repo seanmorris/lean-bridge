@@ -87,6 +87,34 @@ test("Maven bootstrap refuses unrelated failures, timeouts, cancellation and off
 	assert.equal(isMavenPrerequisiteResolutionFailure(failure(goal, { details: { stderr: tail.replace("3.1.4", "3.1.40") } }), goal), false);
 });
 
+test("Maven Central throttling survives a long plugin descriptor stack without expanding logged output", async () => {
+	const goal = mavenPrerequisiteGoals[2];
+	const transfer = "Could not transfer artifact org.apache.maven.plugins:maven-dependency-plugin:pom:3.8.1 "
+		+ "from/to central (https://repo.maven.apache.org/maven2): status code: 429, reason phrase: Too Many Requests (429)";
+	const wrapped = stdout => new Error("mvn failed", {
+		cause: Object.assign(new Error("execFile failed"), { code: 1, stdout, stderr: "" })
+	});
+	const stack = "\n    at org.eclipse.aether.connector.basic.ArtifactTransportListener.transferFailed".repeat(120);
+	const error = wrapped(transfer + stack);
+	assert.equal(isMavenPrerequisiteResolutionFailure(wrapped(transfer), goal), true);
+	for(const invalid of [
+		transfer.replace("3.8.1", "3.8.10")
+		, transfer.replace("maven-dependency-plugin", "another-plugin")
+		, transfer.replace("repo.maven.apache.org", "other.invalid")
+		, stack
+	]) assert.equal(isMavenPrerequisiteResolutionFailure(wrapped(invalid), goal), false);
+	const delays = [], events = [];
+	const result = await runMavenPrerequisite([goal], async args => {
+		if(!args.includes("--update-snapshots")) throw error;
+		return "resolved";
+	}, { pause: ms => delays.push(ms), diagnostic: event => events.push(event) });
+	assert.equal(result, "resolved");
+	assert.deepEqual(delays, [30_000]);
+	assert.equal(events.length, 1);
+	assert.equal(events[0].stdout, stack.slice(-8000));
+	assert.equal(events[0].retry, true);
+});
+
 test("Maven prerequisite diagnostics preserve actual process errors without retrying general tool failures", async () => {
 	const goal = mavenPrerequisiteGoals[0], diagnostics = []; let calls = 0;
 	const output = failure(goal).details.stdout;
