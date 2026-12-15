@@ -45,7 +45,7 @@ export async function repairedRecursiveInstalls(record)
 {
 	const {scope,product,verifier,rows,roots,captures,rootHash,comparison,hosted,trials,installs,image}=record;
 	assert.deepEqual([scope,product,verifier,hosted.run,hosted.job,hosted.attempt],["repaired-stock-recursive-sdk",workshopPackageProduct,recursiveRepairOrigin.verifier,recursiveRepairOrigin.run,recursiveRepairOrigin.job,1]);
-	assert.match(image,/^sha256:[a-f0-9]{64}$/u);assert.deepEqual(hosted,{run:recursiveRepairOrigin.run,job:recursiveRepairOrigin.job,attempt:1,upload:16638610227,bytes:214629365,digest:"sha256:9a02791e2465dec7c4b73f02336f1d08b450b91cf088c0744a50f371247adfba",log:"cd87187960dd2d204ad9438b7d3ba3e74ddd252c692268722d012b6610d9e5cd"});
+	assert.match(image,/^sha256:[a-f0-9]{64}$/u);assert.deepEqual(hosted,{run: recursiveRepairOrigin.run,job: recursiveRepairOrigin.job,attempt: 1,upload: 16638610227,bytes: 214629365,digest: "sha256:9a02791e2465dec7c4b73f02336f1d08b450b91cf088c0744a50f371247adfba",log: "cd87187960dd2d204ad9438b7d3ba3e74ddd252c692268722d012b6610d9e5cd"});
 	assert.equal(rootHash,recursiveBuildRoots(captures,rows));assert.equal(roots.length,4);assert.equal(new Set(roots).size,4);
 	assert.equal(comparison,sha256(canonicalJson({product,verifier,roots,captures,rows,rootHash})));
 	const old=await recursiveSdkControl(),positions=[],keys=old.rows.map(r=>r.path+"/"+r.profile).sort();

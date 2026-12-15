@@ -59,8 +59,7 @@ test("the original Maven archives add twenty distinct Java/Kotlin positions and 
 		, r=>{r.hosted.job++;}
 		, r=>{r.observations[1].routes[2]=r.observations[1].routes[0];}
 		, r=>{r.sites.rows[0].contract.callback=null;}
-	])
-	{
+	]){
 		const r=JSON.parse(raw);mutate(r);
 		const changed=Buffer.from(canonicalJson(r)),pin={...ledger.ownedMaven,receipt: sha256(changed)},none=new Map();
 		assert.throws(()=>addOwnedManagedCells(none,{...ledger,ownedMaven: pin},()=>changed,"jvm"));assert.equal(none.size,0);

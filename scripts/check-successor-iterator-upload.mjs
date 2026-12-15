@@ -21,7 +21,8 @@ const run=api("runs/"+runId),job=singleAttemptJob(api,run);assert.equal(job.id,r
 assert.deepEqual([run.id,run.head_sha,run.head_branch,run.run_attempt,run.event,run.status,run.conclusion,run.path,run.repository.full_name,run.head_repository.full_name],
 	[runId,verifier,tag,1,"create","completed","success",".github/workflows/successor-systems-iterators.yml",repo,repo]);
 assert.deepEqual([job.run_id,job.head_sha,job.status,job.conclusion,job.name],[runId,verifier,"completed","success","Installed C, C++ and WIT iterator lifecycles"]);
-let last=0;for(const n of ["Install pinned build and consumer tools","Build exact ordinary and reviewed iterator packages twice without cache","Exercise original installed, moved and old-prefix-occupied iterator clients","Retain original packages, both sets of receipts and observed lifecycles"]){
+let last=0;for(const n of ["Install pinned build and consumer tools","Build exact ordinary and reviewed iterator packages twice without cache","Exercise original installed, moved and old-prefix-occupied iterator clients","Retain original packages, both sets of receipts and observed lifecycles"])
+{
 	const s=only(job.steps.filter(s=>s.name===n));assert.equal(s.conclusion,"success");assert.ok(s.number>last);last=s.number;
 }
 const list=api("runs/"+runId+"/artifacts?per_page=100");assert.equal(list.total_count,1);const a=api("artifacts/"+only(list.artifacts).id);
@@ -33,10 +34,11 @@ const frozen=async name=>readFile(new URL("../docs/evidence/candidate-226b7fe8/"
 const c=await frozen("native"),w=await frozen("wit");assert.equal(frozenNativeDials(c).status,"blocked");assert.equal(frozenDialsFinding(w).status,"blocked");
 const original={...JSON.parse(c).builds,"wit-wasi": JSON.parse(w).author};
 const destination=resolve(out),scratch=stage?await mkdtemp(join(dirname(destination),".iterator-stage-")):null;
-try{
-const hosted={run:runId,attempt:1,job:job.id,artifact:a.id,bytes:a.size_in_bytes,digest:a.digest,logSha256:sha256(log)},prior=await iteratorControl();
-if(!repair)assert.deepEqual(hosted,prior.hosted);
-const observed=await withBoundedCandidateArchive(a,saved,420,async root=>{
+try
+{
+	const hosted={run: runId,attempt: 1,job: job.id,artifact: a.id,bytes: a.size_in_bytes,digest: a.digest,logSha256: sha256(log)},prior=await iteratorControl();
+	if(!repair)assert.deepEqual(hosted,prior.hosted);
+	const observed=await withBoundedCandidateArchive(a,saved,420,async root=>{
 	const inventory=[],pins={};
 	const pinned=async name=>{
 		inventory.push(name);const raw=await readFile(join(root,name)),h=sha256(raw);pins[name]=h;
@@ -66,15 +68,18 @@ const observed=await withBoundedCandidateArchive(a,saved,420,async root=>{
 	}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	assert.equal(new Set(installations.map(r=>r.archive.sha256)).size,6);
-	const observed={pins,installations,positions:positions.sort(),native:native.runs,wit:wit.runs,...repair?{authors,captureHash:checkIteratorCompiles(authors,installations,prior)}:{}};
+	const observed={pins,installations,positions: positions.sort(),native: native.runs,wit: wit.runs,...repair?{authors,captureHash: checkIteratorCompiles(authors,installations,prior)}:{}};
 	if(!repair)assert.deepEqual({candidate,verifier,hosted,...observed},prior);
-	if(stage)for(const target of ["c","cpp","wit-wasi"]){
-		const dir=join(scratch,target);await mkdir(dir);await cp(join(root,target,"author.json"),join(dir,"author.json"),{errorOnExist:true,force:false});
-		for(const route of ["ordinary","reviewed"])await cp(join(root,target,"first",route),join(dir,route),{recursive:true,errorOnExist:true,force:false});
-	}
+	if(stage)for(const target of ["c","cpp","wit-wasi"])
+{
+		const dir=join(scratch,target);await mkdir(dir);await cp(join(root,target,"author.json"),join(dir,"author.json"),{errorOnExist: true,force: false});
+		for(const route of ["ordinary","reviewed"])await cp(join(root,target,"first",route),join(dir,route),{recursive: true,errorOnExist: true,force: false});
+}
 	return observed;
-});
-await writeFile(stage?join(scratch,"producer.json"):destination,canonicalJson({candidate,verifier,hosted,...observed}),{flag:"wx"});
-if(stage){await mkdir(destination);await rename(scratch,destination);}
-}finally{if(stage)await rm(scratch,{recursive:true,force:true});}
+	});
+	await writeFile(stage?join(scratch,"producer.json"):destination,canonicalJson({candidate,verifier,hosted,...observed}),{flag: "wx"});
+	if(stage)
+	{await mkdir(destination);await rename(scratch,destination);}
+}finally
+{if(stage)await rm(scratch,{recursive: true,force: true});}
 console.log("Authenticated six installed iterator positions, including the restored-prefix controls");

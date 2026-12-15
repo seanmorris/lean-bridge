@@ -142,7 +142,7 @@ async function runInstalledTsCaller(handoff,pkg,identity,nestedMode,install=null
 		if(pkg===dependentPackage) assert.deepEqual(result,dependentOutcome);
 		else if(pkg===finPackage) assert.deepEqual(result,finOutcome);
 		else if(pkg===specializedPackage) assert.deepEqual(result,specializedNode);
-		else if(pkg==="structuralsubtypes")assert.deepEqual(result,{valid:String(1n<<100n),rejected:true,recovered:"1"});
+		else if(pkg==="structuralsubtypes")assert.deepEqual(result,{valid: String(1n<<100n),rejected: true,recovered: "1"});
 		else if(nestedMode==="callback-proof")
 			assert.deepEqual(result,{argument: ["hi","lo"],result: ["hi","lo"],entries: 1,replyWidth: "7",rejected: true,recovery: "0"});
 		else if(nestedMode==="callback-weight")

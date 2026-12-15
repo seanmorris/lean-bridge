@@ -26,8 +26,10 @@ const json=(f,v)=>writeFile(f,canonicalJson(v),{flag: "wx"}),copy=(a,b)=>copyFil
 if(dest==="--preflight")
 {
 	const root=await mkdtemp(join(tmpdir(),"lb-direct-fin-inputs-"));
-	try{for(const route of directFinRoutes)await configure(join(root,route),route);}
-	finally{await rm(root,{recursive: true});}
+	try
+	{for(const route of directFinRoutes)await configure(join(root,route),route);}
+	finally
+	{await rm(root,{recursive: true});}
 	console.log("Verified both author trees, independent Fin bounds, and original C/C++ caller sources.");process.exit(0);
 }
 const verifier=process.env.GITHUB_SHA;assert.match(verifier,/^[a-f0-9]{40}$/u);
@@ -71,7 +73,8 @@ for(const route of directFinRoutes)
 			{
 				assert.deepEqual([pkg.name,pkg.version,pkg.role,pkg.artifacts.length],["native-fin","1.0.0","component",1]);
 				const [a]=pkg.artifacts;archives[pkg.target]=a;
-				if(!archived.has(a.sha256)){await copy(join(handoff,a.path),join(store,a.sha256+".tar.gz"));archived.add(a.sha256);}
+				if(!archived.has(a.sha256))
+				{await copy(join(handoff,a.path),join(store,a.sha256+".tar.gz"));archived.add(a.sha256);}
 			}
 			await writeFile(join(dir,"model.json"),modelBytes,{flag: "wx"});await json(join(dir,"lean-bridge.exports.json"),cfg);
 			if(reviewed)await json(join(dir,"api.binding-ir.json"),review);
@@ -94,7 +97,8 @@ for(const route of directFinRoutes)
 			const trial={pass,route,release,clients},digest=sha256(canonicalJson(semantic));await json(join(dir,"trial.json"),trial);
 			trials.push({semantic: digest,original: sha256(canonicalJson(trial))});console.log(route+"/"+pass+" verified "+digest);
 		}
-		finally{await rm(scratch,{recursive: true});}
+		finally
+		{await rm(scratch,{recursive: true});}
 	}
 	assert.equal(trials[0].semantic,trials[1].semantic);groups[route]=trials;
 }

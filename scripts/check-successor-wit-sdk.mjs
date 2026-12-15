@@ -35,7 +35,7 @@ for(const pass of ["first","second"])
 		for(const [i,route] of witRoutes.entries())
 		{
 			const dir=join(folder,route),artifactRoot=join(mode==="--deduplicated"?join(root,"first",route):dir,"handoff");
-			originals.push(await installWitSdk({suite,ref,row: ref.rows[i],built: comparison.rows[i],report: reports[i],dir,artifactRoot,sdk: join(scratch,route),repair:witProduct===workshopPackageProduct}));
+			originals.push(await installWitSdk({suite,ref,row: ref.rows[i],built: comparison.rows[i],report: reports[i],dir,artifactRoot,sdk: join(scratch,route),repair: witProduct===workshopPackageProduct}));
 		}
 		const [a,b]=originals;assert.notEqual(a.built.archive.sha256,b.built.archive.sha256);
 		for(const [i,current] of originals.entries())

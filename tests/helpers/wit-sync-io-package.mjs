@@ -94,10 +94,17 @@ test("install the verified synchronous WIT CLI archive and call Journal without 
 	if(output)
 	{
 		const route = evidence.reviewedSourceSha256 === null ? "ordinary" : "reviewed";
-		const record = {route, receiptSha256: result.receiptSha256, archiveSha256: a.sha256, archiveBytes: a.bytes,
-			sourceTreeSha256: receipt.source.treeSha256, reviewedSourceSha256: evidence.reviewedSourceSha256,
-			bindingIrSha256: hashBindingIr(api), runtimeIdentity: pkg.runtimeIdentity, nativeEffects: manifest.nativeEffects,
-			clientSha256, session: ran.stdout.trim(), stores};
+		const record = {
+			route
+			, receiptSha256: result.receiptSha256
+			, archiveSha256: a.sha256
+			, archiveBytes: a.bytes
+			, sourceTreeSha256: receipt.source.treeSha256
+			, reviewedSourceSha256: evidence.reviewedSourceSha256
+			, bindingIrSha256: hashBindingIr(api)
+			, runtimeIdentity: pkg.runtimeIdentity
+			, nativeEffects: manifest.nativeEffects
+			, clientSha256, session: ran.stdout.trim(), stores};
 		await mkdir(output,{recursive: true});
 		await writeFile(join(output,route+".json"),canonicalJson(record));
 	}

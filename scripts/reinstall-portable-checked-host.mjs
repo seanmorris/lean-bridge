@@ -23,7 +23,7 @@ const alias=suite==="recursive-alias",recursive=alias||suite==="recursive",neste
 const fin=suite==="direct-fin",special=suite==="specializations";assert.ok(!(fin||special)||reviewFile===undefined);
 assert.ok((nested?extra.length===1&&["ordinary","reviewed"].includes(route)&&["full","result-only"].includes(mode):!extra.length) && (nested||recursive||fin||special||Object.hasOwn(portableChecked,suite)) && Object.hasOwn(finLanguages,profile));
 const consumers="tests/fixtures/structured-callable-consumers/";
-const load=p=>import(pathToFileURL(join(cwd,p))),lane=special?{packageName:"specialized",source:(host,ext)=>"tests/fixtures/specialization-consumers/"+host+"."+ext,bounds:ext=>"scripts/fixtures/candidate-specializations/portable."+ext}:fin?{packageName: "native-fin",bounds: ext=>"tests/fixtures/candidate-direct-fin/bounds."+ext}:nested?{
+const load=p=>import(pathToFileURL(join(cwd,p))),lane=special?{packageName: "specialized",source: (host,ext)=>"tests/fixtures/specialization-consumers/"+host+"."+ext,bounds: ext=>"scripts/fixtures/candidate-specializations/portable."+ext}:fin?{packageName: "native-fin",bounds: ext=>"tests/fixtures/candidate-direct-fin/bounds."+ext}:nested?{
 		packageName: "nestedcheckedrecords"
 		, source: (host,ext)=>"tests/fixtures/nested-checked-record-consumers/"+host+"."+ext
 		, bounds: ext=>"scripts/fixtures/candidate-nested-values/values."+ext
@@ -58,7 +58,7 @@ try
 		}
 	}
 	const supportFile=profile+"-values."+ext;
-	const policy=special?{module:"lean_specialized",resolvePython:true,success:"specialization-ok",checks:portableSignatureCounts[profile],boundary:portableSignatureOutput,checkInstalledRust:checkInstalledRustSpecializations}:recursive?{
+	const policy=special?{module: "lean_specialized",resolvePython: true,success: "specialization-ok",checks: portableSignatureCounts[profile],boundary: portableSignatureOutput,checkInstalledRust: checkInstalledRustSpecializations}:recursive?{
 		module: "lean_structured"
 		, resolvePython: true
 		, parseResult: out=>checkPortableRecursiveResult(profile,out)

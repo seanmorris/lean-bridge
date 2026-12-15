@@ -85,7 +85,8 @@ export async function runScriptingNullLanguage({load,profile,command,gemCommand,
 			const at=r=>({...context,gems: join(r,"gems")});verify=r=>verifyFinContainerEdgeRubyEnvironment(at(r));invoke=r=>runFinContainerEdgeRuby(at(r),[n],r);
 		}
 		await unlink(archive);
-		if(named){await rmdir(feed);await assert.rejects(lstat(feed),{code: "ENOENT"});checkNamedNullInstall(profile,resolution,a.sha256);}
+		if(named)
+		{await rmdir(feed);await assert.rejects(lstat(feed),{code: "ENOENT"});checkNamedNullInstall(profile,resolution,a.sha256);}
 		const first=checkScriptingNullOutput(profile,await invoke(original),original,version);
 		await rename(original,moved);await assert.rejects(lstat(original),{code: "ENOENT"});
 		assert.deepEqual(await readFile(join(moved,n)),caller);const relocated=checkScriptingNullOutput(profile,await invoke(moved),moved,version);

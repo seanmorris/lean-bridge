@@ -82,7 +82,7 @@ export async function checkCFamilyBuild(folder,suite,shared)
 				, files: trace.fileSet,header: trace.header,caller: trace.source
 				, checks: row.checks,stdout: sha256(trace.runs[0].stdout)
 				, libraries: trace.runs[0].libraries,compiler: trace.compiler
-				, ...(member?{member:nativeContainerField(model.bindingIr,fixture,host,client)}:{})
+				, ...(member?{member: nativeContainerField(model.bindingIr,fixture,host,client)}:{})
 			});
 		}
 	}

@@ -51,7 +51,8 @@ export async function checkPhpWasmBuild(folder,suite)
 		const e=row.phpWasm??row; assert.equal(e.executions.length,12);
 		const calls=e.executions.map(x=>[x.realm,x.arrangement,x.loading,x.mode,x.observation?.checks??x.checks]);
 		const facts={};
-		if(packet){
+		if(packet)
+		{
 			facts.installed=await replayWasmPackages(dir,suite,row);
 			facts.packet=await zendPacketFacts(suite,model.bindingIr,row);
 		}

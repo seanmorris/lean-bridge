@@ -17,14 +17,14 @@ test("direct fixed Fin qualifies exactly eight C-family positions",()=>{
 test("rehashed compact receipts cannot substitute a build, skip relocation or invent a Fin result",()=>{
 	const ledger=JSON.parse(read("ledger")),original=JSON.parse(read("direct-fin"));
 	const change=[
-		row=>{row.originals[1]=row.originals[0];},
-		row=>{row.originals[0].route="reviewed-ir";},
-		row=>{row.originals.pop();},
-		row=>{row.originals[1].clients.cpp.relocation.runs.pop();},
-		row=>{row.originals[1].clients.c.dispatch.observed[2][2][0]++;},
-		row=>{row.originals[0].clients.cpp.relocation.runs[1].stdout="fin-ok:9999\n";},
-		row=>{row.release.archives.c=row.release.archives.cpp;},
-		row=>{row.release.sourceTree=original.routes["reviewed-ir"].release.sourceTree;}
+		row=>{row.originals[1]=row.originals[0];}
+		, row=>{row.originals[0].route="reviewed-ir";}
+		, row=>{row.originals.pop();}
+		, row=>{row.originals[1].clients.cpp.relocation.runs.pop();}
+		, row=>{row.originals[1].clients.c.dispatch.observed[2][2][0]++;}
+		, row=>{row.originals[0].clients.cpp.relocation.runs[1].stdout="fin-ok:9999\n";}
+		, row=>{row.release.archives.c=row.release.archives.cpp;}
+		, row=>{row.release.sourceTree=original.routes["reviewed-ir"].release.sourceTree;}
 	];
 	for(const edit of change)
 	{

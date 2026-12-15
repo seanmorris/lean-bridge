@@ -51,7 +51,9 @@ export const registrationGuest=(src,objects,owners,functions=false)=>{
           (call $dc-${role} (local.get $cb)) (local.get $r))`);
 	}
 	const fields={
-		OBJECTS: objects, INTERFACES: pkgs.map(p=>interfaces(p,functions)), LOWER: lower
+		OBJECTS: objects
+		, INTERFACES: pkgs.map(p=>interfaces(p,functions))
+		, LOWER: lower
 		, PORT_IMPORTS: imports, PORT_EXPORTS: exports, START_FUNCTIONS: starts
 		, CHECK_UNUSED_COUNTERS: pkgs.length===1?"":`(call $eq (if (result i32) (i32.lt_u (local.get $field) (i32.const 4))
             (then (call $audit-victim (local.get $field))) (else (call $audit-keep (local.get $field)))) (i32.const 0))`};

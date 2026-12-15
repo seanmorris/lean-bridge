@@ -12,10 +12,16 @@ test("the two JVM clients add eight object positions each; neither a peer nor a 
 	assert.throws(()=>addJvmWorkerCells(m,ledger,read));assert.equal(addJvmWorkerCells(new Map(),{},read),0);
 });
 test("rehashed, swapped JARs, changed identities and a missing trial cannot enter the matrix",()=>{
-	for(const mutate of [r=>{r.packs.peer.artifacts=r.packs.ordinary.artifacts;},r=>r.passes.pop(),r=>r.calls.reviewed.consumers.pop(),
-		r=>{r.sources["Installed.java"]=r.sources["InstalledKtClient.kt"];},r=>r.packs.ordinary.contract.positions.push("field"),
-		r=>{r.hosted.uploads.peer=r.hosted.uploads.ordinary;},r=>{r.authors.reviewed=r.authors.ordinary;}]){
+	for(const mutate of [
+		r=>{r.packs.peer.artifacts=r.packs.ordinary.artifacts;}
+		, r=>r.passes.pop()
+		, r=>r.calls.reviewed.consumers.pop()
+
+		, r=>{r.sources["Installed.java"]=r.sources["InstalledKtClient.kt"];}
+		, r=>r.packs.ordinary.contract.positions.push("field")
+		, r=>{r.hosted.uploads.peer=r.hosted.uploads.ordinary;}
+		, r=>{r.authors.reviewed=r.authors.ordinary;}]){
 		const r=JSON.parse(read("jvm-workers"));mutate(r);const raw=Buffer.from(canonicalJson(r)),m=new Map();
-		assert.throws(()=>addJvmWorkerCells(m,{...ledger,jvmWorkers:{...ledger.jvmWorkers,sha256:sha256(raw),hosted:r.hosted}},()=>raw));assert.equal(m.size,0);
-	}
+		assert.throws(()=>addJvmWorkerCells(m,{...ledger,jvmWorkers: {...ledger.jvmWorkers,sha256: sha256(raw),hosted: r.hosted}},()=>raw));assert.equal(m.size,0);
+		}
 });

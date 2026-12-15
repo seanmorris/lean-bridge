@@ -103,8 +103,9 @@ export async function replayPythonWorkerArchive(root,origin,read,interpreters,op
 			evidence[floor]={trial: pair[0],passes,independent,interpreter: sha256(await readFile(py))};
 		}
 		assert.deepEqual(inventory,c.wheels);await names(join(root,"wheels"),Object.keys(inventory));
-		if(repair){assert.equal(c.captures.length,4);checkPythonWorkerBuilds(builds);}
-		return {scope:repair?"reinstalled-repaired-python-workers":rehearse?"historical-python-worker-installer-control":"replayed-installed-python-workers",schemaVersion:1,candidate:product,verifier,client:fixture,inputs,comparison:origin.comparison,interpreters:c.interpreters,evidence,...repair?{captures:c.captures}:{}};
+		if(repair)
+		{assert.equal(c.captures.length,4);checkPythonWorkerBuilds(builds);}
+		return {scope: repair?"reinstalled-repaired-python-workers":rehearse?"historical-python-worker-installer-control":"replayed-installed-python-workers",schemaVersion: 1,candidate: product,verifier,client: fixture,inputs,comparison: origin.comparison,interpreters: c.interpreters,evidence,...repair?{captures: c.captures}:{}};
 	}
 	finally
 	{await rm(work,{recursive: true,force: true});}

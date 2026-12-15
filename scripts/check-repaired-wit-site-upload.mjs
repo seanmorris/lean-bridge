@@ -15,11 +15,11 @@ const args=process.argv.slice(2),control=args[0]==="--control";if(control)args.s
 const key=args.shift(),spec=witValueUploads["--"+key];assert.ok(spec);const lane=control?spec.lane:repairedWitSiteLane(key,Number(args.shift()),Number(args.shift()));
 const [out,zip,...rest]=args;assert.ok(out&&!rest.length);const {a,events,log}=singleSuccessorUpload(lane);
 const repo=fileURLToPath(new URL("..",import.meta.url)),read=p=>execFileSync("git",["-C",repo,"show",lane.artifactProduct+":"+p]);
-const hosted={run:lane.run,job:lane.job,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest,log:sha256(log)},old=await witSiteControl(key);
+const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)},old=await witSiteControl(key);
 const result=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,async root=>{
 	const checked=await replayWitSpecialUpload(root,events,lane,spec.suite);if(control)assert.deepEqual({...checked,hosted},old);
 	const installs=await reinstallWitSites(key,root,checked.rows,read);
-	return {...checked,key,scope:control?"historical-wit-site-installer-control":"repaired-wit-site-installs",image:recursiveConsumerImage,hosted,installs};
+	return {...checked,key,scope: control?"historical-wit-site-installer-control":"repaired-wit-site-installs",image: recursiveConsumerImage,hosted,installs};
 });
 if(!control)await repairedWitSitePositions(key,result,lane,new Set());
-await writeFile(resolve(out),canonicalJson(result),{flag:"wx"});console.log(key,control?"historical installer control":result.positions.length+" repaired positions");
+await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});console.log(key,control?"historical installer control":result.positions.length+" repaired positions");

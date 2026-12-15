@@ -18,10 +18,11 @@ const [out,zip,...extra]=args;assert.ok(out&&!extra.length);
 const image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;assert.match(image,/^sha256:[0-9a-f]{64}$/u);
 const {a,events,log}=singleSuccessorUpload(lane),repo=fileURLToPath(new URL("..",import.meta.url)),product=lane.artifactProduct;
 const read=p=>execFileSync("git",["-C",repo,"show",product+":"+p]);
-const {installs,...observed}=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,root=>replayNestedSdk(root,events,read,suite,{product,verifier:lane.verifier,install:replayNativeCallbackInstall}));
-const hosted={run:lane.run,job:lane.job,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest,log:sha256(log)};
-const r={...observed,hosted,scope:historical?spec.scope:"repaired-stock-native-sites"};
-if(historical){await verifiedNestedSdkPositions(r,suite);assert.deepEqual(r,await nativeSiteControl(suite));}
-const result={...r,suite,image,installs,...historical?{scope:"historical-native-site-installer-control"}:{}};
+const {installs,...observed}=await withBoundedCandidateArchive(a,zip&&resolve(zip),lane.maxMiB,root=>replayNestedSdk(root,events,read,suite,{product,verifier: lane.verifier,install: replayNativeCallbackInstall}));
+const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
+const r={...observed,hosted,scope: historical?spec.scope:"repaired-stock-native-sites"};
+if(historical)
+{await verifiedNestedSdkPositions(r,suite);assert.deepEqual(r,await nativeSiteControl(suite));}
+const result={...r,suite,image,installs,...historical?{scope: "historical-native-site-installer-control"}:{}};
 if(!historical)await repairedSitePositions(result,suite,lane);
-await writeFile(resolve(out),canonicalJson(result),{flag:"wx"});console.log("Installed four",suite,"SDKs before and after relocation;",historical?"historical control only":r.positions.length+" repaired positions");
+await writeFile(resolve(out),canonicalJson(result),{flag: "wx"});console.log("Installed four",suite,"SDKs before and after relocation;",historical?"historical control only":r.positions.length+" repaired positions");

@@ -15,14 +15,17 @@ test("two managed archives per route qualify 12 direct Fin positions across thre
 test("reject changed signatures, dependency substitution, skipped clients or duplicated trials before granting any cells",()=>{
 	const ledger=JSON.parse(read("ledger")),base=JSON.parse(read("managed-direct-fin"));
 	for(const edit of [
-		v=>{delete v.originals[0].clients.kotlin;},v=>{v.originals[0].clients.java.observations[0].relocated="java-fin-ok:2022\n";},
-		v=>{v.originals[1]=v.originals[0];},v=>{v.originals[1].clients.dotnet.observations[1].source=v.originals[1].clients.java.observations[1].source;},
-		v=>{delete v.originals[0].clients.kotlin.resolution.resolved["org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar"];},
-		v=>{v.originals[0].clients.java.observations[0].closure.receiptSha256="0".repeat(64);},
-		v=>{v.surfaces.clr.methods.Label[2]="System.Int32";},v=>{delete v.surfaces.jvm["org.leanbridge.native_fin.kotlin.Api"].wrap;},
-		v=>{v.packages.nuget.runtime=v.packages.nuget.component;},v=>{v.release.sourceTree=base.routes["reviewed-ir"].release.sourceTree;}
-	])
-	{
+		v=>{delete v.originals[0].clients.kotlin;}
+		, v=>{v.originals[0].clients.java.observations[0].relocated="java-fin-ok:2022\n";}
+		, v=>{v.originals[1]=v.originals[0];}
+		, v=>{v.originals[1].clients.dotnet.observations[1].source=v.originals[1].clients.java.observations[1].source;}
+		, v=>{delete v.originals[0].clients.kotlin.resolution.resolved["org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar"];}
+		, v=>{v.originals[0].clients.java.observations[0].closure.receiptSha256="0".repeat(64);}
+		, v=>{v.surfaces.clr.methods.Label[2]="System.Int32";}
+		, v=>{delete v.surfaces.jvm["org.leanbridge.native_fin.kotlin.Api"].wrap;}
+		, v=>{v.packages.nuget.runtime=v.packages.nuget.component;}
+		, v=>{v.release.sourceTree=base.routes["reviewed-ir"].release.sourceTree;}
+	]){
 		const r=structuredClone(base);edit(r.routes["ordinary-source"]);const raw=Buffer.from(canonicalJson(r)),exact=new Map();
 		assert.throws(()=>addManagedDirectFinCells(exact,{...ledger,managedDirectFin: {...ledger.managedDirectFin,receipt: sha256(raw)}},()=>raw));assert.equal(exact.size,0);
 	}

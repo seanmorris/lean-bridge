@@ -112,9 +112,9 @@ test("installed callbacks preserve host and IO exceptions; a swallowed guest tra
 	{
 		const source = async name => sha256(await readFile(new URL(name,import.meta.url)));
 		report.otherRealms = {...realms, drivers: {
-			nodeWorkerSha256: await source("./javascript-wasm-callback-io-worker.mjs"),
-			chromiumWorkerSha256: await source("./javascript-wasm-callback-io-browser-worker.mjs"),
-			diagnosticSourceSha256: await source("../fixtures/javascript-wasm-callback-io/fault.c")
+			nodeWorkerSha256: await source("./javascript-wasm-callback-io-worker.mjs")
+			, chromiumWorkerSha256: await source("./javascript-wasm-callback-io-browser-worker.mjs")
+			, diagnosticSourceSha256: await source("../fixtures/javascript-wasm-callback-io/fault.c")
 		}};
 	}
 	if(process.env.LEAN_BRIDGE_JS_CALLBACK_DELIVERY_EVIDENCE)

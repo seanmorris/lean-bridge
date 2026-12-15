@@ -63,11 +63,12 @@ for(const route of directFinRoutes)
 		{
 			const author=join(tmp,"author"),projectRoot=join(author,"project"),outputRoot=join(author,"release"),handoff=join(tmp,"handoff"),vendor=join(tmp,"vendor");await mkdir(author);
 			const cfg=await configure(projectRoot,route);
-			const options={projectRoot,outputRoot,targets,environment:env,cache:{policy:"off",directory:null}};
+			const options={projectRoot,outputRoot,targets,environment: env,cache: {policy: "off",directory: null}};
 			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
-			if(repair&&packet&&packet!=="recursive"){
+			if(repair&&packet&&packet!=="recursive")
+			{
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(projectRoot),await realpath(outputRoot),targets]);
-				compilations.push({pass,project:sha256(built.project),output:sha256(built.output),binding:built.bindingIrSha256,archives:built.packages.map(p=>p.sha256).sort()});
+				compilations.push({pass,project: sha256(built.project),output: sha256(built.output),binding: built.bindingIrSha256,archives: built.packages.map(p=>p.sha256).sort()});
 			}
 			const modelBytes=await readFile(join(outputRoot,"native/component/model.json")),model=JSON.parse(modelBytes);
 			assert.equal(model.bindingIrSha256,built.bindingIrSha256);assert.equal(reviewedContractDifference(review,model.bindingIr),null);
@@ -97,19 +98,34 @@ for(const route of directFinRoutes)
 				, archives: Object.fromEntries(receipt.packages.map(p=>{assert.equal(p.artifacts.length,1);assert.equal(p.role,"component");return [p.target,p.artifacts[0]];}))
 				, vendor: record
 			};
-			if(repair&&packet==="recursive"){
+			if(repair&&packet==="recursive")
+			{
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(projectRoot),await realpath(outputRoot),targets]);
 				assert.deepEqual(built.packages.map(p=>p.sha256).sort(),Object.values(release.archives).map(a=>a.sha256).sort());
-				const capture={product,route,pass,project:sha256(built.project),output:sha256(built.output),cache:options.cache,targets:built.targets,config:hash(cfg),review:reviewed?hash(review):null,tree:release.sourceTree,binding:built.bindingIrSha256,model:release.model,receipt:release.receipt,archives:release.archives};
-				checkRecursivePacketCapture(capture,{route,pass,config:cfg,review,release,roots});compilations.push(capture);
+				const capture={product,route,pass,project: sha256(built.project),output: sha256(built.output),cache: options.cache,targets: built.targets,config: hash(cfg),review: reviewed?hash(review):null,tree: release.sourceTree,binding: built.bindingIrSha256,model: release.model,receipt: release.receipt,archives: release.archives};
+				checkRecursivePacketCapture(capture,{route,pass,config: cfg,review,release,roots});compilations.push(capture);
 			}
-			if(signature){
+			if(signature)
+			{
 				const original=history.records[route][pass].trial;
 				assert.deepEqual(release,original.release,"package set or model changed on "+route+"/"+pass);
 				assert.deepEqual([built.project,built.output,built.targets],[await realpath(projectRoot),await realpath(outputRoot),targets]);
 				assert.deepEqual(built.packages.map(p=>p.sha256).sort(),Object.values(release.archives).map(a=>a.sha256).sort());
-				const capture={product,route,pass,author:sha256(built.project),output:sha256(built.output),cache:options.cache,
-					targets:built.targets,config:hash(cfg),review:reviewed?hash(review):null,tree:release.sourceTree,binding:built.bindingIrSha256,model:release.model,receipt:release.receipt,archives:release.archives};
+				const capture={
+					product
+					, route
+					, pass
+					, author: sha256(built.project)
+					, output: sha256(built.output)
+					, cache: options.cache
+					, targets: built.targets
+					, config: hash(cfg)
+					, review: reviewed?hash(review):null
+					, tree: release.sourceTree
+					, binding: built.bindingIrSha256
+					, model: release.model
+					, receipt: release.receipt
+					, archives: release.archives};
 				checkPortableSignatureBuild(capture,original,hash(cfg),reviewed?lane.review:null,roots);compilations.push(capture);
 			}
 			await writeFile(join(dir,"model.json"),modelBytes,{flag: "wx"});await save(join(dir,"lean-bridge.exports.json"),cfg);
@@ -144,7 +160,8 @@ for(const route of directFinRoutes)
 			}
 			const observations=Object.fromEntries(Object.entries(clients).map(([h,xs])=>[h,xs.map(x=>({archive: x.archive,source: x.source,bounds: x.bounds,observations: x.observations}))]));
 			const trial={pass,route,release,clients},semantic=hash({release,observations});await save(join(dir,"trial.json"),trial);
-			if(signature){
+			if(signature)
+			{
 				assert.equal(semantic,history.groups[route].trials[first?0:1].semantic,"installed public outputs differ");
 				if(defaults)assert.deepEqual(clients.rust[0].probes.lines,history.records[route][pass].trial.clients.rust[0].probes.lines);
 			}

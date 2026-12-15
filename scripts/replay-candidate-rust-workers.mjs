@@ -15,7 +15,7 @@ const [run,job,out,...extra]=args,compile=extra.includes("--compile-client"),pat
 assert.ok(/^\d+$/u.test(run)&&/^\d+$/u.test(job)&&out&&paths.length<=1&&extra.length===paths.length+Number(compile),"Expected <run> <job> <new receipt> [original ZIP] [--compile-client]");
 const spec=repair?repairedRustWorkerSpec:rustWorkerSpec,origin=fetchCandidateTrialOrigin(spec,{run: Number(run),job: Number(job)}),a=origin.uploads.crates;
 assert.deepEqual([a.workflow_run.head_branch,a.workflow_run.repository_id],[spec.tag+spec.verifier,a.workflow_run.head_repository_id]);
-const proof=await withBoundedCandidateArchive(a,paths[0],112,root=>replayRustWorkerArchive(root,origin,(rev,p)=>execFileSync("git",["show",rev+":"+p]),repair||compile?process.env:null,repair?{product:workshopPackageProduct,verifier:spec.verifier}:{}));
+const proof=await withBoundedCandidateArchive(a,paths[0],112,root=>replayRustWorkerArchive(root,origin,(rev,p)=>execFileSync("git",["show",rev+":"+p]),repair||compile?process.env:null,repair?{product: workshopPackageProduct,verifier: spec.verifier}:{}));
 const bytes=canonicalJson({...proof,hosted: {...origin.hosted,artifact: a.id,zip: a.digest,bytes: a.size_in_bytes},log: origin.log});
 if(repair)await repairedRustWorkerPositions(JSON.parse(bytes));
 await writeFile(out,bytes,{flag: "wx"});console.log("Verified independent Rust worker releases and relocated public Cargo consumers: "+sha256(bytes));

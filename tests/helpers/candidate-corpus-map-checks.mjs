@@ -28,7 +28,7 @@ test("historical join reconciles 4,760 distinct required cells across 17 consume
 	assert.deepEqual(s.perlPrimitiveCorpus,{primitive: 152,collection: 0});
 	assert.deepEqual(s.perlRecordFields,{primitive: 38,collection: 4});
 	assert.equal(s.perlDirectCollectionExports,8);
-	assert.deepEqual(s.unitCallbackSupplements,{java:2,kotlin:2,dotnet:2,c:2,cpp:2});
+	assert.deepEqual(s.unitCallbackSupplements,{java: 2,kotlin: 2,dotnet: 2,c: 2,cpp: 2});
 	assert.deepEqual(s.structuredPayloadFields,{primitive: 16,collection: 4});
 	assert.deepEqual(s.nativeRecordFields,{primitive: 60,collection: 4});
 	assert.deepEqual(s.jvmRecordFields,{primitive: 68,collection: 4});
@@ -104,7 +104,14 @@ test("direct npm credit rejects swapped handoffs, absent compiler rejections, mi
 
 test("no scheduled matrix or silently skipped installed case can satisfy the focused batch", () => {
 	const workflow = readFileSync(".github/workflows/candidate-npm-corpus.yml","utf8");
-	assert.match(workflow,/github\.event\.ref_type == 'tag' && github\.event\.ref == format\('ci\/vo1224-npm-corpus\/\{0\}', github\.sha\)/u);
+	const guard = workflow.match(/^ {2}candidate-npm-corpus:\n {4}if: (.+)$/mu)?.[1];
+	assert.ok(guard?.includes("github.event_name == 'create' &&"));
+	// All three releases share a single tag guard. A reference elsewhere
+	// (for example in the job name) cannot authorize an installed run.
+	const ref = lane => "github.event.ref == format('ci/vo1224-" + lane + "/{0}', github.sha)";
+	const successor = ref("unified-npm-corpus"), repair = ref("repaired-npm-corpus");
+	const releases = ref("npm-corpus") + " || (" + successor + " || " + repair + ")";
+	assert.ok(guard.includes("(github.event.ref_type == 'tag' && (" + releases + "))"));
 	assert.doesNotMatch(workflow,/^ {2}(?:schedule|push|pull_request):/mu);
 	const name = corpusPackages.callables[1];
 	const raw = "TAP version 13\n# Subtest: "+name+"\nok 1 - "+name+"\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1.2\n";

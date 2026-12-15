@@ -21,7 +21,7 @@ test("only the selected fixture is intercepted; each pass preserves its actual p
 	const root=await mkdtemp(join(tmpdir(),"lb-npm-structural-test-"));t.after(()=>rm(root,{recursive: true}));
 	for(const p of ["src/build","src/release","tests","ordinary","reviewed"])await mkdir(join(root,p),{recursive: true});
 	const ir=canonicalJson(structuralSubtypeReview()),binding=hashBindingIr(JSON.parse(ir));
-	const manifest=canonicalJson({bindingIrSemanticSha256:binding}),plan=canonicalJson({bindingIr:{semanticSha256:binding}});
+	const manifest=canonicalJson({bindingIrSemanticSha256: binding}),plan=canonicalJson({bindingIr: {semanticSha256: binding}});
 	const pack='export async function buildComponentNpmPackages(o){return {output:o.outputRoot,report:{bindingIrSha256:"'+binding+'",componentBundleSha256:"'+sha256(manifest)+'",package:{archive:"component.tgz",sha256:"'+sha256("component")+'"},runtime:{archive:"runtime.tgz",sha256:"'+sha256("runtime")+'"}}};}';
 	await writeFile(join(root,"src/release/component-npm-package.mjs"),pack);
 	await writeFile(join(root,"src/build/canonical-build.mjs"),'import assert from "node:assert/strict";export async function buildCanonicalProject(o){assert.deepEqual(o.cache,{policy:"off",directory:null});assert.equal(o.environment.original,true);return {output:o.outputRoot,targets:o.targets,cache:o.cache,bundle:{path:"bundle",manifestSha256:"'+sha256(manifest)+'"},componentPlanSha256:"'+sha256(plan)+'"};}');

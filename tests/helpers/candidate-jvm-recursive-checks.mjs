@@ -22,12 +22,14 @@ test("recursive field credit requires both Maven routes, both installed clients 
 	assert.equal(addJvmRecursiveFieldCells(map,{},read),0);assert.equal(addJvmRecursiveFieldCells(map,ledger,read),4);
 	assert.deepEqual([...map.keys()],keys);const collision=new Map([[keys.at(-1),true]]);
 	assert.throws(()=>addJvmRecursiveFieldCells(collision,ledger,read));assert.equal(collision.size,1);
-	for(const change of [x=>{x.hosted.uploads["ordinary-source"].id=x.hosted.uploads["reviewed-ir"].id;},
-		x=>{delete x.routes["ordinary-source"].semantic.observations.kotlin;},x=>{x.inputs.sites[0].position="parameter";},
-		x=>{x.routes["reviewed-ir"].semantic.package.artifacts.pop();},x=>{x.routes["reviewed-ir"].semantic.observations.java.results={};},
-		x=>{x.routes["ordinary-source"].semantic.observations.kotlin.source="0".repeat(64);}]) {
+	for(const change of [x=>{x.hosted.uploads["ordinary-source"].id=x.hosted.uploads["reviewed-ir"].id;}
+		, x=>{delete x.routes["ordinary-source"].semantic.observations.kotlin;}
+		, x=>{x.inputs.sites[0].position="parameter";}
+		, x=>{x.routes["reviewed-ir"].semantic.package.artifacts.pop();}
+		, x=>{x.routes["reviewed-ir"].semantic.observations.java.results={};}
+		, x=>{x.routes["ordinary-source"].semantic.observations.kotlin.source="0".repeat(64);}]) {
 		const bad=structuredClone(r);change(bad);assert.throws(()=>jvmRecursiveFieldKeys(bad));
-	}
+		}
 });
 test("portable alias credit requires both original packages, both Python floors, relocated controls and the Rust refusals",()=>{
 	const read=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url)),ledger=JSON.parse(read("ledger")),name="portable-alias",m=new Map();

@@ -52,8 +52,7 @@ test("the four original NuGet archives qualify twenty positions and reject subst
 		, r=>{r.hosted.job++;}
 		, r=>{r.observations[1].routes[2]=r.observations[1].routes[0];}
 		, r=>{r.sites.rows[2].contract.callback=null;}
-	])
-	{
+	]){
 		const r=JSON.parse(raw);mutate(r);
 		const changed=Buffer.from(canonicalJson(r)),pin={...ledger.ownedNuget,receipt: sha256(changed)},none=new Map();
 		assert.throws(()=>addOwnedManagedCells(none,{...ledger,ownedNuget: pin},()=>changed,"dotnet"));assert.equal(none.size,0);

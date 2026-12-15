@@ -16,12 +16,16 @@ test("native PHP receipts add only four direct Fin cells; the two C-only GMP fil
 });
 test("rehashed PHP evidence cannot skip strict relocation, replace the dependency feed or substitute the wrong host",()=>{
 	const ledger=JSON.parse(read("ledger")),base=JSON.parse(read("php-direct-fin"));
-	for(const edit of [v=>{v.originals.pop();},v=>{v.originals[1]=v.originals[0];},v=>{delete v.originals[0].clients["php-native"].observations[0].relocated.strict;},
-		v=>{v.originals[0].clients["php-native"].observations[1].closure.dependencyFilesSha256="0".repeat(64);},
-		v=>{v.originals[1].clients["php-native"].observations[0].feed["brick-math-1.0.0.zip"].bytes++;},v=>{v.group.tools.php=v.group.tools.composer;},
-		v=>{v.packages.php.libraries["lib/libnative_fin.so"].sha256="0".repeat(64);},v=>{v.packages.php.api=v.packages.php.source;}])
-	{
+	for(const edit of [
+		v=>{v.originals.pop();}
+		, v=>{v.originals[1]=v.originals[0];}
+		, v=>{delete v.originals[0].clients["php-native"].observations[0].relocated.strict;}
+		, v=>{v.originals[0].clients["php-native"].observations[1].closure.dependencyFilesSha256="0".repeat(64);}
+		, v=>{v.originals[1].clients["php-native"].observations[0].feed["brick-math-1.0.0.zip"].bytes++;}
+		, v=>{v.group.tools.php=v.group.tools.composer;}
+		, v=>{v.packages.php.libraries["lib/libnative_fin.so"].sha256="0".repeat(64);}
+		, v=>{v.packages.php.api=v.packages.php.source;}]){
 		const r=structuredClone(base);edit(r.routes["ordinary-source"]);const raw=Buffer.from(canonicalJson(r)),exact=new Map();
 		assert.throws(()=>addPhpDirectFinCells(exact,{...ledger,phpDirectFin: {...ledger.phpDirectFin,receipt: sha256(raw)}},()=>raw));assert.equal(exact.size,0);
-	}
+		}
 });

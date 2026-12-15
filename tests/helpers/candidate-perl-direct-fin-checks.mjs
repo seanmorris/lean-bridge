@@ -12,12 +12,12 @@ test("every real CPAN install binds the running Config to exactly one matching c
 	const check=r=>checkPerlInstallBindings(r.originals[0].clients.perl,r.packages,r.group.tools.executables);
 	check(original);
 	for(const change of [
-		r=>{r.packages.component.prebuilt[2].abi.ptrsize="4";},
-		r=>{r.packages.runtime.prebuilt[1].abi.api_revision="4";},
-		r=>{r.packages.component.prebuilt[0].abi.byteorder="87654321";},
-		r=>{r.originals[0].clients.perl.installs[2].interpreter.executableSha256=r.originals[0].clients.perl.installs[0].interpreter.executableSha256;},
-		r=>{r.originals[0].clients.perl.installs[2].traces.runtime.receipt="missing";},
-		r=>{r.originals[0].clients.perl.installs[3].traces.component.archive=r.packages.runtime.archive;}
+		r=>{r.packages.component.prebuilt[2].abi.ptrsize="4";}
+		, r=>{r.packages.runtime.prebuilt[1].abi.api_revision="4";}
+		, r=>{r.packages.component.prebuilt[0].abi.byteorder="87654321";}
+		, r=>{r.originals[0].clients.perl.installs[2].interpreter.executableSha256=r.originals[0].clients.perl.installs[0].interpreter.executableSha256;}
+		, r=>{r.originals[0].clients.perl.installs[2].traces.runtime.receipt="missing";}
+		, r=>{r.originals[0].clients.perl.installs[3].traces.component.archive=r.packages.runtime.archive;}
 	]){
 		const bad=structuredClone(original);change(bad);assert.throws(()=>check(bad));
 	}
@@ -28,12 +28,17 @@ test("four ABIs, two CPAN install modes, both author routes and relocations gran
 });
 test("the CPAN gate rejects reused ABI/mode installs, different XS/runtime payloads and fabricated relocated outputs atomically",()=>{
 	const ledger=JSON.parse(read("ledger")),base=JSON.parse(read("perl-direct-fin"));
-	for(const edit of [v=>{v.originals[0].clients.perl.installs.pop();},v=>{v.originals[1].clients.perl.installs[1]=v.originals[1].clients.perl.installs[0];},
-		v=>{v.originals[1].clients.perl.installs[3].relocated.pop();},v=>{v.originals[0].clients.perl.installs[7].interpreter.executableSha256="0".repeat(64);},
-		v=>{v.originals[1].clients.perl.installs[0].traces.component.operation="generated-xs-only";},v=>{v.packages.component.xs=v.packages.component.module;},
-		v=>{v.packages.runtime.prebuilt.pop();},v=>{v.release.archives.component=v.release.archives.runtime;}])
-	{
+	for(const edit of [
+		v=>{v.originals[0].clients.perl.installs.pop();}
+		, v=>{v.originals[1].clients.perl.installs[1]=v.originals[1].clients.perl.installs[0];}
+
+		, v=>{v.originals[1].clients.perl.installs[3].relocated.pop();}
+		, v=>{v.originals[0].clients.perl.installs[7].interpreter.executableSha256="0".repeat(64);}
+		, v=>{v.originals[1].clients.perl.installs[0].traces.component.operation="generated-xs-only";}
+		, v=>{v.packages.component.xs=v.packages.component.module;}
+		, v=>{v.packages.runtime.prebuilt.pop();}
+		, v=>{v.release.archives.component=v.release.archives.runtime;}]){
 		const r=structuredClone(base);edit(r.routes["ordinary-source"]);const exact=new Map(),raw=Buffer.from(canonicalJson(r));
 		assert.throws(()=>addPerlDirectFinCells(exact,{...ledger,perlDirectFin: {...ledger.perlDirectFin,receipt: sha256(raw)}},()=>raw));assert.equal(exact.size,0);
-	}
+		}
 });

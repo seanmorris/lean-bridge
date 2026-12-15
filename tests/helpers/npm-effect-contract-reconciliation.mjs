@@ -30,18 +30,18 @@ test("all three JavaScript realms match the scalar installation and the independ
 		assert.equal(delivery.reviewedSourceSha256, scalar.reviewedSourceSha256);
 		assert.equal(Boolean(delivery.reviewedSourceSha256), route === "reviewed");
 		assert.deepEqual(otherRealms.drivers, {
-			nodeWorkerSha256: await digest("tests/helpers/javascript-wasm-callback-io-worker.mjs"),
-			chromiumWorkerSha256: await digest("tests/helpers/javascript-wasm-callback-io-browser-worker.mjs"),
-			diagnosticSourceSha256: await digest("tests/fixtures/javascript-wasm-callback-io/fault.c")
+			nodeWorkerSha256: await digest("tests/helpers/javascript-wasm-callback-io-worker.mjs")
+			, chromiumWorkerSha256: await digest("tests/helpers/javascript-wasm-callback-io-browser-worker.mjs")
+			, diagnosticSourceSha256: await digest("tests/fixtures/javascript-wasm-callback-io/fault.c")
 		});
 		const expected = ["io-first","owned-first"].flatMap(order => [false,true].map(propagate =>
 			({order, propagate, checks: 23, counterBeforeTrap: 4, healthyFinishes: 8, finishesAfterTrap: 0})));
-		for(const [calls, faults] of [[scalar.node, otherRealms.node], [scalar.chromium, otherRealms.chromium],
-			[scalar.ui.worker, otherRealms.chromiumWorkers.workers]])
-		{
+		for(const [calls, faults] of [
+			[scalar.node, otherRealms.node], [scalar.chromium, otherRealms.chromium]
+			, [scalar.ui.worker, otherRealms.chromiumWorkers.workers]]){
 			assert.deepEqual(calls, {checks: 45, scalarKinds: 19, counter: 3});
 			assert.deepEqual(faults, expected);
-		}
+			}
 		assert.deepEqual(otherRealms.nodeWorker, {worker: expected[3], parentCounter: 21});
 		assert.equal(otherRealms.chromiumWorkers.parentCounter, 24);
 	}
@@ -62,7 +62,7 @@ test("retained TypeScript and React EIO and named failures match their compiled 
 	for(const route of ["ordinary","reviewed"])
 	{
 		const set = join(root,route,"packages/npm"), path = join(set,"package-set-receipt.json");
-		const {receipt,result} = await readVerifiedPackageSetReceipt({receiptPath:path});
+		const {receipt,result} = await readVerifiedPackageSetReceipt({receiptPath: path});
 		const observed = await json(join(ledger,route+".json")), fault = await json(join(traps,route+".json"));
 		const receiptHash = result.receiptSha256;
 		assert.equal(receiptHash,await digest(join(ledger,route+".package-set.json")));
@@ -87,13 +87,13 @@ test("retained TypeScript and React EIO and named failures match their compiled 
 			const decl = ir.declarations.find(d=>d.source.declaration===name);
 			assert.equal(decl.source.extensions["lean-lang.org/effect"],"EIO");
 			const id = "error:EIO."+name;
-			assert.deepEqual(decl.failure,{mode:"declared",errors:[id],unexpected:"poison-runtime"});
+			assert.deepEqual(decl.failure,{mode: "declared",errors: [id],unexpected: "poison-runtime"});
 			assert.equal(ir.errors.find(e=>e.id===id).payload.constructor,"result");
 		}
 		for(const profile of ["typescript","react"])
 		{
 			const common = profile === "typescript" ? observed.typescript.common : observed.ui.react;
-			assert.deepEqual(common,{checks:45,scalarKinds:19,counter:3});
+			assert.deepEqual(common,{checks: 45,scalarKinds: 19,counter: 3});
 			const cases = [];
 			for(const row of fault[profile])
 			{

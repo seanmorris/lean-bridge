@@ -12,5 +12,14 @@ const tools=env=>{
 	const t={java: read(env.LEAN_BRIDGE_JAVA,"--version"),javac: read(env.LEAN_BRIDGE_JAVAC,"--version"),kotlinc: read(env.LEAN_BRIDGE_KOTLINC,"-version"),dotnet: read(env.LEAN_BRIDGE_DOTNET,"--list-sdks").split("\n").map(x=>x.split(" ")[0])};
 	assert.match(t.java,/22\.0\.2/u);assert.match(t.javac,/22\.0\.2/u);assert.match(t.kotlinc,/kotlinc-jvm 2\.2\.0 /u);assert.ok(t.dotnet.includes("8.0.424"));return t;
 };
-await runDirectFinHosts(checkout,dest,{name:"managed",product,hosts:managedFinHosts,settings:managedFinSettings,trees:managedFinTrees,sources:repair?repairedManagedFinSources:managedFinSources,inputs:cwd=>managedFinInputs(cwd,repair),tools,
-	run: opts=>runManagedSignatureClient({...opts,checkResults: checkManagedFinResults}),observed: managedFinObserved});
+await runDirectFinHosts(checkout,dest,{
+	name: "managed"
+	, product
+	, hosts: managedFinHosts
+	, settings: managedFinSettings
+	, trees: managedFinTrees
+	, sources: repair?repairedManagedFinSources:managedFinSources
+	, inputs: cwd=>managedFinInputs(cwd,repair)
+	, tools
+	, run: opts=>runManagedSignatureClient({...opts,checkResults: checkManagedFinResults})
+	, observed: managedFinObserved});

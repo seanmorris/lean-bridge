@@ -29,13 +29,16 @@ test("two interpreter floors count as one Python position, while Ruby and Rust e
 });
 test("rehashed portable receipts cannot reuse trials, omit an ABI floor, swap source routes, or change published bounds",()=>{
 	const ledger=JSON.parse(read("ledger")),base=JSON.parse(read("portable-direct-fin"));
-	for(const edit of [v=>{v.originals[1]=v.originals[0];},v=>{v.originals[1].clients.python.pop();},
-		v=>{v.originals[0].clients.ruby[0].observations.pop();},v=>{v.release.sourceTree=base.routes["reviewed-ir"].release.sourceTree;},
-		v=>{v.originals[1].clients.rust[0].sourceRemoved=false;},v=>{v.packages.ruby.api=v.packages.python.api;},
-		v=>{v.originals[0].clients.python[0].observations[1].outputs[1]="direct-fin: 7 0 0 slot:14\n";},
-		v=>{v.packages.rust.vendor.lock=v.packages.rust.archive;},v=>{v.packages.python.adapter=v.packages.python.runtime;}])
-	{
+	for(const edit of [
+		v=>{v.originals[1]=v.originals[0];},v=>{v.originals[1].clients.python.pop();}
+		, v=>{v.originals[0].clients.ruby[0].observations.pop();}
+		, v=>{v.release.sourceTree=base.routes["reviewed-ir"].release.sourceTree;}
+		, v=>{v.originals[1].clients.rust[0].sourceRemoved=false;}
+		, v=>{v.packages.ruby.api=v.packages.python.api;}
+		, v=>{v.originals[0].clients.python[0].observations[1].outputs[1]="direct-fin: 7 0 0 slot:14\n";}
+		, v=>{v.packages.rust.vendor.lock=v.packages.rust.archive;}
+		, v=>{v.packages.python.adapter=v.packages.python.runtime;}]){
 		const r=structuredClone(base);edit(r.routes["ordinary-source"]);const raw=Buffer.from(canonicalJson(r)),exact=new Map();
 		assert.throws(()=>addPortableDirectFinCells(exact,{...ledger,portableDirectFin: {...ledger.portableDirectFin,receipt: sha256(raw)}},()=>raw));assert.equal(exact.size,0);
-	}
+		}
 });

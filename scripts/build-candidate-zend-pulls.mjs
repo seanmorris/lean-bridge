@@ -19,7 +19,7 @@ process.chdir(cwd);
 const load = path => import(pathToFileURL(join(cwd,path)));
 const {buildCanonicalProject} = await load("src/build/canonical-build.mjs");
 const {readVerifiedPackageSetReceipt} = await load("src/release/package-set-receipt.mjs");
-const options={projectRoot:project,outputRoot:out,targets:["php-wasm"],cache:{policy:"off",directory:null}};
+const options={projectRoot: project,outputRoot: out,targets: ["php-wasm"],cache: {policy: "off",directory: null}};
 const built=await buildCanonicalProject(options)
 	.catch(e=>{console.error(e.details);throw e;});
 const api = JSON.parse(await readFile(join(out,"php-wasm/component/io/binding-ir.json")));
@@ -30,13 +30,26 @@ const {receipt,result} = await readVerifiedPackageSetReceipt({receiptPath: join(
 assert.deepEqual(receipt.profiles.map(p=>p.id),["php-wasm-sync-io-v1"]);
 assert.equal(receipt.packages.length,3);
 assert.equal(receipt.source.treeSha256,pullsSource[route]);
-if(repair){
+if(repair)
+{
 	assert.deepEqual([built.output,built.targets,built.source.treeSha256,built.bindingIrSha256],[await realpath(out),options.targets,receipt.source.treeSha256,receipt.profiles[0].bindingIrSha256]);
 	const archives=Object.fromEntries(receipt.packages.map(p=>{assert.equal(p.artifacts.length,1);return [p.role,p.artifacts[0].sha256];}));
 	assert.deepEqual(archives,Object.fromEntries(built.packages.map(p=>[p.role,p.sha256])));
-	const capture={product:revision,pass:extra[0],route,author:sha256(await realpath(project)),output:sha256(built.output),targets:built.targets,cache:options.cache,
-		config:sha256(await readFile(join(project,"lean-bridge.exports.json"))),review:review?sha256(await readFile(join(project,"public.binding-ir.json"))):null,
-		tree:built.source.treeSha256,profile:built.profile,binding:built.bindingIrSha256,packageSet:result.receiptSha256,archives};
-	await writeFile(join(root,"build-capture.json"),canonicalJson(capture),{flag:"wx"});
+	const capture={
+		product: revision
+		, pass: extra[0]
+		, route
+		, author: sha256(await realpath(project))
+		, output: sha256(built.output)
+		, targets: built.targets
+		, cache: options.cache
+		, config: sha256(await readFile(join(project,"lean-bridge.exports.json")))
+		, review: review?sha256(await readFile(join(project,"public.binding-ir.json"))):null
+		, tree: built.source.treeSha256
+		, profile: built.profile
+		, binding: built.bindingIrSha256
+		, packageSet: result.receiptSha256
+		, archives};
+	await writeFile(join(root,"build-capture.json"),canonicalJson(capture),{flag: "wx"});
 }
 console.log(route,"verified package set:",result.receiptSha256);

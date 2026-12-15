@@ -18,27 +18,30 @@ test("only the frozen author helper's named Central mirror is redirected",async(
 });
 test("a bootstrap mirror cannot seed the release under test or omit the pinned runtime",async()=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-mirror-test-"));
-	try {
-		await assert.rejects(checkCallbackMavenMirror(root),{code:"ENOENT"});
-		await mkdir(join(root,"org/leanbridge"),{recursive:true});
+	try
+{
+		await assert.rejects(checkCallbackMavenMirror(root),{code: "ENOENT"});
+		await mkdir(join(root,"org/leanbridge"),{recursive: true});
 		await assert.rejects(checkCallbackMavenMirror(root),/cannot supply the component/);
-	} finally {await rm(root,{recursive:true});}
+} finally
+{await rm(root,{recursive: true});}
 });
 
 test("both Fin directions belong to the declared callbacks, not just the enclosing function",()=>{
 	const original=callbackFinReviewedIr(),facts=managedCallbackFinContract(original);assert.equal(facts.counter.result.bound,"10");assert.equal(facts.visit.parameters[0].bound,"5");
-	for(const key of ["counter","visit","scaler"]){
+	for(const key of ["counter","visit","scaler"])
+{
 		const ir=structuredClone(original),decl=ir.declarations.find(d=>d.id==="lean:ReviewedCallbacks."+key);
 		const type=ir.types.find(t=>t.id===(key==="visit"?decl.parameters[0]:decl.result).type.id);
 		decl.source.extensions["lean-lang.org/refinements"]=type.source.extensions["lean-lang.org/refinements"];
 		delete type.source.extensions["lean-lang.org/refinements"];
 		assert.throws(()=>managedCallbackFinContract(ir));
-	}
+}
 });
 test("reversed bounds or an extra host-produced Fin reply cannot satisfy this witness",()=>{
 	const ir=callbackFinReviewedIr(),d=ir.declarations.find(x=>x.id==="lean:ReviewedCallbacks.counter"),type=ir.types.find(t=>t.id===d.result.type.id);
-	type.source.extensions["lean-lang.org/refinements"]={parameters:[{kind:"fin",bound:"10"}],result:null};assert.throws(()=>managedCallbackFinContract(ir));
-	const more=callbackFinReviewedIr();more.declarations.push({id:"lean:ReviewedCallbacks.three"});assert.throws(()=>managedCallbackFinContract(more));
+	type.source.extensions["lean-lang.org/refinements"]={parameters: [{kind: "fin",bound: "10"}],result: null};assert.throws(()=>managedCallbackFinContract(ir));
+	const more=callbackFinReviewedIr();more.declarations.push({id: "lean:ReviewedCallbacks.three"});assert.throws(()=>managedCallbackFinContract(more));
 });
 test("Fin, callback subtype and direct subtype result are distinct requirements",()=>{
 	assert.throws(()=>managedCallbackSubtypeContract(callbackFinReviewedIr()));

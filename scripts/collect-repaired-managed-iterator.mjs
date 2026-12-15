@@ -17,8 +17,10 @@ const spec={
 	]
 	, uploads: {receipt: [host+"-immediate-verified-",2]}
 };
-const digest=await collectStockReplay(out,{spec,ids:jvm?{run:49196183862,job:151342593047}:{run:49194213346,job:151336247535},
-	markers:["ordinary-source","reviewed-ir"].map(r=>"Verified and reinstalled the "+r+" "+manager+" Dials."),
-	finish:"Verified "+manager+" Dials receipt: ",file:host+"-immediate.json",
-	producer:jvm?["eac9b9fed7619b1d4544a910d43c401c046c110e",49195447006,151340191720]:["d84f4241b6b04b4ba3653485ebce33f13a347dec",49193651278,151334438597]});
+const digest=await collectStockReplay(out,{
+	spec
+	, ids: jvm?{run: 49196183862,job: 151342593047}:{run: 49194213346,job: 151336247535}
+	, markers: ["ordinary-source","reviewed-ir"].map(r=>"Verified and reinstalled the "+r+" "+manager+" Dials.")
+	, finish: "Verified "+manager+" Dials receipt: ",file: host+"-immediate.json"
+	, producer: jvm?["eac9b9fed7619b1d4544a910d43c401c046c110e",49195447006,151340191720]:["d84f4241b6b04b4ba3653485ebce33f13a347dec",49193651278,151334438597]});
 console.log("Verified independent iterator receipt",digest);

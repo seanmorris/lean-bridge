@@ -15,29 +15,35 @@ test("the exact original worker test keeps its public PHP client and never seeds
 });
 test("the compiler call observer checks the native host manifest, emitted artifacts and original reviewed input",async()=>{
 	const prior=process.env.LEAN_BRIDGE_PHP_WORKER_CAPTURES,root=await mkdtemp(join(tmpdir(),"php-worker-observer-"));
-	try{
+	try
+{
 		process.env.LEAN_BRIDGE_PHP_WORKER_CAPTURES=root;const captures=[];
-		for(const t of old.trials){
+		for(const t of old.trials)
+{
 			const folder=join(root,t.pass),builds=[];await mkdir(folder);process.env.LEAN_BRIDGE_PHP_WORKER_CAPTURES=folder;
-			for(const route of ["ordinary","reviewed"]){
+			for(const route of ["ordinary","reviewed"])
+{
 				const p=t.packs[route],project=join(folder,route+"-source"),output=join(folder,route+"-release");await mkdir(project);await mkdir(output);
-				const cfg=route==="reviewed"?{}:{exports:["Workshop.relay"]};await writeFile(join(project,"lean-bridge.exports.json"),canonicalJson(cfg));
+				const cfg=route==="reviewed"?{}:{exports: ["Workshop.relay"]};await writeFile(join(project,"lean-bridge.exports.json"),canonicalJson(cfg));
 				if(route==="reviewed")await writeFile(join(project,"workshop.binding-ir.json"),review);
-				const pkg={runtimeIdentity:p.runtime,artifacts:[p.archive]},binding=sha256("semantic binding"),receipt={profiles:[{bindingIrSha256:binding}],packages:[pkg],source:{treeSha256:p.tree}};
+				const pkg={runtimeIdentity: p.runtime,artifacts: [p.archive]},binding=sha256("semantic binding"),receipt={profiles: [{bindingIrSha256: binding}],packages: [pkg],source: {treeSha256: p.tree}};
 				await writeFile(join(output,"package-set-receipt.json"),canonicalJson(receipt));await writeFile(join(output,"binding-ir.json"),review);
-				await writeFile(join(output,"host-export-evidence.json"),canonicalJson({sourceTreeSha256:p.tree,reviewedSourceSha256:route==="reviewed"?p.review:null,selection:{phpNativeTaskObjects:true}}));
-				const options={projectRoot:project,outputRoot:output,targets:["php-native"]},result={targets:options.targets,project,output,profile:"native-php-host-task-v1",packages:[pkg],bindingIrSha256:binding,nativeRuntimeIdentity:p.runtime};
-				const build=async o=>{assert.deepEqual(o,{...options,cache:{policy:"off",directory:null}});return result;};
-				await assert.rejects(observePhpWorkerBuild(async()=>({...result,packages:[]}),route,options));
+				await writeFile(join(output,"host-export-evidence.json"),canonicalJson({sourceTreeSha256: p.tree,reviewedSourceSha256: route==="reviewed"?p.review:null,selection: {phpNativeTaskObjects: true}}));
+				const options={projectRoot: project,outputRoot: output,targets: ["php-native"]},result={targets: options.targets,project,output,profile: "native-php-host-task-v1",packages: [pkg],bindingIrSha256: binding,nativeRuntimeIdentity: p.runtime};
+				const build=async o=>{assert.deepEqual(o,{...options,cache: {policy: "off",directory: null}});return result;};
+				await assert.rejects(observePhpWorkerBuild(async()=>({...result,packages: []}),route,options));
 				assert.equal(await observePhpWorkerBuild(build,route,options),result);
 				builds.push(JSON.parse(await readFile(join(folder,route+".json"))));
-				if(route==="reviewed"){await writeFile(join(project,"workshop.binding-ir.json"),"changed");await assert.rejects(observePhpWorkerBuild(build,route,options));}
-			}captures.push({pass:t.pass,builds});
-		}
+				if(route==="reviewed")
+{await writeFile(join(project,"workshop.binding-ir.json"),"changed");await assert.rejects(observePhpWorkerBuild(build,route,options));}
+}captures.push({pass: t.pass,builds});
+}
 		const trials=structuredClone(old.trials);for(const [i,p] of captures.entries())for(const b of p.builds)trials[i].packs[b.route].receipt=b.receipt;
 		checkPhpWorkerBuilds(captures,trials);
-		for(const mutate of [c=>{c[1].builds.pop();},c=>{c[1].builds[0].author=c[0].builds[1].output;},c=>{c[0].builds[1].cache.policy="use";},c=>{c[1].builds[0].archive=c[1].builds[1].archive;}]){
+		for(const mutate of [c=>{c[1].builds.pop();},c=>{c[1].builds[0].author=c[0].builds[1].output;},c=>{c[0].builds[1].cache.policy="use";},c=>{c[1].builds[0].archive=c[1].builds[1].archive;}])
+{
 			const c=structuredClone(captures);mutate(c);assert.throws(()=>checkPhpWorkerBuilds(c,trials));
-		}
-	}finally{if(prior===undefined)delete process.env.LEAN_BRIDGE_PHP_WORKER_CAPTURES;else process.env.LEAN_BRIDGE_PHP_WORKER_CAPTURES=prior;await rm(root,{recursive:true});}
+}
+}finally
+{if(prior===undefined)delete process.env.LEAN_BRIDGE_PHP_WORKER_CAPTURES;else process.env.LEAN_BRIDGE_PHP_WORKER_CAPTURES=prior;await rm(root,{recursive: true});}
 });

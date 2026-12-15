@@ -48,8 +48,10 @@ const buildRoutes = async (root, workspace) => {
 export const exercisePhpWasmLedgerRoutes = async (t, exercise) => {
 	const workspace = await mkdtemp(join(tmpdir(), "php-wasm-ledger-"));
 	t.after(() => rm(workspace, {recursive: true, force: true}));
-	const {LEAN_BRIDGE_PHP_WASM_LEDGER_REPLAY: replay, LEAN_BRIDGE_PHP_WASM_LEDGER_KEEP: keep,
-		LEAN_BRIDGE_PHP_WASM_LEDGER_RESULTS: results} = process.env;
+	const {
+		LEAN_BRIDGE_PHP_WASM_LEDGER_REPLAY: replay
+		, LEAN_BRIDGE_PHP_WASM_LEDGER_KEEP: keep
+		, LEAN_BRIDGE_PHP_WASM_LEDGER_RESULTS: results} = process.env;
 	assert.ok(!(keep && replay), "choose build retention or replay, not both");
 	const root = replay ? resolve(replay) : await mkdtemp(join(keep ?? workspace, "handoffs-"));
 	if(!replay) await buildRoutes(root, workspace);
@@ -63,9 +65,10 @@ export const exercisePhpWasmLedgerRoutes = async (t, exercise) => {
 		for(const mode of ["embedded", "composer"])
 		for(const loading of ["startup", "lazy"]) expected.push({host, mode, loading, result: "php-api:30"});
 		assert.deepEqual(record.observations, expected);
-		if(process.env.LEAN_BRIDGE_PHP_WASM_IO_CALLBACK_PEER) {
+		if(process.env.LEAN_BRIDGE_PHP_WASM_IO_CALLBACK_PEER)
+		{
 			assert.deepEqual(record.faults.observations,["Node","Chromium"].flatMap(host=>["pending","sum","padding"].map(fault=>
-				({host,fault,result:"callbacks:"+fault+":retired:0"}))));
+				({host,fault,result: "callbacks:"+fault+":retired:0"}))));
 		}
 		records.push(record);
 		t.diagnostic(route + ": " + record.receiptSha256 + " (eight installed calls of the 30-assertion program)");

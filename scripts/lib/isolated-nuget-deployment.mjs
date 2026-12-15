@@ -47,7 +47,7 @@ export async function runIsolatedNugetDeployment({scratch,root,context,version,i
 		const output=runCleanStockApplication("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...affinity?["--cpuset-cpus="+affinity]:[],"--memory=1536m","--tmpfs","/tmp:rw,exec,size=768m","--workdir","/tmp","-i","--entrypoint","/bin/sh",image,"-ec",runApplication,"nuget-consumer",...modes],{encoding: "utf8",timeout: 240000,maxBuffer: 1<<20,stdio: [fd.fd,"pipe","pipe"]});
 		const framework="Microsoft.NETCore.App "+version+" [/tmp/shared/Microsoft.NETCore.App]\n";
 		assert.equal(output,framework+expected+expected);
-		const calls=output.slice(framework.length);return {first:calls.slice(0,expected.length),relocated:calls.slice(expected.length)};
+		const calls=output.slice(framework.length);return {first: calls.slice(0,expected.length),relocated: calls.slice(expected.length)};
 	}
 	finally
 	{await fd.close();}

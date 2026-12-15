@@ -13,13 +13,22 @@ globalThis[Symbol.for(token)]=async(req,ret)=>{
 	assert.deepEqual(args,[resolve("scripts/lean-bridge.mjs"),"build","--project",project,"--target","pypi","--output",output,"--format","json"]);
 	assert.equal(cwd,project);assert.ok(["ordinary","reviewed","peer"].includes(route));assert.equal(basename(project),route==="peer"?"peer-author":"author");
 	const v=JSON.parse(ret.stdout),raw=await readFile(join(output,"package-set-receipt.json")),receipt=JSON.parse(raw),b=v.result;
-	assert.deepEqual([v.status,v.exitCode,v.project,v.cache,v.selection.targets],["ok",0,project,{policy:"off",directory:null},["pypi"]]);
+	assert.deepEqual([v.status,v.exitCode,v.project,v.cache,v.selection.targets],["ok",0,project,{policy: "off",directory: null},["pypi"]]);
 	assert.deepEqual([b.project,b.output,b.targets,b.packages],[project,output,["pypi"],receipt.packages]);
 	const packs=Object.fromEntries(receipt.packages.map(p=>[p.role,p.artifacts[0].sha256]));
-	const capture={route,tree:receipt.source.treeSha256,binding:b.bindingIrSha256,runtime:b.nativeRuntimeIdentity,packs,receipt:sha256(raw),cache:v.cache,targets:b.targets,
-		author:sha256(await realpath(project)),output:sha256(await realpath(output))};
-	await writeFile(join(dest,route+".json"),canonicalJson(capture),{flag:"wx"});
+	const capture={
+		route
+		, tree: receipt.source.treeSha256
+		, binding: b.bindingIrSha256
+		, runtime: b.nativeRuntimeIdentity
+		, packs
+		, receipt: sha256(raw)
+		, cache: v.cache
+		, targets: b.targets
+		, author: sha256(await realpath(project))
+		, output: sha256(await realpath(output))};
+	await writeFile(join(dest,route+".json"),canonicalJson(capture),{flag: "wx"});
 };
 const underlying=url("src/build/process-runner.mjs"),owner=url("tests/helpers/python-host-task-project.mjs");
 const proxy="data:text/javascript,"+encodeURIComponent("import {processBuildRunner as real} from "+JSON.stringify(underlying)+"; export const processBuildRunner={...real, async capture(req){const ret=await real.capture(req);await globalThis[Symbol.for("+JSON.stringify(token)+")](req,ret);return ret;}};");
-registerHooks({resolve:(specifier,ctx,next)=>ctx.parentURL===owner&&specifier==="../../src/build/process-runner.mjs"?{url:proxy,shortCircuit:true}:next(specifier,ctx)});
+registerHooks({resolve: (specifier,ctx,next)=>ctx.parentURL===owner&&specifier==="../../src/build/process-runner.mjs"?{url: proxy,shortCircuit: true}:next(specifier,ctx)});

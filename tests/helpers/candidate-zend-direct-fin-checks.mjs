@@ -13,11 +13,16 @@ test("both installed PHP-Wasm author routes qualify the direct parameter and res
 test("dropping a PHP execution mode, changing word size, repeating a trial or changing the locks voids the receipt",()=>{
 	const ledger=JSON.parse(read("ledger")),original=JSON.parse(read("zend-direct-fin"));
 	const rows=r=>r.originals[0].clients["php-wasm"].rows;
-	for(const change of [r=>{rows(r)[1].executions.pop();},r=>{rows(r)[0].executions[0].observation.word_bits=64;},
-		r=>{rows(r)[1].record=rows(r)[0].record;},r=>{r.originals[1]=r.originals[0];},r=>{r.packages.zend.locks.runtime=r.packages.zend.locks.api;}]) {
+	for(const change of [
+		r=>{rows(r)[1].executions.pop();}
+		, r=>{rows(r)[0].executions[0].observation.word_bits=64;}
+
+		, r=>{rows(r)[1].record=rows(r)[0].record;}
+		, r=>{r.originals[1]=r.originals[0];}
+		, r=>{r.packages.zend.locks.runtime=r.packages.zend.locks.api;}]) {
 		const receipt=structuredClone(original),r=receipt.routes["reviewed-ir"];change(r);
 		const raw=Buffer.from(canonicalJson(receipt)),p=ledger.zendDirectFin,m=new Map();
-		assert.throws(()=>addZendDirectFinCells(m,{...ledger,zendDirectFin:{...p,receipt:sha256(raw),packageFacts:{...p.packageFacts,"reviewed-ir":sha256(canonicalJson({release:r.release,packages:r.packages}))}}},()=>raw));
+		assert.throws(()=>addZendDirectFinCells(m,{...ledger,zendDirectFin: {...p,receipt: sha256(raw),packageFacts: {...p.packageFacts,"reviewed-ir": sha256(canonicalJson({release: r.release,packages: r.packages}))}}},()=>raw));
 		assert.equal(m.size,0);
-	}
+		}
 });

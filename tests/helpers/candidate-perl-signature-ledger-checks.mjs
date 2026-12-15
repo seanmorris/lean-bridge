@@ -24,17 +24,18 @@ test("three CPAN receipts qualify exactly ten signature cells; a late collision 
 	const subset={...ledger};delete subset.cpanDefaultsSignature;delete subset.cpanDependentSignature;
 	assert.equal(addPerlSignatureCells(new Map(),subset,read),6);
 });
-for(const [id,pin] of [["defaults","cpanDefaultsSignature"],["dependent","cpanDependentSignature"],["specializations","cpanFiniteSignatures"]]){
+for(const [id,pin] of [["defaults","cpanDefaultsSignature"],["dependent","cpanDependentSignature"],["specializations","cpanFiniteSignatures"]])
+{
 	test(id+" rejects a substituted Perl executable, mismatched ABI, missing release and rehashed evidence",()=>{
 		const name="cpan-"+id,ledger=JSON.parse(read("ledger"));
 		for(const change of [
-			r=>{const x=r.routes["ordinary-source"].trials.first.clients.perl.installs;x[0].interpreter.executableSha256=x[2].interpreter.executableSha256;},
-			r=>{const x=r.routes["reviewed-ir"].packages.runtime.prebuilt;x[0].abi={...x[1].abi};},
-			r=>{delete r.routes["ordinary-source"].trials.second;},
-			r=>{r.hosted.uploads["reviewed-ir"].id=r.hosted.uploads["ordinary-source"].id;},
-			r=>{r.routes["ordinary-source"].trials.second.clients.perl.installs[0].relocated.pop();}
+			r=>{const x=r.routes["ordinary-source"].trials.first.clients.perl.installs;x[0].interpreter.executableSha256=x[2].interpreter.executableSha256;}
+			, r=>{const x=r.routes["reviewed-ir"].packages.runtime.prebuilt;x[0].abi={...x[1].abi};}
+			, r=>{delete r.routes["ordinary-source"].trials.second;}
+			, r=>{r.hosted.uploads["reviewed-ir"].id=r.hosted.uploads["ordinary-source"].id;}
+			, r=>{r.routes["ordinary-source"].trials.second.clients.perl.installs[0].relocated.pop();}
 		]){const r=JSON.parse(read(name));change(r);assert.throws(()=>perlSignatureKeys(r,id));}
 		const x=JSON.parse(read(name));x.log="a".repeat(64);const b=Buffer.from(canonicalJson(x)),cells=new Map();
-		assert.throws(()=>addPerlSignatureCells(cells,{...ledger,[pin]:{...ledger[pin],sha256:sha256(b),log:x.log}},n=>n===name?b:read(n)));assert.equal(cells.size,0);
+		assert.throws(()=>addPerlSignatureCells(cells,{...ledger,[pin]: {...ledger[pin],sha256: sha256(b),log: x.log}},n=>n===name?b:read(n)));assert.equal(cells.size,0);
 	});
 }
