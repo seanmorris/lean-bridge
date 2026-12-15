@@ -32,7 +32,12 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 	const run=(cmd,args)=>execFileSync(cmd,args,{cwd: dir,encoding: "utf8",timeout: 300000,maxBuffer: 2<<20});
 	try
 	{
-		if(privateClientPath)assert.ok(image&&row.callbackSubtype===true&&suite==="callback-subtype");
+		if(privateClientPath)
+		{
+			const subtype=row.callbackSubtype===true&&suite==="callback-subtype";
+			const oracle=oracleHeader&&["shop","telemetry"].some(library=>suite===library+"/"+row.profile);
+			assert.ok(image&&(subtype||oracle));
+		}
 		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
 		if(units)
 		{
