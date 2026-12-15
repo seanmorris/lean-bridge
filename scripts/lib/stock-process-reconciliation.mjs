@@ -16,6 +16,7 @@ import {installedRustDialsCases} from "./rust-dials-keys.mjs";
 import {installedRustJournalCases} from "./rust-journal-keys.mjs";
 import {installedStockRustPairCases} from "./rust-pair-installed-keys.mjs";
 import {managedCorpusAudit} from "./stock-managed-corpus-audit.mjs";
+import {phpWasmCallableAudit} from "./stock-php-wasm-callable-audit.mjs";
 
 const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const bytes=name=>readFile(new URL(name,evidence));
@@ -68,6 +69,7 @@ async function rustClients()
 const derived={
 	composer: async record=>checked(await positions("native-php-corpus-hosted"),record.positions)
 	, "managed-corpus": async record=>(await managedCorpusAudit(record)).positions
+	, "php-wasm-callable": phpWasmCallableAudit
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)

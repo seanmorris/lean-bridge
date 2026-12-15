@@ -713,6 +713,19 @@ Each host exercises weak and strict PHP at startup and on lazy initialization. A
 exception through context shutdown fails the run. The report retains one set of results only after the second build
 matches it. These commands do not exercise Composer or add installed cases.
 
+To compare the results with the [retained transcripts](php-wasm-callable-process-audit.json):
+
+```sh
+node scripts/collect-stock-php-wasm-callable-audit.mjs "$scratch/php-historical.json" "$scratch/php-repaired.json" "$scratch/audit.json"
+cmp "$scratch/audit.json" docs/evidence/package-repair-f3376a0/php-wasm-callable-process-audit.json
+```
+
+The collector checks the release, Chromium executable, author route, host and mode against the
+original records. It compares the complete result from each host with the independently installed
+Node result for the same mode, including library names and bailout recovery. The two builds agreed
+on 32 observations per release. Only the repaired release's 156 callable and 64 structured callable
+cases appear in the audit index.
+
 ### Gauge, Ticket and Envelope
 
 The [Gauge session audit](zend-gauge-process-audit.json.gz) retains four independent installs of Gauge and Sidekick. Each exercised embedded and Composer loading in Node and Chromium before and after relocation. All 32 observations passed. The audit rechecks the two existing field positions and the twelve original compiler handoffs, including the peer.

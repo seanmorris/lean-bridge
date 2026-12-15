@@ -6,6 +6,28 @@ import {gunzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkZendInstallerFiles} from "../scripts/lib/stock-zend-install-metadata.mjs";
 import {zendProcessAudit} from "../scripts/lib/stock-zend-process-audit.mjs";
+import {phpWasmCallableAudit} from "../scripts/lib/stock-php-wasm-callable-audit.mjs";
+
+test("PHP-Wasm callable replays bind both public hosts to their own release and installed result",async()=>{
+	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/php-wasm-callable-process-audit.json",import.meta.url));
+	assert.equal(sha256(raw),"b86dcc318953bbaa1d8020e5a65fcd55d846011fc32388816e65891830be5ae4");
+	const pair=JSON.parse(raw);
+	assert.equal((await phpWasmCallableAudit(pair)).length,220);
+	for(const mutate of [
+		(p,r)=>{r.browserHash="0".repeat(64);}
+		, (p,r)=>{r.parent=p.historical.parent;}
+		, (p,r)=>{r.reports.callables.reverse();}
+		, (p,r)=>{delete r.reports["structured-callables"];}
+		, (p,r,results)=>{results.pop();}
+		, (p,r,results)=>{results[4].bailoutRecovery=false;}
+		, (p,r,results)=>{results[3].arrangement="composer";}
+		, p=>{p.historical.reports.callables[0].observations[0].checks++;}
+	]) {
+		const changed=structuredClone(pair),report=changed.repaired;
+		mutate(changed,report,report.reports["structured-callables"][1].observations);
+		await assert.rejects(phpWasmCallableAudit(changed),assert.AssertionError);
+	}
+});
 
 const pins={
 	gauge: ["2d686d4c122bfa6187ea17240530a7e3b409f2a413a859195ae0786349a9cd98",2]

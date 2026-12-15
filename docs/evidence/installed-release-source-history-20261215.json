@@ -298,6 +298,50 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "38572f1e84fef8a656c4b5514bd29652c86d6cd6",
+      "currentSha256": "b9b86110ca6345526e98ada2de7cddee2cf9fc68b126300a60db6a0477b47c3e",
+      "edits": [
+        {
+          "start": 74675,
+          "current": "To compare the results with the [retained transcripts](php-wasm-callable-process-audit.json):\n\n```sh\nnode scripts/collect-stock-php-wasm-callable-audit.mjs \"$scratch/php-historical.json\" \"$scratch/php-repaired.json\" \"$scratch/audit.json\"\ncmp \"$scratch/audit.json\" docs/evidence/package-repair-f3376a0/php-wasm-callable-process-audit.json\n```\n\nThe collector checks the release, Chromium executable, author route, host and mode against the\noriginal records. It compares the complete result from each host with the independently installed\nNode result for the same mode, including library names and bailout recovery. The two builds agreed\non 32 observations per release. Only the repaired release's 156 callable and 64 structured callable\ncases appear in the audit index.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "60093175d21bd956bfe9dc78ad8812a35c59ce056039311331e421169e2f4ed3"
+    },
+    {
+      "baseline": "38572f1e84fef8a656c4b5514bd29652c86d6cd6",
+      "currentSha256": "67049de1dc489a849c5594447ba3776358b8f190778d1bbd36d1a08d868b08c2",
+      "edits": [
+        {
+          "start": 1284,
+          "current": "import {phpWasmCallableAudit} from \"./stock-php-wasm-callable-audit.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3397,
+          "current": "\t, \"php-wasm-callable\": phpWasmCallableAudit\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/lib/stock-process-reconciliation.mjs",
+      "previousSha256": "c12b14758cb44a6d10789a2aff6200451a8c8e505345dde77371060e53439311"
+    },
+    {
+      "baseline": "38572f1e84fef8a656c4b5514bd29652c86d6cd6",
+      "currentSha256": "06f3ddf0ca38940d5fdec1ab297568e77f19fa9168eb3154479acf411268f637",
+      "edits": [
+        {
+          "start": 474,
+          "current": "import {phpWasmCallableAudit} from \"../scripts/lib/stock-php-wasm-callable-audit.mjs\";\n\ntest(\"PHP-Wasm callable replays bind both public hosts to their own release and installed result\",async()=>{\n\tconst raw=await readFile(new URL(\"../docs/evidence/package-repair-f3376a0/php-wasm-callable-process-audit.json\",import.meta.url));\n\tassert.equal(sha256(raw),\"b86dcc318953bbaa1d8020e5a65fcd55d846011fc32388816e65891830be5ae4\");\n\tconst pair=JSON.parse(raw);\n\tassert.equal((await phpWasmCallableAudit(pair)).length,220);\n\tfor(const mutate of [\n\t\t(p,r)=>{r.browserHash=\"0\".repeat(64);}\n\t\t, (p,r)=>{r.parent=p.historical.parent;}\n\t\t, (p,r)=>{r.reports.callables.reverse();}\n\t\t, (p,r)=>{delete r.reports[\"structured-callables\"];}\n\t\t, (p,r,results)=>{results.pop();}\n\t\t, (p,r,results)=>{results[4].bailoutRecovery=false;}\n\t\t, (p,r,results)=>{results[3].arrangement=\"composer\";}\n\t\t, p=>{p.historical.reports.callables[0].observations[0].checks++;}\n\t]) {\n\t\tconst changed=structuredClone(pair),report=changed.repaired;\n\t\tmutate(changed,report,report.reports[\"structured-callables\"][1].observations);\n\t\tawait assert.rejects(phpWasmCallableAudit(changed),assert.AssertionError);\n\t}\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-zend-process-audit.test.mjs",
+      "previousSha256": "67d1649d66a97401915e03dcb667044b7b8bd40d22094d6c10634f4711747b1b"
+    },
+    {
       "previousCommit": "fb5815ff4fde7c1c6f2138422b96d7f1b7bff040",
       "currentSha256": "984ae6b4a15306e7ec5db22feaa9314bc9e47b6e00a5fc4a13ca830f81715f05",
       "edits": [
