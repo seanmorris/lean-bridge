@@ -85,6 +85,12 @@ All seven [field and callback jobs](https://github.com/seanmorris/lean-bridge/ac
 
 Run `node scripts/check-stock-npm-field-audit.mjs "$suite" "$scratch/fields-$suite.json"` for each suite in the receipt. Run `node scripts/collect-stock-npm-field-audit.mjs "$scratch" "$scratch/audit.json"` to verify distinct job and upload identities and reconstruct the client and position digests. The offline test repeats the reconstruction and rejects missing suites, duplicate jobs or uploads, and mismatched results.
 
+## Exchanges, iterators and Workshop IO
+
+The [original run](https://github.com/seanmorris/lean-bridge/actions/runs/49465691700) supplied the five successful Ticket, Tariff, application callback, Gauge and Pulls jobs. Ticket includes separate checks for its record field. The two threaded jobs failed on the Firefox runtime warning described above. Only the successful [threaded replacement jobs](https://github.com/seanmorris/lean-bridge/actions/runs/49467357819) supply the cursor and Workshop IO observations. Both local cursor replays also matched the [historical](async-cursor-install-controls.json) and [repaired](async-cursor.json) receipts byte-for-byte.
+
+The [seven-job audit](npm-exchange-process-audit.json) preserves each job, log and upload identity. Run `node scripts/check-stock-npm-exchange-audit.mjs "$suite" "$scratch/exchanges-$suite.json"` for each suite key in the audit. Then run `node scripts/collect-stock-npm-exchange-audit.mjs "$scratch" "$scratch/audit.json"`. The checker compares each entire file with its original pinned report, including the separate Node and browser controls for Gauge and Pulls. Neither failed attempt supplies evidence.
+
 ## Managed installations
 
 The guarded NuGet host-object field replay reproduced the [complete repaired receipt](nuget-host-field-installs.json) byte-for-byte. For each author it checked both build archives, installed the first archive in a clean project, required the wrong-type caller to fail with CS1503 and ran the public caller before and after relocation. Run `node scripts/replay-candidate-clr-host-fields.mjs "$scratch/nuget-host-field-installs.json" --repair` with the pinned .NET tools and compare the complete output to the linked file.
