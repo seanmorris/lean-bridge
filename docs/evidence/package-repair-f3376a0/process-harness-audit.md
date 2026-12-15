@@ -175,6 +175,8 @@ Both the [earlier NuGet control](../successor-c601940/nuget-unit-restore.json) a
 
 For exact reproduction, set `TMPDIR` to a fresh scratch directory inside a separate checkout at that parent revision. Run the [earlier](../successor-c601940/README.md) and [repaired](README.md#unit-callback-arguments-in-c-java-and-kotlin) NuGet commands from the verifier checkout, using the original ZIP for each release. Never substitute a new caller digest in either receipt.
 
+The [earlier JVM control](../successor-c601940/jvm-unit-restore.json) and [repaired JVM report](jvm-unit-restore.json) also matched byte for byte. The four Java and Kotlin positions cover both author routes. Use the Maven commands alongside the NuGet recipes above, with Maven 3.8.7, JDK 22.0.2, Kotlin 2.2.0 and the locked third-party dependency seed. All six Unit positions concern arguments passed to callbacks, not callback results.
+
 ## Managed proof erasure
 
 The [guarded proof audit](managed-proof-process-audit.json) rechecks 12 existing positions across C#, Java and Kotlin. The four replays include the public application and the compiler's rejection of the extra proof argument for each author. Both JVM reports matched byte-for-byte. For .NET, each new downstream deployment digest is recorded separately. The verifier reconstructs the full report using that digest and requires every other field, including the selected assembly, native runtime, caller, diagnostics and relocated output, to match the pinned application. The proof reports retain combined deployment hashes rather than the file indexes used by the separate HostNull path experiment.

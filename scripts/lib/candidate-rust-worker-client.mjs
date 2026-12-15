@@ -6,6 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {installVerifiedRustCrate,rustLockPackages} from "../../tests/helpers/rust-task-install.mjs";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 
 const app="rust-worker-probe",runtime="lean-bridge-task-runtime";
 const manifest='[package]\nname="'+app+'"\nversion="1.0.0"\nedition="2021"\n[dependencies]\nworkshop="=1.0.0"\npeer="=1.0.0"\nasync-io="=2.6.0"\n[profile.dev]\ndebug=0\nincremental=false\n';
@@ -93,7 +94,8 @@ export async function runRustWorkerClient(bundles,source,env)
 		assert.doesNotMatch(run("ldd",[join(cold,app)],cold,{...env,LD_LIBRARY_PATH: ""}),/liblean|liblb_|not found/iu);
 		const observe=async dir=>{
 			const scratch=join(dir,"tmp");await mkdir(scratch);
-			const output=run(join(dir,app),[],dir,{PATH: "/no-tools",HOME: dir,TMPDIR: scratch,LANG: "C",LEAN_NUM_THREADS: "1",LD_LIBRARY_PATH: ""});
+			const env={PATH: "/no-tools",HOME: dir,TMPDIR: scratch,LANG: "C",LEAN_NUM_THREADS: "1",LD_LIBRARY_PATH: ""};
+			const output=runCleanStockApplication(join(dir,app),[],{cwd: dir,env,timeout: 20*60_000,maxBuffer: 12<<20});
 			assert.equal(output,rustWorkerOutput);return sha256(output);
 		};
 		const before=await observe(cold);await mkdir(warm);await rename(join(cold,app),join(warm,app));await rm(cold,{recursive: true});

@@ -117,6 +117,8 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		, "scripts/lib/candidate-five-replay.mjs": ['runCleanStockApplication(process.execPath,args,{cwd:path','run(path,"typed.mjs")','run(path,"object-node.mjs")','execFileSync(process.execPath,[ts,']
 		, "scripts/lib/candidate-npm-gap-execute.mjs": ['runCleanStockApplication(process.execPath,[file]','invoke("client.mjs")','invoke("typed.mjs")','invoke("original-typed.mjs")','run(app,[tsc,']
 		, "scripts/lib/candidate-ruby-worker-client.mjs": ['runCleanStockApplication(ruby,["public.rb"]','execFileSync(ruby,[join(dirname(ruby),"gem"),"install"']
+		, "scripts/lib/candidate-rust-worker-client.mjs": ['runCleanStockApplication(join(dir,app),[],','await observe(cold)','await observe(warm)','cargo("build","--locked","--offline","-j1")']
+		, "scripts/run-candidate-jvm-worker-delivery.mjs": ['[...guest,jre,...args]','runCleanStockApplication(command,argv,','out=runJre(jre,','["installed","relocated"]']
 		, "scripts/lib/candidate-python-worker-client.mjs": ['runCleanStockApplication(py,["-I","-B",...args]','run(["public.py",','run(["-c","import sys,runpy;','execFileSync(py,["-I","-B","-m","pip"']
 		, "scripts/lib/successor-managed-null-maven.mjs": ['runCleanStockApplication(tools.java,[...args,name]','stdout=invoke(main)','probeRun=invoke("Bounds")']
 		, "scripts/lib/isolated-nuget-deployment.mjs": ['const output=runCleanStockApplication("docker",']
