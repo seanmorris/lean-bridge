@@ -1,6 +1,36 @@
 /** @file Separate repeatable earlier observations from cases that still need a first installed witness. */
 import assert from "node:assert/strict";
 import {partitionRepairProgress} from "./workshop-package-repair-observations.mjs";
+import {candidateGapRows} from "./candidate-release-gaps.mjs";
+
+/**
+ * Match each current requirement to exactly one independently authenticated witness.
+ * No receipt from the earlier product is an input to this check.
+ *
+ * @param inventory - Current type-surface document, including reviewed exclusions.
+ * @param installed - Verified public calls on the repaired product.
+ * @param controls - Verified pre-backend proof result refusals on that product.
+ */
+export function requireInstalledMatrix(inventory,installed,controls)
+{
+	const calls=new Set(installed),refusals=new Set(controls),profiles={};
+	assert.equal(calls.size,installed.length,"Duplicate installed position");
+	assert.equal(refusals.size,controls.length,"Duplicate compiler control");
+	const missing=[];
+	for(const row of candidateGapRows(inventory,new Map()))
+	{
+		if(row.requirement==="reviewed-exclusion")continue;
+		const profile=profiles[row.profile]??={installed: 0,compilerOnly: 0};
+		const compilerOnly=row.family==="proof"&&row.position==="result";
+		if(!(compilerOnly?refusals:calls).delete(row.id))missing.push(row.id);
+		else if(compilerOnly)profile.compilerOnly++;
+		else profile.installed++;
+	}
+	assert.equal(missing.length,0,"Missing repaired witnesses: "+missing.slice(0,10).join(", "));
+	assert.equal(calls.size,0,"Unexpected installed position: "+calls.values().next().value);
+	assert.equal(refusals.size,0,"Unexpected compiler control: "+refusals.values().next().value);
+	return profiles;
+}
 
 /**
  * Keep the identity of earlier receipts; older inventory references are investigation hints only.

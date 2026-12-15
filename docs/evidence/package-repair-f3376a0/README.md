@@ -98,6 +98,12 @@ node scripts/replay-successor-workshop-settlement.mjs \
   docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json "$OUTPUT"
 ```
 
+### Check the complete installed matrix
+
+Run `node scripts/compare-package-repair-coverage.mjs --check` from a checkout with the original producer history and retained candidate, successor and repaired receipts. The Core contract runs the same command in `tests/repair-evidence-worklist.test.mjs`. It verifies the installed evidence on the repaired release, then checks the exact profile, shape, author route and position against the current type inventory. The command fails on a missing, duplicate or unexpected case, even when the totals match.
+
+The repaired product has 6,698 installed positions across 17 profiles. The other 34 positions are compiler refusals for proof results. They cannot substitute for installed calls. The per-profile totals in the strict report keep these two groups separate. This gate checks the retained releases; it does not treat a later source revision as a tested package.
+
 ### Reusing earlier results
 
 Run `node scripts/compare-package-repair-coverage.mjs --worklist` for the remaining case IDs, grouped by host and type. In `worklist.earlierOnly`, each case lists the receipts that passed on the earlier release. In `worklist.unverifiedOnBoth`, the source names are leads for writing a consumer test, not passing evidence. Neither group includes compiler-only controls.

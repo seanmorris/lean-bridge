@@ -61,7 +61,7 @@ import {verifiedRepairedCargoCases,verifiedRepairedNugetCases} from "./lib/repai
 import {verifiedRepairedScriptedCases} from "./lib/repaired-scripted-receipts.mjs";
 import {repairedFieldUploads,repairedSdkUploads,verifiedRepairedFieldCases,verifiedRepairedSdkCases} from "./lib/repaired-field-sdk-receipts.mjs";
 import {repairedCheckedUploads,repairedNpmCheckedCases} from "./lib/repaired-npm-checked-receipts.mjs";
-import {repairEvidenceWorklist} from "./lib/repair-evidence-worklist.mjs";
+import {repairEvidenceWorklist,requireInstalledMatrix} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
 import {verifiedRepairedNestedCases} from "./lib/repaired-portable-nested-observations.mjs";
@@ -137,7 +137,8 @@ import {installedDirectSubtype} from "./lib/repaired-direct-subtype-installs.mjs
 import {installedPortableSignatures} from "./lib/repaired-portable-signature-installs.mjs";
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
-const options=process.argv.slice(2),worklist=options[0]==="--worklist";assert.deepEqual(options,worklist?["--worklist"]:[]);
+const options=process.argv.slice(2),worklist=options[0]==="--worklist",check=options[0]==="--check";
+assert.deepEqual(options,worklist?["--worklist"]:check?["--check"]:[]);
 const cwd=fileURLToPath(new URL("../",import.meta.url));
 const shape=rev=>execFileSync("git",["rev-parse",rev+":docs/type-surface.v1.json"],{cwd,encoding: "utf8"}).trim();
 assert.equal(shape(workshopPackageProduct),shape(successorNpmProduct));
@@ -382,4 +383,21 @@ const proof=await readFile(new URL("proof-refusal-control.json",evidence));asser
 const controls=repairedProofControlPositions(JSON.parse(proof),await readFile(new URL("../successor-c601940/proof-refusal-control-hosted.json",evidence)));
 const installs=new Set([...Object.keys(previous.matched),...previous.remaining.map(r=>r.id),...current]);
 assert.ok(controls.every(k=>!installs.has(k)));assert.equal(controls.length,previous.compilerOnly);
-console.log(JSON.stringify({product: workshopPackageProduct,earlierProduct: previous.product,...summary,earlierCompilerOnly: previous.compilerOnly,compilerControlsVerifiedOnRepair: controls.length,stockPerlSignaturePositions,portableBoundedCallbackPositions,repairedZendOwnerPositions,...worklist?{worklist: repairEvidenceWorklist(previous.matched,previous.remaining,current)}:{}},null,2));
+const report={
+	product: workshopPackageProduct
+	, earlierProduct: previous.product
+	, ...summary
+	, earlierCompilerOnly: previous.compilerOnly
+	, compilerControlsVerifiedOnRepair: controls.length
+	, stockPerlSignaturePositions
+	, portableBoundedCallbackPositions
+	, repairedZendOwnerPositions
+};
+if(worklist)report.worklist=repairEvidenceWorklist(previous.matched,previous.remaining,current);
+if(check)
+{
+	const inventory=JSON.parse(await readFile(new URL("../docs/type-surface.v1.json",import.meta.url)));
+	report.profiles=requireInstalledMatrix(inventory,current,controls);
+	assert.equal(summary.needsRepairedEvidence,0);
+}
+console.log(JSON.stringify(report,null,2));
