@@ -101,6 +101,12 @@ The same audit includes the original and repaired NuGet aliases and variants. Th
 
 To reproduce, use the HostNull and packet environments from the package audit. Run `node scripts/replay-candidate-managed-host-null.mjs --audit-paths --repair dotnet "$repaired" --execute "$scratch/nuget-null-paths.json" 49046610218 150865429842`. Run `scripts/reinstall-clr-packets.mjs` for aliases and variants with both products, writing `nuget-packets-<suite>-control.json` and `nuget-packets-<suite>-installs.json` under the same scratch directory. Then run `node scripts/collect-stock-nuget-path-audit.mjs "$scratch" "$scratch/paths.json"`. The offline test reconstructs the reports and rechecks the entire comparisons.
 
+## Native Composer corpus
+
+The [Composer process audit](composer-process-audit.json) checks 24 fresh installations: callables, structured callables, compounds, aliases, collections and variants for both authors on both releases. Each installed weak and strict PHP client ran again after relocation. All twelve reports matched, including the selected package graph, PHP identities and observations. The assembled [repaired corpus](native-php-corpus-hosted.json) reproduced all 270 positions byte-for-byte. This does not cover other Composer families or PHP-Wasm.
+
+For each suite, run `node scripts/rehearse-composer-install.mjs "$repaired" "$suite" "$scratch/$suite-control.json"` and `node scripts/replay-successor-php-native.mjs 48976964458 150640560559 "$repaired" "php-$suite" "$scratch/php-$suite.json" --repair` in the pinned consumer environment. Finish with `node scripts/collect-stock-composer-process-audit.mjs "$scratch" "$scratch/audit.json"`.
+
 ## Ruby worker clients
 
 The guarded public Ruby application reproduced the [original](ruby-worker-install-control.json) and [repaired](ruby-workers.json) worker-pair receipts byte-for-byte on both author routes. Run `node scripts/replay-candidate-ruby-workers.mjs --rehearse-repair "$historicalUploads" "$scratch/control.json"` and `node scripts/replay-candidate-ruby-workers.mjs --repair 49029738608 150810617460 "$repairedUploads" "$scratch/repair.json"` with the pinned MRI and compare the outputs to those receipts.

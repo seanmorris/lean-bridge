@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {canonicalJson} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkComposerProcessAudit,originalComposerControl,composerAuditSuites} from "../scripts/lib/stock-composer-process-audit.mjs";
 
 const read=dir=>JSON.parse(readFileSync(new URL("../docs/evidence/"+dir+"/native-php-corpus-hosted.json",import.meta.url))).suites;
@@ -15,6 +15,9 @@ for(const suite of composerAuditSuites)
 }
 test("guarded Composer comparison distinguishes both producer uploads and both sets of application calls",async()=>{
 	const audit=await checkComposerProcessAudit(fixture);
+	const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/composer-process-audit.json",import.meta.url));
+	assert.equal(sha256(raw),"44ef7df8088e027fe7af58606c754d108df342a15b4b91005274a815bb6c6a5b");
+	assert.equal(canonicalJson(audit),raw.toString());
 	assert.equal(Object.keys(audit.reports.control).length,6);
 	for(const suite of composerAuditSuites)assert.notEqual(audit.reports.control[suite],audit.reports.repair[suite]);
 });
