@@ -33,3 +33,36 @@ test("a fresh deployment hash cannot hide a changed result or missing negative p
 		await assert.rejects(managedProcessAudit("proof",async()=>app),/proof-earlier-dotnet/u);
 	}
 });
+test("all twelve managed signature reports reconstruct across 24 existing positions",async()=>{
+	const raw=await read("managed-signatures-process-audit");
+	assert.equal(sha256(raw),"8670a21d6c1849ab83544965534b07d9a11be2d812013be094591f48a73f8709");
+	const r=JSON.parse(raw);
+	assert.equal(Object.keys(r.reports).length,12);
+	assert.equal((await managedProcessAudit("signatures",r)).positions.length,24);
+	for(const change of [
+		v=>{delete v.reports["sig-control-dependent-jvm"];}
+		, v=>{v.reports["sig-repaired-direct-fin-dotnet"].deployed.pop();}
+		, v=>{v.reports["sig-repaired-defaults-jvm"].report="1".repeat(64);}
+	]) {
+		const altered=structuredClone(r);change(altered);
+		await assert.rejects(managedProcessAudit("signatures",altered));
+	}
+});
+test("managed signature replays check both calls and the defaults compiler refusals",async()=>{
+	const {applications}=JSON.parse(await read("managed-defaults-install-controls"));
+	const reports={
+		"sig-control-direct-fin-dotnet": JSON.parse(await read("managed-direct-fin-install-controls")).applications.dotnet
+		, "sig-repaired-direct-fin-dotnet": JSON.parse(await read("managed-direct-fin-dotnet-installs")).repaired.application
+	};
+	for(const change of [
+		c=>{delete c.negative;}
+		, c=>{c.results[1].relocated="wrong";}
+		, c=>{c.results.pop();}
+	]) {
+		const app=structuredClone(applications.dotnet);
+		const client=app.installs[1].clients.dotnet;
+		client.results[0].deployed="3".repeat(64);change(client);
+		await assert.rejects(managedProcessAudit("signatures",async name=>
+			name==="sig-control-defaults-dotnet"?app:reports[name]),/sig-control-defaults-dotnet/u);
+	}
+});

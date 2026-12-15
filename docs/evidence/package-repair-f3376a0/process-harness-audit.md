@@ -107,11 +107,26 @@ The same audit includes the original and repaired NuGet aliases and variants. Th
 
 To reproduce, use the HostNull and packet environments from the package audit. Run `node scripts/replay-candidate-managed-host-null.mjs --audit-paths --repair dotnet "$repaired" --execute "$scratch/nuget-null-paths.json" 49046610218 150865429842`. Run `scripts/reinstall-clr-packets.mjs` for aliases and variants with both products, writing `nuget-packets-<suite>-control.json` and `nuget-packets-<suite>-installs.json` under the same scratch directory. Then run `node scripts/collect-stock-nuget-path-audit.mjs "$scratch" "$scratch/paths.json"`. The offline test reconstructs the reports and rechecks the entire comparisons.
 
+The historical [Java and Kotlin HostNull receipt](../successor-c601940/jvm-host-null-hosted.json) also reproduced byte-for-byte with the guarded local JVM launcher. The original caller and bounds probe ran on both routes before and after relocation. Use Maven 3.8.7 with the locked dependency seed and run `node scripts/replay-candidate-managed-host-null.mjs --successor jvm "$successor" --execute "$scratch/successor-hostnull-jvm.json" 48956531018 150575738463` against the clean `c601940` checkout. The resulting SHA-256 is `8f1d58810700d0b8a6314e2c8d5a09ad7323825871e0c4edb584e15ced551765`.
+
 ## Managed proof erasure
 
 The [guarded proof audit](managed-proof-process-audit.json) rechecks 12 existing positions across C#, Java and Kotlin. The four replays include the public application and the compiler's rejection of the extra proof argument for each author. Both JVM reports matched byte-for-byte. For .NET, each new downstream deployment digest is recorded separately. The verifier reconstructs the full report using that digest and requires every other field, including the selected assembly, native runtime, caller, diagnostics and relocated output, to match the pinned application. The proof reports retain combined deployment hashes rather than the file indexes used by the separate HostNull path experiment.
 
 Use the managed proof handoffs from the package audit. Run `node scripts/reinstall-managed-proof.mjs "$handoffs" "$scratch/proof-$release-$group.json"` for both releases (`earlier`, `repaired`) and groups (`dotnet`, `jvm`). Collect the four fresh applications with `node scripts/collect-stock-managed-process-audit.mjs proof "$scratch" "$scratch/audit.json"`.
+
+## Managed signatures
+
+The [guarded signature audit](managed-signatures-process-audit.json) rechecks 24 existing positions across C#, Java and Kotlin. Both releases ran fixed bounds, dependent bounds and default arguments on both author routes. Each client ran the public call and boundary probe after relocation. For defaults, the verifier also checks the compiler refusals. The six JVM reports must match exactly. For C#, the verifier records the downstream deployment digests separately, as in the proof audit. A new digest cannot substitute for a missing call, a changed output or a missing refusal.
+
+Stage the [managed signature handoffs](README.md#fixed-bounds-dependent-bounds-and-defaults-in-managed-languages) separately for each suite and group. Use the corrected NuGet producer for C#. For each `direct-fin`, `dependent` and `defaults` suite, run the following for both `dotnet` and `jvm`:
+
+```sh
+node scripts/reinstall-managed-signatures.mjs "$suite" control "$group" "$earlier" "$scratch/sig-control-$suite-$group.json"
+node scripts/reinstall-managed-signatures.mjs "$suite" repaired "$group" "$repaired" "$scratch/sig-repaired-$suite-$group.json"
+```
+
+Collect all twelve fresh applications with `node scripts/collect-stock-managed-process-audit.mjs signatures "$scratch" "$scratch/audit.json"`.
 
 ## Native Composer corpus
 

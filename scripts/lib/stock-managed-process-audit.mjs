@@ -24,7 +24,7 @@ export async function managedProcessAudit(family,source)
 		const expected=structuredClone(original),traces=clients(expected);
 		const fresh=full?await source(name):null;
 		const deployed=full?clients(fresh).map(c=>c.deployed):source.reports[name].deployed;
-		assert.equal(deployed.length,traces.length);
+		assert.equal(deployed.length,traces.length,name);
 		for(const [i,trace] of traces.entries())
 		{
 			assert.match(deployed[i],/^[a-f0-9]{64}$/u);
