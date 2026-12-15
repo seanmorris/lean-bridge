@@ -9,6 +9,7 @@ import {zendProcessAudit} from "../scripts/lib/stock-zend-process-audit.mjs";
 
 const pins={
 	gauge: ["2d686d4c122bfa6187ea17240530a7e3b409f2a413a859195ae0786349a9cd98",2]
+	, ticket: ["3b08eec943dec2dd6610e42ac4d5e52c1312d294f33e1d0f7ec25da3b219b91b",4]
 };
 const load=async suite=>{
 	const file="../docs/evidence/package-repair-f3376a0/zend-"+suite+"-process-audit.json.gz";
@@ -24,6 +25,14 @@ for(const [suite,[,count]] of Object.entries(pins))
 		assert.equal((await zendProcessAudit(suite,receipt)).positions.length,count);
 		assert.equal(Object.keys(receipt.installs).length,4);
 	});
+
+test("a late diagnostic invalidates an otherwise successful Ticket replay",async()=>{
+	const receipt=await load("ticket");
+	const {trace}=receipt.installs["reviewed-repair"];
+	const last=trace.events.findLast(event=>event.host==="Chromium");
+	last.diagnostics.push("shutdown error");
+	await assert.rejects(zendProcessAudit("ticket",receipt),/reviewed-repair/u);
+});
 
 test("rehashed installer files still reject a foreign feed, wrong archive or inconsistent autoloader",async()=>{
 	const {installs}=await load("gauge");
