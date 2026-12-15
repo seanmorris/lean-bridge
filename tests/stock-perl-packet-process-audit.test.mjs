@@ -26,3 +26,9 @@ test("a partial CPAN audit cannot count as both products",async()=>{
 	await assert.rejects(stockPacketAudit({control: {}}));
 	await assert.rejects(stockPacketAudit({control: {},repair: {}}));
 });
+test("all 96 installed packet applications reconstruct from the two original releases",async()=>{
+	const raw=readFileSync(new URL("perl-packet-process-audit.json",url));
+	assert.equal(sha256(raw),"4d8cb3de11b3a5ca1b400b81b073050139490403ab520d6679bfe831e5c48bcd");
+	const {reports}=JSON.parse(raw);
+	assert.equal(canonicalJson(await stockPacketAudit(reports)),raw.toString());
+});

@@ -73,9 +73,15 @@ node scripts/collect-stock-npm-corpus-audit.mjs "$scratch" "$scratch/npm-corpus-
 
 The [direct-proof job](https://github.com/seanmorris/lean-bridge/actions/runs/49461871806/job/152260662277) installed and relocated both authors from each original producer. The [guarded direct-proof receipt](npm-direct-proof-process-audit.json) binds the first-attempt upload to the two application reports. They reproduce the earlier [historical control](npm-direct-proof-install-control.json) and [repaired release](npm-direct-proof.json) byte-for-byte. The checked runtime and proof-erasure behavior are those of these named programs.
 
-Run `node scripts/check-stock-npm-record-audit.mjs direct-proof "$scratch/direct-proof.json"` to verify the Actions log and both uploaded reports. The offline test rederives the public positions from the pinned releases and checks the resulting digest.
+The [nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/49461871806/job/152260662056) also reproduced the [control](npm-nested-records-install-control.json) and [repaired report](npm-nested-records.json) byte-for-byte. The [nested-record receipt](npm-nested-records-process-audit.json) includes the digest of the recomputed positions, including the result-only routes.
 
-## Recursive NuGet
+Run `node scripts/check-stock-npm-record-audit.mjs direct-proof "$scratch/direct-proof.json"` to verify the Actions log and both uploaded reports. Repeat with `nested-records` and a fresh output path. The offline test rederives the public positions from the pinned releases and checks the resulting digest.
+
+## Managed installations
+
+The guarded NuGet host-object field replay reproduced the [complete repaired receipt](nuget-host-field-installs.json) byte-for-byte. For each author it checked both build archives, installed the first archive in a clean project, required the wrong-type caller to fail with CS1503 and ran the public caller before and after relocation. Run `node scripts/replay-candidate-clr-host-fields.mjs "$scratch/nuget-host-field-installs.json" --repair` with the pinned .NET tools and compare the complete output to the linked file.
+
+The corresponding Java and Kotlin installations reproduced the [complete Maven receipt](maven-host-field-installs.json) byte-for-byte. Both author routes passed the compiler rejection controls and the installed and relocated calls. Reproduce with `node scripts/replay-candidate-jvm-host-fields.mjs "$scratch/maven-host-field-installs.json" --repair` and the pinned offline Maven seed.
 
 The guarded recursive installer reproduced the [historical](nuget-recursive-install-control.json) and [repaired](nuget-recursive-installs.json) receipts byte-for-byte. On each product both author routes passed the cold-start refusal, public recursive calls and acyclic checks in the isolated runtime before and after relocation. Reproduce with the recursive NuGet commands in the [package audit](README.md#recursive-c-values-and-nested-aliases) and compare both outputs to their respective receipts. This checks the recursive installer only; it does not qualify other NuGet callers.
 
@@ -115,6 +121,12 @@ To reproduce, use a new directory and the exact compatible consumer image and to
 The injected asset-recovery test registers only the particular WASM URL deliberately answered with 404. It permits Chromium's exact network diagnostic for that URL, not arbitrary text containing “404” and not an application error or warning at that URL. The exemption is validated and cleared before the normal reload. Other browser engines receive no blanket diagnostic exemption.
 
 Run `CHROMIUM_PATH=/absolute/browser node scripts/check-stock-browser-diagnostics.mjs /absolute/new/control-report.json` to exercise clean output, window warning, window error, uncaught exception, dedicated-worker warning, unregistered missing asset and explicitly injected missing asset in a real browser. These controls validate the observation policy; they do not qualify an installed package, replace full browser replays or add cases to the 6,698-case inventory.
+
+## Installed Perl packets
+
+The [guarded packet audit](perl-packet-process-audit.json) covers 96 installations: compounds, aliases and variants on both releases, both author routes, four Perl ABIs and two XS delivery modes. Each application ran before and after relocation. The collector reconstructed all twelve full reports from the original releases and the new installation-directory digests, including the trial hashes. The public calls, boundaries, XS identities and relocation results matched. This rechecks existing cases, without adding inventory credit.
+
+Use the packet replay and guard at `2016c298bf638ca1a980235b2396ebbc79e9421c`. Run `node scripts/replay-stock-perl-packets.mjs "$historical" "$perl" "$scratch/packets-control" --control` and `node scripts/replay-stock-perl-packets.mjs "$repaired" "$perl" "$scratch/packets-repair" --repair`. Run `node scripts/collect-stock-perl-packet-process-audit.mjs "$scratch" "$scratch/audit.json"` to check the unabridged fresh files. The offline test reconstructs every recorded trial from the compact receipt.
 
 ## Completed Perl worker-pair tranche
 

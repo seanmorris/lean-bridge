@@ -8,6 +8,7 @@ const read=name=>readFileSync(new URL("../docs/evidence/"+name+".json",import.me
 const repaired=name=>read("package-repair-f3376a0/npm-"+name);
 const pins={
 	"direct-proof": "1218f2c452e57f328b53d7833815a8b0443560936f6a9a72c8c8d05864169a6f"
+	, "nested-records": "02462030d6f511183c8e06ef7159b1afc4f3095c3220610cff0b09b4e0617ca6"
 };
 for(const [suite,pin] of Object.entries(pins))
 {
