@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { checkGraphSources } from "./helpers/graph-receipt-pass.mjs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -88,7 +89,7 @@ test("recursive Python receipts bind installed wheels, public calls, typing and 
 	assert.equal(record.reportSha256, sha256(canonicalJson(record.report)));
 	assert.equal(record.log.sha256, sha256(record.log.text));
 	assert.match(record.log.text, /# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0/);
-	for(const [path, hash] of Object.entries(record.sourceHashes)) await assertRubyGraphSourceUpdate(path, hash);
+	await checkGraphSources(record.sourceHashes, assertRubyGraphSourceUpdate);
 	assert.deepEqual(record.report.observations.map(run => run.reviewed), [false, true]);
 	for(const run of record.report.observations)
 	{

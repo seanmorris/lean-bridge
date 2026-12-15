@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { checkGraphSources, graphReceipt } from "./graph-receipt-pass.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { assertRubyGraphSourceUpdate } from "./native-ruby-graph-regression.mjs";
@@ -20,7 +21,7 @@ const same = (run, previous, keys) => {
 export const assertPythonGraphRegressions = async () => {
 	const record = JSON.parse(await readFile(recordPath));
 	assert.equal(record.schemaVersion, 1); assert.equal(record.planNode, 1219);
-	for(const [path, hash] of Object.entries(record.sourceHashes)) await assertRubyGraphSourceUpdate(path, hash);
+	await checkGraphSources(record.sourceHashes, assertRubyGraphSourceUpdate);
 	const baselines = {};
 	for(const [key, entry] of Object.entries(record.baselines))
 	{
@@ -146,7 +147,7 @@ export const assertPythonGraphSourceUpdate = async (path, expected) => {
 		assert.equal(sha256(restoreVerification(source, path)), expected, path); return;
 	}
 	if(!shared.includes(path)) return assertRubyGraphSourceUpdate(path, expected);
-	const { record, baselines } = await assertPythonGraphRegressions();
+	const { record, baselines } = await graphReceipt(assertPythonGraphRegressions);
 	assert.ok(Object.values(baselines).some(item => item.sourceHashes?.[path] === expected), `Unknown shared build baseline: ${path}`);
 	await assertRubyGraphSourceUpdate(path, record.sourceHashes[path]);
 };

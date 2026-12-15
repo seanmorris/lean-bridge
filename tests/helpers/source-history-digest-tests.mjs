@@ -8,6 +8,49 @@ import test from "node:test";
 import { sha256 as uncachedSha256 } from "../../src/capsule/node.mjs";
 import { createSourceHistoryDigest, sha256 } from "./source-history-digest.mjs";
 import { createHistorySourceCache } from "./source-history-test-source.mjs";
+import { checkGraphSources, graphReceipt } from "./graph-receipt-pass.mjs";
+
+test("graph source tables share only successful receipts and check every individual baseline", async () => {
+	let attempts = 0;
+	const verify = async () => {
+		if(++attempts === 1) throw new Error("incomplete receipt");
+		return { a: "first", b: "second" };
+	};
+	const seen = [];
+	const check = async (path, hash) => {
+		seen.push(path);
+		const baseline = await graphReceipt(verify);
+		assert.equal(baseline[path], hash, "source mismatch");
+	};
+	await assert.rejects(checkGraphSources({ a: "first", b: "wrong" }, async (path, hash) => {
+		if(path === "a") await assert.rejects(graphReceipt(verify), /incomplete receipt/u);
+		await checkGraphSources({ [path]: hash }, check);
+	}), /source mismatch/u);
+	assert.deepEqual(seen, ["a", "b"]);
+	assert.equal(attempts, 2);
+	await checkGraphSources({ a: "first", b: "second" }, check);
+	assert.equal(attempts, 3);
+	await graphReceipt(verify);
+	assert.equal(attempts, 4);
+});
+
+test("concurrent graph tables and distinct verifier functions cannot share a result", async () => {
+	let count = 0;
+	const verify = async () => ++count;
+	const other = async () => "separate";
+	const run = async () => {
+		const ids = [];
+		await checkGraphSources({ a: "one", b: "two" }, async () => {
+			ids.push(await graphReceipt(verify));
+			assert.equal(await graphReceipt(other), "separate");
+		});
+		assert.equal(ids[0], ids[1]);
+		return ids[0];
+	};
+	const [first, second] = await Promise.all([run(), run()]);
+	assert.notEqual(first, second);
+	assert.equal(count, 2);
+});
 
 test("history digests preserve exact Unicode text and rehash mutable bytes", () => {
 	let calls = 0;

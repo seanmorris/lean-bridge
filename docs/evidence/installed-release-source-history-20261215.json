@@ -298,6 +298,288 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "0565959cbe7be65fa962c1331f69b587797ff512d5206db502ef60806ce9bd7c",
+      "edits": [
+        {
+          "start": 92644,
+          "current": "          \"sha256\": \"6d48ebf09a24c0a50d31ab10ecacfc740cbdc7a7abc5b5e53ab8f0688150344b\"\n",
+          "previous": "          \"sha256\": \"988532ef71ff4288b8acb98eb6e8444ae5182635a28cf244698199a4387a21ac\"\n"
+        },
+        {
+          "start": 108385,
+          "current": "          \"sha256\": \"35c429549f1d5f7581bb961876f8cba6f471583f42fecb793c1fb5389811385e\"\n",
+          "previous": "          \"sha256\": \"e79dc98869a10187383434c0d4d7bd07dd5c88f1226c264f828e6f21061b92a8\"\n"
+        },
+        {
+          "start": 109731,
+          "current": "          \"sha256\": \"fc17d2b37283538cf27a324fa570a6de426f95177f3c37a4e2d7e6ab1815859b\"\n",
+          "previous": "          \"sha256\": \"ded5cbc3c463e3e9521011e4761ac2e4eb7e63a0b7a47a79a3ed6138e34b297f\"\n"
+        },
+        {
+          "start": 122729,
+          "current": "          \"sha256\": \"9271862ffce459bf734d939664d7bbb979846de90a5a0dc68eadde3d0828c220\"\n",
+          "previous": "          \"sha256\": \"ee30059635982a7b8999e3fffca7fd3bc171686ef642a75c5c61011ff7cd44f0\"\n"
+        },
+        {
+          "start": 124582,
+          "current": "          \"sha256\": \"c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d\"\n",
+          "previous": "          \"sha256\": \"e7e58cfa48cb931a7cdc5909b6cf3d67829c321174396c34aa73262fe8c11390\"\n"
+        },
+        {
+          "start": 132405,
+          "current": "          \"sha256\": \"a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad\"\n",
+          "previous": "          \"sha256\": \"99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31\"\n"
+        },
+        {
+          "start": 132769,
+          "current": "          \"sha256\": \"bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03\"\n",
+          "previous": "          \"sha256\": \"f99ee07bfacad718e3229978c6fed281ffd32a6904135558daa6e1e01c3a4c90\"\n"
+        },
+        {
+          "start": 133130,
+          "current": "          \"sha256\": \"9271862ffce459bf734d939664d7bbb979846de90a5a0dc68eadde3d0828c220\"\n",
+          "previous": "          \"sha256\": \"ee30059635982a7b8999e3fffca7fd3bc171686ef642a75c5c61011ff7cd44f0\"\n"
+        },
+        {
+          "start": 165320,
+          "current": "          \"sha256\": \"bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03\"\n",
+          "previous": "          \"sha256\": \"f99ee07bfacad718e3229978c6fed281ffd32a6904135558daa6e1e01c3a4c90\"\n"
+        },
+        {
+          "start": 165681,
+          "current": "          \"sha256\": \"9271862ffce459bf734d939664d7bbb979846de90a5a0dc68eadde3d0828c220\"\n",
+          "previous": "          \"sha256\": \"ee30059635982a7b8999e3fffca7fd3bc171686ef642a75c5c61011ff7cd44f0\"\n"
+        },
+        {
+          "start": 1062439,
+          "current": "          \"sha256\": \"9271862ffce459bf734d939664d7bbb979846de90a5a0dc68eadde3d0828c220\"\n",
+          "previous": "          \"sha256\": \"ee30059635982a7b8999e3fffca7fd3bc171686ef642a75c5c61011ff7cd44f0\"\n"
+        },
+        {
+          "start": 1062792,
+          "current": "          \"sha256\": \"bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03\"\n",
+          "previous": "          \"sha256\": \"f99ee07bfacad718e3229978c6fed281ffd32a6904135558daa6e1e01c3a4c90\"\n"
+        },
+        {
+          "start": 1069234,
+          "current": "          \"sha256\": \"fc17d2b37283538cf27a324fa570a6de426f95177f3c37a4e2d7e6ab1815859b\"\n",
+          "previous": "          \"sha256\": \"ded5cbc3c463e3e9521011e4761ac2e4eb7e63a0b7a47a79a3ed6138e34b297f\"\n"
+        },
+        {
+          "start": 1069560,
+          "current": "          \"sha256\": \"c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d\"\n",
+          "previous": "          \"sha256\": \"e7e58cfa48cb931a7cdc5909b6cf3d67829c321174396c34aa73262fe8c11390\"\n"
+        },
+        {
+          "start": 1185844,
+          "current": "          \"sha256\": \"a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad\"\n",
+          "previous": "          \"sha256\": \"99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31\"\n"
+        },
+        {
+          "start": 1211885,
+          "current": "          \"sha256\": \"35c429549f1d5f7581bb961876f8cba6f471583f42fecb793c1fb5389811385e\"\n",
+          "previous": "          \"sha256\": \"e79dc98869a10187383434c0d4d7bd07dd5c88f1226c264f828e6f21061b92a8\"\n"
+        },
+        {
+          "start": 1216707,
+          "current": "          \"sha256\": \"a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad\"\n",
+          "previous": "          \"sha256\": \"99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31\"\n"
+        },
+        {
+          "start": 1218253,
+          "current": "          \"sha256\": \"fc17d2b37283538cf27a324fa570a6de426f95177f3c37a4e2d7e6ab1815859b\"\n",
+          "previous": "          \"sha256\": \"ded5cbc3c463e3e9521011e4761ac2e4eb7e63a0b7a47a79a3ed6138e34b297f\"\n"
+        },
+        {
+          "start": 1241465,
+          "current": "          \"sha256\": \"9271862ffce459bf734d939664d7bbb979846de90a5a0dc68eadde3d0828c220\"\n",
+          "previous": "          \"sha256\": \"ee30059635982a7b8999e3fffca7fd3bc171686ef642a75c5c61011ff7cd44f0\"\n"
+        },
+        {
+          "start": 1246792,
+          "current": "          \"sha256\": \"a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad\"\n",
+          "previous": "          \"sha256\": \"99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31\"\n"
+        },
+        {
+          "start": 1248517,
+          "current": "          \"sha256\": \"c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d\"\n",
+          "previous": "          \"sha256\": \"e7e58cfa48cb931a7cdc5909b6cf3d67829c321174396c34aa73262fe8c11390\"\n"
+        },
+        {
+          "start": 1276339,
+          "current": "          \"sha256\": \"6d48ebf09a24c0a50d31ab10ecacfc740cbdc7a7abc5b5e53ab8f0688150344b\"\n",
+          "previous": "          \"sha256\": \"988532ef71ff4288b8acb98eb6e8444ae5182635a28cf244698199a4387a21ac\"\n"
+        },
+        {
+          "start": 1279724,
+          "current": "          \"sha256\": \"a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad\"\n",
+          "previous": "          \"sha256\": \"99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31\"\n"
+        },
+        {
+          "start": 1318696,
+          "current": "          \"sha256\": \"a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad\"\n",
+          "previous": "          \"sha256\": \"99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31\"\n"
+        },
+        {
+          "start": 1347094,
+          "current": "          \"sha256\": \"a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad\"\n",
+          "previous": "          \"sha256\": \"99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "230e1b40ef2768bd63cfdb3f497d6f904a85afd20ae05f2c9b0181e6002dc1b5"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "a6c793a7810f0cbd56d7ba8e88ee1ae34a1d9807020f4e0485c57baa59fe20ad",
+      "edits": [
+        {
+          "start": 144,
+          "current": "import { checkGraphSources } from \"./helpers/graph-receipt-pass.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 17525,
+          "current": "\tawait checkGraphSources(record.sourceHashes, assertCargoGraphSourceUpdate);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes)) await assertCargoGraphSourceUpdate(path, hash);\n"
+        }
+      ],
+      "path": "tests/native-graph-package.test.mjs",
+      "previousSha256": "99038d0412da4a29c5ebb69f6098102143df836e49820ded18de3b84f112ca31"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d",
+      "edits": [
+        {
+          "start": 142,
+          "current": "import { checkGraphSources } from \"./helpers/graph-receipt-pass.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 8022,
+          "current": "\tawait checkGraphSources(record.sourceHashes, assertPythonGraphSourceUpdate);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes)) await assertPythonGraphSourceUpdate(path, hash);\n"
+        }
+      ],
+      "path": "tests/rust-graph-package.test.mjs",
+      "previousSha256": "e7e58cfa48cb931a7cdc5909b6cf3d67829c321174396c34aa73262fe8c11390"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "fc17d2b37283538cf27a324fa570a6de426f95177f3c37a4e2d7e6ab1815859b",
+      "edits": [
+        {
+          "start": 135,
+          "current": "import { checkGraphSources } from \"./helpers/graph-receipt-pass.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 5911,
+          "current": "\tawait checkGraphSources(record.sourceHashes, assertRubyGraphSourceUpdate);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes)) await assertRubyGraphSourceUpdate(path, hash);\n"
+        }
+      ],
+      "path": "tests/python-graph-package.test.mjs",
+      "previousSha256": "ded5cbc3c463e3e9521011e4761ac2e4eb7e63a0b7a47a79a3ed6138e34b297f"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03",
+      "edits": [
+        {
+          "start": 140,
+          "current": "import { checkGraphSources } from \"./graph-receipt-pass.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1597,
+          "current": "\tawait checkGraphSources(regression.sourceHashes, assertCargoGraphSourceUpdate);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(regression.sourceHashes)) await assertCargoGraphSourceUpdate(path, hash);\n"
+        }
+      ],
+      "path": "tests/helpers/native-graph-jvm-regression.mjs",
+      "previousSha256": "f99ee07bfacad718e3229978c6fed281ffd32a6904135558daa6e1e01c3a4c90"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "9271862ffce459bf734d939664d7bbb979846de90a5a0dc68eadde3d0828c220",
+      "edits": [
+        {
+          "start": 142,
+          "current": "import { checkGraphSources, graphReceipt } from \"./graph-receipt-pass.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1077,
+          "current": "\tawait checkGraphSources(record.sourceHashes, assertPythonGraphSourceUpdate);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes))\n\t\tawait assertPythonGraphSourceUpdate(path, hash);\n"
+        },
+        {
+          "start": 7251,
+          "current": "\tconst { record, baselines } = await graphReceipt(assertCargoGraphRegressions);\n",
+          "previous": "\tconst { record, baselines } = await assertCargoGraphRegressions();\n"
+        }
+      ],
+      "path": "tests/helpers/native-cargo-graph-regression.mjs",
+      "previousSha256": "ee30059635982a7b8999e3fffca7fd3bc171686ef642a75c5c61011ff7cd44f0"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "35c429549f1d5f7581bb961876f8cba6f471583f42fecb793c1fb5389811385e",
+      "edits": [
+        {
+          "start": 140,
+          "current": "import { checkGraphSources, graphReceipt } from \"./graph-receipt-pass.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1148,
+          "current": "\tawait checkGraphSources(record.sourceHashes, assertRubyGraphSourceUpdate);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes)) await assertRubyGraphSourceUpdate(path, hash);\n"
+        },
+        {
+          "start": 9563,
+          "current": "\tconst { record, baselines } = await graphReceipt(assertPythonGraphRegressions);\n",
+          "previous": "\tconst { record, baselines } = await assertPythonGraphRegressions();\n"
+        }
+      ],
+      "path": "tests/helpers/native-python-graph-regression.mjs",
+      "previousSha256": "e79dc98869a10187383434c0d4d7bd07dd5c88f1226c264f828e6f21061b92a8"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "6d48ebf09a24c0a50d31ab10ecacfc740cbdc7a7abc5b5e53ab8f0688150344b",
+      "edits": [
+        {
+          "start": 142,
+          "current": "import { graphReceipt } from \"./graph-receipt-pass.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9317,
+          "current": "\tconst { record, baselines } = await graphReceipt(assertRubyGraphRegressions);\n",
+          "previous": "\tconst { record, baselines } = await assertRubyGraphRegressions();\n"
+        }
+      ],
+      "path": "tests/helpers/native-ruby-graph-regression.mjs",
+      "previousSha256": "988532ef71ff4288b8acb98eb6e8444ae5182635a28cf244698199a4387a21ac"
+    },
+    {
+      "baseline": "7dfc3741511cebc508e45009ef470b704c343b71",
+      "currentSha256": "0a2908e39c03354971e6368f0c58ede795cec9f598139adc3a0ea086ac49922b",
+      "edits": [
+        {
+          "start": 403,
+          "current": "import { checkGraphSources, graphReceipt } from \"./graph-receipt-pass.mjs\";\n\ntest(\"graph source tables share only successful receipts and check every individual baseline\", async () => {\n\tlet attempts = 0;\n\tconst verify = async () => {\n\t\tif(++attempts === 1) throw new Error(\"incomplete receipt\");\n\t\treturn { a: \"first\", b: \"second\" };\n\t};\n\tconst seen = [];\n\tconst check = async (path, hash) => {\n\t\tseen.push(path);\n\t\tconst baseline = await graphReceipt(verify);\n\t\tassert.equal(baseline[path], hash, \"source mismatch\");\n\t};\n\tawait assert.rejects(checkGraphSources({ a: \"first\", b: \"wrong\" }, async (path, hash) => {\n\t\tif(path === \"a\") await assert.rejects(graphReceipt(verify), /incomplete receipt/u);\n\t\tawait checkGraphSources({ [path]: hash }, check);\n\t}), /source mismatch/u);\n\tassert.deepEqual(seen, [\"a\", \"b\"]);\n\tassert.equal(attempts, 2);\n\tawait checkGraphSources({ a: \"first\", b: \"second\" }, check);\n\tassert.equal(attempts, 3);\n\tawait graphReceipt(verify);\n\tassert.equal(attempts, 4);\n});\n\ntest(\"concurrent graph tables and distinct verifier functions cannot share a result\", async () => {\n\tlet count = 0;\n\tconst verify = async () => ++count;\n\tconst other = async () => \"separate\";\n\tconst run = async () => {\n\t\tconst ids = [];\n\t\tawait checkGraphSources({ a: \"one\", b: \"two\" }, async () => {\n\t\t\tids.push(await graphReceipt(verify));\n\t\t\tassert.equal(await graphReceipt(other), \"separate\");\n\t\t});\n\t\tassert.equal(ids[0], ids[1]);\n\t\treturn ids[0];\n\t};\n\tconst [first, second] = await Promise.all([run(), run()]);\n\tassert.notEqual(first, second);\n\tassert.equal(count, 2);\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/source-history-digest-tests.mjs",
+      "previousSha256": "2eab5e0c99711eef24190a60c18b79ccab306d985e81849752b461460ed87aeb"
+    },
+    {
       "previousCommit": "28c8a189d0dd44e887f3dbe03073dca44bc72784",
       "currentSha256": "230e1b40ef2768bd63cfdb3f497d6f904a85afd20ae05f2c9b0181e6002dc1b5",
       "edits": [

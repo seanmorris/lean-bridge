@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { checkGraphSources } from "./helpers/graph-receipt-pass.mjs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -120,7 +121,7 @@ test("recursive Cargo evidence binds installed archives, typed callers and uncha
 	assert.equal(record.reportSha256, sha256(canonicalJson(record.report)));
 	assert.equal(record.log.sha256, sha256(record.log.text));
 	assert.match(record.log.text, /# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0/);
-	for(const [path, hash] of Object.entries(record.sourceHashes)) await assertPythonGraphSourceUpdate(path, hash);
+	await checkGraphSources(record.sourceHashes, assertPythonGraphSourceUpdate);
 	const ir = nativeRecursiveReviewedIr();
 	ir.declarations.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 	const generated = generateCopiedRustGraphPackage(ir, null, { name: "recursive-api", version: "1.0.0" });
