@@ -107,6 +107,12 @@ The same audit includes the original and repaired NuGet aliases and variants. Th
 
 To reproduce, use the HostNull and packet environments from the package audit. Run `node scripts/replay-candidate-managed-host-null.mjs --audit-paths --repair dotnet "$repaired" --execute "$scratch/nuget-null-paths.json" 49046610218 150865429842`. Run `scripts/reinstall-clr-packets.mjs` for aliases and variants with both products, writing `nuget-packets-<suite>-control.json` and `nuget-packets-<suite>-installs.json` under the same scratch directory. Then run `node scripts/collect-stock-nuget-path-audit.mjs "$scratch" "$scratch/paths.json"`. The offline test reconstructs the reports and rechecks the entire comparisons.
 
+## Managed proof erasure
+
+The [guarded proof audit](managed-proof-process-audit.json) rechecks 12 existing positions across C#, Java and Kotlin. The four replays include the public application and the compiler's rejection of the extra proof argument for each author. Both JVM reports matched byte-for-byte. For .NET, each new downstream deployment digest is recorded separately. The verifier reconstructs the full report using that digest and requires every other field, including the selected assembly, native runtime, caller, diagnostics and relocated output, to match the pinned application. The proof reports retain combined deployment hashes rather than the file indexes used by the separate HostNull path experiment.
+
+Use the managed proof handoffs from the package audit. Run `node scripts/reinstall-managed-proof.mjs "$handoffs" "$scratch/proof-$release-$group.json"` for both releases (`earlier`, `repaired`) and groups (`dotnet`, `jvm`). Collect the four fresh applications with `node scripts/collect-stock-managed-process-audit.mjs proof "$scratch" "$scratch/audit.json"`.
+
 ## Native Composer corpus
 
 The [Composer process audit](composer-process-audit.json) checks 24 fresh installations: callables, structured callables, compounds, aliases, collections and variants for both authors on both releases. Each installed weak and strict PHP client ran again after relocation. All twelve reports matched, including the selected package graph, PHP identities and observations. The assembled [repaired corpus](native-php-corpus-hosted.json) reproduced all 270 positions byte-for-byte. This does not cover other Composer families or PHP-Wasm.

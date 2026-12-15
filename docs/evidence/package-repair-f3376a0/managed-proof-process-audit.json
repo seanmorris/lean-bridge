@@ -1,0 +1,45 @@
+{
+  "family": "proof",
+  "positions": [
+    "dotnet/proof/ordinary-source/parameter",
+    "dotnet/proof/ordinary-source/signature",
+    "dotnet/proof/reviewed-ir/parameter",
+    "dotnet/proof/reviewed-ir/signature",
+    "java/proof/ordinary-source/parameter",
+    "java/proof/ordinary-source/signature",
+    "java/proof/reviewed-ir/parameter",
+    "java/proof/reviewed-ir/signature",
+    "kotlin/proof/ordinary-source/parameter",
+    "kotlin/proof/ordinary-source/signature",
+    "kotlin/proof/reviewed-ir/parameter",
+    "kotlin/proof/reviewed-ir/signature"
+  ],
+  "reports": {
+    "proof-earlier-dotnet": {
+      "deployed": [
+        "f9df613f62a82e88072a333e6f7312bec230d28eb6a3f3adac8a874a3699f134",
+        "393cf065c276a388e8ec7e74e3c4509bd55143fd6f39506387f915eae742aacd"
+      ],
+      "parent": "706a950aa6f8d94f39899d80105749e22c33575eb87d7c88e7fb5c1bd2c5f6e6",
+      "report": "14400b3edde2fdddcd04edb7af2883abf52f48600d2c63085afc50cbf6cfe9f4"
+    },
+    "proof-earlier-jvm": {
+      "deployed": [],
+      "parent": "eff77e1b9d405c74ef526a29735d36a38b67ec16cc03e53a4679ce017edb44d5",
+      "report": "eff77e1b9d405c74ef526a29735d36a38b67ec16cc03e53a4679ce017edb44d5"
+    },
+    "proof-repaired-dotnet": {
+      "deployed": [
+        "ed463b687b7cad99a2aad53fc6cecc0f16034b11f199aaccb2556c2b4b10f775",
+        "2127fa9dff7cc14e783f1810c1a0accbbc47e4d6b6401367cc097e9522f67016"
+      ],
+      "parent": "6e7a94451b07565ad8a6770aa2ec31b8e05377051814bd68bfc1764a6352098b",
+      "report": "cd0d749a88040905321bd945599f0c33a73dca810c4b7c43fb48d5ac04d07879"
+    },
+    "proof-repaired-jvm": {
+      "deployed": [],
+      "parent": "5fec5f2779917f7af7ef5af85890f94dbe2a2efd1fbf09ad244c0d4add925e39",
+      "report": "5fec5f2779917f7af7ef5af85890f94dbe2a2efd1fbf09ad244c0d4add925e39"
+    }
+  }
+}
