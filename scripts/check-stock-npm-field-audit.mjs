@@ -5,11 +5,10 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {stockNpmAuditUpload} from "./lib/stock-npm-audit-upload.mjs";
-import {checkGuardedFieldReports} from "./lib/stock-npm-field-audit.mjs";
+import {checkGuardedFieldReports,fieldAuditVerifier as verifier,fieldAuditRun as runId} from "./lib/stock-npm-field-audit.mjs";
 
 const [suite,out,...extra]=process.argv.slice(2);
 assert.ok(out&&!extra.length);
-const verifier="371788ba86dbfa232157070c6f11f9f85897181f",runId=49463717670;
 const {a,events,hosted}=stockNpmAuditUpload({
 	runId,verifier,tag: "fields"
 	, title: "Guard installed signature clients / "+suite

@@ -14,6 +14,8 @@ const pins={
 	, "callback-subtype": ["3ef94ab14315cba61710c132ee2c76558d51e61eb578148580ca553fbf2a0877","47bcbbc38981757d317489a8d95ad68beb5eec101eef3a0cc787ad1f9c517ff8"]
 };
 
+export const stockFieldSuites=Object.freeze(Object.keys(pins));
+
 /**
  * Check the original product identity and its complete named-client record.
  *

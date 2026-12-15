@@ -79,6 +79,12 @@ The [nested-record job](https://github.com/seanmorris/lean-bridge/actions/runs/4
 
 Run `node scripts/check-stock-npm-record-audit.mjs direct-proof "$scratch/direct-proof.json"` to verify the Actions log and both uploaded reports. Repeat with `nested-records` and a fresh output path. The offline test rederives the public positions from the pinned releases and checks the resulting digest.
 
+## Five-host fields and callbacks
+
+All seven [field and callback jobs](https://github.com/seanmorris/lean-bridge/actions/runs/49463717670) passed on the first attempt. The [audit receipt](npm-field-process-audit.json) binds each authenticated log and upload to both releases. The installed Node, TypeScript, page, React and worker reports matched the originals for aliases, compounds, lists, recursive records, variants, checked-record callbacks and Subtype callbacks. These checks cover 70 existing field positions and 80 existing callback positions.
+
+Run `node scripts/check-stock-npm-field-audit.mjs "$suite" "$scratch/fields-$suite.json"` for each suite in the receipt. Run `node scripts/collect-stock-npm-field-audit.mjs "$scratch" "$scratch/audit.json"` to verify distinct job and upload identities and reconstruct the client and position digests. The offline test repeats the reconstruction and rejects missing suites, duplicate jobs or uploads, and mismatched results.
+
 ## Managed installations
 
 The guarded NuGet host-object field replay reproduced the [complete repaired receipt](nuget-host-field-installs.json) byte-for-byte. For each author it checked both build archives, installed the first archive in a clean project, required the wrong-type caller to fail with CS1503 and ran the public caller before and after relocation. Run `node scripts/replay-candidate-clr-host-fields.mjs "$scratch/nuget-host-field-installs.json" --repair` with the pinned .NET tools and compare the complete output to the linked file.
