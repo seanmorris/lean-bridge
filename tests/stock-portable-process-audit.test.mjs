@@ -28,6 +28,28 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
+test("CPAN prefix digests cannot conceal a changed host, XS mode, package or public result",async()=>{
+	const load=async name=>{
+		const record=JSON.parse(await read(name));
+		if(record.controls)record.controls[0].local.files="1".repeat(64);
+		else record.suites["perl-callables"].fresh["reviewed-ir"][7].files="2".repeat(64);
+		return record;
+	};
+	const audit=await portableProcessAudit("cpan-corpus",load);
+	assert.equal(audit.positions.length,260);
+	assert.deepEqual(await portableProcessAudit("cpan-corpus",audit),audit);
+	for(const field of ["host","mode","archives","semantic"])
+	{
+		await assert.rejects(portableProcessAudit("cpan-corpus",async name=>{
+			const value=await load(name);
+			if(value.suites)delete value.suites["perl-callables"].fresh["reviewed-ir"][7][field];
+			return value;
+		}),/cpan-corpus-hosted/u);
+	}
+	audit.reports["cpan-install-controls"].files.pop();
+	await assert.rejects(portableProcessAudit("cpan-corpus",audit));
+});
+
 test("both guarded Rust worker reports replay across all eighteen positions",async()=>{
 	const raw=await read("portable-rust-workers-process-audit");
 	assert.equal(sha256(raw),"97192bea8d57480ddb21321b696dec21f8173f8d257fea6318bfc6a01a2bda5b");
