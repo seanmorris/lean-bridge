@@ -219,6 +219,12 @@ With the price checker from `1e5d2dc`, the [original installs](zend-prices-insta
 
 Use the [Prices replay commands](README.md) with Chromium SHA-256 `beb61b1a9964548e47c20b0aeb63020209dfcbbb5d038a082d7109a882266fcd` and Emscripten 3.1.68. Only the separate test observer is compiled. The verifier checks Node's terminal stderr and Chromium diagnostics through session shutdown. The observer, release archives and public clients still come from the authenticated inputs.
 
+## PHP-Wasm iterator
+
+All 64 relocated calls reproduced the [independent iterator receipt](php-wasm-iterator-installs.json) byte for byte. Both builds of both author routes ran the strict and weak PHP programs in Node and Chromium with both loaders and both startup modes. The original Node observer already checked stderr; the shared Chromium launcher now checks the entire session through shutdown. The 64 calls recheck two existing signature positions.
+
+Repeat the [iterator replay](README.md#php-wasm-iterator-lifecycle) with the original `php-wasm@0.1.0` tarball and Chrome for Testing 151.0.7922.34. The complete receipt SHA-256 is `023523eaa4be7508ff501b7a87dd0f8cdb9d401d43ce02b321ead285910fdbf8`.
+
 ## Installed Perl packets
 
 The [guarded packet audit](perl-packet-process-audit.json) covers 96 installations: compounds, aliases and variants on both releases, both author routes, four Perl ABIs and two XS delivery modes. Each application ran before and after relocation. The collector reconstructed all twelve full reports from the original releases and the new installation-directory digests, including the trial hashes. The public calls, boundaries, XS identities and relocation results matched. This rechecks existing cases, without adding inventory credit.
