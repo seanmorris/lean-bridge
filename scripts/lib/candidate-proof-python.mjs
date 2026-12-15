@@ -39,6 +39,13 @@ export function checkProofPythonFloors(rows,route)
 {
 	return checkPackagedProofPythonFloors(rows,route,pins[route][2]);
 }
+/**
+ * Check that supported Python versions ran the same proof package.
+ *
+ * @param rows - Recorded observations by author route.
+ * @param route - Ordinary Lean source or reviewed binding route.
+ * @param inner - Embedded package metadata.
+ */
 export function checkPackagedProofPythonFloors(rows,route,inner)
 {
 	const [parameter]=pins[route];
@@ -90,7 +97,15 @@ export async function pythonProofFloors(report,records,binaries)
 {
 	return installPackagedProofPythonFloors(report,records,binaries,pins[report.route][1],pins[report.route][2]);
 }
-/** Reuse the original clients with a wheel and inner receipt authenticated for this exact release. */
+/**
+ * Reuse the original clients with a wheel and inner receipt authenticated for this exact release.
+ *
+ * @param report - Recorded installation results.
+ * @param records - Build records for the independent runs.
+ * @param binaries - Interpreter executables for the required Python versions.
+ * @param archiveSha - Required digest of the selected wheel.
+ * @param inner - Embedded package metadata.
+ */
 export async function installPackagedProofPythonFloors(report,records,binaries,archiveSha,inner)
 {
 	const [pkg]=report.receipt.packages,[file]=pkg.artifacts;
