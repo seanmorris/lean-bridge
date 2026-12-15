@@ -2,6 +2,129 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "02e06aec1dfd044fe5738fe65a620d4aa9ab173b",
+      "path": "scripts/lib/candidate-zend-worker-deploy.mjs",
+      "previousSha256": "6806ae14f02d5b539d98d4b29fbc6c5214da2c5ad19298916e08cae2c1900354",
+      "currentSha256": "3a27d670c59d9e49b6d911b849ed2df86eb17482d4f3d1da34b1c74595cc795b",
+      "edits": [
+        {
+          "start": 1025,
+          "current": "export const zendWorkerOutputs={embedded: \"embedded: \"+stdout,composer: \"composer: \"+stdout,chromium: \"Chromium: \"+stdout,trap: \"callback trap preserved; peer refused; new work refused\"};\nconst depend=p=>({ecosystem: p.ecosystem,name: p.name,version: p.version});\n",
+          "previous": "export const zendWorkerOutputs={embedded:\"embedded: \"+stdout,composer:\"composer: \"+stdout,chromium:\"Chromium: \"+stdout,trap:\"callback trap preserved; peer refused; new work refused\"};\nconst depend=p=>({ecosystem:p.ecosystem,name:p.name,version:p.version});\n"
+        },
+        {
+          "start": 1290,
+          "current": "/**\n * Resolve both release receipts, insisting on one byte-identical runtime and two independent components.\n *\n * @param primary - Primary worker release.\n * @param peer - Peer worker release.\n * @param profile - Runtime profile requested by both components.\n */\nexport async function zendWorkerDeployInputs(primary,peer,profile=\"php-wasm-threaded-task-v1\")\n{\n",
+          "previous": "/** Resolve both release receipts, insisting on one byte-identical runtime and two independent components. */\nexport async function zendWorkerDeployInputs(primary,peer,profile=\"php-wasm-threaded-task-v1\"){\n"
+        },
+        {
+          "start": 1774,
+          "current": "\tfor(const [n,dir] of [primary,peer].entries())\n\t{\n\t\tconst {receipt}=await readVerifiedPackageSetReceipt({receiptPath: join(dir,\"package-set-receipt.json\")});\n",
+          "previous": "\tfor(const [n,dir] of [primary,peer].entries()){\n\t\tconst {receipt}=await readVerifiedPackageSetReceipt({receiptPath:join(dir,\"package-set-receipt.json\")});\n"
+        },
+        {
+          "start": 2621,
+          "current": "\t\tfor(const p of [component,runtime,api])\n\t\t{\n",
+          "previous": "\t\tfor(const p of [component,runtime,api]){\n"
+        },
+        {
+          "start": 2802,
+          "current": "\t\t\tconst row={name: p.name,version: p.version,bytes,sha256: a.sha256};\n",
+          "previous": "\t\t\tconst row={name:p.name,version:p.version,bytes,sha256:a.sha256};\n"
+        },
+        {
+          "start": 3017,
+          "current": "\treturn {npm: [...npm.values()],composer};\n",
+          "previous": "\treturn {npm:[...npm.values()],composer};\n"
+        },
+        {
+          "start": 3063,
+          "current": "/**\n * Install the genuine npm and Composer releases and verify the files the two PHP loading modes use.\n *\n * @param options - Isolated deployment settings.\n * @param options.app - Directory of the consuming application.\n * @param options.feed - Temporary directory for the local package feed.\n * @param options.home - Isolated Composer home.\n * @param options.primary - Primary worker release.\n * @param options.peer - Peer worker release.\n * @param options.brickMathRepository - Local dependency repository for Brick Math.\n * @param options.composerFileUrl - Convert a local archive path to a Composer URL.\n * @param options.profile - Runtime profile requested by both components.\n * @param options.engine - Pinned PHP-Wasm engine when required.\n */\nexport async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile=\"php-wasm-threaded-task-v1\",engine=null})\n{\n",
+          "previous": "/** Install the genuine npm and Composer releases and verify the files the two PHP loading modes use. */\nexport async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile=\"php-wasm-threaded-task-v1\",engine=null}){\n"
+        },
+        {
+          "start": 4229,
+          "current": "\tconst composer=await installZendComposerByName({app,feed,home,archives: inputs.composer,brickMathRepository,composerFileUrl});\n",
+          "previous": "\tconst composer=await installZendComposerByName({app,feed,home,archives:inputs.composer,brickMathRepository,composerFileUrl});\n"
+        },
+        {
+          "start": 4596,
+          "current": "/**\n * Resolve only the requested Composer package names and check installed files against their original ZIPs.\n *\n * @param options - Isolated deployment settings.\n * @param options.app - Directory of the consuming application.\n * @param options.feed - Temporary directory for the local package feed.\n * @param options.home - Isolated Composer home.\n * @param options.archives - Original Composer release archives.\n * @param options.brickMathRepository - Local dependency repository for Brick Math.\n * @param options.composerFileUrl - Convert a local archive path to a Composer URL.\n */\nexport async function installZendComposerByName({app,feed,home,archives,brickMathRepository,composerFileUrl})\n{\n",
+          "previous": "/** Resolve only the requested Composer package names and check installed files against their original ZIPs. */\nexport async function installZendComposerByName({app,feed,home,archives,brickMathRepository,composerFileUrl}){\n"
+        },
+        {
+          "start": 5376,
+          "current": "\tfor(const p of archives)\n\t{\n",
+          "previous": "\tfor(const p of archives){\n"
+        },
+        {
+          "start": 5533,
+          "current": "\t\tassert.deepEqual([m.name,m.version,m.require],[p.name,p.version,{\"brick/math\": \"1.0.0\",php: \">=8.4 <8.5\"}]);\n\t\tconst path=join(feed,p.sha256+\".zip\");await writeFile(path,p.bytes,{flag: \"wx\"});\n\t\tm.dist={type: \"zip\",url: composerFileUrl(path),shasum: digest(p.bytes,\"sha1\")};\n",
+          "previous": "\t\tassert.deepEqual([m.name,m.version,m.require],[p.name,p.version,{\"brick/math\":\"1.0.0\",php:\">=8.4 <8.5\"}]);\n\t\tconst path=join(feed,p.sha256+\".zip\");await writeFile(path,p.bytes,{flag:\"wx\"});\n\t\tm.dist={type:\"zip\",url:composerFileUrl(path),shasum:digest(p.bytes,\"sha1\")};\n"
+        },
+        {
+          "start": 6011,
+          "current": "\tconst manifest={name: \"local/zend-consumer\",config: {platform: {php: \"8.4.1\"}},require: direct,repositories: [...packages.map(p=>({type: \"package\",package: p})),{packagist: false}]};\n\tawait writeFile(join(app,\"composer.json\"),JSON.stringify(manifest),{flag: \"wx\"});\n",
+          "previous": "\tconst manifest={name:\"local/zend-consumer\",config:{platform:{php:\"8.4.1\"}},require:direct,repositories:[...packages.map(p=>({type:\"package\",package:p})),{packagist:false}]};\n\tawait writeFile(join(app,\"composer.json\"),JSON.stringify(manifest),{flag:\"wx\"});\n"
+        },
+        {
+          "start": 6391,
+          "current": "\t\t{cwd: app,env: {PATH: process.env.PATH,HOME: home,COMPOSER_ALLOW_SUPERUSER: \"1\",COMPOSER_DISABLE_NETWORK: \"1\",COMPOSER_HOME: home},timeout: 60000});\n",
+          "previous": "\t\t{cwd:app,env:{PATH:process.env.PATH,HOME:home,COMPOSER_ALLOW_SUPERUSER:\"1\",COMPOSER_DISABLE_NETWORK:\"1\",COMPOSER_HOME:home},timeout:60000});\n"
+        },
+        {
+          "start": 6716,
+          "current": "\tfor(const p of packages)\n\t{\n",
+          "previous": "\tfor(const p of packages){\n"
+        },
+        {
+          "start": 6860,
+          "current": "\t\tcomposer[p.name]={version: p.version,shasum: p.dist.shasum};\n\t\tfor(const [path,data] of filesByName.get(p.name)??[])\n\t\t{\n",
+          "previous": "\t\tcomposer[p.name]={version:p.version,shasum:p.dist.shasum};\n\t\tfor(const [path,data] of filesByName.get(p.name)??[]){\n"
+        },
+        {
+          "start": 7070,
+          "current": "\treturn {direct,packages: composer};\n",
+          "previous": "\treturn {direct,packages:composer};\n"
+        },
+        {
+          "start": 7110,
+          "current": "/**\n * Execute original public clients on one installed app. No producer tree or feed is available to the callers.\n *\n * @param options - Worker applications and runtime selection.\n * @param options.primary - Primary worker release.\n * @param options.peer - Peer worker release.\n * @param options.load - Import a helper from the candidate checkout.\n * @param options.candidate - Root of the candidate checkout.\n * @param options.host - Selected downstream host.\n * @param options.engine - Pinned PHP-Wasm engine when required.\n */\nexport async function exerciseZendWorkerPair({primary,peer,load,candidate,host,engine=null})\n{\n",
+          "previous": "/** Execute original public clients on one installed app. No producer tree or feed is available to the callers. */\nexport async function exerciseZendWorkerPair({primary,peer,load,candidate,host,engine=null}){\n"
+        },
+        {
+          "start": 7972,
+          "current": "\ttry\n\t{\n",
+          "previous": "\ttry{\n"
+        },
+        {
+          "start": 8381,
+          "current": "\t\tawait rm(feed,{recursive: true});await rm(home,{recursive: true});\n",
+          "previous": "\t\tawait rm(feed,{recursive:true});await rm(home,{recursive:true});\n"
+        },
+        {
+          "start": 9008,
+          "current": "\t\tfor(const [phase,cwd] of [[\"installed\",app],[\"relocated\",moved]])\n\t\t{\n\t\t\tif(phase===\"relocated\")\n\t\t\t{await rename(app,moved);await assert.rejects(lstat(app),{code: \"ENOENT\"});}\n",
+          "previous": "\t\tfor(const [phase,cwd] of [[\"installed\",app],[\"relocated\",moved]]){\n\t\t\tif(phase===\"relocated\"){await rename(app,moved);await assert.rejects(lstat(app),{code:\"ENOENT\"});}\n"
+        },
+        {
+          "start": 9211,
+          "current": "\t\t\tfor(const [mode,args] of [[\"embedded\",[\"installed.mjs\",\"embedded\"]],[\"composer\",[\"installed.mjs\",\"composer\"]],[\"trap\",[\"trap.mjs\"]]])\n\t\t\t{\n\t\t\t\tconst result=await run(process.execPath,[...args,...names],{cwd,env: {PATH: \"/no-producer-tools\",CHECK_RETURNED_FUNCTIONS: \"1\"},timeout: 90000});\n",
+          "previous": "\t\t\tfor(const [mode,args] of [[\"embedded\",[\"installed.mjs\",\"embedded\"]],[\"composer\",[\"installed.mjs\",\"composer\"]],[\"trap\",[\"trap.mjs\"]]]){\n\t\t\t\tconst result=await run(process.execPath,[...args,...names],{cwd,env:{PATH:\"/no-producer-tools\",CHECK_RETURNED_FUNCTIONS:\"1\"},timeout:90000});\n"
+        },
+        {
+          "start": 9582,
+          "current": "\t\t\texecutions.chromium=await exercisePhpTaskBrowser({root,consumer: cwd,name: names[0],other: names[1],zend: true});\n",
+          "previous": "\t\t\texecutions.chromium=await exercisePhpTaskBrowser({root,consumer:cwd,name:names[0],other:names[1],zend:true});\n"
+        },
+        {
+          "start": 9930,
+          "current": "\t}finally\n\t{await rm(root,{recursive: true,force: true});}\n",
+          "previous": "\t}finally{await rm(root,{recursive:true,force:true});}\n"
+        }
+      ]
+    },
+    {
       "baseline": "ed52e27d2a83951067c227df774a84e12d7010fd",
       "path": "scripts/lib/candidate-zend-worker-deploy.mjs",
       "previousSha256": "dd62b60c7df0fd47ca26d7b2edc90d2d4be66a602799bc4f75774850551fea70",

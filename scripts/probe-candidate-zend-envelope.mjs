@@ -26,7 +26,7 @@ const {brickMathRepository,composerFileUrl}=await load("tests/helpers/brick-math
 const {phpWasmInventory}=await load("tests/helpers/type-corpus-php-wasm-install.mjs");
 const {runInstalledChromium}=await load("tests/helpers/javascript-wasm-installed-browser.mjs");
 const release=join(source,"release");
-const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(release,"package-set-receipt.json")});
+const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(release,"package-set-receipt.json")});
 const fact=JSON.parse(await readFile(join(source,"build.json")));
 assert.deepEqual([fact.candidate,fact.receipt,fact.tree],[corpusCandidate,result.receiptSha256,receipt.source.treeSha256]);
 const roots=await mkdtemp(join(tmpdir(),"recursive-php-client-"));
@@ -41,13 +41,13 @@ try
 		assert.deepEqual([p.profile,p.target,p.artifacts.length],["php-wasm-copied-v1","php-wasm",1]);
 		const bytes=await readFile(join(release,a.path));
 		assert.deepEqual([bytes.length,sha256(bytes)],[a.bytes,a.sha256]);
-		return {name:p.name,version:p.version,bytes,sha256:a.sha256};
+		return {name: p.name,version: p.version,bytes,sha256: a.sha256};
 	};
 	const roles=Object.fromEntries(receipt.packages.map(p=>[p.role,p]));
 	assert.deepEqual(Object.keys(roles).sort(),["api","component","runtime"]);assert.equal(receipt.packages.length,3);
 	const component=await archive(roles.component),runtime=await archive(roles.runtime),api=await archive(roles.api);
-	assert.deepEqual(fact.archives,{component:component.sha256,runtime:runtime.sha256,api:api.sha256});
-	const packed=readClosedPackageTarGz(component.bytes,{root:"package"}),model=JSON.parse(packed.get("compiled/model.json"));
+	assert.deepEqual(fact.archives,{component: component.sha256,runtime: runtime.sha256,api: api.sha256});
+	const packed=readClosedPackageTarGz(component.bytes,{root: "package"}),model=JSON.parse(packed.get("compiled/model.json"));
 	assert.deepEqual(model.bindingIr,JSON.parse(packed.get("compiled/binding-ir.json")));
 	assert.deepEqual(fact.sites,checkEnvelope(model.bindingIr));
 	assert.ok(["ordinary-source","reviewed-ir"].includes(fact.route));
@@ -56,27 +56,36 @@ try
 	assert.deepEqual([hostLock.version,hostLock.integrity],["0.1.0",copiedEngineIntegrity]);
 	const manifestBytes=await readFile(join(host,"package.json"));
 	const npm=await installEnvelopeNpmByName(client,[component,runtime],{
-		manifestBytes,manifest:JSON.parse(manifestBytes),inventory:await phpWasmInventory(host),bytes:await readFile(upstream)
+		manifestBytes
+		, manifest: JSON.parse(manifestBytes)
+		, inventory: await phpWasmInventory(host)
+		, bytes: await readFile(upstream)
 	});
-	const composer=await installZendComposerByName({app:client,archives:[api],feed,home,brickMathRepository,composerFileUrl});
-	await rename(client,app);await rm(feed,{recursive:true});await rm(home,{recursive:true});
+	const composer=await installZendComposerByName({app: client,archives: [api],feed,home,brickMathRepository,composerFileUrl});
+	await rename(client,app);await rm(feed,{recursive: true});await rm(home,{recursive: true});
 	const runs=[];
 	const fixtures=new URL("../tests/fixtures/candidate-zend-envelope/",import.meta.url);
 	const program=await readFile(new URL("consumer.php",fixtures),"utf8"),driver=await readFile(new URL("installed.mjs",fixtures));
 	const nodeDriver="tests/fixtures/php-wasm-sync-io-probe/installed-node.mjs";
 	assert.equal((await run("git",["show",corpusCandidate+":"+nodeDriver])).stdout,await readFile(nodeDriver,"utf8"));
-	await copyFile(nodeDriver,join(app,"installed-node.mjs"));await writeFile(join(app,"installed.mjs"),driver,{flag:"wx"});
+	await copyFile(nodeDriver,join(app,"installed-node.mjs"));await writeFile(join(app,"installed.mjs"),driver,{flag: "wx"});
 	const names=[component.name,runtime.name];
 	const imports=Object.fromEntries(names.map(n=>[n,"/node_modules/"+n+"/index.mjs"]));
-	await writeFile(join(app,"index.html"),'<link rel="icon" href="data:,"><script type="importmap">'+JSON.stringify({imports})+'</script>',{flag:"wx"});
+	await writeFile(join(app,"index.html"),'<link rel="icon" href="data:,"><script type="importmap">'+JSON.stringify({imports})+'</script>',{flag: "wx"});
 	const vendors=[];
+	/**
+	 * Inspect installed Composer files under the vendor directory.
+	 *
+	 * @param path - Path relative to the vendor directory.
+	 */
 	async function walk(path)
 	{
-		for(const e of await readdir(join(app,"vendor",path),{withFileTypes:true}))
+		for(const e of await readdir(join(app,"vendor",path),{withFileTypes: true}))
 		{
 			const f=join(path,e.name);
 			if(e.isDirectory())await walk(f);
-			else {assert.ok(e.isFile());vendors.push(f);}
+			else
+			{assert.ok(e.isFile());vendors.push(f);}
 		}
 	}
 	await walk("");vendors.sort();
@@ -86,27 +95,39 @@ try
 		assert.ok(caller.includes("declare(strict_types="+Number(strict)+");"));await writeFile(join(app,"consumer.php"),caller);
 		for(const mode of ["embedded","composer"])for(const loading of ["startup","lazy"])
 		{
-			const opts={cwd:app,env:{PATH:"/no-producer-tools"},timeout:90000};
+			const opts={cwd: app,env: {PATH: "/no-producer-tools"},timeout: 90000};
 			const n=await run(process.execPath,["installed-node.mjs",mode,loading],opts);
 			assert.equal(n.stderr,"");assert.equal(n.stdout.trim(),expected);
-			runs.push({host:"Node",mode,loading,strict,observed:n.stdout.trim()});
+			runs.push({host: "Node",mode,loading,strict,observed: n.stdout.trim()});
 			const observed=await runInstalledChromium({
-				root:roots,consumer:app,names,assembledDirectory:app,isolated:false,timeoutMs:90000
-				, argument:{mode,loading,program:caller,vendors}
-				, evaluate:async({mode,loading,program,vendors})=>{
+				root: roots
+				, consumer: app
+				, names
+				, assembledDirectory: app
+				, isolated: false
+				, timeoutMs: 90000
+				, argument: {mode,loading,program: caller,vendors}
+				, evaluate: async({mode,loading,program,vendors})=>{
 					const {PhpWeb}=await import("/node_modules/php-wasm/PhpWeb.mjs");
 					const {runInstalled}=await import("/installed.mjs");
 					const vendor=mode==="composer"?await Promise.all(vendors.map(async f=>{
 						const r=await fetch("/vendor/"+f);if(!r.ok)throw new Error("Missing "+f);
 						return [f,new Uint8Array(await r.arrayBuffer())];
 					})):null;
-					return runInstalled({Host:PhpWeb,loading,program,vendor});
+					return runInstalled({Host: PhpWeb,loading,program,vendor});
 				}
 			});
-			assert.equal(observed,expected);runs.push({host:"Chromium",mode,loading,strict,observed});
+			assert.equal(observed,expected);runs.push({host: "Chromium",mode,loading,strict,observed});
 		}
 	}
-	await writeFile(destination,canonicalJson({scope:"php-wasm-recursive-field-named-install",...fact,
-		npm,composer,caller:sha256(program),driver:sha256(driver),runs}),{flag:"wx"});
+	await writeFile(destination,canonicalJson({
+		scope: "php-wasm-recursive-field-named-install"
+		, ...fact
+		, npm
+		, composer
+		, caller: sha256(program)
+		, driver: sha256(driver)
+		, runs}),{flag: "wx"});
 	console.log(fact.route+": "+runs.length+" public PHP-Wasm field calls passed");
-}finally{await rm(roots,{recursive:true,force:true});}
+}finally
+{await rm(roots,{recursive: true,force: true});}

@@ -19,13 +19,13 @@ const transitions = () => {
 	assert.equal(history.schemaVersion, 1);
 	const grouped = Map.groupBy(history.updates, update => update.path);
 	const replayBytes = readFileSync(new URL("../../" + replayHistoryPath, import.meta.url));
-	assert.equal(sha256(replayBytes), "08dcc483d5fa24061db1abfb6ad89300b8b5a29e79d3720d6c6542fc849eb317");
+	assert.equal(sha256(replayBytes), "c8b3b125c022d1ba429920bae559f13373838d9d520933e34e3b48c3575af4fd");
 	const replay = JSON.parse(replayBytes);
 	assert.equal(replay.schemaVersion, 1);
-	for(const update of replay.updates)
+	for(const [path, chain] of Map.groupBy(replay.updates, update => update.path))
 	{
-		assert.ok(!grouped.has(update.path), update.path);
-		grouped.set(update.path, [update]);
+		assert.ok(!grouped.has(path), path);
+		grouped.set(path, chain);
 	}
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)

@@ -45,8 +45,16 @@ export async function reinstallWitSdk(suite,ref,root,comparison)
 	finally
 	{await rm(scratch,{recursive: true});}
 }
-/** Run two staged public C programs using only the prepared inputs. Callers validate the result against their own contract. */
-export async function runStockWitClients(scratch,suite,rows,image){
+/**
+ * Run two staged public C programs using only the prepared inputs. Callers validate the result against their own contract.
+ *
+ * @param scratch - Temporary consumer workspace.
+ * @param suite - Selected WIT application suite.
+ * @param rows - Verified SDK package records.
+ * @param image - Container image for the isolated client.
+ */
+export async function runStockWitClients(scratch,suite,rows,image)
+{
 	await writeFile(join(scratch,"witness.json"),JSON.stringify({suite,rows}),{flag: "wx"});await mkdir(join(scratch,"lib"));
 	await copyFile(new URL("../reinstall-wit-sdk.mjs",import.meta.url),join(scratch,"check.mjs"));
 	await copyFile(new URL("candidate-deployment-digest.mjs",import.meta.url),join(scratch,"lib/candidate-deployment-digest.mjs"));await copyFile(new URL("stock-clean-exec.mjs",import.meta.url),join(scratch,"lib/stock-clean-exec.mjs"));

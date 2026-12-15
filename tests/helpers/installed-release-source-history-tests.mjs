@@ -16,11 +16,18 @@ test("relocated Perl and PHP-Wasm replays recover only the authenticated install
 	const { updates } = JSON.parse(await readFile(replayHistoryPath, "utf8"));
 	assert.deepEqual(updates.map(update => update.path), [
 		"scripts/lib/candidate-zend-worker-deploy.mjs"
+		, "scripts/lib/candidate-zend-worker-deploy.mjs"
 		, "tests/helpers/owned-perl-callback-result-variant-evidence-tests.mjs"
 	]);
+	assert.equal(updates[0].previousSha256, "6806ae14f02d5b539d98d4b29fbc6c5214da2c5ad19298916e08cae2c1900354");
+	assert.equal(updates[1].previousSha256, "dd62b60c7df0fd47ca26d7b2edc90d2d4be66a602799bc4f75774850551fea70");
+	const visited = new Set();
 	for(const { path, currentSha256, previousSha256 } of updates)
 	{
-		const source = await readFile(path, "utf8");
+		const checkout = await readFile(path, "utf8");
+		const source = visited.has(path) ? beforeInstalledReleaseSource(path, checkout, currentSha256) : checkout;
+		visited.add(path);
+		assert.equal(sha256(beforeInstalledReleaseSource(path, checkout, previousSha256)), previousSha256, path);
 		assert.equal(sha256(source), currentSha256, path);
 		assert.equal(beforeInstalledReleaseSource(path, source, currentSha256), source);
 		assert.equal(sha256(beforeInstalledReleaseSource(path, source, previousSha256)), previousSha256, path);
