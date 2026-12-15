@@ -1119,6 +1119,7 @@ const profileManifest = Object.freeze({
 		, "stock-zend-callback-compilers"
 		, "stock-zend-subtype-compilers"
 		, "stock-zend-envelope-compilers"
+		, "installed-stock-zend-envelope"
 		, "installed-stock-zend-subtype"
 		, "zend-envelope-inputs"
 		, "installed-stock-zend-callbacks"
