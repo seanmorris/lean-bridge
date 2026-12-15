@@ -1,6 +1,7 @@
 /** @file Execute a real installed package twice, before and after relocation, with no author tools. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {copyFile,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {createRequire} from "node:module";
 import {tmpdir} from "node:os";
@@ -48,8 +49,9 @@ export async function replayFiveConsumers(handoff,report,cwd,toolchain,files,thr
 			await copyFile(src,join(app,name));
 		}
 		await writeFile(join(app,"tsconfig.json"),JSON.stringify({files: ["typed.mts"],compilerOptions: {strict: true,module: "NodeNext",target: "ES2022",types: [],lib: ["ES2024","DOM"]}}));
-		const run=(path,...args)=>execFileSync(process.execPath,args,{cwd: path,env: {PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: scratch}}).toString();
-		run(app,ts,"-p","tsconfig.json");const emitted=await sum(join(app,"typed.mjs"));
+		const env={PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: scratch};
+		const run=(path,...args)=>runCleanStockApplication(process.execPath,args,{cwd: path,env,maxBuffer: 1<<20});
+		execFileSync(process.execPath,[ts,"-p","tsconfig.json"],{cwd: app,env});const emitted=await sum(join(app,"typed.mjs"));
 		const call=path=>{const node=JSON.parse(threaded?run(path,"object-node.mjs"):run(path,"--input-type=module","-e",'import {exercise} from "./calls.mjs"; console.log(JSON.stringify(exercise(false)))'));
 			const typed=JSON.parse(run(path,"typed.mjs"));assert.deepEqual([node,typed],[report.node,report.typescript]);return {node,typed};};
 		const installed=call(app);await rename(app,moved);assert.deepEqual(call(moved),installed);

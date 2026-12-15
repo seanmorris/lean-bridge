@@ -1,6 +1,7 @@
 /** @file Install actual consumer packages offline, move the installation, and serve only its emitted bundle. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {mkdir,readFile,readdir,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {createRequire} from "node:module";
 import {dirname,join,sep} from "node:path";
@@ -73,9 +74,10 @@ export async function executeNpmGapConsumers({cwd,work,module,set,facts,peerSet,
 	await writeFile(join(app,"tsconfig.json"),canonicalJson({files: Object.keys(sources).filter(n=>n.endsWith(".mts")),compilerOptions: {strict: true,types: [],target: "ES2022",module: "NodeNext",lib: ["ES2024","DOM"]}}));
 	run(app,[tsc,"-p","tsconfig.json"],noTools);const emitted=sha256(await readFile(join(app,"typed.mjs")));
 	const execute=dir=>{
-		const js=JSON.parse(run(dir,["client.mjs"],noTools)),typed=JSON.parse(run(dir,["typed.mjs"],noTools));
+		const invoke=file=>runCleanStockApplication(process.execPath,[file],{cwd: dir,env: noTools,timeout: 150000,maxBuffer: 1<<20}).trim();
+		const js=JSON.parse(invoke("client.mjs")),typed=JSON.parse(invoke("typed.mjs"));
 		assert.deepEqual(js,result(false));assert.deepEqual(typed,cursorPressure?result(false):gapTyped(module));
-		if(peer) assert.equal(run(dir,["original-typed.mjs"],noTools),"typed record reached independent peer");return {js,typed};
+		if(peer) assert.equal(invoke("original-typed.mjs"),"typed record reached independent peer");return {js,typed};
 	};
 	const before=execute(app);await rename(app,moved);await verify(moved);const after=execute(moved);assert.deepEqual(after,before);
 	const installed={before,after,emitted,driver: sha256(driver),sources,compiler: sha256(await readFile(req.resolve("typescript/lib/_tsc.js"))),tsc: req("typescript/package.json").version,...named?{resolved}:{}};

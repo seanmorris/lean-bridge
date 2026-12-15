@@ -1,6 +1,7 @@
 /** @file Exercise typed success, failure, cancellation and recovery with a compiler-free MRI client. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {mkdir,mkdtemp,readFile,realpath,rename,rm,statfs,unlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {basename,dirname,join} from "node:path";
@@ -48,7 +49,7 @@ export async function runRubyWorkerClient(ruby,files,client)
 		}
 		await rename(install,moved);await writeFile(join(app,"public.rb"),client,{flag: "wx"});
 		const env={...local,PATH: "/no-producer-tools",GEM_HOME: moved,GEM_PATH: moved,LEAN_NUM_THREADS: "1"};
-		const stdout=execFileSync(ruby,["public.rb"],{cwd: app,env,timeout: 90_000});
+		const stdout=runCleanStockApplication(ruby,["public.rb"],{cwd: app,env,timeout: 90_000,maxBuffer: 1<<20});
 		const result=rubyWorkerClientResult(stdout);
 		return {client: sha256(client),interpreter,tool,archives: digests,stdout: sha256(stdout),result};
 	}
