@@ -42,8 +42,11 @@ test("release style pins cover only exact reviewed bytes and never mask correctn
 
 test("installed release inputs recover each pinned version without replacing unrecognized input", async () => {
 	const baseline = "214b77b9dddbe93b8ccd764dfe6a75226a800a83";
-	const updates = history.updates.filter(row => row.baseline === baseline);
-	assert.equal(updates.length, 7);
+	const updates = history.updates.filter(row => (row.baseline ?? row.previousCommit) === baseline);
+	assert.equal(updates.length, 8);
+	const surface = updates.find(update => update.path === "docs/type-surface.v1.json");
+	assert.equal(surface.previousSha256, "3d921160ecb5516266f5ddd4ef8d95c0a25a5d14812396243010ca6bacb402ab");
+	assert.equal(surface.edits.length, 35);
 	for(const { path, currentSha256, previousSha256 } of updates)
 	{
 		const source = await readFile(path, "utf8");
