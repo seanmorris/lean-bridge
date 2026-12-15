@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import test from "node:test";
 import "./helpers/installed-release-source-history-tests.mjs";
+import "./helpers/installed-release-cli-tests.mjs";
 import {withoutEvidenceFields} from "../scripts/lib/evidence-comparison.mjs";
 import {repairEvidenceWorklist,requireInstalledMatrix} from "../scripts/lib/repair-evidence-worklist.mjs";
 
