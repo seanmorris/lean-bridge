@@ -82,6 +82,24 @@ stop after the first file and leave the aggregate absent. With clean exits
 the owned-record and recursive matrices run 16 and 8 workers respectively
 before collection. This tests the launchers, not the installed packages.
 
+### Native task and copied-value applications
+
+The installed C and C++ programs must exit with empty stderr, including
+the allocation-failure and integer-boundary probes. The check preserves
+the consumer environment and stdout. Compiler, linker, CMake, pkg-config
+and loader inspection commands use their own diagnostic policy.
+
+Use the checkout's pinned Lean toolchain and run these commands separately:
+
+```sh
+LEAN_BRIDGE_C_TASK_TEST=1 node --test tests/helpers/c-task-installed.mjs
+LEAN_BRIDGE_CPP_TASK_TEST=1 node --test tests/helpers/cpp-task-installed.mjs
+LEAN_BRIDGE_TASK_INTEGER_TEST=1 node --test tests/helpers/task-integer-installed.mjs
+LEAN_BRIDGE_TASK_RESOURCE_TEST=1 node --test tests/helpers/resource-task-installed.mjs
+LEAN_BRIDGE_NATIVE_C_TEST=1 node --test tests/native-c-family.test.mjs
+LEAN_BRIDGE_NATIVE_C_TEST=1 node --test tests/native-c-copied.test.mjs
+```
+
 ### C and C++ loader traces
 
 The Workshop and Gauge observers run the installed client again to identify

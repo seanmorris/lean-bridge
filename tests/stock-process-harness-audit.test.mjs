@@ -6,6 +6,7 @@ import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {runInstalledJvm} from "../scripts/lib/stock-jvm-application.mjs";
+import {runSdkApplication} from "./helpers/installed-sdk-application.mjs";
 import {runNativeApplication,runNativeTool,runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
@@ -28,6 +29,38 @@ test("installed JVM applications reject even whitespace at shutdown and keep the
 	}
 });
 
+test("native SDK programs reject shutdown diagnostics after successful public output",async t=>{
+	const dir=await mkdtemp(join(tmpdir(),"stock-sdk-terminal-"));
+	t.after(()=>rm(dir,{recursive: true,force: true}));
+	const program=join(dir,"application");
+	await writeFile(program,`#!/bin/sh
+trap 'printf "%s" "$LATE" >&2' EXIT
+printf 'passed\\n'
+exit "$STATUS"
+`,{mode: 0o700});
+	const env={PATH: "/no-build-tools",STATUS: "0"};
+	assert.equal(await runSdkApplication(program,dir,env),"passed\n");
+	for(const LATE of ["late failure"," ","\n"])
+		await assert.rejects(runSdkApplication(program,dir,{...env,LATE}),/Unexpected diagnostic/u);
+	await assert.rejects(runSdkApplication(program,dir,{...env,STATUS: "2"}),/exited with status 2/u);
+	await assert.rejects(runSdkApplication(program,dir,env,4),/exceeded the 4-byte/u);
+});
+test("documented C and C++ consumer tests expose each SDK check to process discovery",async()=>{
+	const roots=await packageRepairHarnessRoots(process.cwd());
+	for(const [file,count] of [
+		["helpers/c-task-consumer",2],["helpers/cpp-task-installed",1]
+		, ["helpers/task-integer-installed",2],["helpers/resource-task-installed",1]
+		, ["native-c-family.test",2],["native-c-copied.test",3]
+		, ["helpers/c-gmp-faults",1]
+	]) {
+		const path="tests/"+file+".mjs";
+		const entry=file==="helpers/c-task-consumer"?"tests/helpers/c-task-installed.mjs"
+			: file==="helpers/c-gmp-faults"?"tests/native-c-copied.test.mjs":path;
+		assert.ok(roots.includes(entry),entry);
+		const {guardCalls}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+		assert.equal(guardCalls.filter(site=>site.api==="runSdkApplication"&&site.stderr==="require-empty").length,count,path);
+	}
+});
 test("tool progress never authorizes a diagnostic from an installed client",async()=>{
 	const call=(launch,source,limit)=>launch(process.execPath,["-e",source],process.cwd(),{PATH: "/no-tools"},limit);
 	const clean='console.log("complete")',late=clean+';process.on("exit",()=>process.stderr.write("late failure"))';

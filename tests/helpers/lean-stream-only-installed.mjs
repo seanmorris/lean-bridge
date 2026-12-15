@@ -30,9 +30,9 @@ test("a stream-only package installs pure and IO factories with shared private o
 			.catch(e => { throw new Error(`${e.message}\n${e.stdout}\n${e.stderr}`, { cause: e }); });
 		return JSON.parse(stdout);
 	};
-	const wrongTarget = join(root, "unsupported");
-	await assert.rejects(run("build", "--project", project, "--target", "maven", "--output", wrongTarget), /Select one native IO target/u);
-	await assert.rejects(access(wrongTarget), { code: "ENOENT" });
+	const mixed = join(root, "mixed");
+	await assert.rejects(run("build", "--project", project, "--target", "pypi", "--target", "maven", "--output", mixed), /Select one native IO target/u);
+	await assert.rejects(access(mixed), { code: "ENOENT" });
 	await run("build", "--project", project, "--target", "pypi", "--output", output);
 	const receipt = join(output, "package-set-receipt.json");
 	assert.equal((await run("verify", "--receipt", receipt)).result.archives, 2);

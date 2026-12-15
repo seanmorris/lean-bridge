@@ -4789,6 +4789,7 @@ jobs:
           HOST_PYTHON_311: ${{ steps.collection_python311.outputs.python-path }}
           HOST_PYTHON_312: ${{ steps.collection_python312.outputs.python-path }}
         run: |
+          source scripts/env.sh
           status=0
           compiler_checked=0
           for interpreter in "$HOST_PYTHON_311" "$HOST_PYTHON_312"; do
@@ -4808,6 +4809,7 @@ jobs:
           HOST_PYTHON_311: ${{ steps.collection_python311.outputs.python-path }}
           HOST_PYTHON_312: ${{ steps.collection_python312.outputs.python-path }}
         run: |
+          source scripts/env.sh
           status=0
           for interpreter in "$HOST_PYTHON_311" "$HOST_PYTHON_312"; do
             LEAN_BRIDGE_PYTHON="$interpreter" npm run test:python-host-workers || status=1

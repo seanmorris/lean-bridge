@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runSdkApplication } from "./installed-sdk-application.mjs";
 import { copyFile, mkdir, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { assertSdkLibraries, prepareSdkBin } from "./sdk-consumer-bin.mjs";
@@ -26,9 +27,9 @@ export const exerciseInstalledCTask = async options => {
 	await run("cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "consumer.c", ...flags, "-pthread", "-ldl", "-o", app], { cwd: client, env });
 	const deps = await run("ldd", [app], { env });
 	await assertSdkLibraries(deps, prefix, ["liblbc_pulse.so", "liblean_bridge_native.so", "libleanshared.so"]);
-	assert.equal((await run(app, [], { cwd: client, env })).trim(), "installed C tasks and demand-driven streams: ok");
+	assert.equal((await runSdkApplication(app, client, env)).trim(), "installed C tasks and demand-driven streams: ok");
 	await run(cmake, ["-S", client, "-B", cmakeBuild, `-DCMAKE_PREFIX_PATH=${prefix}`], { cwd: client, env });
 	await run(cmake, ["--build", cmakeBuild, "--parallel", "1"], { cwd: client, env });
-	assert.equal((await run(join(cmakeBuild, "installed-task"), [], { cwd: client, env })).trim(), "installed C tasks and demand-driven streams: ok");
+	assert.equal((await runSdkApplication(join(cmakeBuild, "installed-task"), client, env)).trim(), "installed C tasks and demand-driven streams: ok");
 	return { cmake, app };
 };

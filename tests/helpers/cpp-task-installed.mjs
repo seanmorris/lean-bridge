@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runSdkApplication } from "./installed-sdk-application.mjs";
 import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -69,7 +70,7 @@ const replay = async (dir, root, route, fixture) => {
 	const check = async app => {
 		const loaded = await run("ldd", [app], client, env);
 		await assertSdkLibraries(loaded, prefix, ["liblbc_pulse.so", "liblean_bridge_native.so", "libleanshared.so"]);
-		assert.equal((await run(app, [], client, env)).trim(), "installed C++20 tasks, coroutines and pull streams: ok");
+		assert.equal((await runSdkApplication(app, client, env)).trim(), "installed C++20 tasks, coroutines and pull streams: ok");
 	};
 	await check(appPath);
 	await run(cmake, ["-S", ".", "-B", "cmake", `-DCMAKE_PREFIX_PATH=${prefix}`], client, env);

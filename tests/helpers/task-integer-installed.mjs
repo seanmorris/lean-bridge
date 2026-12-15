@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runSdkApplication } from "./installed-sdk-application.mjs";
 import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -74,7 +75,7 @@ const exercise = async (work, dir, target, route, fixture) => {
 		const loaded = await run("ldd", [app], client, env);
 		if(cpp) assert.ok(!/^\s*libgmp(?:[-.]|$)/mu.test(loaded), "Boost consumer must not load a GMP DSO");
 		await assertSdkLibraries(loaded, prefix, ["liblbc_wide.so", "liblean_bridge_native.so", "libleanshared.so", ...cpp ? [] : ["libgmp.so.10"]]);
-		assert.equal((await run(app, [], client, env)).trim(), "exact installed " + target + " tasks: ok");
+		assert.equal((await runSdkApplication(app, client, env)).trim(), "exact installed " + target + " tasks: ok");
 	};
 	await check(join(deploymentBin, "app"));
 	const cmake = process.env.LEAN_BRIDGE_C_TASK_CMAKE ?? "cmake";
@@ -83,7 +84,7 @@ const exercise = async (work, dir, target, route, fixture) => {
 	await check(join(client, "build/exact"));
 	await copyFile(join(fixture, "word-boundaries.c"), join(client, "word-boundaries.c"));
 	await run(bin, ["-x", cpp ? "c++" : "c", cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", "word-boundaries.c", ...libs, "-o", join(deploymentBin, "boundaries")], client, env);
-	assert.equal((await run(join(deploymentBin, "boundaries"), [], client, env)).trim(), "32 exact integer boundaries: ok");
+	assert.equal((await runSdkApplication(join(deploymentBin, "boundaries"), client, env)).trim(), "32 exact integer boundaries: ok");
 	const proof = JSON.parse(await readFile(join(out, "host-export-evidence.json")));
 	assert.equal(proof.sourceTreeSha256, receipt.source.treeSha256);
 	const report = { target, route, archive

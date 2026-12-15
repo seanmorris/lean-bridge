@@ -8,6 +8,7 @@ const childApis=new Set(["exec","execSync","execFile","execFileSync","spawn","sp
 const toolModule="tests/helpers/native-effect-consumers.mjs";
 const trackedHelpers=new Map([
 	[toolModule,["runNativeTool","runNativeApplication"]]
+	, ["tests/helpers/installed-sdk-application.mjs",["runSdkApplication"]]
 	, ["scripts/lib/stock-clean-exec.mjs",["runCleanStockApplication"]]
 	, ["scripts/lib/stock-jvm-application.mjs",["runInstalledJvm"]]
 	, ["scripts/lib/stock-checked-child.mjs",["runCheckedStockChild","runCheckedStockProcess"]]
@@ -180,6 +181,10 @@ export async function packageRepairHarnessRoots(root)
 	{
 		const text=await readFile(join(directory,file),"utf8");
 		for(const match of text.matchAll(/\bscripts\/[a-zA-Z0-9_-]+\.mjs\b/gu))roots.add(match[0]);
+		// Installed acceptance also runs directly through Node's test runner.
+		if(file==="process-harness-audit.md")
+			for(const match of text.matchAll(/\bnode --test (tests\/(?:helpers\/)?[a-zA-Z0-9_-]+(?:\.test)?\.mjs)\b/gu))
+				roots.add(match[1]);
 	}
 	for(const name of await readdir(join(root,"scripts")))
 		if(/^(?:check|collect|replay)-stock-.+\.mjs$/u.test(name))roots.add("scripts/"+name);

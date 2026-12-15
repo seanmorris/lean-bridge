@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runSdkApplication } from "./installed-sdk-application.mjs";
 import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -185,7 +186,7 @@ test("installed C and C++ tasks retain nominal resources independently of the ca
 				assert.equal(await loaded(name), join(prefixes[i], "lib", name));
 			for(const name of ["liblean_bridge_native.so", "libleanshared.so", reports[0].ledger.slice(4)])
 				assert.ok(prefixes.map(p => join(p, "lib", name)).includes(await loaded(name)), ldd);
-			return (await run(bin, [], client, environment)).trim();
+			return (await runSdkApplication(bin, client, environment)).trim();
 		};
 		const app = join(await prepareSharedSdkBin(join(client, "deployment"), installed), "app");
 		await run(cc, [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", file, ...libs, "-ldl", "-pthread", "-o", app], client, host);

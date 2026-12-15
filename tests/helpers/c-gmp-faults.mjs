@@ -4,10 +4,11 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runSdkApplication } from "./installed-sdk-application.mjs";
 import { cp, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { saveLakeFile } from "./lake-workspace.mjs";
-import { runCopied } from "./copied-fixture-install.mjs";
+import { copiedCleanEnvironment, runCopied } from "./copied-fixture-install.mjs";
 import { callableReviewedIr } from "./callable-fixture.mjs";
 
 const probe = async (output, working, p, body, environment) => {
@@ -38,9 +39,9 @@ ${body}
 	await cp(join(adapter, "lib", `lib${p}.so`), join(lib, `lib${p}.so`));
 	await cp(join(gmp, "lib/libgmp.so.10"), join(lib, "libgmp.so.10"));
 	await runCopied(environment.CC ?? "cc", [...flags, "-I", join(gmp, "include"), "probe.c", "facade.o", "-L", lib, "-Wl,-rpath,$ORIGIN/lib", `-l${p}`, "-l:libgmp.so.10", "-o", "probe"], working, environment);
-	const result = await runCopied(join(working, "probe"), [], working);
-	assert.match(result.stdout, /^gmp-fault-ok:\d+\n$/);
-	return Number(result.stdout.trim().split(":")[1]);
+	const result = await runSdkApplication(join(working, "probe"), working, copiedCleanEnvironment, 32 << 20, 180_000);
+	assert.match(result, /^gmp-fault-ok:\d+\n$/);
+	return Number(result.trim().split(":")[1]);
 };
 
 /**
