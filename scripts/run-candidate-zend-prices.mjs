@@ -11,6 +11,8 @@ import {exchangeBindingHash} from "./lib/candidate-exchange-placements.mjs";
 import {checkCorpusTap,corpusCandidate} from "./lib/candidate-npm-corpus.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {checkZendPriceBuilds,zendPriceControl} from "./lib/repaired-zend-price-builds.mjs";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
+import {exerciseInstalledIOBrowser} from "../tests/helpers/php-wasm-io-installed-browser.mjs";
 import {checkZendPrices} from "./lib/candidate-zend-fields.mjs";
 
 const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
@@ -29,7 +31,7 @@ const {prepareStagedQuoteProject,checkStagedQuoteIdentities}=await load("tests/h
 const {copyPackageSetHandoff}=await load("tests/helpers/package-set.mjs"),{readVerifiedPackageSetReceipt}=await load("src/release/package-set-receipt.mjs");
 const {readVerifiedPhpWasmCopiedPackageSet}=await load("src/release/php-wasm-copied-package.mjs");
 const {bindPhpWasmReceiptArchives,installPhpWasmGraphPackages}=await load("tests/helpers/php-wasm-graph-packages.mjs");
-const {buildOwnedPhpWasmObserver}=await load("tests/helpers/owned-php-wasm-observer.mjs"),{exerciseInstalledIOBrowser}=await load("tests/helpers/php-wasm-io-installed-browser.mjs"),{runNativeTool}=await load("tests/helpers/native-effect-consumers.mjs");
+const {buildOwnedPhpWasmObserver}=await load("tests/helpers/owned-php-wasm-observer.mjs");
 const routes=["ordinary","reviewed"],env=process.env,hash=o=>sha256(canonicalJson(o)),json=async p=>JSON.parse(await readFile(p)),digest=async p=>sha256(await readFile(p));
 const lean="a5b7145185c50be1f7984d06b262556e5ef1ec94d67b8c9bab9dbb301b074415",options={hostFunctions: true};
 const reference=repair?await zendPriceControl():null;
@@ -104,7 +106,7 @@ try
 				await writeFile(join(app,"observer.so"),observer.bytes);const observations=[];
 				for(const mode of ["embedded","composer"])for(const loading of ["startup","lazy"])
 				{
-					const text=await runNativeTool(process.execPath,["installed-node.mjs",mode,loading],app,{PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: scratch},120000);
+					const text=runCleanStockApplication(process.execPath,["installed-node.mjs",mode,loading],{cwd: app,env: {PATH: "/no-author-tools",LANG: "C.UTF-8",TMPDIR: scratch},timeout: 120000,maxBuffer: 4<<20});
 					observations.push({host: "Node",mode,loading,result: JSON.parse(text)});
 				}
 				const browser=await exerciseInstalledIOBrowser({app,host: join(app,"node_modules/php-wasm"),component,observer: true,t: {diagnostic: console.log},checkResult: text=>assert.ok(Array.isArray(JSON.parse(text).rows))});

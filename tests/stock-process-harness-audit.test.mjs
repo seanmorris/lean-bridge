@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
+import {runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
 import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
@@ -244,6 +245,42 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		, "scripts/lib/repaired-composer-install.mjs": ['raw=runCleanStockApplication("docker",','else raw=runCleanStockApplication("/usr/bin/php",']
 	})) {
 		const source=(await readFile(new URL("../"+path,import.meta.url),"utf8")).replace(/\s/gu,"");for(const text of required)assert.ok(source.includes(text.replace(/\s/gu,"")),path+": "+text);assert.ok(source.includes("execFileSync"),path+": tool-only commands remain distinct");
+	}
+});
+test("only the frozen Journal caller can report the exact 3.12 fork warning",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"effect-diagnostics-"));
+	t.after(()=>rm(root,{recursive: true,force: true}));
+	const python=join(root,"python"),journal="tests/fixtures/native-sync-io-clients/consumer.py";
+	await writeFile(python,`#!${process.execPath}
+if(process.argv.includes("-c"))console.log(process.env.version);
+else {
+	console.log("success");
+	process.on("exit",()=>{
+		console.error(process.argv.at(-1)+":79: DeprecationWarning: This process (pid="+process.pid+") is multi-threaded, use of fork() may lead to deadlocks in the child.");
+		console.error("  child = os.fork()");
+		if(process.env.extra)console.error("shutdown failed");
+	});
+}`,{mode: 0o700});
+	const check=async(client,extra="",version="cpython 3 12")=>runPythonEffectClient(
+		python,client,await mkdtemp(join(root,"app-")),{extra,version,PATH: "/no-tools"}
+	);
+	assert.equal(await check(journal),"success\n");
+	await assert.rejects(check(journal,"error"),/unexpected Journal application stderr/u);
+	await assert.rejects(check(journal,"","cpython 3 11"),/DeprecationWarning/u);
+	const changed=join(root,"changed.py");
+	await writeFile(changed,await readFile(journal,"utf8")+"\n");
+	await assert.rejects(check(changed),/stock application emitted diagnostics/u);
+});
+test("native effects, Rust tasks and Zend prices retain terminal guards at every deployment",async()=>{
+	for(const [path,expected] of [
+		["tests/helpers/native-effect-consumers.mjs",["python,args","php,[...flags","ruby,[","bin,[]","cmakeClient,[]"]]
+		, ["tests/helpers/rust-task-install.mjs",["bin,[]","alternate,[]",'join(root,"relocated-parked")']]
+		, ["scripts/run-candidate-zend-prices.mjs",['process.execPath,["installed-node.mjs",mode,loading]']]
+	]) {
+		const source=await readFile(new URL("../"+path,import.meta.url),"utf8");
+		const {guardCalls}=inspectStockHarnessSource(path,source);
+		for(const call of expected)assert.ok(guardCalls.some(site=>site.stderr==="require-empty"
+			&&site.call.replace(/\s/gu,"").includes("runCleanStockApplication("+call)),path+" "+call);
 	}
 });
 test("Dials and PHP workers guard the deployed callers, not just the tool probes",async()=>{

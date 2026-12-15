@@ -49,13 +49,15 @@ The verifier never executes branch selectors during discovery.
 
 ### Which calls enforce the application policy?
 
-The expanded inventory covers 381 entrypoints, 2,740 files, 596 subprocess
-launches and 564 dynamic references. It lists 58 application guard calls in
-51 files separately: a shared launcher can serve many callers. The 51
+The expanded inventory covers 382 entrypoints, 2,743 files, 599 subprocess
+launches and 566 dynamic references. It lists 68 application guard calls in
+54 files separately: a shared launcher can serve many callers. The 61
 `runCleanStockApplication` calls and six `runCheckedStockChild` calls require
 empty stderr. Journal alone uses `runCheckedStockProcess` and applies
 `checkJournalPublicStderr` to the specific CPython 3.12 fork diagnostic.
-Computed commands still need review; an unknown executable is not an exemption.
+The native effects runner also checks Journal's complete stderr after its
+asynchronous process exits. Computed commands still need review; an unknown
+executable is not an exemption.
 
 Of six direct Docker launch sites, two inspect compiler identity. The JVM
 and .NET replay scripts separate container administration from guarded
@@ -64,6 +66,23 @@ checks the runtime helper's application and probe stderr. The managed Ticket
 rehearsal delegates execution to the managed fields runner, which checks
 stderr after each application exits. These counts describe the reviewed
 sources, not a pass condition for future revisions.
+
+### Native effects, Rust tasks and Zend Prices
+
+The native effects runner checks deployed C, C++, Cargo, Ruby, PHP and
+Python clients separately from build and installation commands. The Rust
+task runner checks both primary crates and both parked-client load orders.
+The original Zend Prices replay (`scripts/run-candidate-zend-prices.mjs`)
+uses the verifier's Node guard and browser observer, like the stock reinstall.
+The historical checkout still supplies the packages and application code.
+
+Only the exact Journal caller
+`24e2400c59d7f1f9f0b1f22f74a087a75369796f6aab57c8f7f005a4b81a9d0b`
+may print the known CPython 3.12 fork warning. The verifier checks the
+interpreter, actual child PID, deployed path, line and complete diagnostic.
+An extra byte on stderr, a changed source or the same warning on 3.11 fails.
+Four offline Journal installations passed with the repaired ordinary and
+reviewed wheels on CPython 3.11 and 3.12. These repeat existing cases.
 
 ### Candidate iterator and worker checks
 

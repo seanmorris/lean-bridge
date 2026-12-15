@@ -298,6 +298,105 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "74c768d745741083df3d55c8ff851692114430b2",
+      "currentSha256": "9fe494335334844ea69181b3816135185da03d29b323246795b534482cadccf2",
+      "edits": [
+        {
+          "start": 372,
+          "current": "import { runCleanStockApplication } from \"../../scripts/lib/stock-clean-exec.mjs\";\nimport { checkJournalPublicStderr } from \"../../scripts/lib/stock-python-journal-process.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1580,
+          "current": "/**\n * Run the installed Python client. Only the original Journal fixture deliberately\n * forks after Lean starts threads, which can produce one CPython 3.12 warning.\n *\n * @param python - Resolved interpreter.\n * @param client - Consumer source file.\n * @param app - Fresh deployment directory.\n * @param env - Isolated environment with the installed modules.\n */\nexport const runPythonEffectClient = async (python, client, app, env) => {\n\tconst bytes = await readFile(client);\n\tconst journal = sha256(bytes) === \"24e2400c59d7f1f9f0b1f22f74a087a75369796f6aab57c8f7f005a4b81a9d0b\";\n\tconst program = join(app, journal ? \"original.py\" : \"client\");\n\tawait writeFile(program, bytes, { flag: \"wx\" });\n\tconst args = [\"-S\", \"-B\", program], options = { cwd: app, env, timeout: 45_000, maxBuffer: 4 << 20 };\n\tif(!journal) return runCleanStockApplication(python, args, options);\n\tconst execution = exec(python, args, options);\n\tconst { stdout, stderr } = await execution;\n\tif(stderr)\n\t{\n\t\tconst version = runCleanStockApplication(python, [\"-I\", \"-S\", \"-c\", \"import sys; print(sys.implementation.name, *sys.version_info[:2])\"], options);\n\t\tassert.equal(version, \"cpython 3 12\\n\", stderr);\n\t\tcheckJournalPublicStderr(stderr, { abi: \"312\", id: \"original\", program, pid: execution.child.pid });\n\t}\n\treturn stdout;\n};\n\n",
+          "previous": ""
+        },
+        {
+          "start": 5271,
+          "current": "\t\t\t\tisolated.PYTHONPATH = prefix;\n",
+          "previous": "\t\t\t\tawait copyFile(client, bin); isolated.PYTHONPATH = prefix;\n"
+        },
+        {
+          "start": 5354,
+          "current": "\t\t\t\tawait runPythonEffectClient(python, client, app, isolated);\n",
+          "previous": "\t\t\t\tawait run(python, [\"-S\", \"-B\", bin], app, isolated, 45_000);\n"
+        },
+        {
+          "start": 6519,
+          "current": "\t\t\t\t\t\trunCleanStockApplication(php, [...flags, \"consumer.php\", mode], { cwd: app, env: isolated, timeout: 45_000, maxBuffer: 4 << 20 });\n",
+          "previous": "\t\t\t\t\t\tawait run(php, [...flags, \"consumer.php\", mode], app, isolated, 45_000);\n"
+        },
+        {
+          "start": 7925,
+          "current": "\t\t\t\trunCleanStockApplication(ruby, [\"--disable-gems\", \"-rrubygems\", \"client.rb\"], { cwd: app, env: isolatedGem, timeout: 45_000, maxBuffer: 4 << 20 });\n",
+          "previous": "\t\t\t\tawait run(ruby, [\"--disable-gems\", \"-rrubygems\", \"client.rb\"], app, isolatedGem, 45_000);\n"
+        },
+        {
+          "start": 11056,
+          "current": "\t\t\t\tconst timeout = target === \"cargo\" ? sample.rustClientTimeoutMs ?? 45_000 : 45_000;\n\t\t\t\trunCleanStockApplication(bin, [], { cwd: app, env: isolated, timeout, maxBuffer: 4 << 20 });\n",
+          "previous": "\t\t\t\tawait run(bin, [], app, isolated, target === \"cargo\" ? sample.rustClientTimeoutMs ?? 45_000 : 45_000);\n"
+        },
+        {
+          "start": 11390,
+          "current": "\t\t\t\t\trunCleanStockApplication(cmakeClient, [], { cwd: app, env: isolated, timeout: 45_000, maxBuffer: 4 << 20 });\n",
+          "previous": "\t\t\t\t\tawait run(cmakeClient, [], app, isolated, 45_000);\n"
+        }
+      ],
+      "path": "tests/helpers/native-effect-consumers.mjs",
+      "previousSha256": "cf1622e4ec462c7fb3cfa92a10e64cc3f0c113c5946a12a25790a1e22f6dc13d"
+    },
+    {
+      "baseline": "74c768d745741083df3d55c8ff851692114430b2",
+      "currentSha256": "2963ed4cdb347c5060ba6dabe1c00635288d647d1a1b71d863ed3c1c80c6acaf",
+      "edits": [
+        {
+          "start": 462,
+          "current": "import { runCleanStockApplication } from \"../../scripts/lib/stock-clean-exec.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 13317,
+          "current": "\tconst application = { cwd: root, env: isolated, timeout: 600_000, maxBuffer: 8 << 20 };\n\tconst output = runCleanStockApplication(bin, [], application).trim();\n",
+          "previous": "\tconst output = (await run(bin, [], root, isolated)).trim();\n"
+        },
+        {
+          "start": 13633,
+          "current": "\t\tconst reviewed = runCleanStockApplication(alternate, [], application).trim();\n",
+          "previous": "\t\tconst reviewed = (await run(alternate, [], root, isolated)).trim();\n"
+        },
+        {
+          "start": 13997,
+          "current": "\t\t\tconst lines = runCleanStockApplication(join(root, \"relocated-parked\"), [order[0]], application).trim().split(\"\\n\");\n",
+          "previous": "\t\t\tconst lines = (await run(join(root, \"relocated-parked\"), [order[0]], root, isolated)).trim().split(\"\\n\");\n"
+        }
+      ],
+      "path": "tests/helpers/rust-task-install.mjs",
+      "previousSha256": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb"
+    },
+    {
+      "baseline": "74c768d745741083df3d55c8ff851692114430b2",
+      "currentSha256": "d2ad2dd95fc04dc432b4f12bdacc196d09269bba29639ed539f3b4fe2ff5f5ac",
+      "edits": [
+        {
+          "start": 893,
+          "current": "import {runCleanStockApplication} from \"./lib/stock-clean-exec.mjs\";\nimport {exerciseInstalledIOBrowser} from \"../tests/helpers/php-wasm-io-installed-browser.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 3198,
+          "current": "const {buildOwnedPhpWasmObserver}=await load(\"tests/helpers/owned-php-wasm-observer.mjs\");\n",
+          "previous": "const {buildOwnedPhpWasmObserver}=await load(\"tests/helpers/owned-php-wasm-observer.mjs\"),{exerciseInstalledIOBrowser}=await load(\"tests/helpers/php-wasm-io-installed-browser.mjs\"),{runNativeTool}=await load(\"tests/helpers/native-effect-consumers.mjs\");\n"
+        },
+        {
+          "start": 10719,
+          "current": "\t\t\t\t\tconst text=runCleanStockApplication(process.execPath,[\"installed-node.mjs\",mode,loading],{cwd: app,env: {PATH: \"/no-author-tools\",LANG: \"C.UTF-8\",TMPDIR: scratch},timeout: 120000,maxBuffer: 4<<20});\n",
+          "previous": "\t\t\t\t\tconst text=await runNativeTool(process.execPath,[\"installed-node.mjs\",mode,loading],app,{PATH: \"/no-author-tools\",LANG: \"C.UTF-8\",TMPDIR: scratch},120000);\n"
+        }
+      ],
+      "path": "scripts/run-candidate-zend-prices.mjs",
+      "previousSha256": "77e5a368c13e7a7f5bc1f5d2299b04cdc85e2dded48908d417fa6cbde399f138"
+    },
+    {
       "previousCommit": "588b638e9754413097fc40041748b35310179408",
       "currentSha256": "0f67418cb7ea6afd8eb17ce915047cab6e983793142018094cb18b69f085f3a7",
       "edits": [

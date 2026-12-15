@@ -10,6 +10,7 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { runCleanStockApplication } from "../../scripts/lib/stock-clean-exec.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
@@ -235,12 +236,13 @@ export const runInstalledRustTasks = async options => {
 	}
 	await rm(work, { recursive: true });
 	const isolated = { PATH: "/unavailable", CARGO_HOME: "/unavailable", LEAN_SYSROOT: "/unavailable", TMPDIR: root, LEAN_NUM_THREADS: "1" };
-	const output = (await run(bin, [], root, isolated)).trim();
+	const application = { cwd: root, env: isolated, timeout: 600_000, maxBuffer: 8 << 20 };
+	const output = runCleanStockApplication(bin, [], application).trim();
 	assert.match(output, /cross-crate resource cleanup passed$/u);
 	if(retained) assert.match(output, /retained callback checks passed/u);
 	if(swapPrimary)
 	{
-		const reviewed = (await run(alternate, [], root, isolated)).trim();
+		const reviewed = runCleanStockApplication(alternate, [], application).trim();
 		assert.equal(reviewed,output,"both primary crates must pass every original consumer assertion");
 		owners.outputs = {ordinary: output,reviewed};
 	}
@@ -250,7 +252,7 @@ export const runInstalledRustTasks = async options => {
 		const orders = {};
 		for(const order of [["ordinary", "reviewed"], ["reviewed", "ordinary"]])
 		{
-			const lines = (await run(join(root, "relocated-parked"), [order[0]], root, isolated)).trim().split("\n");
+			const lines = runCleanStockApplication(join(root, "relocated-parked"), [order[0]], application).trim().split("\n");
 			const outcomes = { replace: "item", close: "end", drop: "owner-dropped" };
 			assert.deepEqual(lines, order.flatMap(route => ["replace", "close", "drop"].map(mode =>
 				route + " " + mode + " pulls=1 closes=1 observed=" + outcomes[mode])));

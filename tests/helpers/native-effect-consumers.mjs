@@ -8,6 +8,8 @@ import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
+import { runCleanStockApplication } from "../../scripts/lib/stock-clean-exec.mjs";
+import { checkJournalPublicStderr } from "../../scripts/lib/stock-python-journal-process.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { checkEffectHandoff } from "./native-effect-packages.mjs";
 
@@ -32,6 +34,33 @@ const run = async (cmd, args, cwd, env, timeout = 600_000) => {
 };
 const ext = { c: "c", cpp: "cpp", pypi: "py", cargo: "rs", rubygems: "rb", "php-native": "php" };
 export { run as runNativeTool };
+
+/**
+ * Run the installed Python client. Only the original Journal fixture deliberately
+ * forks after Lean starts threads, which can produce one CPython 3.12 warning.
+ *
+ * @param python - Resolved interpreter.
+ * @param client - Consumer source file.
+ * @param app - Fresh deployment directory.
+ * @param env - Isolated environment with the installed modules.
+ */
+export const runPythonEffectClient = async (python, client, app, env) => {
+	const bytes = await readFile(client);
+	const journal = sha256(bytes) === "24e2400c59d7f1f9f0b1f22f74a087a75369796f6aab57c8f7f005a4b81a9d0b";
+	const program = join(app, journal ? "original.py" : "client");
+	await writeFile(program, bytes, { flag: "wx" });
+	const args = ["-S", "-B", program], options = { cwd: app, env, timeout: 45_000, maxBuffer: 4 << 20 };
+	if(!journal) return runCleanStockApplication(python, args, options);
+	const execution = exec(python, args, options);
+	const { stdout, stderr } = await execution;
+	if(stderr)
+	{
+		const version = runCleanStockApplication(python, ["-I", "-S", "-c", "import sys; print(sys.implementation.name, *sys.version_info[:2])"], options);
+		assert.equal(version, "cpython 3 12\n", stderr);
+		checkJournalPublicStderr(stderr, { abi: "312", id: "original", program, pid: execution.child.pid });
+	}
+	return stdout;
+};
 
 /**
  * Resolve the host before launching the installed app without publisher tools.
@@ -76,9 +105,9 @@ export const runEffectConsumers = async (work, releases, target, env, sample = {
 				const prefix = join(app, "site");
 				const args = ["-m", "pip", "--disable-pip-version-check", "install", "--no-index", "--no-cache-dir", "--only-binary", ":all:", "--find-links", join(handoff, "archives"), "--target", prefix, component.name + "==" + component.version];
 				await run(python, args, build, env);
-				await copyFile(client, bin); isolated.PYTHONPATH = prefix;
+				isolated.PYTHONPATH = prefix;
 				await writeFile(join(app, "state"), "open");
-				await run(python, ["-S", "-B", bin], app, isolated, 45_000);
+				await runPythonEffectClient(python, client, app, isolated);
 			}
 			else if(target === "php-native")
 			{
@@ -98,7 +127,7 @@ export const runEffectConsumers = async (work, releases, target, env, sample = {
 					for(const mode of ["iterate", "shutdown"])
 					{
 						await writeFile(join(app, "state"), "open");
-						await run(php, [...flags, "consumer.php", mode], app, isolated, 45_000);
+						runCleanStockApplication(php, [...flags, "consumer.php", mode], { cwd: app, env: isolated, timeout: 45_000, maxBuffer: 4 << 20 });
 						assert.equal(await readFile(join(app, "state"), "utf8"), "closed", mode);
 					}
 				}
@@ -116,7 +145,7 @@ export const runEffectConsumers = async (work, releases, target, env, sample = {
 				installed = await sample.inspectPackage?.(target, installedDir, component);
 				await copyFile(client, join(app, "client.rb")); await rm(build, {recursive: true});
 				await writeFile(join(app, "state"), "open");
-				await run(ruby, ["--disable-gems", "-rrubygems", "client.rb"], app, isolatedGem, 45_000);
+				runCleanStockApplication(ruby, ["--disable-gems", "-rrubygems", "client.rb"], { cwd: app, env: isolatedGem, timeout: 45_000, maxBuffer: 4 << 20 });
 			}
 			else
 			{
@@ -164,12 +193,13 @@ export const runEffectConsumers = async (work, releases, target, env, sample = {
 				}
 				// The executable cannot rely on the Cargo tree / build prefix or producer tools.
 				await rm(build, { recursive: true }); await writeFile(join(app, "state"), "open");
-				await run(bin, [], app, isolated, target === "cargo" ? sample.rustClientTimeoutMs ?? 45_000 : 45_000);
+				const timeout = target === "cargo" ? sample.rustClientTimeoutMs ?? 45_000 : 45_000;
+				runCleanStockApplication(bin, [], { cwd: app, env: isolated, timeout, maxBuffer: 4 << 20 });
 				if(cmakeClient)
 				{
 					assert.equal(await readFile(join(app, "state"), "utf8"), "closed");
 					await writeFile(join(app, "state"), "open");
-					await run(cmakeClient, [], app, isolated, 45_000);
+					runCleanStockApplication(cmakeClient, [], { cwd: app, env: isolated, timeout: 45_000, maxBuffer: 4 << 20 });
 				}
 			}
 			assert.equal(await readFile(join(app, "state"), "utf8"), "closed");
