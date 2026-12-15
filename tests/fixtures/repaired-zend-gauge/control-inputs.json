@@ -1,0 +1,176 @@
+{
+  "authors": {
+    "ordinary": {
+      "config": {
+        "exports": [
+          "Workshop.makeBox",
+          "Workshop.fromClass",
+          "Workshop.getLevel",
+          "Workshop.setLevel",
+          "Workshop.sameBox",
+          "Workshop.recoverRead",
+          "Workshop.either",
+          "Workshop.checked",
+          "Closures.remember",
+          "Closures.reader",
+          "Closures.identityReader",
+          "Gauge.createPair",
+          "Gauge.flip",
+          "Gauge.sumRead",
+          "Gauge.choose",
+          "Gauge.duplicateSample"
+        ],
+        "hostImports": "lean-bridge.hosts.json",
+        "modules": [
+          "ZendMembers",
+          "Gauge"
+        ],
+        "nativeEffects": [],
+        "schemaVersion": 1,
+        "targets": {
+          "php-wasm": {
+            "composer": {
+              "name": "example/php-workshop",
+              "version": "1.0.0"
+            },
+            "npm": {
+              "name": "@example/php-workshop",
+              "version": "1.0.0"
+            }
+          }
+        }
+      },
+      "configuration": "40b94357ef1312e1e0d280f29664e065a240980c52f64b61fb6c975a82b86ca3",
+      "files": {
+        "Gauge.lean": "c37c157120132096862e3aa5d2fba37dd927fbb480c3c683da5faf8b3af3e917",
+        "Workshop.lean": "190fce008f4782f676d0beef62f7c28a9d8ba026a7a44c1def5d463d3203a99c",
+        "ZendMembers.lean": "d43dc0c3fa866b2298aad8e2f41a99b2ac6db86f1f32594058d9e6cb4cf9959f",
+        "consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+        "lakefile.toml": "f3f7b0c5bdda4d8e09e73e4dd44b1d42df64453169b732728ecaefc79fe649ef",
+        "lean-bridge.exports.json": "40b94357ef1312e1e0d280f29664e065a240980c52f64b61fb6c975a82b86ca3",
+        "lean-bridge.hosts.json": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+        "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+        "scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe"
+      },
+      "review": null,
+      "snapshot": "fca901124cdead22f00cc5044f3a5a821717b8156e94cff36744739063379305",
+      "tree": "28c9cc96ada2c0e709a92609949be640e001f23484adf2513935eac32cd2e30b"
+    },
+    "peer": {
+      "config": {
+        "exports": [
+          "Workshop.makeBox",
+          "Workshop.fromClass",
+          "Workshop.getLevel",
+          "Workshop.setLevel",
+          "Workshop.sameBox",
+          "Workshop.recoverRead",
+          "Workshop.either",
+          "Workshop.checked",
+          "Closures.remember",
+          "Closures.reader",
+          "Closures.identityReader"
+        ],
+        "hostImports": "lean-bridge.hosts.json",
+        "modules": [
+          "ZendMembers"
+        ],
+        "nativeEffects": [],
+        "schemaVersion": 1,
+        "targets": {
+          "php-wasm": {
+            "composer": {
+              "name": "example/php-sidekick",
+              "version": "1.0.0"
+            },
+            "npm": {
+              "name": "@example/php-sidekick",
+              "version": "1.0.0"
+            }
+          }
+        }
+      },
+      "configuration": "c6bbdecdea9fc5d4442afd2a5d55b50761ed1c96c44f5047d71638398a0027e5",
+      "files": {
+        "Workshop.lean": "190fce008f4782f676d0beef62f7c28a9d8ba026a7a44c1def5d463d3203a99c",
+        "ZendMembers.lean": "d43dc0c3fa866b2298aad8e2f41a99b2ac6db86f1f32594058d9e6cb4cf9959f",
+        "consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+        "lakefile.toml": "a18c4a6e57d9c3a92ce0331bd13366c7d2104a9b6cde64659385f694f83dbc8c",
+        "lean-bridge.exports.json": "c6bbdecdea9fc5d4442afd2a5d55b50761ed1c96c44f5047d71638398a0027e5",
+        "lean-bridge.hosts.json": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+        "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+        "scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe"
+      },
+      "review": null,
+      "snapshot": "ee5dc032aecfe45009772ed515e94d6612387e2065591bbcc26fff1c6c690b1d",
+      "tree": "19e4f44339d1896d71b7f89c2f3755a969ca8d97ed0d219aee4b5b6e5ad3ce21"
+    },
+    "reviewed": {
+      "config": {
+        "hostImports": "lean-bridge.hosts.json",
+        "modules": [
+          "ZendMembers",
+          "Gauge"
+        ],
+        "nativeEffects": [],
+        "schemaVersion": 1,
+        "targets": {
+          "php-wasm": {
+            "composer": {
+              "name": "example/php-workshop",
+              "version": "1.0.0"
+            },
+            "npm": {
+              "name": "@example/php-workshop",
+              "version": "1.0.0"
+            }
+          }
+        }
+      },
+      "configuration": "cfab78401f3965aa97d0db73f24f83149f5c48fb07f45b3da1404191dd184f9d",
+      "files": {
+        "Gauge.lean": "c37c157120132096862e3aa5d2fba37dd927fbb480c3c683da5faf8b3af3e917",
+        "Workshop.lean": "190fce008f4782f676d0beef62f7c28a9d8ba026a7a44c1def5d463d3203a99c",
+        "ZendMembers.lean": "d43dc0c3fa866b2298aad8e2f41a99b2ac6db86f1f32594058d9e6cb4cf9959f",
+        "consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+        "lakefile.toml": "f3f7b0c5bdda4d8e09e73e4dd44b1d42df64453169b732728ecaefc79fe649ef",
+        "lean-bridge.exports.json": "cfab78401f3965aa97d0db73f24f83149f5c48fb07f45b3da1404191dd184f9d",
+        "lean-bridge.hosts.json": "dbdf48422e01dfb2c6bcbe8a7c53a2f70587e8c13a3fa5ed999e34ff0dc97f8f",
+        "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+        "scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe",
+        "workshop.binding-ir.json": "e7771be351d4f09f81484714736e95e2c8c1f62b0dd41afb8f6c5e69b1bb82bb"
+      },
+      "review": "e7771be351d4f09f81484714736e95e2c8c1f62b0dd41afb8f6c5e69b1bb82bb",
+      "snapshot": "55cf83f23d180c1cc28969ba62a445aa16c36ddccd16f793ac9ab147ddd4757b",
+      "tree": "1884e25ca169039326da2093a241be0afc4f688748dd6530e79417f3eed76956"
+    }
+  },
+  "codeTree": "83ec0c05a7b86db486221ffdc48741dab0fad5bb0582e741f33324c47ccb9771",
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "review": "e7771be351d4f09f81484714736e95e2c8c1f62b0dd41afb8f6c5e69b1bb82bb",
+  "sources": {
+    "tests/fixtures/c-host-closures/Closures.lean": "a467f0038fb639129cac3e602fb3c68e9f4c277c474d9bd8b6959bf9fe6a93bd",
+    "tests/fixtures/dotnet-host-record/Workshop.lean": "b99bfa355b6cdc6c4c982ec75380faf864a8c2e8529ebaf6dc4be3d83629ac86",
+    "tests/fixtures/php-host-members/Workshop.lean": "409fff3856de010c00fea6fe033aeddd485bfed2ab0e22d0e9b22d6e9f5f0411",
+    "tests/fixtures/php-host-tasks/Workshop.lean": "b843b44a696fbcf30a973daff41f37984b9f4e7998c44ccbd7d1679422af346a",
+    "tests/fixtures/php-host-tasks/lean-bridge.exports.json": "8949070d3200ff6c392914dcabd706192cd479a6b7bfd968190725255e733d63",
+    "tests/fixtures/php-wasm-task-owner/ZendMembers.lean": "e61e835345c2f6668824b5d09d30bbb012dad53ded5c8ba053ff90cf3b028dc9",
+    "tests/fixtures/ruby-host-meter/Workshop.lean": "056ba7985a91f1d1ddb62f886fb9f217fa6131df939c7bc400886cb8db51b17e",
+    "tests/fixtures/ruby-host-meter/consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+    "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+    "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+    "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+    "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/ruby-host-meter/nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+    "tests/fixtures/ruby-host-meter/scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe",
+    "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193",
+    "tests/helpers/php-wasm-zend-project.mjs": "328d249abe47ce6f672aebaa093ec552b62b1c6071f90a249e8687c2b47fb387",
+    "verifier:consumer.php": "1085784c639a67c7663892fc42e86d50e488169f86b2b2eaf12be68f94f5364f",
+    "verifier:installed.mjs": "cd27dc70edf6ccf5914efe5e286e6cee1875f9ed47b154bd03256d5f1076cd6d",
+    "verifier:node.mjs": "1fa0d137d5dd52ce9ddc9f2ed82f49d2ec2dec6652a3536803b3d5352951d1ca",
+    "verifier:workshop.binding-ir.json": "e7771be351d4f09f81484714736e95e2c8c1f62b0dd41afb8f6c5e69b1bb82bb"
+  }
+}
