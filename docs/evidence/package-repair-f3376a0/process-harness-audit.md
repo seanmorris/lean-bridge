@@ -10,6 +10,26 @@ Application processes must finish before their outputs are accepted. Spawn error
 
 Real-child controls exercise a zero-exit shutdown error after correct-looking stdout, nonzero exit, signal, missing executable, timeout, request input and a streamed file descriptor. Source controls bind the guard to the affected launch sites and their consumer payloads. These tests do not substitute for fresh installed replays.
 
+## Match process audits to installed cases
+
+Run the retained audit tests first, then cross-reference their case lists
+with the installed matrix. Use the repository root:
+
+```sh
+node --test --test-concurrency=1 tests/stock-*-audit.test.mjs
+node scripts/compare-package-repair-coverage.mjs --check --process-audits
+```
+
+Append `--ids` to the second command to list the cases in each report and
+the remaining IDs under `processAuditIndex.other`. The index counts each
+installed ID once, lists overlapping reports and rejects compiler controls
+or unknown IDs. It reconstructs indirect lists from the original receipts.
+The audit tests authenticate the reports; the index does not replace them.
+
+`notIndexed` means no separate process audit lists that case. Check the
+original runner and retained output before scheduling a replay. The index
+neither grants installed credit nor removes it.
+
 ## Boundary discovery
 
 `node scripts/inventory-stock-harness.mjs /absolute/new/output.json` starts from every current `stock-*`, `reinstall-*` and `run-stock-*` entrypoint. It follows static imports and literal helper references without executing uploaded code. Named/namespace/default child-process imports, aliases and promisified executors are included. Computed module loaders remain visible for review; discovery is explicitly not acceptance evidence.
@@ -184,6 +204,38 @@ threaded kit in `LEAN_BRIDGE_TEST_TASK_INPUTS` for the callback client.
 node --test tests/helpers/javascript-host-object-positions.mjs
 node --test tests/helpers/javascript-once-callback-installed.mjs
 ```
+
+For the scalar, record and Fin clients, point `LEAN_BRIDGE_LAKE_RUNTIME_ROOT`
+at the reviewed browser runtime and set
+`LEAN_BRIDGE_TYPE_CORPUS_BROWSERS=chromium,firefox,webkit`. Use a fresh
+`LEAN_BRIDGE_REVIEWED_FIN_WASM_REPORT_DIR` for each run. The last command
+checks installed Node and emitted TypeScript; add
+`LEAN_BRIDGE_REVIEWED_FIN_WASM_BROWSER_TEST=1` for its browser profiles.
+
+```sh
+node --test tests/component-char.test.mjs
+node --test tests/host-null-npm-installed.test.mjs
+LEAN_BRIDGE_GENERIC_RECORD_BROWSER_TEST=1 node --test tests/generic-records-browser.test.mjs
+LEAN_BRIDGE_DEPENDENT_FIN_JAVASCRIPT_ROUTES=ordinary-source,reviewed-ir node --test tests/dependent-fin-javascript.test.mjs
+LEAN_BRIDGE_REVIEWED_FIN_WASM_TEST=1 node --test tests/helpers/reviewed-fin-wasm-installed-tests.mjs
+```
+
+Run the host and task clients with the pinned threaded kit:
+
+```sh
+node --test tests/helpers/javascript-host-package-flow.mjs
+node --test tests/helpers/javascript-threaded-host-identity.mjs
+LEAN_BRIDGE_JS_RESOURCE_CLI_TEST=1 node --test tests/helpers/javascript-wasm-task-resource-cli.mjs
+LEAN_BRIDGE_JS_CALLBACK_CLI_TEST=1 node --test tests/helpers/javascript-wasm-task-callback-cli.mjs
+LEAN_BRIDGE_JS_IO_PACKAGE_TEST=1 node --test tests/helpers/javascript-wasm-io-package-flow.mjs
+```
+
+The threaded identity probe copies the task module's import dependencies.
+Its deliberate poison case checks the exact trap in each browser context
+against the pinned module and instruction offset. An extra diagnostic or
+a missing trap fails the probe. Ordinary clients still require clean shutdown.
+Consumer-local TypeScript type roots keep unrelated workspace declarations
+out of the check without skipping declaration checking.
 
 These checks exercise the current runners. They do not add positions to
 the retained matrix or replace the exact-archive replays below.

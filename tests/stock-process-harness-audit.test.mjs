@@ -12,6 +12,18 @@ import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candida
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
 import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoots} from "../scripts/lib/stock-harness-inventory.mjs";
+import {reconcileProcessGroups} from "../scripts/lib/stock-process-reconciliation.mjs";
+test("process receipts index installed cases once without claiming the remainder",()=>{
+	const installed=["node/a","node/b","php/c"];
+	const groups=new Map([["first",["node/a"]],["second",["node/a","php/c"]]]);
+	const report=reconcileProcessGroups(installed,groups,true);
+	assert.deepEqual(report.overlaps,{"node/a": ["first","second"]});
+	assert.deepEqual([report.indexed,report.notIndexed,report.other],[2,1,["node/b"]]);
+	assert.deepEqual(report.profiles.node,{indexed: 1,notIndexed: 1});
+	assert.equal(reconcileProcessGroups(installed,groups).other,undefined);
+	for(const ids of [[],["node/a","node/a"],["node/proof/ordinary-source/result"],"a".repeat(64)])
+		assert.throws(()=>reconcileProcessGroups(installed,new Map([["bad",ids]])),assert.AssertionError);
+});
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
 test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));
 test("a real zero-exit shutdown diagnostic cannot hide behind correct-looking stdout",()=>assert.throws(()=>run('process.on("exit",()=>process.stderr.write("ignored shutdown error\\n"));process.stdout.write("ok")'),/stock application emitted diagnostics/u));
@@ -54,6 +66,7 @@ test("npm application checks cover both load orders, workers and emitted TypeScr
 		["javascript-wasm-task-cli-harness",["run.mjs","worker.mjs"]]
 		, ["javascript-host-package-flow",["run.mjs","reverse.mjs"]]
 		, ["component-scalar-install",["run.mjs","index.js"]]
+		, ["dependent-fin-javascript-install",["index.mjs","dist/index.js"]]
 	]) {
 		const path="tests/helpers/"+name+".mjs";
 		const {guardCalls}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
@@ -61,6 +74,12 @@ test("npm application checks cover both load orders, workers and emitted TypeScr
 			assert.ok(guardCalls.some(site=>site.api==="runCorpusApplication"&&site.stderr==="require-empty"
 				&&site.call.includes(JSON.stringify(file))),path+" "+file);
 	}
+	const path="tests/helpers/reviewed-fin-wasm-install.mjs";
+	const source=await readFile(path,"utf8");
+	const {guardCalls}=inspectStockHarnessSource(path,source);
+	assert.match(source,/for\(const \[profile, entry\] of \[\["node-javascript", "index.mjs"\], \["node-typescript", "dist\/index.js"\]\]\)/);
+	assert.ok(guardCalls.some(site=>site.api==="runCorpusApplication"&&site.stderr==="require-empty"
+		&&site.call.includes("process.execPath, [entry]")),path);
 });
 test("corpus applications use the checked launcher for initial and repeated observations",async()=>{
 	for(const [profile,commands] of [

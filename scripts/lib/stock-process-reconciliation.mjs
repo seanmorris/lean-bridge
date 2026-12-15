@@ -1,0 +1,149 @@
+/** @file Cross-reference dedicated application process audits, without awarding installed credit. */
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+import {gunzipSync} from "node:zlib";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {repairedCursorPositions} from "./repaired-cursor-inventory.mjs";
+import {structuralNpmPositions} from "./repaired-structural-npm-inventory.mjs";
+import {repairedRecordInventory} from "./repaired-npm-record-inventory.mjs";
+import {stockFieldOrigin,stockFieldSuites} from "./stock-npm-field-origin.mjs";
+import {verifiedRepairedFieldCases} from "./repaired-field-sdk-receipts.mjs";
+import {repairedNpmCheckedCases} from "./repaired-npm-checked-receipts.mjs";
+import {installedManagedNullReceipt} from "./repaired-managed-null-inventory.mjs";
+import {installedStockClrPacketPositions} from "./stock-clr-packet-installs.mjs";
+import {installedCpanWorkerInventory} from "./repaired-cpan-worker-receipts.mjs";
+import {installedRustDialsCases} from "./rust-dials-keys.mjs";
+import {installedRustJournalCases} from "./rust-journal-keys.mjs";
+import {installedStockRustPairCases} from "./rust-pair-installed-keys.mjs";
+
+const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
+const bytes=name=>readFile(new URL(name,evidence));
+const positions=async name=>JSON.parse(await bytes(name+".json")).positions;
+const checked=(ids,digest)=>{
+	assert.equal(sha256(canonicalJson(ids)),digest);
+	return ids;
+};
+
+/**
+ * Recover the field cases from the original pair of releases.
+ *
+ * @param record - Hosted audit keyed by field suite.
+ */
+async function npmFields(record)
+{
+	const corpus=await bytes("npm-original-corpus.json"),ids=[];
+	assert.deepEqual(Object.keys(record).sort(),stockFieldSuites.toSorted());
+	for(const suite of stockFieldSuites)
+	{
+		const repair=await stockFieldOrigin(suite,"repair"),control=await stockFieldOrigin(suite,"control");
+		const check=repair.callback?repairedNpmCheckedCases:verifiedRepairedFieldCases;
+		ids.push(...checked(check(suite,repair.raw,control.raw,corpus),record[suite].positions));
+	}
+	return ids;
+}
+
+/**
+ * Recover record cases and compare their canonical digest.
+ *
+ * @param name - Report stem for this npm suite.
+ * @param record - Paired hosted audit.
+ */
+async function npmRecords(name,record)
+{
+	const {positions: ids}=repairedRecordInventory(name.slice(4),await bytes("../successor-c601940/"+name+"-hosted.json")
+		,await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set());
+	return checked(ids,record.records.positions);
+}
+
+/** Resolve both author routes for each of the three audited Rust clients. */
+async function rustClients()
+{
+	const ids=[];
+	for(const [key,check] of Object.entries({dials: installedRustDialsCases,journal: installedRustJournalCases,pair: installedStockRustPairCases}))
+		ids.push(...check(await bytes("rust-"+key+"-control.json"),await bytes("rust-"+key+"-installs.json"),new Set(ids)));
+	return ids;
+}
+
+const derived={
+	composer: async record=>checked(await positions("native-php-corpus-hosted"),record.positions)
+	, "npm-corpus": ()=>positions("npm-named-corpus")
+	, "npm-field": npmFields
+	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
+	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)
+	, "npm-signature": async()=>[
+		...await positions("npm-signatures")
+		, ...structuralNpmPositions(JSON.parse(await bytes("structural-npm.json")),await bytes("npm-original-corpus.json"),new Set())
+	]
+	, "npm-exchange": async()=>[
+		...await positions("npm-exchanges"),...await positions("npm-ticket-field")
+		, ...await positions("npm-sync-gaps")
+		, ...await positions("workshop-immediate-io")
+		, ...repairedCursorPositions(await bytes("../candidate-226b7fe8/npm-workshop-cursor.json"),JSON.parse(await bytes("async-cursor.json")),new Set())
+	]
+	, "nuget-path": async()=>[
+		...await installedManagedNullReceipt(await bytes("dotnet-host-null.json"),"dotnet",new Set())
+		, ...await installedStockClrPacketPositions(bytes,new Set())
+	]
+	, oracle: ()=>positions("native-oracles")
+	, "perl-worker": async()=>installedCpanWorkerInventory(await bytes("perl-worker-installs.json"),new Set())
+	, rust: rustClients
+	, wit: async()=>[...await positions("wit-sdk"),...await positions("wit-recursive-sdk")]
+};
+
+/** Read the companion index for the stock audit tests. These files confer no credit on their own. */
+export async function retainedProcessGroups()
+{
+	const groups=new Map();
+	for(const file of (await readdir(evidence)).sort())
+	{
+		const match=/^(.+)-(?:process|stderr)-audit\.json(\.gz)?$/u.exec(file);
+		if(!match)continue;
+		const [,name,gzip]=match,raw=await bytes(file);
+		assert.ok(!groups.has(name),"Duplicate audit "+name);
+		const record=JSON.parse(gzip?gunzipSync(raw,{maxOutputLength: 16<<20}):raw);
+		groups.set(name,Object.hasOwn(derived,name)?await derived[name](record):record.positions);
+	}
+	for(const name of Object.keys(derived))assert.ok(groups.has(name),"Missing audit "+name);
+	return groups;
+}
+
+/**
+ * Partition verified installed IDs by presence in a dedicated process audit.
+ * Other evidence (including original checked runners) is outside this index.
+ *
+ * @param installed - IDs already accepted by requireInstalledMatrix, excluding compiler controls.
+ * @param groups - Case lists by process audit.
+ * @param detailed - Include case IDs for follow-up.
+ */
+export function reconcileProcessGroups(installed,groups,detailed=false)
+{
+	const calls=new Set(installed),owners=new Map(),profiles={},reports={};
+	assert.equal(calls.size,installed.length,"Repeated installed ID");
+	for(const [name,ids] of groups)
+	{
+		assert.ok(Array.isArray(ids)&&ids.length>0,name+" needs a case list");
+		assert.equal(new Set(ids).size,ids.length,name+" repeats a case");
+		reports[name]=ids.length;
+		for(const id of ids)
+		{
+			assert.ok(calls.has(id),name+" references a non-installed case: "+id);
+			if(!owners.has(id))owners.set(id,[]);
+			owners.get(id).push(name);
+		}
+	}
+	const notIndexed=[];
+	for(const id of installed)
+	{
+		const profile=profiles[id.split("/")[0]]??={indexed: 0,notIndexed: 0};
+		if(owners.has(id))profile.indexed++;
+		else
+		{
+			profile.notIndexed++;
+			notIndexed.push(id);
+		}
+	}
+	const overlaps=Object.fromEntries([...owners].filter(([,names])=>names.length>1));
+	return {reports,profiles,overlaps
+		, indexed: owners.size,notIndexed: notIndexed.length
+		, ...detailed?{cases: Object.fromEntries(groups),other: notIndexed.sort()}:{}};
+}

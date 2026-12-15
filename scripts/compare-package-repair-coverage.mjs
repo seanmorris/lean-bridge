@@ -139,7 +139,9 @@ import {installedPortableSignatures} from "./lib/repaired-portable-signature-ins
 import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inventory.mjs";
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist",check=options[0]==="--check";
-assert.deepEqual(options,worklist?["--worklist"]:check?["--check"]:[]);
+const processIndex=check&&options[1]==="--process-audits";
+if(processIndex)assert.deepEqual(options.slice(2),options.length>2?["--ids"]:[]);
+else assert.deepEqual(options,worklist?["--worklist"]:check?["--check"]:[]);
 const cwd=fileURLToPath(new URL("../",import.meta.url));
 const shape=rev=>execFileSync("git",["rev-parse",rev+":docs/type-surface.v1.json"],{cwd,encoding: "utf8"}).trim();
 assert.equal(shape(workshopPackageProduct),shape(successorNpmProduct));
@@ -408,5 +410,10 @@ if(check)
 	const inventory=JSON.parse(await readFile(new URL("../docs/type-surface.v1.json",import.meta.url)));
 	report.profiles=requireInstalledMatrix(inventory,current,controls);
 	assert.equal(summary.needsRepairedEvidence,0);
+	if(processIndex)
+	{
+		const {reconcileProcessGroups,retainedProcessGroups}=await import("./lib/stock-process-reconciliation.mjs");
+		report.processAuditIndex=reconcileProcessGroups(current,await retainedProcessGroups(),options[2]==="--ids");
+	}
 }
 console.log(JSON.stringify(report,null,2));

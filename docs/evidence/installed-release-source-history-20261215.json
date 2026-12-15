@@ -298,6 +298,134 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "6838325f865d7d6377e76f674f16d6643997bb3a",
+      "currentSha256": "a7842cd932257eacf0df1906bcdac7bf56b829aa63b8b2af53a8f49c111e2e8b",
+      "edits": [
+        {
+          "start": 1669059,
+          "current": "          \"sha256\": \"15936d848b78f0d693f8670c78b3fc85498669291b87ed32faa096bc1464c792\"\n",
+          "previous": "          \"sha256\": \"286f7e65dfa82149a9f21bf48e9bdf6fbdca6c49da0a3169090a07dbc6937b91\"\n"
+        },
+        {
+          "start": 1673404,
+          "current": "          \"sha256\": \"15936d848b78f0d693f8670c78b3fc85498669291b87ed32faa096bc1464c792\"\n",
+          "previous": "          \"sha256\": \"286f7e65dfa82149a9f21bf48e9bdf6fbdca6c49da0a3169090a07dbc6937b91\"\n"
+        },
+        {
+          "start": 1677761,
+          "current": "          \"sha256\": \"15936d848b78f0d693f8670c78b3fc85498669291b87ed32faa096bc1464c792\"\n",
+          "previous": "          \"sha256\": \"286f7e65dfa82149a9f21bf48e9bdf6fbdca6c49da0a3169090a07dbc6937b91\"\n"
+        },
+        {
+          "start": 1682126,
+          "current": "          \"sha256\": \"15936d848b78f0d693f8670c78b3fc85498669291b87ed32faa096bc1464c792\"\n",
+          "previous": "          \"sha256\": \"286f7e65dfa82149a9f21bf48e9bdf6fbdca6c49da0a3169090a07dbc6937b91\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "1625e659af83eaa866b99e796c424e08545025166b7aefbeb92445e2dd4bc7ae"
+    },
+    {
+      "baseline": "6838325f865d7d6377e76f674f16d6643997bb3a",
+      "currentSha256": "67b8f4a94ce584e6460a16bdab44926d60b4a1a817b5b5deddd28348c9156d6b",
+      "edits": [
+        {
+          "start": 1608,
+          "current": "## Match process audits to installed cases\n\nRun the retained audit tests first, then cross-reference their case lists\nwith the installed matrix. Use the repository root:\n\n```sh\nnode --test --test-concurrency=1 tests/stock-*-audit.test.mjs\nnode scripts/compare-package-repair-coverage.mjs --check --process-audits\n```\n\nAppend `--ids` to the second command to list the cases in each report and\nthe remaining IDs under `processAuditIndex.other`. The index counts each\ninstalled ID once, lists overlapping reports and rejects compiler controls\nor unknown IDs. It reconstructs indirect lists from the original receipts.\nThe audit tests authenticate the reports; the index does not replace them.\n\n`notIndexed` means no separate process audit lists that case. Check the\noriginal runner and retained output before scheduling a replay. The index\nneither grants installed credit nor removes it.\n\n",
+          "previous": ""
+        },
+        {
+          "start": 14716,
+          "current": "For the scalar, record and Fin clients, point `LEAN_BRIDGE_LAKE_RUNTIME_ROOT`\nat the reviewed browser runtime and set\n`LEAN_BRIDGE_TYPE_CORPUS_BROWSERS=chromium,firefox,webkit`. Use a fresh\n`LEAN_BRIDGE_REVIEWED_FIN_WASM_REPORT_DIR` for each run. The last command\nchecks installed Node and emitted TypeScript; add\n`LEAN_BRIDGE_REVIEWED_FIN_WASM_BROWSER_TEST=1` for its browser profiles.\n\n```sh\nnode --test tests/component-char.test.mjs\nnode --test tests/host-null-npm-installed.test.mjs\nLEAN_BRIDGE_GENERIC_RECORD_BROWSER_TEST=1 node --test tests/generic-records-browser.test.mjs\nLEAN_BRIDGE_DEPENDENT_FIN_JAVASCRIPT_ROUTES=ordinary-source,reviewed-ir node --test tests/dependent-fin-javascript.test.mjs\nLEAN_BRIDGE_REVIEWED_FIN_WASM_TEST=1 node --test tests/helpers/reviewed-fin-wasm-installed-tests.mjs\n```\n\nRun the host and task clients with the pinned threaded kit:\n\n```sh\nnode --test tests/helpers/javascript-host-package-flow.mjs\nnode --test tests/helpers/javascript-threaded-host-identity.mjs\nLEAN_BRIDGE_JS_RESOURCE_CLI_TEST=1 node --test tests/helpers/javascript-wasm-task-resource-cli.mjs\nLEAN_BRIDGE_JS_CALLBACK_CLI_TEST=1 node --test tests/helpers/javascript-wasm-task-callback-cli.mjs\nLEAN_BRIDGE_JS_IO_PACKAGE_TEST=1 node --test tests/helpers/javascript-wasm-io-package-flow.mjs\n```\n\nThe threaded identity probe copies the task module's import dependencies.\nIts deliberate poison case checks the exact trap in each browser context\nagainst the pinned module and instruction offset. An extra diagnostic or\na missing trap fails the probe. Ordinary clients still require clean shutdown.\nConsumer-local TypeScript type roots keep unrelated workspace declarations\nout of the check without skipping declaration checking.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "ba815357aa5c22e42386a85b87719206dffdcfde63d0a509a7e5801575240b24"
+    },
+    {
+      "baseline": "6838325f865d7d6377e76f674f16d6643997bb3a",
+      "currentSha256": "dd400693d2f42926b2d08a96e7bda594c00658a6e97e9d5ff7ec4eaeb8cc40a5",
+      "edits": [
+        {
+          "start": 11944,
+          "current": "const processIndex=check&&options[1]===\"--process-audits\";\nif(processIndex)assert.deepEqual(options.slice(2),options.length>2?[\"--ids\"]:[]);\nelse assert.deepEqual(options,worklist?[\"--worklist\"]:check?[\"--check\"]:[]);\n",
+          "previous": "assert.deepEqual(options,worklist?[\"--worklist\"]:check?[\"--check\"]:[]);\n"
+        },
+        {
+          "start": 42906,
+          "current": "\tif(processIndex)\n\t{\n\t\tconst {reconcileProcessGroups,retainedProcessGroups}=await import(\"./lib/stock-process-reconciliation.mjs\");\n\t\treport.processAuditIndex=reconcileProcessGroups(current,await retainedProcessGroups(),options[2]===\"--ids\");\n\t}\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/compare-package-repair-coverage.mjs",
+      "previousSha256": "9089a1d3f4fc1c5c5d3383dc5c37326969bf87d4feb057f4a6dc3e4cddc07bcc"
+    },
+    {
+      "baseline": "6838325f865d7d6377e76f674f16d6643997bb3a",
+      "currentSha256": "896f6bb5a7459a854ff0a448b0789a786e20deb384e378873fe9c3ab910b2323",
+      "edits": [
+        {
+          "start": 1553,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 5609,
+          "current": "\tconst javascript = JSON.parse((await runCorpusApplication(\n\t\tprocess.execPath, [\"index.mjs\"], root, installed.environment, 300_000\n",
+          "previous": "\tconst javascript = JSON.parse((await run(\n\t\tprocess.execPath, [\"index.mjs\"], root, installed.environment\n"
+        },
+        {
+          "start": 6748,
+          "current": "\tconst typescript = JSON.parse((await runCorpusApplication(\n\t\tprocess.execPath, [\"dist/index.js\"], root, installed.environment, 300_000\n",
+          "previous": "\tconst typescript = JSON.parse((await run(\n\t\tprocess.execPath, [\"dist/index.js\"], root, installed.environment\n"
+        }
+      ],
+      "path": "tests/helpers/dependent-fin-javascript-install.mjs",
+      "previousSha256": "4375d40b702397d7b9fdf5053bb1a76374cd9e562c7fb2979e51f5ed03bee328"
+    },
+    {
+      "baseline": "6838325f865d7d6377e76f674f16d6643997bb3a",
+      "currentSha256": "15936d848b78f0d693f8670c78b3fc85498669291b87ed32faa096bc1464c792",
+      "edits": [
+        {
+          "start": 1042,
+          "current": "import { runCorpusApplication } from \"./installed-sdk-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 8474,
+          "current": "\t\tconst result = JSON.parse((await runCorpusApplication(process.execPath, [entry], root, clean)).stdout);\n",
+          "previous": "\t\tconst result = JSON.parse((await run(process.execPath, [entry], root)).stdout);\n"
+        }
+      ],
+      "path": "tests/helpers/reviewed-fin-wasm-install.mjs",
+      "previousSha256": "286f7e65dfa82149a9f21bf48e9bdf6fbdca6c49da0a3169090a07dbc6937b91"
+    },
+    {
+      "baseline": "6838325f865d7d6377e76f674f16d6643997bb3a",
+      "currentSha256": "600af9762abad41d3d1eef7821a0c27273354f6524c0327f4dd4178e535458bb",
+      "edits": [
+        {
+          "start": 1159,
+          "current": "import {reconcileProcessGroups} from \"../scripts/lib/stock-process-reconciliation.mjs\";\ntest(\"process receipts index installed cases once without claiming the remainder\",()=>{\n\tconst installed=[\"node/a\",\"node/b\",\"php/c\"];\n\tconst groups=new Map([[\"first\",[\"node/a\"]],[\"second\",[\"node/a\",\"php/c\"]]]);\n\tconst report=reconcileProcessGroups(installed,groups,true);\n\tassert.deepEqual(report.overlaps,{\"node/a\": [\"first\",\"second\"]});\n\tassert.deepEqual([report.indexed,report.notIndexed,report.other],[2,1,[\"node/b\"]]);\n\tassert.deepEqual(report.profiles.node,{indexed: 1,notIndexed: 1});\n\tassert.equal(reconcileProcessGroups(installed,groups).other,undefined);\n\tfor(const ids of [[],[\"node/a\",\"node/a\"],[\"node/proof/ordinary-source/result\"],\"a\".repeat(64)])\n\t\tassert.throws(()=>reconcileProcessGroups(installed,new Map([[\"bad\",ids]])),assert.AssertionError);\n});\n",
+          "previous": ""
+        },
+        {
+          "start": 5399,
+          "current": "\t\t, [\"dependent-fin-javascript-install\",[\"index.mjs\",\"dist/index.js\"]]\n",
+          "previous": ""
+        },
+        {
+          "start": 5797,
+          "current": "\tconst path=\"tests/helpers/reviewed-fin-wasm-install.mjs\";\n\tconst source=await readFile(path,\"utf8\");\n\tconst {guardCalls}=inspectStockHarnessSource(path,source);\n\tassert.match(source,/for\\(const \\[profile, entry\\] of \\[\\[\"node-javascript\", \"index.mjs\"\\], \\[\"node-typescript\", \"dist\\/index.js\"\\]\\]\\)/);\n\tassert.ok(guardCalls.some(site=>site.api===\"runCorpusApplication\"&&site.stderr===\"require-empty\"\n\t\t&&site.call.includes(\"process.execPath, [entry]\")),path);\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "251d2276f2366db7abc0bd7f16e96f2a9a492fabec8dcb16aa4145a734317a47"
+    },
+    {
       "previousCommit": "f36b5a56bfa2dbf817e195d1eaba75cd04f51252",
       "currentSha256": "1625e659af83eaa866b99e796c424e08545025166b7aefbeb92445e2dd4bc7ae",
       "edits": [

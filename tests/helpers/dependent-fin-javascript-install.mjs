@@ -31,6 +31,7 @@ import {
 } from "./dependent-fin-javascript.mjs";
 import { lakeInputState, saveLakeFile } from "./lake-workspace.mjs";
 import { refinementEngineTransport } from "./refinement-engine.mjs";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
 const clean = {
@@ -124,8 +125,8 @@ const nodeConsumers = async (root, release) => {
 	await saveLakeFile(root, "package.mjs", packageSource(installed.request));
 	await saveLakeFile(root, "index.mjs"
 		, 'import { executeDependentFin } from "./javascript.mjs";\nimport { request, loadApi } from "./package.mjs";\nconsole.log(JSON.stringify(executeDependentFin(request, await loadApi())));\n');
-	const javascript = JSON.parse((await run(
-		process.execPath, ["index.mjs"], root, installed.environment
+	const javascript = JSON.parse((await runCorpusApplication(
+		process.execPath, ["index.mjs"], root, installed.environment, 300_000
 	)).stdout);
 	assert.deepEqual(javascript, {
 		module: "dependentfin", route: release.route
@@ -149,8 +150,8 @@ const nodeConsumers = async (root, release) => {
 	await run(process.execPath, [compiler, "--project", "tsconfig.json"]
 		, root, installed.environment);
 	await symlink(join(root, "node_modules"), join(root, "dist/node_modules"));
-	const typescript = JSON.parse((await run(
-		process.execPath, ["dist/index.js"], root, installed.environment
+	const typescript = JSON.parse((await runCorpusApplication(
+		process.execPath, ["dist/index.js"], root, installed.environment, 300_000
 	)).stdout);
 	assert.deepEqual(typescript, {
 		module: "dependentfin", route: release.route

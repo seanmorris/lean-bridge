@@ -16,6 +16,7 @@ import { buildComponentNpmPackages } from "../../src/release/component-npm-packa
 import { verifyComponentPackageReceipt } from "../../src/release/component-package-receipt.mjs";
 import { lakeInputState, saveLakeFile } from "./lake-workspace.mjs";
 import { refinementEngineTransport } from "./refinement-engine.mjs";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { reviewedFinWasmIr, reviewedFinWasmSelections } from "./reviewed-fin-wasm-fixture.mjs";
 import { nominalRefinementEntries } from "../../src/abi/refinements.mjs";
 import { reviewedFinWasmTypeScript } from "./reviewed-fin-wasm-typescript.mjs";
@@ -151,7 +152,7 @@ const installedNode = async (root, selection) => {
 	const executions = [];
 	for(const [profile, entry] of [["node-javascript", "index.mjs"], ["node-typescript", "dist/index.js"]])
 	{
-		const result = JSON.parse((await run(process.execPath, [entry], root)).stdout);
+		const result = JSON.parse((await runCorpusApplication(process.execPath, [entry], root, clean)).stdout);
 		assert.deepEqual(result, { module: "reviewed-fin", selection, ...reviewedFinWasmExpected[selection] });
 		executions.push({ profile, hostVersion: process.version, result });
 	}
