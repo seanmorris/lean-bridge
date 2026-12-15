@@ -13,6 +13,26 @@ node scripts/replay-candidate-workshop-objects.mjs --successor "$PRODUCT" \
 
 Keep results for this product separate from the [c601940 inventory](../successor-c601940/README.md). The source repair alone does not certify any previously counted downstream package on the new revision.
 
+### Lint the verified inputs
+
+Run `npm run lint` from the verifier checkout. The CLI archive contains four
+source files whose formatting affects its digest. The installed-client receipts
+also identify 73 test inputs by their exact bytes. Reformatting either group
+would change what the release checks verify.
+
+The [reviewed input list](../../../config/installed-release-style.v1.json)
+pairs each path with its SHA-256 at `5f6cc9d`. The
+[lint policy](../../../scripts/lib/installed-release-style.mjs) checks the text
+ESLint receives. Only that exact path and digest qualify for the listed
+indentation, operator placement, comma placement, spacing and JSDoc exceptions.
+Changed text or a copied file gets the ordinary rules. Parse errors, constant
+conditions, unused bindings and other correctness diagnostics still fail lint.
+
+When replacing an input, remove its entry and verify the new package or client.
+Do not refresh a digest to clear a lint failure. Run
+`node --test tests/helpers/installed-release-source-history-tests.mjs` to check
+the policy against changed text, renamed files and correctness diagnostics.
+
 ### Reproduce the NuGet packet builds
 
 The [NuGet packet workflow](../../../.github/workflows/repaired-clr-packets.yml) targets six field cases: an alias, a variant and a list, each from ordinary Lean source and reviewed IR. To check the two original C# callers and their negative fixtures without compiling packages:
