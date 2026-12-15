@@ -298,6 +298,316 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "fca887d303ea34427e0e2bedd7272ad4ffb8d361",
+      "currentSha256": "21bbc38a1724dbcdecbb0ed98941d4488a0a09ec34ebdc6008785628f2426865",
+      "edits": [
+        {
+          "start": 261,
+          "current": "import {beforeInstalledReleaseSource} from \"../../tests/helpers/installed-release-source-history.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 2007,
+          "current": "/** Authenticate the original observers, but record the actual bytes used for new runs. */\n",
+          "previous": "/** Bind the copied guard, actual inner application workers and outer transfer/qualification sources. */\n"
+        },
+        {
+          "start": 2234,
+          "current": "\t\tconst bytes=readFileSync(new URL(\"../../\"+path,import.meta.url));\n\t\tassert.equal(sha256(beforeInstalledReleaseSource(path,bytes,wanted)),wanted,path);\n\t\treturn [path,sha256(bytes)];\n",
+          "previous": "\t\tconst actual=sha256(readFileSync(new URL(\"../../\"+path,import.meta.url)));assert.equal(actual,wanted,path);return [path,actual];\n"
+        },
+        {
+          "start": 3064,
+          "current": " * @param fresh - Require the exact current workers when collecting a new report.\n",
+          "previous": ""
+        },
+        {
+          "start": 3150,
+          "current": "export function checkWitProcessAudit(audit,fresh=false)\n",
+          "previous": "export function checkWitProcessAudit(audit)\n"
+        },
+        {
+          "start": 3312,
+          "current": "\tconst live=readWitProcessAuditSources();\n\t// Never mix file hashes from different worker revisions in one receipt.\n\tassert.deepEqual(audit.sources,fresh?live:witProcessAuditSources);\n\tassert.deepEqual([audit.schemaVersion,audit.scope,audit.baselines],[1,\"strict-stock-wit-terminal-process-replays\",witProcessAuditBaselines]);\n",
+          "previous": "\tassert.deepEqual([audit.schemaVersion,audit.scope,audit.sources,audit.baselines],[1,\"strict-stock-wit-terminal-process-replays\",witProcessAuditSources,witProcessAuditBaselines]);\n"
+        }
+      ],
+      "path": "scripts/lib/stock-wit-process-audit.mjs",
+      "previousSha256": "dc70f5f0e7a38de27da636f712bafb099b8589a01a88f14473fa4ec333b44287"
+    },
+    {
+      "baseline": "fca887d303ea34427e0e2bedd7272ad4ffb8d361",
+      "currentSha256": "4c61ed35b2a5c1a7cea7397403ff55a24c3c55b9913208fb04352e3105a321bb",
+      "edits": [
+        {
+          "start": 248,
+          "current": "import {beforeInstalledReleaseSource} from \"../../tests/helpers/installed-release-source-history.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 2557,
+          "current": " * @param fresh - Check the live observer when validating a newly collected receipt.\n",
+          "previous": ""
+        },
+        {
+          "start": 2646,
+          "current": "export async function zendProcessAudit(suite,source,fresh=false)\n",
+          "previous": "export async function zendProcessAudit(suite,source)\n"
+        },
+        {
+          "start": 3318,
+          "current": "\t]) {\n\t\tconst bytes=await read(file);\n\t\tconst original=\"5cc32edbbfdd3252791d4fa99aa074ec021706bf461585b0633cd44d5840d416\";\n\t\tconst replay=!full&&!fresh&&file===\"tests/helpers/installed-browser-diagnostics.mjs\";\n\t\tsources[file]=sha256(replay?beforeInstalledReleaseSource(file,bytes,original):bytes);\n\t\tif(replay)assert.equal(sources[file],original,file);\n\t}\n\t// Reject an unrecognized observer before comparing multi-megabyte installation trees.\n\tif(!full)assert.deepEqual(sources,source.sources);\n",
+          "previous": "\t])sources[file]=sha256(await read(file));\n"
+        }
+      ],
+      "path": "scripts/lib/stock-zend-process-audit.mjs",
+      "previousSha256": "ba74594a8a5b32f88e0f5e2ac66fd0031952cb96549216053c90dba42f8f1f3f"
+    },
+    {
+      "baseline": "fca887d303ea34427e0e2bedd7272ad4ffb8d361",
+      "currentSha256": "a0414991f1d14f513dac0c9483105aac8dc50060717f11cbbb85f094866e2f1f",
+      "edits": [
+        {
+          "start": 962,
+          "current": "checkWitProcessAudit(result,true);const raw=canonicalJson(result);await writeFile(resolve(destination),raw,{flag: \"wx\"});\n",
+          "previous": "checkWitProcessAudit(result);const raw=canonicalJson(result);await writeFile(resolve(destination),raw,{flag: \"wx\"});\n"
+        }
+      ],
+      "path": "scripts/collect-stock-wit-process-audit.mjs",
+      "previousSha256": "f3a52529b3f2f8de329f7e27a4959a01fba82bd479e8dd9e210f2217209107b0"
+    },
+    {
+      "baseline": "fca887d303ea34427e0e2bedd7272ad4ffb8d361",
+      "currentSha256": "9e544a57eec5c78fce513b744fd0a3aed4e6b037ba34c0dd7c13aaba8814e31e",
+      "edits": [
+        {
+          "start": 708,
+          "current": "\tassert.equal(raw.toString(),canonicalJson(accepted));\n\tassert.deepEqual(accepted.sources,witProcessAuditSources);\n\tcheckWitProcessAudit(accepted);\n});\ntest(\"fresh WIT reports must bind the actual workers, never a mix of past and current observers\",()=>{\n\tconst sources=readWitProcessAuditSources();\n\tfor(const [path,digest] of Object.entries(sources))\n\t\tassert.equal(digest,sha256(readFileSync(new URL(\"../\"+path,import.meta.url))),path);\n\tconst fresh={...accepted,sources};\n\tcheckWitProcessAudit(fresh,true);\n\tassert.throws(()=>checkWitProcessAudit(accepted,true));\n\tassert.throws(()=>checkWitProcessAudit(fresh));\n\tconst path=\"scripts/reinstall-recursive-wit-sdk.mjs\";\n\tconst mixed={...accepted,sources: {...sources,[path]: accepted.sources[path]}};\n\tfor(const mode of [false,true])assert.throws(()=>checkWitProcessAudit(mixed,mode));\n",
+          "previous": "\tassert.equal(raw.toString(),canonicalJson(accepted));assert.deepEqual(readWitProcessAuditSources(),witProcessAuditSources);checkWitProcessAudit(accepted);\n"
+        }
+      ],
+      "path": "tests/stock-wit-process-audit.test.mjs",
+      "previousSha256": "144bbe8b1584384305f8f1d283d3aad0d93fe2360461460620c7aa77fcf9a795"
+    },
+    {
+      "baseline": "fca887d303ea34427e0e2bedd7272ad4ffb8d361",
+      "currentSha256": "67d1649d66a97401915e03dcb667044b7b8bd40d22094d6c10634f4711747b1b",
+      "edits": [
+        {
+          "start": 1422,
+          "current": "test(\"fresh Zend reports bind the live observer and reject unknown replacements\",async()=>{\n\tconst previous=await load(\"gauge\");\n\tconst path=\"tests/helpers/installed-browser-diagnostics.mjs\";\n\tconst fresh=await zendProcessAudit(\"gauge\",async name=>previous.installs[name]);\n\tassert.equal(fresh.sources[path],sha256(await readFile(path)));\n\tassert.notEqual(fresh.sources[path],previous.sources[path]);\n\tawait zendProcessAudit(\"gauge\",fresh,true);\n\tawait assert.rejects(zendProcessAudit(\"gauge\",previous,true),/installed-browser-diagnostics/u);\n\tawait assert.rejects(zendProcessAudit(\"gauge\",fresh),/installed-browser-diagnostics/u);\n\tfresh.sources[path]=\"0\".repeat(64);\n\tawait assert.rejects(zendProcessAudit(\"gauge\",fresh,true),/installed-browser-diagnostics/u);\n});\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-zend-process-audit.test.mjs",
+      "previousSha256": "d6cf2bcd60c60743511e1d78f6a3bccf4d54252088ab1a6e3eab697cb0c84bbd"
+    },
+    {
+      "baseline": "fca887d303ea34427e0e2bedd7272ad4ffb8d361",
+      "currentSha256": "206995738105ae29ac70e085ab0326697471d59bf15c2048a116f1195b2d8025",
+      "edits": [
+        {
+          "start": 1171,
+          "current": "const bytes=gzipSync(canonicalJson(await zendProcessAudit(suite,receipt,true)),{level: 9});\n",
+          "previous": "const bytes=gzipSync(canonicalJson(await zendProcessAudit(suite,receipt)),{level: 9});\n"
+        }
+      ],
+      "path": "scripts/collect-stock-zend-process-audit.mjs",
+      "previousSha256": "98d4d8d08afcb025ad55383191c3ce6ee69a4e9720af7b3894d35f4c18ffa944"
+    },
+    {
+      "baseline": "1a3e755fc189e44cd935b2aeacd087b50d720f05",
+      "currentSha256": "a8597bcb261d4afc588516f7d816ecbc2cba1626cd8f907e2749b4ca53839796",
+      "edits": [
+        {
+          "start": 543,
+          "current": "const offline={PATH: \"/unavailable\",LC_ALL: \"C\",RAYON_NUM_THREADS: \"1\"},tools={...offline,PATH: \"/usr/bin:/bin\"};\nconst run=(cmd,args,env=offline,input)=>execFileSync(cmd,args,{env,input,encoding: \"utf8\",timeout: 120000,maxBuffer: 2<<20});\n",
+          "previous": "const offline={PATH:\"/unavailable\",LC_ALL:\"C\",RAYON_NUM_THREADS:\"1\"},tools={...offline,PATH:\"/usr/bin:/bin\"};\nconst run=(cmd,args,env=offline,input)=>execFileSync(cmd,args,{env,input,encoding:\"utf8\",timeout:120000,maxBuffer:2<<20});\n"
+        },
+        {
+          "start": 936,
+          "current": "for(const [i,r] of rows.entries())\n{\n",
+          "previous": "for(const [i,r] of rows.entries()){\n"
+        },
+        {
+          "start": 1322,
+          "current": "\tfor(const [p,id] of Object.entries(r.libraries))\n\t{assert.deepEqual(manifest.files[p],id);assert.equal(await hash(join(r.path,p)),id.sha256);}\n",
+          "previous": "\tfor(const [p,id] of Object.entries(r.libraries)){assert.deepEqual(manifest.files[p],id);assert.equal(await hash(join(r.path,p)),id.sha256);}\n"
+        },
+        {
+          "start": 1484,
+          "current": "for(const [i,r] of rows.entries())\n{\n",
+          "previous": "for(const [i,r] of rows.entries()){\n"
+        },
+        {
+          "start": 1611,
+          "current": "\tconst raw=run(\"/usr/bin/pkg-config\",[\"--cflags\",\"--libs\",\"structured-wit\"],{...tools,PKG_CONFIG_LIBDIR: join(installed,\"lib/pkgconfig\")});\n",
+          "previous": "\tconst raw=run(\"/usr/bin/pkg-config\",[\"--cflags\",\"--libs\",\"structured-wit\"],{...tools,PKG_CONFIG_LIBDIR:join(installed,\"lib/pkgconfig\")});\n"
+        },
+        {
+          "start": 2344,
+          "current": "\tfor(const name of [...sources,\"boundary.so\"])\n\t{\n",
+          "previous": "\tfor(const name of [...sources,\"boundary.so\"]){\n"
+        },
+        {
+          "start": 2745,
+          "current": "\t\tprobes[name]={sourceSha256: r.programs[key],executableSha256: await hash(dest)};\n",
+          "previous": "\t\tprobes[name]={sourceSha256:r.programs[key],executableSha256:await hash(dest)};\n"
+        },
+        {
+          "start": 2897,
+          "current": "\tfor(const [stage,dir] of [[\"installed\",installed],[\"moved\",moved],[\"reoccupied\",moved]])\n\t{\n",
+          "previous": "\tfor(const [stage,dir] of [[\"installed\",installed],[\"moved\",moved],[\"reoccupied\",moved]]){\n"
+        },
+        {
+          "start": 3123,
+          "current": "\t\tfor(const name of sources)\n\t\t{\n",
+          "previous": "\t\tfor(const name of sources){\n"
+        },
+        {
+          "start": 3489,
+          "current": "\t\t\tfor(const [p,id] of Object.entries(r.libraries))\n\t\t\t{\n",
+          "previous": "\t\t\tfor(const [p,id] of Object.entries(r.libraries)){\n"
+        },
+        {
+          "start": 3774,
+          "current": "\t\t\t\tconst digest=await hash(selected);assert.equal(digest,id.sha256);providers[name][lib]={file: basename(dir)+\"/\"+p,sha256: digest};\n",
+          "previous": "\t\t\t\tconst digest=await hash(selected);assert.equal(digest,id.sha256);providers[name][lib]={file:basename(dir)+\"/\"+p,sha256:digest};\n"
+        },
+        {
+          "start": 4031,
+          "current": "\t\tconst observation={typed: JSON.parse(invoke(\"consumer\")),values: JSON.parse(invoke(\"values\")),documentation: {verbatim: true,stdout: invoke(\"documentation\")}};\n",
+          "previous": "\t\tconst observation={typed:JSON.parse(invoke(\"consumer\")),values:JSON.parse(invoke(\"values\")),documentation:{verbatim:true,stdout:invoke(\"documentation\")}};\n"
+        },
+        {
+          "start": 4409,
+          "current": "\tfor(const expected of r.faults)\n\t{\n",
+          "previous": "\tfor(const expected of r.faults){\n"
+        },
+        {
+          "start": 4707,
+          "current": "\tout.push({path: r.path,archive: r.archive,decoy: other.archive,probes,stages,faults});\n",
+          "previous": "\tout.push({path:r.path,archive:r.archive,decoy:other.archive,probes,stages,faults});\n"
+        }
+      ],
+      "path": "scripts/reinstall-recursive-wit-sdk.mjs",
+      "previousSha256": "8661f5e5b494747def0638093839963c589e74664e61a2ec96f7a22ef51623e1"
+    },
+    {
+      "baseline": "1a3e755fc189e44cd935b2aeacd087b50d720f05",
+      "currentSha256": "ebcfaea347981f0dc665f44aea6d919f57813fd838678b5ca95a141e58b93c48",
+      "edits": [
+        {
+          "start": 2598,
+          "current": "/**\n * Run two staged public C programs using only the prepared inputs. Callers validate the result against their own contract.\n *\n * @param scratch - Temporary consumer workspace.\n * @param suite - Selected WIT application suite.\n * @param rows - Verified SDK package records.\n * @param image - Container image for the isolated client.\n */\nexport async function runStockWitClients(scratch,suite,rows,image)\n{\n",
+          "previous": "/** Run two staged public C programs using only the prepared inputs. Callers validate the result against their own contract. */\nexport async function runStockWitClients(scratch,suite,rows,image){\n"
+        }
+      ],
+      "path": "scripts/lib/repaired-wit-sdk-consumer.mjs",
+      "previousSha256": "cad7949a9cc69a480a7566c2d92aba3e922fc9b6cda2addf5d5f1270ecffb589"
+    },
+    {
+      "baseline": "1a3e755fc189e44cd935b2aeacd087b50d720f05",
+      "currentSha256": "a45314210c11d4af47c769677b6b9609f895972cf960b60c243755d66f71ac98",
+      "edits": [
+        {
+          "start": 892,
+          "current": "/**\n * Check both recursive WIT installations against the author builds.\n *\n * @param installs - Isolated consumer observations.\n * @param rows - Verified author route builds.\n */\nexport function checkRecursiveConsumers(installs,rows)\n{\n",
+          "previous": "export function checkRecursiveConsumers(installs,rows){\n"
+        },
+        {
+          "start": 1235,
+          "current": "\tfor(const [i,r] of rows.entries())\n\t{\n",
+          "previous": "\tfor(const [i,r] of rows.entries()){\n"
+        },
+        {
+          "start": 1490,
+          "current": "\t\tfor(const [n,p] of Object.entries(v.probes))\n\t\t{\n",
+          "previous": "\t\tfor(const [n,p] of Object.entries(v.probes)){\n"
+        },
+        {
+          "start": 1672,
+          "current": "\t\tcheckRecursiveWitStages(v.stages,r.libraries,Object.keys(r.programs).sort(),{typed: r.typed,values: r.values,documentation: r.documentation});\n",
+          "previous": "\t\tcheckRecursiveWitStages(v.stages,r.libraries,Object.keys(r.programs).sort(),{typed:r.typed,values:r.values,documentation:r.documentation});\n"
+        },
+        {
+          "start": 1822,
+          "current": "/**\n * Run the recursive WIT applications from the original packages.\n *\n * @param root - Directory of the authenticated upload.\n * @param rows - Package records by author route.\n */\nexport async function reinstallRecursiveConsumers(root,rows)\n{\n",
+          "previous": "export async function reinstallRecursiveConsumers(root,rows){\n"
+        },
+        {
+          "start": 2140,
+          "current": "\ttry\n\t{\n\t\tconst opts={cwd: scratch,timeout: 480000,encoding: \"utf8\",maxBuffer: 4<<20};\n",
+          "previous": "\ttry{\n\t\tconst opts={cwd:scratch,timeout:480000,encoding:\"utf8\",maxBuffer:4<<20};\n"
+        },
+        {
+          "start": 2761,
+          "current": "\t\tfor(const [i,r] of rows.entries())\n\t\t{\n",
+          "previous": "\t\tfor(const [i,r] of rows.entries()){\n"
+        },
+        {
+          "start": 2974,
+          "current": "\t\t\tfor(const [n,text] of Object.entries(sources))\n\t\t\t{\n\t\t\t\tassert.equal(sha256(text),r.programs[n]);const file=i+\"-\"+n+\".c\";files.push(file);await writeFile(join(scratch,file),text,{flag: \"wx\"});\n",
+          "previous": "\t\t\tfor(const [n,text] of Object.entries(sources)){\n\t\t\t\tassert.equal(sha256(text),r.programs[n]);const file=i+\"-\"+n+\".c\";files.push(file);await writeFile(join(scratch,file),text,{flag:\"wx\"});\n"
+        },
+        {
+          "start": 3338,
+          "current": "\t\t\tmanifest.push({path: r.path,archive: r.archive.sha256,runtime: r.runtime,libraries: r.libraries,programs: r.programs,expected: {typed: r.typed,values: r.values,documentation: r.documentation},faults: r.faults});\n",
+          "previous": "\t\t\tmanifest.push({path:r.path,archive:r.archive.sha256,runtime:r.runtime,libraries:r.libraries,programs:r.programs,expected:{typed:r.typed,values:r.values,documentation:r.documentation},faults:r.faults});\n"
+        },
+        {
+          "start": 3557,
+          "current": "\t\tawait writeFile(join(scratch,\"witness.json\"),JSON.stringify(manifest),{flag: \"wx\"});\n",
+          "previous": "\t\tawait writeFile(join(scratch,\"witness.json\"),JSON.stringify(manifest),{flag:\"wx\"});\n"
+        },
+        {
+          "start": 3712,
+          "current": "\t\tconst fd=await open(join(scratch,\"payload.tar\"));try\n\t\t{\n",
+          "previous": "\t\tconst fd=await open(join(scratch,\"payload.tar\"));try{\n"
+        },
+        {
+          "start": 4349,
+          "current": "\t\t}finally\n\t\t{await fd.close();}\n\t}finally\n\t{await rm(scratch,{recursive: true});}\n",
+          "previous": "\t\t}finally{await fd.close();}\n\t}finally{await rm(scratch,{recursive:true});}\n"
+        }
+      ],
+      "path": "scripts/lib/repaired-recursive-wit-consumer.mjs",
+      "previousSha256": "45d7f86d148f76f1af3cdf70eb5101ab1052dd95072a5ec8613bd127d5119bd0"
+    },
+    {
+      "baseline": "1a3e755fc189e44cd935b2aeacd087b50d720f05",
+      "currentSha256": "e6c66b079428992b0d5349bfccae60162e894566f891ae9e17d3560a22015f22",
+      "edits": [
+        {
+          "start": 1638,
+          "current": "const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};\n",
+          "previous": "const hosted={run:lane.run,job:lane.job,attempt:1,upload:a.id,bytes:a.size_in_bytes,digest:a.digest,log:sha256(log)};\n"
+        },
+        {
+          "start": 1859,
+          "current": "try\n{\n\tfor(const p of [\"docs/publish/wit-wasi.md\",\"docs/consume/wit-wasi.md\",\"tests/fixtures/onboarding/structured-callables/Structured.lean\",\"tests/fixtures/structured-callable-consumers/wit-aliases.lean\",\"tests/fixtures/structured-callable-consumers/wit-recursive-typed.c\"])\n\t{\n\t\tawait mkdir(dirname(join(work,p)),{recursive: true});await writeFile(join(work,p),read(lane.artifactProduct,p),{flag: \"wx\"});\n",
+          "previous": "try{\n\tfor(const p of [\"docs/publish/wit-wasi.md\",\"docs/consume/wit-wasi.md\",\"tests/fixtures/onboarding/structured-callables/Structured.lean\",\"tests/fixtures/structured-callable-consumers/wit-aliases.lean\",\"tests/fixtures/structured-callable-consumers/wit-recursive-typed.c\"]){\n\t\tawait mkdir(dirname(join(work,p)),{recursive:true});await writeFile(join(work,p),read(lane.artifactProduct,p),{flag:\"wx\"});\n"
+        },
+        {
+          "start": 2443,
+          "current": "\t\tif(control)assert.deepEqual({scope: \"successor-stock-recursive-wit\",hosted,...checked},old);\n",
+          "previous": "\t\tif(control)assert.deepEqual({scope:\"successor-stock-recursive-wit\",hosted,...checked},old);\n"
+        },
+        {
+          "start": 2609,
+          "current": "\t\tconst receipt={scope: control?\"historical-recursive-wit-installer-control\":\"repaired-installed-recursive-wit\",hosted,...checked,installs,image: recursiveConsumerImage};\n",
+          "previous": "\t\tconst receipt={scope:control?\"historical-recursive-wit-installer-control\":\"repaired-installed-recursive-wit\",hosted,...checked,installs,image:recursiveConsumerImage};\n"
+        },
+        {
+          "start": 2870,
+          "current": "}finally\n{process.chdir(prev);await rm(work,{recursive: true});}\nawait writeFile(dest,canonicalJson(result),{flag: \"wx\"});console.log(\"Verified both recursive WIT archives:\",control?\"historical installer control\":result.positions.length+\" repaired positions\");\n",
+          "previous": "}finally{process.chdir(prev);await rm(work,{recursive:true});}\nawait writeFile(dest,canonicalJson(result),{flag:\"wx\"});console.log(\"Verified both recursive WIT archives:\",control?\"historical installer control\":result.positions.length+\" repaired positions\");\n"
+        }
+      ],
+      "path": "scripts/check-repaired-recursive-wit-upload.mjs",
+      "previousSha256": "2bc1e893bc99bb029e8caf421e5b2f2bbbf8f6e811a13a4bc692f94f2cf47f82"
+    },
+    {
       "baseline": "4bbbcabcc49875a7f236c8ffed376e3395c34e72",
       "currentSha256": "86008cb5068f8473c77809f503b26c1d08abb36f2c0fb52fd50ad28e4a208635",
       "edits": [

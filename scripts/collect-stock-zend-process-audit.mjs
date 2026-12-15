@@ -22,6 +22,6 @@ const receipt=await zendProcessAudit(suite,async name=>{
 	const reader=suite==="ticket"?readStockTicketTrace:readStockGaugeTrace;
 	return {execution,capture,trace: await reader(file+".parts",execution.stock)};
 });
-const bytes=gzipSync(canonicalJson(await zendProcessAudit(suite,receipt)),{level: 9});
+const bytes=gzipSync(canonicalJson(await zendProcessAudit(suite,receipt,true)),{level: 9});
 await writeFile(out,bytes,{flag: "wx"});
 console.log(suite,receipt.positions.length,"existing positions",sha256(bytes));

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {beforeInstalledReleaseSource} from "../../tests/helpers/installed-release-source-history.mjs";
 import {compareWitReinstall} from "./repaired-wit-deliveries.mjs";
 
 export const witProcessAuditSources={
@@ -22,11 +23,13 @@ export const witProcessAuditBaselines={
 const suites=["wit-callables","wit-collections","wit-compounds","wit-structured-callables","wit-recursive"];
 export const witProcessAuditKeys=suites.flatMap(suite=>["control","repair"].map(mode=>suite+"-"+mode));
 const evidence=name=>new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url);
-/** Bind the copied guard, actual inner application workers and outer transfer/qualification sources. */
+/** Authenticate the original observers, but record the actual bytes used for new runs. */
 export function readWitProcessAuditSources()
 {
 	return Object.fromEntries(Object.entries(witProcessAuditSources).map(([path,wanted])=>{
-		const actual=sha256(readFileSync(new URL("../../"+path,import.meta.url)));assert.equal(actual,wanted,path);return [path,actual];
+		const bytes=readFileSync(new URL("../../"+path,import.meta.url));
+		assert.equal(sha256(beforeInstalledReleaseSource(path,bytes,wanted)),wanted,path);
+		return [path,sha256(bytes)];
 	}));
 }
 /** Read the exact accepted baseline without silently replacing its bytes or dropping fields. */
@@ -40,11 +43,15 @@ export function readWitProcessAuditBaselines()
  * Require all ten complete new original/repaired records; this audit adds no installed matrix cases.
  *
  * @param audit - Full terminal-guarded records and their independently checked source and baseline identities.
+ * @param fresh - Require the exact current workers when collecting a new report.
  */
-export function checkWitProcessAudit(audit)
+export function checkWitProcessAudit(audit,fresh=false)
 {
 	assert.deepEqual(Object.keys(audit).sort(),["baselines","records","schemaVersion","scope","sources"]);
-	assert.deepEqual([audit.schemaVersion,audit.scope,audit.sources,audit.baselines],[1,"strict-stock-wit-terminal-process-replays",witProcessAuditSources,witProcessAuditBaselines]);
+	const live=readWitProcessAuditSources();
+	// Never mix file hashes from different worker revisions in one receipt.
+	assert.deepEqual(audit.sources,fresh?live:witProcessAuditSources);
+	assert.deepEqual([audit.schemaVersion,audit.scope,audit.baselines],[1,"strict-stock-wit-terminal-process-replays",witProcessAuditBaselines]);
 	assert.deepEqual(Object.keys(audit.records).sort(),[...witProcessAuditKeys].sort());
 	const before=readWitProcessAuditBaselines();
 	for(const suite of suites)for(const mode of ["control","repair"])

@@ -49,8 +49,8 @@ The verifier never executes branch selectors during discovery.
 
 ### Which calls enforce the application policy?
 
-The expanded inventory covers 382 entrypoints, 2,743 files, 599 subprocess
-launches and 566 dynamic references. It lists 68 application guard calls in
+At `fca887d` the inventory covers 382 entrypoints, 2,745 files, 599 subprocess
+launches and 568 dynamic references. It lists 68 application guard calls in
 54 files separately: a shared launcher can serve many callers. The 61
 `runCleanStockApplication` calls and six `runCheckedStockChild` calls require
 empty stderr. Journal alone uses `runCheckedStockProcess` and applies
@@ -405,6 +405,21 @@ node scripts/replay-successor-collection-fields.mjs --repair python 49003981595 
 cmp "$scratch/python-collections-control.json" docs/evidence/package-repair-f3376a0/python-collections-control.json
 cmp "$scratch/python-collections-repair.json" docs/evidence/package-repair-f3376a0/python-collections.json
 ```
+
+## Replaying a report versus collecting a new one
+
+The retained WIT and Zend reports identify the observers that ran at the
+time. Replay authenticates those exact sources through the
+[source history](../installed-release-source-history-20261215.json).
+The WIT workers at `1a3e755` predate four formatting and documentation edits.
+The Zend reports predate the updated browser diagnostics for the missing
+Wasm test. The reports retain their original hashes and observations.
+
+Fresh collection records the current workers. The collector selects that
+mode explicitly; a report cannot choose its own source version. Run
+`node --test tests/stock-wit-process-audit.test.mjs tests/stock-zend-process-audit.test.mjs`
+to check both directions, including rejection of mixed WIT revisions and
+substituted browser observers. These replays do not add installed cases.
 
 ## Completed WIT replay tranche
 

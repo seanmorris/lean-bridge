@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {beforeInstalledReleaseSource} from "../../tests/helpers/installed-release-source-history.mjs";
 import {installedStockGaugeFieldCases} from "./stock-zend-gauge-keys.mjs";
 import {installedStockZendTicketCases} from "./stock-zend-ticket-keys.mjs";
 import {installedStockZendEnvelopeCases} from "./stock-zend-envelope-keys.mjs";
@@ -56,8 +57,9 @@ function updateDeployment(entry,files)
  *
  * @param suite - Gauge, Ticket or Envelope.
  * @param source - Fresh installation reader at collection or the stored receipt for offline replay.
+ * @param fresh - Check the live observer when validating a newly collected receipt.
  */
-export async function zendProcessAudit(suite,source)
+export async function zendProcessAudit(suite,source,fresh=false)
 {
 	assert.ok(Object.hasOwn(suites,suite));
 	const [authenticate,verify]=suites[suite];
@@ -70,7 +72,15 @@ export async function zendProcessAudit(suite,source)
 		, "scripts/lib/stock-zend-"+suite+"-clients.mjs"
 		, "scripts/run-stock-zend-"+suite+".mjs"
 		, "scripts/lib/stock-zend-install-metadata.mjs"
-	])sources[file]=sha256(await read(file));
+	]) {
+		const bytes=await read(file);
+		const original="5cc32edbbfdd3252791d4fa99aa074ec021706bf461585b0633cd44d5840d416";
+		const replay=!full&&!fresh&&file==="tests/helpers/installed-browser-diagnostics.mjs";
+		sources[file]=sha256(replay?beforeInstalledReleaseSource(file,bytes,original):bytes);
+		if(replay)assert.equal(sources[file],original,file);
+	}
+	// Reject an unrecognized observer before comparing multi-megabyte installation trees.
+	if(!full)assert.deepEqual(sources,source.sources);
 	let loaders;
 	for(const mode of ["control","repair"])
 	{

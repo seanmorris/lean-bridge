@@ -27,6 +27,18 @@ for(const [suite,[,count]] of Object.entries(pins))
 		assert.equal(Object.keys(receipt.installs).length,4);
 	});
 
+test("fresh Zend reports bind the live observer and reject unknown replacements",async()=>{
+	const previous=await load("gauge");
+	const path="tests/helpers/installed-browser-diagnostics.mjs";
+	const fresh=await zendProcessAudit("gauge",async name=>previous.installs[name]);
+	assert.equal(fresh.sources[path],sha256(await readFile(path)));
+	assert.notEqual(fresh.sources[path],previous.sources[path]);
+	await zendProcessAudit("gauge",fresh,true);
+	await assert.rejects(zendProcessAudit("gauge",previous,true),/installed-browser-diagnostics/u);
+	await assert.rejects(zendProcessAudit("gauge",fresh),/installed-browser-diagnostics/u);
+	fresh.sources[path]="0".repeat(64);
+	await assert.rejects(zendProcessAudit("gauge",fresh,true),/installed-browser-diagnostics/u);
+});
 test("a late diagnostic invalidates an otherwise successful Ticket replay",async()=>{
 	const receipt=await load("ticket");
 	const {trace}=receipt.installs["reviewed-repair"];
