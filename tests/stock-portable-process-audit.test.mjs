@@ -28,6 +28,23 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
+test("all 44 installed HostNull applications reconstruct 30 existing positions",async()=>{
+	const raw=await read("portable-scripting-null-process-audit");
+	assert.equal(sha256(raw),"390d10f220b1d82ba04009f94df94c7e95cb4a265c08b779fddd80d32db3a047");
+	const receipt=JSON.parse(raw);
+	assert.equal((await portableProcessAudit("scripting-null",receipt)).positions.length,30);
+	const {reports}=receipt;
+	const installs=Object.values(reports).flatMap(report=>report.ids);
+	assert.equal(installs.length,4);
+	for(const ids of installs)
+	{
+		assert.equal(ids.python.length,2);
+		assert.equal(ids.perl.length,8);
+	}
+	reports["scripting-host-null"].ids[1].perl[7]="a".repeat(64);
+	await assert.rejects(portableProcessAudit("scripting-null",receipt));
+});
+
 test("fresh HostNull install directories cannot mask changed interpreters, XS traces or results",async()=>{
 	const raw=await read("scripting-null-ordinary-control");
 	for(const change of [

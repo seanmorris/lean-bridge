@@ -25,7 +25,7 @@ The first pass found 100 entrypoints and 236 subprocess launch expressions acros
 | Perl worker pair | Strict public/probe interpreter calls added | Completed: both products/authors, all four ABIs, both XS delivery modes, both load orders and placements; full tranche below |
 | JS and emitted TypeScript | Strict application calls added; npm and TypeScript compiler commands keep their tool policy | Requalify every affected named-install family and both placements |
 | WIT SDKs | Strict public programs and runtime rejection probe added; actual guard included in isolated payloads | Completed: ten original/repaired records covering both authors, recursive/fault workloads and three deployment states |
-| Portable nested records, specializations, Ticket and HostNull | Outer worker guard added; Ticket retains its stdin request | Requalify the affected interpreters, Cargo clients and Perl modes |
+| Portable nested records, specializations, Ticket and HostNull | Outer worker guard added; Ticket retains its stdin request | Completed: original and repaired named installs including all eight Perl variants per route; details below |
 | Shared offline container transport | Require clean terminal stderr; packet worker checks its two installer progress events in memory | Real Docker clean and late-diagnostic controls passed. Check the affected applications separately from these controls. |
 | Isolated .NET runtime | Strict terminal container observation added | Every affected public/boundary runtime deployment, both products/authors and placements |
 | Isolated JVM runtime | Strict terminal container observation added | Every affected Java/Kotlin runtime deployment, both products/authors and placements |
@@ -109,6 +109,12 @@ To reproduce, use the HostNull and packet environments from the package audit. R
 
 The historical [Java and Kotlin HostNull receipt](../successor-c601940/jvm-host-null-hosted.json) also reproduced byte-for-byte with the guarded local JVM launcher. The original caller and bounds probe ran on both routes before and after relocation. Use Maven 3.8.7 with the locked dependency seed and run `node scripts/replay-candidate-managed-host-null.mjs --successor jvm "$successor" --execute "$scratch/successor-hostnull-jvm.json" 48956531018 150575738463` against the clean `c601940` checkout. The resulting SHA-256 is `8f1d58810700d0b8a6314e2c8d5a09ad7323825871e0c4edb584e15ced551765`.
 
+## Managed iterator shutdown
+
+The guarded Dials applications use the original 90-second deadline and output budget. Java and Kotlin run both iteration and shutdown in a fresh working directory. The repaired client runs each again after relocation, with only the Java base module available. The [earlier Maven receipt](../candidate-226b7fe8/jvm-immediate.json) reproduced byte for byte. The repaired report matched the full `result` in the [Maven iterator receipt](maven-iterator-installs.json), SHA-256 `882321f280948341b63d9bae6de659f7e14ed083040eeb8cd4b46069f3549998` for that result. These are four existing positions.
+
+Use the Java, Kotlin and offline Maven setup in the [JVM replay workflow](../../../.github/workflows/candidate-jvm-immediate-replay.yml). Run `node "$verifier/scripts/replay-candidate-jvm-immediate.mjs" "$PWD" "$output"` from the earlier checkout and repeat with a new output and `--repair` from the repaired checkout. The repaired run uses `LEAN_BRIDGE_DIALS_JRE` for the runtime-only Java installation.
+
 ## Managed proof erasure
 
 The [guarded proof audit](managed-proof-process-audit.json) rechecks 12 existing positions across C#, Java and Kotlin. The four replays include the public application and the compiler's rejection of the extra proof argument for each author. Both JVM reports matched byte-for-byte. For .NET, each new downstream deployment digest is recorded separately. The verifier reconstructs the full report using that digest and requires every other field, including the selected assembly, native runtime, caller, diagnostics and relocated output, to match the pinned application. The proof reports retain combined deployment hashes rather than the file indexes used by the separate HostNull path experiment.
@@ -169,6 +175,24 @@ Use the [portable replay commands](README.md) with the pinned consumer tools. In
 The same check covers [checked-record callbacks](portable-callback-checked-record-process-audit.json) (24 positions), [Subtype callbacks](portable-callback-subtype-process-audit.json) (12), [recursive values](portable-recursive-process-audit.json) (24) and [alias callbacks](portable-alias-callbacks-process-audit.json) (12). Name the fresh repaired reports `portable-$suite.json`, using `callback-checked-record`, `callback-subtype`, `recursive` or `alias-callbacks` as the suite.
 
 The [Ticket audit](portable-ticket-process-audit.json) rechecks 72 positions. It records a third Rust executable for the ownership observer. Use the two named-install commands from the Ticket section, keeping `old-portable-installs.json` and `portable-installs.json`. The [specialization audit](portable-specializations-process-audit.json) rechecks 18 positions, including Cargo's rejection of all four uninstantiated names and recovery with the valid program. Keep both `control-$route.json` files and `repaired-portable.json`. Use the same collector with suite `ticket` or `specializations`.
+
+## Nullable values in Python, Ruby and Perl
+
+The [HostNull process audit](portable-scripting-null-process-audit.json) rechecks 30 positions. Each product and author route used two Python versions, one Ruby and four Perl configurations in both prebuilt-only and XS-only modes. All 44 installations ran the 36 assertions before and after relocation.
+
+The audit retains the actual Python baseline and installed environment digests and each Perl installation-directory digest. The Python worker verifies each file against its expected inventory, including additions from the selected wheel. The Perl worker compares the installed prefix before and after the move. The offline verifier reconstructs the complete new reports, including every package resolution, interpreter, ABI, XS receipt, runtime trace and application result. The earlier receipts contain directory digests, not full file lists, so they do not establish identical temporary directory contents across independent runs.
+
+Use the [scripting HostNull environment](README.md#nullable-values-in-python-ruby-and-perl) with the four Perl toolchains under `LEAN_BRIDGE_CPAN_TOOLCHAINS`. From the verifier, run the commands below. Both historical controls use the repaired checkout for the client after checking its source hashes against the earlier producer.
+
+```sh
+for route in ordinary reviewed; do
+  node scripts/rehearse-scripting-null-installs.mjs "$repaired" "$route" \
+    "$scratch/scripting-null-$route-control.json"
+done
+node scripts/replay-candidate-scripting-host-null.mjs --repair 49012648639 150755356199 \
+  "$repaired" "$scratch/scripting-host-null.json"
+node scripts/collect-stock-portable-process-audit.mjs scripting-null "$scratch" "$scratch/audit.json"
+```
 
 ## Python collections: exact guarded replays
 
