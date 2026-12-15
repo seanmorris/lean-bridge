@@ -85,6 +85,7 @@ jobs:
       github.event.ref == format('ci/vo1224-stock-npm-signatures/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-stock-npm-records/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-stock-npm-exchanges/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-threaded/{0}', github.sha) ||
       github.event.ref == format('ci/vo1224-stock-npm-fields/{0}', github.sha))
     name: Guard installed signature clients / ${{ matrix.suite }}
     runs-on: ubuntu-24.04
@@ -97,6 +98,7 @@ jobs:
           ${{ fromJSON(
             startsWith(github.event.ref, 'ci/vo1224-stock-npm-records/') && '["direct-proof","nested-records"]' ||
             startsWith(github.event.ref, 'ci/vo1224-stock-npm-exchanges/') && '["ticket","cursor","Gauge","Pulls","tariff","application-callbacks","workshop-io"]' ||
+            startsWith(github.event.ref, 'ci/vo1224-stock-npm-threaded/') && '["cursor","workshop-io"]' ||
             startsWith(github.event.ref, 'ci/vo1224-stock-npm-fields/') && '["callback-checked-record","recursive","callback-subtype","compounds","variants","aliases","lists"]' ||
             '["host-null","optional-parameter","direct-dependent","fin-callbacks","specializations","structural-subtype"]') }}
     env:
@@ -104,7 +106,7 @@ jobs:
       LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
       SUITE: ${{ matrix.suite }}
       SIGNATURES: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-signatures/') }}
-      EXCHANGES: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-exchanges/') }}
+      EXCHANGES: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-exchanges/') || startsWith(github.event.ref, 'ci/vo1224-stock-npm-threaded/') }}
       RECORDS: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-records/') }}
       FIELDS: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-fields/') }}
     steps:
