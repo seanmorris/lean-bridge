@@ -31,7 +31,7 @@ jobs:
           sparse-checkout: |
             /scripts/
             /src/
-            /schemas/
+            /schema/
             /config/
             /package.json
             /package-lock.json
