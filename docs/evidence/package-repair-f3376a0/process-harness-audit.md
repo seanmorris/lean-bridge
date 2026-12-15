@@ -279,6 +279,30 @@ The [original run](https://github.com/seanmorris/lean-bridge/actions/runs/494656
 
 The [seven-job audit](npm-exchange-process-audit.json) preserves each job, log and upload identity. Run `node scripts/check-stock-npm-exchange-audit.mjs "$suite" "$scratch/exchanges-$suite.json"` for each suite key in the audit. Then run `node scripts/collect-stock-npm-exchange-audit.mjs "$scratch" "$scratch/audit.json"`. The checker compares each entire file with its original pinned report, including the separate Node and browser controls for Gauge and Pulls. Neither failed attempt supplies evidence.
 
+### Workshop objects and task settlement
+
+To run all five clients again, use the clean `f3376a0` checkout with its
+locked npm dependencies and Playwright engines. Run these commands from
+the verifier checkout. The replay requires read access to the original
+GitHub Actions artifacts.
+
+```sh
+node scripts/replay-stock-workshop-clients.mjs "$PRODUCT" objects
+node scripts/replay-stock-workshop-clients.mjs "$PRODUCT" settlements
+```
+
+Each command downloads the authenticated package archive and installs the
+component by name for both builds of each authoring route. It reruns Node
+and emitted TypeScript, then the plain page, worker and React clients in
+Chromium, Firefox and WebKit before and after relocation. The settlement
+run exercises cancellation, late replies, recovery and React unmount.
+
+The commands compare the complete fresh rows to the pinned
+[object](npm-workshop-objects-hosted.json) and
+[settlement](workshop-settlements-hosted.json) records. No recorded browser
+result substitutes for a live run. These checks requalify existing cases;
+they neither regenerate the receipts nor count new positions.
+
 ## Managed installations
 
 The guarded NuGet host-object field replay reproduced the [complete repaired receipt](nuget-host-field-installs.json) byte-for-byte. For each author it checked both build archives, installed the first archive in a clean project, required the wrong-type caller to fail with CS1503 and ran the public caller before and after relocation. Run `node scripts/replay-candidate-clr-host-fields.mjs "$scratch/nuget-host-field-installs.json" --repair` with the pinned .NET tools and compare the complete output to the linked file.

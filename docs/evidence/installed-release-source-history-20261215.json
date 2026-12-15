@@ -298,6 +298,19 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "3963e2acb52186a29f8ce46755bd02cd6bf36db9",
+      "currentSha256": "dbc25ffd8bc0696c85657fdc4f88ded79b489e58ceec11d9d6484ee087e7baa5",
+      "edits": [
+        {
+          "start": 27595,
+          "current": "### Workshop objects and task settlement\n\nTo run all five clients again, use the clean `f3376a0` checkout with its\nlocked npm dependencies and Playwright engines. Run these commands from\nthe verifier checkout. The replay requires read access to the original\nGitHub Actions artifacts.\n\n```sh\nnode scripts/replay-stock-workshop-clients.mjs \"$PRODUCT\" objects\nnode scripts/replay-stock-workshop-clients.mjs \"$PRODUCT\" settlements\n```\n\nEach command downloads the authenticated package archive and installs the\ncomponent by name for both builds of each authoring route. It reruns Node\nand emitted TypeScript, then the plain page, worker and React clients in\nChromium, Firefox and WebKit before and after relocation. The settlement\nrun exercises cancellation, late replies, recovery and React unmount.\n\nThe commands compare the complete fresh rows to the pinned\n[object](npm-workshop-objects-hosted.json) and\n[settlement](workshop-settlements-hosted.json) records. No recorded browser\nresult substitutes for a live run. These checks requalify existing cases;\nthey neither regenerate the receipts nor count new positions.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "db507c4c6e805a3c307523eab06af13f8d1c13b595bf05f7e7bbd689fbf2acce"
+    },
+    {
       "baseline": "5718eb30dcfdcab39a7a670b2cfb7c3128450587",
       "currentSha256": "5838aecf1871b45d7e601d8a9d11850c24d6e499b69da911f7f80e34c022d4ab",
       "edits": [
