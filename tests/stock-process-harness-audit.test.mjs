@@ -13,6 +13,29 @@ import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-conta
 import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoots} from "../scripts/lib/stock-harness-inventory.mjs";
 import {reconcileProcessGroups} from "../scripts/lib/stock-process-reconciliation.mjs";
+import {assertRelocatedPackageSet,checkedPackageSetVerification,createPackageSetHandoff} from "./helpers/package-set.mjs";
+
+test("a relocated receipt cannot hide a diagnostic after the real verifier prints success",async t=>{
+	const {root,receipt}=await createPackageSetHandoff(t);
+	assert.deepEqual(await assertRelocatedPackageSet(t,root),receipt);
+	const dir=await mkdtemp(join(tmpdir(),"late-verifier-"));
+	t.after(()=>rm(dir,{recursive: true,force: true}));
+	const wrapper=join(dir,"verify.mjs"),cli=new URL("../scripts/lean-bridge.mjs",import.meta.url);
+	await writeFile(wrapper,'import '+JSON.stringify(cli.href)+';process.on("exit",()=>console.error("late verifier failure"));');
+	await assert.rejects(assertRelocatedPackageSet(t,root,wrapper),/Unexpected verifier diagnostic: late verifier failure/u);
+});
+
+test("a verification response must confirm local verification without claiming signed provenance",()=>{
+	const result={verificationType: "local-package-set",verified: true,authenticated: false};
+	const ok={command: "verify",status: "ok",exitCode: 0,diagnostics: [],result};
+	const read=response=>checkedPackageSetVerification({stdout: JSON.stringify(response),stderr: ""});
+	assert.deepEqual(read(ok),ok);
+	for(const bad of [{command: "build"},{status: "error"},{exitCode: 1},{diagnostics: ["ignored"]}])
+		assert.throws(()=>read({...ok,...bad}),assert.AssertionError);
+	for(const bad of [{verified: false},{authenticated: true},{verificationType: "signed-archive"}])
+		assert.throws(()=>read({...ok,result: {...result,...bad}}),assert.AssertionError);
+});
+
 test("process receipts index installed cases once without claiming the remainder",()=>{
 	const installed=["node/a","node/b","php/c"];
 	const groups=new Map([["first",["node/a"]],["second",["node/a","php/c"]]]);

@@ -163,6 +163,13 @@ replace a fresh installation of either package.
 
 ### Build tools and installed clients
 
+The relocated package-set and installed PHP-Wasm CLI tests check the verifier's
+final stderr before parsing its JSON. Both require a successful `verify` response,
+no diagnostics, and a verified local receipt without signed provenance. The
+regression test wraps the real CLI and writes a late error after the same valid
+receipt is printed. This rule applies to receipt verification, not to compiler
+or package manager progress.
+
 The discovery report lists calls to `runNativeTool` in `toolCalls`, separate
 from the underlying child processes and the checked application calls. Review
 the command and arguments: installers, compilers and tool probes may report

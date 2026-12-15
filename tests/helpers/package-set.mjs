@@ -15,6 +15,25 @@ import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 
 /**
+ * Require a clean exit and a successful local package-set verification, not
+ * merely a plausible result object printed before the verifier shut down.
+ *
+ * @param execution - Final streams from a successful CLI process.
+ */
+export const checkedPackageSetVerification = execution => {
+	assert.equal(execution.stderr, "", "Unexpected verifier diagnostic: " + execution.stderr);
+	const response = JSON.parse(execution.stdout);
+	assert.equal(response.command, "verify");
+	assert.equal(response.status, "ok");
+	assert.equal(response.exitCode, 0);
+	assert.deepEqual(response.diagnostics, []);
+	assert.equal(response.result.verificationType, "local-package-set");
+	assert.equal(response.result.verified, true);
+	assert.equal(response.result.authenticated, false);
+	return response;
+};
+
+/**
  * Create metadata and inert bytes for every ecosystem, without claiming execution.
  *
  * @param t - Test cleanup owner.
@@ -146,7 +165,7 @@ export const assertRelocatedPackageSet = async (t, source, executable = resolve(
 	assert.equal(await readFile(receiptPath, "utf8"), canonicalJson(expected));
 	const verified = await verifyPackageSetReceipt({ receiptPath });
 	const result = await processBuildRunner.capture({ command: process.execPath, args: [executable, "verify", "--receipt", receiptPath, "--json"], cwd: directory, env: { PATH: "/unavailable", LEAN_BRIDGE_PROJECT: "/unavailable", LEAN_BRIDGE_RUNTIME_ROOT: "/unavailable" } });
-	assert.deepEqual(JSON.parse(result.stdout).result, { ...verified, verificationType: "local-package-set", authenticated: false });
+	assert.deepEqual(checkedPackageSetVerification(result).result, { ...verified, verificationType: "local-package-set", authenticated: false });
 	t.diagnostic(`relocated Node-only receipt: ${verified.packages.length} packages, ${verified.archives} archives, ${verified.profiles.length} ABI profiles`);
 	return expected;
 };
