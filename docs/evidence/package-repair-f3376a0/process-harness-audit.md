@@ -21,7 +21,7 @@ The first pass found 100 entrypoints and 236 subprocess launch expressions acros
 | Boundary | Hardening | Required verification |
 | --- | --- | --- |
 | Python collections | Strict interpreter calls and outer worker guard | Completed: 12 named installations across both products and authors; details below |
-| Shop/Telemetry | Strict interpreter calls and outer worker guard | Both products/authors; Python 3.11 and 3.12, Ruby 3.3, and affected native workers; both placements |
+| Shop/Telemetry | Strict interpreter calls and outer worker guard | Completed: 24 Python/Ruby installs and 16 independent C/C++ deployments; details below |
 | Perl worker pair | Strict public/probe interpreter calls added | Completed: both products/authors, all four ABIs, both XS delivery modes, both load orders and placements; full tranche below |
 | JS and emitted TypeScript | Strict application calls added; npm and TypeScript compiler commands keep their tool policy | Requalify every affected named-install family and both placements |
 | WIT SDKs | Strict public programs and runtime rejection probe added; actual guard included in isolated payloads | Completed: ten original/repaired records covering both authors, recursive/fault workloads and three deployment states |
@@ -45,6 +45,14 @@ The installed loader reports a streaming failure, retries via ArrayBuffer, repor
 Run `node scripts/replay-stock-npm-signature-clients.mjs <fixture-checkout> <control|repair> <suite> <new-output.json>` with the locked Playwright engines. Both products use the downstream tools from the clean `f3376a0` checkout. The command authenticates the product-specific upload and both author handoffs, then runs Node, emitted TypeScript, a page, a worker and React. It compares the fresh observations against the authenticated browser phases and named installations, recording host versions separately. Use `--inspect` in place of the output path for an input-only check; this does not qualify an installation.
 
 The `ci/vo1224-stock-npm-signatures/<verifier-sha>` tag runs these replays with two concurrent suites at most. The five suites are HostNull, optional parameters, direct dependent arguments, Fin callbacks and specializations. A failed original run does not suppress the repaired run or the other suites. A separate job runs `reinstall-repaired-structural-npm.mjs` for both structural Subtype authors. Each completed receipt must still be independently checked before accepting the audit.
+
+## Shop and Telemetry
+
+The [guarded oracle receipt](oracle-process-audit.json) covers both applications, both authors and both releases. Python 3.11.18, Python 3.12.16 and Ruby 3.3.12 reproduced all original results before and after relocation. The C and C++ programs used both pkg-config and CMake. Each program ran with the SDK installed, moved, and moved with the old prefix occupied again. The checks compare the actual selected libraries, loader paths, errors and results.
+
+Random downstream build directories gave different hashes for the CMake C executable and both C++ executables. We repeated the builds at the same path in independent, offline container filesystems. Both link interfaces produced byte-identical executables across the original and repaired releases for every pair. The receipt retains the random and fixed hashes separately. Its verifier reconstructs the complete new records from the pinned originals, checks all three record digests per pair and adds no inventory credit.
+
+For each library (`shop`, `telemetry`) and route (`ordinary-source`, `reviewed-ir`), use the pinned interpreter and native consumer environments. Run `node scripts/check-successor-native-oracle-upload.mjs <library> <route> <dir>/oracle-<library>-<route>-control.json --rehearse-scripting`, then repeat with `-repair.json` and `--repair`. Run `node scripts/replay-stock-oracle-native-clients.mjs <library> <route> <dir>/fixed-<library>-<route>.json`. Collect all twelve records with `node scripts/collect-stock-oracle-process-audit.mjs <dir> <new-output.json>`.
 
 ## Python collections: exact guarded replays
 
