@@ -385,6 +385,20 @@ All 64 relocated calls reproduced the [independent iterator receipt](php-wasm-it
 
 Repeat the [iterator replay](README.md#php-wasm-iterator-lifecycle) with the original `php-wasm@0.1.0` tarball and Chrome for Testing 151.0.7922.34. The complete receipt SHA-256 is `023523eaa4be7508ff501b7a87dd0f8cdb9d401d43ce02b321ead285910fdbf8`.
 
+## Nested Maven records and JVM workers
+
+The [nested controls](nested-maven-stock-controls.json), [repaired nested installs](nested-maven-stock-installs.json) and [word-field probes](maven-subtype-fields.json) reproduced byte for byte under the guarded launcher. The nested suite accounts for 16 positions after excluding the four Fin fields already counted by the refinement suite. The separate `Packet.word` probes cover four more. Repeat the [nested Maven installations](README.md#nested-checked-records-in-java-and-kotlin) and the `--word-field` pass in the package audit.
+
+The [JVM worker replay](managed-jvm-workers-process-audit.json) rechecks 40 existing Java and Kotlin positions. The [control](jvm-worker-install-controls.json) and [repair](jvm-worker-installs.json) match their original reports except for the verifier revisions. Both builds of each author route passed before and after relocation. The collector checks that each verifier revision contains the guarded launcher and the same worker delivery script.
+
+Use JDK 22.0.2, Kotlin 2.2 and Maven 3.8.7 with the [worker dependencies](README.md#java-and-kotlin-host-workers) in `LEAN_BRIDGE_JVM_IO_M2_SEED`. From the verifier checkout:
+
+```sh
+node scripts/run-candidate-jvm-worker-delivery.mjs --controls "$repaired" "$scratch/jvm-worker-install-controls.json"
+node scripts/run-candidate-jvm-worker-delivery.mjs --repair "$repaired" "$scratch/jvm-worker-installs.json" docs/evidence/package-repair-f3376a0/jvm-worker-builds.json
+node scripts/collect-stock-managed-process-audit.mjs jvm-workers "$scratch" "$scratch/audit.json"
+```
+
 ## Installed Perl packets
 
 The [guarded packet audit](perl-packet-process-audit.json) covers 96 installations: compounds, aliases and variants on both releases, both author routes, four Perl ABIs and two XS delivery modes. Each application ran before and after relocation. The collector reconstructed all twelve full reports from the original releases and the new installation-directory digests, including the trial hashes. The public calls, boundaries, XS identities and relocation results matched. This rechecks existing cases, without adding inventory credit.
