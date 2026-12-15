@@ -10,6 +10,7 @@ import {repairedPortableAliasCases} from "./repaired-portable-alias.mjs";
 import {repairedPortableTicketPositions} from "./repaired-portable-ticket-inventory.mjs";
 import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
 import {scriptingNullProcessAudit} from "./stock-scripting-null-process-audit.mjs";
+import {languageProofPositions,languageProofReceipts} from "./repaired-language-proof-inventory.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
 const hash=value=>sha256(canonicalJson(value));
@@ -121,7 +122,44 @@ async function callback(check,suite)
 }
 
 /**
- * Require every original record with only the digest of each local Cargo output substituted.
+ * Check only the new outer interpreter workers; the isolated Rust guard is separate.
+ *
+ * @param source - Complete fresh application reports or the compact audit to reconstruct.
+ */
+async function proofWorkers(source)
+{
+	const full=typeof source==="function",reports={},positions=[];
+	for(const profile of ["python","ruby"])
+	{
+		const raw=await read("language-proof-"+profile);
+		assert.equal(sha256(raw),languageProofReceipts[profile]);
+		const {releases,positions: original}=JSON.parse(raw);
+		for(const [age,{application}] of Object.entries(releases))
+		{
+			const name="proof-"+age+"-"+profile;
+			const baseline=hash(application),fresh=full?await source(name):null;
+			const callers=r=>r.installs.flatMap(row=>row.applications);
+			const targets=profile==="python"?callers(application):[];
+			const files=full?(profile==="python"?callers(fresh).map(client=>client.files):[]):source.reports[name].files;
+			assert.equal(files.length,targets.length);
+			for(const [i,digest] of files.entries())
+			{
+				assert.match(digest,/^[a-f0-9]{64}$/u);
+				targets[i].files=digest;
+			}
+			if(full)assert.deepEqual(fresh,application,name);
+			reports[name]={baseline,files,observed: hash(application)};
+		}
+		const verified=languageProofPositions(profile,releases,new Set(positions));
+		assert.deepEqual(verified,original);positions.push(...verified);
+	}
+	const receipt={suite: "language-proof",positions,reports};
+	if(!full)assert.deepEqual(receipt,source);
+	return receipt;
+}
+
+/**
+ * Require every original record with only the specified local output identities substituted.
  *
  * @param suite - Named portable application family.
  * @param source - Fresh canonical reports or an offline audit to reconstruct.
@@ -129,6 +167,7 @@ async function callback(check,suite)
 export async function portableProcessAudit(suite,source)
 {
 	if(suite==="scripting-null")return scriptingNullProcessAudit(source);
+	if(suite==="language-proof")return proofWorkers(source);
 	const handlers={nested,"direct-fin": directFin,ticket,specializations,recursive: callback,"alias-callbacks": callback};
 	assert.ok(Object.hasOwn(handlers,suite)||Object.hasOwn(repairedPortableReceipts,suite));
 	const full=typeof source==="function",reports={};

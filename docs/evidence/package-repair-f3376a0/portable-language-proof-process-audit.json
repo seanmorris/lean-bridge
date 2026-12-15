@@ -1,0 +1,45 @@
+{
+  "positions": [
+    "python/proof/ordinary-source/parameter",
+    "python/proof/ordinary-source/signature",
+    "python/proof/reviewed-ir/parameter",
+    "python/proof/reviewed-ir/signature",
+    "ruby/proof/ordinary-source/parameter",
+    "ruby/proof/ordinary-source/signature",
+    "ruby/proof/reviewed-ir/parameter",
+    "ruby/proof/reviewed-ir/signature"
+  ],
+  "reports": {
+    "proof-earlier-python": {
+      "baseline": "f5e0463f5d1032ffb528bd9e1f6300d78660bb1258f699895f031a3f5314e6c8",
+      "files": [
+        "14501d50833181140af63c4b0f66e34c9e1798f98f57f19d5e5fcdccbaeb3a60",
+        "dc04ef0d5b53ea35ba491a32153db1676f007cf83c651077c2061bcee9b96887",
+        "e14d1f7f48274e4b02c2d879c5f457611cb69a87851d6df9e02d193213dc0bd3",
+        "989024d429ec3494cde06a39f9a595e20718f519eafce1f9306f92bcbd475157"
+      ],
+      "observed": "99dabcf571b693415e5d3f471d9929fbd01c1e38e426ccfcbc0cf9a59b541cea"
+    },
+    "proof-earlier-ruby": {
+      "baseline": "f53f5f0f1449eb2d0aff31222d007ca7254459fcbaddc9d611a9676c50b9e720",
+      "files": [],
+      "observed": "f53f5f0f1449eb2d0aff31222d007ca7254459fcbaddc9d611a9676c50b9e720"
+    },
+    "proof-repaired-python": {
+      "baseline": "b149ce10f6bb5f290172194839de41ef5a8fb25e8e80624975cd75a836dbb7b1",
+      "files": [
+        "14bcc6f47375904d3ecb1497b620400d67e012062984ac59954ebe9965b5c8ee",
+        "0601d6c00fccbd72cef3224582c1ffbd7b93b71913200cf217929fd827f39324",
+        "7410eef3d3abc17e5efba5d0ca845439761fab58fe46760f720c34243b632c5e",
+        "fdf43af347f375083eca2b7250d8b845bc37207762ef93869a232873a757062e"
+      ],
+      "observed": "56e0ac16e595dc157cf34238d44e0030aa08aa7ea957aca28465c9d24b7b992f"
+    },
+    "proof-repaired-ruby": {
+      "baseline": "c4fd66ef5f0f6dd2e518d21297903cc9273c182bac231be6ffa18ef4e6a30a98",
+      "files": [],
+      "observed": "c4fd66ef5f0f6dd2e518d21297903cc9273c182bac231be6ffa18ef4e6a30a98"
+    }
+  },
+  "suite": "language-proof"
+}

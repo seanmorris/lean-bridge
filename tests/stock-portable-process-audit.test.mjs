@@ -28,6 +28,30 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
+test("the interpreter proof audit binds both Python environments and both Ruby releases",async()=>{
+	const raw=await read("portable-language-proof-process-audit");
+	assert.equal(sha256(raw),"7ded535b8ef5d42aa8696228e8816ff173818d9bcc6c0b04d62c989706183861");
+	const receipt=JSON.parse(raw);
+	assert.equal((await portableProcessAudit("language-proof",receipt)).positions.length,8);
+	receipt.reports["proof-repaired-python"].files[0]="a".repeat(64);
+	await assert.rejects(portableProcessAudit("language-proof",receipt));
+});
+
+test("a new Python directory cannot mask a changed proof client or refusal",async()=>{
+	const raw=await read("language-proof-python");
+	for(const change of [
+		client=>{client.interpreter="2".repeat(64);}
+		, client=>{client.negative="3".repeat(64);}
+		, client=>{client.stages=null;}
+	]) {
+		const {application}=JSON.parse(raw).releases.earlier;
+		const client=application.installs[0].applications[0];
+		client.files="1".repeat(64);
+		change(client);
+		await assert.rejects(portableProcessAudit("language-proof",async()=>application),/proof-earlier-python/u);
+	}
+});
+
 test("all 44 installed HostNull applications reconstruct 30 existing positions",async()=>{
 	const raw=await read("portable-scripting-null-process-audit");
 	assert.equal(sha256(raw),"390d10f220b1d82ba04009f94df94c7e95cb4a265c08b779fddd80d32db3a047");

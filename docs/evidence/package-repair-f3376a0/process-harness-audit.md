@@ -152,6 +152,22 @@ The [Composer process audit](composer-process-audit.json) checks 24 fresh instal
 
 For each suite, run `node scripts/rehearse-composer-install.mjs "$repaired" "$suite" "$scratch/$suite-control.json"` and `node scripts/replay-successor-php-native.mjs 48976964458 150640560559 "$repaired" "php-$suite" "$scratch/php-$suite.json" --repair` in the pinned consumer environment. Finish with `node scripts/collect-stock-composer-process-audit.mjs "$scratch" "$scratch/audit.json"`.
 
+## Native PHP iterators, Station and signatures
+
+The guarded [Dials control](php-dials-control.json) and [repaired installs](php-dials-installs.json) reproduced both iterator positions. The [Station control](station-control.json) and [repaired installs](station-installs.json) reproduced four positions across PHP and Ruby. The three Composer signature pairs reproduced ten more: [defaults](composer-defaults-install-control.json) and [their repair](composer-defaults-installs.json), [dependent bounds](composer-dependent-install-control.json) and [their repair](composer-dependent-installs.json), and [specializations](composer-specializations-install-control.json) and [their repair](composer-specializations-installs.json). All ten reports matched byte for byte.
+
+Use the pinned Composer and Ruby environments from the package audit. From the earlier checkout, run the following with the verifier scripts:
+
+```sh
+node "$verifier/scripts/reinstall-php-dials.mjs" --control "$PWD" "$scratch/php-dials-control.json"
+node "$verifier/scripts/reinstall-station-fields.mjs" --control "$PWD" "$scratch/station-control.json"
+for suite in defaults dependent specializations; do
+  node "$verifier/scripts/reinstall-composer-signature-control.mjs" "$suite" "$scratch/composer-$suite-install-control.json"
+done
+```
+
+From the repaired checkout, repeat the Dials and Station commands with `--repair` and fresh output names. For each signature suite run `node "$verifier/scripts/reinstall-repaired-composer-signatures.mjs" "$PWD" "$suite" 49070690801 150943307393 "$scratch/composer-$suite-installs.json"`.
+
 ## Ruby worker clients
 
 The guarded public Ruby application reproduced the [original](ruby-worker-install-control.json) and [repaired](ruby-workers.json) worker-pair receipts byte-for-byte on both author routes. Run `node scripts/replay-candidate-ruby-workers.mjs --rehearse-repair "$historicalUploads" "$scratch/control.json"` and `node scripts/replay-candidate-ruby-workers.mjs --repair 49029738608 150810617460 "$repairedUploads" "$scratch/repair.json"` with the pinned MRI and compare the outputs to those receipts.
@@ -193,6 +209,12 @@ node scripts/replay-candidate-scripting-host-null.mjs --repair 49012648639 15075
   "$repaired" "$scratch/scripting-host-null.json"
 node scripts/collect-stock-portable-process-audit.mjs scripting-null "$scratch" "$scratch/audit.json"
 ```
+
+## Proof arguments in Python and Ruby
+
+The [interpreter proof audit](portable-language-proof-process-audit.json) rechecks eight positions on two releases and both author routes. Python 3.11 and 3.12 and Ruby 3.3 ran each application before and after relocation, including the refusal of extra proof arguments. Both Ruby reports matched exactly. Only the Python virtual environment file digests changed. The verifier records each new digest separately and checks the interpreter, package resolution, programs and results against the authenticated original.
+
+Follow the [language proof instructions](README.md#proof-arguments-in-wheels-gems-and-crates) for Python and Ruby. Name the outputs `proof-$release-$profile.json` for `earlier` and `repaired` with each profile, `python` and `ruby`. Run `node scripts/collect-stock-portable-process-audit.mjs language-proof "$scratch" "$scratch/audit.json"`.
 
 ## Python collections: exact guarded replays
 
