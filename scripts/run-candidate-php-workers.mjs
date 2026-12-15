@@ -1,6 +1,7 @@
 /** @file Build the frozen worker fixture twice; run the unmodified public PHP caller on both sides of a move. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {copyFile,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
@@ -73,7 +74,7 @@ else
 					assert.equal(sha256(await readFile(join(dir,"client.php"))),pins[phpWorkerCaller]);
 					const env={LANG: "C.UTF-8",PATH: "/no-tools",LEAN_NUM_THREADS: "1",TMPDIR: stage},flags=["-n"];
 					if(execFileSync(php,["-n","-r","echo (int)extension_loaded('ffi');"],{cwd: dir,env,encoding: "utf8"})!=="1")flags.push("-d","extension=ffi");
-					return phpWorkerObservation(JSON.parse(execFileSync(php,[...flags,"-d","ffi.enable=1","client.php"],{cwd: dir,env,encoding: "utf8",timeout: 120000})));
+					return phpWorkerObservation(JSON.parse(runCleanStockApplication(php,[...flags,"-d","ffi.enable=1","client.php"],{cwd: dir,env,encoding: "utf8",timeout: 120000,maxBuffer: 1<<20})));
 				};
 				const before=await run(installed);await rename(installed,moved);const after=await run(moved);
 				assert.deepEqual(before,initial);assert.deepEqual(after,before);runs[route]={original: initial,installed: before,relocated: after,deps};

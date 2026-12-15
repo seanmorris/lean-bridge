@@ -246,6 +246,23 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		const source=(await readFile(new URL("../"+path,import.meta.url),"utf8")).replace(/\s/gu,"");for(const text of required)assert.ok(source.includes(text.replace(/\s/gu,"")),path+": "+text);assert.ok(source.includes("execFileSync"),path+": tool-only commands remain distinct");
 	}
 });
+test("Dials and PHP workers guard the deployed callers, not just the tool probes",async()=>{
+	for(const [path,application,tool,timeout] of [
+		["scripts/lib/candidate-rust-immediate-install.mjs","join(moved,id)","env.LEAN_BRIDGE_CARGO",60000]
+		, ["scripts/lib/candidate-php-immediate-install.mjs","[...flags,file,mode]","execFileSync(php,args",60000]
+		, ["scripts/run-candidate-php-workers.mjs",'"client.php"',"extension_loaded",120000]
+	]) {
+		const source=await readFile(new URL("../"+path,import.meta.url),"utf8");
+		const {guardCalls,launches}=inspectStockHarnessSource(path,source);
+		const guarded=guardCalls.filter(site=>site.call.includes(application));
+		assert.equal(guarded.length,1,path);
+		assert.equal(guarded[0].stderr,"require-empty",path);
+		const call=guarded[0].call.replace(/\s/gu,"");
+		assert.ok(call.includes("timeout:"+timeout)&&call.includes("maxBuffer:1<<20"),path);
+		assert.ok(!launches.some(site=>site.call.includes(application)),path);
+		assert.ok(launches.some(site=>site.call.includes(tool)),path);
+	}
+});
 test("Dials checks each isolated JVM and CLR application separately from build tools",async()=>{
 	for(const [host,call,tool] of [
 		["jvm","runtime,args","run(maven,"]

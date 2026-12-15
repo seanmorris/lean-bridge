@@ -49,9 +49,9 @@ The verifier never executes branch selectors during discovery.
 
 ### Which calls enforce the application policy?
 
-The expanded inventory covers 381 entrypoints, 2,739 files, 598 subprocess
-launches and 564 dynamic references. It lists 55 application guard calls in
-48 files separately: a shared launcher can serve many callers. The 48
+The expanded inventory covers 381 entrypoints, 2,740 files, 596 subprocess
+launches and 564 dynamic references. It lists 58 application guard calls in
+51 files separately: a shared launcher can serve many callers. The 51
 `runCleanStockApplication` calls and six `runCheckedStockChild` calls require
 empty stderr. Journal alone uses `runCheckedStockProcess` and applies
 `checkJournalPublicStderr` to the specific CPython 3.12 fork diagnostic.
@@ -64,6 +64,20 @@ checks the runtime helper's application and probe stderr. The managed Ticket
 rehearsal delegates execution to the managed fields runner, which checks
 stderr after each application exits. These counts describe the reviewed
 sources, not a pass condition for future revisions.
+
+### Candidate iterator and worker checks
+
+The Rust Dials replay checks both relocated executables. PHP Dials checks the
+iteration, shutdown and boundary calls. The PHP worker runner checks the public
+caller both before and after relocation. Each waits for exit and rejects stderr
+before reading the result or accepting the cleanup marker. The iterator limit
+is 60 seconds, the worker limit is 120 seconds, and each stream has a 1 MiB
+limit. Cargo, compiler and PHP capability probes keep their tool policies.
+
+Two direct launches moved behind the shared guard. PHP Dials previously used
+one wrapper for capability probes and application calls. Only the probes still
+use it. This accounts for three more guarded calls but only two fewer direct
+launch sites. The independent stock installations below remain separate checks.
 
 ## Hardening and replay checklist
 

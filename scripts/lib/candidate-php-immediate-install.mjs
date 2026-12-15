@@ -1,6 +1,7 @@
 /** @file Run the original normal and shutdown callers plus an independent boundary caller on one relocated Composer installation. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {access,mkdir,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -68,7 +69,7 @@ export async function installPhpDials(handoff,packages,inputs,ir,ev)
 			const file=id+".php";await writeFile(join(app,file),code,{flag: "wx"});
 			for(const mode of id==="original"?["iterate","shutdown"]:["boundary"])
 			{
-				await writeFile(join(app,"state"),"open");const stdout=run([...flags,file,mode]),state=await readFile(join(app,"state"),"utf8");
+				await writeFile(join(app,"state"),"open");const stdout=runCleanStockApplication(php,[...flags,file,mode],{cwd: app,env,timeout: 60000,maxBuffer: 1<<20}),state=await readFile(join(app,"state"),"utf8");
 				assert.equal(state,"closed");assert.equal(stdout,id==="original"?"":JSON.stringify(phpDialsBoundary)+"\n");
 				observations[mode]={source: sha256(code),stdout,state};
 			}

@@ -1,6 +1,7 @@
 /** @file Resolve a source-free Cargo app from an offline, checksum-bearing directory registry. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {mkdir,mkdtemp,readFile,readdir,rename,rm,stat,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -107,7 +108,7 @@ export async function installRustDials(dir,packages,inputs,ir,ev)
 		for(const [id,code] of [["original",inputs.client],["boundary",inputs.boundary]])
 		{
 			await writeFile(join(moved,"state"),"open");
-			const stdout=execFileSync(join(moved,id),[],{cwd: moved,env: {HOME: moved,PATH: "/no-producer-tools",TMPDIR: moved,LANG: "C",LEAN_NUM_THREADS: "1"},encoding: "utf8",timeout: 60000});
+			const stdout=runCleanStockApplication(join(moved,id),[],{cwd: moved,env: {HOME: moved,PATH: "/no-producer-tools",TMPDIR: moved,LANG: "C",LEAN_NUM_THREADS: "1"},encoding: "utf8",timeout: 60000,maxBuffer: 1<<20});
 			assert.equal(stdout,id==="original"?"":rustCursorLine);const state=await readFile(join(moved,"state"),"utf8");assert.equal(state,"closed");
 			runs[id]={client: sha256(code),stdout,state};
 		}
