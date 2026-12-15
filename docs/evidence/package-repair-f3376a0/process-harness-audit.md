@@ -342,6 +342,17 @@ Each run captures both npm lockfiles, the Composer project, lock and installed p
 
 Use the original stock installer commands from the [package audit](README.md) and the pinned Chromium executable (SHA-256 `696170a79640ec5b50c7518140ace06c69a49cfb295bf527d4a85e26a12b89a7`). Write each output as `$scratch/guarded-zend-$suite-$author-$mode.json`, with author `ordinary` or `reviewed` and mode `control` or `repair`. Set `LEAN_BRIDGE_ZEND_INSTALL_METADATA` to that absolute output path followed by `.metadata`. Retain the adjacent `.parts` directory when emitted. Run `node scripts/collect-stock-zend-process-audit.mjs "$suite" "$scratch" "$scratch/audit.json.gz"` to validate and compress the four fresh reports.
 
+## PHP-Wasm bounds, defaults and specializations
+
+Six application receipts matched byte for byte under the guarded Node and Chromium launchers. Both callers ran in all twelve execution modes before and after relocation on both author routes. The [direct Fin control](zend-direct-fin-control.json) and [repaired installs](zend-direct-fin-installs.json) recheck four parameter and result positions. The [defaults control](zend-signature-defaults-control.json), [repaired defaults](zend-signature-defaults-installs.json), [dependent bounds](zend-signature-dependent-installs.json) and [specializations](zend-signature-specializations-installs.json) recheck ten signature positions. The latter two suites have no separate control in this batch.
+
+Run these commands from the earlier checkout with `mode=--control`, then from the repaired checkout with `mode=--repair`. Use the pinned browser and PHP-Wasm runtime from the [package audit](README.md). Run only `defaults` in the earlier checkout; repeat the second command with `dependent` and `specializations` in the repaired checkout. Use a new output file each time.
+
+```sh
+node "$verifier/scripts/reinstall-zend-direct-fin.mjs" "$mode" "$PWD" "$PHP_WASM_0_1_0_TARBALL" "$finOutput"
+node "$verifier/scripts/reinstall-zend-signatures.mjs" "$mode" "$PWD" "$suite" "$PHP_WASM_0_1_0_TARBALL" "$signatureOutput"
+```
+
 ## PHP proof arguments
 
 The [earlier control](php-proof-control.json) and [repaired installs](php-proof-installs.json) matched byte for byte. This rechecks eight positions across native PHP and PHP-Wasm. Each author route ran the public program and its boundary checks before and after relocation. Native PHP exercised weak and strict callers. PHP-Wasm ran both callers in all twelve execution modes at both locations.
