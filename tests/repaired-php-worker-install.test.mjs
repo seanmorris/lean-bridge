@@ -2,8 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {phpWorkerKeys} from "../scripts/lib/candidate-php-worker-cells.mjs";
 import {checkPhpWorkerInstallPair,installedPhpWorkerInventory,phpWorkerInstallControl,repairedPhpWorkerPositions} from "../scripts/lib/repaired-php-worker-inventory.mjs";
 const {old,installs,ids}=await phpWorkerInstallControl(),trial=old.trials[0];
+test("the old PHP installation cannot claim the repaired SDK runner even with a recomputed comparison",()=>{
+	const record=structuredClone(old);
+	record.pins["tests/helpers/native-effect-consumers.mjs"]="3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285";
+	const {scope,hosted,comparison,log,...control}=record;
+	const changed=sha256(canonicalJson(control));
+	assert.notEqual(changed,comparison);
+	assert.throws(()=>phpWorkerKeys({scope,hosted,log,...control,comparison: changed}),/native-effect-consumers/u);
+});
+
 test("both source-free Composer applications exercise the original client before and after moving",()=>{
 	assert.equal(new Set(ids).size,20);checkPhpWorkerInstallPair(installs,trial);
 	for(const i of Object.values(installs)){

@@ -9,7 +9,13 @@ const hex=x=>assert.match(x,/^[a-f0-9]{64}$/u),hash=x=>sha256(canonicalJson(x)),
 export function phpWorkerKeys(r){
 	const {scope,hosted,comparison,log,...c}=r;
 	assert.deepEqual([scope,c.schemaVersion,c.candidate,c.verifier,hosted.run,hosted.job,hosted.attempt],["installed-composer-workers",1,corpusCandidate,phpWorkerLane.verifier,phpWorkerLane.run,phpWorkerLane.job,1]);hex(log);
-	assert.equal(comparison,hash(c));assert.deepEqual(c.pins,phpWorkerSources(p=>readFileSync(new URL("../../"+p,import.meta.url))));
+	assert.equal(comparison,hash(c));
+	const sources=phpWorkerSources(p=>readFileSync(new URL("../../"+p,import.meta.url)));
+	// The shared runner changed only its C/C++ SDK layout between 226b7fe8
+	// and f3376a0. Authenticate both ends, not whichever digest was reported.
+	const runner="tests/helpers/native-effect-consumers.mjs";
+	assert.equal(sources[runner],"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285");
+	assert.deepEqual(c.pins,{...sources,[runner]: "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651"});
 	const keys=["control",...["first","second"].flatMap(p=>routes.map(v=>p+"-"+v))];
 	assert.deepEqual(Object.keys(hosted.uploads).sort(),keys.sort());
 	assert.equal(new Set(Object.values(hosted.uploads).map(x=>x.upload)).size,5);
