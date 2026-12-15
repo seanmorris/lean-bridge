@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { sha256 } from "./source-history-digest.mjs";
 
 export const installedReleaseHistoryPath = "docs/evidence/installed-release-source-history-20261215.json";
+export const replayHistoryPath = "docs/evidence/installed-release-replay-history-20261215.json";
 let index;
 const transitions = () => {
 	if(index) return index;
@@ -17,6 +18,15 @@ const transitions = () => {
 	const history = JSON.parse(bytes);
 	assert.equal(history.schemaVersion, 1);
 	const grouped = Map.groupBy(history.updates, update => update.path);
+	const replayBytes = readFileSync(new URL("../../" + replayHistoryPath, import.meta.url));
+	assert.equal(sha256(replayBytes), "08dcc483d5fa24061db1abfb6ad89300b8b5a29e79d3720d6c6542fc849eb317");
+	const replay = JSON.parse(replayBytes);
+	assert.equal(replay.schemaVersion, 1);
+	for(const update of replay.updates)
+	{
+		assert.ok(!grouped.has(update.path), update.path);
+		grouped.set(update.path, [update]);
+	}
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)
 			assert.equal(chain[i - 1].previousSha256, chain[i].currentSha256, path);

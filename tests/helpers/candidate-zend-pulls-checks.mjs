@@ -7,6 +7,7 @@ import {checkPullsReview,comparePullsLibraries,pullsTrace} from "../../scripts/l
 import {checkPullsManifests,pullsInstallGraph} from "../../scripts/lib/candidate-pulls-install.mjs";
 import {frozenPullsInstall,pullsInstallVerdict} from "../../scripts/lib/candidate-pulls-install-verdict.mjs";
 import {copiedEngineIntegrity} from "../../scripts/lib/candidate-zend-npm-install.mjs";
+import {beforeInstalledReleaseSource} from "./installed-release-source-history.mjs";
 
 const bytes=readFileSync(new URL("../fixtures/candidate-zend-pulls/public.binding-ir.json",import.meta.url));
 const receipt=n=>readFileSync(new URL("../../docs/evidence/candidate-226b7fe8/"+n+".json",import.meta.url));
@@ -28,7 +29,11 @@ test("requesting just the iterator component resolves its exact runtime and requ
 });
 test("64 successful calls cannot hide different archive bytes; two matching builds cannot hide a failed browser call",()=>{
 	const {reports,sources}=JSON.parse(receipt("zend-pulls-named")),frozen=frozenPullsInstall(receipt);
-	for(const [file,pin] of Object.entries(sources))assert.equal(sha256(readFileSync(new URL("../../"+file,import.meta.url))),pin,file);
+	for(const [file,pin] of Object.entries(sources))
+	{
+		const current=readFileSync(new URL("../../"+file,import.meta.url));
+		assert.equal(sha256(beforeInstalledReleaseSource(file,current,pin)),pin,file);
+	}
 	const pins=rows=>({routes: Object.fromEntries(["ordinary-source","reviewed-ir"].map(route=>[route,Object.fromEntries(["a","b"].map(p=>[p,rows[p+"-"+route].packageSet]))]))});
 	assert.equal(frozen.installedRuns,64);assert.equal(frozen.status,"blocked");assert.equal(frozen.contributesInstalledRows,0);
 	const stable=structuredClone(reports);

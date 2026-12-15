@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "updates": [
+    {
+      "baseline": "ed52e27d2a83951067c227df774a84e12d7010fd",
+      "path": "scripts/lib/candidate-zend-worker-deploy.mjs",
+      "previousSha256": "dd62b60c7df0fd47ca26d7b2edc90d2d4be66a602799bc4f75774850551fea70",
+      "currentSha256": "6806ae14f02d5b539d98d4b29fbc6c5214da2c5ad19298916e08cae2c1900354",
+      "edits": [
+        {
+          "start": 633,
+          "current": "import {installZendApplicationNpm,installZendNpmByName} from \"./candidate-zend-npm-install.mjs\";\n",
+          "previous": "import {installZendNpmByName} from \"./candidate-zend-npm-install.mjs\";\n"
+        },
+        {
+          "start": 2995,
+          "current": "export async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile=\"php-wasm-threaded-task-v1\",engine=null}){\n\tconst inputs=await zendWorkerDeployInputs(primary,peer,profile);\n\tif(engine)assert.equal(profile,\"php-wasm-threaded-task-v1\");\n\tconst npm=engine?await installZendApplicationNpm(app,inputs.npm,engine):await installZendNpmByName(app,inputs.npm,profile);\n",
+          "previous": "export async function installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,profile=\"php-wasm-threaded-task-v1\"}){\n\tconst inputs=await zendWorkerDeployInputs(primary,peer,profile),npm=await installZendNpmByName(app,inputs.npm,profile);\n"
+        },
+        {
+          "start": 5891,
+          "current": "export async function exerciseZendWorkerPair({primary,peer,load,candidate,host,engine=null}){\n",
+          "previous": "export async function exerciseZendWorkerPair({primary,peer,load,candidate,host}){\n"
+        },
+        {
+          "start": 6337,
+          "current": "\t\tconst installed=await installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl,engine});\n\t\tif(engine)assert.ok((await lstat(join(app,\"node_modules/php-wasm\"))).isDirectory());\n\t\telse await symlink(await realpath(host),join(app,\"node_modules/php-wasm\"),\"dir\");\n",
+          "previous": "\t\tconst installed=await installZendWorkerPair({app,feed,home,primary,peer,brickMathRepository,composerFileUrl});\n\t\tawait symlink(await realpath(host),join(app,\"node_modules/php-wasm\"),\"dir\");\n"
+        }
+      ]
+    },
+    {
+      "baseline": "953cf12da82c580c9833f5cceb12e33e45baf7d0",
+      "path": "tests/helpers/owned-perl-callback-result-variant-evidence-tests.mjs",
+      "previousSha256": "7f65b490288a14232df6bfda16f42de453d49f7b2848ff951c784bcd9629c2e1",
+      "currentSha256": "fbc58c2432d9f1d725e40acbf29c4028dea1336bc667bcfba65ab45e09730a36",
+      "edits": [
+        {
+          "start": 346,
+          "current": "import { basename, join } from \"node:path\";\n",
+          "previous": "import { join } from \"node:path\";\n"
+        },
+        {
+          "start": 1165,
+          "current": "// The producer's absolute directory need not exist on the replay machine.\nconst localHandoff = report => {\n\tconst name = basename(report.savedHandoff);\n\tassert.match(name, /^(?:ordinary|reviewed)-(?:no-)?host-package-handoff-[A-Za-z0-9]+$/u);\n\treturn join(directory, name);\n};\n",
+          "previous": ""
+        },
+        {
+          "start": 3121,
+          "current": "\t\tawait assertOwnedPerlCallbackVariantHandoff(report, localHandoff(report));\n",
+          "previous": "\t\tawait assertOwnedPerlCallbackVariantHandoff(report, join(directory, report.savedHandoff.split(\"/\").at(-1)));\n"
+        },
+        {
+          "start": 12479,
+          "current": "\tconst root = localHandoff(item);\n\t// A missing file or an incorrect path is not evidence of forgery detection.\n\tawait assertOwnedPerlCallbackVariantHandoff(item, root);\n",
+          "previous": ""
+        },
+        {
+          "start": 12835,
+          "current": "\t\tawait assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(item, root, async path => {\n\t\t\tconst bytes = await readFile(path); return path === join(root, target) ? Buffer.concat([bytes, Buffer.from(\"forged\")]) : bytes;\n\t\t}), { code: \"ERR_ASSERTION\" }); rejected++;\n",
+          "previous": "\t\tawait assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(item, item.savedHandoff, async path => {\n\t\t\tconst bytes = await readFile(path); return path === join(item.savedHandoff, target) ? Buffer.concat([bytes, Buffer.from(\"forged\")]) : bytes;\n\t\t})); rejected++;\n"
+        },
+        {
+          "start": 13213,
+          "current": "\tconst bytes = await readFile(join(root, component.path)), tar = gunzipSync(bytes);\n",
+          "previous": "\tconst bytes = await readFile(join(item.savedHandoff, component.path)), tar = gunzipSync(bytes);\n"
+        },
+        {
+          "start": 14912,
+          "current": "\t\tconst changed = altered.packageSetReceipt.packages.find(pkg => pkg.role === \"component\").artifacts[0];\n\t\tObject.assign(changed, { bytes: archive.length, sha256: sha256(archive) });\n",
+          "previous": "\t\tObject.assign(altered.packageSetReceipt.packages[0].artifacts[0], { bytes: archive.length, sha256: sha256(archive) });\n"
+        },
+        {
+          "start": 15168,
+          "current": "\t\tawait assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(altered, root, async path => {\n\t\t\tif(path === join(root, \"package-set-receipt.json\")) return receipt;\n\t\t\tif(path === join(root, \"package-set-receipt.json.sha256\")) return Buffer.from(sha256(receipt) + \"  package-set-receipt.json\\n\");\n\t\t\treturn path === join(root, component.path) ? archive : readFile(path);\n\t\t}), { code: \"ERR_ASSERTION\" }); rejected++;\n",
+          "previous": "\t\tawait assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(altered, item.savedHandoff, async path => {\n\t\t\tif(path === join(item.savedHandoff, \"package-set-receipt.json\")) return receipt;\n\t\t\tif(path === join(item.savedHandoff, \"package-set-receipt.json.sha256\")) return Buffer.from(sha256(receipt) + \"  package-set-receipt.json\\n\");\n\t\t\treturn path === join(item.savedHandoff, component.path) ? archive : readFile(path);\n\t\t})); rejected++;\n"
+        }
+      ]
+    }
+  ]
+}

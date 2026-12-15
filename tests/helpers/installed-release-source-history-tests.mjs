@@ -8,10 +8,26 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { beforeInstalledReleaseSource, installedReleaseHistoryPath } from "./installed-release-source-history.mjs";
+import { beforeInstalledReleaseSource, installedReleaseHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
 import { sha256 } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+test("relocated Perl and PHP-Wasm replays recover only the authenticated installer and verifier", async () => {
+	const { updates } = JSON.parse(await readFile(replayHistoryPath, "utf8"));
+	assert.deepEqual(updates.map(update => update.path), [
+		"scripts/lib/candidate-zend-worker-deploy.mjs"
+		, "tests/helpers/owned-perl-callback-result-variant-evidence-tests.mjs"
+	]);
+	for(const { path, currentSha256, previousSha256 } of updates)
+	{
+		const source = await readFile(path, "utf8");
+		assert.equal(sha256(source), currentSha256, path);
+		assert.equal(beforeInstalledReleaseSource(path, source, currentSha256), source);
+		assert.equal(sha256(beforeInstalledReleaseSource(path, source, previousSha256)), previousSha256, path);
+		const forged = source + "\n";
+		assert.equal(beforeInstalledReleaseSource(path, forged, previousSha256), forged, path);
+	}
+});
 test("the verifier branch is reachable only at its exact requested CLI source digest", async () => {
 	assert.equal(history.producer, "cbe7c6c5da156fb999660b65c883891b73438ef2");
 	assert.equal(new Set(history.producerUpdates.map(row => row.path)).size, 12);

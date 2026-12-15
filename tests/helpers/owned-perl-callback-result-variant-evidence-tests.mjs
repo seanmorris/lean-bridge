@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { selectCliPackageConfig } from "./cli-package-config-history.mjs";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -18,6 +18,12 @@ import { beforePostPerlCallbackStaging } from "./post-perl-callback-staging-hist
 
 const enabled = process.env.LEAN_BRIDGE_OWNED_PERL_CALLBACK_RESULT_EVIDENCE_TEST === "1";
 const directory = process.env.LEAN_BRIDGE_OWNED_PERL_CALLBACK_RESULT_VARIANT_REPORTS ?? "build/owned-perl-callback-result-variants";
+// The producer's absolute directory need not exist on the replay machine.
+const localHandoff = report => {
+	const name = basename(report.savedHandoff);
+	assert.match(name, /^(?:ordinary|reviewed)-(?:no-)?host-package-handoff-[A-Za-z0-9]+$/u);
+	return join(directory, name);
+};
 const reports = async () => Object.fromEntries(await Promise.all(ownedPerlCallbackVariantReports.map(async name =>
 	[name, JSON.parse(await readFile(join(directory, name), "utf8"))])));
 let recordedSources;
@@ -51,7 +57,7 @@ test("Perl optional CPAN evidence reconstructs eight producers, exact archives a
 		, assetRejections: 192 });
 	for(const [name, report] of Object.entries(original))
 	{
-		await assertOwnedPerlCallbackVariantHandoff(report, join(directory, report.savedHandoff.split("/").at(-1)));
+		await assertOwnedPerlCallbackVariantHandoff(report, localHandoff(report));
 		const relocated = JSON.parse(JSON.stringify(report).replaceAll(report.producerExecutions[0].cwd, "/ci/relocated-producer"));
 		for(const run of [...relocated.producerExecutions, relocated.cliVerificationExecution]) run.command = "/opt/recorded/node";
 		await assertOwnedPerlCallbackVariant(name, relocated, source);
@@ -174,14 +180,17 @@ test("Perl optional CPAN evidence rejects partial matrices, false capabilities a
 		}
 	}
 	const item = original[ownedPerlCallbackVariantReports[0]];
+	const root = localHandoff(item);
+	// A missing file or an incorrect path is not evidence of forgery detection.
+	await assertOwnedPerlCallbackVariantHandoff(item, root);
 	for(const target of ["package-set-receipt.json", "package-set-receipt.json.sha256", ...item.packageSetReceipt.packages.flatMap(pkg => pkg.artifacts.map(artifact => artifact.path))])
 	{
-		await assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(item, item.savedHandoff, async path => {
-			const bytes = await readFile(path); return path === join(item.savedHandoff, target) ? Buffer.concat([bytes, Buffer.from("forged")]) : bytes;
-		})); rejected++;
+		await assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(item, root, async path => {
+			const bytes = await readFile(path); return path === join(root, target) ? Buffer.concat([bytes, Buffer.from("forged")]) : bytes;
+		}), { code: "ERR_ASSERTION" }); rejected++;
 	}
 	const component = item.packageSetReceipt.packages.find(pkg => pkg.role === "component").artifacts[0];
-	const bytes = await readFile(join(item.savedHandoff, component.path)), tar = gunzipSync(bytes);
+	const bytes = await readFile(join(root, component.path)), tar = gunzipSync(bytes);
 	const headerMutations = [
 		value => value[0] ^= 1, value => value[156] = 50, value => value[257] = 0
 		, value => { value.fill(0, 0, 100); value.write("LeanBridge-OwnedProbe-0.010/../escape", 0); }];
@@ -210,13 +219,14 @@ test("Perl optional CPAN evidence rejects partial matrices, false capabilities a
 	{
 		assert.equal(changedTar.equals(tar), false);
 		const altered = structuredClone(item), archive = gzipSync(changedTar);
-		Object.assign(altered.packageSetReceipt.packages[0].artifacts[0], { bytes: archive.length, sha256: sha256(archive) });
+		const changed = altered.packageSetReceipt.packages.find(pkg => pkg.role === "component").artifacts[0];
+		Object.assign(changed, { bytes: archive.length, sha256: sha256(archive) });
 		const receipt = Buffer.from(canonicalJson(altered.packageSetReceipt));
-		await assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(altered, item.savedHandoff, async path => {
-			if(path === join(item.savedHandoff, "package-set-receipt.json")) return receipt;
-			if(path === join(item.savedHandoff, "package-set-receipt.json.sha256")) return Buffer.from(sha256(receipt) + "  package-set-receipt.json\n");
-			return path === join(item.savedHandoff, component.path) ? archive : readFile(path);
-		})); rejected++;
+		await assert.rejects(() => assertOwnedPerlCallbackVariantHandoff(altered, root, async path => {
+			if(path === join(root, "package-set-receipt.json")) return receipt;
+			if(path === join(root, "package-set-receipt.json.sha256")) return Buffer.from(sha256(receipt) + "  package-set-receipt.json\n");
+			return path === join(root, component.path) ? archive : readFile(path);
+		}), { code: "ERR_ASSERTION" }); rejected++;
 	}
 	t.diagnostic(`${rejected} coordinated optional-package forgeries rejected`);
 });
