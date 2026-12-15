@@ -1,4 +1,4 @@
-/** Independently bind the installed CLR modules and native libraries to the actual NuGet bytes. */
+/** @file Independently bind the installed CLR modules and native libraries to the actual NuGet bytes. */
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {basename,join} from "node:path";
@@ -8,9 +8,23 @@ import {hostPublicHash} from "../../src/analyze/host-records.mjs";
 import {readClosedPackageZip} from "../../tests/helpers/closed-package-zip.mjs";
 
 import {hostFieldContract} from "./candidate-host-record-inputs.mjs";
+/**
+ * Verify the CLR host field declarations.
+ *
+ * @param ir - Public binding IR for this author route.
+ */
 export const checkClrFieldContract=ir=>hostFieldContract(ir,"dotnet");
-export async function checkClrFieldArchive(handoff,route,inputs,installed){
-	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(handoff,"package-set-receipt.json")});
+/**
+ * Match the field caller to the contents of the restored NuGet archive.
+ *
+ * @param handoff - Release handoff for the downstream application.
+ * @param route - Ordinary Lean source or reviewed binding route.
+ * @param inputs - Pinned source files and tool inputs.
+ * @param installed - Observed deployment of the published package.
+ */
+export async function checkClrFieldArchive(handoff,route,inputs,installed)
+{
+	const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(handoff,"package-set-receipt.json")});
 	assert.deepEqual([receipt.packages.length,receipt.profiles.length,receipt.source.treeSha256,result.receiptSha256],[1,1,inputs.history.default[route].tree,installed.receipt]);
 	const [p]=receipt.packages,[profile]=receipt.profiles;
 	assert.deepEqual([p.name,p.version,p.ecosystem,p.target,p.profile,p.role,p.requires,p.runtimeDelivery],["Workshop.Host","1.0.0","nuget","nuget","native-dotnet-io-v1","component",[],"embedded"]);
@@ -21,7 +35,8 @@ export async function checkClrFieldArchive(handoff,route,inputs,installed){
 	const get=k=>{assert.ok(files.has(k),k);return files.get(k);};
 	const manifest="lean-bridge/package-receipt.json",inner=JSON.parse(get(manifest));
 	assert.deepEqual([...files.keys()].sort(),[...Object.keys(inner.files),manifest].sort());
-	for(const [path,m] of Object.entries(inner.files)){const b=get(path);assert.deepEqual(m,{bytes:b.length,sha256:sha256(b)},path);}
+	for(const [path,m] of Object.entries(inner.files))
+	{const b=get(path);assert.deepEqual(m,{bytes: b.length,sha256: sha256(b)},path);}
 	assert.deepEqual([inner.kind,inner.name,inner.version,inner.sdk,inner.sourceTreeSha256,inner.profile,inner.bindingIrSha256,inner.runtimeIdentity],
 		["lean-bridge-native-dotnet-io",p.name,p.version,"8.0.424",installed.tree,profile.id,installed.binding,installed.runtime]);
 	assert.deepEqual([profile.bindingIrSha256,p.runtimeIdentity,profile.runtimeIdentity],[installed.binding,installed.runtime,installed.runtime]);
@@ -30,11 +45,14 @@ export async function checkClrFieldArchive(handoff,route,inputs,installed){
 	assert.equal(elaboration.reviewedSourceSha256,route==="ordinary"?null:inputs.reviewedInput);
 	if(route==="reviewed")assert.equal(sha256(binding),inputs.reviewedInput);
 	assert.equal(sha256(get("lean-bridge/runtime.json")),installed.runtime);
-	const assemblies={},native={};for(const [path,b] of files){
-		if(path.startsWith("lib/net8.0/")&&path.endsWith(".dll")){assert.equal(b.subarray(0,2).toString(),"MZ");assemblies[basename(path)]=sha256(b);}
-		if(path.startsWith("runtimes/linux-x64/native/")&&path.endsWith(".so")){assert.deepEqual(b.subarray(0,4),Buffer.from([127,69,76,70]));native[path]=sha256(b);}
+	const assemblies={},native={};for(const [path,b] of files)
+	{
+		if(path.startsWith("lib/net8.0/")&&path.endsWith(".dll"))
+		{assert.equal(b.subarray(0,2).toString(),"MZ");assemblies[basename(path)]=sha256(b);}
+		if(path.startsWith("runtimes/linux-x64/native/")&&path.endsWith(".so"))
+		{assert.deepEqual(b.subarray(0,4),Buffer.from([127,69,76,70]));native[path]=sha256(b);}
 	}
 	assert.ok(Object.hasOwn(assemblies,inner.assembly+".dll"));assert.equal(native["runtimes/linux-x64/native/"+inner.hostDomain.library],inner.hostDomain.sha256);
 	assert.deepEqual(assemblies,installed.assemblies);assert.deepEqual(native,installed.native);
-	return {manifest:sha256(get(manifest)),fileSet:sha256(canonicalJson([...files.keys()].sort())),bindings:sha256(binding),floor:inner.glibcMinimumVersion,sites};
+	return {manifest: sha256(get(manifest)),fileSet: sha256(canonicalJson([...files.keys()].sort())),bindings: sha256(binding),floor: inner.glibcMinimumVersion,sites};
 }

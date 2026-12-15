@@ -3,13 +3,27 @@ import assert from "node:assert/strict";
 import {checkUploadEvent} from "./candidate-actions-upload.mjs";
 import {nativeContainerFieldSuites} from "./candidate-native-container-fields.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
-export const containerOrigin={verifier:"88055fa31436bc2ff4bd280a5cc59fe220b9bc93",run:48237201040,job:148075112066};
-export const phpContainerOrigin={verifier:"34434595e99d74db90b8e3102b170fc2cac9164e",run:48238784709,job:148080414351};
+export const containerOrigin={verifier: "88055fa31436bc2ff4bd280a5cc59fe220b9bc93",run: 48237201040,job: 148075112066};
+export const phpContainerOrigin={verifier: "34434595e99d74db90b8e3102b170fc2cac9164e",run: 48238784709,job: 148080414351};
 const plan=suite=>{
-	if(Object.hasOwn(nativeContainerFieldSuites,suite))return {lane:containerOrigin,key:"native",name:"Installed C and C++ alias and List record members",setup:"Install the pinned Lean toolchain and native compilers",build:"Build and exercise both alias and List releases twice",maxMiB:280};
-	assert.ok(["php-aliases","php-variants"].includes(suite));return {lane:phpContainerOrigin,key:"php",name:"Installed PHP alias, variant and List record members",setup:"Install the pinned Lean toolchain and downstream Composer tools",build:"Build and exercise both alias and variant releases twice",maxMiB:170};
+	if(Object.hasOwn(nativeContainerFieldSuites,suite))return {lane: containerOrigin,key: "native",name: "Installed C and C++ alias and List record members",setup: "Install the pinned Lean toolchain and native compilers",build: "Build and exercise both alias and List releases twice",maxMiB: 280};
+	assert.ok(["php-aliases","php-variants"].includes(suite));return {lane: phpContainerOrigin,key: "php",name: "Installed PHP alias, variant and List record members",setup: "Install the pinned Lean toolchain and downstream Composer tools",build: "Build and exercise both alias and variant releases twice",maxMiB: 170};
 };
+/**
+ * Select the retained upload for this container suite.
+ *
+ * @param suite - Selected application or signature suite.
+ */
 export const containerUpload=suite=>"candidate-"+suite+"-fields-"+corpusCandidate+"-"+plan(suite).lane.verifier;
+/**
+ * Check the hosted container job and artifact identities.
+ *
+ * @param suite - Selected application or signature suite.
+ * @param run - Hosted workflow run metadata.
+ * @param job - Hosted job metadata.
+ * @param a - Archive metadata for the selected upload.
+ * @param events - Ordered events from the hosted job.
+ */
 export function checkContainerOrigin(suite,run,job,a,events)
 {
 	const {lane,key,name,setup,build,maxMiB}=plan(suite),v=lane.verifier,repo="seanmorris/lean-bridge";
@@ -27,6 +41,13 @@ export function checkContainerOrigin(suite,run,job,a,events)
 	assert.match(a.digest,/^sha256:[0-9a-f]{64}$/u);assert.ok(Date.parse(job.started_at)<=Date.parse(a.created_at)&&Date.parse(a.created_at)<=Date.parse(job.completed_at));
 	checkUploadEvent(events,a);
 }
+/**
+ * Match the recorded container comparison to the terminal log.
+ *
+ * @param events - Ordered events from the hosted job.
+ * @param suite - Selected application or signature suite.
+ * @param comparison - Digest of the verified comparison.
+ */
 export function checkContainerComparison(events,suite,comparison)
 {
 	plan(suite);assert.match(comparison,/^[0-9a-f]{64}$/u);

@@ -15,6 +15,7 @@ import {perlCursorSealedEntry,perlOwnedRecordSealedEntry,perlPairSealedEntry,per
  * @param pkg - One verified package-set entry.
  * @param build - Equal first and second build facts.
  * @param componentModule - Expected installed component namespace.
+ * @param inspect - Verify the distribution contents before accepting the package.
  */
 export async function perlProofArchive(records,pkg,build,componentModule="LeanBridge::DirectProofErasure",inspect)
 {
@@ -23,6 +24,14 @@ export async function perlProofArchive(records,pkg,build,componentModule="LeanBr
 	if(pkg.role==="component")assert.deepEqual([result.manifest.files["model.json"],result.manifest.files["binding-ir.json"]],[build.modelSha256,build.bindingIrFileSha256]);
 	return result;
 }
+/**
+ * Inspect a CPAN distribution and verify its published module.
+ *
+ * @param handoff - Release handoff for the downstream application.
+ * @param pkg - Package record from the release receipt.
+ * @param componentModule - Expected public CPAN module name.
+ * @param inspect - Inspect the recorded producer output.
+ */
 export async function verifiedPerlDistribution(handoff,pkg,componentModule,inspect)
 {
 	assert.equal(pkg.artifacts.length,1); const [a]=pkg.artifacts, root=pkg.name+"-"+pkg.version;
@@ -32,7 +41,7 @@ export async function verifiedPerlDistribution(handoff,pkg,componentModule,inspe
 	files.delete("lean-bridge-package.json"); assert.deepEqual([...files.keys()].sort(),Object.keys(manifest.files).sort());
 	for(const [p,data] of files) assert.equal(sha256(data),manifest.files[p],p);
 	assert.deepEqual([manifest.backend,manifest.ecosystem,manifest.distribution,manifest.version,manifest.nativeRuntimeIdentity],["perl","cpan",pkg.name,pkg.version,pkg.runtimeIdentity]);
-	checkPerlEvidenceModule(componentModule,{archive:true});
+	checkPerlEvidenceModule(componentModule,{archive: true});
 	assert.equal(manifest.module,pkg.role==="component" ? componentModule : "LeanBridge::Runtime");
 	requireProofPerlVariants(manifest);
 	if(pkg.role==="runtime")assert.equal(manifest.files["lib/LeanBridge/Runtime/runtime.json"],pkg.runtimeIdentity);
@@ -64,9 +73,9 @@ export function checkProofPerlTrace(input)
 	assert.ok([input.workerLoader,input.tariffLoader,input.pairLoader,input.cursorLoader,input.ownedRecordLoader].filter(x=>x!==undefined).length<=1);
 	const sealed=input.ownedRecordLoader!==undefined?perlOwnedRecordSealedEntry(manifest,input.ownedRecordLoader,installation.outputSha256)
 		:input.cursorLoader!==undefined?perlCursorSealedEntry(manifest,input.cursorLoader,installation.outputSha256)
-		:input.pairLoader!==undefined?perlPairSealedEntry(manifest,input.pairLoader,installation.outputSha256)
-		:input.tariffLoader!==undefined?perlTariffSealedEntry(manifest,input.tariffLoader,installation.outputSha256)
-		:input.workerLoader!==undefined?perlWorkerSealedEntry(manifest,input.workerLoader,installation.outputSha256):null;
+			:input.pairLoader!==undefined?perlPairSealedEntry(manifest,input.pairLoader,installation.outputSha256)
+				:input.tariffLoader!==undefined?perlTariffSealedEntry(manifest,input.tariffLoader,installation.outputSha256)
+					:input.workerLoader!==undefined?perlWorkerSealedEntry(manifest,input.workerLoader,installation.outputSha256):null;
 	const original=Object.entries(manifest.files).filter(([p])=>p.startsWith("lib/")).map(([p,sha256])=>sealed?.path===p.slice(4)?sealed:{path: p.slice(4),sha256,origin: "prepared-payload"});
 	assert.deepEqual(trace.files,[...original,{path: "auto/"+relative+"/"+stem+".so",sha256: installation.outputSha256,origin: operation}]);
 	for(const f of trace.files) assert.equal(files[base+f.path]?.sha256,f.sha256);
@@ -110,7 +119,7 @@ export async function qualifyPerlTracePair(input)
 	const abis=[];for(const role of ["runtime","component"])
 	{
 		const {manifest,archive}=packages[role], trace=await json(role+"-trace"), installation=await json(role+"-install");
-		checkProofPerlTrace({manifest,installation,trace,files,identity: row.interpreter.identity,mode,tariffLoader:packages[role].tariffLoader});
+		checkProofPerlTrace({manifest,installation,trace,files,identity: row.interpreter.identity,mode,tariffLoader: packages[role].tariffLoader});
 		abis.push(installation.abi);
 		assert.deepEqual(row.traces[role],{archive,receipt: sha256(canonicalJson(installation)),trace: sha256(canonicalJson(trace)),operation: installation.operation});
 	}

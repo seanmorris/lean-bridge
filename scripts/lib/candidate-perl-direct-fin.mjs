@@ -14,6 +14,12 @@ export const perlFinSources="9df882d2f142b3fb851322b520fcdccf5f1d3aad953d91184b4
 export const repairedPerlFinSources="cd39a0c61249766d258bf361392bb4124ac96b2c0868399529900526a93ae020";
 export const perlFinTrees={"ordinary-source": "be23fe76043d073f397e851b9d73eb525ed5c104f05c49bf79ffbeba7e5eed1c","reviewed-ir": "e5f00f8e5a4107fe77b7d044fa875e959976d2809c2cae45dba05abab7f04666"};
 export const perlFinOutput="perl-fin-ok:2024\n";
+/**
+ * Read the original Fin client and CPAN release inputs.
+ *
+ * @param checkout - Path to the immutable producer checkout.
+ * @param repair - Select the repaired product instead of the original control.
+ */
 export async function perlDirectFinInputs(checkout,repair=false)
 {
 	const {load,sources}=await directFinInputs(checkout,repair),{reviewedScalarHostIr}=await load("tests/helpers/reviewed-scalar-host-fixture.mjs");
@@ -24,13 +30,25 @@ export async function perlDirectFinInputs(checkout,repair=false)
 	const original=readDirectFinScript("perl",await readFile(join(checkout,paths[0]),"utf8"),perlFinOriginal),boundary=await readFile(new URL("../../tests/fixtures/candidate-direct-fin/bounds.pl",import.meta.url));
 	assert.equal(sha256(boundary),perlFinBoundary);return {sources,load,review,client: {perl: original},bounds: {perl: boundary}};
 }
-/** Preserve both separately installable distributions; a map keyed only by target would lose one archive. */
+/**
+ * Preserve both separately installable distributions; a map keyed only by target would lose one archive.
+ *
+ * @param packages - Packages supplied to the installed application.
+ */
 export function perlFinArchives(packages)
 {
 	assert.deepEqual(packages.map(p=>p.role).sort(),["component","runtime"]);
-	for(const p of packages){assert.equal(p.target,"cpan");assert.equal(p.artifacts.length,1);}
+	for(const p of packages)
+	{assert.equal(p.target,"cpan");assert.equal(p.artifacts.length,1);}
 	return Object.fromEntries(packages.map(p=>[p.role,p.artifacts[0]]));
 }
+/**
+ * Check Fin observations across the selected Perl interpreters.
+ *
+ * @param profile - Selected host and toolchain profile.
+ * @param client - Downstream application under test.
+ * @param configurations - Perl interpreter configurations under test.
+ */
 export function perlDirectFinObserved(profile,client,configurations=perlProofConfigs)
 {
 	assert.equal(profile,"perl");
