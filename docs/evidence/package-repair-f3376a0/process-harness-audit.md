@@ -109,11 +109,33 @@ To reproduce, use the HostNull and packet environments from the package audit. R
 
 The historical [Java and Kotlin HostNull receipt](../successor-c601940/jvm-host-null-hosted.json) also reproduced byte-for-byte with the guarded local JVM launcher. The original caller and bounds probe ran on both routes before and after relocation. Use Maven 3.8.7 with the locked dependency seed and run `node scripts/replay-candidate-managed-host-null.mjs --successor jvm "$successor" --execute "$scratch/successor-hostnull-jvm.json" 48956531018 150575738463` against the clean `c601940` checkout. The resulting SHA-256 is `8f1d58810700d0b8a6314e2c8d5a09ad7323825871e0c4edb584e15ced551765`.
 
+## C, C++ and Wasmtime signatures
+
+All 36 fresh SDK deployments reproduced the original application records byte for byte. The six combinations of author route and target ran on both products for each of three contracts: [proof argument removal](native-proof-signature.json), [optional arguments](native-optional-signature.json) and [dependent bounds](native-dependent-signature.json). The verifier checked the [proof](native-proof-signature-control.json), [optional](native-optional-signature-control.json) and [dependent](native-dependent-signature-control.json) controls against the original compiler records. This rechecks 24 positions, including calls after moving the installation and after reusing its original path.
+
+Stage each product separately following the [signature](README.md#native-signature-sdks-optional-arguments-and-erased-proofs) and [dependent bound](README.md#native-signatures-bounds-supplied-by-the-caller) instructions. For each family (`direct-proof-erasure`, `optional-parameter`, `dependent-fin`) use a fresh reports directory and the pinned consumer image:
+
+```sh
+for route in ordinary reviewed; do
+  for target in c cpp wit-wasi; do
+    LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-native-signature.mjs \
+      "$family" "$stage" "$route" "$target" "$reports/$family-$route-$target.json"
+  done
+done
+node scripts/collect-signature-applications.mjs "$family" "$stage" "$reports" "$output"
+```
+
+Compare the earlier output with its complete control file and the repaired output with the canonical `applications` object in its receipt.
+
 ## Managed iterator shutdown
 
 The guarded Dials applications use the original 90-second deadline and output budget. Java and Kotlin run both iteration and shutdown in a fresh working directory. The repaired client runs each again after relocation, with only the Java base module available. The [earlier Maven receipt](../candidate-226b7fe8/jvm-immediate.json) reproduced byte for byte. The repaired report matched the full `result` in the [Maven iterator receipt](maven-iterator-installs.json), SHA-256 `882321f280948341b63d9bae6de659f7e14ed083040eeb8cd4b46069f3549998` for that result. These are four existing positions.
 
 Use the Java, Kotlin and offline Maven setup in the [JVM replay workflow](../../../.github/workflows/candidate-jvm-immediate-replay.yml). Run `node "$verifier/scripts/replay-candidate-jvm-immediate.mjs" "$PWD" "$output"` from the earlier checkout and repeat with a new output and `--repair` from the repaired checkout. The repaired run uses `LEAN_BRIDGE_DIALS_JRE` for the runtime-only Java installation.
+
+The guarded C# replay verified two positions. The [original NuGet report](../candidate-226b7fe8/clr-immediate.json) matched byte for byte, as did the complete `result` in the [repaired report](nuget-iterator-installs.json), SHA-256 `9defa116a0d8278ef9d61e6c3a9633e8fece435956e96fd34f30d49398678b12`. Both callers ran on an SDK-free runtime. The repaired replay repeated the iteration, shutdown and boundary checks after relocation.
+
+Follow the [C# replay workflow](../../../.github/workflows/candidate-clr-immediate-replay.yml) with SDK 8.0.424, .NET 8.0.30 and the `dotnet` launcher from the Linux x64 10.0.16 runtime (SHA-256 `288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf` for the launcher). Use a private `TMPDIR` **outside any Git checkout**. MSBuild adds the enclosing checkout's revision to the caller's informational version, even with path mapping and debug output disabled. An identical probe returned `1.0.0+<commit>` inside a checkout and `1.0.0` outside it. Moving the scratch directory restored the original caller hashes without changing any comparison.
 
 ## Managed proof erasure
 
