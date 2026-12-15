@@ -35,6 +35,9 @@ export function checkManagedSignatureResults(profile,outputs)
  * @param options.environment - Paths to the hosted downstream compilers and Maven seed.
  * @param options.source - Original candidate consumer bytes.
  * @param options.bounds - Independent boundary consumer bytes.
+ * @param options.invalid - Caller source containing the expected invalid operations.
+ * @param options.negativeSites - Signature sites expected to reject invalid calls.
+ * @param options.checkResults - Validate the observed caller outputs.
  */
 export async function runManagedSignatureClient({load,profile,pkg,handoff,environment,source,bounds,invalid,negativeSites,checkResults=checkManagedSignatureResults})
 {
@@ -64,13 +67,14 @@ export async function runManagedSignatureClient({load,profile,pkg,handoff,enviro
 			assert.deepEqual([first.stderr,next.stderr],["",""]);observations.push({id,source: sha256(bytes),original: first.stdout,relocated: next.stdout,closure});await rm(moved,{recursive: true});
 		}
 		let negative;
-		if(invalid){
-			const root=join(scratch,"invalid");await mkdir(root);await writeFile(join(root,"consumer."+ext),invalid,{flag:"wx"});
+		if(invalid)
+		{
+			const root=join(scratch,"invalid");await mkdir(root);await writeFile(join(root,"consumer."+ext),invalid,{flag: "wx"});
 			const {managedCompilationDiagnostic,managedDiagnosticCount,managedDiagnosticPattern}=await load("tests/helpers/optional-parameter-installed-contract.mjs");
-			await assert.rejects((jvm?installFinContainerEdgeJvm:installFinContainerEdgeDotnet)({profile,root,archive:file,archiveSha256:ar.sha256,environment,command:environment.LEAN_BRIDGE_DOTNET}),e=>{
+			await assert.rejects((jvm?installFinContainerEdgeJvm:installFinContainerEdgeDotnet)({profile,root,archive: file,archiveSha256: ar.sha256,environment,command: environment.LEAN_BRIDGE_DOTNET}),e=>{
 				const diagnostic=managedCompilationDiagnostic(e),count=managedDiagnosticCount(profile,diagnostic);assert.match(diagnostic,managedDiagnosticPattern(profile));assert.ok(count>=2);
 				const lines=negativeSites(profile,invalid,diagnostic,managedDiagnosticPattern(profile));
-				negative={source:sha256(invalid),count,lines,diagnostic};return true;
+				negative={source: sha256(invalid),count,lines,diagnostic};return true;
 			});
 		}
 		const checks=checkResults(profile,observations.map(o=>[o.original,o.relocated]));return {archive: ar.sha256,...jvm?{resolution}:{},observations,checks,...negative?{negative}:{}};

@@ -7,6 +7,16 @@ import {withBoundedCandidateArchive} from "./candidate-bounded-archive.mjs";
 import {directFinRoutes} from "./candidate-direct-fin.mjs";
 import {fetchCandidateTrialOrigin} from "./candidate-trial-origin.mjs";
 
+/**
+ * Inspect the uploaded Fin archives for the selected consumer.
+ *
+ * @param options - Selected upload lane, inspection callback and archive limits.
+ * @param options.args - Arguments for the selected operation.
+ * @param options.host - Downstream runtime or language.
+ * @param options.spec - Producer settings for this suite.
+ * @param options.inspect - Inspect the recorded producer output.
+ * @param options.maxMiB - Maximum upload size in MiB.
+ */
 export async function replayFinUploads({args,host,spec,inspect,maxMiB})
 {
 	const [run,job,out,...zips]=args;assert.ok(/^\d+$/u.test(run)&&/^\d+$/u.test(job)&&out&&[0,2].includes(zips.length),"Expected <run> <job> <new receipt> [ordinary ZIP reviewed ZIP]");

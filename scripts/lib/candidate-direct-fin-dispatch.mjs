@@ -5,14 +5,26 @@ import {join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
 
 export const directFinCDispatch=[
-	["start",0,[0,0,0,0,0,0]],["public-valid-mirror",0,[1,0,0,1,0,0]],
-	["public-invalid-mirror",1,[1,0,0,1,0,0]],["public-invalid-impossible",1,[1,0,0,1,0,0]],
-	["public-invalid-label",1,[1,0,0,1,0,0]],["public-valid-label",0,[1,0,1,1,0,1]],
-	["raw-invalid-mirror",1,[1,0,1,2,0,1]],["raw-invalid-impossible",1,[1,0,1,2,1,1]],
-	["raw-valid-mirror",1,[2,0,1,3,1,1]],["raw-invalid-mirror-large",1,[2,0,1,4,1,1]]
+	["start",0,[0,0,0,0,0,0]],["public-valid-mirror",0,[1,0,0,1,0,0]]
+	, ["public-invalid-mirror",1,[1,0,0,1,0,0]]
+	, ["public-invalid-impossible",1,[1,0,0,1,0,0]]
+	, ["public-invalid-label",1,[1,0,0,1,0,0]]
+	, ["public-valid-label",0,[1,0,1,1,0,1]]
+	, ["raw-invalid-mirror",1,[1,0,1,2,0,1]]
+	, ["raw-invalid-impossible",1,[1,0,1,2,1,1]]
+	, ["raw-valid-mirror",1,[2,0,1,3,1,1]]
+	, ["raw-invalid-mirror-large",1,[2,0,1,4,1,1]]
 ];
 
-/** Observe a valid public dispatch and verify invalid public values never enter the typed Lean function. */
+/**
+ * Observe a valid public dispatch and verify invalid public values never enter the typed Lean function.
+ *
+ * @param options - C consumer directory and compiler inputs.
+ * @param options.load - Load a helper from the immutable product checkout.
+ * @param options.consumer - Root of the installed consumer.
+ * @param options.pkg - Package record from the release receipt.
+ * @param options.leanPrefix - Path to the producer's Lean installation.
+ */
 export async function observeDirectFinC({load,consumer,pkg,leanPrefix})
 {
 	const root=join(consumer,"c"),installed=join(root,pkg.name+"-"+pkg.version+"-c");

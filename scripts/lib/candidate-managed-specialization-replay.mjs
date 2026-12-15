@@ -28,7 +28,15 @@ export function checkManagedSignatureTrace(host,t,pkg,sources)
 	checkManagedPackageTrace(host,t,pkg,"org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar",[sources[signatureManagedSources.client(host)],sources[signatureManagedSources.boundary(host)]]);
 	assert.equal(t.checks,checkManagedSignatureResults(host,t.observations.map(o=>[o.original,o.relocated])));
 }
-/** Match the two compiled clients, dependency closure and installed runtime to the published artifact. */
+/**
+ * Match the two compiled clients, dependency closure and installed runtime to the published artifact.
+ *
+ * @param host - Downstream runtime or language.
+ * @param t - Recorded trial or its toolchain metadata.
+ * @param pkg - Package record from the release receipt.
+ * @param jarPath - Resolved Maven path of the release JAR.
+ * @param sourceHashes - Expected application source digests.
+ */
 export function checkManagedPackageTrace(host,t,pkg,jarPath,sourceHashes)
 {
 	const jvm=host!=="dotnet";assert.ok(hosts.includes(host));assert.equal(t.archive,pkg.archive);
@@ -61,24 +69,67 @@ export async function replayManagedSignatureClients(opts)
 	assert.match(c.tools.java,/22\.0\.2/u);assert.match(c.tools.javac,/22\.0\.2/u);assert.equal(c.tools.kotlin,"2.2.0");assert.ok(c.tools.dotnet.includes("8.0.424"));
 	return {packages,rows: c.runs,tools: c.tools,contract,unavailable: c.unavailable};
 }
-/** Open both native packages and bind every original archive member to the first build's exact model. */
+/**
+ * Open both native packages and bind every original archive member to the first build's exact model.
+ *
+ * @param options - Expected Maven and NuGet release identities.
+ * @param options.root - Root directory for this isolated replay.
+ * @param options.handoff - Release handoff for the downstream application.
+ * @param options.receipt - Authenticated package receipt.
+ * @param options.identity - Expected producer and application identity.
+ * @param options.modelBytes - Original serialized binding model.
+ * @param options.settings - Target configuration for the selected suite.
+ * @param options.artifact - Published package or hosted upload under review.
+ * @param options.namespace - Namespace for the generated component.
+ * @param options.checkComponent - Validate the component against the retained identity.
+ */
 export async function inspectManagedHandoff({root,handoff,receipt,identity,modelBytes,settings,artifact,namespace,checkComponent})
 {
 	const packages=await readManagedPackages({root,handoff,receipt,identity,modelBytes,settings,artifact,namespace,checkComponent});
 	assert.equal(packages.maven.runtime,packages.nuget.runtime);assert.equal(packages.maven.component,packages.nuget.component);
 	return packages;
 }
-/** Inspect a NuGet-only handoff without relaxing the paired Maven/NuGet checks above. */
+/**
+ * Inspect a NuGet-only handoff without relaxing the paired Maven/NuGet checks above.
+ *
+ * @param root - Root directory for this isolated replay.
+ * @param receipt - Authenticated package receipt.
+ * @param identity - Expected producer and application identity.
+ * @param modelBytes - Original serialized binding model.
+ */
 export async function inspectRecursiveNugetPackage(root,receipt,identity,modelBytes)
 {
-	const settings={nuget:{name:"Lean.Structured",version:"1.0.0"}};
+	const settings={nuget: {name: "Lean.Structured",version: "1.0.0"}};
 	return (await readManagedPackages({root,receipt,identity,modelBytes,settings})).nuget;
 }
-/** Inspect a NuGet entry after its complete, possibly multi-ecosystem handoff was authenticated. */
-export async function inspectNugetEntry(handoff,entry,identity,modelBytes,setting){
+/**
+ * Inspect a NuGet entry after its complete, possibly multi-ecosystem handoff was authenticated.
+ *
+ * @param handoff - Release handoff for the downstream application.
+ * @param entry - Package entry to inspect.
+ * @param identity - Expected producer and application identity.
+ * @param modelBytes - Original serialized binding model.
+ * @param setting - Target package settings.
+ */
+export async function inspectNugetEntry(handoff,entry,identity,modelBytes,setting)
+{
 	assert.equal(entry.target,"nuget");
-	return (await readManagedPackages({handoff,receipt:{packages:[entry]},identity,modelBytes,settings:{nuget:setting}})).nuget;
+	return (await readManagedPackages({handoff,receipt: {packages: [entry]},identity,modelBytes,settings: {nuget: setting}})).nuget;
 }
+/**
+ * Read the managed packages and verify the expected component and binding identities.
+ *
+ * @param options - Managed package locations, expected metadata and validation hooks.
+ * @param options.root - Root directory for this isolated replay.
+ * @param options.handoff - Release handoff for the downstream application.
+ * @param options.receipt - Authenticated package receipt.
+ * @param options.identity - Expected producer and application identity.
+ * @param options.modelBytes - Original serialized binding model.
+ * @param options.settings - Target configuration for the selected suite.
+ * @param options.artifact - Published package or hosted upload under review.
+ * @param options.namespace - Namespace for the generated component.
+ * @param options.checkComponent - Validate the component against the retained identity.
+ */
 async function readManagedPackages({root,handoff=join(root,"handoff"),receipt,identity,modelBytes,settings,artifact,namespace,checkComponent})
 {
 	const packages={},model=JSON.parse(modelBytes);assert.deepEqual(receipt.packages.map(p=>p.target).sort(),Object.keys(settings).sort());

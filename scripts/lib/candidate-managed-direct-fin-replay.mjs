@@ -15,12 +15,27 @@ import {replayDirectFinHostRoute} from "./candidate-direct-fin-host-replay.mjs";
 
 export const managedDirectVerifier="6b7c6fdef9a4a0c59fcd5a4c66c09a42d54ed9ff";
 export const managedDirectSpec={
-	groups: directFinRoutes,verifier: managedDirectVerifier,workflow: "candidate-managed-direct-fin.yml",tag: "ci/vo1224-managed-direct-fin/",
-	title: "Install both direct Fin Maven and NuGet builds in three managed languages",start: "clean managed build and installed Fin callers",finish: "Verified managed Fin routes: ",
-	steps: ["Check out the verifier and boundary clients","Check out the immutable candidate","Install pinned Lean and downstream managed tools","Run both clean builds and all relocated managed callers",
-		...directFinRoutes.map(r=>"Retain "+r+" managed packages and both original installations")],
-	uploads: Object.fromEntries(directFinRoutes.map(r=>[r,["managed-direct-fin-"+r+"-"+corpusCandidate+"-",256]]))
+	groups: directFinRoutes
+	, verifier: managedDirectVerifier
+	, workflow: "candidate-managed-direct-fin.yml"
+	, tag: "ci/vo1224-managed-direct-fin/"
+	, title: "Install both direct Fin Maven and NuGet builds in three managed languages"
+	, start: "clean managed build and installed Fin callers"
+	, finish: "Verified managed Fin routes: "
+	, steps: [
+		"Check out the verifier and boundary clients"
+		, "Check out the immutable candidate"
+		, "Install pinned Lean and downstream managed tools"
+		, "Run both clean builds and all relocated managed callers"
+		, ...directFinRoutes.map(r=>"Retain "+r+" managed packages and both original installations")]
+	, uploads: Object.fromEntries(directFinRoutes.map(r=>[r,["managed-direct-fin-"+r+"-"+corpusCandidate+"-",256]]))
 };
+/**
+ * Read the managed direct Fin author inputs.
+ *
+ * @param group - Package group under review.
+ * @param blob - Read a pinned file from the producer revision.
+ */
 function inputs(group,blob)
 {
 	for(const [h,v] of Object.entries(managedFinHosts))
@@ -32,6 +47,17 @@ function inputs(group,blob)
 	}
 	checkManagedFinTools(group.tools);
 }
+/**
+ * Inspect the managed Fin archives and generated JVM and CLR declarations.
+ *
+ * @param options - Managed Fin build receipt and published archives.
+ * @param options.root - Root directory for this isolated replay.
+ * @param options.receipt - Authenticated package receipt.
+ * @param options.release - Release identity from the producer.
+ * @param options.modelBytes - Original serialized binding model.
+ * @param options.handoff - Release handoff for the downstream application.
+ * @param options.artifacts - Published artifacts grouped by target.
+ */
 async function open({root,receipt,release,modelBytes,handoff,artifacts})
 {
 	const packages=await inspectManagedHandoff({root,receipt,identity: release,modelBytes,settings: managedFinSettings,artifact: "native-fin",namespace: "org/leanbridge/native_fin"});
@@ -44,9 +70,23 @@ async function open({root,receipt,release,modelBytes,handoff,artifacts})
 	const clr=checkFinClr(await readPackageMetadata(reader,"FinSurface",[join(handoff,artifacts.nuget[0].path)]),packages.nuget);
 	return {packages,surfaces: {jvm,clr}};
 }
-/** Bind the complete managed handoff to its source-free clients. */
+/**
+ * Bind the complete managed handoff to its source-free clients.
+ *
+ * @param root - Root directory for this isolated replay.
+ * @param route - Ordinary Lean source or reviewed binding route.
+ * @param origin - Verified producer and upload identities.
+ * @param blob - Read a pinned file from the producer revision.
+ */
 export function replayManagedDirectRoute(root,route,origin,blob)
 {
-	return replayDirectFinHostRoute(root,route,origin,blob,{verifier: managedDirectVerifier,sources: managedFinSources,bounds: managedFinBounds,settings: managedFinSettings,trees: managedFinTrees,inputs,open,
-		trial: (t,r,p,release,facts)=>managedDirectFinTrial(t,r,p,release,facts.packages)});
+	return replayDirectFinHostRoute(root,route,origin,blob,{
+		verifier: managedDirectVerifier
+		, sources: managedFinSources
+		, bounds: managedFinBounds
+		, settings: managedFinSettings
+		, trees: managedFinTrees
+		, inputs
+		, open
+		, trial: (t,r,p,release,facts)=>managedDirectFinTrial(t,r,p,release,facts.packages)});
 }
