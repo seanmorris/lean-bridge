@@ -1,9 +1,9 @@
 /** @file Validate the support-summary wiring against the actual coverage producer. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
+import {mkdir, mkdtemp, readFile, rename, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {dirname, join} from "node:path";
 import {aggregateConsumerMatrix, matrixMarkdown} from "../../scripts/lib/consumer-matrix-report.mjs";
 import {createConsumerPerformance} from "../../src/adoption/consumer-performance.mjs";
 import {readConsumerSupport} from "../../src/adoption/consumer-support.mjs";
@@ -47,7 +47,8 @@ export async function checkMatrixReport(evidence)
 	const needs = Object.fromEntries(ids.map(id => [id, {result: "success"}]));
 	const installed = JSON.stringify({...evidence, revision});
 	needs.documentation.outputs = {installed, unrelated: "do-not-export"};
-	const aggregate = context => aggregateConsumerMatrix({result: "passed"}, workflow, JSON.stringify(context), revision);
+	const inventory = JSON.parse(await readFile("docs/type-surface.v1.json", "utf8"));
+	const aggregate = context => aggregateConsumerMatrix({result: "passed"}, workflow, JSON.stringify(context), revision, inventory);
 	const good = aggregate(needs);
 	assert.equal(good.result, "passed");
 	assert.deepEqual(Object.keys(good.jobs).sort(), ids.sort());
@@ -60,7 +61,16 @@ export async function checkMatrixReport(evidence)
 	}
 	assert.equal(aggregate({...needs, extra: {result: "success"}}).result, "failed");
 	assert.equal(aggregate({...needs, "wasi-qualifications": undefined}).result, "failed");
+	const swapped = structuredClone(evidence);
+	swapped.profiles.java.installed--;
+	swapped.profiles.kotlin.installed++;
+	const reduced = structuredClone(evidence);
+	reduced.profiles.perl.compilerOnly--;
+	reduced.earlierCompilerOnly--;
+	reduced.compilerControlsVerifiedOnRepair--;
 	const invalidClaims = [null, "{", installed.replace(revision, "b".repeat(40))
+		, JSON.stringify({...swapped, revision})
+		, JSON.stringify({...reduced, revision})
 		, JSON.stringify({...evidence, revision, profiles: {...evidence.profiles, kotlin: undefined}})
 		, JSON.stringify({...evidence, revision, verifiedOnRepair: evidence.installable - 1})
 		, JSON.stringify({...evidence, revision, compilerControlsVerifiedOnRepair: 0})];
@@ -91,20 +101,54 @@ export async function checkMatrixReport(evidence)
 			return JSON.parse(await readFile(output, "utf8"));
 		};
 		const contract = await readConsumerSupport();
-		const save = async item => {
-			const path = join(results, item.id);
-			await mkdir(path);
-			await writeFile(join(path, "row.json"), JSON.stringify(observation(item)));
+		const folder = shard => join(results, "consumer-results-" + shard + "-" + revision);
+		const layout = {
+			node: ["node-javascript", "node-typescript"], browser: ["browser-javascript"]
+			, "native-c-family": ["c", "cpp"], "native-python": ["python"]
+			, "native-rust": ["rust"], "managed-dotnet": ["dotnet"]
+			, "managed-jvm": ["jvm"], "managed-ruby": ["ruby"]
+			, "php-native": ["php-native"], "php-wasm": ["php-wasm"]
+			, wasi: ["wit-wasi"], perl: ["perl"]
 		};
 		await mkdir(results);
 		assert.equal((await check(1)).validationError, "missing-consumer-results");
-		for(const item of contract.consumers) await save(item);
+		for(const [shard, consumers] of Object.entries(layout))
+		{
+			await mkdir(folder(shard));
+			for(const id of consumers)
+			{
+				const item = contract.consumers.find(row => row.id === id);
+				await writeFile(join(folder(shard), id + ".json"), JSON.stringify(observation(item)));
+			}
+		}
 		const report = await check(0);
 		assert.equal(report.consumers.length, contract.consumers.length);
 		assert.equal(report.retained.installed, evidence.installable);
+		assert.equal(report.artifacts.cpp, "consumer-results-native-c-family-" + revision);
 		assert.equal((await check(0, false)).jobs, undefined);
+		const correct = join(folder("managed-jvm"), "jvm.json");
+		const outside = join(dir, "jvm.json");
+		await rename(correct, outside);
+		const incomplete = await check(1);
+		assert.deepEqual(incomplete.missingConsumers, ["jvm"]);
+		assert.equal(incomplete.consumers.length, contract.consumers.length - 1);
+		assert.equal(incomplete.artifacts.cpp, report.artifacts.cpp);
+		assert.match(matrixMarkdown(incomplete), /Missing consumers: jvm/u);
+		await rename(outside, correct);
+		const mismatches = [
+			join(folder("managed-ruby"), "jvm.json")
+			, join(folder("managed-jvm"), "ruby.json")
+			, join(results, "consumer-results-managed-jvm-" + "b".repeat(40), "jvm.json")
+		];
+		for(const wrong of mismatches)
+		{
+			await mkdir(dirname(wrong), {recursive: true});
+			await rename(correct, wrong);
+			assert.equal((await check(1)).validationError, "wrong-consumer-artifact");
+			await rename(wrong, correct);
+		}
 		await mkdir(join(results, "duplicate"));
-		await writeFile(join(results, "duplicate", "row.json"), JSON.stringify(observation(contract.consumers[0])));
+		await writeFile(join(results, "duplicate", "jvm.json"), await readFile(correct));
 		const duplicate = await check(1);
 		assert.equal(duplicate.validationError, "duplicate-consumer-result");
 		assert.equal(duplicate.result, "failed");

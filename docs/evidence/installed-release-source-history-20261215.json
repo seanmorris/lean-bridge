@@ -298,6 +298,158 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "fdf7845c8718cd4cee36eef9990560fc1187be01",
+      "currentSha256": "473513cfc49c8dd4e2ab4d0f05e32c5b548cb9dc06b2ff10c75707af511c7330",
+      "edits": [
+        {
+          "start": 3073,
+          "current": "\tconst matrix = workflow && await import(\"./lib/consumer-matrix-report.mjs\");\n",
+          "previous": ""
+        },
+        {
+          "start": 3297,
+          "current": "\t\treport = matrix ? matrix.workflowObservations(contract, results, paths, root, process.env.GITHUB_SHA)\n\t\t\t: evaluateConsumerResults({ contract, results });\n",
+          "previous": "\t\treport = evaluateConsumerResults({ contract, results });\n"
+        },
+        {
+          "start": 3474,
+          "current": "\t\tif(!matrix) throw error;\n",
+          "previous": "\t\tif(!workflow) throw error;\n"
+        },
+        {
+          "start": 3734,
+          "current": "\t\tconst inventory = JSON.parse(await readFile(new URL(\"../docs/type-surface.v1.json\", import.meta.url), \"utf8\"));\n\t\treport = matrix.aggregateConsumerMatrix(report, await readFile(workflow, \"utf8\"),\n\t\t\tprocess.env.LEAN_BRIDGE_CONSUMER_NEEDS, process.env.GITHUB_SHA, inventory);\n\t\tdetails = matrix.matrixMarkdown(report);\n",
+          "previous": "\t\tconst { aggregateConsumerMatrix, matrixMarkdown } = await import(\"./lib/consumer-matrix-report.mjs\");\n\t\treport = aggregateConsumerMatrix(report, await readFile(workflow, \"utf8\"),\n\t\t\tprocess.env.LEAN_BRIDGE_CONSUMER_NEEDS, process.env.GITHUB_SHA);\n\t\tdetails = matrixMarkdown(report);\n"
+        }
+      ],
+      "path": "scripts/consumer-ci.mjs",
+      "previousSha256": "831688d4514ce660920d1a640f39babeca666c9cf46ef7c6fa0b20dcfd47cef4"
+    },
+    {
+      "baseline": "fdf7845c8718cd4cee36eef9990560fc1187be01",
+      "currentSha256": "2482ff9c37f974af7f38a595aa97148395ca99604c6721461c51c6317bb4f772",
+      "edits": [
+        {
+          "start": 109,
+          "current": "import {evaluateConsumerResults, expectedConsumerIds} from \"../../src/adoption/consumer-support.mjs\";\n",
+          "previous": "import {expectedConsumerIds} from \"../../src/adoption/consumer-support.mjs\";\n"
+        },
+        {
+          "start": 281,
+          "current": "import {join} from \"node:path\";\n\nconst shards = {\n\t\"node-javascript\": \"node\", \"node-typescript\": \"node\"\n\t, \"browser-javascript\": \"browser\"\n\t, \"php-native\": \"php-native\", \"php-wasm\": \"php-wasm\"\n\t, dotnet: \"managed-dotnet\", jvm: \"managed-jvm\", ruby: \"managed-ruby\"\n\t, perl: \"perl\", python: \"native-python\", rust: \"native-rust\"\n\t, c: \"native-c-family\", cpp: \"native-c-family\", \"wit-wasi\": \"wasi\"\n};\n\n/**\n * Bind each validated row to the exact artifact and checkout. The contract\n * checks all submitted rows and rejects duplicates before reporting a gap.\n *\n * @param contract - Versioned downstream support requirements.\n * @param results - Observations in the same order as their source files.\n * @param paths - Absolute paths under the non-merged artifact download.\n * @param root - Results directory.\n * @param revision - Commit under test.\n */\nexport function workflowObservations(contract, results, paths, root, revision)\n{\n\tlet report;\n\ttry\n\t{\n\t\treport = evaluateConsumerResults({contract, results});\n\t}\n\tcatch(error)\n\t{\n\t\tif(error.code !== \"missing-consumer-results\") throw error;\n\t\tconst present = new Set(results.map(row => row.consumer));\n\t\treport = {\n\t\t\tschemaVersion: 2\n\t\t\t, contractVersion: contract.contractVersion\n\t\t\t, result: \"failed\"\n\t\t\t, consumers: results\n\t\t\t, validationError: error.code\n\t\t\t, missingConsumers: contract.consumers.map(row => row.id).filter(id => !present.has(id))\n\t\t};\n\t}\n\tconst artifacts = {};\n\tfor(const [index, {consumer}] of results.entries())\n\t{\n\t\tconst artifact = `consumer-results-${shards[consumer]}-${revision}`;\n\t\tif(!Object.hasOwn(shards, consumer) || paths[index] !== join(root, artifact, consumer + \".json\"))\n\t\t\tthrow Object.assign(new Error(\"Unexpected observation artifact: \" + consumer), {code: \"wrong-consumer-artifact\"});\n\t\tartifacts[consumer] = artifact;\n\t}\n\treturn {...report, artifacts};\n}\n",
+          "previous": ""
+        },
+        {
+          "start": 2518,
+          "current": "// The summary checkout has no npm dependencies. Count requirements from the\n// live contract independently of the receipt parser in the documentation job.\nconst requiredCounts = (inventory, profile) => {\n\tconst excluded = new Set(inventory.baseline.exclusions.filter(row => row.profile === profile).map(row => row.shape));\n\tconst counts = {installed: 0, compilerOnly: 0};\n\tfor(const {id, family} of inventory.shapes)\n\t{\n\t\tif(excluded.has(id)) continue;\n\t\tfor(const position of inventory.families[family].positions)\n\t\t{\n\t\t\tconst kind = family === \"proof\" && position === \"result\" ? \"compilerOnly\" : \"installed\";\n\t\t\tcounts[kind] += inventory.paths.length;\n\t\t}\n\t}\n\treturn counts;\n};\n\nconst retainedCoverage = (text, revision, inventory) => {\n",
+          "previous": "const retainedCoverage = (text, revision) => {\n"
+        },
+        {
+          "start": 3518,
+          "current": "\tconst declared = new Set(inventory.profiles.map(row => row.id));\n\tif(inventory.profiles.length !== profiles.length || !profiles.every(id => declared.has(id))) return null;\n",
+          "previous": ""
+        },
+        {
+          "start": 3780,
+          "current": "\t\tconst row = data.profiles[id], required = requiredCounts(inventory, id);\n\t\tif(row?.installed !== required.installed || row.compilerOnly !== required.compilerOnly) return null;\n",
+          "previous": "\t\tconst row = data.profiles[id];\n\t\tif(!Number.isSafeInteger(row?.installed) || row.installed <= 0\n\t\t\t|| !Number.isSafeInteger(row.compilerOnly) || row.compilerOnly <= 0) return null;\n"
+        },
+        {
+          "start": 4760,
+          "current": " * @param inventory - Type-surface contract at that commit.\n",
+          "previous": ""
+        },
+        {
+          "start": 4824,
+          "current": "export function aggregateConsumerMatrix(report, workflow, context, revision, inventory)\n",
+          "previous": "export function aggregateConsumerMatrix(report, workflow, context, revision)\n"
+        },
+        {
+          "start": 5487,
+          "current": "\tconst retained = retainedCoverage(needs.documentation?.outputs?.installed, revision, inventory);\n",
+          "previous": "\tconst retained = retainedCoverage(needs.documentation?.outputs?.installed, revision);\n"
+        },
+        {
+          "start": 6364,
+          "current": "\t\t, ...(report.missingConsumers ? [\"Missing consumers: \" + report.missingConsumers.join(\", \")] : [])\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/lib/consumer-matrix-report.mjs",
+      "previousSha256": "94e0739275477314c4e6e30ead149f190e88587c81e2258ead20653bd78e1838"
+    },
+    {
+      "baseline": "fdf7845c8718cd4cee36eef9990560fc1187be01",
+      "currentSha256": "da4954ba119bbbf5bd1401ed12904e2ed75f56adc90636cad4d6be8f8335afe8",
+      "edits": [
+        {
+          "start": 174,
+          "current": "import {mkdir, mkdtemp, readFile, rename, rm, writeFile} from \"node:fs/promises\";\n",
+          "previous": "import {mkdir, mkdtemp, readFile, rm, writeFile} from \"node:fs/promises\";\n"
+        },
+        {
+          "start": 288,
+          "current": "import {dirname, join} from \"node:path\";\n",
+          "previous": "import {join} from \"node:path\";\n"
+        },
+        {
+          "start": 2159,
+          "current": "\tconst inventory = JSON.parse(await readFile(\"docs/type-surface.v1.json\", \"utf8\"));\n\tconst aggregate = context => aggregateConsumerMatrix({result: \"passed\"}, workflow, JSON.stringify(context), revision, inventory);\n",
+          "previous": "\tconst aggregate = context => aggregateConsumerMatrix({result: \"passed\"}, workflow, JSON.stringify(context), revision);\n"
+        },
+        {
+          "start": 2996,
+          "current": "\tconst swapped = structuredClone(evidence);\n\tswapped.profiles.java.installed--;\n\tswapped.profiles.kotlin.installed++;\n\tconst reduced = structuredClone(evidence);\n\treduced.profiles.perl.compilerOnly--;\n\treduced.earlierCompilerOnly--;\n\treduced.compilerControlsVerifiedOnRepair--;\n",
+          "previous": ""
+        },
+        {
+          "start": 3353,
+          "current": "\t\t, JSON.stringify({...swapped, revision})\n\t\t, JSON.stringify({...reduced, revision})\n",
+          "previous": ""
+        },
+        {
+          "start": 4664,
+          "current": "\t\tconst folder = shard => join(results, \"consumer-results-\" + shard + \"-\" + revision);\n\t\tconst layout = {\n\t\t\tnode: [\"node-javascript\", \"node-typescript\"], browser: [\"browser-javascript\"]\n\t\t\t, \"native-c-family\": [\"c\", \"cpp\"], \"native-python\": [\"python\"]\n\t\t\t, \"native-rust\": [\"rust\"], \"managed-dotnet\": [\"dotnet\"]\n\t\t\t, \"managed-jvm\": [\"jvm\"], \"managed-ruby\": [\"ruby\"]\n\t\t\t, \"php-native\": [\"php-native\"], \"php-wasm\": [\"php-wasm\"]\n\t\t\t, wasi: [\"wit-wasi\"], perl: [\"perl\"]\n",
+          "previous": "\t\tconst save = async item => {\n\t\t\tconst path = join(results, item.id);\n\t\t\tawait mkdir(path);\n\t\t\tawait writeFile(join(path, \"row.json\"), JSON.stringify(observation(item)));\n"
+        },
+        {
+          "start": 5237,
+          "current": "\t\tfor(const [shard, consumers] of Object.entries(layout))\n\t\t{\n\t\t\tawait mkdir(folder(shard));\n\t\t\tfor(const id of consumers)\n\t\t\t{\n\t\t\t\tconst item = contract.consumers.find(row => row.id === id);\n\t\t\t\tawait writeFile(join(folder(shard), id + \".json\"), JSON.stringify(observation(item)));\n\t\t\t}\n\t\t}\n",
+          "previous": "\t\tfor(const item of contract.consumers) await save(item);\n"
+        },
+        {
+          "start": 5695,
+          "current": "\t\tassert.equal(report.artifacts.cpp, \"consumer-results-native-c-family-\" + revision);\n",
+          "previous": ""
+        },
+        {
+          "start": 5838,
+          "current": "\t\tconst correct = join(folder(\"managed-jvm\"), \"jvm.json\");\n\t\tconst outside = join(dir, \"jvm.json\");\n\t\tawait rename(correct, outside);\n\t\tconst incomplete = await check(1);\n\t\tassert.deepEqual(incomplete.missingConsumers, [\"jvm\"]);\n\t\tassert.equal(incomplete.consumers.length, contract.consumers.length - 1);\n\t\tassert.equal(incomplete.artifacts.cpp, report.artifacts.cpp);\n\t\tassert.match(matrixMarkdown(incomplete), /Missing consumers: jvm/u);\n\t\tawait rename(outside, correct);\n\t\tconst mismatches = [\n\t\t\tjoin(folder(\"managed-ruby\"), \"jvm.json\")\n\t\t\t, join(folder(\"managed-jvm\"), \"ruby.json\")\n\t\t\t, join(results, \"consumer-results-managed-jvm-\" + \"b\".repeat(40), \"jvm.json\")\n\t\t];\n\t\tfor(const wrong of mismatches)\n\t\t{\n\t\t\tawait mkdir(dirname(wrong), {recursive: true});\n\t\t\tawait rename(correct, wrong);\n\t\t\tassert.equal((await check(1)).validationError, \"wrong-consumer-artifact\");\n\t\t\tawait rename(wrong, correct);\n\t\t}\n",
+          "previous": ""
+        },
+        {
+          "start": 6790,
+          "current": "\t\tawait writeFile(join(results, \"duplicate\", \"jvm.json\"), await readFile(correct));\n",
+          "previous": "\t\tawait writeFile(join(results, \"duplicate\", \"row.json\"), JSON.stringify(observation(contract.consumers[0])));\n"
+        }
+      ],
+      "path": "tests/helpers/consumer-matrix-report-checks.mjs",
+      "previousSha256": "e9d35fc1bc95cf9a6e9e2512d704596ed6510924a863923546a30686603e2cd6"
+    },
+    {
+      "baseline": "fdf7845c8718cd4cee36eef9990560fc1187be01",
+      "currentSha256": "fabd27357f022f08655d667c132b2c774dd6f951867beb9f226a5f584e1ed0c6",
+      "edits": [
+        {
+          "start": 14190,
+          "current": "The downstream summary checks these profile counts against the shapes, routes,\npositions and exclusions in the current type inventory. The counts describe\nthe retained product, not fresh calls on the workflow commit.\n\nFor the live run, each consumer row must come from its own shard's artifact\nfor the tested commit. The report records those artifact names. If a shard\ndoes not deliver its rows, the summary keeps the other validated rows, names\nthe missing consumers and fails. A duplicate row, renamed file or row from\nthe wrong shard also fails validation.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/README.md",
+      "previousSha256": "3d885549185e5aed9b134c8eef658b3ef6e19a724251f01919b811d935468c61"
+    },
+    {
       "baseline": "e14e2769892b4691edb9e62c1055db7500208827",
       "currentSha256": "31b6fb400913ac3fad8a00d101382462d2001677d05523886a6b086926746bd5",
       "edits": [

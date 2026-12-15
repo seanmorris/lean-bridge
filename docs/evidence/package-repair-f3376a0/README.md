@@ -124,6 +124,16 @@ Run `node scripts/compare-package-repair-coverage.mjs --check` from a checkout w
 
 The repaired product has 6,698 installed positions across 17 profiles. The other 34 positions are compiler refusals for proof results. They cannot substitute for installed calls. The per-profile totals in the strict report keep these two groups separate. This gate checks the retained releases; it does not treat a later source revision as a tested package.
 
+The downstream summary checks these profile counts against the shapes, routes,
+positions and exclusions in the current type inventory. The counts describe
+the retained product, not fresh calls on the workflow commit.
+
+For the live run, each consumer row must come from its own shard's artifact
+for the tested commit. The report records those artifact names. If a shard
+does not deliver its rows, the summary keeps the other validated rows, names
+the missing consumers and fails. A duplicate row, renamed file or row from
+the wrong shard also fails validation.
+
 ### Reusing earlier results
 
 Run `node scripts/compare-package-repair-coverage.mjs --worklist` for the remaining case IDs, grouped by host and type. In `worklist.earlierOnly`, each case lists the receipts that passed on the earlier release. In `worklist.unverifiedOnBoth`, the source names are leads for writing a consumer test, not passing evidence. Neither group includes compiler-only controls.

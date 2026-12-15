@@ -90,16 +90,18 @@ if(command === "validate")
 		}
 	};
 	const workflow = options.get("--workflow");
+	const matrix = workflow && await import("./lib/consumer-matrix-report.mjs");
 	let report;
 	try
 	{
 		await visit(root);
 		const results = await Promise.all(paths.sort().map(path => readFile(path, "utf8").then(JSON.parse)));
-		report = evaluateConsumerResults({ contract, results });
+		report = matrix ? matrix.workflowObservations(contract, results, paths, root, process.env.GITHUB_SHA)
+			: evaluateConsumerResults({ contract, results });
 	}
 	catch(error)
 	{
-		if(!workflow) throw error;
+		if(!matrix) throw error;
 		report = {
 			schemaVersion: 2
 			, contractVersion: contract.contractVersion
@@ -111,10 +113,10 @@ if(command === "validate")
 	let details = "";
 	if(workflow)
 	{
-		const { aggregateConsumerMatrix, matrixMarkdown } = await import("./lib/consumer-matrix-report.mjs");
-		report = aggregateConsumerMatrix(report, await readFile(workflow, "utf8"),
-			process.env.LEAN_BRIDGE_CONSUMER_NEEDS, process.env.GITHUB_SHA);
-		details = matrixMarkdown(report);
+		const inventory = JSON.parse(await readFile(new URL("../docs/type-surface.v1.json", import.meta.url), "utf8"));
+		report = matrix.aggregateConsumerMatrix(report, await readFile(workflow, "utf8"),
+			process.env.LEAN_BRIDGE_CONSUMER_NEEDS, process.env.GITHUB_SHA, inventory);
+		details = matrix.matrixMarkdown(report);
 	}
 	const output = options.get("--output") ?? "build/consumer-ci/report.json";
 	await writeJson(output, report);
