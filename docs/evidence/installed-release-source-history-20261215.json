@@ -298,6 +298,92 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "588b638e9754413097fc40041748b35310179408",
+      "currentSha256": "0f67418cb7ea6afd8eb17ce915047cab6e983793142018094cb18b69f085f3a7",
+      "edits": [
+        {
+          "start": 55576,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 266782,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 308045,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 408126,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 459205,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 513045,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 602246,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 814296,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 823918,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 844914,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 1125925,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 1285210,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        },
+        {
+          "start": 1325011,
+          "current": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
+          "previous": "          \"sha256\": \"f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "7d66e6880a58f81cf19d8eca7ca060d83ac81c8c5d46e548fcab9fa134e82cd8"
+    },
+    {
+      "baseline": "588b638e9754413097fc40041748b35310179408",
+      "currentSha256": "faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0",
+      "edits": [
+        {
+          "start": 1668,
+          "current": "      - name: Bound apt network waits\n        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n      - name: Install standalone resource build tools\n        timeout-minutes: 20\n        run: sudo apt-get update && sudo apt-get install -y build-essential curl zstd\n",
+          "previous": "      - uses: ./.github/actions/bounded-apt\n      - run: sudo apt-get update && sudo apt-get install -y build-essential curl zstd\n"
+        }
+      ],
+      "path": ".github/workflows/perl-consumer.yml",
+      "previousSha256": "f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4"
+    },
+    {
       "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
       "currentSha256": "15026987ada07979220da21e82566d19ec0aa732c59141fe9c804d5c5a8268f9",
       "edits": [

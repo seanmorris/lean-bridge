@@ -65,8 +65,12 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - uses: ./.github/actions/bounded-apt
-      - run: sudo apt-get update && sudo apt-get install -y build-essential curl zstd
+      - name: Bound apt network waits
+        uses: ./.github/actions/bounded-apt
+        timeout-minutes: 1
+      - name: Install standalone resource build tools
+        timeout-minutes: 20
+        run: sudo apt-get update && sudo apt-get install -y build-essential curl zstd
       - run: bash scripts/bootstrap-toolchains.sh --lean-only
       - uses: actions/cache@v4
         with:
