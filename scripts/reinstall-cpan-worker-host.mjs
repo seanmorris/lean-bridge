@@ -12,7 +12,8 @@ import {checkProofPerlTrace} from "./lib/candidate-perl-proof-install-check.mjs"
 import {checkPerlWorkerOutput,workerPerlFiles} from "./lib/candidate-perl-worker-contract.mjs";
 import {observeWorkerPerlTrace} from "./lib/candidate-perl-worker-seal.mjs";
 import {checkWorkerResolution,makeWorkerMirror,requestedWorkers} from "./lib/repaired-cpan-worker-mirror.mjs";
-const [handoff,deps,command,configuration,mode,route,sourcePin]=process.argv.slice(2);
+import {captureStockCpanWorkerInventory} from "./lib/stock-cpan-worker-inventory.mjs";
+const [handoff,deps,command,configuration,mode,route,sourcePin,...extra]=process.argv.slice(2);assert.ok(extra.length===0||(extra.length===1&&extra[0]==="--inventory"));
 assert.ok(["ordinary","reviewed"].includes(route)&&["prebuilt-only","build-xs"].includes(mode));
 const source=await readFile(join(handoff,"source.json"));assert.equal(sha256(source),sourcePin);
 const {roles:all,clients}=JSON.parse(source),roles={[route]:all[route].packs.component,peer:all.peer.packs.component,runtime:all[route].packs.runtime};
@@ -36,7 +37,7 @@ try{
 	const resolution=checkWorkerResolution(output.replaceAll(url,"file://<offline-mirror>"),feed.archives,args.slice(args.indexOf(prefix)+1));
 	await rm(setup,{recursive:true});await assert.rejects(lstat(mirror),{code:"ENOENT"});
 	for(const f of workerPerlFiles){const raw=await readFile(join(handoff,f));assert.equal(sha256(raw),clients[f]);await writeFile(join(app,f),raw,{flag:"wx"});}
-	const files=await checkedRecordPerlInstalledFiles(prefix),traces={},libBase="lib/perl5/"+identity.archname+"/",manifestRoot=join(root,"runtime-manifest");
+	const files=await checkedRecordPerlInstalledFiles(prefix),inventory=extra.length?await captureStockCpanWorkerInventory(prefix,files):null,traces={},libBase="lib/perl5/"+identity.archname+"/",manifestRoot=join(root,"runtime-manifest");
 	for(const [key,p] of Object.entries(roles)){
 		const relative=p.module.replaceAll("::","/"),tar=(entry)=>execFileSync("tar",["-xzOf",join(handoff,key+".tar.gz"),p.name+"-"+p.version+"/"+entry]);
 		const manifest=JSON.parse(tar("lean-bridge-package.json"));assert.equal(hash(manifest),p.manifest);
@@ -61,5 +62,5 @@ try{
 	const cold=await exercise(app),moved=join(root,"moved application");await rename(app,moved);await assert.rejects(lstat(app),{code:"ENOENT"});
 	const relocated=await exercise(moved);assert.deepEqual(relocated,cold);assert.deepEqual(await checkedRecordPerlInstalledFiles(join(moved,"prefix")),files);
 	const frontend={};for(const p of ["/usr/bin/cpanm","/usr/share/perl5/App/cpanminus/script.pm"])frontend[p]=sha256(await readFile(p));
-	console.log(canonicalJson({configuration,mode,route,interpreter,sourcePin,frontend,resolution,feed:feed.archives,index:feed.index,traces,files:hash(files),cold,relocated}));
+	console.log(canonicalJson({configuration,mode,route,interpreter,sourcePin,frontend,resolution,feed:feed.archives,index:feed.index,traces,files:hash(files),cold,relocated,...inventory?{inventory}:{}}));
 }finally{await rm(root,{recursive:true});}
