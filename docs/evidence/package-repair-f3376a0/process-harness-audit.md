@@ -158,6 +158,14 @@ Random downstream build directories gave different hashes for the CMake C execut
 
 For each library (`shop`, `telemetry`) and route (`ordinary-source`, `reviewed-ir`), use the pinned interpreter and native consumer environments. Run `node scripts/check-successor-native-oracle-upload.mjs <library> <route> <dir>/oracle-<library>-<route>-control.json --rehearse-scripting`, then repeat with `-repair.json` and `--repair`. Run `node scripts/replay-stock-oracle-native-clients.mjs <library> <route> <dir>/fixed-<library>-<route>.json`. Collect all twelve records with `node scripts/collect-stock-oracle-process-audit.mjs <dir> <new-output.json>`.
 
+## Portable Python, Ruby and Rust applications
+
+The [nested-record audit](portable-nested-process-audit.json) rechecks 30 existing positions across the full and result-only APIs. The [direct Fin audit](portable-direct-fin-process-audit.json) rechecks 12, including out-of-range calls. Both cover the original controls and repaired applications on both author routes. Python 3.11 and 3.12, Ruby and Rust ran the installed clients before and after relocation.
+
+The verifier records the two locally built Rust executables (consumer and bounds probe) separately for each installation. It reconstructs the complete guarded reports from their baselines and those executable hashes, then compares the reports in full. This preserves the original build records and requires the archives, dependency locks, client sources, observations and refusal checks to match. The historical nested controls use the original upload identities and the common by-name application records.
+
+Use the [portable replay commands](README.md) with the pinned consumer tools. In separate scratch directories, keep the nested controls as `nested-$route-$mode-control.json` alongside `nested-repaired.json`, and the Fin controls as `controls.json` alongside `portable-direct-fin.json`. If using a guest filesystem, make the temporary install path visible at the same absolute location inside the guest. Run `node scripts/collect-stock-portable-process-audit.mjs "$suite" "$scratch" "$scratch/audit.json"` for each suite (`nested` and `direct-fin`).
+
 ## Python collections: exact guarded replays
 
 The fresh [original](python-collections-control.json) and [repaired](python-collections.json) receipts match the linked files byte for byte. Their SHA-256 values are `ecf5a0cff939235652d44822335b023c2b6b0e29e5fc1c51e3ba81dd0aa21dd0` and `fc42e8cdaf72b16fb6a41c65f90dbb6fe8b68b028d2e734a62b1ee12e104f8f1`, respectively. No fields were dropped or rewritten. For each product and both authors, pip installed by name on Python 3.11.18 with each supported backport (4.6.0 and 4.16.0) and on Python 3.12.16 without a backport. The application and import probe ran before and after moving each of the 12 installations.

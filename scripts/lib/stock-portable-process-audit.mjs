@@ -1,0 +1,112 @@
+/** @file Compare entire named installs except for the separately recorded downstream Rust binaries. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {repairedPortableFinPositions} from "./repaired-portable-direct-fin-inventory.mjs";
+import {verifiedRepairedNestedCases} from "./repaired-portable-nested-observations.mjs";
+import {repairedPortableReceipts,verifiedPortableRepairCases} from "./repaired-portable-receipts.mjs";
+import {repairedRecursiveReceiptPositions} from "./repaired-portable-recursive-receipt.mjs";
+import {repairedPortableAliasCases} from "./repaired-portable-alias.mjs";
+
+const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
+const hash=value=>sha256(canonicalJson(value));
+const rust=run=>run.rust[0].executables;
+
+/**
+ * Reconstruct each historical nested control from the old upload and the common named observations.
+ * This is possible only because all twelve archives and the installed client contracts agree.
+ *
+ * @param check - Compare the full report and retain separate executable identities.
+ */
+async function nested(check)
+{
+	const previous=await read("../candidate-226b7fe8/portable-nested-records"),old=JSON.parse(previous);
+	const raw=await read("portable-nested"),repaired=JSON.parse(raw);
+	const positions=verifiedRepairedNestedCases(previous,raw);
+	for(const row of repaired.routes)
+	{
+		const {route,mode,local}=row,name=route+"-"+mode;
+		const upload=old.hosted.uploads[name].id;
+		const baseline={scope: "historical-nested-by-name-control",product: old.candidate,route,mode,parent: sha256(previous),upload,local};
+		await check("nested-"+name+"-control",baseline,v=>[rust(v.local)]);
+	}
+	await check("nested-repaired",repaired,v=>v.routes.map(row=>rust(row.local)));
+	return positions;
+}
+
+/**
+ * Check the paired controls and both original producer trials, including language-specific refusals.
+ *
+ * @param check - Compare the full report and retain separate executable identities.
+ */
+async function directFin(check)
+{
+	const previous=await read("../candidate-226b7fe8/portable-direct-fin");
+	const controls=await read("portable-direct-fin-install-controls"),raw=await read("portable-direct-fin");
+	assert.equal(sha256(raw),"43d810e78b7dfec41bcaa480ad1ce7144f62a52f15649b7b3ec37f94d9f18af1");
+	const repaired=JSON.parse(raw),positions=repairedPortableFinPositions(previous,controls,repaired,new Set());
+	await check("controls",JSON.parse(controls),v=>Object.values(v.controls).map(c=>rust(c.runs)));
+	await check("portable-direct-fin",repaired,v=>Object.values(v.routes).map(row=>rust(row.reinstalled)));
+	return positions;
+}
+
+/**
+ * Match the fresh installed callbacks to the exact release, leaving hosted executables untouched.
+ *
+ * @param check - Compare each full report with its original.
+ * @param suite - Checked callback, recursive value or alias.
+ */
+async function callback(check,suite)
+{
+	const name="portable-"+suite,raw=await read(name),record=JSON.parse(raw);
+	let positions;
+	if(suite==="recursive")
+	{
+		assert.equal(sha256(raw),"2b7a4195565515438801bf9a1e28f10f8482159bec8c99e843df13a3a1b9dac0");
+		positions=repairedRecursiveReceiptPositions(record);
+	}
+	else if(suite==="alias-callbacks")
+	{
+		assert.equal(sha256(raw),"703d7acdeabf7e32c13e4bc981b25cc940271af78f368f84dd0bd7d42fb9ad14");
+		positions=repairedPortableAliasCases(await read("portable-recursive"),record);
+		assert.deepEqual(positions,record.positions);
+	}
+	else positions=verifiedPortableRepairCases(suite,raw);
+	const key=suite==="alias-callbacks"?"runs":"local";
+	await check(name,record,v=>Object.values(v.routes).map(row=>row[key].rust.executables));
+	return positions;
+}
+
+/**
+ * Require every original record with only the digest of each local Cargo output substituted.
+ *
+ * @param suite - Named portable application family.
+ * @param source - Fresh canonical reports or an offline audit to reconstruct.
+ */
+export async function portableProcessAudit(suite,source)
+{
+	assert.ok(["nested","direct-fin","recursive","alias-callbacks"].includes(suite)||Object.hasOwn(repairedPortableReceipts,suite));
+	const full=typeof source==="function",reports={};
+	const check=async(name,baseline,outputs)=>{
+		const expected=structuredClone(baseline),targets=outputs(expected),fresh=full?await source(name):null;
+		const executables=full?outputs(fresh):source.reports[name].executables;
+		assert.equal(executables.length,targets.length,name);
+		for(const [i,pair] of executables.entries())
+		{
+			assert.deepEqual(Object.keys(pair).sort(),["bounds","consumer"]);
+			assert.notEqual(pair.bounds,pair.consumer);
+			for(const key of ["bounds","consumer"])
+			{
+				assert.match(pair[key],/^[0-9a-f]{64}$/u);
+				targets[i][key]=pair[key];
+			}
+		}
+		if(full)assert.deepEqual(fresh,expected,name);
+		reports[name]={baseline: hash(baseline),executables,observed: hash(expected)};
+	};
+	const qualify=suite==="nested"?nested:suite==="direct-fin"?directFin:callback;
+	const positions=await qualify(check,suite);
+	const receipt={suite,positions,reports};
+	if(!full)assert.deepEqual(receipt,source);
+	return receipt;
+}

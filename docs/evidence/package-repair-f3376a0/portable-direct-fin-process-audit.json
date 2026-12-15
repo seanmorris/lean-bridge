@@ -1,0 +1,47 @@
+{
+  "positions": [
+    "python/fin/ordinary-source/parameter",
+    "python/fin/ordinary-source/result",
+    "python/fin/reviewed-ir/parameter",
+    "python/fin/reviewed-ir/result",
+    "ruby/fin/ordinary-source/parameter",
+    "ruby/fin/ordinary-source/result",
+    "ruby/fin/reviewed-ir/parameter",
+    "ruby/fin/reviewed-ir/result",
+    "rust/fin/ordinary-source/parameter",
+    "rust/fin/ordinary-source/result",
+    "rust/fin/reviewed-ir/parameter",
+    "rust/fin/reviewed-ir/result"
+  ],
+  "reports": {
+    "controls": {
+      "baseline": "3a3ebe840626b78a08e7af4f0c028eed0471c4264e550084f26834ad5adfdca0",
+      "executables": [
+        {
+          "bounds": "c383849d71972f0f5e2a1db7edac031a38050599f4b49b0b993f1120855f6c12",
+          "consumer": "3e45bcf14d6cc53609d34f15a6738ccd583504e4d28362979c8aaf5b27ac71c7"
+        },
+        {
+          "bounds": "30e6c61c63d7c95f4748f80e882c436bca4308b353be1f53c5e2d72c805719fe",
+          "consumer": "77c39976ebcda1425a90e54d41d0cce527d62d49e3f1664f33db58777b0aad6b"
+        }
+      ],
+      "observed": "9a2f466af1653b64f2799c6f6cc6cf2154c277684c0177afb0de5f737b7cc850"
+    },
+    "portable-direct-fin": {
+      "baseline": "43d810e78b7dfec41bcaa480ad1ce7144f62a52f15649b7b3ec37f94d9f18af1",
+      "executables": [
+        {
+          "bounds": "f49adc56f75c66f5bd321d17d12320640658b54e74aa204153774e42aa0a0303",
+          "consumer": "4fe44dd38da6ad682b32b3be1c290c4f2f884066d023c3e891b3b92141d8d514"
+        },
+        {
+          "bounds": "a8a2efbdae7064b19c5c69cf1523ada76d2f7f71dcf9d403010cb593ab6fb7b3",
+          "consumer": "7e91d34e79c06f04807790905a52e267c7c764ac319973f74cc15b6c37f57f05"
+        }
+      ],
+      "observed": "30d404c3cff5fff6dd1684783af2df00c329e1e34f8f5ce49afe5c07505dc37c"
+    }
+  },
+  "suite": "direct-fin"
+}

@@ -1133,6 +1133,7 @@ const profileManifest = Object.freeze({
 		, "stock-nuget-path-audit"
 		, "stock-oracle-process-audit"
 		, "stock-perl-packet-process-audit"
+		, "stock-portable-process-audit"
 		, "stock-wit-process-audit"
 		, "stock-zend-process-audit"
 		, "repaired-zend-gauge-builds"
