@@ -9,11 +9,36 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import test from "node:test";
 import { installedReleaseStyle } from "../../scripts/lib/installed-release-style.mjs";
-import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
+import { beforeFinRefinementSource, finRefinementNormalizationPaths } from "./fin-refinement-source-history.mjs";
 import { beforeInstalledReleaseSource, installedReleaseHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
-import { sha256 } from "./source-history-digest.mjs";
+import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+test("old receipt path filters see every installed release and replay transition", async () => {
+	const replay = JSON.parse(await readFile(replayHistoryPath, "utf8"));
+	for(const { path } of [...history.updates, ...replay.updates])
+		assert.ok(finRefinementNormalizationPaths.includes(path), path);
+});
+
+test("scoped inventory hashing distinguishes equal-length text and never caches mutable input", () => {
+	const prefix = "x".repeat(32 * 1024 * 1024);
+	const a = prefix + "a", b = prefix + "b";
+	const digest = sha256(a), other = sha256(b);
+	assert.notEqual(digest, other);
+	const error = new Error("replay interrupted");
+	assert.throws(() => withInventoryDigest(() => {
+		assert.equal(sha256(a), digest);
+		assert.equal(withInventoryDigest(() => sha256(a)), digest);
+		assert.equal(sha256(b), other);
+		const bytes = Buffer.from(a);
+		assert.equal(sha256(bytes), digest);
+		bytes[bytes.length - 1]++;
+		assert.equal(sha256(bytes), other);
+		throw error;
+	}), error);
+	assert.equal(withInventoryDigest(() => sha256(a)), digest);
+});
+
 test("release style pins cover only exact reviewed bytes and never mask correctness diagnostics", async () => {
 	const { files, processor } = installedReleaseStyle;
 	const style = { ruleId: "jsdoc/require-file-overview" };

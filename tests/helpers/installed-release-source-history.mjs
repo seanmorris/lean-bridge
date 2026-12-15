@@ -14,7 +14,7 @@ let index;
 const transitions = () => {
 	if(index) return index;
 	const bytes = readFileSync(new URL("../../" + installedReleaseHistoryPath, import.meta.url));
-	assert.equal(sha256(bytes), "39e84cb78973cf6c52c7fe49bda02cc7edf91a58277d808e68758636dea13d2e");
+	assert.equal(sha256(bytes), "e2c4d6fb0ddeb7ce825eefe86249bd3279ef066a9a69ef703e4ec182a0b3a343");
 	const history = JSON.parse(bytes);
 	assert.equal(history.schemaVersion, 1);
 	const grouped = Map.groupBy(history.updates, update => update.path);
@@ -35,6 +35,10 @@ const transitions = () => {
 	index = { grouped, producer };
 	return index;
 };
+
+// Some older archive readers filter paths before asking the history hub
+// to restore bytes. Include each authenticated release path at that boundary.
+export const installedReleaseNormalizationPaths = Object.freeze([...transitions().grouped.keys()].sort());
 
 /**
  * Reverse only exact recorded inputs, stopping at an intermediate candidate

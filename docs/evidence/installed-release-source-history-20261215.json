@@ -298,6 +298,57 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "0e3f53eb1d5d346537735b0b6d43054864fb11b5",
+      "currentSha256": "fca70b075aa017f16dc96f3004fb351d3051e8d3506fc959a965233e2d720ddb",
+      "edits": [
+        {
+          "start": 650,
+          "current": "import { beforeInstalledReleaseSource, installedReleaseNormalizationPaths } from \"./installed-release-source-history.mjs\";\n",
+          "previous": "import { beforeInstalledReleaseSource } from \"./installed-release-source-history.mjs\";\n"
+        },
+        {
+          "start": 161191,
+          "current": "import { sha256, withInventoryDigest } from \"./source-history-digest.mjs\";\n",
+          "previous": "import { sha256 } from \"./source-history-digest.mjs\";\n"
+        },
+        {
+          "start": 249120,
+          "current": "const finPaths = new Set([\n\t...vo1220PhpWasmFailureMetadataContractNormalizationPaths\n",
+          "previous": "export const finRefinementNormalizationPaths = Object.freeze([...new Set([\n\t// Earlier JVM receipt readers filter on this list before following the\n\t// installed-release transition for the independent identity probe.\n\t\"tests/helpers/owned-jvm-conversion-calls.mjs\"\n\t// Installed consumers now deploy outside the SDK. Earlier receipts bind\n\t// their original compiler commands and the exact sources that issued them.\n\t, \"tests/helpers/owned-callback-combined-release.mjs\"\n\t, \"tests/owned-borrow-packaging.test.mjs\"\n\t, \"tests/owned-cpp-borrow-packaging.test.mjs\"\n\t, \"tests/owned-cpp-callback-result-combined-packaging.test.mjs\"\n\t, \"tests/owned-cpp-callback-result-packaging.test.mjs\"\n\t, \"tests/owned-cpp-receiver-packaging.test.mjs\"\n\t, \"tests/owned-cpp-transfer-packaging.test.mjs\"\n\t, \"tests/owned-python-callback-result-combined-packaging.test.mjs\"\n\t, \"tests/owned-receiver-packaging.test.mjs\"\n\t, \"tests/owned-rust-callback-result-combined-packaging.test.mjs\"\n\t, \"tests/wit-owned-borrow-packaging.test.mjs\"\n\t, \"tests/wit-owned-callback-result-packaging.test.mjs\"\n\t, \"tests/wit-owned-packaging.test.mjs\"\n\t, \"tests/wit-owned-receiver-packaging.test.mjs\"\n\t, \"tests/wit-owned-transfer-packaging.test.mjs\"\n\t, ...vo1220PhpWasmFailureMetadataContractNormalizationPaths\n"
+        },
+        {
+          "start": 313375,
+          "current": "]);\nexport const finRefinementNormalizationPaths = Object.freeze(\n\t[...new Set([...finPaths, ...installedReleaseNormalizationPaths])].sort()\n);\n",
+          "previous": "])].sort());\n"
+        },
+        {
+          "start": 313769,
+          "current": "export const beforeFinRefinementSource = (path, source, expected) => path === typeSurfacePath\n\t? withInventoryDigest(() => restoreSource(path, source, expected))\n\t: restoreSource(path, source, expected);\n\nconst restoreSource = (path, source, expected) => {\n",
+          "previous": "export const beforeFinRefinementSource = (path, source, expected) => {\n"
+        },
+        {
+          "start": 314164,
+          "current": "\tif(!finPaths.has(path))\n",
+          "previous": "\tif(!finRefinementNormalizationPaths.includes(path))\n"
+        }
+      ],
+      "path": "tests/helpers/fin-refinement-source-history.mjs",
+      "previousSha256": "58fe4c2a10023b5d1f07374b94303971e957a10bd3fc807014005bb12a879d6d"
+    },
+    {
+      "baseline": "0e3f53eb1d5d346537735b0b6d43054864fb11b5",
+      "currentSha256": "c3e265c0c35331d7c5febc282b676e4268f69dae947137034546724140fe5040",
+      "edits": [
+        {
+          "start": 1625,
+          "current": "const ordinaryDigest = createSourceHistoryDigest();\nlet inventoryDigest;\n/**\n * Hash exact source bytes, using the replay-local slot only for large text.\n *\n * @param input - Immutable source text or mutable bytes.\n */\nexport const sha256 = input => inventoryDigest && typeof input === \"string\" && input.length >= 32 * 1024 * 1024\n\t? inventoryDigest(input) : ordinaryDigest(input);\n\n/**\n * During a synchronous inventory replay, reuse the last large immutable\n * string across stages. Never evict the ordinary small-source cache, retain\n * the inventory after the replay or cache a mutable buffer.\n *\n * @param replay - Synchronous reader, including any nested predecessor steps.\n */\nexport const withInventoryDigest = replay => {\n\tif(inventoryDigest) return replay();\n\tinventoryDigest = createSourceHistoryDigest(uncachedSha256, { maxEntries: 1, maxBytes: 256 * 1024 * 1024 });\n\ttry\n\t{ return replay(); }\n\tfinally\n\t{ inventoryDigest = undefined; }\n};\n",
+          "previous": "export const sha256 = createSourceHistoryDigest();\n"
+        }
+      ],
+      "path": "tests/helpers/source-history-digest.mjs",
+      "previousSha256": "15f0cab1ff2845eb2f43d722d7eceb271ca2a9a17f19a8923bf2f66e30f019ea"
+    },
+    {
       "previousCommit": "3641bb6b7dc998cb8888c22aedcd0ac289add854",
       "currentSha256": "9ffb6b34fab1f61256ca0eff252c87d76aae50838161762cac7e57bf05b529eb",
       "edits": [
