@@ -14,6 +14,12 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 const sourceFiles = ['**/*.{js,mjs,cjs,ts,tsx,mts,cts}'];
+// A signature parameter or a constructor parameter property is not an
+// unused JavaScript binding. Check fixture declarations as TypeScript too.
+const typedBindings = {
+	'no-unused-vars': 'off'
+	, '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
+};
 const browserFiles = [
 	'demos/{gallery,shared/{site-nav,proof-viewer}}.mjs'
 	, 'demos/lean-*/workbench.mjs'
@@ -237,6 +243,12 @@ export default [
 		}
 	}
 	, {
+		files: ['tests/fixtures/**/*.{ts,mts,cts,tsx}']
+		, languageOptions: { parser: tseslint.parser }
+		, plugins: { '@typescript-eslint': tseslint.plugin }
+		, rules: typedBindings
+	}
+	, {
 		files: ['site/**/*.{ts,tsx}', 'site/**/*.d.mts', 'demos/**/*.d.mts', 'tests/fixtures/component-consumer/**/*.{ts,tsx}', 'tests/fixtures/documentation/consumers/**/*.{ts,tsx}', 'tests/fixtures/javascript-{ledger,threaded-host,wasm-callback-io}/*.mts']
 		, languageOptions: {
 			parser: tseslint.parser
@@ -245,9 +257,8 @@ export default [
 		, plugins: { '@typescript-eslint': tseslint.plugin, 'react-hooks': reactHooks }
 		, settings: { jsdoc: { mode: 'typescript' } }
 		, rules: {
-			'no-undef': 'off'
-			, 'no-unused-vars': 'off'
-			, '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
+			...typedBindings
+			, 'no-undef': 'off'
 			, 'react-hooks/rules-of-hooks': 'error'
 			, 'react-hooks/exhaustive-deps': 'error'
 			, 'jsdoc/no-undefined-types': 'off'
