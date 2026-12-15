@@ -1,10 +1,14 @@
 /** @file Discover stock replay process boundaries and unresolved dynamic helpers before assigning any acceptance-audit credit. */
 import assert from "node:assert/strict";
 import {readFile,readdir,realpath,stat} from "node:fs/promises";
-import {dirname,join,relative,resolve,sep} from "node:path";
+import {dirname,join,posix,relative,resolve,sep} from "node:path";
 import ts from "typescript";
 import {sha256} from "../../src/capsule/node.mjs";
 const childApis=new Set(["exec","execSync","execFile","execFileSync","spawn","spawnSync","fork"]);
+const stockGuards=new Map([
+	["scripts/lib/stock-clean-exec.mjs",["runCleanStockApplication"]]
+	, ["scripts/lib/stock-checked-child.mjs",["runCheckedStockChild","runCheckedStockProcess"]]
+]);
 
 // Follow only finite literal alternatives, without evaluating application
 // code. An unknown operand must not turn a partial path into a real script.
@@ -30,6 +34,7 @@ const scriptValues=(node,bindings)=>{
  */
 export function inspectStockHarnessSource(path,source)
 {
+	const guards=new Map(),guardNamespaces=new Map(),guardCalls=[];
 	const file=ts.createSourceFile(path,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS),apis=new Map(),namespaces=new Set(),promisifiers=new Set(),asyncLaunchers=new Map(),references=new Set(),dynamic=[];
 	const walk=(node,visit)=>{visit(node);ts.forEachChild(node,child=>walk(child,visit));};
 	const line=node=>file.getLineAndCharacterOfPosition(node.getStart(file)).line+1;
@@ -38,7 +43,18 @@ export function inspectStockHarnessSource(path,source)
 	walk(file,node=>{
 		if(ts.isImportDeclaration(node))
 		{
-			const module=node.moduleSpecifier.text,bindings=node.importClause?.namedBindings;if(module==="node:child_process"||module==="child_process")
+			const module=node.moduleSpecifier.text,bindings=node.importClause?.namedBindings;
+			const helpers=module.startsWith(".")&&stockGuards.get(posix.join(posix.dirname(path),module));
+			if(helpers&&bindings)
+			{
+				if(ts.isNamespaceImport(bindings))guardNamespaces.set(bindings.name.text,helpers);
+				else for(const binding of bindings.elements)
+				{
+					const name=(binding.propertyName??binding.name).text;
+					if(helpers.includes(name))guards.set(binding.name.text,name);
+				}
+			}
+			if(module==="node:child_process"||module==="child_process")
 			{
 				if(node.importClause?.name)namespaces.add(node.importClause.name.text);if(bindings&&ts.isNamespaceImport(bindings))namespaces.add(bindings.name.text);for(const binding of bindings?.elements??[])
 				{const api=(binding.propertyName??binding.name).text;if(childApis.has(api))apis.set(binding.name.text,api);}
@@ -115,13 +131,24 @@ export function inspectStockHarnessSource(path,source)
 			}
 		}
 		if(!ts.isCallExpression(node))return;
-		const api=apiOf(node.expression)??promised(node.expression)??(ts.isIdentifier(node.expression)?asyncLaunchers.get(node.expression.text):undefined);
+		const callee=node.expression;
+		let guard=ts.isIdentifier(callee)?guards.get(callee.text):undefined;
+		if(ts.isPropertyAccessExpression(callee)&&ts.isIdentifier(callee.expression)
+			&&guardNamespaces.get(callee.expression.text)?.includes(callee.name.text))guard=callee.name.text;
+		const api=guard??apiOf(callee)??promised(callee)??(ts.isIdentifier(callee)?asyncLaunchers.get(callee.text):undefined);
 		if(!api)return;
 		let owner=node.parent;
 		while(owner&&!ts.isFunctionDeclaration(owner)&&!ts.isArrowFunction(owner)&&!ts.isFunctionExpression(owner))owner=owner.parent;
 		const name=owner?.name?.text??(owner?.parent&&ts.isVariableDeclaration(owner.parent)?owner.parent.name.getText(file):null),expression=node.getText(file);
-		launches.push({line: line(node),api,launcher: node.expression.getText(file),owner: name,sha256: sha256(expression),call: text(node).slice(0,600)});
-	});return {sha256: sha256(source),references: [...references].sort(),dynamic,launches};
+		// Keep a shared guard's callers separate from its one underlying
+		// spawn. An invocation is not evidence that the application ran.
+		const command=node.arguments[0];
+		const executable=command&&ts.isStringLiteralLike(command)?command.text:null;
+		const site={line: line(node),api,launcher: callee.getText(file),owner: name,sha256: sha256(expression),call: text(node).slice(0,600),executable};
+		if(guard)guardCalls.push({...site,stderr: guard==="runCheckedStockProcess"?"caller-must-check":"require-empty"});
+		else launches.push(site);
+	});
+	return {sha256: sha256(source),references: [...references].sort(),dynamic,launches,guardCalls};
 }
 /**
  * Include the documented producer, installer and verifier commands in discovery.
@@ -160,5 +187,11 @@ export async function inventoryStockHarness(root,additional=[])
 			catch(error)
 			{if(error.code!=="ENOENT")throw error;}
 		}
-	}return {schemaVersion: 1,scope: "stock-harness-boundary-discovery-not-acceptance",roots,files: Object.fromEntries(Object.entries(files).sort(([a],[b])=>a.localeCompare(b))),launches: Object.entries(files).flatMap(([path,entry])=>entry.launches.map(site=>({path,...site}))).sort((a,b)=>a.path.localeCompare(b.path)||a.line-b.line)};
+	}
+	const ordered=Object.entries(files).sort(([a],[b])=>a.localeCompare(b));
+	const sites=key=>ordered.flatMap(([path,entry])=>entry[key].map(site=>({path,...site})));
+	return {schemaVersion: 1
+		, scope: "stock-harness-boundary-discovery-not-acceptance"
+		, roots,files: Object.fromEntries(ordered)
+		, launches: sites("launches"),guardCalls: sites("guardCalls")};
 }

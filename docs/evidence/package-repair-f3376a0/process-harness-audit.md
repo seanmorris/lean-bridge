@@ -47,6 +47,24 @@ The PHP-Wasm launcher selects separate packet, field and corpus replays; its
 installed execution goes through `check-successor-php-wasm-install.mjs`.
 The verifier never executes branch selectors during discovery.
 
+### Which calls enforce the application policy?
+
+The expanded inventory covers 381 entrypoints, 2,739 files, 598 subprocess
+launches and 564 dynamic references. It lists 55 application guard calls in
+48 files separately: a shared launcher can serve many callers. The 48
+`runCleanStockApplication` calls and six `runCheckedStockChild` calls require
+empty stderr. Journal alone uses `runCheckedStockProcess` and applies
+`checkJournalPublicStderr` to the specific CPython 3.12 fork diagnostic.
+Computed commands still need review; an unknown executable is not an exemption.
+
+Of six direct Docker launch sites, two inspect compiler identity. The JVM
+and .NET replay scripts separate container administration from guarded
+application execution and inspect the exit code. The Rust proof installer
+checks the runtime helper's application and probe stderr. The managed Ticket
+rehearsal delegates execution to the managed fields runner, which checks
+stderr after each application exits. These counts describe the reviewed
+sources, not a pass condition for future revisions.
+
 ## Hardening and replay checklist
 
 | Boundary | Hardening | Required verification |

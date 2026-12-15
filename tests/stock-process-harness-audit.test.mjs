@@ -150,6 +150,46 @@ test("WIT object and PHP-Wasm replay dispatch covers each real guest and verifie
 	])assert.ok(php.references.includes("./"+name+".mjs"),name);
 });
 
+test("guard inventory distinguishes mandatory empty stderr from caller validation and raw launches",()=>{
+	const source=[
+		'import {runCleanStockApplication as app} from "./lib/stock-clean-exec.mjs";'
+		, 'import * as check from "./lib/stock-checked-child.mjs";'
+		, 'import {runCheckedStockChild as fake} from "./other/stock-checked-child.mjs";'
+		, 'import {spawnSync} from "node:child_process";'
+		, 'app("docker", ["start","-a",id]);'
+		, 'check.runCheckedStockChild(python,args,appdir,env);'
+		, 'check.runCheckedStockProcess(python,args,appdir,env);'
+		, 'fake("docker",[]);'
+		, 'spawnSync("git",["show",rev]);'
+		, 'spawnSync(tool,["git"]);'
+	].join("\n");
+	const result=inspectStockHarnessSource("scripts/stock-example.mjs",source);
+	assert.deepEqual(result.launches.map(site=>site.executable),["git",null]);
+	assert.deepEqual(result.guardCalls.map(site=>[site.api,site.stderr,site.executable]),[
+		["runCleanStockApplication","require-empty","docker"]
+		, ["runCheckedStockChild","require-empty",null]
+		, ["runCheckedStockProcess","caller-must-check",null]
+	]);
+	const changed=inspectStockHarnessSource("scripts/stock-example.mjs",source.replace("-a","--attach"));
+	assert.notEqual(changed.guardCalls[0].sha256,result.guardCalls[0].sha256);
+});
+
+test("both managed Unit runners guard attachment separately from Docker administration",async()=>{
+	for(const profile of ["dotnet","jvm"])
+	{
+		const path="scripts/replay-candidate-"+profile+"-unit.mjs";
+		const result=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+		assert.equal(result.launches.filter(site=>site.executable==="docker").length,1);
+		const attached=result.guardCalls.filter(site=>site.executable==="docker");
+		assert.equal(attached.length,1);
+		assert.equal(attached[0].stderr,"require-empty");
+		assert.match(attached[0].call,/"start",\s*"-a"/u);
+	}
+	const path="scripts/lib/stock-python-journal-process.mjs";
+	const journal=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+	assert.deepEqual(journal.guardCalls.map(site=>site.stderr),["caller-must-check"]);
+});
+
 test("the closed discovery starts from every stock entrypoint and includes explicitly supplied nonstandard roots",async()=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-stock-discovery-test-"));try
 	{
