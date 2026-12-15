@@ -1116,6 +1116,7 @@ const profileManifest = Object.freeze({
 		, "repaired-zend-callback-builds"
 		, "repaired-zend-subtype-builds"
 		, "repaired-zend-envelope-builds"
+		, "repaired-zend-ticket-builds"
 		, "repaired-zend-gauge-builds"
 		, "stock-zend-gauge-compilers"
 		, "installed-stock-zend-gauge"
