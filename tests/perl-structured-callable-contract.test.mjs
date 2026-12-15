@@ -163,6 +163,10 @@ test("Perl structured documentation supplies a complete installed public example
 	const example = perlStructuredDocumentationExample(guide);
 	assert.equal(example.stdout, "copied\n2\n");
 	assert.equal(example.sourceSha256, sha256(example.source));
+	const label = "save `structured-example.pl`:";
+	for(const replacement of ["", label + "\n" + label, label + "\nnot a file"])
+		assert.throws(() => perlStructuredDocumentationExample(guide.replace(label, replacement)));
+	assert.throws(() => perlStructuredDocumentationExample(guide.replace("use LeanBridge::Structured;\n\nmy $rows", "use Wrong;\n\nmy $rows")));
 	assert.throws(() => perlStructuredDocumentationExample(guide + "\n### Structured callback values\n"));
 	assert.throws(() => perlStructuredDocumentationExample(guide.replace("### Structured callback values", "### Missing example")));
 });

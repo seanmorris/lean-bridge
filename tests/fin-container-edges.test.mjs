@@ -319,6 +319,11 @@ test("edge C/C++ linkage survives a real directory move without an absolute runt
 		await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc", [`consumer.${profile === "cpp" ? "cpp" : "c"}`, ...absoluteFlags, "-o", "absolute-consumer"], root, compile);
 		const absoluteBefore = await runCopied(join(root, "absolute-consumer"), [], root);
 		assert.equal(absoluteBefore.stdout, "linkage-ok\n"); assert.equal(absoluteBefore.stderr, "");
+		await mkdir(join(root, "bin"));
+		await symlink(directory + "/lib", join(root, "lib"));
+		await symlink("bin/consumer", join(root, "consumer"));
+		await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc", [`consumer.${profile === "cpp" ? "cpp" : "c"}`, `-L${directory}/lib`, "-ledge-linkage", "-Wl,-rpath,$ORIGIN/../lib", "-o", "bin/consumer"], root, compile);
+		const stock = await readFile(join(root, "bin/consumer"));
 		const executable = await prepareFinContainerEdgeExecutable({ profile, root, directory, pkgConfig: "edge-linkage" });
 		assert.equal(executable.runtimeSearchPath, `$ORIGIN/${directory}/lib`);
 		const before = await runCopied(join(root, "consumer"), [], root);
@@ -333,6 +338,8 @@ test("edge C/C++ linkage survives a real directory move without an absolute runt
 			return true;
 		});
 		const after = await runCopied(join(moved, "consumer"), [], moved);
+		assert.deepEqual(await readFile(join(moved, "bin/consumer")), stock);
+		assert.equal((await runCopied(join(moved, "bin/consumer"), [], moved)).stdout, before.stdout);
 		assert.equal(after.stdout, before.stdout); assert.equal(after.stderr, "");
 		assert.equal(sha256(await readFile(join(moved, "consumer"))), executable.executableSha256);
 	}

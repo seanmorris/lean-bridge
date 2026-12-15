@@ -35,6 +35,8 @@ const extraBundled = files => files.push({ path: "runtime/wasm/extra.wasm", byte
 const missingBundled = files => files.splice(files.findIndex(file => file.path === "runtime/javascript-wasm/source/LICENSE"), 1);
 const changes = [
 	["extra acceptance", item => { item.acceptance = true; }]
+	, ["compile outside SDK bin", item => { item.rawExecutions[10].args.splice(-1, 1, "documented"); }]
+	, ["run another documented executable", item => { item.rawExecutions[11].command = join(item.rawExecutions[11].cwd, "documented"); }]
 	, ["report schema", item => { item.schemaVersion++; }]
 	, ["source mode", item => { item.mode = item.mode === "ordinary" ? "reviewed" : "ordinary"; }]
 	, ["invented rebuild", item => { item.independentProducerBuild = true; }]

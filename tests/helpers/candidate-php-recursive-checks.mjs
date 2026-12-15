@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {lstat,mkdir,mkdtemp,readFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {join} from "node:path";
+import {candidateProbeTestRoot,originalProbe} from "./candidate-probe-test-root.mjs";
 import test from "node:test";
 import {stageObservedPackageTest} from "../../scripts/lib/candidate-handoff-observer.mjs";
 import {phpProbeHeaderWitness,phpRecursiveNativeProbe,stagePhpRecursiveProbe} from "../../scripts/lib/candidate-php-recursive-header.mjs";
@@ -22,7 +23,8 @@ test("the original recursive PHP caller and documentation cover nested aliases a
 test("stage the unmodified original acceptance and select recursive without running the mixed or historical tests",async()=>{
 	const dir=await mkdtemp(join(tmpdir(),"lb-composer-recursive-preflight-"));try
 {
-		const root=resolve("."),file="php-recursive-callables.test.mjs",folder=join(dir,"unused");await mkdir(folder);
+		const file="php-recursive-callables.test.mjs",folder=join(dir,"unused");await mkdir(folder);
+		const root=await candidateProbeTestRoot(dir,file,["php-recursive-callable-acceptance.mjs","php-recursive-callable-probes.mjs",phpRecursiveNativeProbe],phpProbeHeaderWitness.original);
 		const staged=await stageObservedPackageTest(root,file,join(dir,"stage"),folder);assert.deepEqual(await readFile(staged),await readFile(join(root,"tests",file)));
 		for(const h of ["php-recursive-callable-acceptance.mjs","php-recursive-callable-probes.mjs",phpRecursiveNativeProbe])
 {
@@ -36,7 +38,7 @@ test("stage the unmodified original acceptance and select recursive without runn
 {await rm(dir,{recursive: true});}
 });
 test("only the Linux header reproduces the original Composer runtime manifest; never patch an unknown probe",async()=>{
-	const bytes=await readFile(join("tests/helpers",phpRecursiveNativeProbe)),staged=stagePhpRecursiveProbe(bytes);
+	const bytes=await originalProbe(phpRecursiveNativeProbe,phpProbeHeaderWitness.original),staged=stagePhpRecursiveProbe(bytes);
 	const original=bytes.toString().split("\n"),copy=staged.toString().split("\n");
 	assert.equal(original.length,copy.length);assert.deepEqual(copy.filter((line,i)=>line!==original[i]),["import { linuxBrokerHeader as brokerHeader } from '../../src/backends/native/runtime-broker.mjs';"]);
 	assert.throws(()=>stagePhpRecursiveProbe(Buffer.concat([bytes,Buffer.from("\n")])));

@@ -108,7 +108,19 @@ pub fn run(){
     let baseline=snapshot().live;let fds=eventfds();scalars();calls_and_errors();lifetimes();
     until(||snapshot().live==baseline);assert_eq!(eventfds(),fds);
     for mode in ["retire","panic"]{
-        assert!(std::process::Command::new(std::env::current_exe().unwrap()).arg(mode).status().unwrap().success(),"{mode}");
+        // Only the panic child may emit the deliberate, caught callback panic.
+        // Inspect the whole stream after shutdown, including any trailing faults.
+        let child=std::process::Command::new(std::env::current_exe().unwrap()).arg(mode).output().unwrap();
+        let stderr=std::str::from_utf8(&child.stderr).unwrap();
+        assert!(child.status.success(),"{mode}: {stderr}");
+        assert!(child.stdout.is_empty(),"{mode}: unexpected output");
+        if mode=="panic" {
+            let site=stderr.strip_prefix("\nthread 'main' panicked at src/callback_checks.rs:")
+                .and_then(|s|s.strip_suffix(":\ndeliberate callback panic\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"))
+                .unwrap_or_else(||panic!("unexpected callback diagnostics: {stderr}"));
+            let (line,column)=site.split_once(':').unwrap();
+            assert!(line.parse::<u32>().unwrap()>0 && column.parse::<u32>().unwrap()>0);
+        } else {assert_eq!(stderr,"");}
     }
     println!("Rust: retained callback checks passed");
 }

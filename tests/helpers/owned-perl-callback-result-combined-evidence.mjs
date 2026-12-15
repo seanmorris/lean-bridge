@@ -170,11 +170,12 @@ const rawEvidence = item => {
 	}
 	const cpp = join(consumer, "cpp"), rust = join(consumer, "rust");
 	command(9, "/usr/bin/pkg-config", ["--cflags", "--libs", item.cppManifest.pkgConfig], cpp);
+	const documented = join(cpp, "deployment/bin/documented");
 	command(10, "/usr/bin/c++", [
 		"-std=c++20", "-Wall", "-Wextra", "-Werror", "documented.cpp"
-		, ...raw[9].stdout.trim().split(/\s+/u), "-o", "documented"
+		, ...raw[9].stdout.trim().split(/\s+/u), "-o", documented
 	], cpp, "");
-	command(11, join(cpp, "documented"), [], cpp, "42\n");
+	command(11, documented, [], cpp, "42\n");
 	const cargo = item.receipt.packages.find(pkg => pkg.target === "cargo");
 	for(const [index, path] of [[12, cargo.artifacts[0].path], [13, item.installedRust.dependencies.archive]])
 		command(index, "/usr/bin/tar", ["--use-compress-program=/usr/bin/gzip", "-xf", join(root, item.mode + "-handoff", path)], rust, "");

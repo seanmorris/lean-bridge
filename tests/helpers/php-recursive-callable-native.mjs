@@ -9,8 +9,7 @@ import { join } from 'node:path';
 import { sha256 } from '../../src/capsule/node.mjs';
 import { nativeArtifactPaths, verifyNativeFiles } from '../../src/build/native-artifacts.mjs';
 import { nativeGraphProjectionSources } from '../../src/build/native-graph-sources.mjs';
-import { nativeCallbackHeader } from '../../src/build/native-component.mjs';
-import { brokerHeader } from '../../src/backends/native/runtime-broker.mjs';
+import { nativeSharedRuntimeHeader } from '../../src/build/native-component.mjs';
 import { compileCallablePhpGraphPackageModel } from '../../src/backends/php/callable-graph-model.mjs';
 import { generateCallablePhpGraphPackage } from '../../src/backends/php/callable-graph-package.mjs';
 import { phpGraphLayoutProbe } from './php-graph-conversion-fixture.mjs';
@@ -46,10 +45,9 @@ export const preparePhpRecursiveNativeProbe = async ({ work, installed, php, nat
 		assert.equal(sha256(source), adapter.files[path].sha256, path);
 	}
 	const headers = join(work, 'headers');
-	const header = brokerHeader.replace('#ifdef __cplusplus\n}', nativeCallbackHeader + '\n#ifdef __cplusplus\n}');
 	for(const [path, identity] of Object.entries(runtime.files).filter(([path]) => path.startsWith('include/')))
 	{
-		const bytes = path === 'include/lean_bridge_native_runtime.h' ? Buffer.from(header) : await readFile(join(environment.LEAN_BRIDGE_LEAN_PREFIX, path));
+		const bytes = path === 'include/lean_bridge_native_runtime.h' ? Buffer.from(nativeSharedRuntimeHeader) : await readFile(join(environment.LEAN_BRIDGE_LEAN_PREFIX, path));
 		assert.equal(sha256(bytes), identity.sha256, path); assert.equal(bytes.length, identity.bytes);
 		await saveLakeFile(headers, path.slice(8), bytes);
 	}

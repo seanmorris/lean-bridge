@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {mkdtemp,readFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {join} from "node:path";
+import {candidateProbeTestRoot} from "./candidate-probe-test-root.mjs";
 import {pathToFileURL} from "node:url";
 import {test} from "node:test";
 import {stageObservedPackageTest} from "../../scripts/lib/candidate-handoff-observer.mjs";
@@ -20,7 +21,9 @@ const original=p=>execFileSync("git",["show",corpusCandidate+":"+p],{maxBuffer: 
 const name="perl-structured-callables.test.mjs",helper="perl-structured-callable-acceptance.mjs";
 test("the observer stages the original Perl test and its nested acceptance helper byte-for-byte",async t=>{
 	const dir=await mkdtemp(join(tmpdir(),"lb-perl-structured-stage-"));t.after(()=>rm(dir,{recursive: true}));
-	const f=await stageObservedPackageTest(resolve("."),name,dir,join(dir,"archive"));
+	const fixture="perl-structured-callable-fixture.mjs";
+	const root=await candidateProbeTestRoot(dir,name,[helper,"perl-structured-callable-install.mjs",fixture],sha256(original("tests/helpers/"+fixture)));
+	const f=await stageObservedPackageTest(root,name,dir,join(dir,"archive"));
 	assert.deepEqual(await readFile(f),original("tests/"+name));
 	assert.deepEqual(await readFile(join(dir,"tests/helpers",helper)),original("tests/helpers/"+helper));
 	const env={...process.env};delete env.LEAN_BRIDGE_PERL_STRUCTURED_CALLABLE_TEST;delete env.NODE_TEST_CONTEXT;
@@ -28,7 +31,9 @@ test("the observer stages the original Perl test and its nested acceptance helpe
 	assert.ok(tap.includes("ok 1 - "+perlStructuredTitle+" # SKIP"));assert.match(tap,/# fail 0\n/u);
 	assert.deepEqual(await readFile(join(dir,"tests/helpers/perl-structured-callable-install.mjs")),original("tests/helpers/perl-structured-callable-install.mjs"));
 	const guide=original("docs/consume/perl.md").toString(),staged=await import(pathToFileURL(join(dir,"tests/helpers/perl-structured-callable-fixture.mjs")).href);
-	assert.throws(()=>perlStructuredDocumentationExample(guide));const example=staged.perlStructuredDocumentationExample(guide);
+	const historical=await import(pathToFileURL(join(root,"tests/helpers",fixture)).href);
+	assert.throws(()=>historical.perlStructuredDocumentationExample(guide));const example=staged.perlStructuredDocumentationExample(guide);
+	assert.deepEqual(perlStructuredDocumentationExample(guide),example);
 	for(const bad of [guide.replace("save `structured-example.pl`:","a fragment:"),guide.replace("save `structured-example.pl`:","save `structured-example.pl`:\nsave `structured-example.pl`:"),guide.replace("use LeanBridge::Structured;\n\nmy $rows","use LeanBridge::Wrong;\n\nmy $rows")]) assert.throws(()=>staged.perlStructuredDocumentationExample(bad));
 	assert.equal(example.stdout,"copied\n2\n");await checkPerlStructuredAssertions("/usr/bin/perl");
 });

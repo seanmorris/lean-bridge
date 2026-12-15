@@ -837,6 +837,9 @@ jobs:
           mkdir -p build
           bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-perl-callback-result-runtime.log
           test -s build/lean-link-spike/lazy/main.wasm
+      - name: Verify Maven plugin inputs for the combined CPAN release
+        uses: ./.github/actions/consumer-maven
+        timeout-minutes: 12
       - name: Verify Perl callback-result lifetimes and installed consumers
         shell: bash
         env:
@@ -1002,6 +1005,9 @@ jobs:
           mkdir -p build
           bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-jvm-callback-result-runtime.log
           test -s build/lean-link-spike/lazy/main.wasm
+      - name: Verify Maven plugin inputs for callback consumers
+        uses: ./.github/actions/consumer-maven
+        timeout-minutes: 12
       - name: Verify JVM callback-result lifetimes and installed consumers
         shell: bash
         env:
@@ -4893,6 +4899,9 @@ jobs:
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
+      - name: Verify Maven plugin inputs for the shared managed registry check
+        uses: ./.github/actions/consumer-maven
+        timeout-minutes: 12
       - name: Restore packages and execute real Lean
         id: consumer
         continue-on-error: true
@@ -5419,8 +5428,9 @@ jobs:
         timeout-minutes: 25
         run: |
           LEAN_BRIDGE_RUBY="$(command -v ruby)"
+          export LEAN_BRIDGE_RUBY
           LEAN_BRIDGE_GEM="$(command -v gem)"
-          export LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
+          export LEAN_BRIDGE_GEM
           source scripts/env.sh
           status=0
           npm run test:ruby-host-workers || status=1

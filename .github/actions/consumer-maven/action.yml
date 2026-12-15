@@ -1,0 +1,15 @@
+name: Prepare pinned Maven tools
+description: Cache only the locked third-party plugin feed, never a component under test
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+        key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
+    - shell: bash
+      run: |
+        set -euo pipefail
+        feed="$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
+        node scripts/prepare-candidate-jvm-maven-feed.mjs "$feed"
+        echo "LEAN_BRIDGE_CONSUMER_MAVEN_FEED=$feed" >> "$GITHUB_ENV"

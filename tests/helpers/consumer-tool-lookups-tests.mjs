@@ -49,6 +49,9 @@ const sites = [
 		, "Build ordinary Lean APIs and install relocated RubyGems releases"
 		, ["RUBY","GEM"]]
 	, ["managed-consumers"
+		, "Verify installed Ruby worker bindings and host-object record fields"
+		, ["RUBY","GEM"]]
+	, ["managed-consumers"
 		, "Compare installed Ruby corpus packages with fresh Lean results"
 		, ["PYTHON","RUBY","GEM"]]
 	, ["owned-jvm-values"
@@ -86,9 +89,9 @@ const assertLookups = workflow => {
 	return rows;
 };
 
-test("consumer tool lookups require all 41 fail-fast exports in their fourteen run steps", async () => {
-	assert.equal(sites.length, 14);
-	assert.equal(assertLookups(await read()).length, 41);
+test("consumer tool lookups require all 43 fail-fast exports in their fifteen run steps", async () => {
+	assert.equal(sites.length, 15);
+	assert.equal(assertLookups(await read()).length, 43);
 });
 
 test("consumer tool lookups reject masking, missing, reordered and substituted setup at every site", async () => {
@@ -113,7 +116,7 @@ test("consumer tool lookups reject masking, missing, reordered and substituted s
 			refused++;
 		}
 	}
-	assert.equal(refused, 246);
+	assert.equal(refused, 258);
 });
 
 test("consumer tool lookups export discovered paths and stop real Bash before using a missing tool", async t => {
