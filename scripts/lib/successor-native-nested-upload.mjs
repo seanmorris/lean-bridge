@@ -95,7 +95,7 @@ export async function replayNestedSdk(root,events,read,suite="nested-records",re
 				const file=row.profile+".json",b=await readFile(join(folder,file)),trial=JSON.parse(b);
 				if(repair&&pass==="first")
 				{
-					const installed=await repair.install(suite,{...row,siteSpec:{suite,stdout}},join(blobDir,"handoff",row.archive.path),caller,selected);
+					const installed=await repair.install(suite,{...row,siteSpec: {suite,stdout}},join(blobDir,"handoff",row.archive.path),caller,selected);
 					checkValueTrial(installed,row,suite,selected);if(spec.checkControls)await spec.checkControls(row,installed);installs.push(installed);
 				}
 				assert.equal(b.toString(),canonicalJson(trial));inventory.push(join(dir,file));return trial;
@@ -116,7 +116,7 @@ export async function replayNestedSdk(root,events,read,suite="nested-records",re
 	const comparison=sha256(raw);order.push(label+" paired "+comparison);
 	assert.deepEqual(events.filter(s=>/^[A-Za-z0-9-]+ SDK (?:first |second |paired )/u.test(s)),order);assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
 	if(repair&&c.product!==nestedProduct)assert.deepEqual(events.filter(s=>s.startsWith("SDK build capture ")),c.captures.map(v=>["SDK build capture",suite,v.pass,v.route==="ordinary-source"?"ordinary":"reviewed",hash(v)].join(" ")));
-	return {...c,comparison,deployments,positions:await spec.positions(c.rows),...repair?{installs}:{}};
+	return {...c,comparison,deployments,positions: await spec.positions(c.rows),...repair?{installs}:{}};
 }
 /**
  * Keep stock, physically relocated C and C++ deployment distinct from a compiler refusal or a source-only check.

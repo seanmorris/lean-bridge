@@ -635,20 +635,27 @@ test("direct Subtype credits only parameters, with two original builds and a fre
 	assert.deepEqual([...m.keys()].sort(),["dotnet","ruby","rust","php-native","perl"].flatMap(h=>routes.map(r=>h+"/subtype/"+r+"/parameter")).sort());
 	const collision=new Map([["perl/subtype/reviewed-ir/parameter",42]]);
 	assert.throws(()=>addDirectSubtypeCells(collision,l,receiptBytes));assert.equal(collision.size,1);
-	for(const lane of ["native","perl"]){
+	for(const lane of ["native","perl"])
+{
 		const raw=receiptBytes(lane+"-direct-subtype"),r=JSON.parse(raw),route=routes[0];
-		const changes=[v=>{v.candidate=v.producer;},v=>{v.hosted.attempt++;},v=>{v.log=v.comparison;},v=>{delete v.records["reviewed-ir"];},
-			v=>{v.records[route].upload=v.records["reviewed-ir"].upload;},v=>{v.records[route].release.sourceTree=r.candidate;},
-			v=>{const x=v.records[route];x.originals.second=x.originals.first;x.group.trials[1]=x.group.trials[0];}];
+		const changes=[
+			v=>{v.candidate=v.producer;}
+			, v=>{v.hosted.attempt++;}
+			, v=>{v.log=v.comparison;}
+			, v=>{delete v.records["reviewed-ir"];}
+			, v=>{v.records[route].upload=v.records["reviewed-ir"].upload;}
+			, v=>{v.records[route].release.sourceTree=r.candidate;}
+			, v=>{const x=v.records[route];x.originals.second=x.originals.first;x.group.trials[1]=x.group.trials[0];}];
 		if(lane==="native")changes.push(v=>{delete v.records[route].fresh.ruby;},v=>{v.records[route].fresh.rust.observations[1].outputs[1]="0\n";},
 			v=>{v.records[route].fresh["php-native"].observations[1].cold.strict="forged";},v=>{v.records[route].packages.nuget.archive=r.comparison;});
 		else changes.push(v=>{v.records[route].fresh.installs.pop();},v=>{v.records[route].fresh.installs[1].mode="prebuilt-only";},
 			v=>{v.records[route].fresh.installs[3].traces.runtime.operation="prebuilt-xs";},v=>{v.records[route].packages.component.requires=[];},
 			v=>{v.records[route].fresh.installs[7].relocated[1]="ok\n";});
-		for(const change of changes){const bad=structuredClone(r);change(bad);assert.throws(()=>directSubtypeKeys(bad,lane));}
+		for(const change of changes)
+{const bad=structuredClone(r);change(bad);assert.throws(()=>directSubtypeKeys(bad,lane));}
 		const p=structuredClone(l);p[lane+"DirectSubtype"].verification.artifact++;
 		const out=new Map();assert.throws(()=>addDirectSubtypeCells(out,p,receiptBytes));assert.equal(out.size,0);
-	}
+}
 });
 
 test("recursive Envelope credit requires both native packages, both originals and the downstream reinstall",()=>{
@@ -656,12 +663,18 @@ test("recursive Envelope credit requires both native packages, both originals an
 	assert.equal(addEnvelopeCells(m,{},receiptBytes),0);assert.equal(addEnvelopeCells(m,l,receiptBytes),4);
 	assert.deepEqual([...m.keys()].sort(),["dotnet","php-native"].flatMap(h=>["ordinary-source","reviewed-ir"].map(k=>h+"/recursive/"+k+"/field")).sort());
 	const collision=new Map([["php-native/recursive/reviewed-ir/field",42]]);assert.throws(()=>addEnvelopeCells(collision,l,receiptBytes));assert.equal(collision.size,1);
-	for(const edit of [x=>{x.hosted.attempt++;},x=>{x.records[route].upload=x.records["reviewed-ir"].upload;},
-		x=>{x.records[route].release.contract.sites[0].member="other";},x=>{x.records[route].originals.second=x.records[route].originals.first;},
-		x=>{delete x.records[route].fresh.dotnet;},x=>{x.records[route].fresh["php-native"].observations[1].cold.strict="forged";},
-		x=>{x.records[route].packages.nuget.component=x.comparison;},x=>{x.records[route].release.receipt=x.comparison;}]){
+	for(const edit of [
+		x=>{x.hosted.attempt++;}
+		, x=>{x.records[route].upload=x.records["reviewed-ir"].upload;}
+
+		, x=>{x.records[route].release.contract.sites[0].member="other";}
+		, x=>{x.records[route].originals.second=x.records[route].originals.first;}
+		, x=>{delete x.records[route].fresh.dotnet;}
+		, x=>{x.records[route].fresh["php-native"].observations[1].cold.strict="forged";}
+		, x=>{x.records[route].packages.nuget.component=x.comparison;}
+		, x=>{x.records[route].release.receipt=x.comparison;}]){
 		const bad=structuredClone(r);edit(bad);assert.throws(()=>envelopeReceiptKeys(bad));
-	}
+		}
 	const changed=structuredClone(l);changed.recursiveEnvelope.verification.artifact++;assert.throws(()=>addEnvelopeCells(new Map(),changed,receiptBytes));
 });
 
@@ -671,10 +684,16 @@ test("CPAN packet fields require six authenticated originals and four ABIs in bo
 	const routes=["ordinary-source","reviewed-ir"];
 	assert.deepEqual([...m.keys()].sort(),["result","tuple","alias","variant","list"].flatMap(shape=>routes.map(route=>"perl/"+shape+"/"+route+"/field")).sort());
 	const collision=new Map([["perl/list/reviewed-ir/field",42]]);assert.throws(()=>addPerlPacketCells(collision,l,receiptBytes));assert.equal(collision.size,1);
-	for(const edit of [x=>{x.upload.id++;},x=>{x.release.contract[0].member="other";},x=>{x.originals.second=x.originals.first;},
-		x=>{x.fresh.installs.pop();},x=>{x.fresh.installs[1]=x.fresh.installs[0];},x=>{x.packages.runtime.archive=x.packages.component.archive;}]){
+	for(const edit of [
+		x=>{x.upload.id++;}
+		, x=>{x.release.contract[0].member="other";}
+		, x=>{x.originals.second=x.originals.first;}
+
+		, x=>{x.fresh.installs.pop();}
+		, x=>{x.fresh.installs[1]=x.fresh.installs[0];}
+		, x=>{x.packages.runtime.archive=x.packages.component.archive;}]){
 		const bad=structuredClone(r);edit(bad.records.variants["reviewed-ir"]);assert.throws(()=>perlPacketReceiptKeys(bad));
-	}
+		}
 	const changed=structuredClone(l);changed.perlPacketFields.verification.artifact++;assert.throws(()=>addPerlPacketCells(new Map(),changed,receiptBytes));
 });
 
@@ -683,10 +702,16 @@ test("Station counts one host-object field per host and route, with two identiti
 	assert.equal(addStationCells(m,{},receiptBytes),0);assert.equal(addStationCells(m,l,receiptBytes),4);
 	assert.deepEqual([...m.keys()].sort(),["php-native","ruby"].flatMap(h=>["ordinary-source","reviewed-ir"].map(k=>h+"/host-object/"+k+"/field")).sort());
 	const collision=new Map([["ruby/host-object/reviewed-ir/field",42]]);assert.throws(()=>addStationCells(collision,l,receiptBytes));assert.equal(collision.size,1);
-	for(const edit of [x=>{x.upload.id++;},x=>{x.facts.reviewed.sites.members.pop();},x=>{x.originals[1].tap=x.originals[0].tap;},
-		x=>{x.fresh.ordinary.moved="not observed";},x=>{x.fresh.reviewed.client=x.fresh.reviewed.archive;},x=>{x.facts.ordinary.files=x.comparison;}]){
+	for(const edit of [
+		x=>{x.upload.id++;}
+		, x=>{x.facts.reviewed.sites.members.pop();}
+		, x=>{x.originals[1].tap=x.originals[0].tap;}
+
+		, x=>{x.fresh.ordinary.moved="not observed";}
+		, x=>{x.fresh.reviewed.client=x.fresh.reviewed.archive;}
+		, x=>{x.facts.ordinary.files=x.comparison;}]){
 		const bad=structuredClone(r);edit(bad.records.ruby);assert.throws(()=>stationReceiptKeys(bad));
-	}
+		}
 	const changed=structuredClone(l);changed.stationFields.verification.artifact++;assert.throws(()=>addStationCells(new Map(),changed,receiptBytes));
 });
 
@@ -696,11 +721,17 @@ test("Rust closes only two host-object fields with both genuine Gauge builds and
 	assert.deepEqual([...m.keys()],["rust/host-object/ordinary-source/field","rust/host-object/reviewed-ir/field"]);
 	const duplicate=new Map([["rust/host-object/reviewed-ir/field",true]]);
 	assert.throws(()=>addRustPairCells(duplicate,l,receiptBytes));assert.equal(duplicate.size,1);
-	for(const edit of [x=>{x.upload.id++;},x=>{x.records.comparison.trials.reverse();},x=>{x.records.semantic.releases.reviewed.contract.fields.pop();},
-		x=>{x.records.fresh.ordinary.calls[0].wrongOwnerRejected=false;},x=>{x.records.fresh.reviewed.calls[1].relocated="not run";},
-		x=>{x.records.fresh.reviewed.calls.reverse();},x=>{x.records.semantic.clients.ordinary[0].graph.registry=x.comparison;}]){
+	for(const edit of [
+		x=>{x.upload.id++;}
+		, x=>{x.records.comparison.trials.reverse();}
+		, x=>{x.records.semantic.releases.reviewed.contract.fields.pop();}
+
+		, x=>{x.records.fresh.ordinary.calls[0].wrongOwnerRejected=false;}
+		, x=>{x.records.fresh.reviewed.calls[1].relocated="not run";}
+		, x=>{x.records.fresh.reviewed.calls.reverse();}
+		, x=>{x.records.semantic.clients.ordinary[0].graph.registry=x.comparison;}]){
 		const bad=structuredClone(r);edit(bad);assert.throws(()=>rustPairReceiptKeys(bad,rustPairAuthority));
-	}
+		}
 	const bad=structuredClone(l);bad.rustPairFields.verification.artifact++;assert.throws(()=>addRustPairCells(new Map(),bad,receiptBytes));
 });
 
@@ -710,11 +741,18 @@ test("CPAN recursive Envelope admits only the installed field on two independent
 	assert.deepEqual([...m.keys()],["perl/recursive/ordinary-source/field","perl/recursive/reviewed-ir/field"]);
 	const collision=new Map([["perl/recursive/reviewed-ir/field",true]]);
 	assert.throws(()=>addPerlEnvelopeCells(collision,l,receiptBytes));assert.equal(collision.size,1);
-	for(const change of [x=>x.upload.id++,x=>x.originals.second.installs.pop(),x=>x.group.trials.reverse(),
-		x=>x.release.contract.sites[0].member="left",x=>x.runtimeModule=x.release.receipt,x=>x.fresh.installs[1].relocated.boundary.recovered=3,
-		x=>x.fresh.installs[0].interpreter.executableSha256=x.release.binding,x=>x.packages.component.requires=[]]){
+	for(const change of [
+		x=>x.upload.id++
+		, x=>x.originals.second.installs.pop()
+		, x=>x.group.trials.reverse()
+
+		, x=>x.release.contract.sites[0].member="left"
+		, x=>x.runtimeModule=x.release.receipt
+		, x=>x.fresh.installs[1].relocated.boundary.recovered=3
+		, x=>x.fresh.installs[0].interpreter.executableSha256=x.release.binding
+		, x=>x.packages.component.requires=[]]){
 		const bad=structuredClone(r);change(bad.records["ordinary-source"]);assert.throws(()=>verifyPerlEnvelopeReceipt(bad));
-	}
+		}
 	const changed=structuredClone(l);changed.perlRecursiveEnvelope.verification.job++;assert.throws(()=>addPerlEnvelopeCells(new Map(),changed,receiptBytes));
 });
 
@@ -727,12 +765,12 @@ test("PHP-Wasm credits only callback parameters and results from both independen
 	assert.deepEqual([...exact.keys()],keys);
 	const collided=new Map([[keys.at(-1),true]]);
 	assert.throws(()=>addZendCallbackCells(collided,ledger,receiptBytes));assert.equal(collided.size,1);
-	for(const mutate of [x=>x.fresh[0].sha256=x.fresh[0].original,
-		x=>x.routes["ordinary-source"].trials.first.clients["php-wasm"].rows[1].executions.pop(),
-		x=>x.routes["reviewed-ir"].trials.second.release.contract[0].direction="host",
-		x=>x.routes["reviewed-ir"].packages.zend.archives.runtime=x.routes["ordinary-source"].packages.zend.archives.api]){
+	for(const mutate of [x=>x.fresh[0].sha256=x.fresh[0].original
+		, x=>x.routes["ordinary-source"].trials.first.clients["php-wasm"].rows[1].executions.pop()
+		, x=>x.routes["reviewed-ir"].trials.second.release.contract[0].direction="host"
+		, x=>x.routes["reviewed-ir"].packages.zend.archives.runtime=x.routes["ordinary-source"].packages.zend.archives.api]){
 		const r=JSON.parse(receiptBytes("zend-callback-subtype"));mutate(r);assert.throws(()=>verifyZendCallbackSuite(r,"subtype"));
-	}
+		}
 	const failed=new Map(),altered=structuredClone(ledger);altered.zendRefinedCallbacks.sha256="0".repeat(64);
 	assert.throws(()=>addZendCallbackCells(failed,altered,receiptBytes));assert.equal(failed.size,0);
 	const switchSuite=n=>receiptBytes(n==="zend-callback-subtype"?"zend-callback-fin":n);
@@ -756,7 +794,8 @@ test("Gauge and Inspector add exactly two Perl field positions after both comple
 		, v=>{v.facts["reviewed-ir"].sites.position="callback-result";}
 		, v=>{v.uploads.second=v.uploads.first;}
 	];
-	for(const change of changes){const v=structuredClone(r);change(v);assert.throws(()=>perlPairFieldKeys(v));}
+	for(const change of changes)
+{const v=structuredClone(r);change(v);assert.throws(()=>perlPairFieldKeys(v));}
 	const wrong=structuredClone(l);wrong.perlPairFields.verification.job=r.job;
 	assert.throws(()=>addPerlPairFieldCells(new Map(),wrong,receiptBytes));
 });

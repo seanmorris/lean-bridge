@@ -18,7 +18,7 @@ const digest=v=>assert.match(v,/^[a-f0-9]{64}$/u),hash=v=>sha256(canonicalJson(v
  */
 export function checkStructuralClients(row)
 {
-	const {route,facts:f,clients,original}=row,{profiles:p}=clients,node=p["node-javascript"],ts=p["node-typescript"];
+	const {route,facts: f,clients,original}=row,{profiles: p}=clients,node=p["node-javascript"],ts=p["node-typescript"];
 	assert.deepEqual(f.positions,["parameter"]);assert.deepEqual(Object.keys(p).sort(),npmContractProfiles.toSorted());
 	assert.deepEqual(original,{lane: "node-browser",route,producerCommit: workshopPackageProduct,engines,profiles: dependentBrowsers,nodeExecutions: 2,browserExecutions: 12,lifecycleObservations: 51,...result,dispatchObserved: false});
 	for(const k of ["tap","report","browser"])digest(row[k]);
@@ -51,7 +51,7 @@ export function checkStructuralClients(row)
 export function structuralNpmPositions(r,corpus,occupied)
 {
 	const {product,verifier,input,routes,site,rootHash,hosted,rows}=r;
-	assert.deepEqual(hosted,{...structuralNpmOrigin,upload:16638839018,bytes:6985737,digest:"sha256:dab29ea58f423cf1e012576c79002ea624f7d161e83487df9018272ccb1817a9",log:"e79846216394db992d2d52c5230459a96074330689a374c65fea05bdc054b466"});
+	assert.deepEqual(hosted,{...structuralNpmOrigin,upload: 16638839018,bytes: 6985737,digest: "sha256:dab29ea58f423cf1e012576c79002ea624f7d161e83487df9018272ccb1817a9",log: "e79846216394db992d2d52c5230459a96074330689a374c65fea05bdc054b466"});
 	assert.deepEqual([r.scope,product,verifier,hosted.verifier,hosted.run,hosted.job],["repaired-stock-structural-npm",workshopPackageProduct,structuralNpmOrigin.verifier,verifier,structuralNpmOrigin.run,structuralNpmOrigin.job]);
 	assert.equal(rootHash,checkStructuralNpmRoots(routes));assert.equal(input,hash(structuralNpmInputs));assert.deepEqual(site,structuralNpmArgument(structuralSubtypeReview()));
 	assert.equal(r.comparison,hash({product,verifier,input,routes,site,rootHash}));assert.deepEqual(rows.map(i=>i.route),["ordinary","reviewed"]);

@@ -1,3 +1,4 @@
+/** @file Require both callback directions and two independent managed package builds. */
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
@@ -11,7 +12,7 @@ const ledger=JSON.parse(read("ledger")),base=JSON.parse(read("managed-callback-s
 test("checked host replies require both directional witnesses and both distinct archive builds",()=>{
 	const parent=read("managed-callback-fin"),file="managed-option-fin",r=JSON.parse(read(file)),cells=new Map();
 	assert.equal(addManagedReplyCells(cells,ledger,read),8);assert.ok([...cells.keys()].every(k=>k.endsWith("/callback-result")));
-	assert.equal(addManagedReplyCells(new Map(),{...ledger,managedOptionFin:null},read),0);
+	assert.equal(addManagedReplyCells(new Map(),{...ledger,managedOptionFin: null},read),0);
 	const badParent=structuredClone(ledger);delete badParent.managedCallbackFin;assert.throws(()=>addManagedReplyCells(new Map(),badParent,read));
 	const corrupt=structuredClone(r);corrupt.records["reviewed-ir"].second.trial.clients.java.observations[1].relocated="";
 	assert.throws(()=>managedReplyKeys(parent,corrupt));assert.throws(()=>addManagedReplyCells(new Map(),ledger,k=>k===file?Buffer.from(canonicalJson(corrupt)):read(k)));
@@ -45,12 +46,13 @@ test("four installed managed hosts qualify only the observed subtype positions",
 	assert.throws(()=>addManagedCheckedCells(collision,ledger,read));assert.equal(collision.size,1);
 });
 test("rehashed reports cannot substitute a different JAR, omit the offline install or swap the CLR source",()=>{
-	for(const mutate of [row=>row[1].componentSha256=row[0].installedAssemblySha256,row=>row[3].offlineInstall=false,row=>row[0].consumerSha256=row[2].consumerSha256]){
+	for(const mutate of [row=>row[1].componentSha256=row[0].installedAssemblySha256,row=>row[3].offlineInstall=false,row=>row[0].consumerSha256=row[2].consumerSha256])
+{
 		const r=structuredClone(base);mutate(r.reports.second.reports);r.trials[1].report=sha256(canonicalJson(r.reports.second));
 		const {schemaVersion,candidate,verifier,authors,inputs,callers,contract,trials}=r;
 		r.comparison=sha256(canonicalJson({schemaVersion,candidate,verifier,authors,inputs,callers,contract,trials}));
 		assert.throws(()=>managedCheckedKeys("subtype",r));
-	}
+}
 });
 test("leased Fin returns do not count as bounded host replies, and existing JVM fields aren't counted twice",()=>{
 	const r=JSON.parse(read("managed-callback-fin")),keys=managedCheckedKeys("fin",r);

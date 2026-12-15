@@ -121,7 +121,7 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{
 				execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap",...testFilter,staged],{
 					cwd
-					, env: {...process.env,TMPDIR: scratch,...repairZend?{LEAN_BRIDGE_ZEND_RECURSIVE_CAPTURES:scratch}:{},...repairComposer?{LEAN_BRIDGE_COMPOSER_RECURSIVE_CAPTURES:scratch}:{},...repairPerl?{LEAN_BRIDGE_PERL_RECURSIVE_CAPTURES:scratch}:{},["LEAN_BRIDGE_"+target.toUpperCase().replaceAll("-","_")+"_"+flag+"_TEST"]: "1"}
+					, env: {...process.env,TMPDIR: scratch,...repairZend?{LEAN_BRIDGE_ZEND_RECURSIVE_CAPTURES: scratch}:{},...repairComposer?{LEAN_BRIDGE_COMPOSER_RECURSIVE_CAPTURES: scratch}:{},...repairPerl?{LEAN_BRIDGE_PERL_RECURSIVE_CAPTURES: scratch}:{},["LEAN_BRIDGE_"+target.toUpperCase().replaceAll("-","_")+"_"+flag+"_TEST"]: "1"}
 					, stdio: ["ignore",tap.fd,tap.fd]
 				});
 			}
@@ -129,7 +129,8 @@ for(const [suite,[target,fixture,flag]] of Object.entries(suites))
 			{ await tap.close(); }
 			await rename(original,join(folder,"report.json"));
 			const rows=await checkBuild(folder,suite);
-			if(repairZend||repairComposer||repairPerl){
+			if(repairZend||repairComposer||repairPerl)
+			{
 				const builds=await Promise.all(rows.map(r=>readFile(join(scratch,r.path+".json")).then(JSON.parse)));
 				captures.push({pass,builds});console.log("Recursive "+(repairZend?"Zend":repairPerl?"CPAN":"Composer")+" "+pass+" author calls "+sha256(canonicalJson(builds)));
 			}

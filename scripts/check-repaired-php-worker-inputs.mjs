@@ -18,11 +18,12 @@ assert.equal(git("rev-parse","HEAD").toString().trim(),workshopPackageProduct);a
 const raw=await readFile(join(repo,"docs/evidence/candidate-226b7fe8/php-workers.json"));assert.equal(sha256(raw),"a20e90490b67180c781f89b124e9a720699beb67f1410fc61c28aeaee05d6671");
 const old=JSON.parse(raw),packs=old.trials[0].packs;assert.deepEqual(packs,old.trials[1].packs);assert.equal(packs.reviewed.review,packs.ordinary.review);
 const get=f=>git("show","HEAD:"+f),pins=phpWorkerSources(get);
-assert.deepEqual(pins,{...old.pins,"tests/helpers/native-effect-consumers.mjs":"3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285"});
+assert.deepEqual(pins,{...old.pins,"tests/helpers/native-effect-consumers.mjs": "3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285"});
 for(const [f,h] of Object.entries(pins))assert.equal(sha256(await readFile(join(p,f))),h,f);
 let review;
-if(mode){
-	const {uploads,pins:sealed,log}=callbackUploads(phpWorkerLane,k=>k==="control"?"Retain original test reports and installation comparisons":"Retain "+k.replace("-"," ")+" Composer handoff");
+if(mode)
+{
+	const {uploads,pins: sealed,log}=callbackUploads(phpWorkerLane,k=>k==="control"?"Retain original test reports and installation comparisons":"Retain "+k.replace("-"," ")+" Composer handoff");
 	assert.deepEqual(sealed,old.hosted.uploads);assert.equal(sha256(log),old.log);
 	review=await withBoundedCandidateArchive(uploads["first-reviewed"],null,165,async root=>{
 		assert.deepEqual(await phpWorkerArchive(root,"reviewed"),packs.reviewed);
@@ -31,12 +32,13 @@ if(mode){
 }else review=await readFile(join(repo,"docs/evidence/package-repair-f3376a0/php-worker-review.json"));
 assert.equal(sha256(review),packs.reviewed.review);assert.equal(review.toString(),canonicalJson(JSON.parse(review)));
 const {inspectLeanProject}=await import(pathToFileURL(join(p,"src/analyze/lean-project.mjs")));
-for(const route of ["ordinary","reviewed"]){
+for(const route of ["ordinary","reviewed"])
+{
 	const identity=await phpWorkerAuthorIdentities(route,review,get,inspectLeanProject);assert.equal(identity.sourceTreeSha256,packs[route].tree);
 	assert.equal(identity.reviewedSourceSha256,route==="ordinary"?null:packs.reviewed.review);
 }
 // Public sites are tied to the original compiled IR. The next run must check the actual compiler selection and installations again.
 const selection=JSON.parse(get("tests/fixtures/php-host-tasks/lean-bridge.exports.json"));
 assert.deepEqual(phpWorkerInterfaceSites(JSON.parse(review),{selection}),packs.reviewed.sites);
-if(mode)await writeFile(resolve(out),review,{flag:"wx"});
+if(mode)await writeFile(resolve(out),review,{flag: "wx"});
 console.log("Verified both PHP worker author trees, original installed.php and the pre-existing reviewed binding; no installed coverage claimed");

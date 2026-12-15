@@ -14,7 +14,7 @@ assert.ok(product && output && tarball && !extra.length && [undefined,"--unified
 const repair=mode==="--repair",old=repair?await earlierZendPulls():null;
 const revision=repair?workshopPackageProduct:mode?pullsProduct:priorPullsProduct,cwd=await realpath(product),out=resolve(output);
 assert.equal(execFileSync("git",["rev-parse","HEAD"],{cwd,encoding: "utf8"}).trim(),revision);
-const scripts=fileURLToPath(new URL(".",import.meta.url)),pins={revision,routes: {},...repair?{captures:[]}:{}};
+const scripts=fileURLToPath(new URL(".",import.meta.url)),pins={revision,routes: {},...repair?{captures: []}:{}};
 await mkdir(out);
 for(const route of ["ordinary-source","reviewed-ir"])
 {

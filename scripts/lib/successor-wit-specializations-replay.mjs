@@ -44,7 +44,8 @@ export async function replayWitSpecialUpload(root,events,lane,suite=specialSuite
 			const raw=await readFile(join(folder,"trial.json")),trial=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(trial));
 			suite.check(trial,row.providers,route);trials.push(trial);const prefix=suite.label+" "+route+" "+pass+" ";
 			order.push(prefix+"started "+trial.author);
-			if(repair){
+			if(repair)
+			{
 				const capture=captures.find(b=>b.pass===pass).builds.find(b=>b.route===route);
 				order.push(prefix+"call "+hash(capture));
 			}
@@ -56,8 +57,8 @@ export async function replayWitSpecialUpload(root,events,lane,suite=specialSuite
 		rows.push({...first,trials});
 	}
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
-	if(repair)checkRecursiveWitBuilds(captures,rows.map(r=>({...r,path:r.route})));
-	const c={product:repair?workshopPackageProduct:liveProduct,harness:liveHarness,verifier:lane.verifier,rows,...repair?{captures}:{}};assert.equal(raw.toString(),canonicalJson(c));
+	if(repair)checkRecursiveWitBuilds(captures,rows.map(r=>({...r,path: r.route})));
+	const c={product: repair?workshopPackageProduct:liveProduct,harness: liveHarness,verifier: lane.verifier,rows,...repair?{captures}:{}};assert.equal(raw.toString(),canonicalJson(c));
 	const comparison=sha256(raw);order.push(suite.label+" paired "+comparison);assert.deepEqual(events.filter(l=>[...Object.keys(suite.trees),"paired"].some(k=>l.startsWith(suite.label+" "+k+" "))),order);
 	return {scope: suite.scope,...c,comparison,positions: suite.positions(rows)};
 }

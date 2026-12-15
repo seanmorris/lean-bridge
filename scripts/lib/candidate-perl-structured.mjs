@@ -44,7 +44,7 @@ export function checkPerlStructuredResult(ref,observation,configuration,mode)
 	for(const k of ["offlineInstall","compilerFreeExecution","relocatedInstallation","handoffRemovedBeforeExecution","publicCallsUninstrumented","repeatExecution","installedFilesUnchanged","installedPodChecked","sourceRemovedBeforeInstallation","producerInputsUnchanged"]) assert.equal(ref[k],true,k);
 	assert.deepEqual(ref.shapes.map(v=>v.shape),corpusShapes);
 	assert.ok(ref.checks>50000 && ref.calls>1000 && ref.rejected>250 && ref.shapes.every(v=>v.checks>500 && v.calls>100 && v.rejected>=37));
-	assert.deepEqual(ref.documentation,{path:"docs/consume/perl.md",sourceSha256:"c5dceab907ca3050f987b0f37e2de64079625e022dab8380e9319498be52c532",stdout:"copied\n2\n",stderr:"",installedPublicApi:true});
+	assert.deepEqual(ref.documentation,{path: "docs/consume/perl.md",sourceSha256: "c5dceab907ca3050f987b0f37e2de64079625e022dab8380e9319498be52c532",stdout: "copied\n2\n",stderr: "",installedPublicApi: true});
 	assert.ok(ref.faults.failures>0);for(const k of ["liveCallbacks","liveIdentities","liveOwners","liveScopes"]) assert.equal(ref.faults[k],0,k);
 	const {api,nativeLibraries,...actual}=observation,expected=Object.fromEntries(["schemaVersion","checks","calls","rejected","shapes","hostVersion","wordBits","abi","abiKey"].map(k=>[k,ref[k]]));
 	assert.equal(expected.schemaVersion,1);assert.equal(expected.wordBits,64);assert.deepEqual(actual,expected);

@@ -8,8 +8,8 @@ import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { checkCorpusTap } from "./candidate-npm-corpus.mjs";
 export const nugetPacketFixtures={
-	aliases:["ALIAS","Aliases",12,"installed .NET aliases preserve named contracts and transparent relocated values"],
-	variants:["VARIANT","Variants",8,"installed .NET variants preserve named constructors and runtime-only deployment"]
+	aliases: ["ALIAS","Aliases",12,"installed .NET aliases preserve named contracts and transparent relocated values"]
+	, variants: ["VARIANT","Variants",8,"installed .NET variants preserve named constructors and runtime-only deployment"]
 };
 
 export const nugetFixtures = {
@@ -102,7 +102,8 @@ export async function checkNugetBuild(folder,fixture,shared)
 		else assert.ok(cfg.exports.length);
 		const inner=sha256(member("lean-bridge/package-receipt.json")), assembly=sha256(member("lib/net8.0/LeanBridge."+slug+".dll"));
 		const facts=nugetCallerFacts(fixture,row,inner,assembly);
-		if(Object.hasOwn(nugetPacketFixtures,fixture)){
+		if(Object.hasOwn(nugetPacketFixtures,fixture))
+		{
 			const {nugetPacketFacts}=await import("./candidate-nuget-packet-fields.mjs");
 			facts.packet=await nugetPacketFacts(fixture,folder,join(artifactRoot,archive.path),model,row,cfg,reviewed);
 		}

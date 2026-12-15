@@ -92,8 +92,8 @@ export const withRepairedMavenInstaller=async(action,env=process.env)=>{
 				const result=await installUnitMaven({artifact: coordinates(fixture).artifact,project: join(app,"project"),deploy: join(app,"deploy"),seed,tools,handoff,original: jvm,files: record.files});
 				checkRepairedMavenResolution(fixture,result,jvm.archiveSha256,jvm.pomSha256);
 				if(!consume)return result;
-				await rm(join(app,"project"),{recursive:true}); // only the resolved classpath survives
-				return await consume({resolution:result,deploy:join(app,"deploy"),tools});
+				await rm(join(app,"project"),{recursive: true}); // only the resolved classpath survives
+				return await consume({resolution: result,deploy: join(app,"deploy"),tools});
 			}
 			finally
 			{await rm(app,{recursive: true});}

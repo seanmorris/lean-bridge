@@ -12,7 +12,7 @@ const [checkout,directory,route,...extra]=process.argv.slice(2);
 assert.ok(checkout && directory && ["ordinary-source","reviewed-ir"].includes(route) && !extra.length);
 const candidate=await realpath(checkout),root=await realpath(directory);
 process.chdir(candidate);
-assert.equal(execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),corpusCandidate);
+assert.equal(execFileSync("git",["rev-parse","HEAD"],{encoding: "utf8"}).trim(),corpusCandidate);
 assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=no"]).length,0);
 const load=n=>import(pathToFileURL(join(candidate,n)));
 const {nativeRecursiveSource}=await load("tests/helpers/native-recursive-transport.mjs");
@@ -32,8 +32,8 @@ for(const [before,after] of [["value == 18446744073709551615","value == 42949672
 const cfg={
 	schemaVersion: 1
 	, modules: ["Recursive"]
-	, ...reviewed?{}:{exports:review.declarations.map(d=>d.source.declaration)}
-	, targets: {"php-wasm":{npm:{name:"@lean-bridge-test/recursive-php-wasm",version:"1.0.0"},composer:{name:"lean-bridge-test/recursive-php-wasm",version:"1.0.0"}}}
+	, ...reviewed?{}:{exports: review.declarations.map(d=>d.source.declaration)}
+	, targets: {"php-wasm": {npm: {name: "@lean-bridge-test/recursive-php-wasm",version: "1.0.0"},composer: {name: "lean-bridge-test/recursive-php-wasm",version: "1.0.0"}}}
 };
 await mkdir(project);
 const files={
@@ -41,14 +41,14 @@ const files={
 	, "lean-toolchain": "leanprover/lean4:v4.32.2\n"
 	, "lakefile.toml": 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n'
 	, "lean-bridge.exports.json": canonicalJson(cfg)
-	, ...reviewed?{"reviewed.binding-ir.json":canonicalJson(review)}:{}
+	, ...reviewed?{"reviewed.binding-ir.json": canonicalJson(review)}:{}
 };
-for(const [n,b] of Object.entries(files))await writeFile(join(project,n),b,{flag:"wx"});
-await buildCanonicalProject({projectRoot:project,outputRoot:output,targets:["php-wasm"]})
+for(const [n,b] of Object.entries(files))await writeFile(join(project,n),b,{flag: "wx"});
+await buildCanonicalProject({projectRoot: project,outputRoot: output,targets: ["php-wasm"]})
 	.catch(error=>{console.error(error.details);throw error;});
 for(const [n,b] of Object.entries(files))assert.equal(await readFile(join(project,n),"utf8"),b);
-const {model,receipt:compiled}=await readVerifiedPhpWasmCopiedPackageSet(join(output,"packages/php-wasm"));
-const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath:join(output,"package-set-receipt.json")});
+const {model,receipt: compiled}=await readVerifiedPhpWasmCopiedPackageSet(join(output,"packages/php-wasm"));
+const {receipt,result}=await readVerifiedPackageSetReceipt({receiptPath: join(output,"package-set-receipt.json")});
 assert.deepEqual([model.profile,model.pointerBits,model.schemaVersion,model.exports.length],["php-wasm-copied-v1",32,reviewed?5:4,18]);
 assert.ok(compiled.copiedGraph);const sites=checkEnvelope(model.bindingIr);
 assert.equal(model.exports.filter(e=>e.name==="Recursive.envelope").length,1);
@@ -58,7 +58,11 @@ const archives=Object.fromEntries(receipt.packages.map(pkg=>{
 }));
 assert.deepEqual(Object.keys(archives).sort(),["api","component","runtime"]);
 const summary={
-	candidate:corpusCandidate,route,sites,source:sha256(source),review:reviewed?reviewSha:null
-	, tree:receipt.source.treeSha256,receipt:result.receiptSha256,archives
+	candidate: corpusCandidate
+	, route
+	, sites
+	, source: sha256(source)
+	, review: reviewed?reviewSha:null
+	, tree: receipt.source.treeSha256,receipt: result.receiptSha256,archives
 };
-await writeFile(join(root,"build.json"),canonicalJson(summary),{flag:"wx"});console.log(route,result.receiptSha256);
+await writeFile(join(root,"build.json"),canonicalJson(summary),{flag: "wx"});console.log(route,result.receiptSha256);

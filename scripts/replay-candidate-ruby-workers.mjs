@@ -22,7 +22,7 @@ import {repairedRubyWorkerPositions} from "./lib/repaired-ruby-worker-installs.m
 
 const args=process.argv.slice(2),repair=args[0]==="--repair",control=args[0]==="--rehearse-repair";
 if(repair||control)args.shift();
-const ids=repair?{run:Number(args.shift()),job:Number(args.shift())}:rubyWorkerIds,spec=repair?repairedRubyWorkerSpec:rubyWorkerSpec,product=repair?workshopPackageProduct:corpusCandidate;
+const ids=repair?{run: Number(args.shift()),job: Number(args.shift())}:rubyWorkerIds,spec=repair?repairedRubyWorkerSpec:rubyWorkerSpec,product=repair?workshopPackageProduct:corpusCandidate;
 if(repair)assert.ok(Object.values(ids).every(n=>Number.isSafeInteger(n)&&n>0));
 const [cachePath,outPath,...extra]=args;
 assert.ok(cachePath && outPath && !extra.length,"Expected: <dedicated original ZIP cache> <new receipt path>");
@@ -68,7 +68,7 @@ try
 	}
 	assert.deepEqual(witness.ordinary,witness.reviewed);
 	const read=p=>execFileSync("git",["show",product+":"+p],{cwd: root});
-	const evidence=await open("observations",dir=>replayRubyWorkerTrials(dir,origin,releases,read,repair?{product,verifier:spec.verifier}:{}));
+	const evidence=await open("observations",dir=>replayRubyWorkerTrials(dir,origin,releases,read,repair?{product,verifier: spec.verifier}:{}));
 	const client=await readFile(join(root,publicRubyFixture)),publicCalls={},named={};
 	assert.equal(sha256(client),"7dd9bec58067fffd76a21951ca5f3914c1e5bed7bc7a2b3faa33b46f08da2245");
 	assert.ok(process.env.LEAN_BRIDGE_RUBY?.startsWith("/"),"Use an absolute path to MRI Ruby 3.3.12");
@@ -79,7 +79,8 @@ try
 		console.log("Independently exercised "+route+" gem "+files[route].archive.sha256);
 	}
 	const r={
-		schemaVersion: 1,scope: repair?"reinstalled-repaired-ruby-workers":control?"historical-named-ruby-worker-control":"installed-ruby-worker-trials"
+		schemaVersion: 1
+		, scope: repair?"reinstalled-repaired-ruby-workers":control?"historical-named-ruby-worker-control":"installed-ruby-worker-trials"
 		, candidate: product
 		, verifier: spec.verifier
 		, hosted: {...origin.hosted,uploads}

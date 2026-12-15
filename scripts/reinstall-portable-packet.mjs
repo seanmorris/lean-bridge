@@ -1,4 +1,4 @@
-/** Supply one verified stock host, its exact release archive and its original packet caller to a clean guest. */
+/** @file Supply one verified stock host, its exact release archive and its original packet caller to a clean guest. */
 import assert from "node:assert/strict";
 import {existsSync} from "node:fs";
 import {realpath,readFile,writeFile} from "node:fs/promises";
@@ -22,7 +22,8 @@ assert.equal(tools.length,2);const commands=await Promise.all(tools.map(p=>realp
 });
 const modules=cpanConsumerModules(repo,[worker,...["tests/helpers/python-wheel-install.mjs","tests/helpers/fin-container-edge-ruby-closure.mjs","tests/helpers/copied-fixture-install.mjs","src/build/native-artifacts.mjs"].map(p=>join(repo,p))]);
 const files=[...modules,...prefixes,receipt,archive,...new Set([main,edge,...negative?[negative]:[]].map(p=>join(repo,p)))];
-if(profile==="ruby"){
+if(profile==="ruby")
+{
 	// This Debian-built RubyGems uses libyaml to verify the gem's own checksum manifest.
 	// Supply Ruby's OS dependency, never a replacement for a library shipped in the gem.
 	const yaml="/usr/lib/x86_64-linux-gnu/libyaml-0.so.2";assert.equal(await archiveDigest(yaml),"8ec1a697056e210011fb1a78dcaad321e2c42ba83154343df56bba1be92371c7");
@@ -33,4 +34,4 @@ const wheel=join(dir,"typing_extensions-4.16.0-py3-none-any.whl");if(profile==="
 const image="sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6";
 const result=runOfflineLinuxConsumer(worker,[dir,suite,profile,release.receipt,...commands],files,image,profile==="rust"?1024:512);
 assert.deepEqual([result.profile,result.receipt,result.suite],[profile,release.receipt,suite]);
-await writeFile(resolve(destination),canonicalJson({product,route,image,...result}),{flag:"wx"});console.log("Installed and relocated",suite,route,profile,product.slice(0,8));
+await writeFile(resolve(destination),canonicalJson({product,route,image,...result}),{flag: "wx"});console.log("Installed and relocated",suite,route,profile,product.slice(0,8));

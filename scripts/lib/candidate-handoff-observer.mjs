@@ -70,61 +70,68 @@ export async function stageObservedPackageTest(candidate,relative,scratch,folder
 	await copyFile(original,target,constants.COPYFILE_EXCL);
 	const src = await readFile(target,"utf8");
 	const imports = [...src.matchAll(/from ["']\.\/helpers\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]);
-	if(["dotnet-aliases.test.mjs","dotnet-variants.test.mjs"].includes(relative)){
+	if(["dotnet-aliases.test.mjs","dotnet-variants.test.mjs"].includes(relative))
+	{
 		const alias=relative==="dotnet-aliases.test.mjs",name=alias?"dotnet-alias-install.mjs":"dotnet-copied-install.mjs",fn=alias?"checkInstalledDotnetAliases":"checkInstalledDotnetValues";
 		assert.equal(imports.filter(s=>s===name).length,1);imports.splice(imports.indexOf(name),1);
 		const uri=f=>JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",f)).href);
 		await writeFile(join(helpers,name),[
-			"import {"+fn+" as original} from "+uri(name)+";",
-			"import {copiedCleanEnvironment,runCopied} from "+uri("copied-fixture-install.mjs")+";",
-			"import {observeClrPacket} from "+JSON.stringify(new URL("./candidate-clr-packet-observer.mjs",import.meta.url).href)+";",
-			"export const "+fn+"=options=>observeClrPacket(options,"+JSON.stringify(folder)+",original,runCopied,copiedCleanEnvironment);",""
-		].join("\n"),{flag:"wx"});
+			"import {"+fn+" as original} from "+uri(name)+";"
+			, "import {copiedCleanEnvironment,runCopied} from "+uri("copied-fixture-install.mjs")+";"
+			, "import {observeClrPacket} from "+JSON.stringify(new URL("./candidate-clr-packet-observer.mjs",import.meta.url).href)+";"
+			, "export const "+fn+"=options=>observeClrPacket(options,"+JSON.stringify(folder)+",original,runCopied,copiedCleanEnvironment);"
+			, ""
+		].join("\n"),{flag: "wx"});
 	}
-	if(["jvm-aliases.test.mjs","jvm-variants.test.mjs"].includes(relative)){
+	if(["jvm-aliases.test.mjs","jvm-variants.test.mjs"].includes(relative))
+	{
 		const name="type-corpus-jvm.mjs",fixture=relative.split("-")[1].split(".")[0];
 		assert.equal(imports.filter(s=>s===name).length,1);imports.splice(imports.indexOf(name),1);
 		const original=JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",name)).href);
 		const extra=JSON.stringify(new URL("./candidate-jvm-container-fields.mjs",import.meta.url).href);
 		await writeFile(join(helpers,name),[
-			"import {installedJvmCorpus as run} from "+original+";",
-			"import {extendPacketClient} from "+extra+";",
-			"export function installedJvmCorpus(options){const f=options.fixture;return run({...options,fixture:{...f,captureRuntimeExecutions:true,source:host=>extendPacketClient("+JSON.stringify(fixture)+",host,f.source(host))}});}",
-			""
-		].join("\n"),{flag:"wx"});
+			"import {installedJvmCorpus as run} from "+original+";"
+			, "import {extendPacketClient} from "+extra+";"
+			, "export function installedJvmCorpus(options){const f=options.fixture;return run({...options,fixture:{...f,captureRuntimeExecutions:true,source:host=>extendPacketClient("+JSON.stringify(fixture)+",host,f.source(host))}});}"
+			, ""
+		].join("\n"),{flag: "wx"});
 	}
 	if(lockedJvmCollection || ["jvm-aliases.test.mjs","jvm-variants.test.mjs"].includes(relative))
 	{
 		const tools="type-corpus-jvm-tools.mjs",exporter=new URL("./candidate-jvm-maven-prerequisites.mjs",import.meta.url).href;
 		assert.ok(src.includes('import { prepareJvmCorpusDependencies } from "./helpers/type-corpus-jvm-tools.mjs"'));
 		assert.equal(imports.filter(s=>s===tools).length,1);imports.splice(imports.indexOf(tools),1);
-		await writeFile(join(helpers,tools),"export {provideLockedMavenDependencies as prepareJvmCorpusDependencies} from "+JSON.stringify(exporter)+";\n",{flag:"wx"});
+		await writeFile(join(helpers,tools),"export {provideLockedMavenDependencies as prepareJvmCorpusDependencies} from "+JSON.stringify(exporter)+";\n",{flag: "wx"});
 	}
-	if(relative==="perl-recursive-callables.test.mjs"){
+	if(relative==="perl-recursive-callables.test.mjs")
+	{
 		const acceptance="perl-recursive-callable-acceptance.mjs",probe="perl-recursive-callable-faults.mjs";
 		assert.equal(imports.filter(p=>p===acceptance).length,1);imports.splice(imports.indexOf(acceptance),1);
-		const body=await readFile(join(candidate,"tests/helpers",acceptance));await writeFile(join(helpers,acceptance),body,{flag:"wx"});
+		const body=await readFile(join(candidate,"tests/helpers",acceptance));await writeFile(join(helpers,acceptance),body,{flag: "wx"});
 		imports.push(...[...body.toString().matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]));
 		assert.equal(imports.filter(p=>p===probe).length,1);imports.splice(imports.indexOf(probe),1);
 		await writeFile(join(helpers,probe),[
-			"import {preparePerlRecursiveFaults as original} from "+JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",probe)).href)+";",
-			"import {observeRecursivePerlInstall} from "+JSON.stringify(new URL("./candidate-perl-recursive-install.mjs",import.meta.url).href)+";",
-			"export async function preparePerlRecursiveFaults(options){await observeRecursivePerlInstall(options,"+JSON.stringify(folder)+","+JSON.stringify(join(scratch,"perl-trace-originals"))+"); return original(options);}",
-			""
-		].join("\n"),{flag:"wx"});
+			"import {preparePerlRecursiveFaults as original} from "+JSON.stringify(pathToFileURL(join(candidate,"tests/helpers",probe)).href)+";"
+			, "import {observeRecursivePerlInstall} from "+JSON.stringify(new URL("./candidate-perl-recursive-install.mjs",import.meta.url).href)+";"
+			, "export async function preparePerlRecursiveFaults(options){await observeRecursivePerlInstall(options,"+JSON.stringify(folder)+","+JSON.stringify(join(scratch,"perl-trace-originals"))+"); return original(options);}"
+			, ""
+		].join("\n"),{flag: "wx"});
 	}
-	if(relative==="wit-recursive-callable-package.test.mjs"){
+	if(relative==="wit-recursive-callable-package.test.mjs")
+	{
 		const name="wit-recursive-callable-packages.mjs",body=await readFile(join(candidate,"tests/helpers",name));
 		assert.equal(src.split('import("./helpers/'+name+'")').length-1,2);
-		await writeFile(join(helpers,name),body,{flag:"wx"});
+		await writeFile(join(helpers,name),body,{flag: "wx"});
 		imports.push(...[...body.toString().matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]));
 	}
-	if(relative==="php-recursive-callables.test.mjs"){
+	if(relative==="php-recursive-callables.test.mjs")
+	{
 		// Copy the importing chain so Node resolves the staged leaf, not the candidate's realpath.
-		for(const helper of ["php-recursive-callable-acceptance.mjs","php-recursive-callable-probes.mjs",phpRecursiveNativeProbe]){
+		for(const helper of ["php-recursive-callable-acceptance.mjs","php-recursive-callable-probes.mjs",phpRecursiveNativeProbe])
+		{
 			assert.equal(imports.filter(s=>s===helper).length,1);imports.splice(imports.indexOf(helper),1);
 			const bytes=await readFile(join(candidate,"tests/helpers",helper)),body=helper===phpRecursiveNativeProbe?stagePhpRecursiveProbe(bytes):bytes;
-			await writeFile(join(helpers,helper),body,{flag:"wx"});
+			await writeFile(join(helpers,helper),body,{flag: "wx"});
 			imports.push(...[...body.toString("utf8").matchAll(/from ["']\.\/([a-z0-9-]+\.mjs)["']/gu)].map(m=>m[1]));
 		}
 	}

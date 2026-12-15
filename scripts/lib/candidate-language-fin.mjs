@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 export const finLanguages={python: {target: "pypi",ext: "py",checks: 19},ruby: {target: "rubygems",ext: "rb",checks: 19},rust: {target: "cargo",ext: "rs",checks: 15}};
 export const finBoundaryOutput="fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n";
-export const optionReplyClient={success:"option-fin-valid",checks:8,boundary:"option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",module:"lean_finreplies"};
+export const optionReplyClient={success: "option-fin-valid",checks: 8,boundary: "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n",module: "lean_finreplies"};
 export const finLanguageRoutes=["ordinary","reviewed"];
 export const finLanguageTrees={ordinary: "d825e98825844664aa57b252b6e791ceded43e82b803b9329ac8fddc695cf392",reviewed: "b4bb84bec167195871f8cc5316ef23254a9f5a4a55ac301df8386c8b1d846674"};
 const one=xs=>{assert.equal(xs.length,1);return xs[0];};

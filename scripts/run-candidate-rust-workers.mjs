@@ -46,7 +46,8 @@ for(const pass of ["first","second"])
 		const env={...process.env,HOME: home,TMPDIR: tmp,XDG_CACHE_HOME: join(home,"cache"),GIT_CONFIG_NOSYSTEM: "1",CARGO_NET_OFFLINE: "true",CARGO_BUILD_JOBS: "1",LEAN_NUM_THREADS: "1",CMAKE_BUILD_PARALLEL_LEVEL: "1",MAKEFLAGS: "-j1",LEAN_BRIDGE_RUST_HOST_HANDOFFS: builds,LEAN_BRIDGE_RUST_WORKER_OBJECT_OUTPUT: obs};
 		for(const k of ["LEAN_BRIDGE_RUST_WORKER_REPLAY","LEAN_BRIDGE_RUST_REPLAY_ROUTE","RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER"])delete env[k];
 		const capture=join(scratch,"cli-observations");
-		if(repair){await mkdir(capture);env.LEAN_BRIDGE_CACHE="off";env.LEAN_BRIDGE_RUST_WORKER_CAPTURES=capture;}
+		if(repair)
+		{await mkdir(capture);env.LEAN_BRIDGE_CACHE="off";env.LEAN_BRIDGE_RUST_WORKER_CAPTURES=capture;}
 		console.log("Rust/"+pass+": clean build and installed candidate callers");
 		let tap;try
 		{tap=execFileSync(process.execPath,[...repair?["--import",hook]:[],"--test","--test-reporter=tap","--test-concurrency=1","--test-name-pattern=Rust worker archives","tests/helpers/rust-host-packages.mjs"],{cwd,env,timeout: 65*60_000,maxBuffer: 12<<20});}

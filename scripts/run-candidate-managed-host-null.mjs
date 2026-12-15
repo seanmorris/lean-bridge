@@ -26,33 +26,43 @@ for(const p of [file,checker,"tests/helpers/host-null-managed-installed.mjs","te
 if(successor)for(const p of ["tests/helpers/fin-container-edge-"+group+"-closure.mjs","tests/helpers/copied-fixture-install.mjs",...group==="jvm"?["tests/helpers/type-corpus-jvm-tools.mjs"]:[]])
 {const b=git("show",candidate+":"+p);assert.deepEqual(b,await readFile(join(cwd,p)));inputs[p]=sha256(b);}
 const review=hostNullReviewedIr();assert.deepEqual(review.declarations.map(d=>d.source.declaration).sort(),["callHost","echo","echoPacket","makeClosure","nullableOption","optionalNullable"].map(n=>"HostNullDemo."+n));
-const expectedTrees={jvm:["bbaa297146622372b2f2b88e6f199b6c7de401c7185e42c3a24f2de7c4ef914c","f59ce3c6558a59c27f6a205b298ee28600dbeeb1d1e0ba9503cf4351f18b1667"],dotnet:["795c65772130c5cfe0ffbf4d8efe4bcddab7ed8dedcd782780709d9d21b9ee20","166f9230b1a301950086c966a45e6b854f5ffaeffddb3cc0f93e0ff4a1f85fac"]};
-if(repair){
+const expectedTrees={jvm: ["bbaa297146622372b2f2b88e6f199b6c7de401c7185e42c3a24f2de7c4ef914c","f59ce3c6558a59c27f6a205b298ee28600dbeeb1d1e0ba9503cf4351f18b1667"],dotnet: ["795c65772130c5cfe0ffbf4d8efe4bcddab7ed8dedcd782780709d9d21b9ee20","166f9230b1a301950086c966a45e6b854f5ffaeffddb3cc0f93e0ff4a1f85fac"]};
+if(repair)
+{
 	// Only the C-family pkg-config call in the shared helper changed. Preserve the old authors,
 	// managed client sources and all other input identities without substituting that old helper at runtime.
 	const helper="tests/helpers/copied-fixture-install.mjs";
 	assert.equal(inputs[helper],"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707");
-	assert.equal(sha256(canonicalJson({...inputs,[helper]:"625e746164ec27fab4cf42b95e82967a9fafabdc9623a3be30b28e540fcca83c"})),{jvm:"aee3d650bf575a4ef851b11c3868388023888859f35264acd532ce247adf39c8",dotnet:"317d2d68b593613dd28801c845f92dce2c147ad053f41cfa1462890c77e42c83"}[group]);
+	assert.equal(sha256(canonicalJson({...inputs,[helper]: "625e746164ec27fab4cf42b95e82967a9fafabdc9623a3be30b28e540fcca83c"})),{jvm: "aee3d650bf575a4ef851b11c3868388023888859f35264acd532ce247adf39c8",dotnet: "317d2d68b593613dd28801c845f92dce2c147ad053f41cfa1462890c77e42c83"}[group]);
 }
 const title="installed "+(group==="jvm"?"Maven":"NuGet")+" HostNull preserves all absence states on both author routes";
 assert.ok(git("show",candidate+":"+file).includes(Buffer.from('test("'+title+'"')));
 if(dest==="--preflight")
 {
-	if(repair){
+	if(repair)
+	{
 		const {hostNullArities,hostNullProjection}=await load("tests/helpers/host-null-fixture.mjs"),{inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 		const target=group==="jvm"?"maven":"nuget",name=group==="jvm"?"org.leanbridge:host-null-demo":"HostNullDemo.Api",scratch=await mkdtemp(join(tmpdir(),"lb-managed-null-inputs-"));
-		try{
-			for(const [i,route] of ["ordinary","reviewed"].entries()){
-				const p=join(scratch,route);await cp(join(cwd,fixture),p,{recursive:true});
-				const cfg={schemaVersion:1,modules:["HostNullDemo"],hostProjections:[hostNullProjection],targets:{[target]:{name,version:"1.0.0"}},
-					...i?{}:{exports:review.declarations.map(d=>d.source.declaration),arities:hostNullArities}};
-				await writeFile(join(p,"lean-bridge.exports.json"),canonicalJson(cfg),{flag:"wx"});if(i)await writeFile(join(p,"reviewed.binding-ir.json"),canonicalJson(review),{flag:"wx"});
+		try
+		{
+			for(const [i,route] of ["ordinary","reviewed"].entries())
+			{
+				const p=join(scratch,route);await cp(join(cwd,fixture),p,{recursive: true});
+				const cfg={
+					schemaVersion: 1
+					, modules: ["HostNullDemo"]
+					, hostProjections: [hostNullProjection]
+					, targets: {[target]: {name,version: "1.0.0"}}
+					,
+					...i?{}:{exports: review.declarations.map(d=>d.source.declaration),arities: hostNullArities}};
+				await writeFile(join(p,"lean-bridge.exports.json"),canonicalJson(cfg),{flag: "wx"});if(i)await writeFile(join(p,"reviewed.binding-ir.json"),canonicalJson(review),{flag: "wx"});
 				assert.equal((await inspectLeanProject(p)).sourceTreeSha256,expectedTrees[group][i]);
 			}
-			const env={...process.env,LEAN_BRIDGE_MANAGED_NULL_BUILDS:scratch};delete env["LEAN_BRIDGE_"+group.toUpperCase()+"_HOST_NULL_TEST"];
-			const tap=execFileSync(process.execPath,["--import",new URL("./observe-managed-null-build.mjs",import.meta.url).href,"--test","--test-reporter=tap","--test-name-pattern=^"+title+"$",file],{cwd,env,encoding:"utf8",timeout:90000});
+			const env={...process.env,LEAN_BRIDGE_MANAGED_NULL_BUILDS: scratch};delete env["LEAN_BRIDGE_"+group.toUpperCase()+"_HOST_NULL_TEST"];
+			const tap=execFileSync(process.execPath,["--import",new URL("./observe-managed-null-build.mjs",import.meta.url).href,"--test","--test-reporter=tap","--test-name-pattern=^"+title+"$",file],{cwd,env,encoding: "utf8",timeout: 90000});
 			assert.ok(tap.includes(" - "+title+" # SKIP"));assert.match(tap,/# pass 0\n# fail 0\n/u);
-		}finally{await rm(scratch,{recursive:true});}
+		}finally
+		{await rm(scratch,{recursive: true});}
 	}
 	if(successor && group==="jvm")
 	{
@@ -96,7 +106,8 @@ for(const pass of ["first","second"])
 	{
 		const env={...process.env,LEAN_BRIDGE_HOST_NULL_MANAGED_OUTPUT: product,["LEAN_BRIDGE_"+group.toUpperCase()+"_HOST_NULL_TEST"]: "1"};
 		const observed=join(parent,"compiler-calls"),preload=[];
-		if(repair){await mkdir(observed);env.LEAN_BRIDGE_MANAGED_NULL_BUILDS=observed;preload.push("--import",new URL("./observe-managed-null-build.mjs",import.meta.url).href);}
+		if(repair)
+		{await mkdir(observed);env.LEAN_BRIDGE_MANAGED_NULL_BUILDS=observed;preload.push("--import",new URL("./observe-managed-null-build.mjs",import.meta.url).href);}
 		console.log(group+" "+pass+": execute original source and reviewed package installs");
 		let tap;
 		try
@@ -124,11 +135,13 @@ for(const pass of ["first","second"])
 			}
 			await writeFile(join(retained,"run.tap"),tap,{flag: "wx"});await writeFile(join(retained,"verified.json"),verified,{flag: "wx"});
 			const build={pass,facts,report: sha256(raw),tap: sha256(tap),originalCheck: sha256(verified)};
-			if(repair){
+			if(repair)
+			{
 				const c=JSON.parse(await readFile(join(observed,route+".json")));
 				assert.deepEqual([c.route,c.tree,c.binding,c.model,c.receipt,c.runtime,c.targets,c.cache,c.config,c.review],
-					[route,facts.tree,facts.binding,facts.model,facts.receipt,receipt.profiles[0].runtimeIdentity,[group==="jvm"?"maven":"nuget"],{policy:"off",directory:null},await fileDigest(join(dir,"configuration.json")),route==="reviewed"?sha256(canonicalJson(review)):null]);
-				for(const path of [c.author,c.output]){assert.match(path,/^[0-9a-f]{64}$/u);assert.ok(!buildRoots.has(path));buildRoots.add(path);}
+					[route,facts.tree,facts.binding,facts.model,facts.receipt,receipt.profiles[0].runtimeIdentity,[group==="jvm"?"maven":"nuget"],{policy: "off",directory: null},await fileDigest(join(dir,"configuration.json")),route==="reviewed"?sha256(canonicalJson(review)):null]);
+				for(const path of [c.author,c.output])
+				{assert.match(path,/^[0-9a-f]{64}$/u);assert.ok(!buildRoots.has(path));buildRoots.add(path);}
 				build.capture=c;console.log(route+" "+pass+" observed HostNull compiler call "+sha256(canonicalJson(c)));
 			}
 			if(successor)

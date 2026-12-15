@@ -33,10 +33,11 @@ const git=(dir,...args)=>execFileSync("git",["-C",dir,...args]),head=dir=>git(di
 const verifier=head(fileURLToPath(new URL("..",import.meta.url))),load=(dir,f)=>import(pathToFileURL(join(dir,f))),profile="wit-wasi";
 const clean=()=>{for(const [dir,id] of [[p,product],[h,repair?product:harness]])
 {assert.equal(head(dir),id);assert.equal(git(dir,"status","--porcelain","--untracked-files=no").length,0);}};
-clean();if(repair){
+clean();if(repair)
+{
 	// The original harness and repaired product have identical tool and fixture trees. Only
 	// the package-facing config/manifest changed. No second checkout is needed on the runner.
-	assert.equal(h,p);const objects={src:"66444f7b1a66bcb593dc2e86498a838187ef2b41","tests/helpers":"ba6b4dd3fa1ce26100b87071fc6f897b0d68a4fd","tests/fixtures":"6096402044ebd915f0f932fe5016f9af9b19d110",schema:"cfc23725515236993e028ee0277725177422e903","package-lock.json":"e70d6c768064f6251597c50f8ecbad289bd7b5bb",config:"4aff11836b2f0d5e4195b532c7012c8659ab0f66","package.json":"20e3a4842c3fe1ddb094bb9a51cbaeb43ae612b2"};
+	assert.equal(h,p);const objects={src: "66444f7b1a66bcb593dc2e86498a838187ef2b41","tests/helpers": "ba6b4dd3fa1ce26100b87071fc6f897b0d68a4fd","tests/fixtures": "6096402044ebd915f0f932fe5016f9af9b19d110",schema: "cfc23725515236993e028ee0277725177422e903","package-lock.json": "e70d6c768064f6251597c50f8ecbad289bd7b5bb",config: "4aff11836b2f0d5e4195b532c7012c8659ab0f66","package.json": "20e3a4842c3fe1ddb094bb9a51cbaeb43ae612b2"};
 	for(const [path,id] of Object.entries(objects))assert.equal(git(p,"rev-parse","HEAD:"+path).toString().trim(),id,path);
 }else for(const f of ["src","schema","config","package.json","package-lock.json","tests/fixtures","tests/helpers/native-specialization-install.mjs","tests/helpers/reviewed-native-specialization-fixture.mjs","tests/helpers/package-set.mjs"])assert.deepEqual(git(p,"rev-parse","HEAD:"+f),git(h,"rev-parse","HEAD:"+f));
 const {buildCanonicalProject}=await load(p,"src/build/canonical-build.mjs"),{inspectLeanProject}=await load(p,"src/analyze/lean-project.mjs");
@@ -46,7 +47,7 @@ const fixedPrograms=fin?await finPrograms(read):null;
 if(!fin&&!stock)
 {assert.equal(sha256(read(caller)),witSpecialCaller);assert.deepEqual(await readFile(caller),read(caller));assert.equal(sha256(read(specializationFixture+"/Specialized.lean")),witSpecialLean);}
 const {pkgConfigArguments: pkgFlags}=await load(h,"tests/helpers/pkg-config-arguments.mjs"),{runCopied: run}=await load(h,"tests/helpers/copied-fixture-install.mjs");
-const env=nativeSpecializationEnvironment([profile]),rows=[],captures=["first","second"].map(pass=>({pass,builds:[]})),save=(f,value)=>writeFile(f,canonicalJson(value),{flag: "wx"});
+const env=nativeSpecializationEnvironment([profile]),rows=[],captures=["first","second"].map(pass=>({pass,builds: []})),save=(f,value)=>writeFile(f,canonicalJson(value),{flag: "wx"});
 if(!preflight)await mkdir(out);
 for(const route of Object.keys(trees))
 {
@@ -70,9 +71,10 @@ for(const route of Object.keys(trees))
 			if(repair)assert.equal(inspected.inputs.some(f=>["api.binding-ir.json","reviewed.binding-ir.json"].includes(f.path))?"reviewed-ir":"ordinary-source",route);
 			if(preflight)continue;
 			console.log(label,route,pass,"started",sha256(author));
-			const options={projectRoot:project,outputRoot:release,targets:[profile],environment:env,cache:{policy:"off",directory:null}};
+			const options={projectRoot: project,outputRoot: release,targets: [profile],environment: env,cache: {policy: "off",directory: null}};
 			const built=await buildCanonicalProject(options).catch(e=>{e.message+=": "+JSON.stringify(e.details);throw e;});
-			if(repair){
+			if(repair)
+			{
 				const b=await witnessWitBuild(options,built);assert.equal(b.route,route);captures.find(c=>c.pass===pass).builds.push(b);
 				console.log(label,route,pass,"call",sha256(canonicalJson(b)));
 			}
@@ -111,6 +113,6 @@ for(const route of Object.keys(trees))
 if(preflight)console.log(label,"both author identities and original caller sources verified");
 else
 {
-	(stock?.positions??(fin?finWitPositions:witSpecialPositions))(rows);if(repair)checkRecursiveWitBuilds(captures,rows.map(r=>({...r,path:r.route})));
+	(stock?.positions??(fin?finWitPositions:witSpecialPositions))(rows);if(repair)checkRecursiveWitBuilds(captures,rows.map(r=>({...r,path: r.route})));
 	const comparison={product,harness,verifier,rows,...repair?{captures}:{}};await save(join(out,"comparison.json"),comparison);console.log(label+" paired",sha256(canonicalJson(comparison)));
 }
