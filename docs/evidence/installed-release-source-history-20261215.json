@@ -298,6 +298,116 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "c1d166228f14d504be8e271930af5f6bdea24e2c",
+      "currentSha256": "65726fd29addf5974b3ec38a3c114a945685275c5945f6659a6593d5d0fdb534",
+      "edits": [
+        {
+          "start": 151,
+          "current": "import {execFileSync} from \"node:child_process\";\n",
+          "previous": "import {execFile,execFileSync} from \"node:child_process\";\n"
+        },
+        {
+          "start": 371,
+          "current": "import {runInstalledJvm} from \"./stock-jvm-application.mjs\";\n",
+          "previous": "import {promisify} from \"node:util\";\n"
+        },
+        {
+          "start": 778,
+          "current": "",
+          "previous": "const execute=promisify(execFile);\n"
+        },
+        {
+          "start": 8240,
+          "current": "\t\tobservations[main]=await runInstalledJvm(java,[\"-XX:ActiveProcessorCount=1\",\"-Xmx192m\",\"-Xcheck:jni\",\"--enable-native-access=ALL-UNNAMED\",\"-Djava.io.tmpdir=\"+empty,\"-cp\",cp,main],empty,env,1<<20);\n",
+          "previous": "\t\tconst {stdout,stderr}=await execute(java,[\"-XX:ActiveProcessorCount=1\",\"-Xmx192m\",\"-Xcheck:jni\",\"--enable-native-access=ALL-UNNAMED\",\"-Djava.io.tmpdir=\"+empty,\"-cp\",cp,main],{cwd: empty,env,timeout: 180000});\n\t\tassert.equal(stderr.trim(),\"\");observations[main]=stdout.trim();\n"
+        }
+      ],
+      "path": "scripts/lib/candidate-jvm-field-observer.mjs",
+      "previousSha256": "43fac4fb4f718dc98fd56913b24a50c74896b12242a7fd3b1f13b0df4ed9f954"
+    },
+    {
+      "baseline": "c1d166228f14d504be8e271930af5f6bdea24e2c",
+      "currentSha256": "8a51235f7c729bafe1a1c3a5e8ea425f954bdb65e773517d4da2c4f2c82269e9",
+      "edits": [
+        {
+          "start": 578,
+          "current": "\t, [\"scripts/lib/stock-jvm-application.mjs\",[\"runInstalledJvm\"]]\n",
+          "previous": ""
+        }
+      ],
+      "path": "scripts/lib/stock-harness-inventory.mjs",
+      "previousSha256": "f85c5d385fb6deb23f7ddaff13c8ce24951ee73f299613777a5c36386a9b9714"
+    },
+    {
+      "baseline": "c1d166228f14d504be8e271930af5f6bdea24e2c",
+      "currentSha256": "e37b46a7b054eee0b78ba773097fc14859aa43aadda60e1c2662fa666067b4aa",
+      "edits": [
+        {
+          "start": 161,
+          "current": "",
+          "previous": "import { execFile } from \"node:child_process\";\n"
+        },
+        {
+          "start": 426,
+          "current": "import { runInstalledJvm } from \"../../scripts/lib/stock-jvm-application.mjs\";\n",
+          "previous": "import { promisify } from \"node:util\";\n"
+        },
+        {
+          "start": 634,
+          "current": "",
+          "previous": "const child=promisify(execFile);\nconst runWorkerJava=async (command,args,cwd,env,timeout=180000)=>{\n\tconst {stdout,stderr}=await child(command,args,{cwd,env,timeout,maxBuffer: 4<<20});\n\tassert.equal(stderr.trim(),\"\",\"Unexpected JVM diagnostic: \"+stderr);\n\treturn stdout.trim();\n};\n"
+        },
+        {
+          "start": 5145,
+          "current": "\t\t\t\tconst line = await runInstalledJvm(java, [\"-XX:ActiveProcessorCount=1\", \"-Xmx128m\", \"-Xcheck:jni\", \"--enable-native-access=ALL-UNNAMED\", \"-Djava.io.tmpdir=\" + isolated, \"-cp\", cpArg, main, ...args], isolated, { LANG: \"C.UTF-8\", PATH: \"/no-author-tools\", LEAN_NUM_THREADS: \"1\" });\n",
+          "previous": "\t\t\t\tconst launch=workers?runWorkerJava:run;\n\t\t\t\tconst line = await launch(java, [\"-XX:ActiveProcessorCount=1\", \"-Xmx128m\", \"-Xcheck:jni\", \"--enable-native-access=ALL-UNNAMED\", \"-Djava.io.tmpdir=\" + isolated, \"-cp\", cpArg, main, ...args], isolated, { LANG: \"C.UTF-8\", PATH: \"/no-author-tools\", LEAN_NUM_THREADS: \"1\" }, 180000);\n"
+        },
+        {
+          "start": 6284,
+          "current": "\t\t\t\t\tconst line=await runInstalledJvm(java,[\"-XX:ActiveProcessorCount=1\",\"-Xmx128m\",\"--enable-native-access=ALL-UNNAMED\",\"-Djava.io.tmpdir=\"+witness,\"-cp\",cpArg,\"WorkerTamper\",archive,target],witness,{LANG: \"C.UTF-8\",PATH: \"/no-author-tools\",LEAN_NUM_THREADS: \"1\"});\n",
+          "previous": "\t\t\t\t\tconst line=await runWorkerJava(java,[\"-XX:ActiveProcessorCount=1\",\"-Xmx128m\",\"--enable-native-access=ALL-UNNAMED\",\"-Djava.io.tmpdir=\"+witness,\"-cp\",cpArg,\"WorkerTamper\",archive,target],witness,{LANG: \"C.UTF-8\",PATH: \"/no-author-tools\",LEAN_NUM_THREADS: \"1\"});\n"
+        },
+        {
+          "start": 6664,
+          "current": "\t\t\tconst message = await runInstalledJvm(java, [\"-XX:ActiveProcessorCount=1\", \"-Xmx128m\", \"-Xcheck:jni\", \"--enable-native-access=ALL-UNNAMED\", \"-Djava.io.tmpdir=\" + witness, \"-cp\", cpArg, \"KotlinLeasePayloadsKt\"], witness, { LANG: \"C.UTF-8\", PATH: \"/no-author-tools\", LEAN_NUM_THREADS: \"1\" });\n",
+          "previous": "\t\t\tconst message = await run(java, [\"-XX:ActiveProcessorCount=1\", \"-Xmx128m\", \"-Xcheck:jni\", \"--enable-native-access=ALL-UNNAMED\", \"-Djava.io.tmpdir=\" + witness, \"-cp\", cpArg, \"KotlinLeasePayloadsKt\"], witness, { LANG: \"C.UTF-8\", PATH: \"/no-author-tools\", LEAN_NUM_THREADS: \"1\" }, 180000);\n"
+        }
+      ],
+      "path": "tests/helpers/jvm-host-installed.mjs",
+      "previousSha256": "847ac37484e4c891f14d7066c4efd94621a0a7ea9de88f5e06829ac4359d142a"
+    },
+    {
+      "baseline": "c1d166228f14d504be8e271930af5f6bdea24e2c",
+      "currentSha256": "23325bab725080ecb4e0e8f7b600d35274c87ba26d118a5a1f4c2a660757d6bf",
+      "edits": [
+        {
+          "start": 419,
+          "current": "import {runInstalledJvm} from \"../scripts/lib/stock-jvm-application.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1543,
+          "current": "test(\"installed JVM applications reject even whitespace at shutdown and keep the original stream budgets\",async()=>{\n\tconst execute=(end,limit)=>runInstalledJvm(process.execPath,[\"-e\",'console.log(\"complete\");'+end],process.cwd(),{PATH: \"/no-tools\"},limit);\n\tassert.equal(await execute(\"\"),\"complete\");\n\tfor(const line of [\"late failure\",\"\\n\",\" \"])\n\t\tawait assert.rejects(execute('process.on(\"exit\",()=>process.stderr.write('+JSON.stringify(line)+'))'),/Unexpected JVM diagnostic/u);\n\tawait assert.rejects(execute(\"process.exitCode=3\"),{code: 3});\n\tawait assert.rejects(execute(\"\",4),{code: \"ERR_CHILD_PROCESS_STDIO_MAXBUFFER\"});\n\tfor(const [path,count] of [[\"tests/helpers/jvm-host-installed.mjs\",3],[\"scripts/lib/candidate-jvm-field-observer.mjs\",1]])\n\t{\n\t\tconst {guardCalls}=inspectStockHarnessSource(path,await readFile(path,\"utf8\"));\n\t\tassert.equal(guardCalls.filter(site=>site.api===\"runInstalledJvm\"&&site.stderr===\"require-empty\").length,count,path);\n\t}\n});\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/stock-process-harness-audit.test.mjs",
+      "previousSha256": "452d7de0efc27c3942e0f207df1298f653ac0bb24527476ca2c9f547929266a6"
+    },
+    {
+      "baseline": "c1d166228f14d504be8e271930af5f6bdea24e2c",
+      "currentSha256": "6de48769f6632bce7a84923cc2ac8b0248a7e11c89636f807e8c14aea521967f",
+      "edits": [
+        {
+          "start": 8557,
+          "current": "### Java and Kotlin application diagnostics\n\nThe installed host and worker clients, lease witness, tamper probes and moved\nfield clients use the same terminal check. Maven and compiler commands keep\ntheir build-tool policy. After a successful exit, the verifier checks the\ncomplete stderr stream before comparing stdout. A blank diagnostic line also\nfails. The relocated field replay in `scripts/run-candidate-jvm-host-fields.mjs`\nkeeps its 1 MiB stream limit. The other clients keep their 4 MiB limit.\n\nThe field replay creates a wrapper beside the test in a private directory.\nIts dynamic import loads that wrapper, which delegates build observations to\nthe verifier. The remaining launches read Git inputs, create a JRE, query tool\nversions and modules, or run the candidate test. The relocated Java and Kotlin\nprograms run under the verifier's application check. The original candidate\ntest still runs its own historical source.\n\n",
+          "previous": ""
+        }
+      ],
+      "path": "docs/evidence/package-repair-f3376a0/process-harness-audit.md",
+      "previousSha256": "f4b2ccd9303f830aa9c758551507c6de66bf3d0283f8c9c6e439c9f1dd2ad64c"
+    },
+    {
       "baseline": "1e8f8421fd6656d4137185907a2b988346e93094",
       "currentSha256": "c1f852670822b00bd7b9682348ee0549bafdf75d9ec3871f9fc17675512b3a97",
       "edits": [

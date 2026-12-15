@@ -7,6 +7,7 @@ import {sha256} from "../../src/capsule/node.mjs";
 const childApis=new Set(["exec","execSync","execFile","execFileSync","spawn","spawnSync","fork"]);
 const stockGuards=new Map([
 	["scripts/lib/stock-clean-exec.mjs",["runCleanStockApplication"]]
+	, ["scripts/lib/stock-jvm-application.mjs",["runInstalledJvm"]]
 	, ["scripts/lib/stock-checked-child.mjs",["runCheckedStockChild","runCheckedStockProcess"]]
 ]);
 

@@ -1,16 +1,15 @@
 /** @file Observe offline Maven resolution and preserve only the classes and JARs the public callers used. */
 import assert from "node:assert/strict";
-import {execFile,execFileSync} from "node:child_process";
+import {execFileSync} from "node:child_process";
 import {copyFile,cp,lstat,mkdir,mkdtemp,readFile,readdir,rename,rm,writeFile} from "node:fs/promises";
 import {basename,delimiter,dirname,join,relative} from "node:path";
-import {promisify} from "node:util";
+import {runInstalledJvm} from "./stock-jvm-application.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {callbackJvmLibraries} from "./candidate-callback-maven-mirror.mjs";
 import {componentPath} from "./candidate-jvm-host-field-archive.mjs";
 
 const missing=p=>assert.rejects(lstat(p),{code: "ENOENT"});
-const execute=promisify(execFile);
 const save=(p,v)=>writeFile(p,canonicalJson(v),{flag: "wx"});
 const files=async root=>Object.fromEntries(await Promise.all((await nativeArtifactPaths(root)).map(async k=>[k,sha256(await readFile(join(root,k)))])));
 import {captureManagedHostFieldBuild} from "./repaired-managed-host-field-build.mjs";
@@ -125,8 +124,7 @@ export async function runMovedJvmFields(from,moved,runtime,temporary)
 	{
 		const empty=await mkdtemp(join(temporary,"run-")),cp=[join(moved,"classes"),...paths.map(p=>join(moved,"deps",p))].join(delimiter);
 		// The program checks its own object identities and fails if any no longer match.
-		const {stdout,stderr}=await execute(java,["-XX:ActiveProcessorCount=1","-Xmx192m","-Xcheck:jni","--enable-native-access=ALL-UNNAMED","-Djava.io.tmpdir="+empty,"-cp",cp,main],{cwd: empty,env,timeout: 180000});
-		assert.equal(stderr.trim(),"");observations[main]=stdout.trim();
+		observations[main]=await runInstalledJvm(java,["-XX:ActiveProcessorCount=1","-Xmx192m","-Xcheck:jni","--enable-native-access=ALL-UNNAMED","-Djava.io.tmpdir="+empty,"-cp",cp,main],empty,env,1<<20);
 	}
 	await check();return {...metadata,observations,offline: true,sourceFree: true,compilerFree: true,secondMove: true};
 }

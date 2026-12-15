@@ -1,20 +1,13 @@
 /** @file Install the verified independent packages offline, relocate Maven's repository, and launch both consumers. */
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { basename, delimiter, dirname, join, relative, resolve } from "node:path";
-import { promisify } from "node:util";
+import { runInstalledJvm } from "../../scripts/lib/stock-jvm-application.mjs";
 import { runNativeTool as run } from "./native-effect-consumers.mjs";
 
 const fixture = resolve("tests/fixtures/jvm-host-meter");
-const child=promisify(execFile);
-const runWorkerJava=async (command,args,cwd,env,timeout=180000)=>{
-	const {stdout,stderr}=await child(command,args,{cwd,env,timeout,maxBuffer: 4<<20});
-	assert.equal(stderr.trim(),"","Unexpected JVM diagnostic: "+stderr);
-	return stdout.trim();
-};
 const hash = async path => { const h = createHash("sha256"); for await(const b of createReadStream(path)) h.update(b); return h.digest("hex"); };
 /**
  * Install only the Maven artifacts. Resolve all dependencies without the producer or network.
@@ -66,8 +59,7 @@ export const runJvmHostConsumers = async (root, packs, workers = false) => {
 			try
 			{
 				const args = main === "Consumer" ? [order, jars.find(s => s.endsWith("/workshop-1.0.0.jar"))] : [order];
-				const launch=workers?runWorkerJava:run;
-				const line = await launch(java, ["-XX:ActiveProcessorCount=1", "-Xmx128m", "-Xcheck:jni", "--enable-native-access=ALL-UNNAMED", "-Djava.io.tmpdir=" + isolated, "-cp", cpArg, main, ...args], isolated, { LANG: "C.UTF-8", PATH: "/no-author-tools", LEAN_NUM_THREADS: "1" }, 180000);
+				const line = await runInstalledJvm(java, ["-XX:ActiveProcessorCount=1", "-Xmx128m", "-Xcheck:jni", "--enable-native-access=ALL-UNNAMED", "-Djava.io.tmpdir=" + isolated, "-cp", cpArg, main, ...args], isolated, { LANG: "C.UTF-8", PATH: "/no-author-tools", LEAN_NUM_THREADS: "1" });
 				if(workers) assert.equal(line,main==="Installed"?"Java: installed class workers, backpressure, exceptions and shutdown":"Kotlin: installed suspend, Flow and cancellation across bindings");
 				else assert.equal(line, main === "Consumer"
 					? "Java: last-owner nested error updated to 42 and collected; independent peers, repeated classloader, virtual-thread reentry, original and mapped errors, retirement"
@@ -84,12 +76,12 @@ export const runJvmHostConsumers = async (root, packs, workers = false) => {
 				const archive=jars.find(s=>s.endsWith("/workshop-1.0.0.jar"));
 				for(const target of ["ledger","jni"])
 				{
-					const line=await runWorkerJava(java,["-XX:ActiveProcessorCount=1","-Xmx128m","--enable-native-access=ALL-UNNAMED","-Djava.io.tmpdir="+witness,"-cp",cpArg,"WorkerTamper",archive,target],witness,{LANG: "C.UTF-8",PATH: "/no-author-tools",LEAN_NUM_THREADS: "1"});
+					const line=await runInstalledJvm(java,["-XX:ActiveProcessorCount=1","-Xmx128m","--enable-native-access=ALL-UNNAMED","-Djava.io.tmpdir="+witness,"-cp",cpArg,"WorkerTamper",archive,target],witness,{LANG: "C.UTF-8",PATH: "/no-author-tools",LEAN_NUM_THREADS: "1"});
 					assert.equal(line,"Modified worker "+target+" refused"); answers.push(line);
 				}
 				return answers;
 			}
-			const message = await run(java, ["-XX:ActiveProcessorCount=1", "-Xmx128m", "-Xcheck:jni", "--enable-native-access=ALL-UNNAMED", "-Djava.io.tmpdir=" + witness, "-cp", cpArg, "KotlinLeasePayloadsKt"], witness, { LANG: "C.UTF-8", PATH: "/no-author-tools", LEAN_NUM_THREADS: "1" }, 180000);
+			const message = await runInstalledJvm(java, ["-XX:ActiveProcessorCount=1", "-Xmx128m", "-Xcheck:jni", "--enable-native-access=ALL-UNNAMED", "-Djava.io.tmpdir=" + witness, "-cp", cpArg, "KotlinLeasePayloadsKt"], witness, { LANG: "C.UTF-8", PATH: "/no-author-tools", LEAN_NUM_THREADS: "1" });
 			assert.equal(message, "Java and Kotlin: typed leased values and declared errors retain identity after close"); answers.push(message);
 		} finally
 		{ await rm(witness, { recursive: true }); }

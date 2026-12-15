@@ -14,7 +14,7 @@ let index;
 const transitions = () => {
 	if(index) return index;
 	const bytes = readFileSync(new URL("../../" + installedReleaseHistoryPath, import.meta.url));
-	assert.equal(sha256(bytes), "1b272e6c4e8ced801526f0201f963a70e52625736d8a521a0c27f66d5c4cec56");
+	assert.equal(sha256(bytes), "ff2928165a48d6b20641644f582f135922cd62d8b9e263e8f73c66281b131477");
 	const history = JSON.parse(bytes);
 	assert.equal(history.schemaVersion, 1);
 	const grouped = Map.groupBy(history.updates, update => update.path);

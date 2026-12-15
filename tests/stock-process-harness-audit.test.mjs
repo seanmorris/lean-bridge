@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
+import {runInstalledJvm} from "../scripts/lib/stock-jvm-application.mjs";
 import {runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
@@ -13,6 +14,20 @@ import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoot
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
 test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));
 test("a real zero-exit shutdown diagnostic cannot hide behind correct-looking stdout",()=>assert.throws(()=>run('process.on("exit",()=>process.stderr.write("ignored shutdown error\\n"));process.stdout.write("ok")'),/stock application emitted diagnostics/u));
+test("installed JVM applications reject even whitespace at shutdown and keep the original stream budgets",async()=>{
+	const execute=(end,limit)=>runInstalledJvm(process.execPath,["-e",'console.log("complete");'+end],process.cwd(),{PATH: "/no-tools"},limit);
+	assert.equal(await execute(""),"complete");
+	for(const line of ["late failure","\n"," "])
+		await assert.rejects(execute('process.on("exit",()=>process.stderr.write('+JSON.stringify(line)+'))'),/Unexpected JVM diagnostic/u);
+	await assert.rejects(execute("process.exitCode=3"),{code: 3});
+	await assert.rejects(execute("",4),{code: "ERR_CHILD_PROCESS_STDIO_MAXBUFFER"});
+	for(const [path,count] of [["tests/helpers/jvm-host-installed.mjs",3],["scripts/lib/candidate-jvm-field-observer.mjs",1]])
+	{
+		const {guardCalls}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+		assert.equal(guardCalls.filter(site=>site.api==="runInstalledJvm"&&site.stderr==="require-empty").length,count,path);
+	}
+});
+
 test("both CPAN workers reject a wrapper that prints valid JSON but fails at shutdown",t=>{
 	const env=process.env;
 	for(const key of ["LEAN_BRIDGE_TARIFF_REPLAY_IMAGE","LEAN_BRIDGE_PERL_RUNNER_JSON"])

@@ -83,6 +83,22 @@ diagnostic from an exit handler only when tracing is enabled. The observer
 must reject both noisy runs. This control tests the observer; it does not
 replace a fresh installation of either package.
 
+### Java and Kotlin application diagnostics
+
+The installed host and worker clients, lease witness, tamper probes and moved
+field clients use the same terminal check. Maven and compiler commands keep
+their build-tool policy. After a successful exit, the verifier checks the
+complete stderr stream before comparing stdout. A blank diagnostic line also
+fails. The relocated field replay in `scripts/run-candidate-jvm-host-fields.mjs`
+keeps its 1 MiB stream limit. The other clients keep their 4 MiB limit.
+
+The field replay creates a wrapper beside the test in a private directory.
+Its dynamic import loads that wrapper, which delegates build observations to
+the verifier. The remaining launches read Git inputs, create a JRE, query tool
+versions and modules, or run the candidate test. The relocated Java and Kotlin
+programs run under the verifier's application check. The original candidate
+test still runs its own historical source.
+
 ### Native effects, Rust tasks and Zend Prices
 
 The native effects runner checks deployed C, C++, Cargo, Ruby, PHP and
