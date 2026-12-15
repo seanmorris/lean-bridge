@@ -69,6 +69,7 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		, "scripts/lib/candidate-five-replay.mjs": ['runCleanStockApplication(process.execPath,args,{cwd:path','run(path,"typed.mjs")','run(path,"object-node.mjs")','execFileSync(process.execPath,[ts,']
 		, "scripts/lib/candidate-npm-gap-execute.mjs": ['runCleanStockApplication(process.execPath,[file]','invoke("client.mjs")','invoke("typed.mjs")','invoke("original-typed.mjs")','run(app,[tsc,']
 		, "scripts/lib/candidate-ruby-worker-client.mjs": ['runCleanStockApplication(ruby,["public.rb"]','execFileSync(ruby,[join(dirname(ruby),"gem"),"install"']
+		, "scripts/lib/successor-managed-null-maven.mjs": ['runCleanStockApplication(tools.java,[...args,name]','stdout=invoke(main)','probeRun=invoke("Bounds")']
 		, "scripts/lib/isolated-nuget-deployment.mjs": ['const output=runCleanStockApplication("docker",']
 		, "scripts/lib/repaired-jvm-recursive-installs.mjs": ['return runCleanStockApplication("docker",']
 		, "scripts/lib/repaired-composer-install.mjs": ['raw=runCleanStockApplication("docker",','else raw=runCleanStockApplication("/usr/bin/php",']

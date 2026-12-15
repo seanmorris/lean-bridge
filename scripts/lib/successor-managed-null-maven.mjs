@@ -1,6 +1,7 @@
 /** @file Install the released nullable JVM component by coordinate and run ordinary Java and Kotlin deployments. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {runCleanStockApplication} from "./stock-clean-exec.mjs";
 import {constants} from "node:fs";
 import {access,copyFile,mkdir,mkdtemp,readFile,realpath,rename,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -83,6 +84,7 @@ export function checkNullMavenDeployment(r,jar,pom,callers,apis)
  * @param opts.pkg - Component entry from the package-set receipt.
  * @param opts.source - Read the fixed-product Java or Kotlin caller.
  * @param opts.environment - Explicit downstream tool and verified third-party seed paths.
+ * @param opts.isolated - Deploy HostNull in the isolated JVM image instead of running the local VM.
  * @param kind - Fixed original public application and package coordinate.
  */
 export async function runNamedNullMaven({handoff,pkg: original,source,environment=process.env,isolated=false},kind="host-null")
@@ -120,23 +122,24 @@ export async function runNamedNullMaven({handoff,pkg: original,source,environmen
 			const outputNames=await nativeArtifactPaths(classes),main=java?"Consumer":"ConsumerKt";
 			assert.ok(outputNames.includes(main+".class"));assert.equal(outputNames.includes("Bounds.class"),nullable);assert.ok(outputNames.every(p=>p.endsWith(".class")||p==="META-INF/main.kotlin_module"));
 			const outputs={...resolved.closure};for(const n of outputNames)outputs["classes/"+n]=await digest(join(classes,n));
-			if(isolated){
+			if(isolated)
+			{
 				assert.ok(nullable);const release=join(scratch,profile+"-release"),installed=join(release,"installed");
 				assert.deepEqual(await nativeArtifactPaths(app),Object.keys(outputs).sort());
 				for(const [path,h] of Object.entries(outputs))assert.equal(await digest(join(app,path)),h);
 				await mkdir(release);await rename(app,installed);
 				run(tools.jlink,["-J-XX:ActiveProcessorCount=1","--module-path",join(tools.jdk,"jmods"),"--add-modules","java.base","--no-header-files","--no-man-pages","--output",join(release,"runtime")],build);
-				await rm(build,{recursive:true});await assert.rejects(access(app),{code:"ENOENT"});
+				await rm(build,{recursive: true});await assert.rejects(access(app),{code: "ENOENT"});
 				const {runRelocatedJvm,recursiveJvmRuntimeImage}=await import("./repaired-jvm-recursive-installs.mjs");
 				const actual=await runRelocatedJvm(release,scratch,[main,"Bounds"],resolved.paths),lines=actual.trimEnd().split("\n");
 				const result=at=>{
 					const [s,b,apiHash]=lines.slice(at,at+3);
 					assert.deepEqual([s,b,apiHash],["host-null-"+profile+":22","host-null-"+profile+":2-bounds:2-refusals:recovered","api:"+apis[api]]);
-					return {stdout:s+"\n",boundary:b+"\n",api:apiHash.slice(4)};
+					return {stdout: s+"\n",boundary: b+"\n",api: apiHash.slice(4)};
 				};
 				assert.equal(lines.length,6);
-				profiles[profile]={resolved,caller:sha256(caller),probe:sha256(probe),classes:Object.fromEntries(outputNames.map(n=>[n,outputs["classes/"+n]])),deployed:sha256(canonicalJson(outputs)),image:recursiveJvmRuntimeImage,first:result(0),relocated:result(3)};
-				await rm(release,{recursive:true});continue;
+				profiles[profile]={resolved,caller: sha256(caller),probe: sha256(probe),classes: Object.fromEntries(outputNames.map(n=>[n,outputs["classes/"+n]])),deployed: sha256(canonicalJson(outputs)),image: recursiveJvmRuntimeImage,first: result(0),relocated: result(3)};
+				await rm(release,{recursive: true});continue;
 			}
 			const execute=async root=>{
 				assert.deepEqual(await nativeArtifactPaths(root),Object.keys(outputs).sort());
@@ -145,10 +148,14 @@ export async function runNamedNullMaven({handoff,pkg: original,source,environmen
 				try
 				{
 					const args=["-XX:ActiveProcessorCount=1","-XX:+UseSerialGC","-Xmx160m","-Duser.home="+home,"-Djava.io.tmpdir="+home,"--enable-native-access=ALL-UNNAMED","-cp",[join(root,"classes"),...resolved.paths.map(n=>join(root,n))].join(delimiter)];
-					const stdout=run(tools.java,[...args,main],home);
+					const invoke=name=>runCleanStockApplication(tools.java,[...args,name],{
+						cwd: home,env: {PATH: "/unavailable",HOME: home,LC_ALL: "C",LANG: "C"}
+						, timeout: 120000,maxBuffer: 2<<20
+					});
+					const stdout=invoke(main);
 					if(!nullable)
 					{assert.equal(stdout,"callback-"+kind+"-remaining-ok:"+(kind==="fin"?19:14)+"\n");return {stdout};}
-					const probeRun=run(tools.java,[...args,"Bounds"],home),boundary="host-null-"+profile+":2-bounds:2-refusals:recovered\n";
+					const probeRun=invoke("Bounds"),boundary="host-null-"+profile+":2-bounds:2-refusals:recovered\n";
 					assert.equal(stdout,"host-null-"+profile+":22\n");assert.equal(probeRun,boundary+"api:"+apis[api]+"\n");
 					return {stdout,boundary,api: apis[api]};
 				}
