@@ -5,10 +5,12 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, relative, resolve } from "node:path";
 import test from "node:test";
 import { installedReleaseStyle } from "../../scripts/lib/installed-release-style.mjs";
+import { resolveDotnetHost, runNativeTool } from "./native-effect-consumers.mjs";
 import { beforeFinRefinementSource, finRefinementNormalizationPaths } from "./fin-refinement-source-history.mjs";
 import { beforeInstalledReleaseSource, installedReleaseHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
 import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
@@ -96,6 +98,30 @@ test("relocated SDK consumers preserve the earlier compiler invocations only for
 		assert.notEqual(drift, source, path);
 		assert.equal(beforeFinRefinementSource(path, drift, previousSha256), drift, path);
 	}
+});
+
+test("the selected .NET launcher survives a runtime PATH without publisher tools", async t => {
+	const dir = await mkdtemp(join(tmpdir(), "selected host "));
+	t.after(() => rm(dir, { recursive: true, force: true }));
+	const host = join(dir, "dotnet");
+	await symlink(process.execPath, host);
+	const selected = await resolveDotnetHost({ PATH: dir + ":/usr/bin:/bin" });
+	assert.equal(selected, host);
+	for(const command of [host, relative(process.cwd(), host)])
+		assert.equal(await resolveDotnetHost({ LEAN_BRIDGE_DOTNET: command, PATH: "/unavailable" }), host);
+	const isolated = { PATH: "/unavailable" };
+	await assert.rejects(runNativeTool("dotnet", ["--version"], dir, isolated), /ENOENT/u);
+	assert.equal(await runNativeTool(selected, ["--version"], dir, isolated), process.version);
+});
+
+test("the C# conversion probe reverses only the exact equality implementation", async () => {
+	const path = "tests/owned-dotnet-conversions.test.mjs";
+	const prior = "564f5647f9cd0cdf2a101674ec7affbe8935a5ce7580129bb1a607baabff2d8b";
+	const source = await readFile(path, "utf8");
+	assert.equal(sha256(beforeFinRefinementSource(path, source, prior)), prior);
+	const changed = source.replace("ticket.SameIdentity(other)", "false");
+	assert.notEqual(changed, source);
+	assert.equal(beforeFinRefinementSource(path, changed, prior), changed);
 });
 
 test("the JVM conversion probe retains the original producer and rejects altered equality calls", async () => {

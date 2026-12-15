@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { runNativeTool as run } from "./native-effect-consumers.mjs";
+import { resolveDotnetHost, runNativeTool as run } from "./native-effect-consumers.mjs";
 
 /**
  * Install via PackageReference, then launch without the project or NuGet cache.
@@ -15,7 +15,7 @@ import { runNativeTool as run } from "./native-effect-consumers.mjs";
 export const runDotnetHostConsumers = async (root, feed, workers = false, lastOwner = false) => {
 	assert.ok(!(workers && lastOwner));
 	const work = await mkdtemp(join(root, "client-")), proj = join(work, "src"), cache = join(work, "cache"), moved = join(work, "relocated");
-	const dotnet = process.env.LEAN_BRIDGE_DOTNET ?? "dotnet";
+	const dotnet = await resolveDotnetHost();
 	const env = { ...process.env, DOTNET_PROCESSOR_COUNT: "1"
 		, DOTNET_CLI_HOME: work
 		, NUGET_PACKAGES: cache

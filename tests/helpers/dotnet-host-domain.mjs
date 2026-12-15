@@ -10,13 +10,13 @@ import { generateLeanHostObjectAdapters } from "../../src/backends/lean/host-obj
 import { linuxBrokerHeader, linuxBrokerSource } from "../../src/backends/native/runtime-broker.mjs";
 import { compileDotnetHostDomain } from "../../src/build/dotnet-host-domain.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { runNativeTool as run } from "./native-effect-consumers.mjs";
+import { resolveDotnetHost, runNativeTool as run } from "./native-effect-consumers.mjs";
 
 test("CLR nominal identity and ownership survive separate Lean components and collectible assembly contexts", { timeout: 300000 }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "dotnet-host-domain-")); t.after(() => rm(root, { recursive: true, force: true }));
 	const fixture = resolve("tests/fixtures/dotnet-host-domain"), backend = resolve("src/backends/dotnet");
 	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
-	const dotnet = process.env.LEAN_BRIDGE_DOTNET ?? "dotnet", cc = process.env.CC ?? "cc";
+	const dotnet = await resolveDotnetHost(), cc = process.env.CC ?? "cc";
 	const install = join(root, "install"), sdk = join(root, "sdk");
 	for(const p of [install, sdk]) await mkdir(p);
 	await symlink(join(lean, "lib/lean"), join(sdk, "lib"));

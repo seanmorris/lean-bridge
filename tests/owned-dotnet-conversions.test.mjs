@@ -82,8 +82,29 @@ ${parameters.map((node, index) => `        var input${index} = ${write(node, ind
 		const invoke = callback ? supported(callback)
 			? `, (${callback.invokeParameters.map((_, i) => `arg${i}`).join(", ")}) => Invoke${node.index}(handle${callback.invokeParameters.map((_, i) => `, arg${i}`).join("")})`
 			: `, (${callback.invokeParameters.map((_, i) => `arg${i}`).join(", ")}) => throw new NotSupportedException("Host-delegate binding is outside this converter probe")` : "";
-		return `handle => new _V.${node.publicType}(handle, Retain${node.index}${invoke})`;
+		const equal = model.canonicalEquality ? `, (left, right) => Equal(${JSON.stringify(node.cName + "_equal")}, left, right)` : "";
+		return `handle => new _V.${node.publicType}(handle, Retain${node.index}${invoke}${equal})`;
 	});
+	if(model.canonicalEquality) methods.push(`    private static bool Equal(string symbol, OwnedHandle left, OwnedHandle right)
+    {
+        var state = Runtime.Current;
+        using var pins = new OwnedValueScope(state, Factories);
+        var a = pins.Root(left); var b = pins.Root(right); byte result = 0;
+        var equal = (delegate* unmanaged[Cdecl]<nint, nint, nint, byte*, uint>)NativeLibrary.GetExport(Library, symbol);
+        OwnedRuntime.Check(equal(state.Require(), a, b, &result));
+        if (result > 1) throw new InvalidOperationException("Invalid native identity result");
+        return result != 0;
+    }
+    private static void CheckCanonicalIdentity()
+    {
+        using var ticket = NewTicket(10, "equal");
+        using var alias = ticket.Retain();
+        using var other = NewTicket(10, "equal");
+        Check(ticket.SameIdentity(alias) && alias.Equals(ticket), "retained resource identity");
+        Check(!ticket.SameIdentity(other), "distinct resources with equal payloads");
+        alias.Dispose();
+        Reject<LeanBridgeException>(() => ticket.SameIdentity(alias));
+    }`);
 	const invalid = [];
 	for(const node of model.types)
 	{
@@ -139,7 +160,7 @@ ${invalid.join("\n")}
         }
         Check(escaped.IsClosed && !kept.IsClosed, "borrow expiry and explicit retain");
         Reject<LeanBridgeException>(() => escaped.Retain());
-        escaped.Dispose(); kept.Dispose();
+        escaped.Dispose(); kept.Dispose();${model.canonicalEquality ? "\n        CheckCanonicalIdentity();" : ""}
     }
 }
 `;

@@ -8,7 +8,7 @@ import { generateDotnetHostMembers } from "../../src/backends/dotnet/host-member
 import { generateDotnetNativeMembers } from "../../src/backends/dotnet/host-native-members.mjs";
 import { wordHostFrame } from "../../src/backends/native/word-host-frame.mjs";
 import { generateLeanHostObjectAdapters } from "../../src/backends/lean/host-object.mjs";
-import { runNativeTool as run } from "./native-effect-consumers.mjs";
+import { resolveDotnetHost, runNativeTool as run } from "./native-effect-consumers.mjs";
 
 test("compiled Lean calls a bound CLR member without unwinding a managed exception through native frames", { timeout: 300000 }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "dotnet-host-frame-")); t.after(() => rm(root, { recursive: true, force: true }));
@@ -16,7 +16,7 @@ test("compiled Lean calls a bound CLR member without unwinding a managed excepti
 	const app = join(root, "app"); await mkdir(app);
 	const fixture = resolve("tests/fixtures/dotnet-host-meter"), backend = resolve("src/backends/dotnet");
 	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
-	const dotnet = process.env.LEAN_BRIDGE_DOTNET ?? "dotnet";
+	const dotnet = await resolveDotnetHost();
 	const env = { ...process.env, LEAN_NUM_THREADS: "1", LEAN_PATH: root
 		, LEAN_SRC_PATH: root, LEAN_SYSROOT: lean
 		, DOTNET_NOLOGO: "1", DOTNET_CLI_TELEMETRY_OPTOUT: "1", DOTNET_CLI_HOME: root

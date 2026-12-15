@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {copyFile, link, mkdir, readFile, rename, rm, writeFile} from "node:fs/promises";
 import {basename, join} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {resolveDotnetHost, runNativeTool as run} from "./native-effect-consumers.mjs";
 
 /**
  * Compile against the exact offline package, then remove the build and NuGet
@@ -16,7 +16,7 @@ import {runNativeTool as run} from "./native-effect-consumers.mjs";
  */
 export const exerciseDotnetCursors = async (dir,fixture,output,receipt) => {
 	const [p]=receipt.packages, [a]=p.artifacts;
-	const dotnet=process.env.LEAN_BRIDGE_DOTNET??"dotnet";
+	const dotnet=await resolveDotnetHost();
 	const app=join(dir,"app"), feed=join(dir,"feed"), cache=join(dir,"packages"), moved=join(dir,"relocated");
 	await mkdir(app); await mkdir(feed);
 	await link(join(output,a.path),join(feed,basename(a.path)));

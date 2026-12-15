@@ -298,6 +298,214 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "15026987ada07979220da21e82566d19ec0aa732c59141fe9c804d5c5a8268f9",
+      "edits": [
+        {
+          "start": 279,
+          "current": "",
+          "previous": "import { generateOwnedAggregateCarriers } from \"../src/build/owned-aggregate-carriers.mjs\";\nimport { generateOwnedDotnetCalls } from \"../src/backends/dotnet/owned-calls.mjs\";\nimport { generateOwnedDotnetConversions } from \"../src/backends/dotnet/owned-conversions.mjs\";\nimport { compileOwnedDotnetLayout } from \"../src/backends/dotnet/owned-layout.mjs\";\nimport { ownedDotnetRuntime } from \"../src/backends/dotnet/owned-runtime.mjs\";\n"
+        },
+        {
+          "start": 367,
+          "current": "import { moduleAtProducerWithSourceReads } from \"./helpers/producer-module.mjs\";\n\n// Calls and resource values in this receipt predate the native identity ABI.\nconst producer = \"daf74ca705c3d29dedd738e058d3df1d40d65921\";\nconst [\n\t{ generateOwnedAggregateCarriers }, { generateOwnedDotnetCalls }\n\t, { generateOwnedDotnetConversions }\n\t, { compileOwnedDotnetLayout }, { ownedDotnetRuntime }\n] = await Promise.all([\n\t\"src/build/owned-aggregate-carriers.mjs\"\n\t, \"src/backends/dotnet/owned-calls.mjs\"\n\t, \"src/backends/dotnet/owned-conversions.mjs\"\n\t, \"src/backends/dotnet/owned-layout.mjs\"\n\t, \"src/backends/dotnet/owned-runtime.mjs\"\n].map(path => moduleAtProducerWithSourceReads(producer, path)));\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/owned-dotnet-callback-evidence.test.mjs",
+      "previousSha256": "a3a8c8e7c03c676e0fc179fb91ae36a7e24e84a14cfbcc1a18c0569428dcd21d"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "6841613496c9eaf2d18c290fd9a04828917d98ca4ce68a6ff384536687ed240e",
+      "edits": [
+        {
+          "start": 280,
+          "current": "import { ownedDotnetProcessHistoricalBytes } from \"./helpers/owned-dotnet-process-history.mjs\";\nimport { moduleAtProducerWithSourceReads } from \"./helpers/producer-module.mjs\";\n\n// Replay the loader receipt before the later process guard and identity ABI changes.\nconst producer = \"4c8f7fd2bf62ae2e587a7e243472446d2aa990a6\";\nconst { generateOwnedAggregateCarriers } = await moduleAtProducerWithSourceReads(producer, \"src/build/owned-aggregate-carriers.mjs\");\nconst { generateOwnedDotnetPackage } = await moduleAtProducerWithSourceReads(producer, \"src/backends/dotnet/owned-package.mjs\");\n",
+          "previous": "import { generateOwnedAggregateCarriers } from \"../src/build/owned-aggregate-carriers.mjs\";\nimport { generateOwnedDotnetPackage } from \"../src/backends/dotnet/owned-package.mjs\";\nimport { beforeOwnedDotnetProcessGenerated, ownedDotnetProcessHistoricalBytes } from \"./helpers/owned-dotnet-process-history.mjs\";\n"
+        },
+        {
+          "start": 3633,
+          "current": "\t\t\t[path, sha256(text)])));\n",
+          "previous": "\t\t\t[path, sha256(beforeOwnedDotnetProcessGenerated(path, text, report.generatedFiles[path]))])));\n"
+        }
+      ],
+      "path": "tests/owned-dotnet-loading-evidence.test.mjs",
+      "previousSha256": "18fef8ebfd454677841f0daea3504f4e12d8239fbbb85b48f9195c5756641c2f"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "cf1622e4ec462c7fb3cfa92a10e64cc3f0c113c5946a12a25790a1e22f6dc13d",
+      "edits": [
+        {
+          "start": 1401,
+          "current": "\n/**\n * Resolve the host before launching the installed app without publisher tools.\n * An explicit relative SDK location belongs to the checkout, not the temporary client.\n *\n * @param env - Tool selection and search path at the start of the test.\n */\nexport const resolveDotnetHost = async (env = process.env) => {\n\tconst command = env.LEAN_BRIDGE_DOTNET ?? \"dotnet\";\n\tif(command.includes(\"/\")) return resolve(command);\n\treturn resolve(await run(\"which\", [command], process.cwd(), env));\n};\n",
+          "previous": ""
+        }
+      ],
+      "path": "tests/helpers/native-effect-consumers.mjs",
+      "previousSha256": "3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "61a634b0624ee6c6509b2a86878a64589bf8f937485b1fbc76bc8b6c58c4c4b5",
+      "edits": [
+        {
+          "start": 5684,
+          "current": "\t\tconst equal = model.canonicalEquality ? `, (left, right) => Equal(${JSON.stringify(node.cName + \"_equal\")}, left, right)` : \"\";\n\t\treturn `handle => new _V.${node.publicType}(handle, Retain${node.index}${invoke}${equal})`;\n",
+          "previous": "\t\treturn `handle => new _V.${node.publicType}(handle, Retain${node.index}${invoke})`;\n"
+        },
+        {
+          "start": 5913,
+          "current": "\tif(model.canonicalEquality) methods.push(`    private static bool Equal(string symbol, OwnedHandle left, OwnedHandle right)\n    {\n        var state = Runtime.Current;\n        using var pins = new OwnedValueScope(state, Factories);\n        var a = pins.Root(left); var b = pins.Root(right); byte result = 0;\n        var equal = (delegate* unmanaged[Cdecl]<nint, nint, nint, byte*, uint>)NativeLibrary.GetExport(Library, symbol);\n        OwnedRuntime.Check(equal(state.Require(), a, b, &result));\n        if (result > 1) throw new InvalidOperationException(\"Invalid native identity result\");\n        return result != 0;\n    }\n    private static void CheckCanonicalIdentity()\n    {\n        using var ticket = NewTicket(10, \"equal\");\n        using var alias = ticket.Retain();\n        using var other = NewTicket(10, \"equal\");\n        Check(ticket.SameIdentity(alias) && alias.Equals(ticket), \"retained resource identity\");\n        Check(!ticket.SameIdentity(other), \"distinct resources with equal payloads\");\n        alias.Dispose();\n        Reject<LeanBridgeException>(() => ticket.SameIdentity(alias));\n    }`);\n",
+          "previous": ""
+        },
+        {
+          "start": 10938,
+          "current": "        escaped.Dispose(); kept.Dispose();${model.canonicalEquality ? \"\\n        CheckCanonicalIdentity();\" : \"\"}\n",
+          "previous": "        escaped.Dispose(); kept.Dispose();\n"
+        }
+      ],
+      "path": "tests/owned-dotnet-conversions.test.mjs",
+      "previousSha256": "564f5647f9cd0cdf2a101674ec7affbe8935a5ce7580129bb1a607baabff2d8b"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "abea853dc526af779e7da2391aa4148236e17afa6560dada4c3692d268e45bc6",
+      "edits": [
+        {
+          "start": 482,
+          "current": "import {resolveDotnetHost, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 1835,
+          "current": "\tconst dotnet=await resolveDotnetHost(),env={...process.env,DOTNET_CLI_HOME: temp,NUGET_PACKAGES: cache,DOTNET_PROCESSOR_COUNT: \"1\",DOTNET_CLI_TELEMETRY_OPTOUT: \"1\",DOTNET_NOLOGO: \"1\",MSBUILDDISABLENODEREUSE: \"1\"};\n",
+          "previous": "\tconst dotnet=process.env.LEAN_BRIDGE_DOTNET??\"dotnet\",env={...process.env,DOTNET_CLI_HOME: temp,NUGET_PACKAGES: cache,DOTNET_PROCESSOR_COUNT: \"1\",DOTNET_CLI_TELEMETRY_OPTOUT: \"1\",DOTNET_NOLOGO: \"1\",MSBUILDDISABLENODEREUSE: \"1\"};\n"
+        }
+      ],
+      "path": "tests/helpers/dotnet-host-closures-installed.mjs",
+      "previousSha256": "1ff0435f06263a9b7202992f34e9451847b902708a98363ebbe4abca3140b8af"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "65e831336781a47dde9667a613442d147d66e24c69b36180ddf822cc1d0a2be6",
+      "edits": [
+        {
+          "start": 279,
+          "current": "import { resolveDotnetHost, runNativeTool as run } from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import { runNativeTool as run } from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 1043,
+          "current": "\tconst dotnet = await resolveDotnetHost();\n",
+          "previous": "\tconst dotnet = process.env.LEAN_BRIDGE_DOTNET ?? \"dotnet\";\n"
+        }
+      ],
+      "path": "tests/helpers/dotnet-host-installed.mjs",
+      "previousSha256": "fd8ce3c4de17850b8a55a08e4c66bb50121baa97c4e192fcbc7ec271763c9c33"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "cba2318813c95ce235bb262d07e4673ccff330923c8018b3f8e0ccf5adc4a095",
+      "edits": [
+        {
+          "start": 710,
+          "current": "import { resolveDotnetHost, runNativeTool as run } from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import { runNativeTool as run } from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 1419,
+          "current": "\tconst dotnet = await resolveDotnetHost();\n",
+          "previous": "\tconst dotnet = process.env.LEAN_BRIDGE_DOTNET ?? \"dotnet\";\n"
+        }
+      ],
+      "path": "tests/helpers/dotnet-host-members.mjs",
+      "previousSha256": "6cef8ee7a3131d128bd28ce7d45f2a4fe4a89c38dae584a68503614fd4ca3e9c"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "8e4b486a553fff345a7b768d66404eb1b70d51a15bb90c8f12de914a947e251c",
+      "edits": [
+        {
+          "start": 830,
+          "current": "import { resolveDotnetHost, runNativeTool as run } from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import { runNativeTool as run } from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 1417,
+          "current": "\tconst dotnet = await resolveDotnetHost(), cc = process.env.CC ?? \"cc\";\n",
+          "previous": "\tconst dotnet = process.env.LEAN_BRIDGE_DOTNET ?? \"dotnet\", cc = process.env.CC ?? \"cc\";\n"
+        }
+      ],
+      "path": "tests/helpers/dotnet-host-domain.mjs",
+      "previousSha256": "d6eac27682e04a6148e1c0d990420e211c5a7bef9146378d70c0f07136bf5d0a"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "d609c8d343893d2acbb84215671e36500c46a101ea2b86df8d82ca0c70cd2402",
+      "edits": [
+        {
+          "start": 294,
+          "current": "import {resolveDotnetHost, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 648,
+          "current": "\tconst dotnet=await resolveDotnetHost();\n",
+          "previous": "\tconst dotnet=process.env.LEAN_BRIDGE_DOTNET??\"dotnet\";\n"
+        }
+      ],
+      "path": "tests/helpers/dotnet-host-worker-effects.mjs",
+      "previousSha256": "c64df0063166ea668b6988677d40320edc50044d3458ee9a38f61b9e36fa1832"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "c27d03afbcb9b73c94d6335f187c421fd913873e04c3e864bbf6f39a8c7d9abe",
+      "edits": [
+        {
+          "start": 313,
+          "current": "import {resolveDotnetHost, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 885,
+          "current": "\tconst dotnet=await resolveDotnetHost();\n",
+          "previous": "\tconst dotnet=process.env.LEAN_BRIDGE_DOTNET??\"dotnet\";\n"
+        }
+      ],
+      "path": "tests/helpers/native-immediate-dotnet.mjs",
+      "previousSha256": "b1fd8f1539c7ae87913d9b9263d372122daf18240e512cf474903fdd23e92ff0"
+    },
+    {
+      "baseline": "c2a6dbe2584cbed1e520c5c4ad9c79f70a186e4e",
+      "currentSha256": "8efdaa91ccd60943cb0f1cc39db88929dc361af2f48b924ccedc99524a1811fb",
+      "edits": [
+        {
+          "start": 551,
+          "current": "import {resolveDotnetHost, runNativeTool as run} from \"./native-effect-consumers.mjs\";\n",
+          "previous": "import {runNativeTool as run} from \"./native-effect-consumers.mjs\";\n"
+        },
+        {
+          "start": 701,
+          "current": "import {runCleanStockApplication} from \"../../scripts/lib/stock-clean-exec.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1506,
+          "current": "\tconst cli = await installOfflineAuthor(root);\n\t// Resolve before removing all tools from the installed application's PATH.\n\tconst dotnet = await resolveDotnetHost();\n",
+          "previous": "\tconst cli = await installOfflineAuthor(root), dotnet = process.env.LEAN_BRIDGE_DOTNET ?? \"dotnet\";\n"
+        },
+        {
+          "start": 6085,
+          "current": "\t\tconst observed = runCleanStockApplication(dotnet, [join(dest, \"Client.dll\")], {\n\t\t\tcwd: dest, timeout: 600_000, maxBuffer: 4 << 20\n\t\t\t, env: {PATH: \"/unavailable\", LANG: \"C.UTF-8\", DOTNET_PROCESSOR_COUNT: \"1\", LEAN_NUM_THREADS: \"1\", TMPDIR: dest}\n\t\t}).trim();\n",
+          "previous": "\t\tconst observed = await run(dotnet, [join(dest, \"Client.dll\")], dest, {PATH: \"/unavailable\", LANG: \"C.UTF-8\", DOTNET_PROCESSOR_COUNT: \"1\", LEAN_NUM_THREADS: \"1\", TMPDIR: dest});\n"
+        }
+      ],
+      "path": "tests/helpers/dotnet-host-record-installed.mjs",
+      "previousSha256": "e1034120b6e856d98eac5aa12bd76aacfd9faaa597f928a7efc73b4d3c016a9c"
+    },
+    {
       "previousCommit": "ca91f4a2b52929fadbf5d70721cd26f397f1d5f7",
       "currentSha256": "7d66e6880a58f81cf19d8eca7ca060d83ac81c8c5d46e548fcab9fa134e82cd8",
       "edits": [

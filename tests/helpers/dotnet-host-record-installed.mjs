@@ -7,8 +7,9 @@ import test from "node:test";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {saveLakeFile} from "./lake-workspace.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {resolveDotnetHost, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {installOfflineAuthor} from "./offline-author-cli.mjs";
+import {runCleanStockApplication} from "../../scripts/lib/stock-clean-exec.mjs";
 
 const json = async p => JSON.parse(await readFile(p));
 const fixture = resolve("tests/fixtures/dotnet-host-record");
@@ -17,7 +18,9 @@ const project = '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe
 test("installed NuGet records separate copied CLR arrays from application-owned fields", {timeout: 1_800_000}, async t => {
 	const root = await mkdtemp(join(tmpdir(), "dotnet-host-record-"));
 	t.after(() => rm(root, {recursive: true, force: true}));
-	const cli = await installOfflineAuthor(root), dotnet = process.env.LEAN_BRIDGE_DOTNET ?? "dotnet";
+	const cli = await installOfflineAuthor(root);
+	// Resolve before removing all tools from the installed application's PATH.
+	const dotnet = await resolveDotnetHost();
 	const output = resolve(process.env.LEAN_BRIDGE_DOTNET_HOST_RECORD_EVIDENCE ?? "build/dotnet-host-record");
 	const source = await readFile(join(fixture, "Program.cs"));
 	let review;
@@ -75,7 +78,10 @@ test("installed NuGet records separate copied CLR arrays from application-owned 
 		await run(dotnet, compile, src, env);
 		await rename(join(src, "bin/Release/net8.0"), dest);
 		await rm(src, {recursive: true}); await rm(cache, {recursive: true});
-		const observed = await run(dotnet, [join(dest, "Client.dll")], dest, {PATH: "/unavailable", LANG: "C.UTF-8", DOTNET_PROCESSOR_COUNT: "1", LEAN_NUM_THREADS: "1", TMPDIR: dest});
+		const observed = runCleanStockApplication(dotnet, [join(dest, "Client.dll")], {
+			cwd: dest, timeout: 600_000, maxBuffer: 4 << 20
+			, env: {PATH: "/unavailable", LANG: "C.UTF-8", DOTNET_PROCESSOR_COUNT: "1", LEAN_NUM_THREADS: "1", TMPDIR: dest}
+		}).trim();
 		assert.equal(observed, "CLR pair: original meters, isolated byte arrays, exact BigInteger, two-record prevalidation, partial native output, captured fields and last release");
 		await mkdir(output, {recursive: true}); await saveLakeFile(output, route + ".package-set.json", canonicalJson(receipt));
 		const execution = {route, observed

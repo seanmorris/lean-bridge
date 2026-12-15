@@ -6,7 +6,7 @@ import {dirname,join} from "node:path";
 import test from "node:test";
 import {canonicalJson} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {resolveDotnetHost, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
 import {installOfflineAuthor} from "./offline-author-cli.mjs";
 
@@ -20,7 +20,7 @@ const exercise=async(root,out,receipt,worker)=>{
 	await writeFile(join(src,"NuGet.Config"),"<configuration><packageSources><clear/></packageSources></configuration>");
 	await writeFile(join(src,"Client.csproj"),'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><UseAppHost>false</UseAppHost><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>'
 		+(worker?"<DefineConstants>WORKER</DefineConstants>":"")+'</PropertyGroup><ItemGroup><PackageReference Include="Workshop.Host" Version="[1.0.0]"/></ItemGroup></Project>');
-	const dotnet=process.env.LEAN_BRIDGE_DOTNET??"dotnet",env={...process.env,DOTNET_CLI_HOME: temp,NUGET_PACKAGES: cache,DOTNET_PROCESSOR_COUNT: "1",DOTNET_CLI_TELEMETRY_OPTOUT: "1",DOTNET_NOLOGO: "1",MSBUILDDISABLENODEREUSE: "1"};
+	const dotnet=await resolveDotnetHost(),env={...process.env,DOTNET_CLI_HOME: temp,NUGET_PACKAGES: cache,DOTNET_PROCESSOR_COUNT: "1",DOTNET_CLI_TELEMETRY_OPTOUT: "1",DOTNET_NOLOGO: "1",MSBUILDDISABLENODEREUSE: "1"};
 	const feed=dirname(join(out,pkg.artifacts[0].path));
 	await run(dotnet,["restore","--source",feed,"--configfile","NuGet.Config","--disable-parallel","-m:1","-p:NuGetAudit=false"],src,env);
 	assert.deepEqual(Object.keys((await json(join(src,"obj/project.assets.json"))).libraries),["Workshop.Host/1.0.0"]);

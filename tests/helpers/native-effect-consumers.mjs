@@ -32,6 +32,18 @@ const run = async (cmd, args, cwd, env, timeout = 600_000) => {
 };
 const ext = { c: "c", cpp: "cpp", pypi: "py", cargo: "rs", rubygems: "rb", "php-native": "php" };
 export { run as runNativeTool };
+
+/**
+ * Resolve the host before launching the installed app without publisher tools.
+ * An explicit relative SDK location belongs to the checkout, not the temporary client.
+ *
+ * @param env - Tool selection and search path at the start of the test.
+ */
+export const resolveDotnetHost = async (env = process.env) => {
+	const command = env.LEAN_BRIDGE_DOTNET ?? "dotnet";
+	if(command.includes("/")) return resolve(command);
+	return resolve(await run("which", [command], process.cwd(), env));
+};
 /**
  * Run independent installed consumers with the producer toolchain off their runtime path.
  *

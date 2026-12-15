@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import {copyFile,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
 import {dirname,join} from "node:path";
 import test from "node:test";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {resolveDotnetHost, runNativeTool as run} from "./native-effect-consumers.mjs";
 import {prepareDotnetWorkerProject} from "./dotnet-worker-project.mjs";
 import {checkHostWorkerEffects} from "./host-worker-effect-handoffs.mjs";
 
 test("installed NuGet workers honor effect grants through initialization, pull and close",{timeout: 2400000},async t=>{
-	const dotnet=process.env.LEAN_BRIDGE_DOTNET??"dotnet";
+	const dotnet=await resolveDotnetHost();
 	const consume=async(root,handoff,receipt)=>{
 		assert.equal(receipt.packages.length,1);
 		const [pkg]=receipt.packages;assert.equal(pkg.name,"Acme.Workshop");
