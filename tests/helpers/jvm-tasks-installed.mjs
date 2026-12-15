@@ -73,9 +73,17 @@ test("the Maven task release contains its private runtime and the docs use the i
 	const config = JSON.parse(snippet(await section("docs/publish/maven.md", "## Export tasks and streams")));
 	await assertJsonSchema("lean-export-configuration", config); validateExportConfiguration(config);
 	assert.deepEqual(config.taskExports, ["Timers.immediate"]); assert.equal(config.asyncIterators[0].open, "Timers.units");
-	const retained = await section("docs/publish/maven.md", "### Export a retained task callback");
-	const once = JSON.parse(snippet(retained)); await assertJsonSchema("lean-export-configuration", once);
+	const retained = (await section("docs/publish/maven.md", "### Export a retained task callback")).split(/^##+ /mu)[0];
+	const examples = [...retained.matchAll(/\x60{3}json\n([\s\S]*?)\x60{3}/gu)].map(match => JSON.parse(match[1]));
+	assert.equal(examples.length, 2);
+	// The guide shows one optional field in isolation, then the complete project.
+	const [policy, once] = examples;
+	assert.deepEqual(policy, { taskCallbackPolicies: [{ declaration: "Feedback.once", parameter: "f", invocation: "once" }] });
+	await assertJsonSchema("lean-export-configuration", once);
 	validateExportConfiguration(once); assert.deepEqual(once.taskExports, ["Feedback.once"]); assert.deepEqual(once.taskIOErrors, once.taskExports);
+	const limited = { ...once, ...policy };
+	await assertJsonSchema("lean-export-configuration", limited);
+	validateExportConfiguration(limited);
 	const source = await readFile(resolve("tests/fixtures/jvm-retained/Feedback.lean"), "utf8");
 	assert.ok(source.includes(retained.match(/\x60{3}lean\n([\s\S]*?)\x60{3}/u)[1].split("\n\nend Feedback")[0].trimEnd()));
 });
