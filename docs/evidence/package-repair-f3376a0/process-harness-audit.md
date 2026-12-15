@@ -18,6 +18,14 @@ The first pass found 100 entrypoints and 236 subprocess launch expressions acros
 
 For the release review, run `node scripts/inventory-stock-harness.mjs "$scratch/inventory.json" --package-repair`. This mode adds the literal script names in the [evidence guide](README.md) and this audit, plus the stock check, collection and replay scripts. It reads source without executing the commands. Missing entrypoints fail discovery. The first expanded run included all 148 previously selected roots and found 381 roots in total, including publisher and historical tools. A reference to a module does not show which of its exports a live installer invokes.
 
+### Following the actual commands
+
+The scanner also follows script arguments passed to Node, including literal checker variables and sibling scripts dispatched through `run`. For example, the structural Subtype installer invokes `check-structural-subtype-ci.mjs` as a command, not an import. A filename in a historical citation alone does not make that file a command. The expanded pass at the same 381 entrypoints went from 550 to 574 launch sites. The 24 additional calls include Git and archive reads, coverage and report checkers, compiler and Wasm tooling, the portable ownership producer, and the Workshop guest runner.
+
+For Workshop, follow `workshopClient` through the returned `launch` function. The delivery, scalar, counter and effect callers await the guest, require empty stderr on success, and check the expected unsuccessful exits separately. The Wasm declaration probes parse and validate binaries; they do not supply guest execution results. For PHP workers, the earlier producer's build script and the independent installer are different paths. The latter uses `runStockComposer` with the original client. Likewise the Rust Dials installer uses the earlier crate reader, but runs the installed binary via `runCheckedStockChild`. Ruby Dials and Station direct stderr to a separate file and check that it is empty after the interpreter exits.
+
+The dynamic list includes evidence URLs and data reads as well as module imports. Inspect the actual host branch: the CPAN dispatcher selects the corpus or Tariff interpreter worker, while the PHP-Wasm iterator uses the shared Chromium session and separately checks Node stderr. The Perl recursive, ownership and portable Fin coordinators inherit progress output and read receipt files. The inner consumer, not those progress messages, supplies the application observation.
+
 ## Hardening and replay checklist
 
 | Boundary | Hardening | Required verification |

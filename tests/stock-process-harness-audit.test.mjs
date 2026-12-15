@@ -95,6 +95,20 @@ test("boundary discovery recognizes named aliases, namespaces, default imports a
 test("discovery follows executable helper references, not arbitrary historical source citations, and exposes computed module loaders",()=>{
 	const source='import "./real.mjs";export {x} from "./exported.mjs";await load("tests/helpers/actual.mjs");new URL("../worker.mjs",import.meta.url);const old="scripts/a-historical-test.mjs";await load(prefix+name);await import(computed);';const v=inspectStockHarnessSource("scripts/stock-fixture.mjs",source);assert.deepEqual(v.references,["../worker.mjs","./exported.mjs","./real.mjs","tests/helpers/actual.mjs"]);assert.equal(v.dynamic.length,2);assert.ok(v.dynamic.every(d=>d.line===1));
 });
+test("discovery follows Node command arguments and sibling verifier scripts without treating citations as commands",()=>{
+	const source=[
+		'import {execFileSync as invoke} from "node:child_process";'
+		, 'const checker="scripts/validate.mjs", citation="scripts/unused.mjs";'
+		, 'invoke(process.execPath,[checker,"--check"]);'
+		, 'run(process.execPath,[join(repo,"scripts/check-fields.mjs")]);'
+		, 'run("./collect-applications.mjs",[dir]);'
+		, 'invoke("git",["show","scripts/quoted.mjs"]);'
+	].join("\n");
+	const result=inspectStockHarnessSource("scripts/stock-example.mjs",source);
+	assert.deepEqual(result.references,["./collect-applications.mjs","scripts/check-fields.mjs","scripts/validate.mjs"]);
+	assert.equal(result.launches.length,2);
+});
+
 test("the closed discovery starts from every stock entrypoint and includes explicitly supplied nonstandard roots",async()=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-stock-discovery-test-"));try
 	{

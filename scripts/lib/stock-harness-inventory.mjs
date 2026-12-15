@@ -41,7 +41,26 @@ export function inspectStockHarnessSource(path,source)
 		if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.initializer&&ts.isCallExpression(node.initializer)&&ts.isIdentifier(node.initializer.expression)&&promisifiers.has(node.initializer.expression.text))
 		{const api=apiOf(node.initializer.arguments[0]);if(api)asyncLaunchers.set(node.name.text,api);}
 	});
+	// Node entrypoints may be passed as argv, without an import. Keep all literal
+	// bindings for a name so shadowing cannot hide a possible command target.
+	const literals=new Map();
+	walk(file,node=>{
+		if(!ts.isVariableDeclaration(node)||!ts.isIdentifier(node.name)||!node.initializer||!ts.isStringLiteralLike(node.initializer))return;
+		const name=node.name.text;
+		if(!literals.has(name))literals.set(name,new Set());
+		literals.get(name).add(node.initializer.text);
+	});
+	const commandTarget=node=>{
+		if(ts.isStringLiteralLike(node))reference(node.text);
+		if(ts.isIdentifier(node))for(const value of literals.get(node.text)??[])reference(value);
+	};
 	const launches=[];walk(file,node=>{
+		if(ts.isCallExpression(node)&&node.arguments.length)
+		{
+			const [command,args]=node.arguments;
+			if(command.getText(file)==="process.execPath"&&args)walk(args,commandTarget);
+			else if(ts.isIdentifier(node.expression)&&node.expression.text==="run")commandTarget(command);
+		}
 		if(!ts.isCallExpression(node))return;const api=apiOf(node.expression)??(ts.isIdentifier(node.expression)?asyncLaunchers.get(node.expression.text):undefined);if(!api)return;let owner=node.parent;while(owner&&!ts.isFunctionDeclaration(owner)&&!ts.isArrowFunction(owner)&&!ts.isFunctionExpression(owner))owner=owner.parent;const name=owner?.name?.text??(owner?.parent&&ts.isVariableDeclaration(owner.parent)?owner.parent.name.getText(file):null),expression=node.getText(file);launches.push({line: line(node),api,launcher: node.expression.getText(file),owner: name,sha256: sha256(expression),call: text(node).slice(0,600)});
 	});return {sha256: sha256(source),references: [...references].sort(),dynamic,launches};
 }
