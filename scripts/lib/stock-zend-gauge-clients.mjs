@@ -10,6 +10,7 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {startSiteServer} from "../../site/serve.mjs";
 import {launchInstalledChromium} from "../../tests/helpers/javascript-wasm-installed-browser.mjs";
+import {captureZendInstallerFiles} from "./stock-zend-install-metadata.mjs";
 import {zendNpmPackages,installVerifiedNpmByName,copiedEngineIntegrity} from "./candidate-zend-npm-install.mjs";
 import {zendWorkerDeployInputs,installZendComposerByName} from "./candidate-zend-worker-deploy.mjs";
 import {stockGaugeContexts,stockGaugeExpected} from "./stock-zend-gauge-results.mjs";
@@ -56,6 +57,7 @@ export async function installStockGauge(options)
 	{
 		await mkdir(app);const npm=await installVerifiedNpmByName(app,[...packages,engine],direct,true),composer=await installZendComposerByName({app,feed,home,archives: deploy.composer,brickMathRepository,composerFileUrl});await rm(feed,{recursive: true});await rm(home,{recursive: true});for(const path of [feed,home])await assert.rejects(realpath(path),{code: "ENOENT"});for(const [source,target]of [["consumer.php","gauge.php"],["installed.mjs","installed.mjs"],["node.mjs","node.mjs"]])await writeFile(join(app,target),inputs.clients[source],{flag: "wx"});const names=Object.keys(npm.packages).filter(n=>n!=="php-wasm"),imports=Object.fromEntries(names.map(n=>[n,"/node_modules/"+n+"/index.mjs"]));await writeFile(join(app,"index.html"),'<!doctype html><link rel="icon" href="data:,"><script type="importmap">'+JSON.stringify({imports})+'</script>',{flag: "wx"});const vendors=(await nativeArtifactPaths(join(app,"vendor"))).map(p=>"vendor/"+p);await writeFile(join(app,"vendor-files.json"),JSON.stringify(vendors),{flag: "wx"});const files=await inventory(app),placements={},executable=await realpath(environment.CHROMIUM_PATH??process.env.LEAN_BRIDGE_CHROMIUM??(await import("playwright")).chromium.executablePath()),chromium=sha256(await readFile(executable));for(const [placement,dir]of [["installed",app],["relocated",moved]])
 		{
+			if(placement==="installed")await captureZendInstallerFiles(dir,inventory);
 			if(placement==="relocated")
 			{await rename(app,moved);await assert.rejects(realpath(app),{code: "ENOENT"});}assert.deepEqual(await inventory(dir),files);const runs=[],observed=[],site=await startSiteServer({root: dir,base: "/"});let session;try
 			{

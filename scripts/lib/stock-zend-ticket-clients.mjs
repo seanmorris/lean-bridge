@@ -10,6 +10,7 @@ import {nativeArtifactPaths} from "../../src/build/native-artifacts.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {startSiteServer} from "../../site/serve.mjs";
 import {launchInstalledChromium} from "../../tests/helpers/javascript-wasm-installed-browser.mjs";
+import {captureZendInstallerFiles} from "./stock-zend-install-metadata.mjs";
 import {installVerifiedNpmByName} from "./candidate-zend-npm-install.mjs";
 import {ticketPackages} from "./candidate-zend-ticket-npm.mjs";
 import {installZendComposerByName} from "./candidate-zend-worker-deploy.mjs";
@@ -60,6 +61,7 @@ export async function installStockTicket(options)
 	{
 		await mkdir(app);const npm=await installVerifiedNpmByName(app,[...ticketPackages([component,runtime]),engine],{[component.name]: component.version}),composer=await installZendComposerByName({app,feed,home,archives: [api],brickMathRepository,composerFileUrl});await rm(feed,{recursive: true});await rm(home,{recursive: true});for(const path of [feed,home])await assert.rejects(realpath(path),{code: "ENOENT"});await writeFile(join(app,"installed-node.mjs"),node,{flag: "wx"});await writeFile(join(app,"installed.mjs"),inputs.clients["installed.mjs"],{flag: "wx"});const imports=Object.fromEntries([component.name,runtime.name].map(n=>[n,"/node_modules/"+n+"/index.mjs"]));await writeFile(join(app,"index.html"),'<!doctype html><link rel="icon" href="data:,"><script type="importmap">'+JSON.stringify({imports})+'</script>',{flag: "wx"});await writeFile(join(app,"consumer.php"),program,{flag: "wx"});const vendors=await nativeArtifactPaths(join(app,"vendor")),files=await inventory(app),placements={},executable=await realpath(environment.CHROMIUM_PATH??process.env.LEAN_BRIDGE_CHROMIUM??(await import("playwright")).chromium.executablePath()),chromium=sha256(await readFile(executable));for(const [placement,dir]of [["installed",app],["relocated",moved]])
 		{
+			if(placement==="installed")await captureZendInstallerFiles(dir,inventory);
 			if(placement==="relocated")
 			{await rename(app,moved);await assert.rejects(realpath(app),{code: "ENOENT"});}assert.deepEqual(await inventory(dir),files);const deployment=files,runs=[],observations=[],site=await startSiteServer({root: dir,base: "/"});let session;try
 			{

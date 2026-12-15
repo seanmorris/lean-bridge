@@ -1,0 +1,49 @@
+/** @file Reconstruct fresh PHP-Wasm terminal observations and check installer provenance. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {gunzipSync} from "node:zlib";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {checkZendInstallerFiles} from "../scripts/lib/stock-zend-install-metadata.mjs";
+import {zendProcessAudit} from "../scripts/lib/stock-zend-process-audit.mjs";
+
+const pins={
+	gauge: ["2d686d4c122bfa6187ea17240530a7e3b409f2a413a859195ae0786349a9cd98",2]
+};
+const load=async suite=>{
+	const file="../docs/evidence/package-repair-f3376a0/zend-"+suite+"-process-audit.json.gz";
+	const raw=await readFile(new URL(file,import.meta.url));
+	assert.equal(sha256(raw),pins[suite][0]);
+	const text=gunzipSync(raw,{maxOutputLength: 16<<20}).toString(),report=JSON.parse(text);
+	assert.equal(text,canonicalJson(report));
+	return report;
+};
+for(const [suite,[,count]] of Object.entries(pins))
+	test(suite+" retains all four complete installations and both placements",async()=>{
+		const receipt=await load(suite);
+		assert.equal((await zendProcessAudit(suite,receipt)).positions.length,count);
+		assert.equal(Object.keys(receipt.installs).length,4);
+	});
+
+test("rehashed installer files still reject a foreign feed, wrong archive or inconsistent autoloader",async()=>{
+	const {installs}=await load("gauge");
+	for(const [file,edit] of [
+		["package-lock.json",s=>s.replace("127.0.0.1","192.0.2.1")]
+		, ["node_modules/.package-lock.json",s=>s.replace("/archives/","/archives/bad")]
+		, ["composer.lock",s=>s.replace("content-hash","stale-hash")]
+		, ["vendor/composer/installed.json",s=>s.replace("/feed/","/foreign/")]
+		, ["vendor/composer/autoload_real.php",s=>s.replace(/Init[a-f0-9]{32}/u,"Init"+"0".repeat(32))]
+	]) {
+		const {execution: {stock},capture}=structuredClone(installs["ordinary-control"]);
+		const text=edit(capture.metadata[file]);assert.notEqual(text,capture.metadata[file]);
+		capture.metadata[file]=text;
+		const id={bytes: Buffer.byteLength(text),sha256: sha256(text)};
+		capture.files[file]=id;stock.files[file]=id;
+		for(const placement of Object.values(stock.placements))
+		{
+			placement.deployment=sha256(canonicalJson(stock.files));
+			for(const page of placement.browser)for(const r of page.requests)if(r.path===file)Object.assign(r,id);
+		}
+		assert.throws(()=>checkZendInstallerFiles(capture,stock),{code: "ERR_ASSERTION"},file);
+	}
+});
