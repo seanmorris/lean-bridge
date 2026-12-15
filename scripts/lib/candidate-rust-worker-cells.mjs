@@ -30,7 +30,11 @@ export function addRustWorkerCells(exact,ledger,read)
 	const keys=objectWorkerPositions("rust");for(const k of keys)assert.ok(!exact.has(k),k);
 	for(const k of keys)exact.set(k,{evidence: name,voComment: p.voComment});return keys.length;
 }
-/** Recompute both original installed-client trials, package identities and compiler observations. */
+/**
+ * Recompute both original installed-client trials, package identities and compiler observations.
+ *
+ * @param r - Recorded package and application evidence for Rust worker positions.
+ */
 export function reconcileRustWorkerTrials(r)
 {
 	assert.deepEqual(Object.keys(r.tools).sort(),["cargo","rustc"]);for(const [k,v] of Object.entries(r.tools))

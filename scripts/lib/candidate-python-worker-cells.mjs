@@ -40,7 +40,12 @@ export function addPythonWorkerCells(exact,ledger,read)
 	const keys=pythonWorkerPositions();for(const k of keys)assert.ok(!exact.has(k),k);
 	for(const k of keys)exact.set(k,{evidence: name,voComment: p.voComment});return keys.length;
 }
-/** Rebuild both ABI comparisons and the content-addressed wheel inventory from actual installed observations. */
+/**
+ * Rebuild both ABI comparisons and the content-addressed wheel inventory from actual installed observations.
+ *
+ * @param r - Recorded package and application evidence for Python worker positions.
+ * @param taps - Optional original TAP outputs for the interpreter trials.
+ */
 export function reconcilePythonWorkerTrials(r,taps=null)
 {
 	const floors={},wheels={};

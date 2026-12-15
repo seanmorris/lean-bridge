@@ -15,7 +15,11 @@ const clients={
 	, "node.mjs": "1fa0d137d5dd52ce9ddc9f2ed82f49d2ec2dec6652a3536803b3d5352951d1ca"
 };
 
-/** Read the authenticated comparison of both builds; do not count the peer or the host engines. */
+/**
+ * Read the authenticated comparison of both builds; do not count the peer or the host engines.
+ *
+ * @param r - Recorded package and application evidence for PHP-Wasm Gauge fields.
+ */
 export function zendGaugeKeys(r)
 {
 	const {rows,applications}=r.independent;
@@ -48,18 +52,29 @@ export function zendGaugeKeys(r)
 		}
 		assert.equal(packs[runtime].version,"0.0.0-abi2."+p.runtime);
 		assert.deepEqual(runs,["embedded","composer"].flatMap(mode=>["Node","Chromium"].map(host=>({
-			code: 0,host,mode,stderr: "",stdout: "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+			code: 0
+			, host
+			, mode
+			, stderr: ""
+			, stdout: "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
 		}))));
 		assert.equal(report,toolsHash({
 			candidate: corpusCandidate,profile: gaugeProfile,author
-			, receipts: {primary: p.receipt,peer: peer.receipt},archives: {primary: p.archives,peer: peer.archives}
+			, receipts: {primary: p.receipt,peer: peer.receipt}
+			, archives: {primary: p.archives,peer: peer.archives}
 			, install,clients,runs
 		}));
 	}
 	return ["php-wasm/host-object/ordinary-source/field","php-wasm/host-object/reviewed-ir/field"];
 }
 
-/** Register the original, independently replayed receipt without overwriting prior evidence. */
+/**
+ * Register the original, independently replayed receipt without overwriting prior evidence.
+ *
+ * @param exact - Map from qualified matrix positions to their evidence.
+ * @param ledger - Candidate ledger with the accepted receipt and upload identities.
+ * @param read - Read the original receipt bytes by name.
+ */
 export function addZendGaugeCells(exact,ledger,read)
 {
 	if(!ledger.zendGaugeFields)return 0;

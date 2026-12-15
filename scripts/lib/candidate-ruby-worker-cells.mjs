@@ -33,7 +33,11 @@ export function addRubyWorkerCells(exact,ledger,read)
 	for(const key of keys)assert.ok(!exact.has(key),key);
 	for(const key of keys)exact.set(key,{evidence: name,voComment: pin.voComment});return keys.length;
 }
-/** Derive positions from the original worker tests, not merely a successfully installed gem. */
+/**
+ * Derive positions from the original worker tests, not merely a successfully installed gem.
+ *
+ * @param r - Recorded package and application evidence for Ruby worker positions.
+ */
 export function rubyWorkerClientPositions(r)
 {
 	const {inputs,observations}=r.evidence;

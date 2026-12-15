@@ -5,6 +5,14 @@ import {directFinRoutes} from "./candidate-direct-fin.mjs";
 import {corpusCandidate} from "./candidate-npm-corpus.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),digest=h=>assert.match(h,/^[a-f0-9]{64}$/u),positive=n=>assert.ok(Number.isSafeInteger(n)&&n>0);
+/**
+ * Register verified positions for the selected host's direct Fin arguments and results.
+ *
+ * @param exact - Map from qualified matrix positions to their evidence.
+ * @param ledger - Candidate ledger with the accepted receipt and upload identities.
+ * @param read - Read the original receipt bytes by name.
+ * @param lane - Host-specific package checks and expected source identities.
+ */
 export function addDirectFinHostCells(exact,ledger,read,lane)
 {
 	const p=ledger[lane.pin];if(!p)return 0;const raw=read(lane.name),r=JSON.parse(raw);

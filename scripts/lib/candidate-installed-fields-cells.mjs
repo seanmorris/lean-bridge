@@ -21,7 +21,8 @@ export function installedFieldPositions(r,host)
 {
 	assert.ok(Object.hasOwn(collectionHosts,host));assert.deepEqual([r.test,r.caller],[tests[host],collectionHosts[host][3]]);
 	hash(r.comparison);hash(r.log);assert.deepEqual(Object.keys(r.originals).sort(),["first","second"]);
-	for(const pass of Object.values(r.originals)){hash(pass.report);hash(pass.tap);}
+	for(const pass of Object.values(r.originals))
+	{hash(pass.report);hash(pass.tap);}
 	assert.deepEqual(r.routes.map(v=>v.path),paths);assert.notEqual(r.routes[0].receipt,r.routes[1].receipt);
 	assert.notEqual(r.routes[0].archive.sha256,r.routes[1].archive.sha256);
 	const ids=[];

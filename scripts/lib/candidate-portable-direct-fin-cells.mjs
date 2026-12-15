@@ -10,7 +10,13 @@ import {pythonTypingWheels} from "../../tests/helpers/python-wheel-install.mjs";
 
 const hash=v=>sha256(canonicalJson(v)),digest=h=>assert.match(h,/^[a-f0-9]{64}$/u);
 const names={python: "native_fin-1.0.0-py3-none-manylinux_2_38_x86_64.whl",ruby: "native-fin-1.0.0-x86_64-linux.gem",rust: "native-fin-1.0.0.crate"};
-/** Validate the compact receipt and pin separately retained originals before touching the caller's inventory. */
+/**
+ * Validate the compact receipt and pin separately retained originals before touching the caller's inventory.
+ *
+ * @param exact - Map from qualified matrix positions to their evidence.
+ * @param ledger - Candidate ledger with the accepted receipt and upload identities.
+ * @param read - Read the original receipt bytes by name.
+ */
 export function addPortableDirectFinCells(exact,ledger,read)
 {
 	const p=ledger.portableDirectFin;if(!p)return 0;

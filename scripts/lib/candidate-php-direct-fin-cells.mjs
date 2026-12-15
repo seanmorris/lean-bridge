@@ -5,10 +5,17 @@ import {phpFinBoundary,phpFinSources,phpFinTrees} from "./candidate-php-direct-f
 import {comparePhpFinLibraries,phpDirectFinTrial,phpDirectVerifier} from "./candidate-php-direct-fin-replay.mjs";
 
 const hex=h=>assert.match(h,/^[0-9a-f]{64}$/u);
+/**
+ * Match the shipped packages and tools to the release used to test direct native PHP Fin arguments and results.
+ *
+ * @param release - Recorded release with its archive inventory.
+ * @param packages - Component and runtime package details from the replay.
+ * @param tools - Toolchain identities captured during installation.
+ */
 function check(release,packages,tools)
 {
 	assert.match(tools.version,/^8\.3\./u);assert.match(tools.composerVersion,/^Composer version 2\./u);
-	assert.deepEqual(Object.keys(packages).sort(),["c","php"]);const {php:p,c}=packages;
+	assert.deepEqual(Object.keys(packages).sort(),["c","php"]);const {php: p,c}=packages;
 	assert.deepEqual([tools.php,tools.composer,p.runtime],[p.php,p.composer,c.runtime]);comparePhpFinLibraries(c.libraries,p.libraries);
 	assert.equal(p.api,"079a3a8ce6adcb3a5b4a9b4a06cfda8655985f736ff6dcdea504c4a6b0a2fba0");
 	const archives=release.archives;assert.deepEqual(Object.keys(archives).sort(),["c","php-native"]);
@@ -19,4 +26,11 @@ function check(release,packages,tools)
 	assert.ok(p.dependencyZip.bytes>0);assert.equal(p.strict.length,2);assert.notEqual(...p.strict);
 	return p.archive;
 }
+/**
+ * Register verified positions for direct native PHP Fin arguments and results.
+ *
+ * @param exact - Map from qualified matrix positions to their evidence.
+ * @param ledger - Candidate ledger with the accepted receipt and upload identities.
+ * @param read - Read the original receipt bytes by name.
+ */
 export const addPhpDirectFinCells=(exact,ledger,read)=>addDirectFinHostCells(exact,ledger,read,{pin: "phpDirectFin",name: "php-direct-fin",profile: "php-native",maxMiB: 256,verifier: phpDirectVerifier,sources: phpFinSources,trees: phpFinTrees,bounds: {"php-native": phpFinBoundary},check,trial: phpDirectFinTrial});

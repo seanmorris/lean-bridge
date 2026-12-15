@@ -7,7 +7,13 @@ import {directFinVerifier} from "./candidate-direct-fin-replay.mjs";
 import {directFinTrial} from "./candidate-direct-fin-trial.mjs";
 const hash=v=>sha256(canonicalJson(v)),digest=v=>assert.match(v,/^[a-f0-9]{64}$/u);
 
-/** Never partially credit a route if either of its original installations is missing. */
+/**
+ * Never partially credit a route if either of its original installations is missing.
+ *
+ * @param exact - Map from qualified matrix positions to their evidence.
+ * @param ledger - Candidate ledger with the accepted receipt and upload identities.
+ * @param read - Read the original receipt bytes by name.
+ */
 export function addDirectFinCells(exact,ledger,read)
 {
 	const pin=ledger.directFin;if(!pin)return 0;

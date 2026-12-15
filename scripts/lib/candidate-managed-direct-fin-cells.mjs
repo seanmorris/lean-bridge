@@ -10,6 +10,13 @@ import {managedDirectFinTrial,managedFinBounds,checkFinClr,checkManagedFinTools}
 const hash=v=>sha256(canonicalJson(v)),digest=h=>assert.match(h,/^[a-f0-9]{64}$/u),positive=n=>assert.ok(Number.isSafeInteger(n)&&n>0);
 const apis=["org.leanbridge.native_fin.Api","org.leanbridge.native_fin.kotlin.Api"],big="Ljava/math/BigInteger;",str="Ljava/lang/String;";
 const descriptors=Object.fromEntries(Object.keys(directFinContract).map(n=>[n.split(".").at(-1),n==="NativeFin.label"?"("+big+big+str+")"+str:"("+big+")"+big]));
+/**
+ * Register verified positions for direct managed Fin arguments and results.
+ *
+ * @param exact - Map from qualified matrix positions to their evidence.
+ * @param ledger - Candidate ledger with the accepted receipt and upload identities.
+ * @param read - Read the original receipt bytes by name.
+ */
 export function addManagedDirectFinCells(exact,ledger,read)
 {
 	const p=ledger.managedDirectFin;if(!p)return 0;const name="managed-direct-fin",raw=read(name),r=JSON.parse(raw);
@@ -26,11 +33,13 @@ export function addManagedDirectFinCells(exact,ledger,read)
 		assert.equal(release.sourceTree,managedFinTrees[route]);["binding","model","receipt"].forEach(k=>digest(release[k]));receipts.add(release.receipt);
 		assert.equal(hash({release,packages,surfaces}),p.packageFacts[route]);for(const x of [release.archives,packages])assert.deepEqual(Object.keys(x).sort(),["maven","nuget"]);
 		const {maven,nuget}=packages;assert.deepEqual(Object.keys(surfaces.jvm).sort(),apis);assert.deepEqual(Object.keys(maven.api).sort(),apis.map(n=>n.replaceAll(".","/")+".class"));
-		for(const n of apis){assert.deepEqual(surfaces.jvm[n],descriptors);digest(maven.api[n.replaceAll(".","/")+".class"]);}
+		for(const n of apis)
+		{assert.deepEqual(surfaces.jvm[n],descriptors);digest(maven.api[n.replaceAll(".","/")+".class"]);}
 		for(const pkg of [maven,nuget])for(const key of ["archive","component","fileSet","manifest","runtime"])digest(pkg[key]);
 		assert.deepEqual([maven.component,maven.runtime],[nuget.component,nuget.runtime]);checkFinClr(surfaces.clr,nuget);
 		const refs=[...release.archives.maven,...release.archives.nuget];assert.deepEqual(refs.map(a=>a.path),["archives/native-fin-1.0.0.jar","archives/native-fin-1.0.0.pom","archives/native-fin.1.0.0.nupkg"]);
-		assert.deepEqual(refs.map(a=>a.sha256),[maven.archive,maven.pom,nuget.archive]);for(const a of refs){digest(a.sha256);positive(a.bytes);assert.ok(a.bytes<=u.bytes);}
+		assert.deepEqual(refs.map(a=>a.sha256),[maven.archive,maven.pom,nuget.archive]);for(const a of refs)
+		{digest(a.sha256);positive(a.bytes);assert.ok(a.bytes<=u.bytes);}
 		jars.add(maven.archive);dlls.add(nuget.archive);assert.equal(originals.length,2);
 		const rows=originals.map((t,i)=>managedDirectFinTrial(t,route,["first","second"][i],release,packages));assert.deepEqual(group.trials,rows);
 		assert.equal(rows[0].semantic,rows[1].semantic);assert.deepEqual(rows.map(v=>v.original),p.originals[route]);rows.forEach(v=>trials.add(v.original));
