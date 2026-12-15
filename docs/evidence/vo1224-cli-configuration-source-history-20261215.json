@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "predecessor": "4cd9af7459b5771ce83cd972bd99897946563110",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "repair": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "repairUpdate": {
+    "path": "config/cli-package.v1.json",
+    "previousSha256": "b09add4dc15c917a44d1d9c7e72bcefcc3733db09d9500d29aaa6860986f32e7",
+    "currentSha256": "087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5",
+    "edits": [
+      {
+        "start": 48524,
+        "current": "    \"src/release/linux-sdk-layout.mjs\",\n",
+        "previous": ""
+      }
+    ]
+  },
+  "candidateUpdate": {
+    "path": "config/cli-package.v1.json",
+    "previousSha256": "d5d0e8ed9d42902f440b4caa9e72a7a2f997939dc3100308a35cc746ed1517ff",
+    "currentSha256": "b09add4dc15c917a44d1d9c7e72bcefcc3733db09d9500d29aaa6860986f32e7",
+    "edits": [
+      {
+        "start": 1190,
+        "current": "    \"patches/lean4-4.32.2-task-io-world.patch\",\n",
+        "previous": ""
+      },
+      {
+        "start": 6234,
+        "current": "    \"src/abi/component-host-io.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 6517,
+        "current": "    \"src/abi/component-sync-io.mjs\",\n    \"src/abi/component-wasm-control.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 6672,
+        "current": "    \"src/abi/host-member-names.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 6771,
+        "current": "    \"src/abi/javascript-task-hosts.mjs\",\n    \"src/abi/javascript-wasm-tasks.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 7139,
+        "current": "    \"src/abi/wasm-host-factories.mjs\",\n    \"src/abi/wasm-task-frame.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 7267,
+        "current": "    \"src/analyze/HostExports.lean\",\n",
+        "previous": ""
+      },
+      {
+        "start": 7655,
+        "current": "    \"src/analyze/heap-resource-identity.mjs\",\n    \"src/analyze/host-export-model.mjs\",\n    \"src/analyze/host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 7814,
+        "current": "    \"src/analyze/native-host-effects.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 9027,
+        "current": "    \"src/backends/c/host-codecs.mjs\",\n    \"src/backends/c/host-copied.h\",\n    \"src/backends/c/host-facade.mjs\",\n    \"src/backends/c/host-records.mjs\",\n    \"src/backends/c/host-registry.c\",\n    \"src/backends/c/host-registry.h\",\n    \"src/backends/c/host-worker-api.mjs\",\n    \"src/backends/c/host-worker.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 9723,
+        "current": "    \"src/backends/c/owned-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 10013,
+        "current": "    \"src/backends/c/sync-wire.mjs\",\n    \"src/backends/c/task-callback-exports.mjs\",\n    \"src/backends/c/task-callback-port.h\",\n    \"src/backends/c/task-delivery.h\",\n    \"src/backends/c/task-exports.mjs\",\n    \"src/backends/c/task-host-callback.h\",\n    \"src/backends/c/task-host-callback.mjs\",\n    \"src/backends/c/task-integers.h\",\n    \"src/backends/c/task-owner-policy.h\",\n    \"src/backends/c/task-resources.mjs\",\n    \"src/backends/c/task-values.mjs\",\n    \"src/backends/c/task-wire.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 10887,
+        "current": "    \"src/backends/cpp/host-async.hpp\",\n    \"src/backends/cpp/host-binding.hpp\",\n    \"src/backends/cpp/host-codecs.mjs\",\n    \"src/backends/cpp/host-facade.mjs\",\n    \"src/backends/cpp/host-records.mjs\",\n    \"src/backends/cpp/host-returned-function.mjs\",\n    \"src/backends/cpp/host-shared.cpp\",\n    \"src/backends/cpp/host-shared.hpp\",\n    \"src/backends/cpp/host-worker-api.mjs\",\n    \"src/backends/cpp/host-worker-readiness.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 11443,
+        "current": "    \"src/backends/cpp/owned-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 11698,
+        "current": "    \"src/backends/cpp/sync-iterator.hpp\",\n    \"src/backends/cpp/sync-resource.hpp\",\n    \"src/backends/cpp/sync-values.hpp\",\n    \"src/backends/cpp/task-callback.hpp\",\n    \"src/backends/cpp/task-callback.mjs\",\n    \"src/backends/cpp/task-exports.mjs\",\n    \"src/backends/cpp/task-loop.hpp\",\n    \"src/backends/cpp/task-resource.hpp\",\n    \"src/backends/cpp/task-routine.hpp\",\n    \"src/backends/cpp/task-values.hpp\",\n",
+        "previous": ""
+      },
+      {
+        "start": 13009,
+        "current": "    \"src/backends/dotnet/host-api.mjs\",\n    \"src/backends/dotnet/host-domain.c\",\n    \"src/backends/dotnet/host-domain.h\",\n    \"src/backends/dotnet/host-exports.mjs\",\n    \"src/backends/dotnet/host-frame.cs\",\n    \"src/backends/dotnet/host-frame.h\",\n    \"src/backends/dotnet/host-functions.cs\",\n    \"src/backends/dotnet/host-members.cs\",\n    \"src/backends/dotnet/host-members.mjs\",\n    \"src/backends/dotnet/host-native-members.mjs\",\n    \"src/backends/dotnet/host-records.mjs\",\n    \"src/backends/dotnet/host-refs.cs\",\n    \"src/backends/dotnet/host-task-scope.cs\",\n    \"src/backends/dotnet/host-wire.cs\",\n    \"src/backends/dotnet/host-wire.h\",\n    \"src/backends/dotnet/host-worker-api.mjs\",\n    \"src/backends/dotnet/host-worker-frame.cs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 14405,
+        "current": "    \"src/backends/dotnet/resource-contract.cs\",\n    \"src/backends/dotnet/resource-wire.cs\",\n    \"src/backends/dotnet/sync-cursor.cs\",\n    \"src/backends/dotnet/sync-io.mjs\",\n    \"src/backends/dotnet/sync-wire.cs\",\n    \"src/backends/dotnet/task-callbacks.cs\",\n    \"src/backends/dotnet/task-delivery.cs\",\n    \"src/backends/dotnet/task-loop.cs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 14794,
+        "current": "    \"src/backends/dotnet/worker-ledger.c\",\n    \"src/backends/dotnet/worker-ledger.h\",\n    \"src/backends/dotnet/worker-owner.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 15112,
+        "current": "    \"src/backends/javascript/host-members.mjs\",\n    \"src/backends/javascript/host-public-package.mjs\",\n    \"src/backends/javascript/host-wasm-domain.c\",\n    \"src/backends/javascript/host-wasm-domain.h\",\n    \"src/backends/javascript/host-wasm-errors.h\",\n    \"src/backends/javascript/host-wasm-exports.mjs\",\n    \"src/backends/javascript/host-wasm-externs.mjs\",\n    \"src/backends/javascript/host-wasm-public.h\",\n    \"src/backends/javascript/host-wasm-wire.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 16047,
+        "current": "    \"src/backends/javascript/task-control.mjs\",\n    \"src/backends/javascript/task-notification.h\",\n    \"src/backends/javascript/wasm-task-watch.h\",\n    \"src/backends/javascript/worker-host-functions.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 16490,
+        "current": "    \"src/backends/jvm/callback-port.java\",\n",
+        "previous": ""
+      },
+      {
+        "start": 17317,
+        "current": "    \"src/backends/jvm/host-api.mjs\",\n    \"src/backends/jvm/host-domain.c\",\n    \"src/backends/jvm/host-domain.h\",\n    \"src/backends/jvm/host-exports.mjs\",\n    \"src/backends/jvm/host-frame.c\",\n    \"src/backends/jvm/host-frame.h\",\n    \"src/backends/jvm/host-functions.h\",\n    \"src/backends/jvm/host-functions.java\",\n    \"src/backends/jvm/host-members.java\",\n    \"src/backends/jvm/host-members.mjs\",\n    \"src/backends/jvm/host-native-members.mjs\",\n    \"src/backends/jvm/host-records.mjs\",\n    \"src/backends/jvm/host-task-runtime.mjs\",\n    \"src/backends/jvm/host-task-scope.java\",\n    \"src/backends/jvm/host-wire.h\",\n    \"src/backends/jvm/host-wire.java\",\n    \"src/backends/jvm/host-worker-api.mjs\",\n    \"src/backends/jvm/host-worker-frame.java\",\n    \"src/backends/jvm/io-owner.c\",\n    \"src/backends/jvm/io-owner.h\",\n    \"src/backends/jvm/io-resources.mjs\",\n    \"src/backends/jvm/io-wire.java\",\n",
+        "previous": ""
+      },
+      {
+        "start": 18256,
+        "current": "    \"src/backends/jvm/lease-delivery.kt\",\n",
+        "previous": ""
+      },
+      {
+        "start": 18576,
+        "current": "    \"src/backends/jvm/owned-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 19006,
+        "current": "    \"src/backends/jvm/resource-port.java\",\n    \"src/backends/jvm/retained-callback.java\",\n    \"src/backends/jvm/sync-cursor.java\",\n    \"src/backends/jvm/sync-io.mjs\",\n    \"src/backends/jvm/task-delivery.java\",\n    \"src/backends/jvm/task-flow.kt\",\n    \"src/backends/jvm/task-port.java\",\n    \"src/backends/jvm/task-reactor.c\",\n    \"src/backends/jvm/task-reactor.java\",\n",
+        "previous": ""
+      },
+      {
+        "start": 19417,
+        "current": "    \"src/backends/jvm/worker-control.h\",\n    \"src/backends/jvm/worker-control.mjs\",\n    \"src/backends/jvm/worker-ledger.c\",\n    \"src/backends/jvm/worker-ledger.h\",\n    \"src/backends/lean/host-object.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 20079,
+        "current": "    \"src/backends/native/pull-entry.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 20167,
+        "current": "    \"src/backends/native/static-host-members.mjs\",\n    \"src/backends/native/task-callback-queue.h\",\n    \"src/backends/native/task-callback.mjs\",\n    \"src/backends/native/task-notification.h\",\n    \"src/backends/native/task-resource-ledger.c\",\n    \"src/backends/native/task-resource-ledger.h\",\n    \"src/backends/native/word-host-closures.h\",\n    \"src/backends/native/word-host-exports.mjs\",\n    \"src/backends/native/word-host-frame.c.in\",\n    \"src/backends/native/word-host-frame.mjs\",\n    \"src/backends/native/word-host-members.mjs\",\n    \"src/backends/native/word-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 21562,
+        "current": "    \"src/backends/perl/direct-xs.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 21639,
+        "current": "    \"src/backends/perl/host-domain.h\",\n    \"src/backends/perl/host-domain.inc\",\n    \"src/backends/perl/host-exports.mjs\",\n    \"src/backends/perl/host-frame.h\",\n    \"src/backends/perl/host-functions.h\",\n    \"src/backends/perl/host-members.mjs\",\n    \"src/backends/perl/host-native-members.mjs\",\n    \"src/backends/perl/host-records.h\",\n    \"src/backends/perl/host-records.mjs\",\n    \"src/backends/perl/host-scope.h\",\n    \"src/backends/perl/host-wire.h\",\n    \"src/backends/perl/host-worker-api.mjs\",\n    \"src/backends/perl/host-worker-scheduler.mjs\",\n    \"src/backends/perl/host-worker-scope.pm\",\n    \"src/backends/perl/host-worker-xs.h\",\n    \"src/backends/perl/io-resources.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 22545,
+        "current": "    \"src/backends/perl/owned-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 22849,
+        "current": "    \"src/backends/perl/retained-registration.pm\",\n    \"src/backends/perl/retained-task.pm\",\n    \"src/backends/perl/retained-xs.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 23017,
+        "current": "    \"src/backends/perl/sync-io.mjs\",\n    \"src/backends/perl/sync-wire.h\",\n    \"src/backends/perl/task-driver.pm\",\n    \"src/backends/perl/task-wire.h\",\n    \"src/backends/perl/task-xs.mjs\",\n    \"src/backends/perl/worker-ledger.c\",\n    \"src/backends/perl/worker-ledger.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 25025,
+        "current": "    \"src/backends/php/host-api.mjs\",\n    \"src/backends/php/host-exports.mjs\",\n    \"src/backends/php/host-frame.php\",\n    \"src/backends/php/host-functions.php\",\n    \"src/backends/php/host-members.mjs\",\n    \"src/backends/php/host-members.php\",\n    \"src/backends/php/host-records.mjs\",\n    \"src/backends/php/host-refs.php\",\n    \"src/backends/php/host-returned.mjs\",\n    \"src/backends/php/host-task-api.mjs\",\n    \"src/backends/php/host-task-leases.h\",\n    \"src/backends/php/host-task-objects.php\",\n    \"src/backends/php/host-tasks.php\",\n    \"src/backends/php/host-words.php\",\n    \"src/backends/php/io-callbacks.php\",\n    \"src/backends/php/io-codec.php\",\n    \"src/backends/php/io-delivery.php\",\n    \"src/backends/php/io-iterator.php\",\n    \"src/backends/php/io-lease-codec.php\",\n    \"src/backends/php/io-lease.php\",\n    \"src/backends/php/io-package.mjs\",\n    \"src/backends/php/io-port.mjs\",\n    \"src/backends/php/io-surface.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 26272,
+        "current": "    \"src/backends/php/owned-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 26924,
+        "current": "    \"src/backends/php/owned-zend-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 27344,
+        "current": "    \"src/backends/php/php-wasm-bound-api.php\",\n",
+        "previous": ""
+      },
+      {
+        "start": 27491,
+        "current": "    \"src/backends/php/php-wasm-io-codec.php\",\n    \"src/backends/php/php-wasm-io-files.mjs\",\n    \"src/backends/php/php-wasm-io-zend.mjs\",\n    \"src/backends/php/php-wasm-iterator.php\",\n",
+        "previous": ""
+      },
+      {
+        "start": 27717,
+        "current": "    \"src/backends/php/php-wasm-member-owner.mjs\",\n    \"src/backends/php/php-wasm-members.php\",\n    \"src/backends/php/php-wasm-sync-bound-api.php\",\n    \"src/backends/php/php-wasm-task-callbacks.php\",\n    \"src/backends/php/php-wasm-task-delivery.php\",\n    \"src/backends/php/php-wasm-task-files.mjs\",\n    \"src/backends/php/php-wasm-task-leases.mjs\",\n    \"src/backends/php/php-wasm-task-leases.php\",\n    \"src/backends/php/php-wasm-task-mailbox.mjs\",\n    \"src/backends/php/php-wasm-task-objects.mjs\",\n    \"src/backends/php/php-wasm-task-objects.php\",\n    \"src/backends/php/php-wasm-task-owner.mjs\",\n    \"src/backends/php/php-wasm-task-port.php\",\n    \"src/backends/php/php-wasm-task-pump.php\",\n    \"src/backends/php/php-wasm-task-wire.mjs\",\n    \"src/backends/php/php-wasm-zend-descriptor.mjs\",\n    \"src/backends/php/php-wasm-zend-record-port.php\",\n    \"src/backends/php/php-wasm-zend-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 29325,
+        "current": "    \"src/backends/python/host-closures.h\",\n    \"src/backends/python/host-exports.mjs\",\n    \"src/backends/python/host-identity.h\",\n    \"src/backends/python/host-provider.mjs\",\n    \"src/backends/python/host-records.mjs\",\n    \"src/backends/python/host-runtime.py\",\n    \"src/backends/python/host-scalars.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 29814,
+        "current": "    \"src/backends/python/owned-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 30180,
+        "current": "    \"src/backends/python/resource-lease.h\",\n    \"src/backends/python/resource-loader.py\",\n    \"src/backends/python/stream-await.py\",\n    \"src/backends/python/stream-delivery.h\",\n    \"src/backends/python/stream-exports.mjs\",\n    \"src/backends/python/sync-iterator.py\",\n    \"src/backends/python/sync-iterator.pyi\",\n    \"src/backends/python/task-await.py\",\n    \"src/backends/python/task-callback.h\",\n    \"src/backends/python/task-callback.mjs\",\n    \"src/backends/python/task-callback.py\",\n    \"src/backends/python/task-delivery.h\",\n    \"src/backends/python/worker-binding.h\",\n    \"src/backends/python/worker-binding.py\",\n    \"src/backends/python/worker-methods.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 31556,
+        "current": "    \"src/backends/ruby/host-closures.h\",\n    \"src/backends/ruby/host-domain.c\",\n    \"src/backends/ruby/host-domain.h\",\n    \"src/backends/ruby/host-provider.mjs\",\n    \"src/backends/ruby/host-records.mjs\",\n    \"src/backends/ruby/host-scalars.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 32077,
+        "current": "    \"src/backends/ruby/owned-host-inputs.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 32339,
+        "current": "    \"src/backends/ruby/resource-lease.rb\",\n    \"src/backends/ruby/retained-task.rb\",\n    \"src/backends/ruby/sync-io.mjs\",\n    \"src/backends/ruby/sync-iterator.rb\",\n    \"src/backends/ruby/sync-wire.rb\",\n    \"src/backends/ruby/task-runtime.rb\",\n",
+        "previous": ""
+      },
+      {
+        "start": 32627,
+        "current": "    \"src/backends/ruby/worker-host-leases.h\",\n    \"src/backends/ruby/worker-ledger.c\",\n    \"src/backends/ruby/worker-ledger.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 33367,
+        "current": "    \"src/backends/rust/host-facade.mjs\",\n    \"src/backends/rust/host-owner-cookie.c\",\n    \"src/backends/rust/host-records.mjs\",\n    \"src/backends/rust/host-worker-api.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 33675,
+        "current": "    \"src/backends/rust/owned-host-records.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 33939,
+        "current": "    \"src/backends/rust/sync-component.lock\",\n    \"src/backends/rust/sync-iterator.rs\",\n    \"src/backends/rust/task-callback.mjs\",\n    \"src/backends/rust/task-channel.rs\",\n    \"src/backends/rust/task-component.lock\",\n    \"src/backends/rust/task-crate.mjs\",\n    \"src/backends/rust/task-native.rs\",\n    \"src/backends/rust/task-runtime/Cargo.lock\",\n    \"src/backends/rust/task-runtime/Cargo.toml\",\n    \"src/backends/rust/task-runtime/src/callback.rs\",\n    \"src/backends/rust/task-runtime/src/delivery.rs\",\n    \"src/backends/rust/task-runtime/src/lib.rs\",\n    \"src/backends/rust/task-runtime/src/owner.rs\",\n    \"src/backends/rust/task-runtime/src/port.rs\",\n    \"src/backends/rust/task-runtime/src/resource.rs\",\n    \"src/backends/rust/task-runtime/src/worker.rs\",\n    \"src/backends/wit/application-async-command.c\",\n    \"src/backends/wit/application-async-graph.h\",\n    \"src/backends/wit/application-async-peer.h\",\n    \"src/backends/wit/application-async-plugin.c\",\n    \"src/backends/wit/application-callback-host.mjs\",\n    \"src/backends/wit/application-callback.mjs\",\n    \"src/backends/wit/application-command-inputs.h\",\n    \"src/backends/wit/application-command-turn.c\",\n    \"src/backends/wit/application-command.c\",\n    \"src/backends/wit/application-command.mjs\",\n    \"src/backends/wit/application-exchange.h\",\n    \"src/backends/wit/application-exchange.mjs\",\n    \"src/backends/wit/application-functions.mjs\",\n    \"src/backends/wit/application-future-graph.mjs\",\n    \"src/backends/wit/application-future-host.mjs\",\n    \"src/backends/wit/application-future.mjs\",\n    \"src/backends/wit/application-host-imports.mjs\",\n    \"src/backends/wit/application-member-bindings.mjs\",\n    \"src/backends/wit/application-member-dispatch.mjs\",\n    \"src/backends/wit/application-member-runtime.h\",\n    \"src/backends/wit/application-member-types.h\",\n    \"src/backends/wit/application-object-store.h\",\n    \"src/backends/wit/application-operation-facade.mjs\",\n    \"src/backends/wit/application-operation-files.mjs\",\n    \"src/backends/wit/application-operation-host.mjs\",\n    \"src/backends/wit/application-operation-scratch.wat\",\n    \"src/backends/wit/application-operations.mjs\",\n    \"src/backends/wit/application-peer-bytes.h\",\n    \"src/backends/wit/application-peer-command.c\",\n    \"src/backends/wit/application-peer-graph.h\",\n    \"src/backends/wit/application-peer-io.h\",\n    \"src/backends/wit/application-peer-plugin.c\",\n    \"src/backends/wit/application-peer.h\",\n    \"src/backends/wit/application-record-table.h\",\n    \"src/backends/wit/application-records.mjs\",\n    \"src/backends/wit/application-relay.mjs\",\n    \"src/backends/wit/application-stream-host.mjs\",\n    \"src/backends/wit/application-turn-callback.mjs\",\n    \"src/backends/wit/application-turn-channels.h\",\n    \"src/backends/wit/application-turn-copied-host.mjs\",\n    \"src/backends/wit/application-turn-copied-link.h\",\n    \"src/backends/wit/application-turn-copied.mjs\",\n    \"src/backends/wit/application-turn-cursor-link.h\",\n    \"src/backends/wit/application-turn-cursor.h\",\n    \"src/backends/wit/application-turn-cursor.mjs\",\n    \"src/backends/wit/application-turn-future-link.h\",\n    \"src/backends/wit/application-turn-future.mjs\",\n    \"src/backends/wit/application-turn-members.mjs\",\n    \"src/backends/wit/application-turn-owners.mjs\",\n    \"src/backends/wit/application-turn-package.h\",\n    \"src/backends/wit/application-turn-plain.mjs\",\n    \"src/backends/wit/application-turn-sync-graph.mjs\",\n    \"src/backends/wit/application-turn-sync-host.mjs\",\n    \"src/backends/wit/application-turn-sync-link.h\",\n    \"src/backends/wit/application-turn-sync.h\",\n    \"src/backends/wit/application-turn-task-graph.mjs\",\n    \"src/backends/wit/application-turn-task-host.mjs\",\n    \"src/backends/wit/application-turn-wait.h\",\n    \"src/backends/wit/application-turn.h\",\n",
+        "previous": ""
+      },
+      {
+        "start": 38126,
+        "current": "    \"src/backends/wit/callback-readiness.h\",\n    \"src/backends/wit/canonical-app.mjs\",\n    \"src/backends/wit/canonical-arena.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 38308,
+        "current": "    \"src/backends/wit/canonical-callback-command.c\",\n    \"src/backends/wit/canonical-callback-task.mjs\",\n    \"src/backends/wit/canonical-callback.mjs\",\n    \"src/backends/wit/canonical-command.c\",\n    \"src/backends/wit/canonical-future-reactor.h\",\n    \"src/backends/wit/canonical-future.mjs\",\n    \"src/backends/wit/canonical-stream.mjs\",\n    \"src/backends/wit/canonical-supervisor.mjs\",\n    \"src/backends/wit/canonical-values.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 39243,
+        "current": "    \"src/backends/wit/cursor-brands.c\",\n",
+        "previous": ""
+      },
+      {
+        "start": 39836,
+        "current": "    \"src/backends/wit/sync-cursor-host.mjs\",\n    \"src/backends/wit/sync-cursor-imports.h\",\n    \"src/backends/wit/sync-cursor-session.h\",\n    \"src/backends/wit/sync-io-host.mjs\",\n    \"src/backends/wit/sync-io-model.mjs\",\n    \"src/backends/wit/sync-io-values.h\",\n    \"src/backends/wit/task-byte-session.h\",\n    \"src/backends/wit/task-callback-bindings.mjs\",\n    \"src/backends/wit/task-callback-imports.h\",\n    \"src/backends/wit/task-callback-model.mjs\",\n    \"src/backends/wit/task-callback-session.h\",\n    \"src/backends/wit/task-callback-table.mjs\",\n    \"src/backends/wit/task-heap-imports.h\",\n    \"src/backends/wit/task-host.mjs\",\n    \"src/backends/wit/task-imports.h\",\n    \"src/backends/wit/task-lease-session.h\",\n    \"src/backends/wit/task-model.mjs\",\n    \"src/backends/wit/task-session.h\",\n    \"src/backends/wit/task-session.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 40889,
+        "current": "    \"src/build/c-host-component.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 42083,
+        "current": "    \"src/build/dotnet-host-domain.mjs\",\n    \"src/build/dotnet-host-task-kernel.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 42256,
+        "current": "    \"src/build/host-elaboration.mjs\",\n    \"src/build/host-project-source.mjs\",\n    \"src/build/host-project.mjs\",\n    \"src/build/javascript-wasm-host-component.mjs\",\n    \"src/build/javascript-wasm-io-component.mjs\",\n    \"src/build/javascript-wasm-io-project.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 42928,
+        "current": "    \"src/build/javascript-wasm-task-component.mjs\",\n    \"src/build/javascript-wasm-task-ledger.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 43076,
+        "current": "    \"src/build/jvm-host-task-kernel.mjs\",\n    \"src/build/jvm-io-owner.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 45508,
+        "current": "    \"src/build/perl-host-component.mjs\",\n    \"src/build/perl-host-task-kernel.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 45621,
+        "current": "    \"src/build/php-host-component.mjs\",\n    \"src/build/php-host-task-kernel.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 45885,
+        "current": "    \"src/build/php-wasm-io-core.mjs\",\n    \"src/build/php-wasm-io-extension.mjs\",\n    \"src/build/php-wasm-io-project.mjs\",\n    \"src/build/php-wasm-io-replay.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 46249,
+        "current": "    \"src/build/ruby-host-task-kernel.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 46331,
+        "current": "    \"src/build/task-gmp.mjs\",\n    \"src/build/task-resource-ledger.mjs\",\n    \"src/build/wit-application-template.mjs\",\n    \"src/build/wit-async-peer-package.mjs\",\n    \"src/build/wit-peer-package.mjs\",\n    \"src/build/wit-sync-io-host.mjs\",\n    \"src/build/word-host-task-kernel.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 46895,
+        "current": "    \"src/release/c-host-package.mjs\",\n    \"src/release/c-task-package.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 47248,
+        "current": "    \"src/release/component-immediate-cursors.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 47836,
+        "current": "    \"src/release/component-sync-io-runtime.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 48120,
+        "current": "    \"src/release/dotnet-host-package.mjs\",\n    \"src/release/dotnet-io-package.mjs\",\n    \"src/release/host-pypi.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 48292,
+        "current": "    \"src/release/javascript-wasm-io-package.mjs\",\n    \"src/release/javascript-wasm-task-inputs.mjs\",\n    \"src/release/javascript-wasm-task-packages.mjs\",\n    \"src/release/jvm-host-package.mjs\",\n    \"src/release/jvm-io-package.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 49954,
+        "current": "    \"src/release/perl-host-payload.mjs\",\n    \"src/release/perl-io-package.mjs\",\n    \"src/release/php-host-package.mjs\",\n    \"src/release/php-io-package.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 50207,
+        "current": "    \"src/release/php-wasm-task-packages.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 50769,
+        "current": "    \"src/release/ruby-host-package.mjs\",\n    \"src/release/ruby-sync-package.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 50891,
+        "current": "    \"src/release/rust-host-package.mjs\",\n    \"src/release/rust-task-package.mjs\",\n",
+        "previous": ""
+      },
+      {
+        "start": 51050,
+        "current": "    \"src/release/wasi-package.mjs\",\n    \"src/release/wasm-word-codecs.mjs\",\n    \"src/release/wheel-record.mjs\",\n    \"src/release/wit-application-package.mjs\",\n    \"src/release/wit-canonical-callback-package.mjs\",\n    \"src/release/wit-canonical-package.mjs\",\n    \"src/release/wit-sync-io-package.mjs\",\n    \"src/runtime/pending-operations.mjs\",\n    \"src/runtime/wasm-host-domain.mjs\",\n    \"src/runtime/wasm-host-exports.mjs\",\n    \"src/runtime/wasm-host-functions.mjs\",\n    \"src/runtime/wasm-host-loader.mjs\",\n    \"src/runtime/wasm-host-members.mjs\",\n    \"src/runtime/wasm-host-records.mjs\",\n    \"src/runtime/wasm-host-wire.mjs\",\n    \"src/runtime/wasm-task-bindings.mjs\",\n    \"src/runtime/wasm-task-callbacks.mjs\",\n    \"src/runtime/wasm-task-frames.mjs\",\n    \"src/runtime/wasm-task-functions.mjs\",\n    \"src/runtime/wasm-task-host-members.mjs\",\n    \"src/runtime/wasm-task-leases.mjs\",\n    \"src/runtime/wasm-task-loader.mjs\",\n    \"src/runtime/wasm-task-notifications.mjs\"\n",
+        "previous": "    \"src/release/wasi-package.mjs\"\n"
+      }
+    ]
+  }
+}
