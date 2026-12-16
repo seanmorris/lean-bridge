@@ -39,7 +39,10 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 			const values=row.valueSuite===suite&&["collections","compounds"].includes(suite);
 			const site=row.siteSpec?.suite===suite&&typeof suite==="string";
 			const recursive=row.recursiveSdk===true&&suite==="recursive-native-sdk";
-			assert.ok(image&&(subtype||oracle||values||site||recursive));
+			const application=suite==="native-functions"&&row.functionSources&&units;
+			const fields=suite==="tariff-fields"&&row.tariffFields===true;
+			const ownership=["ownership","owned-wit"].includes(suite)&&["full","result-only"].includes(row.ownership);
+			assert.ok(image&&(subtype||oracle||values||site||recursive||application||fields||ownership));
 		}
 		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
 		if(units)

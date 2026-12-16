@@ -11,7 +11,8 @@ import {checkNativeFunctionInstalls} from "./lib/repaired-native-function-instal
 import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.mjs";
 import {tariffFieldPositions,tariffFieldSites,tariffPasses,tariffParent,tariffTrialInputs} from "./lib/successor-tariff-fields.mjs";
 import {exchangeBindingHash} from "./lib/candidate-exchange-placements.mjs";
-const [mode,file,out,zip,...extra]=process.argv.slice(2),repair=mode==="--repair";assert.ok((repair||mode==="--controls")&&out&&!extra.length);
+const args=process.argv.slice(2),fixed=args[0]==="--private-client-path";if(fixed)args.shift();
+const [mode,file,out,zip,...extra]=args,repair=mode==="--repair";assert.ok((repair||mode==="--controls")&&out&&!extra.length);
 const raw=await readFile(file),parent=JSON.parse(raw),parentDigest=sha256(raw);assert.equal(raw.toString(),canonicalJson(parent));
 if(repair)checkNativeFunctionInstalls(parent,parent.independent);else assert.equal(parentDigest,tariffParent);
 verifiedNativeFunctionPositions(parent,repair);
@@ -29,7 +30,7 @@ const trials=await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 		const model=JSON.parse(await readFile(join(dir,"author",r.route,"model.json")));
 		assert.deepEqual([sha256(canonicalJson(model)),exchangeBindingHash(model.bindingIr)],[r.model,r.binding]);
 		const sites=tariffFieldSites(model.bindingIr);row.tariffFields=true;
-		const trial=await replayNativeCallbackInstall("tariff-fields",row,join(root,"first/sets",r.route,r.archive.path),caller,selected);
+		const trial=await replayNativeCallbackInstall("tariff-fields",row,join(root,"first/sets",r.route,r.archive.path),caller,selected,null,undefined,fixed);
 		rows.push({pass,host: r.host,route: r.route,model: r.model,binding: r.binding,sites,trial});console.log(pass+"/"+r.route+"/"+r.host+": installed and relocated original Tariff field caller");
 	}
 	return rows;

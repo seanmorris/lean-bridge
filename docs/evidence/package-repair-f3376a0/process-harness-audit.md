@@ -764,6 +764,50 @@ node scripts/collect-stock-native-corpus-audit.mjs --sites "$scratch" "$scratch/
 cmp "$scratch/sites.json" docs/evidence/package-repair-f3376a0/native-sites-process-audit.json
 ```
 
+### Application callbacks, Tariff fields and ownership
+
+The [contract audit](native-contracts-process-audit.json) compares the original
+and repaired packages on C, C++ and WIT/WASI. The 30 application positions
+use the multi-file Ticket clients. Another 30 use separate callers for
+functions stored in Tariff fields. Both Tariff passes must reproduce the same
+downstream executables. Full and result-only ownership add 28 C/C++ and 24
+WIT/WASI positions. These are existing installed cases.
+
+The audit compares all eight reports against their own pinned originals,
+including the producer, caller, archive, loader, observed output and each
+relocation. The installer restores the original SDK bytes at the old prefix
+and checks that the moved program still uses the moved libraries. In the
+private build directory, both products must produce identical downstream
+binaries. All pkg-config hashes except those of C++ ownership clients must
+also match the original random-directory builds.
+
+The C++ ownership sanitizer compares the exercised run with a cold start.
+Both must report exactly the [known allocation trace](../../../scripts/lib/repaired-owner-installs.mjs)
+from GMP in `libleanshared.so`: 128 bytes in 12 allocations. This detects
+additional leaks; it does not show that the runtime starts without allocations
+reported by LeakSanitizer. Any other diagnostic fails, even if present in both
+runs. The sanitizer executable must stay unchanged through relocation and reoccupation.
+
+Use the native image above and a fresh directory. The Tariff verifier takes
+the original authenticated application receipt as its parent, not the new
+downstream build report.
+
+```sh
+node scripts/rehearse-native-function-installs.mjs --private-client-path "$scratch/control-functions.json"
+node scripts/check-successor-native-functions-upload.mjs --repair 49011708355 150752315640 \
+  --private-client-path "$scratch/repair-functions.json"
+node scripts/reinstall-native-tariff-fields.mjs --private-client-path --controls \
+  docs/evidence/successor-c601940/native-functions-hosted.json "$scratch/control-fields.json"
+node scripts/reinstall-native-tariff-fields.mjs --private-client-path --repair \
+  docs/evidence/package-repair-f3376a0/native-functions.json "$scratch/repair-fields.json"
+node scripts/check-successor-ownership-upload.mjs --controls --private-client-path "$scratch/control-owner.json"
+node scripts/check-successor-ownership-upload.mjs --repair --private-client-path "$scratch/repair-owner.json"
+node scripts/reinstall-owned-wit.mjs --private-client-path --controls "$scratch/control-wit.json"
+node scripts/reinstall-owned-wit.mjs --private-client-path --repair "$scratch/repair-wit.json"
+node scripts/collect-stock-native-corpus-audit.mjs --contracts "$scratch" "$scratch/contracts.json"
+cmp "$scratch/contracts.json" docs/evidence/package-repair-f3376a0/native-contracts-process-audit.json
+```
+
 ## Python worker clients
 
 Both the [earlier control](python-worker-install-control.json) and [repaired installs](python-workers.json) reproduced byte for byte with the guarded launcher. The public probe, ownership program and peer program ran before and after relocation on CPython 3.11.16 and 3.12.14, with both ordinary and reviewed packages. The 18 positions include callback errors, iterator cleanup and worker shutdown. The guard rejects diagnostics even when a program exits successfully after printing the expected output. Pip keeps its own installer diagnostics.

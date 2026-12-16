@@ -12,6 +12,10 @@ import {stockNativeCompilers} from "./stock-native-compiler.mjs";
 import {nativeSiteControl} from "./repaired-native-site-builds.mjs";
 import {installedNativeSiteInventory,repairedNativeSitePins} from "./repaired-native-site-inventory.mjs";
 import {recursiveSdkControl,repairedRecursiveInstalls} from "./repaired-recursive-sdk.mjs";
+import {repairedNativeFunctionPositions} from "./repaired-native-function-inventory.mjs";
+import {repairedTariffFieldPositions} from "./repaired-tariff-field-inventory.mjs";
+import {repairedOwnerPositions} from "./repaired-owner-inventory.mjs";
+import {repairedOwnedWitPositions} from "./repaired-owned-wit-installs.mjs";
 
 const earlier=name=>readFile(new URL("../../docs/evidence/successor-c601940/"+name+".json",import.meta.url));
 const current=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
@@ -204,6 +208,93 @@ export async function nativeSiteAudit(input)
 	assert.equal(Object.keys(binaries).length,44);
 	const record={
 		scope: "stock-native-sites-process-audit"
+		, image: nativeUnitImage,compilers: stockNativeCompilers
+		, reports,binaries,clientBuildDirectory,positions: digest(positions)
+	};
+	if(!collecting)assert.deepEqual(input,record);
+	return {record,positions};
+}
+
+const contractTrials=(suite,r)=>{
+	switch(suite)
+	{
+		case "functions": return r.independent??r.rows;
+		case "fields": return r.data.trials;
+		case "owner": return r.independent;
+		case "wit": return r.installs;
+		default: throw new Error("Unknown native contract "+suite);
+	}
+};
+
+// Derive only the path-sensitive downstream hashes from the new historical
+// run. Require the same bytes in both products and both Tariff field passes.
+const bindContractClients=(suite,expected,fresh,binaries,retained)=>{
+	for(const [i,{route,host,trial}] of contractTrials(suite,expected).entries())
+	{
+		const key=[suite,route,host??"wit-wasi"].join("/");
+		if(!Object.hasOwn(binaries,key))
+		{
+			const source=fresh&&contractTrials(suite,fresh)[i].trial;
+			binaries[key]=fresh?{
+				...source.binaries
+				, ...trial.sanitized?{sanitizer: source.sanitized.installed.binary}:{}
+			}:retained[key];
+		}
+		const {sanitizer,...hashes}=binaries[key];
+		// Only the C++ ownership clients also embed the source path in pkg-config builds.
+		if(!(suite==="owner"&&host==="cpp"))assert.equal(hashes.pkg,trial.binaries.pkg,key);
+		bindClient(trial,hashes,host,key);
+		if(trial.sanitized)
+		{
+			assert.match(sanitizer,/^[a-f0-9]{64}$/u);
+			for(const stage of Object.values(trial.sanitized))stage.binary=sanitizer;
+		}
+		else assert.equal(sanitizer,undefined);
+	}
+};
+
+/**
+ * Verify both products against the full application, Tariff and ownership
+ * controls. Keep parent upload digests and sanitizer observations unchanged.
+ *
+ * @param input - Fresh report reader or a retained native contract audit.
+ */
+export async function nativeContractAudit(input)
+{
+	const collecting=typeof input==="function",binaries={},reports={},seen=new Set();
+	const check=async(suite,control,repair,ids)=>{
+		for(const id of ids)
+		{
+			assert.ok(!seen.has(id),id);
+			seen.add(id);
+		}
+		for(const [mode,original] of [["control",control],["repair",repair]])
+		{
+			const name=mode+"-"+suite,expected=JSON.parse(original);
+			const bytes=collecting?await input(name):null;
+			const fresh=collecting&&mode==="control"?JSON.parse(bytes):null;
+			bindContractClients(suite,expected,fresh,binaries,collecting?null:input.binaries);
+			reports[name]=digest(expected);
+			if(collecting)assert.equal(sha256(bytes),reports[name],name+" guarded applications changed");
+		}
+	};
+	const app=await current("native-functions"),appControl=await current("native-functions-install-controls");
+	assert.equal(sha256(app),"1c89b52026a78db978f81afa1fcb71d65d51863ecd0d2bbf62cf3e904e3d93f4");
+	await check("functions",appControl,app,repairedNativeFunctionPositions(await earlier("native-functions-hosted"),appControl,JSON.parse(app),seen));
+	const fields=await current("native-tariff-fields"),fieldControl=await current("native-tariff-field-controls");
+	assert.equal(sha256(fields),"948a643af546eda11f25088147cbef7498798e232aba6bafe0a5497dfacf3e4e");
+	await check("fields",fieldControl,fields,await repairedTariffFieldPositions(await earlier("native-tariff-fields-hosted"),fieldControl,app,JSON.parse(fields),seen));
+	const owner=await current("native-ownership"),ownerControl=await current("native-ownership-install-controls");
+	assert.equal(sha256(owner),"0b0f904d90b27b5ca072dac084ecb312988d92825b4c80bd516693a17d777502");
+	await check("owner",ownerControl,owner,repairedOwnerPositions(await earlier("native-ownership-hosted"),ownerControl,JSON.parse(owner),seen).positions);
+	const wit=await current("owned-wit"),witControl=await current("owned-wit-install-controls");
+	assert.equal(sha256(wit),"9c2446091d0e8713df4b797e2407a492a36756a223140823bb5d0e31a93509da");
+	await check("wit",witControl,wit,await repairedOwnedWitPositions(witControl,wit,seen));
+	const positions=[...seen].sort();
+	assert.equal(positions.length,112);
+	assert.equal(Object.keys(binaries).length,24);
+	const record={
+		scope: "stock-native-contracts-process-audit"
 		, image: nativeUnitImage,compilers: stockNativeCompilers
 		, reports,binaries,clientBuildDirectory,positions: digest(positions)
 	};

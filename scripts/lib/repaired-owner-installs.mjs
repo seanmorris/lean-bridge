@@ -8,6 +8,15 @@ import {checkValueTrial} from "./successor-native-values.mjs";
 import {replayNativeCallbackInstall} from "./repaired-callback-sdk-install.mjs";
 
 const hash=v=>sha256(canonicalJson(v));
+// A shared warning in the cold and exercised clients is not sufficient evidence.
+// Pin the complete normalized runtime-only allocation report for these SDKs.
+const coldBaseline=phase=>[
+	"","=".repeat(65),"==PID==ERROR: LeakSanitizer: detected memory leaks",""
+	, "Direct leak of 128 byte(s) in 12 object(s) allocated from:"
+	, "    #0 ADDRESS in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69"
+	, "    #1 ADDRESS in __gmp_default_allocate (<consumer>/"+(phase==="installed"?"installed":"moved")+" sdk/bin/../lib/libleanshared.so+ADDRESS)"
+	, "","SUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).",""
+].join("\n");
 const inputs=(r,i,e)=>{
 	const first=r.results.first,move=first.moves[i],s=first.sites[Math.floor(i/2)],host=i%2?"cpp":"c",{route,tree,binding,runtime}=s,full=route.endsWith("-full");
 	const c=s.clients[host],set=first.sets[route],archive=set.archives[host],ownership=full?"full":"result-only",count=host==="c"?(full?928:14):(full?197:3);
@@ -39,7 +48,7 @@ export function checkOwnerInstalls(r,entries)
 			for(const phase of ["installed","relocated","reoccupied"])
 			{
 				const s=t.sanitized[phase];assert.match(s.binary,/^[0-9a-f]{64}$/u);assert.equal(s.binary,t.sanitized.installed.binary);
-				assert.equal(s.cold,"cold\n");assert.equal(typeof s.baseline,"string");assert.doesNotMatch(s.baseline,/ERROR: AddressSanitizer|runtime error:|LeakSanitizer has encountered a fatal error/u);
+				assert.equal(s.cold,"cold\n");assert.equal(s.baseline,coldBaseline(phase),"Unexpected ownership sanitizer baseline: "+phase);
 				assert.deepEqual(s.call,t[phase].pkg);
 			}
 		}
@@ -51,8 +60,9 @@ export function checkOwnerInstalls(r,entries)
  * @param r - Authenticated original hosted receipt, not a reconstructed package.
  * @param root - Bounded extracted upload.
  * @param read - Reader for the original caller at the product revision.
+ * @param [fixed] - Reproduce the build path inside each private consumer.
  */
-export async function reinstallOwnerClients(r,root,read)
+export async function reinstallOwnerClients(r,root,read,fixed=false)
 {
 	const buf=await readFile(join(root,"first/report.json"));assert.equal(sha256(buf),r.results.first.report);
 	const {reports}=JSON.parse(buf),entries=[];
@@ -63,7 +73,7 @@ export async function reinstallOwnerClients(r,root,read)
 		const {row,selected}=inputs(r,i,e),file="owned-checked-record-"+(row.ownership==="full"?"installed":"result-only")+"."+host;
 		const caller=read("tests/fixtures/structured-types/"+file);assert.equal(sha256(caller),row.caller);
 		const archive=join(root,"first/evidence",route,"handoff",row.archive.path);
-		e.trial=await replayNativeCallbackInstall("ownership",row,archive,caller,selected);entries.push(e);
+		e.trial=await replayNativeCallbackInstall("ownership",row,archive,caller,selected,null,undefined,fixed);entries.push(e);
 		console.log(route+"/"+host+": independently ran "+row.checks+" public assertions through both linkers and after relocation");
 	}
 	checkOwnerInstalls(r,entries);return entries;

@@ -25,6 +25,9 @@ test("original ownership clients require all eight SDKs, both linkers, unchanged
 		, v=>{v[0].trial.caller=v[1].trial.caller;}
 		, v=>{v[0].trial.reoccupied.pkg.providers["libleanshared.so"]="installed sdk/lib/libleanshared.so";}
 		, v=>{delete v[1].trial.sanitized;}
+		, v=>{v[1].trial.sanitized.installed.baseline+="late warning\n";}
+		, v=>{v[1].trial.sanitized.relocated.baseline=v[1].trial.sanitized.installed.baseline;}
+		, v=>{v[5].trial.sanitized.reoccupied.baseline=v[5].trial.sanitized.reoccupied.baseline.replace("128 byte","256 byte");}
 		, v=>{v[1].trial.sanitized.relocated.binary=v[1].trial.binaries.pkg;}
 		, v=>{v[1].trial.sanitized.reoccupied.call.stdout=v[3].trial.installed.pkg.stdout;}
 		, v=>{v[0].deployment=v[2].deployment;}

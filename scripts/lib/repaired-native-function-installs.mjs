@@ -48,8 +48,9 @@ export function checkNativeFunctionInstalls(result,independent)
  * @param result - Authenticated six SDKs and the hosted output from the stock clients.
  * @param root - Original bounded upload directory.
  * @param read - Public caller source at the exact product revision.
+ * @param [fixed] - Reproduce the build path inside each private consumer.
  */
-export async function reinstallNativeFunctionClients(result,root,read)
+export async function reinstallNativeFunctionClients(result,root,read,fixed=false)
 {
 	const out=[];
 	for(const [i,r] of result.rows.entries())
@@ -60,7 +61,7 @@ export async function reinstallNativeFunctionClients(result,root,read)
 			const b=read("tests/fixtures/structured-types/"+name);assert.equal(sha256(b),hash);
 			if(name===primary)caller=b;else units[name]=b;
 		}
-		const archive=join(root,"first/sets",r.route,r.archive.path),trial=await replayNativeCallbackInstall("native-functions",row,archive,caller,selected,null,units);
+		const archive=join(root,"first/sets",r.route,r.archive.path),trial=await replayNativeCallbackInstall("native-functions",row,archive,caller,selected,null,units,fixed);
 		out.push({route: r.route,host: r.host,sources: row.functionSources,trial});
 		console.log(r.route+"/"+r.host+": independent CMake and pkg-config applications passed before and after relocation");
 	}

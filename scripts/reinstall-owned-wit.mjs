@@ -11,7 +11,8 @@ import {singleSuccessorUpload} from "./lib/successor-one-upload.mjs";
 import {checkValueTrial} from "./lib/successor-native-values.mjs";
 import {inspectOwnedWit,witOwnedReference} from "./lib/successor-wit-owned.mjs";
 import {ownedWitLane,ownedWitOrigin,repairedOwnedWitOrigin,replayOwnedWitUpload,verifiedOwnedWitPositions} from "./lib/successor-owned-wit-upload.mjs";
-const [mode,out,saved,...extra]=process.argv.slice(2),repair=mode==="--repair";
+const args=process.argv.slice(2),fixed=args[0]==="--private-client-path";if(fixed)args.shift();
+const [mode,out,saved,...extra]=args,repair=mode==="--repair";
 assert.ok((repair||mode==="--controls")&&out&&!extra.length);
 const lane={...ownedWitLane,...repair?repairedOwnedWitOrigin:ownedWitOrigin};
 const {a,events,log}=singleSuccessorUpload(lane),image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;
@@ -33,7 +34,7 @@ const data=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=>{
 		const folder=join(root,"first",ref.route),{row,caller,providers}=await inspectOwnedWit(folder,ref,read);
 		assert.deepEqual(row,build.rows[i]);assert.deepEqual(providers,build.libraries[ref.route]);
 		console.log("Stock Wasmtime install: "+ref.route);
-		const trial=await replayNativeCallbackInstall("owned-wit",{...row,ownership: ref.route.endsWith("-full")?"full":"result-only"},join(folder,"handoff",row.archive.path),caller,providers);
+		const trial=await replayNativeCallbackInstall("owned-wit",{...row,ownership: ref.route.endsWith("-full")?"full":"result-only"},join(folder,"handoff",row.archive.path),caller,providers,null,undefined,fixed);
 		checkValueTrial(trial,row,"owned-wit",providers);
 		installs.push({route: ref.route,receipt: row.receipt,archive: row.archive.sha256,trial});
 }

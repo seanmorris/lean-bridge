@@ -15,6 +15,7 @@ import {repairedOwnerInputs,checkOwnerBuildRoots} from "./lib/repaired-owner-bui
 import {reinstallOwnerClients} from "./lib/repaired-owner-installs.mjs";
 
 const args=process.argv.slice(2),repair=args[0]==="--repair",controls=args[0]==="--controls";if(repair||controls)args.shift();
+const fixed=(repair||controls)&&args[0]==="--private-client-path";if(fixed)args.shift();
 const [output,saved,...extra]=args;assert.ok(output&&!extra.length);
 const origin=repair?repairedOwnerOrigin:ownerOrigin,{verifier}=origin,selection="native-ownership",tag=repair?"repaired-owned-native":"unified-owned-native",product=repair?workshopPackageProduct:ownerProduct,harness=repair?product:ownerHarness;
 const lane={
@@ -59,7 +60,7 @@ const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=
 	if(controls)assert.equal(hash(receipt),"ff37a49a1109d481aee6ad0942801b38d26913a025aebcf0f4b921343270bff7");
 	if(repair||controls)
 	{
-		const independent=await reinstallOwnerClients(receipt,root,read);
+		const independent=await reinstallOwnerClients(receipt,root,read,fixed);
 		return controls?{scope: "historical-stock-native-ownership-installs",parent: hash(receipt),independent}:{...receipt,independent};
 	}
 	return receipt;

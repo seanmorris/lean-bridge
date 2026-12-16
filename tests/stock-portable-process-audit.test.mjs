@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
-import {nativeCorpusAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {nativeContractAudit,nativeCorpusAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
 import {nativeSiteControl} from "../scripts/lib/repaired-native-site-builds.mjs";
 import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
 import {replayRubyInstall} from "../scripts/lib/repaired-ruby-corpus.mjs";
@@ -72,6 +72,49 @@ test("native value process checks bind both releases without double-counting cal
 				mutate(changed.suites.compounds.fresh[2].trial);
 				return canonicalJson(changed);
 			}),assert.AssertionError);
+	}
+});
+
+test("paired application and ownership replays bind 112 distinct positions to eight installation reports",async()=>{
+	const raw=await read("native-contracts-process-audit"),audit=JSON.parse(raw);
+	assert.equal(sha256(raw),"8cb8411d1af9aaa2be35bda94b9f66cd1678d713f4bbd4e4ae88035170e404f9");
+	const {positions}=await nativeContractAudit(audit);
+	assert.equal(positions.length,112);
+	assert.equal(new Set(positions).size,112);
+	assert.equal(Object.keys(audit.reports).length,8);
+	assert.equal(Object.keys(audit.binaries).length,24);
+	for(const change of [
+		r=>{r.reports["control-functions"]=r.reports["repair-functions"];}
+		, r=>{r.binaries["owner/ordinary-full/cpp"].sanitizer="0".repeat(64);}
+		, r=>{r.binaries["wit/reviewed-result-only/wit-wasi"].config="f".repeat(64);}
+		, r=>{delete r.reports["repair-fields"];}
+		, r=>{r.binaries.extra=r.binaries["functions/ordinary/c"];}
+	]) {
+		const bad=structuredClone(audit);change(bad);
+		await assert.rejects(nativeContractAudit(bad),assert.AssertionError);
+	}
+});
+
+test("the collector cannot accept a changed application after the old SDK prefix is reoccupied",async()=>{
+	const audit=JSON.parse(await read("native-contracts-process-audit"));
+	const control=JSON.parse(await read("native-functions-install-controls"));
+	const repair=JSON.parse(await read("native-functions"));
+	for(const {route,host,trial} of [...control.rows,...repair.independent])
+	{
+		trial.clientBuildDirectory=audit.clientBuildDirectory;
+		trial.binaries=structuredClone(audit.binaries["functions/"+route+"/"+host]);
+	}
+	for(const edit of [
+		t=>{t.reoccupied.pkg.stdout="f".repeat(64);}
+		, t=>{t.binaries.config="0".repeat(64);}
+		, t=>{delete t.relocated;}
+	]) {
+		const bad=structuredClone(repair);edit(bad.independent[2].trial);
+		const calls=[];
+		await assert.rejects(nativeContractAudit(name=>{
+			calls.push(name);return canonicalJson(name==="control-functions"?control:bad);
+		}),/repair-functions guarded applications changed/u);
+		assert.deepEqual(calls,["control-functions","repair-functions"]);
 	}
 });
 
