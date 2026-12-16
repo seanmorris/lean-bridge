@@ -320,6 +320,7 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 for(const [suite,pin,count,total] of [
 	["owner-fields","8e1853f63825924319fcd1a8feba8695ac4398c9a52523d7b1f6cd7c4f3dfa80",6,24]
 	, ["bounded-callbacks","522f2efec4352cf070f013c8776454e7d2029b5c99724cb77be07d8422e99454",12,8]
+	, ["signatures","7893cdb1768058698e1dc21e65d85cd9fcf2156891e47a08755a867d76886a93",12,24]
 ])
 	test(suite+" binds every original and repaired host report",async()=>{
 		const raw=await read("portable-"+suite+"-process-audit");
@@ -340,6 +341,37 @@ for(const [suite,pin,count,total] of [
 			await assert.rejects(portableProcessAudit(suite,bad));
 		}
 	});
+
+test("portable signature and packet clients reject a missing relocated call on the second interpreter",async()=>{
+	for(const [suite,file] of [
+		["signatures","portable-defaults-install-control"]
+		, ["packet-fields","packet-aliases-control"]
+	]) {
+		const record=JSON.parse(await read(file));
+		const [row]=record.rows??record.routes;
+		const app=row.applications.find(a=>a.profile==="python");
+		app.trials[1].observations.pop();
+		const name=["control",record.suite,row.route,app.profile].join("-");
+		await assert.rejects(portableProcessAudit(suite,async()=>app),error=>error.message.includes(name));
+	}
+});
+
+test("Perl installer metadata cannot mask a changed payload, provider, byte count or XS mode",async()=>{
+	const {stock}=JSON.parse(await read("perl-checked-control")).records["fin-ordinary"];
+	for(const change of [
+		(files,row)=>{row.mode="unknown";}
+		, (files,row)=>{row.providers="1".repeat(64);}
+		, files=>{files[Object.keys(files).find(p=>p.endsWith(".so"))].sha256="2".repeat(64);}
+		, files=>{files[Object.keys(files).find(p=>p.endsWith("/perllocal.pod"))].bytes++;}
+	]) {
+		const fresh=structuredClone(stock),execution=fresh.executions[0];
+		const files=execution.traces[0]["installed-files"],row=execution.client.installs[0];
+		files[Object.keys(files).find(p=>p.endsWith("/.packlist"))].sha256="3".repeat(64);
+		change(files,row);
+		row.files=sha256(canonicalJson(files));
+		await assert.rejects(portableProcessAudit("perl-checked",async()=>fresh),/fin-ordinary-control-stock/u);
+	}
+});
 
 test("a Rust rebuild cannot mask a different Claim or bounded callback observation",async()=>{
 	const owner=JSON.parse(await read("portable-owner-controls")).routes["ordinary-full"].hosts.python;

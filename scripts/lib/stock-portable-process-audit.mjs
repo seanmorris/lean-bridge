@@ -16,10 +16,41 @@ import {repairedCpanInventory} from "./repaired-cpan-inventory.mjs";
 import {repairedTariffPositions} from "./repaired-perl-tariff.mjs";
 import {installedStockPortableFinPositions} from "./stock-portable-fin-install-index.mjs";
 import {installedPortableOwnerFields} from "./portable-owner-installs.mjs";
+import {installedPortableSignatures} from "./repaired-portable-signature-installs.mjs";
+import {installedPacketPositions} from "./repaired-packet-installs.mjs";
+import {perlCheckedProcessAudit} from "./stock-perl-process-audit.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
 const hash=value=>sha256(canonicalJson(value));
 const rust=run=>run.rust[0].executables;
+const localBinaries=app=>app.profile==="rust"?app.trials.map(t=>t.executables):[];
+
+/**
+ * Bind each source-free caller to its authenticated application, preserving
+ * both Python interpreter reports and the local Rust binary identities.
+ *
+ * @param check - Compare all host-specific report fields against the release.
+ * @param family - Signature or record-field installers use the same clients.
+ */
+async function portableApplications(check,family)
+{
+	const fields=family==="packet-fields",inputs=new Map();
+	const validate=fields?installedPacketPositions:installedPortableSignatures;
+	const positions=await validate(async file=>{
+		const raw=await read(file.slice(0,-5));
+		if(file.endsWith("-control.json")||file.endsWith("-installs.json"))inputs.set(file,JSON.parse(raw));
+		return raw;
+	},new Set());
+	assert.equal(inputs.size,fields?6:4);
+	for(const [file,record] of inputs)
+	{
+		const stage=file.endsWith("-control.json")?"control":"repaired";
+		for(const {route,applications} of fields?record.routes:record.rows)
+			for(const app of applications)
+				await check([stage,record.suite,route,app.profile].join("-"),app,localBinaries);
+	}
+	return positions;
+}
 
 /**
  * Compare both releases of each bounded argument and optional reply client.
@@ -291,9 +322,11 @@ export async function portableProcessAudit(suite,source)
 	if(suite==="scripting-null")return scriptingNullProcessAudit(source);
 	if(suite==="language-proof")return proofWorkers(source);
 	if(suite==="rust-workers")return rustWorkerAudit(source);
+	if(suite==="perl-checked")return perlCheckedProcessAudit(source);
 	if(["cpan-corpus","perl-tariff"].includes(suite))return cpanAudit(suite,source);
 	const handlers={
 		nested,"direct-fin": directFin,ticket,specializations
+		, signatures: portableApplications,"packet-fields": portableApplications
 		, recursive: callback,"alias-callbacks": callback
 		, "bounded-callbacks": boundedCallbacks,"owner-fields": ownerFields
 	};

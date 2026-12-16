@@ -1,0 +1,179 @@
+{
+  "positions": [
+    "python/optional-parameter/ordinary-source/signature",
+    "ruby/optional-parameter/ordinary-source/signature",
+    "rust/optional-parameter/ordinary-source/signature",
+    "python/optional-parameter/reviewed-ir/signature",
+    "ruby/optional-parameter/reviewed-ir/signature",
+    "rust/optional-parameter/reviewed-ir/signature",
+    "python/dependent/ordinary-source/signature",
+    "ruby/dependent/ordinary-source/signature",
+    "rust/dependent/ordinary-source/signature",
+    "python/dependent/reviewed-ir/signature",
+    "ruby/dependent/reviewed-ir/signature",
+    "rust/dependent/reviewed-ir/signature"
+  ],
+  "reports": {
+    "control-defaults-ordinary-source-python": {
+      "baseline": "aef43082c145b06cefac17faa3bebe2a9231e752a5639b8649ee36df0522c964",
+      "executables": [],
+      "observed": "aef43082c145b06cefac17faa3bebe2a9231e752a5639b8649ee36df0522c964"
+    },
+    "control-defaults-ordinary-source-ruby": {
+      "baseline": "3a1abc8c9f105b26cff1595b4cae5538910ef3b7b3f563364caf00d0458b2ff8",
+      "executables": [],
+      "observed": "3a1abc8c9f105b26cff1595b4cae5538910ef3b7b3f563364caf00d0458b2ff8"
+    },
+    "control-defaults-ordinary-source-rust": {
+      "baseline": "428f2e30176eda212a3f1685ff6f3c70ac8b10fa28ee736017b8b355713f249d",
+      "executables": [
+        {
+          "bounds": "ee1c632764f5e076263b860b5ef98e9c641f4195687ec565345e3db51cb1a45a",
+          "consumer": "61e5eed578fbc45e600942d8b31c5e4170ec95e40a7e03c050edeb07785b49d3"
+        }
+      ],
+      "observed": "d05b87e98136834d20aa73b0f140ac7cdcfce4cab8d8719a519ddf261f7da9db"
+    },
+    "control-defaults-reviewed-ir-python": {
+      "baseline": "234af509090d28672a536a76f60e7b32db8d07e75c07b41f16d7e6d8443eb4a5",
+      "executables": [],
+      "observed": "234af509090d28672a536a76f60e7b32db8d07e75c07b41f16d7e6d8443eb4a5"
+    },
+    "control-defaults-reviewed-ir-ruby": {
+      "baseline": "3cf72ddf1e182abe9f68b0bdcfa313fd51ec7c4572eec0c885556c997f5618c2",
+      "executables": [],
+      "observed": "3cf72ddf1e182abe9f68b0bdcfa313fd51ec7c4572eec0c885556c997f5618c2"
+    },
+    "control-defaults-reviewed-ir-rust": {
+      "baseline": "25444fbd4ef181c6e8d862ad58a7569befafa431d04d69a1dc904f6216763554",
+      "executables": [
+        {
+          "bounds": "bd46e7d948b153acc1eabb822b185e1a2af632c175d797dffe1cb930f0326903",
+          "consumer": "07e229aa2fa163e4e25b669f5c9d9de81e364056d5ce9ac44949ed1278bf54a3"
+        }
+      ],
+      "observed": "999616e0111e114db6a39472d62f8581acd9bcc51b4d929755612b011bc90cb2"
+    },
+    "control-dependent-ordinary-source-python": {
+      "baseline": "b6e2502e973129b6836355fb2e4f0ed235261203a52faa4d90e56411c6b35a73",
+      "executables": [],
+      "observed": "b6e2502e973129b6836355fb2e4f0ed235261203a52faa4d90e56411c6b35a73"
+    },
+    "control-dependent-ordinary-source-ruby": {
+      "baseline": "04ce60d58010247f37446e631c7cd02bd0e7a423225d6d0e718a52603ae31b4f",
+      "executables": [],
+      "observed": "04ce60d58010247f37446e631c7cd02bd0e7a423225d6d0e718a52603ae31b4f"
+    },
+    "control-dependent-ordinary-source-rust": {
+      "baseline": "cbeeae87c4e057b09ae47a3e6c310765abb843b5b696d3246686c5340286a827",
+      "executables": [
+        {
+          "bounds": "7ef233d2774063899286ffb6ebb86a996ad4edc368ad93924b08a700b7d1cc39",
+          "consumer": "942e7b17f3f360b50833ed5c5beb75b9dfd1b43690b1977669a30dc28bf8802e"
+        }
+      ],
+      "observed": "a219596e6aa9a89a2ff1f56846147f620d272e916568ad161ca5422f95806fc3"
+    },
+    "control-dependent-reviewed-ir-python": {
+      "baseline": "2ba49aea3f3305df68c593828d79a1110dfb3c6f7e60b83ad7fcaae01827f9ce",
+      "executables": [],
+      "observed": "2ba49aea3f3305df68c593828d79a1110dfb3c6f7e60b83ad7fcaae01827f9ce"
+    },
+    "control-dependent-reviewed-ir-ruby": {
+      "baseline": "b9ac0d4ea005b0807b78f01c595240b953465f12fa50040faaac3b1cc6eca19f",
+      "executables": [],
+      "observed": "b9ac0d4ea005b0807b78f01c595240b953465f12fa50040faaac3b1cc6eca19f"
+    },
+    "control-dependent-reviewed-ir-rust": {
+      "baseline": "b04b58f4eaa17dc21754f680bbd362da6fe72fc60cf194d6dc5a1b43fe77830a",
+      "executables": [
+        {
+          "bounds": "0a5a497590a691c76c6fd5ef412b96900297c5ab0c5b5e1b8eb25afe541c3aa0",
+          "consumer": "103e265c9fa105460abf2cbd0e3d715cfa9139f6d5ed20e06cc7dabd5656bd90"
+        }
+      ],
+      "observed": "3a61ceaf9d674cee732404825bf4e6c92237cab6f8b441ae12eb14017f7fba38"
+    },
+    "repaired-defaults-ordinary-source-python": {
+      "baseline": "ba90255685263d05f2e0bff4f9de45756d37181a1979f2efcbf91ec1da1b9e95",
+      "executables": [],
+      "observed": "ba90255685263d05f2e0bff4f9de45756d37181a1979f2efcbf91ec1da1b9e95"
+    },
+    "repaired-defaults-ordinary-source-ruby": {
+      "baseline": "77d9f4076df5c6fc92ff3cdc020803c57fdb2de8397b51e0a437e5e0063ab0fd",
+      "executables": [],
+      "observed": "77d9f4076df5c6fc92ff3cdc020803c57fdb2de8397b51e0a437e5e0063ab0fd"
+    },
+    "repaired-defaults-ordinary-source-rust": {
+      "baseline": "87f1ef000ac46ded7bbf77430f7546e7ee27c094dada3195010c9a3bc6d275a7",
+      "executables": [
+        {
+          "bounds": "8c758b9e98dcb2c98957b9d5cac31927ac14317c319a11bbb6bd976616975c77",
+          "consumer": "f4cb735d4baa22d72e87de959d3ebac76ecd1d0abd055927ba6f493c0f912da8"
+        }
+      ],
+      "observed": "b4837415066f4e236ef28365772996b77c09d212cc6e1e89a47bb7edb7ca2176"
+    },
+    "repaired-defaults-reviewed-ir-python": {
+      "baseline": "2ac47da945376a54a305925c7084129e6260c9579b960551be8d978d3f732353",
+      "executables": [],
+      "observed": "2ac47da945376a54a305925c7084129e6260c9579b960551be8d978d3f732353"
+    },
+    "repaired-defaults-reviewed-ir-ruby": {
+      "baseline": "6f5020ccbf0a44aae037343b7f1ac7c3845b846df95fc0f6a21cbeaa57f19117",
+      "executables": [],
+      "observed": "6f5020ccbf0a44aae037343b7f1ac7c3845b846df95fc0f6a21cbeaa57f19117"
+    },
+    "repaired-defaults-reviewed-ir-rust": {
+      "baseline": "91505f1f276137127ba34fb73fe4cc2a0b833aad6618a97759c2655d20503079",
+      "executables": [
+        {
+          "bounds": "f3596cc6a9a38ae25067d764cced35ae1f83959062b69eff55b6267ac7ab5a36",
+          "consumer": "dd15d73dc2119f7309370bd0b536445144b26d6788a8b73807811f301510573f"
+        }
+      ],
+      "observed": "e6f5ec9514bee913e13f3b83d15f24e92e98800cbf92c662613b768fa9778c86"
+    },
+    "repaired-dependent-ordinary-source-python": {
+      "baseline": "40610f8d8c7b08aa5e93d7bf241887fda2e03ae1e17019361f89cce8a59d2b9a",
+      "executables": [],
+      "observed": "40610f8d8c7b08aa5e93d7bf241887fda2e03ae1e17019361f89cce8a59d2b9a"
+    },
+    "repaired-dependent-ordinary-source-ruby": {
+      "baseline": "b2d463507c9116045e2b8234e3383ecabbff47b507f25538174b4c1afc1bbb99",
+      "executables": [],
+      "observed": "b2d463507c9116045e2b8234e3383ecabbff47b507f25538174b4c1afc1bbb99"
+    },
+    "repaired-dependent-ordinary-source-rust": {
+      "baseline": "ddeaf003c651f83bd63abbc2a15207910dc17fd1b8d7f32631914d9ba6292786",
+      "executables": [
+        {
+          "bounds": "8f3ed57da83ca656ebee0f5c1c32f3f6756730051b4ce7abfa3e15b01329a883",
+          "consumer": "f36c734060646c002b494afc9d837dfaee121a399a3cf8bb37bdf88c9d8c989c"
+        }
+      ],
+      "observed": "e48f18053d637d2956317677f2869a7f615db8e90278984870927e60a235a8e2"
+    },
+    "repaired-dependent-reviewed-ir-python": {
+      "baseline": "3dc56e17f12da7ec7c32473005a16f9cc5d9e99eadbfaa2201654c2c4a2efd80",
+      "executables": [],
+      "observed": "3dc56e17f12da7ec7c32473005a16f9cc5d9e99eadbfaa2201654c2c4a2efd80"
+    },
+    "repaired-dependent-reviewed-ir-ruby": {
+      "baseline": "6deac6683a350a0348a6bad9831eb9e88c0f563431bb10db3562648c9f7016b0",
+      "executables": [],
+      "observed": "6deac6683a350a0348a6bad9831eb9e88c0f563431bb10db3562648c9f7016b0"
+    },
+    "repaired-dependent-reviewed-ir-rust": {
+      "baseline": "a1b4ab6c0ce21d68829627caeaef08478cec23117c7ec2b635d614cf531ca6e7",
+      "executables": [
+        {
+          "bounds": "af2b5b8e1b3de3c182391ad9cc7ae7d5e8b3c1e29f429236cfd5bce0c20cd8b8",
+          "consumer": "518b5e47e3747f8d51322a8d5aa7406ee93b781bd15278d3e9d3519dd015d7ea"
+        }
+      ],
+      "observed": "7f302a32b86af59d45d4d7cdac246a47fb995b48db735a37e630162d9647b5d3"
+    }
+  },
+  "suite": "signatures"
+}

@@ -986,8 +986,20 @@ for `language-fin` and `option-fin` on each route. Save the reports as
 `$suite-$route-$stage.json`, for example `option-fin-reviewed-repair.json`.
 Pass `bounded-callbacks` to the collector.
 
-Use `control` for the original release and `repair` for the repaired one.
-Both audits compare every report with its own release, including both
+For these two audits use `control` for the original release and `repair`
+for the repaired one.
+
+The [signature audit](portable-signatures-process-audit.json) checks twelve
+positions for optional arguments and dependent bounds. Follow the
+[portable signature recipe](README.md#portable-signatures-in-python-ruby-and-rust)
+and keep all 24 individual reports named `$stage-$suite-$route-$host.json`,
+using `control` or `repaired`, e.g. `repaired-defaults-reviewed-ir-rust.json`.
+Pass `signatures` to the collector. The fresh defaults controls used the
+original origins and vendor inputs with retained copies of the handoffs
+from the repair. Each handoff matched the original route's entire receipt
+and all three archive hashes before installation.
+
+These audits compare every report with its own release, including both
 Python versions and all observations before and after relocation. The only
 values allowed to vary are the hashes of the two locally compiled Rust
 programs. The audit retains those hashes and the digest of the full report.
