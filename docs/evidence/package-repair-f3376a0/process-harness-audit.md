@@ -1716,6 +1716,23 @@ node scripts/reinstall-perl-direct-fin.mjs --repair "$PRODUCT" "$PERL_PREFIXES" 
 node scripts/collect-stock-portable-process-audit.mjs perl-direct-fin "$scratch" "$scratch/direct-fin-audit.json"
 ```
 
+## Perl bounded callback replies
+
+The [callback Fin audit](portable-perl-fin-process-audit.json) checks
+two positions across the [original and repaired releases](README.md#optional-bounded-callback-replies-in-perl).
+The same checkout supplies the installer for both runs. Each run takes
+its packages from its own verified upload. Each of the 16 independent
+installs per release checks valid replies, rejection and recovery before
+and after relocation.
+
+```sh
+node scripts/check-successor-perl-fin-upload.mjs "$scratch/producer-control.json" \
+  --install "$PRODUCT" "$PERL_PREFIXES" "$scratch/perl-fin-stock-install-control.json"
+node scripts/check-successor-perl-fin-upload.mjs "$scratch/producer-repair.json" --repair 49081983578 150978851552 \
+  --install "$PRODUCT" "$PERL_PREFIXES" "$scratch/perl-fin-stock-installs.json"
+node scripts/collect-stock-portable-process-audit.mjs perl-fin "$scratch" "$scratch/fin-audit.json"
+```
+
 ## Perl direct Subtype
 
 The [direct Subtype audit](portable-perl-direct-subtype-process-audit.json)

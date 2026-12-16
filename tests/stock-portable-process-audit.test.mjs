@@ -431,6 +431,7 @@ for(const [suite,control,repair,count] of [
 
 for(const [suite,pin,sites] of [
 	["perl-proof","7968d163cc57d628a7b92ec0c8bbd3bddb6b84709447f5217c6ead20b7138c24",4]
+	, ["perl-fin","8193fbb0dc20f604e30d8997375afaac325f29785b7faf6547e72d054d29e30b",2]
 	, ["perl-direct-fin","86fe410c58b186b3a846a25a5974a800b1f0e104c1afeae75e89df8367489830",4]
 ])
 	test(suite+" binds every installed prefix to its release and interpreter",async()=>{
