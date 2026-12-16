@@ -359,6 +359,7 @@ test("portable signature and packet clients reject a missing relocated call on t
 
 for(const [suite,pin,positions,total] of [
 	["perl-checked","51c0d61b86648666c2ab3759bded07fd9cad214d5c8bf8f95ea13b0193984751",10,8]
+	, ["perl-cursor","8435de77627d6817e6ec64605226afdae92b41ef85a77469acc643b47bf1b1b7",2,4]
 	, ["perl-direct-subtype","b588705a9c15a80fdf6a474d696ad641f1c39a377fbca6d23b4ca92c2fa128f2",2,4]
 	, ["perl-envelope","c2ebe5a400e5cc2a656810e328faaa6e8716ffce184ae8bc48e6595ef3a32a4a",2,4]
 	, ["perl-pair","905df45461d554aece07b36744d1ebcb5d4cdab3bb2b24716efacae123dc6f90",2,4]

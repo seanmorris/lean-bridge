@@ -1641,6 +1641,21 @@ for each release. Save the four installer outputs under
 node scripts/collect-stock-portable-process-audit.mjs perl-pair "$scratch" "$scratch/pair-audit.json"
 ```
 
+## Perl synchronous iterators
+
+The [Dials audit](portable-perl-cursor-process-audit.json) checks
+both releases across 32 fresh installations. It reconstructs the five
+CPAN metadata digests for each install and verifies the remaining
+inventory, XS mode, loaded providers and relocated application results.
+
+Follow the [iterator instructions](README.md#perl-synchronous-iterator-signatures).
+Use `cursor-<route>-<stage>-stock.json` for the four installer outputs
+(`ordinary-source` and `reviewed-ir`, each with `control` and `repair`).
+
+```sh
+node scripts/collect-stock-portable-process-audit.mjs perl-cursor "$scratch" "$scratch/cursor-audit.json"
+```
+
 ## Perl direct Subtype
 
 The [direct Subtype audit](portable-perl-direct-subtype-process-audit.json)
