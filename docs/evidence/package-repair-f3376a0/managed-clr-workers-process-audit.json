@@ -1,0 +1,73 @@
+{
+  "family": "clr-workers",
+  "positions": [
+    "dotnet/host-object/ordinary-source/parameter",
+    "dotnet/host-object/ordinary-source/result",
+    "dotnet/host-object/ordinary-source/callback-parameter",
+    "dotnet/host-object/ordinary-source/callback-result",
+    "dotnet/host-object/reviewed-ir/parameter",
+    "dotnet/host-object/reviewed-ir/result",
+    "dotnet/host-object/reviewed-ir/callback-parameter",
+    "dotnet/host-object/reviewed-ir/callback-result",
+    "dotnet/io/ordinary-source/signature",
+    "dotnet/eio/ordinary-source/signature",
+    "dotnet/declared-error/ordinary-source/signature",
+    "dotnet/task/ordinary-source/signature",
+    "dotnet/cancellation/ordinary-source/signature",
+    "dotnet/io/reviewed-ir/signature",
+    "dotnet/eio/reviewed-ir/signature",
+    "dotnet/declared-error/reviewed-ir/signature",
+    "dotnet/task/reviewed-ir/signature",
+    "dotnet/cancellation/reviewed-ir/signature",
+    "dotnet/async-iterator/ordinary-source/signature",
+    "dotnet/async-iterator/reviewed-ir/signature"
+  ],
+  "reports": {
+    "clr-workers-control": {
+      "drains": [
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0"
+      ],
+      "parent": "2ef66ba55a3078cc15fc45a6facec47780072a23462419edf5045af8f4cb1fb4",
+      "report": "5a3644303665cfd19537173c806745a6d52960045ddf93c3faf1d3e151343892",
+      "verifier": "49ab84b313aea32f09fb73bf808a1681a5b7e0f9"
+    },
+    "clr-workers-repair": {
+      "drains": [
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 1 -> 0",
+        "retired native drain: 0 -> 0",
+        "retired native drain: 0 -> 0"
+      ],
+      "parent": "83e57ef1a2fa3f3db8d30bcb93fa652ff241ed2258911bc9707115c6cdb7c82e",
+      "report": "a08ed0ac775f023c0811ea16cdbe6b3c95284e4d564bc8e59d3c07f68c032439",
+      "verifier": "49ab84b313aea32f09fb73bf808a1681a5b7e0f9"
+    }
+  }
+}

@@ -24,6 +24,7 @@ import {originalProcessGroups} from "./stock-original-process-groups.mjs";
 import {directProcessAudit} from "./stock-direct-process-audit.mjs";
 import {exactInstallAudit} from "./stock-exact-install-audit.mjs";
 import {portableProcessAudit} from "./stock-portable-process-audit.mjs";
+import {managedProcessAudit} from "./stock-managed-process-audit.mjs";
 import {repairedPortableResultCases} from "./repaired-portable-result.mjs";
 import {repairedWorkshopCases,repairedWorkshopSettlementCases} from "./workshop-package-repair-observations.mjs";
 
@@ -140,6 +141,7 @@ const derived={
 	, "portable-owner-fields": async record=>(await portableProcessAudit("owner-fields",record)).positions
 	, "portable-bounded-callbacks": async record=>(await portableProcessAudit("bounded-callbacks",record)).positions
 	, "portable-signatures": async record=>(await portableProcessAudit("signatures",record)).positions
+	, "managed-clr-workers": async record=>(await managedProcessAudit("clr-workers",record)).positions
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
 	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)

@@ -11,6 +11,8 @@ import {installedDirectSubtype} from "./repaired-direct-subtype-installs.mjs";
 import {installedStockEnvelope} from "./stock-recursive-envelope-evidence.mjs";
 import {compareNugetDeployments} from "./stock-nuget-path-audit.mjs";
 import {repairedJvmWorkerPositions} from "./repaired-jvm-worker-inventory.mjs";
+import {installedClrWorkerPositions} from "./repaired-clr-worker-inventory.mjs";
+import {clrDeliveryOutput} from "./candidate-clr-worker-delivery.mjs";
 import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
 import {repairedManagedTicketPositions} from "./repaired-managed-ticket-inventory.mjs";
 import {recheckJvmFields} from "./stock-jvm-field-audit.mjs";
@@ -229,18 +231,80 @@ async function jvmWorkerAudit(source)
 		, oldCursors: await earlier("async-iterators"),builds: await current("builds")
 		, cursors: await current("cursor-interfaces"),control,fresh
 	},new Set());
+	return workerAudit("jvm-workers",source,positions,[["jvm-worker-install-controls",control],["jvm-worker-installs",fresh]]);
+}
+
+/**
+ * Only the delivery report is produced by each independent CLR consumer.
+ * Verify the enclosing hosted evidence before comparing either application.
+ *
+ * @param source - Guarded CLR reports or the offline comparison.
+ */
+async function clrWorkerAudit(source)
+{
+	const inputs=[];
+	const positions=await installedClrWorkerPositions(async file=>{
+		const raw=await read(file);
+		if(file.endsWith("/clr-worker-delivery.json"))inputs.push(["clr-workers-control",raw]);
+		if(file==="clr-worker-delivery.json")inputs.push(["clr-workers-repair",raw]);
+		return raw;
+	},new Set());
+	assert.equal(inputs.length,2);
+	return workerAudit("clr-workers",source,positions,inputs);
+}
+
+/**
+ * Preserve the exact starting counts printed by DrainNative. A notification
+ * lease may still be live on entry, but every call must reach zero.
+ *
+ * @param expected - Authenticated delivery report being reconstructed.
+ * @param observed - Newly executed client report during collection.
+ * @param retained - Previously collected drain lines during offline replay.
+ */
+function clrDrainLines(expected,observed,retained)
+{
+	const drains=[];
+	for(const pass of ["first","second"])for(const route of ["ordinary","reviewed"])
+		for(const mode of ["installed","relocated"])
+		{
+			const outputs=expected.records[pass][route].outputs[mode];
+			for(const order of ["ab","ba"])
+			{
+				const line=observed?observed.records[pass][route].outputs[mode][order][0]:retained[drains.length];
+				const match=/^retired native drain: (0|[1-9][0-9]{0,9}) -> 0$/u.exec(line);
+				assert.ok(match&&Number(match[1])<=0xffffffff,"invalid CLR native drain");
+				outputs[order][0]=line;
+				drains.push(line);
+			}
+			clrDeliveryOutput(outputs);
+		}
+	return drains;
+}
+
+/**
+ * Require the complete worker report from its new verifier revision.
+ *
+ * @param family - CLR delivery or JVM installation.
+ * @param source - Fresh output reader or stored comparison.
+ * @param positions - Existing cases derived from validated releases.
+ * @param inputs - Named parent receipts for both releases.
+ */
+async function workerAudit(family,source,positions,inputs)
+{
 	const full=typeof source==="function",reports={};
-	for(const [name,raw] of [["jvm-worker-install-controls",control],["jvm-worker-installs",fresh]])
+	for(const [name,raw] of inputs)
 	{
-		const original=JSON.parse(raw),observed=full?await source(name):null;
+		const parent=JSON.parse(raw),original=family==="clr-workers"?parent.report:parent;
+		const observed=full?await source(name):null;
 		const verifier=full?observed.verifier:source.reports[name].verifier;
 		assert.match(verifier,/^[0-9a-f]{40}$/u);
 		assert.notEqual(verifier,original.verifier);
 		const expected={...original,verifier};
+		const extra=family==="clr-workers"?{drains: clrDrainLines(expected,observed,full?null:source.reports[name].drains)}:{};
 		if(full)assert.deepEqual(observed,expected,name);
-		reports[name]={parent: sha256(raw),verifier,report: hash(expected)};
+		reports[name]={parent: sha256(raw),verifier,...extra,report: hash(expected)};
 	}
-	const receipt={family: "jvm-workers",positions,reports};
+	const receipt={family,positions,reports};
 	if(!full)assert.deepEqual(receipt,source);
 	return receipt;
 }
@@ -254,6 +318,7 @@ async function jvmWorkerAudit(source)
 export async function managedProcessAudit(family,source)
 {
 	if(family==="jvm-workers")return jvmWorkerAudit(source);
+	if(family==="clr-workers")return clrWorkerAudit(source);
 	if(family==="collections")return collectionProcessAudit(source);
 	const handlers={
 		callbacks: recheckCallbacks,ownership: recheckOwnership

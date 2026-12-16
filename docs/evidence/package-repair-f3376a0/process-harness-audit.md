@@ -1388,6 +1388,29 @@ node scripts/run-candidate-jvm-worker-delivery.mjs --repair "$repaired" "$scratc
 node scripts/collect-stock-managed-process-audit.mjs jvm-workers "$scratch" "$scratch/audit.json"
 ```
 
+## .NET worker shutdown
+
+The [guarded CLR deliveries](managed-clr-workers-process-audit.json)
+recheck 20 positions against the [original](../candidate-226b7fe8/clr-worker-delivery.json)
+and [repaired](clr-worker-delivery.json) releases. Both passes on both
+author routes ran each load order, shutdown and delivery before and after
+relocation. All 32 load-order calls finished with zero live native identities.
+The [caller](../../../tests/fixtures/dotnet-host-workers/Installed.cs)
+allows ten seconds for pending notifications to release their leases. The
+audit preserves each starting count: nine original and three repaired calls
+began with one live identity. The others began with zero. Apart from those
+lines and the verifier revision, every application report field must match.
+
+Use the [pinned .NET host](#managed-iterator-shutdown) and set `TMPDIR`
+outside a checkout. From the clean verifier checkout run:
+
+```sh
+export GITHUB_SHA="$(git rev-parse HEAD)"
+node scripts/run-candidate-clr-worker-delivery.mjs "$earlier" "$scratch/clr-workers-control.json"
+node scripts/run-candidate-clr-worker-delivery.mjs --repair "$repaired" "$scratch/clr-workers-repair.json"
+node scripts/collect-stock-managed-process-audit.mjs clr-workers "$scratch" "$scratch/clr-audit.json"
+```
+
 ## Perl Tariff callbacks and resources
 
 The [guarded Tariff replay](portable-perl-tariff-process-audit.json) rechecks 24 positions using 16 independent installs: both authors, four Perl ABIs and two XS modes. All application observations, relocations, runtime and component install receipts and XS traces agree with the [original comparison](perl-tariff.json). Only the installation directory hashes differ. The verifier checks both hosted builds against each independent install.

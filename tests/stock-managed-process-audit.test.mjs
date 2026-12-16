@@ -39,6 +39,7 @@ for(const [family,digest,count,positions] of [
 	, ["subtype","b1355bbb8ae00b1faa6248dcf8e0413544bd7232809b13a89e11b3ba65921a09",6,6]
 	, ["option-fin","14fd0d4faadaa0e87a82c917cd6d8e65b965b47c2a1da697fb7194f3bfc16dbb",6,8]
 	, ["jvm-workers","4572667ef07ee63ef4009270f313b7fbf9392e497b02ad3ba7301a0863a3fe88",2,40]
+	, ["clr-workers","fa82198ebc0fd209c041bd183b13eeddb5f926477404175dde636cd44038f0c5",2,20]
 	, ["jvm-fields","477cdb0827abe9773ae08c041a4ea42d6bfeb5f11f006e0efa8e740504d982a6",2,96]
 	, ["collections","1de3280b348a2d4b188c78da8634961e91cf87b17e2ba379f834281ea34db0cc",6,104]
 	, ["ticket","4061a37091bdeadeb9328c96ec47f392b2123b1723bf28111e49926a9c397c42",2,52]
@@ -151,6 +152,34 @@ test("specialization fingerprints cannot mask changed clients, boundaries or a m
 			if(file===name)change(row);
 			return row;
 		}),/managed-specializations/u);
+	}
+});
+
+test("a CLR verifier change cannot mask a different deployment or missed shutdown",async()=>{
+	const load=async name=>{
+		const prefix=name.endsWith("-control")?"../candidate-226b7fe8/":"";
+		const {report}=JSON.parse(await read(prefix+"clr-worker-delivery"));
+		return {...report,verifier: "1".repeat(40)};
+	};
+	const audit=await managedProcessAudit("clr-workers",load);
+	assert.equal(audit.positions.length,20);
+	assert.deepEqual(await managedProcessAudit("clr-workers",audit),audit);
+	for(const line of ["retired native drain: 1 -> 1","retired native drain: 4294967296 -> 0","other: 0 -> 0"])
+	{
+		const bad=structuredClone(audit);
+		bad.reports["clr-workers-control"].drains[0]=line;
+		await assert.rejects(managedProcessAudit("clr-workers",bad),/invalid CLR native drain/u);
+	}
+	for(const change of [
+		row=>{delete row.outputs.relocated.shutdown;}
+		, row=>{row.files["Client.dll"]="1".repeat(64);}
+		, row=>{delete row.restored.peer;}
+	]) {
+		await assert.rejects(managedProcessAudit("clr-workers",async name=>{
+			const report=await load(name);
+			if(name==="clr-workers-repair")change(report.records.second.reviewed);
+			return report;
+		}),/clr-workers-repair/u);
 	}
 });
 
