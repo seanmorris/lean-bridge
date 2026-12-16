@@ -4,8 +4,71 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
+import {nativeCorpusAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
+import {replayRubyInstall} from "../scripts/lib/repaired-ruby-corpus.mjs";
 
 const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
+
+test("guarded corpus installs bind both releases and never duplicate the oracle positions",async()=>{
+	const raw=await read("native-corpus-process-audit"),audit=JSON.parse(raw);
+	assert.equal(sha256(raw),"4b2bd2950e6deed7b8d8cf4832be555d940a40e12049905a3ec92928a96ad240");
+	const {record,positions}=await nativeCorpusAudit(audit);
+	assert.deepEqual(record,audit);
+	const oracle=new Set(JSON.parse(await read("native-oracles")).positions);
+	assert.equal(positions.length,576);
+	assert.ok(positions.every(id=>!oracle.has(id)));
+	const totals=Object.values(record.reports);
+	assert.equal(totals.length,6);
+	assert.equal(totals.reduce((n,r)=>n+r.installed,0),868);
+	assert.equal(totals.reduce((n,r)=>n+r.oracle,0),292);
+	for(const change of [
+		r=>{delete r.reports.rubygems;}
+		, r=>{r.reports.pypi.repaired=r.reports.pypi.control;}
+		, r=>{r.reports["cpp-callables"].control=r.reports["c-callables"].control;}
+		, r=>{r.reports["c-structured-callables"].oracle--;}
+		, r=>{r.positions="f".repeat(64);}
+	]) {
+		const bad=structuredClone(record);
+		change(bad);
+		await assert.rejects(nativeCorpusAudit(bad),assert.AssertionError);
+	}
+});
+
+test("the scripted collector refuses repaired evidence in place of historical installs",async()=>{
+	const repaired=await read("pypi-corpus-hosted");
+	await assert.rejects(nativeCorpusAudit(async()=>repaired),/pypi historical installs changed/u);
+});
+
+test("a scripting worker cannot print a valid report and then fail during shutdown",()=>{
+	const prior=process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON;
+	const source='process.stdout.write(require("node:fs").readFileSync(0));';
+	const run=(replay,end)=>{
+		process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON=JSON.stringify([process.execPath,"-e",source+end]);
+		return replay(process.cwd(),"compounds",process.cwd(),{checks: 42});
+	};
+	try
+	{
+		for(const replay of [replayPythonInstall,replayRubyInstall])
+		{
+			assert.deepEqual(run(replay,""),{checks: 42});
+			assert.throws(()=>run(replay,'process.on("exit",()=>console.error("late failure"));'),/stock application emitted diagnostics/u);
+		}
+	}
+	finally
+	{
+		if(prior===undefined)delete process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON;
+		else process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON=prior;
+	}
+});
+
+test("the inner scripted corpus callers also check the final diagnostic stream",async()=>{
+	for(const profile of ["python","ruby"])
+	{
+		const source=await readFile(new URL("../scripts/lib/repaired-"+profile+"-corpus.mjs",import.meta.url),"utf8");
+		assert.match(source,/const r=await (?:runCopied|runFinContainerEdgeRuby)\([^;]+;assert\.equal\(r\.stderr,""\);return r\.stdout;/u);
+	}
+});
 
 const pins={
 	nested: ["82bffa5bcf8524e2e5fc7782efc22718ecc533ebba46834f9937106bfd38793e",30]

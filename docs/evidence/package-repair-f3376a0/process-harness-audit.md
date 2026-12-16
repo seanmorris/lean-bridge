@@ -588,6 +588,40 @@ For recursive values, run `node scripts/reinstall-recursive-composer.mjs control
 
 For nullable values run `node "$verifier/scripts/replay-candidate-php-host-null.mjs" "$PWD" php-native "$output" --control` from the earlier checkout and repeat with `--repair` from the repaired checkout. For workers, set `LEAN_BRIDGE_PHP_SCHEDULER_CACHE` to the two [verified scheduler distributions](../../../.github/workflows/candidate-php-workers.yml). Run `node "$verifier/scripts/replay-candidate-php-workers.mjs" --install-control "$PWD" "$output"` from the earlier checkout. From the repaired checkout, replace `--install-control` with `--repair 49034084315 150824668849`.
 
+## Python, Ruby and native callback SDKs
+
+Use the [pip](README.md#replaying-the-python-wheel-install) and
+[RubyGems](README.md#replaying-the-rubygems-install) toolchains. The wheels
+require glibc 2.38 or newer. On an older system, use the compatible guest
+runner described in the package guide. Use an empty scratch directory and
+clean checkouts of `c601940` and `f3376a0`. Use the
+[C/C++ toolchain](README.md#replaying-the-c-and-c-callback-sdks) for the
+callback suites. All replays authenticate the original uploads; no Lean build
+is involved.
+
+```sh
+node scripts/rehearse-scripted-corpus.mjs --python "$historical" "$scratch/pypi-control.json"
+node scripts/rehearse-scripted-corpus.mjs --ruby "$historical" "$scratch/rubygems-control.json"
+node scripts/check-successor-scripted-corpus.mjs python 48971693713 150623752374 "$scratch/pypi.json" --repair "$repaired"
+node scripts/check-successor-scripted-corpus.mjs ruby 48970260033 150619229213 "$scratch/rubygems.json" --repair "$repaired"
+for suite in c-callables cpp-callables c-structured-callables cpp-structured-callables; do
+  node scripts/check-successor-callback-upload.mjs "$suite" "$scratch/$suite-control.json" --unified --rehearse
+  node scripts/check-successor-callback-upload.mjs "$suite" "$scratch/$suite-repair.json" --repair
+done
+node scripts/collect-stock-native-corpus-audit.mjs "$scratch" "$scratch/audit.json"
+```
+
+The [paired audit](native-corpus-process-audit.json) records all twelve
+replays with the guarded installers from `4da583f`. The collector checks
+the complete files. The historical controls have their
+own product identity and parent digest. To reconstruct their installation
+records from the repaired reports, it first requires identical package bytes,
+inputs and observations for every suite and author. If any change, retain the
+new transcripts separately. Python and Ruby cover 220 positions each; 74 in
+each language already have Shop and Telemetry coverage. The SDKs cover 428
+positions, including 144 shared with those oracles. This leaves 292 scripting
+and 284 SDK positions for the separate index.
+
 ## Python worker clients
 
 Both the [earlier control](python-worker-install-control.json) and [repaired installs](python-workers.json) reproduced byte for byte with the guarded launcher. The public probe, ownership program and peer program ran before and after relocation on CPython 3.11.16 and 3.12.14, with both ordinary and reviewed packages. The 18 positions include callback errors, iterator cleanup and worker shutdown. The guard rejects diagnostics even when a program exits successfully after printing the expected output. Pip keeps its own installer diagnostics.
@@ -617,6 +651,28 @@ Use the [portable replay commands](README.md) with the pinned consumer tools. In
 The same check covers [checked-record callbacks](portable-callback-checked-record-process-audit.json) (24 positions), [Subtype callbacks](portable-callback-subtype-process-audit.json) (12), [recursive values](portable-recursive-process-audit.json) (24) and [alias callbacks](portable-alias-callbacks-process-audit.json) (12). Name the fresh repaired reports `portable-$suite.json`, using `callback-checked-record`, `callback-subtype`, `recursive` or `alias-callbacks` as the suite.
 
 The [Ticket audit](portable-ticket-process-audit.json) rechecks 72 positions. It records a third Rust executable for the ownership observer. Use the two named-install commands from the Ticket section, keeping `old-portable-installs.json` and `portable-installs.json`. The [specialization audit](portable-specializations-process-audit.json) rechecks 18 positions, including Cargo's rejection of all four uninstantiated names and recovery with the valid program. Keep both `control-$route.json` files and `repaired-portable.json`. Use the same collector with suite `ticket` or `specializations`.
+
+## Rust corpus: original application checks
+
+The [Cargo corpus](cargo-corpus-hosted.json) already checked both programs'
+stderr when the six installations were first recorded at `5cf359e`. These
+220 positions do not need a second process receipt. They are distinct from
+the Rust worker, Dials, Journal and Gauge/Inspector audits.
+
+Follow `reinstallCargoRelease` in
+[the installer](../../../scripts/lib/repaired-cargo-corpus.mjs) into
+[`namedCheckedCargo`](../../../scripts/lib/successor-portable-checked-cargo.mjs).
+Cargo's metadata and build commands may report progress. After removing the
+build tree, the installer runs both the caller and its boundary program before
+and after relocation. The process runner waits for stream closure. The
+installer checks the caller's marker, empty boundary output and **both**
+empty diagnostic streams. The deliberately invalid programs have a separate
+contract: Cargo must exit 101 and report the expected code at the original
+source file.
+
+Run `node --test tests/repaired-cargo-corpus.test.mjs` to check the pinned
+receipts, caller sources and rejection list. To execute the binaries again,
+use the [offline Cargo replay](README.md#replaying-the-rust-corpus).
 
 ## Rust workers
 
