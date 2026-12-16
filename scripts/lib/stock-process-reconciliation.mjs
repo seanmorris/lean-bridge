@@ -16,7 +16,7 @@ import {installedRustDialsCases} from "./rust-dials-keys.mjs";
 import {installedRustJournalCases} from "./rust-journal-keys.mjs";
 import {installedStockRustPairCases} from "./rust-pair-installed-keys.mjs";
 import {managedCorpusAudit} from "./stock-managed-corpus-audit.mjs";
-import {nativeCorpusAudit} from "./stock-native-corpus-audit.mjs";
+import {nativeCorpusAudit,nativeValueAudit} from "./stock-native-corpus-audit.mjs";
 import {phpWasmCallableAudit} from "./stock-php-wasm-callable-audit.mjs";
 
 const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
@@ -71,6 +71,7 @@ const derived={
 	composer: async record=>checked(await positions("native-php-corpus-hosted"),record.positions)
 	, "managed-corpus": async record=>(await managedCorpusAudit(record)).positions
 	, "native-corpus": async record=>(await nativeCorpusAudit(record)).positions
+	, "native-values": async record=>(await nativeValueAudit(record)).positions
 	, "php-wasm-callable": phpWasmCallableAudit
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-field": npmFields

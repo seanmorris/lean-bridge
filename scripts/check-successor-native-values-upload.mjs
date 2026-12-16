@@ -12,8 +12,15 @@ import {nativeValueDeliveries,repairedValueProducer,valueParents} from "./lib/re
 import {repairedValueInputs} from "./lib/repaired-native-value-inputs.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {checkNativeValueRun} from "./lib/repaired-native-value-run.mjs";
+import {nativeUnitImage} from "./lib/repaired-native-unit-installs.mjs";
 
 const [suite,out,...args]=process.argv.slice(2),control=args[0]==="--rehearse-repair",repair=args[0]==="--repair",reinstall=control||repair;if(reinstall)args.shift();
+const fixed=reinstall&&args[0]==="--private-client-path";
+if(fixed)
+{
+	assert.equal(process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE,nativeUnitImage);
+	args.shift();
+}
 const [saved,...more]=args;assert.ok(out&&!more.length&&!saved?.startsWith("--"));
 const ref=await nativeValueReference(suite),verifier=repair?repairedValueProducer:"b1d4094c311b229a27bd3c75ed7a060b9152308f",repo="seanmorris/lean-bridge",product=repair?workshopPackageProduct:valuesProduct;
 const api=p=>JSON.parse(corpusApi(p)),only=xs=>{assert.equal(xs.length,1);return xs[0];},tag="ci/vo1224-"+(repair?"repaired-":"")+"native-values/"+verifier;
@@ -54,7 +61,8 @@ const checked=await withBoundedCandidateArchive(a,saved,300,async root=>{
 			{
 				const counts=ref.rows.find(x=>x.path===row.path&&x.profile===row.profile).executed;
 				const req={...row,valueSuite: suite,...suite==="collections"?{summary: "collection-ok:"+[counts.checks,counts.calls,counts.rejected,counts.allocationFailures].join(":")}:{}};
-				const file=join(root,"first",row.path,"handoff",row.archive.path),t=await replayNativeCallbackInstall(suite,req,file,caller,selected);
+				const file=join(root,"first",row.path,"handoff",row.archive.path),t=await replayNativeCallbackInstall(suite,req,file,caller,selected,null,undefined,fixed);
+				if(fixed)assert.equal(t.clientBuildDirectory,"/tmp/callback-sdk-repro/app");
 				checkValueTrial(t,row,suite,selected);fresh.push({path: row.path,profile: row.profile,selected,trial: t});
 				console.log(suite,row.path,row.profile,"both independently linked clients passed after relocation");
 			}

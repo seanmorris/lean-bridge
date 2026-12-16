@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
-import {nativeCorpusAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {nativeCorpusAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
 import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
 import {replayRubyInstall} from "../scripts/lib/repaired-ruby-corpus.mjs";
 
@@ -32,6 +32,45 @@ test("guarded corpus installs bind both releases and never duplicate the oracle 
 		const bad=structuredClone(record);
 		change(bad);
 		await assert.rejects(nativeCorpusAudit(bad),assert.AssertionError);
+	}
+});
+
+test("native value process checks bind both releases without double-counting callbacks or oracles",async()=>{
+	const raw=await read("native-values-process-audit");
+	assert.equal(sha256(raw),"9cbe8744c34b68007d7f4723d7fee17160fbd82c73a8a253a95cf43444bf9f6b");
+	const audit=JSON.parse(raw);
+	const {positions}=await nativeValueAudit(audit);
+	const replay=async name=>{
+		const report=JSON.parse(await read(name));
+		for(const [suite,value] of Object.entries(report.suites))
+			for(const {path,profile,trial} of value.fresh)
+			{
+				trial.binaries=audit.binaries[[suite,path,profile].join("/")];
+				trial.clientBuildDirectory=audit.clientBuildDirectory;
+			}
+		return canonicalJson(report);
+	};
+	assert.deepEqual((await nativeValueAudit(replay)).record,audit);
+	await assert.rejects(nativeValueAudit(read),/guarded installs changed/u);
+	const oracle=new Set(JSON.parse(await read("native-oracles")).positions);
+	const callbacks=new Set((await nativeCorpusAudit(JSON.parse(await read("native-corpus-process-audit")))).positions);
+	assert.equal(positions.length,76);
+	assert.ok(positions.every(id=>!oracle.has(id)&&!callbacks.has(id)));
+	for(const mode of ["native-values","native-value-install-controls"])
+	{
+		for(const mutate of [
+			row=>{delete row.reoccupied.config;}
+			, row=>{row.binaries.config="0".repeat(64);}
+			, row=>{row.binaries.pkg="1".repeat(64);}
+			, row=>{row.clientBuildDirectory="/other";}
+		])
+			await assert.rejects(nativeValueAudit(async name=>{
+				const content=await replay(name);
+				if(name!==mode)return content;
+				const changed=JSON.parse(content);
+				mutate(changed.suites.compounds.fresh[2].trial);
+				return canonicalJson(changed);
+			}),assert.AssertionError);
 	}
 });
 

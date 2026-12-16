@@ -699,6 +699,36 @@ each language already have Shop and Telemetry coverage. The SDKs cover 428
 positions, including 144 shared with those oracles. This leaves 292 scripting
 and 284 SDK positions for the separate index.
 
+### C and C++ collections and compound values
+
+The [value audit](native-values-process-audit.json) compares both releases
+at a repeatable build path in separate, empty container filesystems.
+Temporary build paths can change the CMake and C++ pkg-config executable
+hashes. At the fixed path both releases must produce identical executables
+for every caller and link interface. The C pkg-config executable must also
+match the random-path original. The collector checks the full reports
+against the pinned originals with only those client hashes and the explicit
+build directory supplied by the new runs. SDK contents, loaded libraries,
+public outputs and relocation checks must match exactly.
+
+Use the offline native toolchain above and a fresh scratch directory:
+
+```sh
+export LEAN_BRIDGE_NATIVE_REPLAY_IMAGE=sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6
+mkdir "$scratch/control" "$scratch/repair"
+for suite in collections compounds; do
+  node scripts/check-successor-native-values-upload.mjs "$suite" "$scratch/control/$suite.json" --rehearse-repair --private-client-path || exit 1
+  node scripts/check-successor-native-values-upload.mjs "$suite" "$scratch/repair/$suite.json" --repair --private-client-path || exit 1
+done
+node scripts/assemble-repaired-native-values.mjs --controls "$scratch/control" "$scratch/native-value-install-controls.json"
+node scripts/assemble-repaired-native-values.mjs --repair "$scratch/repair" "$scratch/native-values.json"
+node scripts/collect-stock-native-corpus-audit.mjs --values "$scratch" "$scratch/audit-values.json"
+cmp "$scratch/audit-values.json" docs/evidence/package-repair-f3376a0/native-values-process-audit.json
+```
+
+Of 120 distinct installed positions, the callback audit already covers 24
+and the oracle audit covers another 20. The value audit indexes the other 76.
+
 ## Python worker clients
 
 Both the [earlier control](python-worker-install-control.json) and [repaired installs](python-workers.json) reproduced byte for byte with the guarded launcher. The public probe, ownership program and peer program ran before and after relocation on CPython 3.11.16 and 3.12.14, with both ordinary and reviewed packages. The 18 positions include callback errors, iterator cleanup and worker shutdown. The guard rejects diagnostics even when a program exits successfully after printing the expected output. Pip keeps its own installer diagnostics.

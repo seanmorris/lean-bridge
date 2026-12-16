@@ -37,6 +37,7 @@ if(r.valueSuite)
 {
 	assert.ok(!r.oracle && ["collections","compounds"].includes(r.valueSuite));
 	stock=r.valueSuite==="collections"?{normalize: (out,sdk)=>collectionOutput(out,sdk,r.libraries,r.summary)}:{};
+	stock.privateClientPath=process.env.LB_PRIVATE_CLIENT_PATH==="1";
 }
 if(r.functionSources)
 {

@@ -5,6 +5,10 @@ import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {verifiedRepairedScriptedCases} from "./repaired-scripted-receipts.mjs";
 import {repairedSdkUploads,verifiedRepairedSdkCases} from "./repaired-field-sdk-receipts.mjs";
 import {compareNativeSdkDeliveries} from "./repaired-callback-sdk-observations.mjs";
+import {nativeValueDeliveries,valueParents} from "./repaired-native-value-deliveries.mjs";
+import {repairedNativeValueInventory} from "./repaired-native-value-inventory.mjs";
+import {nativeUnitImage} from "./repaired-native-unit-installs.mjs";
+import {stockNativeCompilers} from "./stock-native-compiler.mjs";
 
 const earlier=name=>readFile(new URL("../../docs/evidence/successor-c601940/"+name+".json",import.meta.url));
 const current=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
@@ -76,5 +80,67 @@ export async function nativeCorpusAudit(input)
 	assert.equal(new Set(positions).size,positions.length);
 	const record={scope: "stock-native-corpus-process-audit",reports,positions: digest(positions)};
 	if(typeof input!=="function")assert.deepEqual(input,record);
+	return {record,positions};
+}
+
+/**
+ * Compare every C/C++ value trial, including binaries, provider selection and
+ * reoccupied prefixes. The callback and oracle reports own their shared IDs.
+ *
+ * @param input - Reader of the two assembled fresh reports, or the retained audit.
+ */
+export async function nativeValueAudit(input)
+{
+	const control=await current("native-value-install-controls"),repair=await current("native-values");
+	assert.equal(sha256(control),"c002a2f6c232822762ee212cc36c70dee85fb2ae0c0bf78310acc0a702d8f0d0");
+	assert.equal(sha256(repair),"4464aa5de06eb9bd8ede66adbec94e19dd104c2647b6850dfa22b1af90415f54");
+	const parents={},historical=JSON.parse(control),repaired=JSON.parse(repair);
+	for(const suite of Object.keys(valueParents))
+	{
+		parents[suite]=await earlier("native-values/"+suite+"-hosted");
+		nativeValueDeliveries(parents[suite],historical.suites[suite],true);
+	}
+	const corpus=await nativeCorpusAudit(JSON.parse(await current("native-corpus-process-audit")));
+	const callback=new Set(corpus.positions),oracle=new Set(JSON.parse(await current("native-oracles")).positions);
+	const values=repairedNativeValueInventory(parents,repaired,callback);
+	const positions=values.filter(id=>!oracle.has(id));
+	assert.equal(positions.length,76);
+	const collecting=typeof input==="function",binaries={},reports={};
+	const clientBuildDirectory="/tmp/callback-sdk-repro/app";
+	for(const [name,parent] of Object.entries({"native-value-install-controls": historical,"native-values": repaired}))
+	{
+		const raw=collecting?await input(name):null;
+		const rows=collecting?JSON.parse(raw).suites:null;
+		const expected=structuredClone(parent);
+		for(const [suite,product] of Object.entries(expected.suites))
+		{
+			for(const [i,{profile,path,trial}] of product.fresh.entries())
+			{
+				const key=[suite,path,profile].join("/");
+				const hashes=collecting?rows[suite].fresh[i].trial.binaries:input.binaries[key];
+				assert.deepEqual(Object.keys(hashes).sort(),["config","pkg"]);
+				for(const hash of Object.values(hashes))assert.match(hash,/^[a-f0-9]{64}$/u);
+				// C's pkg-config binary is path independent even in the random-path originals.
+				if(profile==="c")assert.equal(hashes.pkg,trial.binaries.pkg,key);
+				if(parent===historical)binaries[key]=hashes;
+				else
+				{
+					assert.deepEqual(product.changes[i].changed,[],key);
+					assert.deepEqual(hashes,binaries[key],key+" independent builds differ");
+				}
+				trial.binaries=hashes;
+				trial.clientBuildDirectory=clientBuildDirectory;
+			}
+		}
+		reports[name]=digest(expected);
+		if(collecting)assert.equal(sha256(raw),reports[name],name+" guarded installs changed");
+	}
+	assert.equal(Object.keys(binaries).length,8);
+	const record={
+		scope: "stock-native-values-process-audit"
+		, image: nativeUnitImage,compilers: stockNativeCompilers
+		, reports,binaries,clientBuildDirectory,positions: digest(positions)
+	};
+	if(!collecting)assert.deepEqual(input,record);
 	return {record,positions};
 }

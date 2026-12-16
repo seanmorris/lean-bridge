@@ -1,0 +1,56 @@
+{
+  "binaries": {
+    "collections/ordinary-source/c": {
+      "config": "3642cf2e7f88162b338f30c002756d8ba8ea2b131233738992c15e2b01a68f41",
+      "pkg": "45d9c70782ecbef9af0e099fed2c6449815556c639033c393b2ee1543c9ceffd"
+    },
+    "collections/ordinary-source/cpp": {
+      "config": "5012b7347feeaaaa04cc9f49715c9b4e9a3e630bbd8bc8dbc13ae43b451b1c54",
+      "pkg": "92476d6a0919d1d24ee3abd28a2761d49ab05a8f8bfd7d2268bb472dac0d37f9"
+    },
+    "collections/reviewed-ir/c": {
+      "config": "3642cf2e7f88162b338f30c002756d8ba8ea2b131233738992c15e2b01a68f41",
+      "pkg": "45d9c70782ecbef9af0e099fed2c6449815556c639033c393b2ee1543c9ceffd"
+    },
+    "collections/reviewed-ir/cpp": {
+      "config": "5012b7347feeaaaa04cc9f49715c9b4e9a3e630bbd8bc8dbc13ae43b451b1c54",
+      "pkg": "92476d6a0919d1d24ee3abd28a2761d49ab05a8f8bfd7d2268bb472dac0d37f9"
+    },
+    "compounds/ordinary-source/c": {
+      "config": "4776a665b328fde78741eb416d0c3c87cda6086f216ab7e4260c5edb79ebf2e2",
+      "pkg": "0e974f867891f09b622e9ab75b9cd5aae0f06abba509ef291a3b2b679772ba23"
+    },
+    "compounds/ordinary-source/cpp": {
+      "config": "618fa7f9a2f7e78745048a92cde06e5d40db9c611279bac911e0916dcdeced34",
+      "pkg": "0f890b3eb7f28249728f5c4ec11d6fb0fc62bb424bcf03c6d1c7d7a2bbaeb6ef"
+    },
+    "compounds/reviewed-ir/c": {
+      "config": "4776a665b328fde78741eb416d0c3c87cda6086f216ab7e4260c5edb79ebf2e2",
+      "pkg": "0e974f867891f09b622e9ab75b9cd5aae0f06abba509ef291a3b2b679772ba23"
+    },
+    "compounds/reviewed-ir/cpp": {
+      "config": "618fa7f9a2f7e78745048a92cde06e5d40db9c611279bac911e0916dcdeced34",
+      "pkg": "0f890b3eb7f28249728f5c4ec11d6fb0fc62bb424bcf03c6d1c7d7a2bbaeb6ef"
+    }
+  },
+  "clientBuildDirectory": "/tmp/callback-sdk-repro/app",
+  "compilers": {
+    "c": {
+      "command": "/usr/bin/cc",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "version": "13.3.0"
+    },
+    "cpp": {
+      "command": "/usr/bin/c++",
+      "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+      "version": "13.3.0"
+    }
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "positions": "bac9873bd4a5465bd28a1c24b9525d4f5ba4bd79455189b1748d389efb97c3c3",
+  "reports": {
+    "native-value-install-controls": "19742308aa229e4285234369a8a8e30311fcf1ba719d5ddf07be38606de006a7",
+    "native-values": "bcd2539263a18f37eda29b93984cd10d19543ce26fb10aa0f129b477b1a22cf3"
+  },
+  "scope": "stock-native-values-process-audit"
+}
