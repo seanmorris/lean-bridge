@@ -40,6 +40,7 @@ for(const [family,digest,count,positions] of [
 	, ["option-fin","14fd0d4faadaa0e87a82c917cd6d8e65b965b47c2a1da697fb7194f3bfc16dbb",6,8]
 	, ["jvm-workers","4572667ef07ee63ef4009270f313b7fbf9392e497b02ad3ba7301a0863a3fe88",2,40]
 	, ["jvm-fields","477cdb0827abe9773ae08c041a4ea42d6bfeb5f11f006e0efa8e740504d982a6",2,96]
+	, ["collections","1de3280b348a2d4b188c78da8634961e91cf87b17e2ba379f834281ea34db0cc",6,104]
 	, ["ticket","4061a37091bdeadeb9328c96ec47f392b2123b1723bf28111e49926a9c397c42",2,52]
 	, ["specializations","fc8dbe2e7b568b39ec0608833a6681d4f1ef99fb9e0597997a6c3b4776769de8",3,18]
 ]) {
@@ -54,6 +55,46 @@ for(const [family,digest,count,positions] of [
 		await assert.rejects(managedProcessAudit(family,audit));
 	});
 }
+
+test("collections require each deployment file, original package bytes and both relocation results",async()=>{
+	const audit=JSON.parse(await read("managed-collections-process-audit"));
+	const replay=async name=>{
+		if(!name.startsWith("dotnet-"))return JSON.parse(await read(name));
+		const mode=name.endsWith("-historical")?"historical":"repaired";
+		const fresh=JSON.parse(await read("dotnet-collections"+(mode==="historical"?"-control":"")));
+		for(const [i,row] of fresh.named.entries())
+		{
+			row.deployment=structuredClone(audit.deployments[mode][i]);
+			row.deployed=sha256(canonicalJson(row.deployment));
+		}
+		return fresh;
+	};
+	assert.deepEqual(await managedProcessAudit("collections",replay),audit);
+	for(const modify of [
+		d=>{delete d["Consumer.runtimeconfig.json"];}
+		, d=>{d["Consumer.deps.json"].sha256="0".repeat(64);}
+		, d=>{d["LeanBridge.Collections.dll"].sha256="0".repeat(64);}
+		, d=>{d["runtimes/linux-x64/native/libcollections.so"].bytes++;}
+		, d=>{d["Consumer.dll"].bytes++;}
+	]) {
+		await assert.rejects(managedProcessAudit("collections",async name=>{
+			const fresh=await replay(name);
+			if(name==="dotnet-collections-repaired")
+			{
+				const row=fresh.named[1];
+				modify(row.deployment);
+				row.deployed=sha256(canonicalJson(row.deployment));
+			}
+			return fresh;
+		}),assert.AssertionError);
+	}
+	for(const host of ["ruby","python"])
+		await assert.rejects(managedProcessAudit("collections",async name=>{
+			const fresh=await replay(name);
+			if(name===host+"-collections")fresh.named[0][0].stages.pop();
+			return fresh;
+		}),assert.AssertionError);
+});
 
 test("JVM field replay rejects a substituted caller, missing compiler refusal or missing route on either product",async()=>{
 	const originals=new Map();

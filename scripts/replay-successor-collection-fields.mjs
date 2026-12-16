@@ -14,8 +14,11 @@ import {checkCollectionInputs} from "./lib/repaired-collection-inputs.mjs";
 import {reinstallCollectionClient} from "./lib/repaired-collection-installs.mjs";
 
 const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const keepDeployment=args[0]==="--keep-deployment";
+if(keepDeployment)args.shift();
 const [host,runId,jobId,checkout,out,saved,...extra]=args;assert.ok(out&&!extra.length,"Expected [--repair] HOST RUN JOB CLEAN_CHECKOUT NEW_RECEIPT [ZIP]");
 const lane=successorInstalledFieldLane(host,Number(runId),Number(jobId),repair);
+if(keepDeployment)assert.ok(repair&&host==="dotnet");
 const {artifactProduct: product,verifier,only: suite}=lane,cwd=await realpath(checkout),output=resolve(out),zip=saved&&await realpath(saved);
 const git=(...args)=>execFileSync("git",args,{cwd}),clean=()=>assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
 assert.equal(git("rev-parse","HEAD").toString().trim(),product);clean();process.chdir(cwd);
@@ -34,7 +37,7 @@ await withBoundedCandidateArchive(a,zip,lane.maxMiB,async root=>{
 		added.inputs=checkCollectionInputs(host,{test: evidence.test,caller: evidence.caller,trees: evidence.routes.map(x=>x.sourceTree)});
 		assert.deepEqual(events.filter(s=>s.startsWith(host+" repaired collection inputs ")),[host+" repaired collection inputs "+added.inputs]);
 		added.named=[];
-		for(const row of evidence.routes)added.named.push(await reinstallCollectionClient(host,row,join(root,"first",row.path),p=>git("show",product+":"+p)));
+		for(const row of evidence.routes)added.named.push(await reinstallCollectionClient(host,row,join(root,"first",row.path),p=>git("show",product+":"+p),keepDeployment));
 	}
 	const compact=canonicalJson({scope: repair?"repaired-collection-fields-replay":"successor-installed-collection-fields",suite,product,verifier,hosted,log: sha256(log),...evidence,...added});
 	await writeFile(output,compact,{flag: "wx"});console.log(suite+" installed replay: "+sha256(compact));

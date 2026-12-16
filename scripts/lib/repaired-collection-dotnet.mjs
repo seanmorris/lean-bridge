@@ -16,8 +16,9 @@ const name="Lean.Collections",assembly="LeanBridge.Collections.dll";
  * @param row - Authenticated collection route and expected public observations.
  * @param file - Authenticated original nupkg.
  * @param caller - Original C# program, not a generated replay of the expected results.
+ * @param [keepDeployment] - Retain every file hash for comparing independent client builds.
  */
-export async function reinstallCollectionDotnet(row,file,caller)
+export async function reinstallCollectionDotnet(row,file,caller,keepDeployment=false)
 {
 	const image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;assert.match(image,/^sha256:[0-9a-f]{64}$/u);
 	const command=await realpath(process.env.LEAN_BRIDGE_DOTNET),scratch=await mkdtemp(join(tmpdir(),"lb-collections-nuget-")),root=join(scratch,"consumer");
@@ -36,7 +37,7 @@ export async function reinstallCollectionDotnet(row,file,caller)
 		for(const [p,v] of Object.entries(native))assert.deepEqual(context.outputs[p],v);
 		const version=calls.version,expected=["collections-dotnet-ok",calls.checks,calls.calls,calls.rejected].join(":");
 		await runIsolatedNugetDeployment({scratch,root,context,version,image,expected: expected+"\n"});
-		return {archive: row.archive.sha256,resolved,sdk,version,image,caller: calls.source,host: context.interpreter.sha256,inner: row.inner,api: api.sha256,native,deployed: sha256(canonicalJson(context.outputs)),installed: expected,relocated: expected};
+		return {archive: row.archive.sha256,resolved,sdk,version,image,caller: calls.source,host: context.interpreter.sha256,inner: row.inner,api: api.sha256,native,deployed: sha256(canonicalJson(context.outputs)),...keepDeployment?{deployment: context.outputs}:{},installed: expected,relocated: expected};
 	}
 	finally
 	{await rm(scratch,{recursive: true});}

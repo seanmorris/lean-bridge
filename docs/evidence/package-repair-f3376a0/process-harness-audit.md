@@ -811,7 +811,15 @@ The [interpreter proof audit](portable-language-proof-process-audit.json) rechec
 
 Follow the [language proof instructions](README.md#proof-arguments-in-wheels-gems-and-crates) for Python and Ruby. Name the outputs `proof-$release-$profile.json` for `earlier` and `repaired` with each profile, `python` and `ruby`. Run `node scripts/collect-stock-portable-process-audit.mjs language-proof "$scratch" "$scratch/audit.json"`.
 
-## Python collections: exact guarded replays
+## Collection clients in Python, Ruby and .NET
+
+The [paired audit](managed-collections-process-audit.json) indexes 32 Python,
+32 Ruby and 40 .NET field positions after removing cases already covered
+by the base applications. It verifies six complete reports. It does not
+count the Cargo client, which already required empty stderr from both the
+installed example and the documentation example before and after relocation.
+
+### Python
 
 The fresh [original](python-collections-control.json) and [repaired](python-collections.json) receipts match the linked files byte for byte. Their SHA-256 values are `ecf5a0cff939235652d44822335b023c2b6b0e29e5fc1c51e3ba81dd0aa21dd0` and `fc42e8cdaf72b16fb6a41c65f90dbb6fe8b68b028d2e734a62b1ee12e104f8f1`, respectively. No fields were dropped or rewritten. For each product and both authors, pip installed by name on Python 3.11.18 with each supported backport (4.6.0 and 4.16.0) and on Python 3.12.16 without a backport. The application and import probe ran before and after moving each of the 12 installations.
 
@@ -819,10 +827,33 @@ The guard, interpreter worker, outer worker and both replay entrypoints were the
 
 ```sh
 node scripts/rehearse-collection-install.mjs python "$scratch/python-collections-control.json"
-node scripts/replay-successor-collection-fields.mjs --repair python 49003981595 150727085929 "$repaired" "$scratch/python-collections-repair.json"
+node scripts/replay-successor-collection-fields.mjs --repair python 49003981595 150727085929 "$repaired" "$scratch/python-collections.json"
 cmp "$scratch/python-collections-control.json" docs/evidence/package-repair-f3376a0/python-collections-control.json
-cmp "$scratch/python-collections-repair.json" docs/evidence/package-repair-f3376a0/python-collections.json
+cmp "$scratch/python-collections.json" docs/evidence/package-repair-f3376a0/python-collections.json
 ```
+
+### Ruby and .NET
+
+Keep the two Python files above. Use MRI 3.3.12, the matching RubyGems
+executable, .NET SDK 8.0.424 and the runtime image recorded in the
+[NuGet control](dotnet-collections-control.json). Set `LEAN_BRIDGE_RUBY`,
+`LEAN_BRIDGE_GEM` and `LEAN_BRIDGE_DOTNET` to absolute executable paths
+and `LEAN_BRIDGE_NATIVE_REPLAY_IMAGE` to the image ID.
+
+```sh
+node scripts/rehearse-collection-install.mjs ruby "$scratch/ruby-collections-control.json"
+node scripts/replay-successor-collection-fields.mjs --repair ruby 49003388604 150725174503 "$repaired" "$scratch/ruby-collections.json"
+node scripts/rehearse-collection-install.mjs --keep-deployment dotnet "$scratch/dotnet-collections-historical.json"
+node scripts/replay-successor-collection-fields.mjs --repair --keep-deployment dotnet 49001773476 150719971800 "$repaired" "$scratch/dotnet-collections-repaired.json"
+node scripts/collect-stock-managed-process-audit.mjs collections "$scratch" "$scratch/collection-audit.json"
+```
+
+Both Ruby installs matched the original receipts byte for byte. The .NET
+replay saves all nine deployed files' sizes and hashes per route. Only
+`Consumer.dll` and `Consumer.pdb` may differ between the two directories.
+The collector recomputes the deployment digest, checks the package assembly
+and four native libraries against the originals, and compares all remaining
+files across releases. A new audit can have different client hashes.
 
 ## Replaying a report versus collecting a new one
 

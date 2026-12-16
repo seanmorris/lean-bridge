@@ -17,11 +17,13 @@ import {reinstallCollectionDotnet} from "./repaired-collection-dotnet.mjs";
  * @param row - Original collections report for a single author route.
  * @param dir - Directory containing the original handoff and optional Cargo vendor bundle.
  * @param file - Byte reader for the immutable product's original public sources.
+ * @param [keepDeployment] - Include the SDK-free deployment manifest for the NuGet process audit.
  */
-export async function reinstallCollectionClient(host,row,dir,file)
+export async function reinstallCollectionClient(host,row,dir,file,keepDeployment=false)
 {
 	assert.equal(host,row.host);const handoff=join(dir,"handoff");
-	if(host==="dotnet")return reinstallCollectionDotnet(row,join(handoff,row.archive.path),file("tests/fixtures/collection-consumers/dotnet.cs"));
+	if(host==="dotnet")return reinstallCollectionDotnet(row,join(handoff,row.archive.path),file("tests/fixtures/collection-consumers/dotnet.cs"),keepDeployment);
+	assert.equal(keepDeployment,false,"Only NuGet has a deployment manifest");
 	if(host==="python"||host==="ruby")
 	{
 		const py=host==="python",wrap=JSON.parse(process.env.LEAN_BRIDGE_SCRIPTING_RUNNER_JSON??"[]");
