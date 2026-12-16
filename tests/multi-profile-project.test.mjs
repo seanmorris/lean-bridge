@@ -21,6 +21,7 @@ import { assertRelocatedPackageSet } from "./helpers/package-set.mjs";
 import { assertPackagedSourceNotices } from "./helpers/source-notices.mjs";
 import { assertPackagedMetadata, packageMetadataFixture } from "./helpers/package-metadata.mjs";
 import { brickMathRepository } from "./helpers/brick-math.mjs";
+import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_MULTI_PROFILE_TEST === "1";
 const engineRoot = process.cwd(), json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -177,6 +178,19 @@ test("a late PHP-Wasm failure removes the completed npm profile and preserves so
 	assert.deepEqual((await readdir(directory)).sort(), ["project", "runtime"]);
 });
 
+// All three SDKs resolve shared libraries at $ORIGIN/../lib. Relocate the
+// executable and its SDK together, then run without build-time search paths.
+const runSdkConsumer = async (install, root, moduleName, source, cpp = false) => {
+	const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_LIBDIR: join(root, "lib/pkgconfig") };
+	const run = (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env });
+	const flags = await pkgConfigArguments(run, moduleName, install, env);
+	await mkdir(join(root, "bin"), { recursive: true });
+	await run(cpp ? "c++" : "cc", [cpp ? "-std=c++20" : "-std=c11", source, ...flags, "-o", join(root, "bin/consumer")], install, env);
+	const deployed = join(install, "deployed");
+	await rename(root, deployed);
+	return run(join(deployed, "bin/consumer"), [], install, { PATH: "/no-tools" });
+};
+
 for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages agree after relocation and run without their source trees`, { skip: !enabled, timeout: 900000 }, async t => {
 	const context = await lakeWorkspaceFixture(t, variant);
 	const path = await customLakeRoot(context);
@@ -295,14 +309,7 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 		await processBuildRunner.capture({ command: "tar", args: ["-xzf", join(builds[0].output, pkg.archives[0].path), "-C", install] });
 		const root = join(install, (await readdir(install))[0]);
 		await saveLakeFile(install, "consumer.c", '#include "shop_wasmtime.h"\n#include <assert.h>\n#include <stdio.h>\nint main(void) { shop_wasmtime *session; assert(!shop_wasmtime_open(&session)); wasmtime_component_val_t input = {.kind = WASMTIME_COMPONENT_U32, .of.u32 = 20}, output = {0}; assert(!shop_wasmtime_call(session, "quote", &input, 1, &output)); printf("%u\\n", output.of.u32); wasmtime_component_val_delete(&output); shop_wasmtime_close(session); }\n');
-		const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_LIBDIR: join(root, "lib/pkgconfig") };
-		const flags = (await processBuildRunner.capture({ command: "pkg-config", args: ["--cflags", "--libs", "shop-wit"], env })).stdout.trim().split(/\s+/);
-		// The SDK's linker response file resolves shared libraries at $ORIGIN/../lib.
-		await mkdir(join(root, "bin"), { recursive: true });
-		await processBuildRunner.capture({ command: "cc", args: ["consumer.c", ...flags, "-o", join(root, "bin/consumer")], cwd: install, env });
-		const deployed = join(consumer, "shop-wit");
-		await rename(root, deployed);
-		assert.equal((await processBuildRunner.capture({ command: join(deployed, "bin/consumer"), args: [], env: { PATH: "/no-tools" } })).stdout.trim(), expected);
+		assert.equal((await runSdkConsumer(install, root, "shop-wit", "consumer.c")).stdout.trim(), expected);
 	}
 	if(nativeTargets.includes("pypi"))
 	{
@@ -352,9 +359,6 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 			? `#include "${p}.hpp"\n#include <cassert>\nint main() { assert(lean_bridge::${p}::${context.names.operation}(20) == ${expected}); }\n`
 			: `#include "${p}.h"\n#include <assert.h>\nint main(void) { uint32_t result = 0; ${p}_error error = {0}; assert(${p}_${context.names.operation}(20, &result, &error) == ${p.toUpperCase()}_STATUS_OK); assert(result == ${expected}); }\n`;
 		await saveLakeFile(install, `main.${ext}`, source);
-		const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: join(packageRoot, "lib/pkgconfig") };
-		const flags = (await processBuildRunner.capture({ command: "pkg-config", args: ["--cflags", "--libs", manifest.pkgConfig], env })).stdout.trim().split(/\s+/);
-		await processBuildRunner.capture({ command: target === "cpp" ? "c++" : "cc", args: [target === "cpp" ? "-std=c++20" : "-std=c11", join(install, `main.${ext}`), ...flags, "-o", join(install, "consumer")], env });
-		await processBuildRunner.capture({ command: join(install, "consumer"), args: [], env });
+		await runSdkConsumer(install, packageRoot, manifest.pkgConfig, `main.${ext}`, target === "cpp");
 	}
 });

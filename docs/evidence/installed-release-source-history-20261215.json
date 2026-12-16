@@ -298,6 +298,72 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "previousCommit": "20cdc1774751008fcdb1cc327bd02dea9c146fcc",
+      "currentSha256": "cadd6e3793f0cbd22d8c2e03325140ba08a28a57845c63f8df1739913c85f7af",
+      "edits": [
+        {
+          "start": 923998,
+          "current": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
+          "previous": "          \"sha256\": \"f08862fb840bd10e85560f5f88eabca404a2c4323523f65063dbdd629800776e\"\n"
+        },
+        {
+          "start": 933643,
+          "current": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
+          "previous": "          \"sha256\": \"f08862fb840bd10e85560f5f88eabca404a2c4323523f65063dbdd629800776e\"\n"
+        },
+        {
+          "start": 944674,
+          "current": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
+          "previous": "          \"sha256\": \"f08862fb840bd10e85560f5f88eabca404a2c4323523f65063dbdd629800776e\"\n"
+        },
+        {
+          "start": 954333,
+          "current": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
+          "previous": "          \"sha256\": \"f08862fb840bd10e85560f5f88eabca404a2c4323523f65063dbdd629800776e\"\n"
+        },
+        {
+          "start": 964174,
+          "current": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
+          "previous": "          \"sha256\": \"f08862fb840bd10e85560f5f88eabca404a2c4323523f65063dbdd629800776e\"\n"
+        },
+        {
+          "start": 974275,
+          "current": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
+          "previous": "          \"sha256\": \"f08862fb840bd10e85560f5f88eabca404a2c4323523f65063dbdd629800776e\"\n"
+        }
+      ],
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "4b2a30d966761496d84f6e2468cdf9dc8d4c1211e2258410cc58312e12f7c18b"
+    },
+    {
+      "baseline": "20cdc1774751008fcdb1cc327bd02dea9c146fcc",
+      "currentSha256": "590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5",
+      "edits": [
+        {
+          "start": 1465,
+          "current": "import { pkgConfigArguments } from \"./helpers/pkg-config-arguments.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 11602,
+          "current": "// All three SDKs resolve shared libraries at $ORIGIN/../lib. Relocate the\n// executable and its SDK together, then run without build-time search paths.\nconst runSdkConsumer = async (install, root, moduleName, source, cpp = false) => {\n\tconst env = { PATH: \"/usr/bin:/bin\", PKG_CONFIG_LIBDIR: join(root, \"lib/pkgconfig\") };\n\tconst run = (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env });\n\tconst flags = await pkgConfigArguments(run, moduleName, install, env);\n\tawait mkdir(join(root, \"bin\"), { recursive: true });\n\tawait run(cpp ? \"c++\" : \"cc\", [cpp ? \"-std=c++20\" : \"-std=c11\", source, ...flags, \"-o\", join(root, \"bin/consumer\")], install, env);\n\tconst deployed = join(install, \"deployed\");\n\tawait rename(root, deployed);\n\treturn run(join(deployed, \"bin/consumer\"), [], install, { PATH: \"/no-tools\" });\n};\n\n",
+          "previous": ""
+        },
+        {
+          "start": 22638,
+          "current": "\t\tassert.equal((await runSdkConsumer(install, root, \"shop-wit\", \"consumer.c\")).stdout.trim(), expected);\n",
+          "previous": "\t\tconst env = { PATH: \"/usr/bin:/bin\", PKG_CONFIG_LIBDIR: join(root, \"lib/pkgconfig\") };\n\t\tconst flags = (await processBuildRunner.capture({ command: \"pkg-config\", args: [\"--cflags\", \"--libs\", \"shop-wit\"], env })).stdout.trim().split(/\\s+/);\n\t\t// The SDK's linker response file resolves shared libraries at $ORIGIN/../lib.\n\t\tawait mkdir(join(root, \"bin\"), { recursive: true });\n\t\tawait processBuildRunner.capture({ command: \"cc\", args: [\"consumer.c\", ...flags, \"-o\", join(root, \"bin/consumer\")], cwd: install, env });\n\t\tconst deployed = join(consumer, \"shop-wit\");\n\t\tawait rename(root, deployed);\n\t\tassert.equal((await processBuildRunner.capture({ command: join(deployed, \"bin/consumer\"), args: [], env: { PATH: \"/no-tools\" } })).stdout.trim(), expected);\n"
+        },
+        {
+          "start": 27501,
+          "current": "\t\tawait runSdkConsumer(install, packageRoot, manifest.pkgConfig, `main.${ext}`, target === \"cpp\");\n",
+          "previous": "\t\tconst env = { PATH: \"/usr/bin:/bin\", PKG_CONFIG_PATH: join(packageRoot, \"lib/pkgconfig\") };\n\t\tconst flags = (await processBuildRunner.capture({ command: \"pkg-config\", args: [\"--cflags\", \"--libs\", manifest.pkgConfig], env })).stdout.trim().split(/\\s+/);\n\t\tawait processBuildRunner.capture({ command: target === \"cpp\" ? \"c++\" : \"cc\", args: [target === \"cpp\" ? \"-std=c++20\" : \"-std=c11\", join(install, `main.${ext}`), ...flags, \"-o\", join(install, \"consumer\")], env });\n\t\tawait processBuildRunner.capture({ command: join(install, \"consumer\"), args: [], env });\n"
+        }
+      ],
+      "path": "tests/multi-profile-project.test.mjs",
+      "previousSha256": "f08862fb840bd10e85560f5f88eabca404a2c4323523f65063dbdd629800776e"
+    },
+    {
       "previousCommit": "d35528dad01929c43ad0318b9d6205a1a9444418",
       "currentSha256": "4b2a30d966761496d84f6e2468cdf9dc8d4c1211e2258410cc58312e12f7c18b",
       "edits": [
