@@ -1,0 +1,99 @@
+{
+  "positions": [
+    "python/fin/ordinary-source/callback-parameter",
+    "ruby/fin/ordinary-source/callback-parameter",
+    "rust/fin/ordinary-source/callback-parameter",
+    "python/fin/reviewed-ir/callback-parameter",
+    "ruby/fin/reviewed-ir/callback-parameter",
+    "rust/fin/reviewed-ir/callback-parameter",
+    "python/fin/ordinary-source/callback-result",
+    "ruby/fin/ordinary-source/callback-result",
+    "rust/fin/ordinary-source/callback-result",
+    "python/fin/reviewed-ir/callback-result",
+    "ruby/fin/reviewed-ir/callback-result",
+    "rust/fin/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "language-fin-ordinary-control": {
+      "baseline": "4a9c59476406419a2fba26db27a20d3d7cce72f4ae08a832c1e25238ec35d8f3",
+      "executables": [
+        {
+          "bounds": "d49a27b995e2a9dfe3bf42362afe7cc4941ccede897e2d5d19f34203e92c4d8c",
+          "consumer": "d07c3a9169de4d8cf63aeeaec84fca18789462393cba83a7b385c75673723d29"
+        }
+      ],
+      "observed": "e56ccac7ab44d8763d0f46ab3a418259df6d9392356d1fdf175d07d10d3c2a57"
+    },
+    "language-fin-ordinary-repair": {
+      "baseline": "7822867f5ee484dd1b1c01c7dc554f27464fad423bc3dad9be2c377065ef6b93",
+      "executables": [
+        {
+          "bounds": "38dc1b50d5d63271d72193db14545344a467a54de9e47f51063d071e5eb6995c",
+          "consumer": "3b043606701cc3f952d1e69e3b5a4d1aaf8a581749f570c2f96e0ea9fc185cdb"
+        }
+      ],
+      "observed": "081ab1eb02e2531f28ac30c2e0c9d35006a2821d9171d442e7416354d69d1bd0"
+    },
+    "language-fin-reviewed-control": {
+      "baseline": "82ee83d36d7b6c6f5d3eb8e3d21256adfc708ff5e4917b74888cb594c9e01c01",
+      "executables": [
+        {
+          "bounds": "b92a417bb51179401499ba49fb7fb23c2f30fff16d20e970c31296b339cfb5c4",
+          "consumer": "4ad0342d43284a561fb0bfa8970dcfd37b53c2c10bc01e921b2cc44522c555e7"
+        }
+      ],
+      "observed": "f71495b3b20458c0bf20f882fb8b880056113d8e43288657145d638cff3b67b6"
+    },
+    "language-fin-reviewed-repair": {
+      "baseline": "263b7bc3a481c0f02cfe3d3b61211e64bca1dae20fcf9815a31fa9ad308d0c32",
+      "executables": [
+        {
+          "bounds": "d62e9dfc32816b1ff38b982785c43769e7a12a54e45f4c187e4c5e9f02e38891",
+          "consumer": "4e49e4a2ef13e3c8f911622aefd343e939b7501bc820e4460353f33c43043048"
+        }
+      ],
+      "observed": "920cc534d785975c0b33daaf00243dbb01850566908cd3ff43e445dab96ceb80"
+    },
+    "option-fin-ordinary-control": {
+      "baseline": "115c106de479477a19eb6a264a39da410e0da123fb80ebb9aa2dc24e94f9c377",
+      "executables": [
+        {
+          "bounds": "f1b418cd0d7f2f647f2eb2a1692ef3772f8a703036778092c98132afb8fff344",
+          "consumer": "d21e0164171e2aaeba2ca84c1a63521faa6ad52a56cc7c7f01dab1aa7864b163"
+        }
+      ],
+      "observed": "a427f1b1abaadb133ec5bb26a741250c9ce8de91157b721d4534e32e45b1d084"
+    },
+    "option-fin-ordinary-repair": {
+      "baseline": "e8d008b4a11081de783196d97ff58876019398fcecd8dcf3117295a2fdd9513c",
+      "executables": [
+        {
+          "bounds": "c45c96d7c75428f14371e74444c6ee92284bb1aeb27a2adb30bc3a7894e58875",
+          "consumer": "5b4885c8ffa8e98f4ac0f39020ab3f2daa8dd17b8b89276789ff7bc42214edc2"
+        }
+      ],
+      "observed": "7359dd011cfe4395d851f4a9fd845d438fdcd86db882d1898a5dfcb7929d9c49"
+    },
+    "option-fin-reviewed-control": {
+      "baseline": "fce1965b3be07c750fe6b0aa9cdf9762755decfda7d7b7f3c4be183fb89767c7",
+      "executables": [
+        {
+          "bounds": "8bf2e6028c3b02527015044614747bc68fe84c4a5855515c7f2cfccd46a68083",
+          "consumer": "8924860b29b3b900206c586f57050f3fb6ed5e65be3755a2b87b12d4dce3a643"
+        }
+      ],
+      "observed": "5da1fb9195aeda5bda852ab3bd13887e629fb320003f922f5c3f1883bef00277"
+    },
+    "option-fin-reviewed-repair": {
+      "baseline": "5ab47904132360fa2b749fc38c3b12a29da9546563ce56c64ef969070b4dcf5e",
+      "executables": [
+        {
+          "bounds": "4ff5fe0de9623848530ad8564c4a2e756091b9181af35aa48457854f4f021f54",
+          "consumer": "6d6da250aca02630274915519fddc9c7626bad97a01bc51c0b4e58bce35c35e6"
+        }
+      ],
+      "observed": "ce7ae197af084e8a1717f25db71b481606c11801a0d17cbc838692ec8c3bfd3e"
+    }
+  },
+  "suite": "bounded-callbacks"
+}

@@ -317,6 +317,40 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
+for(const [suite,pin,count,total] of [
+	["owner-fields","8e1853f63825924319fcd1a8feba8695ac4398c9a52523d7b1f6cd7c4f3dfa80",6,24]
+	, ["bounded-callbacks","522f2efec4352cf070f013c8776454e7d2029b5c99724cb77be07d8422e99454",12,8]
+])
+	test(suite+" binds every original and repaired host report",async()=>{
+		const raw=await read("portable-"+suite+"-process-audit");
+		assert.equal(sha256(raw),pin);
+		const receipt=JSON.parse(raw);
+		assert.equal((await portableProcessAudit(suite,receipt)).positions.length,count);
+		const names=Object.keys(receipt.reports),rust=names.filter(name=>receipt.reports[name].executables.length);
+		assert.equal(names.length,total);
+		assert.equal(rust.length,8);
+		for(const name of rust)assert.equal(receipt.reports[name].executables.length,1);
+		for(const change of [
+			rows=>{delete rows[names[0]];}
+			, rows=>{rows[names[0]].observed="4".repeat(64);}
+			, rows=>{rows[rust[0]].executables[0].consumer="5".repeat(64);}
+		]) {
+			const bad=structuredClone(receipt);
+			change(bad.reports);
+			await assert.rejects(portableProcessAudit(suite,bad));
+		}
+	});
+
+test("a Rust rebuild cannot mask a different Claim or bounded callback observation",async()=>{
+	const owner=JSON.parse(await read("portable-owner-controls")).routes["ordinary-full"].hosts.python;
+	const bounded=JSON.parse(await read("portable-bounded-callback-installs")).suites["language-fin"].controls[0];
+	owner.trials[0].observations=null;
+	bounded.hosts.rust.trials[0].executables.consumer="4".repeat(64);
+	bounded.hosts.python.trials[1].observations=null;
+	await assert.rejects(portableProcessAudit("owner-fields",async()=>owner),/ordinary-full-control-python/u);
+	await assert.rejects(portableProcessAudit("bounded-callbacks",async()=>bounded),/language-fin-ordinary-control/u);
+});
+
 test("only the matching guarded callback package can establish an outer result or weighted field",async()=>{
 	const subtype="callback-subtype",checked="callback-checked-record";
 	for(const [suite,position,other] of [[subtype,"result",checked],[checked,"field",subtype]])

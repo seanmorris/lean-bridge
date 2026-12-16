@@ -137,6 +137,8 @@ const derived={
 	, "exact-install": async record=>(await exactInstallAudit(record)).positions
 	, "portable-callback-subtype": record=>portableSiteCases("callback-subtype",record)
 	, "portable-callback-checked-record": record=>portableSiteCases("callback-checked-record",record)
+	, "portable-owner-fields": async record=>(await portableProcessAudit("owner-fields",record)).positions
+	, "portable-bounded-callbacks": async record=>(await portableProcessAudit("bounded-callbacks",record)).positions
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
 	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)

@@ -14,10 +14,45 @@ import {languageProofPositions,languageProofReceipts} from "./repaired-language-
 import {installedRustWorkerInventory} from "./repaired-rust-worker-installs.mjs";
 import {repairedCpanInventory} from "./repaired-cpan-inventory.mjs";
 import {repairedTariffPositions} from "./repaired-perl-tariff.mjs";
+import {installedStockPortableFinPositions} from "./stock-portable-fin-install-index.mjs";
+import {installedPortableOwnerFields} from "./portable-owner-installs.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
 const hash=value=>sha256(canonicalJson(value));
 const rust=run=>run.rust[0].executables;
+
+/**
+ * Compare both releases of each bounded argument and optional reply client.
+ *
+ * @param check - Compare each entire installation with its authenticated row.
+ */
+async function boundedCallbacks(check)
+{
+	const raw=await read("portable-bounded-callback-installs");
+	const positions=await installedStockPortableFinPositions(()=>raw,new Set());
+	for(const [suite,{controls,repairs}] of Object.entries(JSON.parse(raw).suites))
+		for(const [stage,rows] of [["control",controls],["repair",repairs]])
+			for(const row of rows)
+				await check([suite,row.route,stage].join("-"),row,r=>r.hosts.rust.trials.map(t=>t.executables));
+	return positions;
+}
+
+/**
+ * Verify every owned-field host in full and result-only mode, before and
+ * after relocation. Only Rust's two downstream binaries are locally built.
+ *
+ * @param check - Reconstruct a fresh guest report from its own release.
+ */
+async function ownerFields(check)
+{
+	const control=await read("portable-owner-controls"),repair=await read("portable-owner-installs");
+	const positions=installedPortableOwnerFields(control,repair,new Set());
+	for(const [stage,raw] of [["control",control],["repair",repair]])
+		for(const [route,{hosts}] of Object.entries(JSON.parse(raw).routes))
+			for(const [host,row] of Object.entries(hosts))
+				await check([route,stage,host].join("-"),row,r=>host==="rust"?r.trials.map(t=>t.executables):[]);
+	return positions;
+}
 
 /**
  * Reconstruct each historical nested control from the old upload and the common named observations.
@@ -257,7 +292,11 @@ export async function portableProcessAudit(suite,source)
 	if(suite==="language-proof")return proofWorkers(source);
 	if(suite==="rust-workers")return rustWorkerAudit(source);
 	if(["cpan-corpus","perl-tariff"].includes(suite))return cpanAudit(suite,source);
-	const handlers={nested,"direct-fin": directFin,ticket,specializations,recursive: callback,"alias-callbacks": callback};
+	const handlers={
+		nested,"direct-fin": directFin,ticket,specializations
+		, recursive: callback,"alias-callbacks": callback
+		, "bounded-callbacks": boundedCallbacks,"owner-fields": ownerFields
+	};
 	assert.ok(Object.hasOwn(handlers,suite)||Object.hasOwn(repairedPortableReceipts,suite));
 	const full=typeof source==="function",reports={};
 	const check=async(name,baseline,outputs)=>{

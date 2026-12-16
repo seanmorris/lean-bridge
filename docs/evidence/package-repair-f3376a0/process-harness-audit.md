@@ -971,6 +971,24 @@ Use the [portable replay commands](README.md) with the pinned consumer tools. In
 
 The same check covers [checked-record callbacks](portable-callback-checked-record-process-audit.json) (24 positions), [Subtype callbacks](portable-callback-subtype-process-audit.json) (12), [recursive values](portable-recursive-process-audit.json) (24) and [alias callbacks](portable-alias-callbacks-process-audit.json) (12). Name the fresh repaired reports `portable-$suite.json`, using `callback-checked-record`, `callback-subtype`, `recursive` or `alias-callbacks` as the suite.
 
+The [Claim field audit](portable-owner-fields-process-audit.json) checks six
+positions across Python, Ruby and Rust. Run the [Claim installers](README.md#portable-claim-resource-fields)
+for both releases and both author routes, with the full and result-only
+interfaces. Save each report as `$route-$stage-$host.json`, for example
+`ordinary-full-control-python.json`. Pass `owner-fields` to the collector.
+
+The [bounded callback audit](portable-bounded-callbacks-process-audit.json)
+checks twelve positions. Run the [Fin callback installers](README.md#direct-fin-parameters-and-results-in-python-ruby-and-rust)
+for `language-fin` and `option-fin` on each route. Save the reports as
+`$suite-$route-$stage.json`, for example `option-fin-reviewed-repair.json`.
+Pass `bounded-callbacks` to the collector.
+
+Use `control` for the original release and `repair` for the repaired one.
+Both audits compare every report with its own release, including both
+Python versions and all observations before and after relocation. The only
+values allowed to vary are the hashes of the two locally compiled Rust
+programs. The audit retains those hashes and the digest of the full report.
+
 The index also checks the [outer return](portable-subtype-export-result.json)
 and [weighted field](portable-weighted-subtype-field.json) against the
 matching guarded package. These add six positions each across Python,
