@@ -1411,6 +1411,27 @@ node scripts/run-candidate-clr-worker-delivery.mjs --repair "$repaired" "$scratc
 node scripts/collect-stock-managed-process-audit.mjs clr-workers "$scratch" "$scratch/clr-audit.json"
 ```
 
+## Perl checked callbacks
+
+The [Fin and Subtype audit](portable-perl-checked-process-audit.json)
+checks ten positions against the [original](perl-checked-control.json)
+and [repaired](perl-checked-installs.json) reports. Each of the eight
+suite, route and release combinations ran on four Perl builds with
+both prebuilt and locally compiled XS. All 64 installations reproduced
+the cold and relocated outcomes, loaded providers, resolver traces and
+package files without terminal diagnostics.
+
+The comparison retains five local installer digests per installation:
+two `.packlist` files, two CPAN `.meta` installation records and
+`perllocal.pod`. Their paths and byte counts must match. In sorted path
+order the verifier applies these hashes to the authenticated inventory,
+recomputes its digest, and validates the entire report again.
+
+Follow the [checked callback instructions](README.md#perl-checked-callbacks-bounded-fields-and-positive-results).
+Keep the files named `$suite-$route-$stage-stock.json`, for example
+`fin-ordinary-control-stock.json` and `subtype-reviewed-repair-stock.json`.
+Run `node scripts/collect-stock-portable-process-audit.mjs perl-checked "$scratch" "$scratch/checked-audit.json"`.
+
 ## Perl Tariff callbacks and resources
 
 The [guarded Tariff replay](portable-perl-tariff-process-audit.json) rechecks 24 positions using 16 independent installs: both authors, four Perl ABIs and two XS modes. All application observations, relocations, runtime and component install receipts and XS traces agree with the [original comparison](perl-tariff.json). Only the installation directory hashes differ. The verifier checks both hosted builds against each independent install.

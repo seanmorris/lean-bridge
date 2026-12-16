@@ -356,6 +356,21 @@ test("portable signature and packet clients reject a missing relocated call on t
 	}
 });
 
+test("all 64 checked Perl installs reconstruct their inventory and delivery evidence",async()=>{
+	const raw=await read("portable-perl-checked-process-audit");
+	assert.equal(sha256(raw),"51c0d61b86648666c2ab3759bded07fd9cad214d5c8bf8f95ea13b0193984751");
+	const receipt=JSON.parse(raw),reports=Object.values(receipt.reports);
+	assert.equal((await portableProcessAudit("perl-checked",receipt)).positions.length,10);
+	assert.equal(reports.length,8);
+	for(const report of reports)
+	{
+		assert.equal(report.metadata.length,8);
+		assert.ok(report.metadata.every(row=>row.length===5));
+	}
+	reports.at(-1).metadata[7][4]="1".repeat(64);
+	await assert.rejects(portableProcessAudit("perl-checked",receipt),assert.AssertionError);
+});
+
 test("Perl installer metadata cannot mask a changed payload, provider, byte count or XS mode",async()=>{
 	const {stock}=JSON.parse(await read("perl-checked-control")).records["fin-ordinary"];
 	for(const change of [

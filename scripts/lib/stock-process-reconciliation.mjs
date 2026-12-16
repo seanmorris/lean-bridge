@@ -141,6 +141,7 @@ const derived={
 	, "portable-owner-fields": async record=>(await portableProcessAudit("owner-fields",record)).positions
 	, "portable-bounded-callbacks": async record=>(await portableProcessAudit("bounded-callbacks",record)).positions
 	, "portable-signatures": async record=>(await portableProcessAudit("signatures",record)).positions
+	, "portable-perl-checked": async record=>(await portableProcessAudit("perl-checked",record)).positions
 	, "managed-clr-workers": async record=>(await managedProcessAudit("clr-workers",record)).positions
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
