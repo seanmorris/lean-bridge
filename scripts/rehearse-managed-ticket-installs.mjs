@@ -1,6 +1,5 @@
 /** @file Independently compile and run the four installed Ticket field callers from one authenticated historical upload at a time. */
 import assert from "node:assert/strict";
-import {execFileSync} from "node:child_process";
 import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {access,mkdtemp,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -13,7 +12,7 @@ import {checkUploadEvent} from "./lib/candidate-actions-upload.mjs";
 import {checkHistoricalTicketInstalls} from "./lib/managed-ticket-control-inventory.mjs";
 const [checkout,dest,...extra]=process.argv.slice(2);assert.ok(checkout&&dest&&!extra.length);
 const container=process.env.LEAN_BRIDGE_TICKET_REPLAY_CONTAINER,cache=process.env.LEAN_BRIDGE_TICKET_ARCHIVES;
-const docker=(...args)=>execFileSync("docker",args,{encoding: "utf8",timeout: 900000,maxBuffer: 8<<20});
+const docker=(...args)=>runCleanStockApplication("docker",args,{timeout: 900000,maxBuffer: 8<<20});
 if(container)
 {
 	assert.match(container,/^[a-f0-9]{64}$/u);const [c]=JSON.parse(docker("inspect",container));

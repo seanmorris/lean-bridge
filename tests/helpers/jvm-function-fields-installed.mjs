@@ -9,7 +9,7 @@ import {projectOwnedJvm} from "../../src/build/owned-jvm-projection.mjs";
 import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-receipt.mjs";
 import {projectApplicationPackage} from "./application-package-projection.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication,runNativeTool as run} from "./native-effect-consumers.mjs";
 import {copyPackageSetHandoff} from "./package-set.mjs";
 import {prepareStagedQuoteProject, checkStagedQuoteIdentities, checkApplicationFunctionPositions, checkTicketExchangePositions} from "./staged-quote-project.mjs";
 
@@ -176,7 +176,7 @@ test("Java and Kotlin clients retain, repack and return functions from installed
 		if(!modules)
 		{
 			await run(join(jdk,"bin/jlink"),["--module-path",join(jdk,"jmods"),"--add-modules","java.base","--no-header-files","--no-man-pages","--output",runtime],work,env);
-			modules=await run(java,["--list-modules"],work,clean);
+			modules=await runNativeApplication(java,["--list-modules"],work,clean);
 			assert.match(modules,/^java\.base@22(?:[.][\w.+-]+)?$/u);
 			await assert.rejects(access(join(runtime,"bin/javac")),{code: "ENOENT"});
 		}
@@ -187,7 +187,10 @@ test("Java and Kotlin clients retain, repack and return functions from installed
 		{
 			const scratch=await mkdtemp(join(deployment,"runtime-"));
 			compiled[lang]=await digest(join(deployment,"classes",main+".class"));
-			results[lang]=parse(await run(java,["--enable-native-access=ALL-UNNAMED","-Xcheck:jni","-XX:ActiveProcessorCount=1","-Xmx192m","-Djava.io.tmpdir="+scratch,"-cp",["classes",...Object.keys(deployed)].join(delimiter),main],deployment,{...clean,TMPDIR: scratch}),lang.endsWith("Input"),lang.endsWith("Incoming"),application);
+			const output=application&&env.LEAN_BRIDGE_TICKET_JVM_CONTAINER==="1"
+				?await (await import("../../scripts/lib/repaired-jvm-recursive-installs.mjs")).runTicketJvm(work,scratch,route,Object.keys(deployed),main)
+				:await runNativeApplication(java,["--enable-native-access=ALL-UNNAMED","-Xcheck:jni","-XX:ActiveProcessorCount=1","-Xmx192m","-Djava.io.tmpdir="+scratch,"-cp",["classes",...Object.keys(deployed)].join(delimiter),main],deployment,{...clean,TMPDIR: scratch});
+			results[lang]=parse(output,lang.endsWith("Input"),lang.endsWith("Incoming"),application);
 			// The process has exited and its result and bytecode hash are recorded.
 			// Do not carry another extracted copy of the native runtime into the next client.
 			await rm(scratch,{recursive: true});

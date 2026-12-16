@@ -6,6 +6,7 @@ import {join} from "node:path";
 import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {runInstalledJvm} from "../scripts/lib/stock-jvm-application.mjs";
+import {runTicketJvm} from "../scripts/lib/repaired-jvm-recursive-installs.mjs";
 import {runCorpusApplication,runSdkApplication} from "./helpers/installed-sdk-application.mjs";
 import {runNativeApplication,runNativeTool,runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
@@ -174,6 +175,42 @@ test("stock discovery separates imported and historical tool calls from checked 
 	assert.deepEqual(report.toolCalls.map(site=>site.executable),["cc","npm","mvn"]);
 	assert.deepEqual(report.guardCalls.map(site=>site.executable),["client"]);
 	assert.deepEqual(report.launches,[]);
+});
+
+test("Ticket runtime transport cannot replace a class, switch route or inject a JAR",()=>{
+	const jars=["tariff-quotes-1.0.0.jar","kotlin-stdlib-2.2.0.jar","annotations-13.0.jar"];
+	const invalid=(route,files,main)=>assert.throws(()=>runTicketJvm("unused","unused",route,files,main),assert.AssertionError);
+	invalid("../ordinary",jars,"JavaApplication");
+	invalid("reviewed",[...jars,"extra.jar"],"JavaApplication");
+	invalid("ordinary",jars,"Other");
+});
+
+test("Ticket Docker diagnostics stop the rehearsal before a successful reply can advance it",async t=>{
+	const root=await mkdtemp(join(tmpdir(),"ticket-docker-guard-"));
+	t.after(()=>rm(root,{recursive: true,force: true}));
+	const container="a".repeat(64),dest=join(root,"ticket.json");
+	await writeFile(join(root,"docker"),`#!${process.execPath}
+const fs=process.getBuiltinModule("node:fs");
+fs.appendFileSync(process.env.LOG, process.argv[2]+"\\n");
+console.log(JSON.stringify([{Id:process.argv[3],State:{Running:true},HostConfig:{NetworkMode:"none",Privileged:false,NanoCpus:1e9},
+Mounts:[],Config:{Labels:{"leanbridge.suite":"vo1224-managed-ticket"}}}]));
+process.on("exit",()=>console.error("shutdown"));
+`,{mode: 0o700});
+	const env={PATH: root,LOG: join(root,"commands"),LEAN_BRIDGE_TICKET_REPLAY_CONTAINER: container};
+	assert.throws(()=>runCleanStockApplication(process.execPath,["scripts/rehearse-managed-ticket-installs.mjs",root,dest],{env}),/stock application emitted diagnostics/u);
+	assert.equal(await readFile(env.LOG,"utf8"),"inspect\n");
+	await assert.rejects(readFile(dest),{code: "ENOENT"});
+});
+
+test("Ticket exchange distinguishes JVM build progress from public JVM and PHP executions",async()=>{
+	for(const [name,command] of [["jvm-function-fields-installed","java"],["php-application-client","php"]])
+	{
+		const file="tests/helpers/"+name+".mjs";
+		const {guardCalls,toolCalls}=inspectStockHarnessSource(file,await readFile(file,"utf8"));
+		assert.equal(guardCalls.filter(site=>site.stderr==="require-empty"&&site.call.includes("("+command+",")).length,2,name);
+		assert.ok(!toolCalls.some(site=>site.call.includes("("+command+",")),name);
+		if(command==="java")assert.ok(toolCalls.some(site=>site.call.includes("K2JVMCompiler")));
+	}
 });
 
 test("shared captures are review sites, not checked applications or raw launches",()=>{
@@ -591,6 +628,11 @@ test("each receipt-producing worker must exit cleanly before its result is used"
 		const {guardCalls,launches}=inspectStockHarnessSource(path,await readFile(path,"utf8"));
 		assert.ok(guardCalls.some(site=>site.stderr==="require-empty"&&site.call.includes("process.execPath")),path);
 		assert.ok(!launches.some(site=>site.call.includes("process.execPath")),path);
+		if(name==="rehearse-managed-ticket-installs")
+		{
+			assert.ok(guardCalls.some(site=>site.executable==="docker"&&site.stderr==="require-empty"));
+			assert.equal(launches.length,0);
+		}
 	}
 });
 test("pure replay workers preserve terminal diagnostics independently of their inner application checks",async()=>{

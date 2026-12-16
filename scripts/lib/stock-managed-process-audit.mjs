@@ -12,10 +12,54 @@ import {installedStockEnvelope} from "./stock-recursive-envelope-evidence.mjs";
 import {compareNugetDeployments} from "./stock-nuget-path-audit.mjs";
 import {repairedJvmWorkerPositions} from "./repaired-jvm-worker-inventory.mjs";
 import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
+import {repairedManagedTicketPositions} from "./repaired-managed-ticket-inventory.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
 const clients=app=>app.installs.flatMap(({clients: {dotnet}})=>dotnet?dotnet.results??[dotnet]:[]);
+
+/**
+ * The JVM exchange reports bind all compiled classes and output. PHP also
+ * reran the independent field caller. Do not count JVM fields or C# here.
+ *
+ * @param check - Compare both guarded transcripts against the corresponding releases.
+ */
+async function recheckTicket(check)
+{
+	const historical=await read("../successor-c601940/managed-exchange-hosted.json"),repaired=await read("managed-exchange.json");
+	assert.equal(sha256(repaired),"19bc549fc913eb0af6a35d43af7cdb56b980f2e344d6ef71e31204255751c29a");
+	const repair=JSON.parse(repaired);
+	const positions=repairedManagedTicketPositions(historical,await read("managed-ticket-install-controls.json"),repair);
+	const observed=new Set();
+	for(const [mode,raw] of Object.entries({historical,repaired}))
+	{
+		const parent=JSON.parse(raw),php={};
+		for(const route of ["ordinary","reviewed"])
+		{
+			const author=route==="ordinary"?"ordinary-source":"reviewed-ir";
+			for(const host of ["java","kotlin"])
+				for(const site of parent.callers.jvm.facts[route][host].positions)
+				{
+					const [shape,slot]=site.split("/");
+					observed.add([host,shape,author,slot].join("/"));
+				}
+			const caller=parent.callers.php.facts[route]["php-native"];
+			const field=parent.fields.reports.php.rows[route].facts["php-native"];
+			const {baseline,held,closed,values}=caller.observations;
+			const counts={baseline,held,expired: baseline,forward: baseline,nested: baseline,ticket42: baseline,ticket71: baseline,afterShutdown: closed};
+			const exchange={php: caller.hostFacts.php,counts,values};
+			const sources=[caller.program,parent.inputs["tests/fixtures/structured-types/tariff-application-observer.php"],field.program];
+			const observations={installed: {exchange,sources,fields: field.runs[0]},relocated: {exchange,sources,fields: field.runs[1]}};
+			const {direct,resolved}=repair.fields.reports.php.rows[route].resolution;
+			php[route]={direct,resolved,php: exchange.php,phpSha256: caller.hostFacts.interpreter,composerSha256: field.composer,observations};
+		}
+		await check("ticket-"+mode,{mode,parent: sha256(raw),jvm: parent.callers.jvm.reports,php},()=>[]);
+	}
+	for(const id of positions)if(id.startsWith("php-native/"))observed.add(id);
+	assert.ok([...observed].every(id=>positions.includes(id)));
+	assert.equal(observed.size,52);
+	return [...observed].sort();
+}
 
 /**
  * Rebuild the eight historical Maven/Composer controls and compare both repaired four-host reports.
@@ -212,6 +256,7 @@ export async function managedProcessAudit(family,source)
 		callbacks: recheckCallbacks,ownership: recheckOwnership
 		, "option-fin": recheckOptionReplies,subtype: recheckSubtype
 		, envelope: recheckEnvelope,specializations: recheckSpecializations
+		, ticket: recheckTicket
 	};
 	assert.ok(["proof","signatures"].includes(family)||Object.hasOwn(handlers,family));
 	const full=typeof source==="function",reports={};

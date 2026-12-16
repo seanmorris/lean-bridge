@@ -51,14 +51,44 @@ export async function runRelocatedJvm(release,scratch,mains,paths)
 {
 	assert.ok(mains.length&&mains.every(n=>/^[A-Za-z][A-Za-z0-9]*$/u.test(n)));
 	const classpath=relocatedJvmClasspath(paths);
-	const tar=join(scratch,"runtime.tar");execFileSync("tar",["-cf",tar,"-C",release,"installed","runtime"]);
+	return runJvmImage(scratch,release,["installed","runtime"],runtimeProgram,[classpath,...mains]);
+}
+
+/**
+ * Only the linked JRE and the installed classes/JARs enter the compatible guest.
+ *
+ * @param work - Private directory with the deployment and jlink output.
+ * @param scratch - Private output directory for the runtime transport.
+ * @param route - Ordinary or reviewed author.
+ * @param jars - Flat Maven runtime classpath in resolution order.
+ * @param main - Original public Ticket application.
+ */
+export function runTicketJvm(work,scratch,route,jars,main)
+{
+	assert.ok(["ordinary","reviewed"].includes(route));
+	assert.ok(["JavaApplication","KotlinApplicationKt"].includes(main));
+	assert.deepEqual([...jars].sort(),["annotations-13.0.jar","kotlin-stdlib-2.2.0.jar","tariff-quotes-1.0.0.jar"]);
+	const deployment=route+"-deployment";
+	const script=`set -eu
+tar -xf -
+test "$(/work/jre/bin/java --list-modules)" = java.base@22.0.2
+test ! -e /work/jre/bin/javac
+mkdir /work/native
+cd "$1"
+exec env -i PATH=/no-author-tools LANG=C.UTF-8 LEAN_NUM_THREADS=1 TMPDIR=/work/native /work/jre/bin/java --enable-native-access=ALL-UNNAMED -Xcheck:jni -XX:ActiveProcessorCount=1 -Xmx192m -Djava.io.tmpdir=/work/native -cp "$2" "$3"`;
+	return runJvmImage(scratch,work,["jre",deployment+"/classes",...jars.map(name=>deployment+"/"+name)],script,
+		[deployment,["classes",...jars].join(":"),main]).then(output=>output.trim());
+}
+
+const runJvmImage=async(scratch,release,files,program,args)=>{
+	const tar=join(scratch,"runtime.tar");execFileSync("tar",["-cf",tar,"-C",release,...files]);
 	const fd=await open(tar),cpu=process.env.LEAN_BRIDGE_NATIVE_REPLAY_CPU;
 	try
 	{
-		return runCleanStockApplication("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",runtimeProgram,"run",classpath,...mains],{stdio: [fd.fd,"pipe","pipe"],encoding: "utf8",timeout: 360000,maxBuffer: 4<<20});
+		return runCleanStockApplication("docker",["run","--rm","--pull=never","--network=none","--read-only","--cpus=1","--cpu-shares=64",...cpu?["--cpuset-cpus",cpu]:[],"--memory=1800m","--tmpfs","/tmp:rw,exec,size=64m","--tmpfs","/work:rw,exec,size=650m","--workdir","/work","-i","--entrypoint","/bin/sh",recursiveJvmRuntimeImage,"-ec",program,"run",...args],{stdio: [fd.fd,"pipe","pipe"],encoding: "utf8",timeout: 360000,maxBuffer: 4<<20});
 	}finally
 	{await fd.close();}
-}
+};
 
 /**
  * Install and exercise a recursive JVM caller against the resolved Maven package.

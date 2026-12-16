@@ -65,6 +65,7 @@ if ($application !== null) {
         'owned-full' => 'leanbridge/owned-checked-records', 'owned-result-only' => 'leanbridge/owned-checked-records-result-only',
         'envelope-original' => 'lean-bridge/recursive', 'envelope-boundary' => 'lean-bridge/recursive',
         'workers' => 'lean-bridge/workshop', 'station' => 'lean-bridge/workshop', 'dials' => 'example/dials', 'direct-subtype-original' => 'example/structuralsubtypes',
+        'ticket' => 'example/tariff-quotes',
         'direct-subtype-boundary' => 'example/structuralsubtypes', 'option-fin-valid' => 'lean-bridge/finreplies',
         'option-fin-bounds' => 'lean-bridge/finreplies',
         'proof-original' => 'example/directprooferasure', 'proof-boundary' => 'example/directprooferasure',
@@ -73,7 +74,14 @@ if ($application !== null) {
         foreach (['original', 'boundary'] as $caller) $packages["signature-$suite-$caller"] = "example/$componentName";
     requireSame($packages[$application] ?? null, $name, 'incorrect application component');
 }
-foreach (($workers || $station) ? ['client.php'] : ($dials ? ['original.php', 'boundary.php'] : ($application === null ? ['weak.php', 'strict.php', 'request.json'] : ['weak.php', 'strict.php'])) as $f) rename($f, "app/$f");
+$clients = match ($application) {
+    'workers', 'station' => ['client.php'],
+    'dials' => ['original.php', 'boundary.php'],
+    'ticket' => ['tariff-application.php', 'tariff-application-observer.php', 'fields.php'],
+    null => ['weak.php', 'strict.php', 'request.json'],
+    default => ['weak.php', 'strict.php'],
+};
+foreach ($clients as $f) rename($f, "app/$f");
 foreach ($archives as [, $file]) unlink($file);
 if ($dials) {
     if (!mkdir('app/installed')) throw new RuntimeException('installed prefix');
@@ -86,6 +94,17 @@ foreach (['installed' => 'app', 'relocated' => 'moved'] as $phase => $dir) {
     requireSame(hash_file('sha256', $receipt), $input['inner'], 'installed receipt');
     foreach (readJson($receipt)['files'] as $path => $id) {
         requireSame(filesize("$root/$path"), $id['bytes'], $path); requireSame(hash_file('sha256', "$root/$path"), $id['sha256'], $path);
+    }
+    if ($application === 'ticket') {
+        $options = [PHP_BINARY, '-d', 'ffi.enable=1', '-d', 'display_errors=stderr'];
+        $clean = ['PATH' => '/unavailable', 'LEAN_NUM_THREADS' => '1'];
+        $out = runTool([...$options, 'tariff-application-observer.php'], "$base/$dir", $clean);
+        $observations[$phase] = [
+            'exchange' => json_decode($out, true, flags: JSON_THROW_ON_ERROR),
+            'fields' => runTool([...$options, 'fields.php'], "$base/$dir", $clean),
+            'sources' => array_map(static fn($f) => hash_file('sha256', "$dir/$f"), $clients),
+        ];
+        continue;
     }
     if ($dials) {
         requireSame(runTool([PHP_BINARY, '-n', '-r', "printf('%d,%d', PHP_ZTS, function_exists('pcntl_fork'));"], "$base/$dir", ['PATH' => '/unavailable']), '0,1', 'NTS and actual fork required');

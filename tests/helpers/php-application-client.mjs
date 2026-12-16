@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {copyFile,readFile,realpath} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {sha256} from "../../src/capsule/node.mjs";
-import {runNativeTool as run} from "./native-effect-consumers.mjs";
+import {runNativeApplication as run} from "./native-effect-consumers.mjs";
 import {installOwnedPhpArchive} from "./owned-php-installed.mjs";
 import {checkStagedQuoteIdentities,checkApplicationFunctionPositions,checkTicketExchangePositions} from "./staged-quote-project.mjs";
 

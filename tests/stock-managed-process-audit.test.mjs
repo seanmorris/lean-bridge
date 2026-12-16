@@ -38,6 +38,7 @@ for(const [family,digest,count,positions] of [
 	, ["subtype","b1355bbb8ae00b1faa6248dcf8e0413544bd7232809b13a89e11b3ba65921a09",6,6]
 	, ["option-fin","14fd0d4faadaa0e87a82c917cd6d8e65b965b47c2a1da697fb7194f3bfc16dbb",6,8]
 	, ["jvm-workers","4572667ef07ee63ef4009270f313b7fbf9392e497b02ad3ba7301a0863a3fe88",2,40]
+	, ["ticket","4061a37091bdeadeb9328c96ec47f392b2123b1723bf28111e49926a9c397c42",2,52]
 	, ["specializations","fc8dbe2e7b568b39ec0608833a6681d4f1ef99fb9e0597997a6c3b4776769de8",3,18]
 ]) {
 	test(family+" replays reconstruct every guarded application on both products",async()=>{
@@ -51,6 +52,28 @@ for(const [family,digest,count,positions] of [
 		await assert.rejects(managedProcessAudit(family,audit));
 	});
 }
+
+test("Ticket process evidence cannot claim .NET, separate JVM field calls or a replay of just one release",async()=>{
+	const audit=JSON.parse(await read("managed-ticket-process-audit"));
+	assert.deepEqual(Object.keys(audit.reports).sort(),["ticket-historical","ticket-repaired"]);
+	assert.notEqual(audit.reports["ticket-historical"].report,audit.reports["ticket-repaired"].report);
+	assert.ok(!audit.positions.some(id=>id.startsWith("dotnet/")));
+	for(const host of ["java","kotlin","php-native"])
+	{
+		const positions=audit.positions.filter(id=>id.startsWith(host+"/"));
+		assert.equal(positions.length,host==="php-native"?24:14);
+		assert.equal(positions.some(id=>id.endsWith("/field")),host==="php-native");
+	}
+	for(const mutate of [
+		r=>{r.reports["ticket-repaired"]=r.reports["ticket-historical"];}
+		, r=>{r.positions.push("dotnet/callback/ordinary-source/callback-result");}
+		, r=>{r.positions.pop();}
+	]) {
+		const changed=structuredClone(audit);
+		mutate(changed);
+		await assert.rejects(managedProcessAudit("ticket",changed),assert.AssertionError);
+	}
+});
 
 test("specialization fingerprints cannot mask changed clients, boundaries or a missing author",async()=>{
 	const family="specializations",name="managed-specializations";

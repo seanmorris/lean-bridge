@@ -96,9 +96,10 @@ Of six direct Docker launch sites, two inspect compiler identity. The JVM
 and .NET replay scripts separate container administration from guarded
 application execution and inspect the exit code. The Rust proof installer
 checks the runtime helper's application and probe stderr. The managed Ticket
-rehearsal delegates execution to the managed fields runner, which checks
-stderr after each application exits. These counts describe the reviewed
-sources, not a pass condition for future revisions.
+fields runner checked each application's stderr, but the Docker transport
+could still accept a diagnostic from the worker itself. Both local and
+container launches now require a clean worker exit before reading its report.
+These counts describe the reviewed sources, not a pass condition for future revisions.
 
 ### When a worker writes a receipt before exiting
 
@@ -427,6 +428,42 @@ The collector compares all 36 client reports with the corresponding
 release, including archive identities, caller sources, compiler refusals
 and public outcomes. Only the 432 repaired JVM and 218 repaired C# positions
 enter the process index. The controls do not add positions.
+
+### Ticket exchange clients
+
+The original Java, Kotlin and PHP exchange callers used a build-tool helper
+that accepted stderr on success. The [Ticket audit](managed-ticket-process-audit.json)
+checks their public results through shutdown on both releases. The Java
+and Kotlin reports must match the full producer digests, including the
+application classes, installed JARs, values and ownership counts. The PHP
+application and separate field caller run before and after relocation. The
+collector compares their sources, installed versions, PHP and Composer
+digests, callback results, and lease counts, including zero after shutdown.
+
+The index covers 52 positions: 14 JVM exchange positions per author and
+12 PHP positions per author. It does not claim a fresh execution of the
+separate Java/Kotlin field clients or the C# clients. Those programs already
+check stderr through process exit in `run-candidate-managed-fields.mjs` and
+the C# application helpers.
+
+Use JDK 22.0.2, Kotlin 2.2.0, Maven 3.8.7, the offline Maven repository
+and the pinned local PHP 8.3.6 image. On hosts below glibc 2.38, select
+the offline Ubuntu runtime for the installed JVM client as shown here.
+The container receives only the linked runtime, classes and resolved JARs.
+
+```sh
+export JAVA_HOME=/path/to/jdk22
+export LEAN_BRIDGE_KOTLIN_HOME=/path/to/kotlinc
+export LEAN_BRIDGE_MAVEN=/path/to/apache-maven-3.8.7/bin/mvn
+export LEAN_BRIDGE_JVM_IO_M2_SEED=/path/to/third-party-maven-repository
+export LEAN_BRIDGE_TICKET_JVM_CONTAINER=1
+export LEAN_BRIDGE_COMPOSER_REPLAY_IMAGE=sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3
+for mode in historical repaired; do
+  node scripts/replay-stock-managed-ticket.mjs "$mode" "$scratch/ticket-$mode.json" || exit 1
+done
+node scripts/collect-stock-managed-process-audit.mjs ticket "$scratch" "$scratch/audit-ticket.json"
+cmp "$scratch/audit-ticket.json" docs/evidence/package-repair-f3376a0/managed-ticket-process-audit.json
+```
 
 ### Host fields and recursive packages
 
