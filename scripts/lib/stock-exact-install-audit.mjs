@@ -8,6 +8,8 @@ import {installedPhpNullBatch} from "./repaired-php-null-inventory.mjs";
 import {installedPhpWorkerInventory} from "./repaired-php-worker-inventory.mjs";
 import {installedComposerSignatures} from "./repaired-composer-signature-inventory.mjs";
 import {installedPhpDialsCases} from "./php-dials-keys.mjs";
+import {installedRubyDialsCases} from "./ruby-dials-keys.mjs";
+import {installedStockJvmRecursiveFields} from "./stock-jvm-recursive-field-keys.mjs";
 import {installedStationFields} from "./station-installed-keys.mjs";
 import {repairedPythonWorkerPositions} from "./repaired-python-worker-installs.mjs";
 import {installedRubyWorkerInventory} from "./repaired-ruby-worker-installs.mjs";
@@ -61,6 +63,13 @@ export async function exactInstallAudit(input)
 	const nullable=await installedPhpNullBatch(file=>file.startsWith("php-native-")?compare(file):read(file),seen);
 	add(nullable.filter(id=>id.startsWith("php-native/")));
 	add(installedPhpDialsCases(await compare("php-dials-control.json"),await compare("php-dials-installs.json"),seen));
+	const rubyControl=await read("ruby-dials-control.json"),rubyRepair=await read("ruby-dials-installs.json");
+	add(installedRubyDialsCases(rubyControl,rubyRepair,seen));
+	for(const [stage,raw] of [["control",rubyControl],["repair",rubyRepair]])
+	{
+		for(const [route,{stock}] of Object.entries(JSON.parse(raw).records))
+			await match("ruby-dials-"+route+"-"+stage+".json",canonicalJson(stock));
+	}
 	add(installedStationFields(await compare("station-control.json"),await compare("station-installs.json"),seen));
 	for(const host of ["php","python","ruby"])await compare(host+"-worker-install-control.json");
 	add(await installedPhpWorkerInventory(await compare("php-workers.json"),seen));
@@ -74,6 +83,10 @@ export async function exactInstallAudit(input)
 	assert.equal(sha256(nuget),"99e9e046626afb191bb3eb4b48f4a3fca3776db64a23464f7eda289ec1ceee64");
 	add(await qualifyRepairedRecursiveNuget(JSON.parse(nuget),seen));
 	add(await installedRecursiveJvmInventory(await compare("jvm-recursive-installs.json"),seen));
+	const jvmControl=await history("jvm-recursive-field"),jvmRepair=await read("maven-recursive-field-installs.json");
+	await match("jvm-recursive-field-control.json",jvmControl);
+	await match("jvm-recursive-field-repair.json",canonicalJson(JSON.parse(jvmRepair).result));
+	add(installedStockJvmRecursiveFields(jvmControl,jvmRepair,seen));
 	add(await installedManagedNullReceipt(await compare("jvm-host-null.json"),"jvm",seen));
 	add(installedRepairedClrHostFields(await history("clr-host-fields"),await compare("nuget-host-field-installs.json"),seen));
 	add(installedRepairedJvmHostFields(await history("jvm-host-fields"),await compare("maven-host-field-installs.json"),seen));

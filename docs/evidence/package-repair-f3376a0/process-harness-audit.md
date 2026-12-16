@@ -36,7 +36,7 @@ of evidence. It neither grants installed credit nor removes it.
 
 ### Rechecking byte-identical installs
 
-The [exact-install audit](exact-install-process-audit.json) groups 41
+The [exact-install audit](exact-install-process-audit.json) groups 47
 guarded reports described below. Recreate the reports under the names
 in its `reports` map, including `php-direct-fin-control.json` for the
 earlier native PHP Fin control. For [Dials](#managed-iterator-shutdown),
@@ -50,8 +50,8 @@ cmp "$scratch/exact-audit.json" docs/evidence/package-repair-f3376a0/exact-insta
 ```
 
 The collector compares whole files, then derives case IDs from the
-release validators. The 198 positions comprise 60 native PHP, 18 Python,
-22 Ruby, 18 .NET, 40 Java and 40 Kotlin cases. The nested Maven reports
+release validators. The 204 positions comprise 60 native PHP, 18 Python,
+24 Ruby, 18 .NET, 42 Java and 42 Kotlin cases. The nested Maven reports
 also exercise four Fin fields already attributed to the refinement audit.
 The index counts those fields only there.
 
@@ -627,7 +627,28 @@ The [ownership process audit](managed-ownership-process-audit.json) rechecks 60 
 
 Use the managed ownership instructions in the [evidence guide](README.md) with the original and repaired producer records. Run the `reinstall-managed-owned-nuget.mjs`, `reinstall-managed-owned-maven.mjs` and `reinstall-managed-owned-php.mjs` scripts in `scripts/` with `--controls` and then `--repair`. Save the six reports as `owned-$manager-install-controls.json` and `owned-$manager-installs.json`, using `nuget`, `maven` and `composer`. Run `node scripts/collect-stock-managed-process-audit.mjs ownership "$scratch" "$scratch/audit.json"`.
 
+## JVM recursive fields
+
+Run the following from the verifier checkout with the pinned JDK, Kotlin
+compiler and offline Maven repository used by the [package audit](README.md):
+
+```sh
+node scripts/replay-candidate-jvm-recursive-field.mjs "$original" "$scratch/jvm-recursive-field-control.json"
+node scripts/replay-candidate-jvm-recursive-field.mjs "$repaired" "$scratch/jvm-recursive-field-repair.json" --repair
+```
+
+Both Java and Kotlin must finish cleanly before and after relocation on
+each author route. Compare the original report with the [control](../candidate-226b7fe8/jvm-recursive-field.json)
+and the repaired report with the complete [repaired result](maven-recursive-field-installs.json).
+Together they cover four fields.
+
 ## Managed iterator shutdown
+
+For Ruby Dials, use the four staged directories from the [package audit](README.md).
+Run `node scripts/reinstall-ruby-dials.mjs "$stage" "$scratch/ruby-dials-$route-$age.json"`
+for each route (`ordinary-source`, `reviewed-ir`) and age (`control`, `repair`).
+Each report must match its own `records[route].stock` entry, even where
+the two releases produce identical bytes. These cover two iterator signatures.
 
 The guarded Dials applications use the original 90-second deadline and output budget. Java and Kotlin run both iteration and shutdown in a fresh working directory. The repaired client runs each again after relocation, with only the Java base module available. The [earlier Maven receipt](../candidate-226b7fe8/jvm-immediate.json) reproduced byte for byte. The repaired report matched the full `result` in the [Maven iterator receipt](maven-iterator-installs.json), SHA-256 `882321f280948341b63d9bae6de659f7e14ed083040eeb8cd4b46069f3549998` for that result. These are four existing positions.
 
