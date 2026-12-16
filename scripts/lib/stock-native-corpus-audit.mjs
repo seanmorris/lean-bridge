@@ -23,6 +23,10 @@ import {repairedOwnedWitPositions} from "./repaired-owned-wit-installs.mjs";
 import {installedStockSignatures} from "./repaired-native-signature-inventory.mjs";
 import {installedDependentSdks} from "./repaired-dependent-sdk-inventory.mjs";
 import {installedIteratorSdks} from "./repaired-iterator-inventory.mjs";
+import {installedStockWorkshopCases} from "./stock-workshop-evidence.mjs";
+import {installedPairedWorkerPositions} from "./repaired-paired-worker-installs.mjs";
+import {installedNativeCallbackSubtypes} from "./repaired-native-subtype-installs.mjs";
+import {installedStockVariantFields} from "./stock-variant-evidence.mjs";
 
 const earlier=name=>readFile(new URL("../../docs/evidence/successor-c601940/"+name+".json",import.meta.url));
 const current=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
@@ -391,6 +395,72 @@ export async function nativeSignatureAudit(input)
 	const positions=[...seen].sort();
 	assert.equal(positions.length,30);
 	const record={scope: "stock-native-signature-process-audit",reports,positions: digest(positions)};
+	if(!collecting)assert.deepEqual(input,record);
+	return {record,positions};
+}
+
+/**
+ * Compare independently linked clients without discarding any producer or
+ * runtime observation. Only downstream build-path-dependent hashes can vary.
+ *
+ * @param input - Fresh guarded report reader or the retained compact audit.
+ */
+export async function nativeDeploymentAudit(input)
+{
+	const collecting=typeof input==="function",reports={},seen=new Set();
+	const bytes=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
+	const verifiers=[
+		installedStockWorkshopCases
+		, installedNativeCallbackSubtypes
+		, installedStockVariantFields
+		, installedPairedWorkerPositions.bind(null,"c")
+		, installedPairedWorkerPositions.bind(null,"cpp")
+	];
+	for(const verify of verifiers)
+	{
+		for(const id of await verify(bytes,seen))
+		{
+			assert.ok(!seen.has(id),id);
+			seen.add(id);
+		}
+	}
+	for(const stem of ["workshop-stock","native-host-worker-c","native-host-worker-cpp","native-variant-stock"])
+	{
+		const variant=stem==="native-variant-stock";
+		for(const suffix of ["install-control","installs"])
+		{
+			const name=stem+"-"+suffix,expected=JSON.parse(await current(name));
+			const raw=collecting?await input(name):null;
+			const extract=report=>variant?report.records.map(r=>r.deployment.binaries):report.pairs.map(p=>p.trial.binaries);
+			const binaries=collecting?extract(JSON.parse(raw)):input.reports[name].binaries;
+			const rows=variant?expected.records:expected.pairs;
+			assert.ok(Array.isArray(binaries),name);
+			assert.equal(binaries.length,rows.length,name);
+			for(const [i,row] of rows.entries())
+			{
+				const hashes=binaries[i],original=(variant?row.deployment:row.trial).binaries;
+				assert.deepEqual(Object.keys(hashes).sort(),Object.keys(original).sort());
+				for(const hash of Object.values(hashes))assert.match(hash,/^[a-f0-9]{64}$/u);
+				// GCC's pkg-config invocation for C does not embed the random build path.
+				const pkg=variant?"variant-pkg":"pkg";
+				if((row.host??expected.host)==="c")assert.equal(hashes[pkg],original[pkg],name);
+				if(variant)row.executableSha256=hashes[pkg];
+				Object.assign(original,hashes);
+			}
+			const report=digest(expected);
+			if(collecting)assert.equal(sha256(raw),report,name+" deployment changed");
+			reports[name]={binaries,report};
+		}
+	}
+	for(const suffix of ["control","installs"])
+	{
+		const name="native-callback-subtype-fixed-"+suffix;
+		reports[name]=sha256(await current(name));
+		if(collecting)assert.equal(sha256(await input(name)),reports[name],name+" fixed build changed");
+	}
+	const positions=[...seen].sort();
+	assert.equal(positions.length,28);
+	const record={scope: "stock-native-deployment-process-audit",reports,positions: digest(positions)};
 	if(!collecting)assert.deepEqual(input,record);
 	return {record,positions};
 }

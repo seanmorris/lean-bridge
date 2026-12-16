@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
-import {nativeContractAudit,nativeCorpusAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {nativeContractAudit,nativeCorpusAudit,nativeDeploymentAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
 import {nativeSiteControl} from "../scripts/lib/repaired-native-site-builds.mjs";
 import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
 import {replayRubyInstall} from "../scripts/lib/repaired-ruby-corpus.mjs";
@@ -98,6 +98,32 @@ test("native signatures require matching complete application reports from each 
 	reports["iterator-repaired"]=iterator.apps;
 	delete reports["native-proof-signature"].records[0].stages;
 	await assert.rejects(collect(),/native-proof-signature application report changed/u);
+});
+
+test("native deployments retain client hashes without masking a changed provider or SDK",async()=>{
+	const raw=await read("native-deployment-process-audit"),audit=JSON.parse(raw);
+	assert.equal(sha256(raw),"4705e67993756037393ce3a0864eaa7f9a3e11115a10df7b10abec6ec88a865a");
+	const {positions}=await nativeDeploymentAudit(audit);
+	for(const host of ["c","cpp"])assert.equal(positions.filter(id=>id.startsWith(host+"/")).length,14);
+	const altered=structuredClone(audit);
+	altered.reports["native-host-worker-c-installs"].binaries[0].config="0".repeat(64);
+	await assert.rejects(nativeDeploymentAudit(altered),assert.AssertionError);
+	const replace=(target,change)=>nativeDeploymentAudit(async name=>{
+		const original=await read(name);
+		if(name!==target)return original;
+		const row=JSON.parse(original);
+		change(row);
+		return canonicalJson(row);
+	});
+	await assert.rejects(replace("workshop-stock-install-control",r=>{
+		r.pairs[0].trial.reoccupied.config.providers={};
+	}),/workshop-stock-install-control deployment changed/u);
+	await assert.rejects(replace("native-variant-stock-installs",r=>{
+		r.records[0].archive="0".repeat(64);
+	}),/native-variant-stock-installs deployment changed/u);
+	await assert.rejects(replace("native-callback-subtype-fixed-control",r=>{
+		r.rows.pop();
+	}),/fixed build changed/u);
 });
 
 test("guarded effects compare both Unit passes, Gauge initialization, Pulse and Journal",async()=>{

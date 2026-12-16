@@ -16,7 +16,7 @@ import {installedRustDialsCases} from "./rust-dials-keys.mjs";
 import {installedRustJournalCases} from "./rust-journal-keys.mjs";
 import {installedStockRustPairCases} from "./rust-pair-installed-keys.mjs";
 import {managedCorpusAudit} from "./stock-managed-corpus-audit.mjs";
-import {nativeContractAudit,nativeCorpusAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "./stock-native-corpus-audit.mjs";
+import {nativeContractAudit,nativeCorpusAudit,nativeDeploymentAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "./stock-native-corpus-audit.mjs";
 import {phpWasmCallableAudit} from "./stock-php-wasm-callable-audit.mjs";
 import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
 
@@ -77,6 +77,7 @@ const derived={
 	, "native-contracts": async record=>(await nativeContractAudit(record)).positions
 	, "native-effects": async record=>(await nativeEffectAudit(record)).positions
 	, "native-signature": async record=>(await nativeSignatureAudit(record)).positions
+	, "native-deployment": async record=>(await nativeDeploymentAudit(record)).positions
 	, "php-wasm-callable": phpWasmCallableAudit
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-field": npmFields

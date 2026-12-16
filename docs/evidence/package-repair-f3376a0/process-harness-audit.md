@@ -862,6 +862,35 @@ node scripts/collect-stock-native-corpus-audit.mjs --effects "$scratch" "$scratc
 cmp "$scratch/effects.json" docs/evidence/package-repair-f3376a0/native-effects-process-audit.json
 ```
 
+### Workshop, peer workers, callback subtypes and variant fields
+
+The [native deployment audit](native-deployment-process-audit.json)
+compares ten independent installation reports across the two products.
+The 28 cases comprise eight Workshop arguments and returns, eight worker
+callback positions, eight callback subtype positions and four variant
+fields. Both compiler interfaces and both link orders exercise the same
+positions. Plain C and GMP C also exercise the same variant field.
+
+The Workshop programs check initializer order with the loader trace
+separate from stderr. Workers, variant clients and callback clients must
+also finish without diagnostics from the outer container. The fixed-path
+callback reports must reproduce every byte. For random-path builds the
+audit records each downstream binary hash and reconstructs the complete
+report. C pkg-config binaries must match even across different paths.
+No package, provider, output or relocation observation is omitted.
+
+Follow the [installation instructions](README.md) for both releases.
+Keep the Workshop, native host worker and variant client files under
+their original names ending in `-install-control.json` and `-installs.json`.
+For callback subtypes append `--fixed-client-path` to both installer
+commands and use `native-callback-subtype-fixed-control.json` and
+`native-callback-subtype-fixed-installs.json`. Supply the pinned compiler
+image and use a new output path:
+
+```sh
+node scripts/collect-stock-native-corpus-audit.mjs --deployments "$scratch" "$scratch/deployment-audit.json"
+```
+
 ## Python worker clients
 
 Both the [earlier control](python-worker-install-control.json) and [repaired installs](python-workers.json) reproduced byte for byte with the guarded launcher. The public probe, ownership program and peer program ran before and after relocation on CPython 3.11.16 and 3.12.14, with both ordinary and reviewed packages. The 18 positions include callback errors, iterator cleanup and worker shutdown. The guard rejects diagnostics even when a program exits successfully after printing the expected output. Pip keeps its own installer diagnostics.
