@@ -14,7 +14,7 @@ import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candida
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
 import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoots} from "../scripts/lib/stock-harness-inventory.mjs";
-import {reconcileProcessGroups,requireCompleteProcessAudit} from "../scripts/lib/stock-process-reconciliation.mjs";
+import {reconcileProcessGroups,requireCompleteProcessAudit,verifiedProcessCases} from "../scripts/lib/stock-process-reconciliation.mjs";
 import {originalProcessGroups} from "../scripts/lib/stock-original-process-groups.mjs";
 import {assertRelocatedPackageSet,checkedPackageSetVerification,createPackageSetHandoff} from "./helpers/package-set.mjs";
 
@@ -56,6 +56,18 @@ test("process receipts index installed cases once without claiming the remainder
 	for(const ids of [[],["node/a"],["node/b","node/b"],["unknown"]])
 		assert.throws(()=>reconcileProcessGroups(installed,{groups,original: new Map([["bad",ids]])}),assert.AssertionError);
 });
+test("an arbitrary list cannot claim installed cases without the matching process evidence",async()=>{
+	const forged={positions: ["perl/fin/ordinary-source/parameter"]};
+	for(const name of ["invented","constructor","__proto__"])
+		await assert.rejects(verifiedProcessCases(name,forged),/Unknown process audit/u);
+	for(const name of [
+		"portable-direct-fin","managed-envelope","zend-gauge","perl-packet"
+		, "composer","npm-corpus","npm-signature","npm-exchange","nuget-path"
+		, "oracle","perl-worker","rust","wit"
+	])
+		await assert.rejects(verifiedProcessCases(name,forged));
+});
+
 test("release process coverage rejects gaps, overlaps and a different installed matrix size",()=>{
 	const installed=["node/a","python/b","php/c"];
 	const groups=new Map([["current",["node/a","php/c"]]]);

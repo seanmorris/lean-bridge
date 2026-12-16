@@ -23,8 +23,10 @@ node scripts/compare-package-repair-coverage.mjs --check --process-audits
 Append `--ids` to the second command to list the cases in each report and
 the remaining IDs under `processAuditIndex.other`. The index counts each
 installed ID once, lists overlapping reports and rejects compiler controls
-or unknown IDs. It reconstructs indirect lists from the original receipts.
-The audit tests authenticate the reports; the index does not replace them.
+or unknown IDs. Each report must have a registered verifier. The index
+checks the application evidence even when a separate release file supplies
+the case IDs. It rejects unknown reports and missing registered reports.
+Adding a file with a list of positions cannot fill an evidence gap.
 
 For the final release check, run
 `node scripts/compare-package-repair-coverage.mjs --check --process-audits --require-complete`.

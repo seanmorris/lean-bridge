@@ -18,6 +18,10 @@ test("guarded Composer comparison distinguishes both producer uploads and both s
 	const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/composer-process-audit.json",import.meta.url));
 	assert.equal(sha256(raw),"44ef7df8088e027fe7af58606c754d108df342a15b4b91005274a815bb6c6a5b");
 	assert.equal(canonicalJson(audit),raw.toString());
+	assert.deepEqual(await checkComposerProcessAudit(JSON.parse(raw),true),audit);
+	const changed=structuredClone(audit);
+	changed.reports.control.aliases=changed.reports.repair.aliases;
+	await assert.rejects(checkComposerProcessAudit(changed,true),/control\/aliases/u);
 	assert.equal(Object.keys(audit.reports.control).length,6);
 	for(const suite of composerAuditSuites)assert.notEqual(audit.reports.control[suite],audit.reports.repair[suite]);
 });

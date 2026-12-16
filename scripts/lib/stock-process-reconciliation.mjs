@@ -19,7 +19,18 @@ import {managedCorpusAudit} from "./stock-managed-corpus-audit.mjs";
 import {nativeContractAudit,nativeCorpusAudit,nativeDeploymentAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "./stock-native-corpus-audit.mjs";
 import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "./stock-php-wasm-callable-audit.mjs";
 import {phpExactAudit,zendAuthorAudit} from "./stock-php-exact-audit.mjs";
-import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
+import {zendProcessAudit} from "./stock-zend-process-audit.mjs";
+import {stockPacketAudit} from "./stock-perl-packet-process-audit.mjs";
+import {checkWitProcessAudit,witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
+import {checkStockRustStderrAudit} from "./stock-rust-stderr-audit.mjs";
+import {checkStockCpanWorkerProcessAudit} from "./stock-cpan-worker-process-audit.mjs";
+import {checkExchangeAudit} from "./stock-npm-exchange-audit.mjs";
+import {checkStockSignatureAudit} from "./stock-npm-signature-audit.mjs";
+import {checkFieldAuditBatch} from "./stock-npm-field-audit.mjs";
+import {stockCorpusAudit} from "./stock-npm-corpus-audit.mjs";
+import {nugetPathAudit} from "./stock-nuget-path-audit.mjs";
+import {oracleProcessAudit} from "./stock-oracle-process-audit.mjs";
+import {checkComposerProcessAudit} from "./stock-composer-process-audit.mjs";
 import {originalProcessGroups} from "./stock-original-process-groups.mjs";
 import {directProcessAudit} from "./stock-direct-process-audit.mjs";
 import {exactInstallAudit} from "./stock-exact-install-audit.mjs";
@@ -43,6 +54,7 @@ const checked=(ids,digest)=>{
  */
 async function npmFields(record)
 {
+	await checkFieldAuditBatch(record);
 	const corpus=await bytes("npm-original-corpus.json"),ids=[];
 	assert.deepEqual(Object.keys(record).sort(),stockFieldSuites.toSorted());
 	for(const suite of stockFieldSuites)
@@ -62,9 +74,12 @@ async function npmFields(record)
  */
 async function npmRecords(name,record)
 {
-	const {positions: ids}=repairedRecordInventory(name.slice(4),await bytes("../successor-c601940/"+name+"-hosted.json")
-		,await bytes(name+"-install-control.json"),await bytes("npm-original-corpus.json"),await bytes(name+".json"),new Set());
-	return checked(ids,record.records.positions);
+	const control=await bytes(name+"-install-control.json"),repair=await bytes(name+".json");
+	assert.equal(record.suite,name.slice(4));
+	const {positions: ids}=repairedRecordInventory(record.suite,await bytes("../successor-c601940/"+name+"-hosted.json")
+		,control,await bytes("npm-original-corpus.json"),repair,new Set());
+	assert.deepEqual(record.records,{control: sha256(control),repair: sha256(repair),positions: sha256(canonicalJson(ids))});
+	return ids;
 }
 
 /** Resolve both author routes for each of the three audited Rust clients. */
@@ -118,6 +133,20 @@ export async function portableSiteCases(suite,record)
 	return [...guarded.positions,...ids];
 }
 
+// These reports use case IDs from a separate authenticated release. Check
+// the application transcript too, even if deleting it would not change the IDs.
+const transcripts={
+	composer: r=>checkComposerProcessAudit(r,true)
+	, "npm-corpus": async r=>assert.deepEqual(await stockCorpusAudit(r),r)
+	, "npm-signature": checkStockSignatureAudit
+	, "npm-exchange": checkExchangeAudit
+	, "nuget-path": async r=>assert.deepEqual(await nugetPathAudit(r),r)
+	, oracle: r=>assert.deepEqual(oracleProcessAudit(r.rows),r)
+	, "perl-worker": checkStockCpanWorkerProcessAudit
+	, rust: checkStockRustStderrAudit
+	, wit: checkWitProcessAudit
+};
+
 const derived={
 	composer: async record=>checked(await positions("native-php-corpus-hosted"),record.positions)
 	, "managed-corpus": async record=>(await managedCorpusAudit(record)).positions
@@ -139,15 +168,6 @@ const derived={
 	, "exact-install": async record=>(await exactInstallAudit(record)).positions
 	, "portable-callback-subtype": record=>portableSiteCases("callback-subtype",record)
 	, "portable-callback-checked-record": record=>portableSiteCases("callback-checked-record",record)
-	, "portable-owner-fields": async record=>(await portableProcessAudit("owner-fields",record)).positions
-	, "portable-bounded-callbacks": async record=>(await portableProcessAudit("bounded-callbacks",record)).positions
-	, "portable-signatures": async record=>(await portableProcessAudit("signatures",record)).positions
-	, "portable-packet-fields": async record=>(await portableProcessAudit("packet-fields",record)).positions
-	, "portable-perl-checked": async record=>(await portableProcessAudit("perl-checked",record)).positions
-	, "portable-perl-direct-subtype": async record=>(await portableProcessAudit("perl-direct-subtype",record)).positions
-	, "portable-perl-envelope": async record=>(await portableProcessAudit("perl-envelope",record)).positions
-	, "managed-clr-workers": async record=>(await managedProcessAudit("clr-workers",record)).positions
-	, "managed-ticket-fields": async record=>(await managedProcessAudit("ticket-fields",record)).positions
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
 	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)
@@ -173,6 +193,44 @@ const derived={
 	, "wit-objects": async record=>(await witObjectProcessAudit(record)).positions
 };
 
+for(const [prefix,verify,suites] of [
+	["managed",managedProcessAudit,[
+		"callbacks","clr-workers","collections","envelope","jvm-fields"
+		, "jvm-workers","option-fin","ownership","proof","signatures"
+		, "specializations","subtype","ticket","ticket-fields"
+	]]
+	, ["portable",portableProcessAudit,[
+		"alias-callbacks","bounded-callbacks","cpan-corpus","direct-fin"
+		, "language-proof","nested","owner-fields","packet-fields"
+		, "perl-checked","perl-direct-subtype","perl-envelope","perl-tariff"
+		, "recursive","rust-workers","scripting-null","signatures"
+		, "specializations","ticket"
+	]]
+	, ["zend",zendProcessAudit,["envelope","gauge","ticket"]]
+]) {
+	for(const suite of suites)
+		derived[prefix+"-"+suite]=async record=>(await verify(suite,record)).positions;
+}
+derived["perl-packet"]=async record=>{
+	const checked=await stockPacketAudit(record.reports);
+	assert.deepEqual(record,checked);
+	return checked.positions;
+};
+
+/**
+ * Only a registered verifier can contribute cases. A new file with a
+ * plausible list of installed IDs must not fill in a missing replay.
+ *
+ * @param name - Receipt stem without the process or stderr audit suffix.
+ * @param record - Decoded retained application observations.
+ */
+export async function verifiedProcessCases(name,record)
+{
+	assert.ok(Object.hasOwn(derived,name),"Unknown process audit "+name);
+	if(Object.hasOwn(transcripts,name))await transcripts[name](record);
+	return derived[name](record);
+}
+
 /** Read the companion index for the stock audit tests. These files confer no credit on their own. */
 export async function retainedProcessGroups()
 {
@@ -184,7 +242,7 @@ export async function retainedProcessGroups()
 		const [,name,gzip]=match,raw=await bytes(file);
 		assert.ok(!groups.has(name),"Duplicate audit "+name);
 		const record=JSON.parse(gzip?gunzipSync(raw,{maxOutputLength: 16<<20}):raw);
-		groups.set(name,Object.hasOwn(derived,name)?await derived[name](record):record.positions);
+		groups.set(name,await verifiedProcessCases(name,record));
 	}
 	for(const name of Object.keys(derived))assert.ok(groups.has(name),"Missing audit "+name);
 	return {groups,original: await originalProcessGroups(bytes)};
