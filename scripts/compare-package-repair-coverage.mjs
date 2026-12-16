@@ -14,8 +14,7 @@ import {installedStockPerlFin} from "./lib/stock-perl-fin-evidence.mjs";
 import {installedStockPerlPackets} from "./lib/stock-perl-packet-batch.mjs";
 import {installedStockPerlSignatureInstalls} from "./lib/stock-perl-signature-installs.mjs";
 import {installedStockPortableFinPositions} from "./lib/stock-portable-fin-install-index.mjs";
-import {qualifyStockZendOwnerDeliveries} from "./lib/stock-zend-owner-qualification.mjs";
-import {unpackZendOwnerStock,zendOwnerStockControls} from "./lib/stock-zend-owner-evidence.mjs";
+import {retainedZendOwnerDeliveries} from "./lib/stock-zend-owner-qualification.mjs";
 import {installedStockEnvelope} from "./lib/stock-recursive-envelope-evidence.mjs";
 import {installedRepairedPulls} from "./lib/repaired-zend-pulls-installs.mjs";
 import {qualifyStockNestedMaven} from "./lib/stock-nested-maven-evidence.mjs";
@@ -155,12 +154,7 @@ const stockPerlSignaturePositions=await installedStockPerlSignatureInstalls(byte
 current.push(...stockPerlSignaturePositions);
 const portableBoundedCallbackPositions=await installedStockPortableFinPositions(bytes,new Set(current));
 current.push(...portableBoundedCallbackPositions);
-const zendOwnerSites=JSON.parse(await bytes("zend-owner-repaired-sites.json"));
-const zendOwnerDeliveries=await Promise.all(Object.keys(zendOwnerStockControls).sort().map(async route=> {
-		const raw=await bytes(`zend-owner-delivery-${route}.json.gz`);
-		return unpackZendOwnerStock(raw,sha256(raw));
-}));
-const repairedZendOwnerPositions=await qualifyStockZendOwnerDeliveries(zendOwnerSites,zendOwnerDeliveries,zendOwnerSites.origin,new Set(current));
+const {positions: repairedZendOwnerPositions}=await retainedZendOwnerDeliveries(bytes,new Set(current));
 current.push(...repairedZendOwnerPositions);
 // Compare the exact buffers passed to the package validators, not a second read.
 const nullRecords={};

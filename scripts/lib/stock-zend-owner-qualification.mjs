@@ -66,3 +66,32 @@ export async function qualifyStockZendOwnerDeliveries(sites,packets,origin,occup
 	assert.equal(new Set(ids).size,24);for(const id of ids)assert.ok(!occupied.has(id),"PHP-Wasm ownership position already credited: "+id);
 	return ids;
 }
+
+/**
+ * Read the immutable delivery index independently of the archives it covers.
+ * Validate the exact compressed inputs, then rederive all installed positions.
+ *
+ * @param read - Read a named file from the retained repair evidence.
+ * @param occupied - Installed positions already credited to other packages.
+ */
+export async function retainedZendOwnerDeliveries(read,occupied)
+{
+	const raw=await read("zend-owner-stock-index.json");
+	assert.equal(sha256(raw),"1938ed38518a86764aef300af23fecb277f5dbe2f3d992c9391d93076cd2158b","Changed ownership index");
+	const index=JSON.parse(raw),routes=Object.keys(zendOwnerStockControls).sort();
+	assert.equal(index.scope,"stock-installed-zend-owner-index");
+	assert.deepEqual(Object.keys(index.deliveries).sort(),routes);
+	const sites=await read("zend-owner-repaired-sites.json");
+	assert.equal(sha256(sites),index.sites);
+	const packets=[];
+	for(const route of routes)
+	{
+		const bytes=await read("zend-owner-delivery-"+route+".json.gz");
+		const packet=unpackZendOwnerStock(bytes,index.deliveries[route]);
+		assert.equal(packet.route,route);
+		packets.push(packet);
+	}
+	const positions=await qualifyStockZendOwnerDeliveries(JSON.parse(sites),packets,index.origin,occupied);
+	assert.deepEqual(positions,index.positions);
+	return {packets,positions};
+}

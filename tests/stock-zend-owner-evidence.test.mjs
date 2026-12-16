@@ -2,13 +2,37 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
+import {gunzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {zendOwnerBuildControl,zendOwnerCalls} from "../scripts/lib/repaired-zend-owner-builds.mjs";
 import {checkHistoricalZendOwnerApp,unpackZendOwnerStock,zendOwnerStockControls} from "../scripts/lib/stock-zend-owner-evidence.mjs";
 import {compareZendOwnerSites} from "../scripts/lib/zend-owner-sites.mjs";
 import {diffZendOwnerContext} from "../scripts/lib/zend-owner-context-audit.mjs";
 import {installedZendOwnerPackageLocks,matchZendOwnerPackageLocks,originalZendOwnerLocks} from "../scripts/lib/stock-zend-owner-locks.mjs";
-import {checkStockZendOwnerDelivery,qualifyStockZendOwnerDeliveries} from "../scripts/lib/stock-zend-owner-qualification.mjs";
+import {checkStockZendOwnerDelivery,qualifyStockZendOwnerDeliveries,retainedZendOwnerDeliveries} from "../scripts/lib/stock-zend-owner-qualification.mjs";
+
+test("the ownership index rejects repacked deliveries even if their JSON and claimed checksums agree",async()=>{
+	const file=name=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
+	const {packets,positions}=await retainedZendOwnerDeliveries(file,new Set());
+	assert.equal(packets.length,4);
+	assert.equal(new Set(positions).size,24);
+	const indexName="zend-owner-stock-index.json";
+	for(const {route} of packets)
+	{
+		const path="zend-owner-delivery-"+route+".json.gz";
+		const original=await file(path),changed=Buffer.from(original);
+		changed[4]^=1; // Only the gzip header timestamp; the decoded archive is identical.
+		assert.deepEqual(gunzipSync(changed),gunzipSync(original));
+		const read=name=>name===path?changed:file(name);
+		await assert.rejects(retainedZendOwnerDeliveries(read,new Set()),{
+			actual: sha256(changed),expected: sha256(original)
+		});
+		const index=JSON.parse(await file(indexName));
+		index.deliveries[route]=sha256(changed);
+		const both=name=>name===indexName?Buffer.from(canonicalJson(index)):read(name);
+		await assert.rejects(retainedZendOwnerDeliveries(both,new Set()),/Changed ownership index/u);
+	}
+});
 
 for(const [route,pin] of Object.entries({
 	"ordinary-full": "b5816c9944d5096815cb07c0f0f7c7310dbce6d4020a27e35ff39686e45c42a1"
