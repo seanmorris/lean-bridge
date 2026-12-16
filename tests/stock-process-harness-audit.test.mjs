@@ -61,11 +61,12 @@ test("original process groups use verified receipts without double-counting Carg
 	const original=await originalProcessGroups(read);
 	assert.deepEqual([...original].map(([name,ids])=>[name,ids.length]),[
 		["cargo-corpus",220]
+		, ["cargo-direct",4]
 		, ["rust-collections",40]
 		, ["rust-proof",4]
 		, ["systems-host-null",40]
 	]);
-	assert.equal(new Set([...original.values()].flat()).size,304);
+	assert.equal(new Set([...original.values()].flat()).size,308);
 	await assert.rejects(originalProcessGroups(file=>read(file==="rust-collections.json"?"rust-collections-control.json":file)),assert.AssertionError);
 });
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});

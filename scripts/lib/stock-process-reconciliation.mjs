@@ -21,6 +21,7 @@ import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "./stock-p
 import {phpExactAudit} from "./stock-php-exact-audit.mjs";
 import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
 import {originalProcessGroups} from "./stock-original-process-groups.mjs";
+import {directProcessAudit} from "./stock-direct-process-audit.mjs";
 import {repairedWorkshopCases,repairedWorkshopSettlementCases} from "./workshop-package-repair-observations.mjs";
 
 const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
@@ -105,6 +106,7 @@ const derived={
 	, "php-exact": async record=>(await phpExactAudit(record)).positions
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-workshop": workshopProcessCases
+	, "direct-callable": async record=>(await directProcessAudit(record)).positions
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
 	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)

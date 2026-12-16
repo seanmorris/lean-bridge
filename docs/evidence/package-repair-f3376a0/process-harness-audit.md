@@ -354,6 +354,30 @@ node scripts/check-stock-npm-corpus-audit.mjs repaired "$scratch/corpus-repaired
 node scripts/collect-stock-npm-corpus-audit.mjs "$scratch" "$scratch/npm-corpus-process-audit.json"
 ```
 
+## Direct callbacks, closures and Pulls errors
+
+The [direct process audit](direct-callable-process-audit.json) matches
+the borrowed callback parameter and returned closure to the actual
+callers in the npm, managed and native corpus audits. The TypeScript
+lifetime client is a separate program. It must reproduce both builds on
+both author routes, including expiry, disposal and recovery. The combined
+audit covers 40 direct positions. The four Rust positions use the
+original strict Cargo launcher and are tracked separately.
+
+Pulls contributes 20 more positions. The JavaScript, emitted TypeScript,
+page, worker and React programs check the two declared error paths and
+distinguish them from a terminal fault. Both builds of each route must
+match the [installed failure report](pulls-failures.json) in full.
+
+Use a clean repaired product checkout with its locked dependencies and
+three Playwright browsers. From the verifier checkout, run:
+
+```sh
+node scripts/replay-successor-direct-call-sites.mjs --repair npm-corpus "$PRODUCT" "$scratch/npm-corpus.json"
+node scripts/replay-repaired-pulls-failures.mjs --repair "$PRODUCT" "$scratch/pulls-failures.json"
+node scripts/collect-stock-direct-process-audit.mjs "$scratch" "$scratch/direct-audit.json"
+```
+
 ## Five-host record clients
 
 The [direct-proof job](https://github.com/seanmorris/lean-bridge/actions/runs/49461871806/job/152260662277) installed and relocated both authors from each original producer. The [guarded direct-proof receipt](npm-direct-proof-process-audit.json) binds the first-attempt upload to the two application reports. They reproduce the earlier [historical control](npm-direct-proof-install-control.json) and [repaired release](npm-direct-proof.json) byte-for-byte. The checked runtime and proof-erasure behavior are those of these named programs.
