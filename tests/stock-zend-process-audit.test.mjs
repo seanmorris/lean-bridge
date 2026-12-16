@@ -57,6 +57,21 @@ for(const [name,slug,audit,count,digest] of [
 	});
 import {phpExactAudit,zendAuthorAudit,zendInstallAudit} from "../scripts/lib/stock-php-exact-audit.mjs";
 
+for(const [suite,pin,sites] of [
+	["workers","90efa9c2df0b167bdec59ce82cce07bf95fd825fe0d755a34e50651619c96f63",20]
+])
+	test("guarded PHP-Wasm "+suite+" installations reproduce both releases",async()=>{
+		const path="../docs/evidence/package-repair-f3376a0/zend-"+suite+"-process-audit.json";
+		const raw=await readFile(new URL(path,import.meta.url));
+		assert.equal(sha256(raw),pin);
+		const audit=JSON.parse(raw);
+		assert.equal(new Set(audit.positions).size,sites);
+		assert.deepEqual(await zendInstallAudit(suite,audit),audit);
+		const [first,second]=Object.keys(audit.reports);
+		audit.reports[first]=audit.reports[second];
+		await assert.rejects(zendInstallAudit(suite,audit),assert.AssertionError);
+	});
+
 for(const [suite,count,sites] of [["workers",2,20],["recursive",2,12],["owners",8,24]])
 	test(suite+": bind each complete install including controls and relocated executions",async()=>{
 		const reports=new Map();
@@ -77,6 +92,18 @@ for(const [suite,count,sites] of [["workers",2,20],["recursive",2,12],["owners",
 		delete audit.reports[first];
 		await assert.rejects(zendInstallAudit(suite,audit),assert.AssertionError);
 	});
+
+test("the guarded callback audit binds all eight reports to ten existing positions",async()=>{
+	const path="../docs/evidence/package-repair-f3376a0/zend-callbacks-process-audit.json";
+	const raw=await readFile(new URL(path,import.meta.url));
+	assert.equal(sha256(raw),"cfdb740895d68e0b1793add74d41289a3f217ec505ea978f24e44ad76519e895");
+	const audit=JSON.parse(raw);
+	assert.equal(Object.keys(audit.reports).length,8);
+	assert.equal(new Set(audit.positions).size,10);
+	assert.deepEqual(await zendAuthorAudit("callbacks",audit),audit);
+	delete audit.reports["callback-subtype-reviewed-ir-repair.json"];
+	await assert.rejects(zendAuthorAudit("callbacks",audit),assert.AssertionError);
+});
 
 test("the four guarded scalar Subtype executions match their own full release reports",async()=>{
 	const path="../docs/evidence/package-repair-f3376a0/zend-subtype-process-audit.json";

@@ -387,6 +387,18 @@ for(const suite of ["perl-direct-subtype","perl-envelope"])
 		await assert.rejects(portableProcessAudit(suite,async()=>stock),/ordinary-source-control-stock/u);
 	});
 
+test("Perl ownership binds both installed releases and excludes prior resource positions",async()=>{
+	const raw=await read("portable-perl-owned-process-audit");
+	assert.equal(sha256(raw),"3fb7e58de293b055cdf826fd1dad090ed30fa0025a8d60a5c08be5953984dac1");
+	const audit=JSON.parse(raw);
+	assert.deepEqual(await portableProcessAudit("perl-owned",audit),audit);
+	assert.equal(new Set(audit.positions).size,20);
+	assert.ok(!audit.positions.some(id=>/^perl\/resource\/.+\/(?:parameter|result)$/u.test(id)));
+	for(const name of ["owned-control","owned-repair"])assert.equal(audit.reports[name].prefixes.length,32);
+	audit.reports["owned-repair"].prefixes[0]="0".repeat(64);
+	await assert.rejects(portableProcessAudit("perl-owned",audit),assert.AssertionError);
+});
+
 for(const [suite,control,repair,count] of [
 	["perl-owned","perl-owned-record-control","perl-owned-record-installs",20]
 	, ["perl-recursive","perl-recursive-install-control","perl-recursive-installs",12]

@@ -18,7 +18,7 @@ import {installedStockRustPairCases} from "./rust-pair-installed-keys.mjs";
 import {managedCorpusAudit} from "./stock-managed-corpus-audit.mjs";
 import {nativeContractAudit,nativeCorpusAudit,nativeDeploymentAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "./stock-native-corpus-audit.mjs";
 import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "./stock-php-wasm-callable-audit.mjs";
-import {phpExactAudit,zendAuthorAudit} from "./stock-php-exact-audit.mjs";
+import {phpExactAudit,zendAuthorAudit,zendInstallAudit} from "./stock-php-exact-audit.mjs";
 import {zendProcessAudit} from "./stock-zend-process-audit.mjs";
 import {stockPacketAudit} from "./stock-perl-packet-process-audit.mjs";
 import {checkWitProcessAudit,witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
@@ -162,6 +162,8 @@ const derived={
 	, "php-wasm-null": phpWasmNullAudit
 	, "php-exact": async record=>(await phpExactAudit(record)).positions
 	, "zend-subtype": async record=>(await zendAuthorAudit("subtype",record)).positions
+	, "zend-callbacks": async record=>(await zendAuthorAudit("callbacks",record)).positions
+	, "zend-workers": async record=>(await zendInstallAudit("workers",record)).positions
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-workshop": workshopProcessCases
 	, "direct-callable": async record=>(await directProcessAudit(record)).positions
@@ -202,7 +204,8 @@ for(const [prefix,verify,suites] of [
 	, ["portable",portableProcessAudit,[
 		"alias-callbacks","bounded-callbacks","cpan-corpus","direct-fin"
 		, "language-proof","nested","owner-fields","packet-fields"
-		, "perl-checked","perl-direct-subtype","perl-envelope","perl-tariff"
+		, "perl-checked","perl-direct-subtype","perl-envelope","perl-owned"
+		, "perl-tariff"
 		, "recursive","rust-workers","scripting-null","signatures"
 		, "specializations","ticket"
 	]]

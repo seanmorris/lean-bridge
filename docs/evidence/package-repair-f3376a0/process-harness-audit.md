@@ -1409,6 +1409,43 @@ Name the reports `subtype-$route-$stage.json`, using `ordinary-source` or
 `reviewed-ir` and `control` or `repair`. Run
 `node scripts/collect-stock-zend-process-audit.mjs subtype "$scratch" "$scratch/subtype-audit.json"`.
 
+### Fin and Subtype callbacks
+
+The [callback audit](zend-callbacks-process-audit.json) compares eight
+complete reports byte for byte. It covers six Fin and Tile positions
+and four Subtype callback positions. Each report includes both callers
+in all twelve modes, before and after relocation.
+
+Follow the [callback staging instructions](README.md#php-wasm-fin-and-subtype-callback-build-inputs).
+From each immutable checkout, run the verifier for both suites (`fin`,
+`subtype`) and both routes (`ordinary-source`, `reviewed-ir`). Use
+`stage=control` or `stage=repair` and the browser recorded for that
+execution: the system launcher for both Fin controls and the ordinary
+Subtype control, and the pinned Playwright Chrome for the other five.
+
+```sh
+CHROMIUM_PATH="$browser" node "$verifier/scripts/run-stock-zend-callbacks.mjs" \
+  "--$stage" "$PWD" "$scratch/$stage" "$suite" "$route" "$engine" \
+  "$scratch/callback-$suite-$route-$stage.json"
+```
+
+After all eight runs, collect the reports from the verifier checkout:
+`node scripts/collect-stock-zend-process-audit.mjs callbacks "$scratch" "$scratch/callbacks-audit.json"`.
+
+### Worker applications
+
+The [worker audit](zend-workers-process-audit.json) compares both
+complete installer reports byte for byte and rechecks 20 positions.
+The applications ran in Node and Chromium before and after relocation.
+The verifier uses its own browser diagnostics only after comparing the
+worker client with the exact Git blob in the corresponding product.
+
+Follow the [worker installation instructions](README.md#php-wasm-in-node-and-chromium)
+for the control and repaired packages. Name the control output
+`zend-worker-install-control.json` instead of `zend-control.json`.
+Keep it beside `zend-workers.json` in the same scratch directory. Run
+`node scripts/collect-stock-zend-process-audit.mjs workers "$scratch" "$scratch/workers-audit.json"`.
+
 ## PHP-Wasm bounds, defaults and specializations
 
 Six application receipts matched byte for byte under the guarded Node and Chromium launchers. Both callers ran in all twelve execution modes before and after relocation on both author routes. The [direct Fin control](zend-direct-fin-control.json) and [repaired installs](zend-direct-fin-installs.json) recheck four parameter and result positions. The [defaults control](zend-signature-defaults-control.json), [repaired defaults](zend-signature-defaults-installs.json), [dependent bounds](zend-signature-dependent-installs.json) and [specializations](zend-signature-specializations-installs.json) recheck ten signature positions. The latter two suites have no separate control in this batch.
@@ -1525,6 +1562,24 @@ Follow the [checked callback instructions](README.md#perl-checked-callbacks-boun
 Keep the files named `$suite-$route-$stage-stock.json`, for example
 `fin-ordinary-control-stock.json` and `subtype-reviewed-repair-stock.json`.
 Run `node scripts/collect-stock-portable-process-audit.mjs perl-checked "$scratch" "$scratch/checked-audit.json"`.
+
+## Perl owned records
+
+The [ownership audit](portable-perl-owned-process-audit.json) checks
+32 original and 32 repaired installs. Each application ran before and
+after relocation. These cover 20 positions. The four resource parameters
+and results already covered by the corpus are counted only there.
+
+Follow the [owned-record installation steps](README.md#installing-the-cpan-packages).
+For each release, use a separate directory for the staged input and ABI
+runs. Save the two matrix outputs as `owned-control.json` and
+`owned-repair.json` in the same scratch directory. The collector retains
+the digest of each private CPAN install directory and checks every other
+field against the original report, including XS traces and caller results.
+
+```sh
+node scripts/collect-stock-portable-process-audit.mjs perl-owned "$scratch" "$scratch/owned-audit.json"
+```
 
 ## Perl direct Subtype
 

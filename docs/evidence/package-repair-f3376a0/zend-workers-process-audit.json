@@ -1,0 +1,29 @@
+{
+  "positions": [
+    "php-wasm/host-object/ordinary-source/parameter",
+    "php-wasm/host-object/ordinary-source/result",
+    "php-wasm/host-object/ordinary-source/callback-parameter",
+    "php-wasm/host-object/ordinary-source/callback-result",
+    "php-wasm/io/ordinary-source/signature",
+    "php-wasm/eio/ordinary-source/signature",
+    "php-wasm/declared-error/ordinary-source/signature",
+    "php-wasm/task/ordinary-source/signature",
+    "php-wasm/cancellation/ordinary-source/signature",
+    "php-wasm/async-iterator/ordinary-source/signature",
+    "php-wasm/host-object/reviewed-ir/parameter",
+    "php-wasm/host-object/reviewed-ir/result",
+    "php-wasm/host-object/reviewed-ir/callback-parameter",
+    "php-wasm/host-object/reviewed-ir/callback-result",
+    "php-wasm/io/reviewed-ir/signature",
+    "php-wasm/eio/reviewed-ir/signature",
+    "php-wasm/declared-error/reviewed-ir/signature",
+    "php-wasm/task/reviewed-ir/signature",
+    "php-wasm/cancellation/reviewed-ir/signature",
+    "php-wasm/async-iterator/reviewed-ir/signature"
+  ],
+  "reports": {
+    "zend-worker-install-control.json": "7bbc255ee91760465dfd1914e83ffbaff181448803aeb484d2b5b46ff9df2da4",
+    "zend-workers.json": "6ee370ab85b5c21f78ebc22f127a23e59ba69332a1c0d2ba329170b3d0fa8a34"
+  },
+  "suite": "workers"
+}
