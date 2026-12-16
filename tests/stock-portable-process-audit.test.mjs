@@ -357,20 +357,25 @@ test("portable signature and packet clients reject a missing relocated call on t
 	}
 });
 
-test("all 64 checked Perl installs reconstruct their inventory and delivery evidence",async()=>{
-	const raw=await read("portable-perl-checked-process-audit");
-	assert.equal(sha256(raw),"51c0d61b86648666c2ab3759bded07fd9cad214d5c8bf8f95ea13b0193984751");
-	const receipt=JSON.parse(raw),reports=Object.values(receipt.reports);
-	assert.equal((await portableProcessAudit("perl-checked",receipt)).positions.length,10);
-	assert.equal(reports.length,8);
-	for(const report of reports)
-	{
-		assert.equal(report.metadata.length,8);
-		assert.ok(report.metadata.every(row=>row.length===5));
-	}
-	reports.at(-1).metadata[7][4]="1".repeat(64);
-	await assert.rejects(portableProcessAudit("perl-checked",receipt),assert.AssertionError);
-});
+for(const [suite,pin,positions,total] of [
+	["perl-checked","51c0d61b86648666c2ab3759bded07fd9cad214d5c8bf8f95ea13b0193984751",10,8]
+	, ["perl-direct-subtype","b588705a9c15a80fdf6a474d696ad641f1c39a377fbca6d23b4ca92c2fa128f2",2,4]
+]) {
+	test(suite+" installs reconstruct their inventory and delivery evidence",async()=>{
+		const raw=await read("portable-"+suite+"-process-audit");
+		assert.equal(sha256(raw),pin);
+		const receipt=JSON.parse(raw),reports=Object.values(receipt.reports);
+		assert.equal((await portableProcessAudit(suite,receipt)).positions.length,positions);
+		assert.equal(reports.length,total);
+		for(const report of reports)
+		{
+			assert.equal(report.metadata.length,8);
+			assert.ok(report.metadata.every(row=>row.length===5));
+		}
+		reports.at(-1).metadata[7][4]="1".repeat(64);
+		await assert.rejects(portableProcessAudit(suite,receipt),assert.AssertionError);
+	});
+}
 
 for(const suite of ["perl-direct-subtype","perl-envelope"])
 	test(suite+" rejects a changed XS library even with a matching local inventory digest",async()=>{
@@ -379,6 +384,31 @@ for(const suite of ["perl-direct-subtype","perl-envelope"])
 		files[Object.keys(files).find(p=>p.endsWith(".so"))].sha256="2".repeat(64);
 		execution.client.installs[0].files=sha256(canonicalJson(files));
 		await assert.rejects(portableProcessAudit(suite,async()=>stock),/ordinary-source-control-stock/u);
+	});
+
+for(const [suite,digests] of [["cursor",5],["pair",7]])
+	test("Perl "+suite+" keeps installer metadata separate from the loaded providers",async()=>{
+		const load=async name=>{
+			const [,route,stage]=/^[^-]+-(ordinary-source|reviewed-ir)-(control|repair)-stock$/u.exec(name);
+			const raw=await read("perl-"+suite+(stage==="control"?"-control":"-installs"));
+			return JSON.parse(raw).stock[route];
+		};
+		const family="perl-"+suite,receipt=await portableProcessAudit(family,load);
+		assert.equal(receipt.positions.length,2);
+		assert.equal(Object.keys(receipt.reports).length,4);
+		for(const report of Object.values(receipt.reports))
+		{
+			assert.equal(report.metadata.length,8);
+			assert.ok(report.metadata.every(files=>files.length===digests));
+		}
+		assert.deepEqual(await portableProcessAudit(family,receipt),receipt);
+		await assert.rejects(portableProcessAudit(family,async name=>{
+			const stock=await load(name),run=stock.executions[0].runs[0];
+			run.files[Object.keys(run.files).find(p=>p.endsWith("/perllocal.pod"))].sha256="4".repeat(64);
+			run.row.files=sha256(canonicalJson(run.files));
+			run.row.relocatedProviders=null;
+			return stock;
+		}),/ordinary-source-control-stock/u);
 	});
 
 test("Perl installer metadata cannot mask a changed payload, provider, byte count or XS mode",async()=>{

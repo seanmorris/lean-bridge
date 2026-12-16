@@ -1368,6 +1368,21 @@ Each run captures both npm lockfiles, the Composer project, lock and installed p
 
 Use the original stock installer commands from the [package audit](README.md) and the pinned Chromium executable (SHA-256 `696170a79640ec5b50c7518140ace06c69a49cfb295bf527d4a85e26a12b89a7`). Write each output as `$scratch/guarded-zend-$suite-$author-$mode.json`, with author `ordinary` or `reviewed` and mode `control` or `repair`. Set `LEAN_BRIDGE_ZEND_INSTALL_METADATA` to that absolute output path followed by `.metadata`. Retain the adjacent `.parts` directory when emitted. Run `node scripts/collect-stock-zend-process-audit.mjs "$suite" "$scratch" "$scratch/audit.json.gz"` to validate and compress the four fresh reports.
 
+### Direct scalar Subtype
+
+The [scalar Subtype audit](zend-subtype-process-audit.json) compares all
+four fresh reports byte for byte with the corresponding `execution` in the
+[original and repaired receipt](zend-subtype-installs.json). Both programs
+ran in twelve Node and Chromium modes before and after relocation. They
+cover the parameter and result on each author route.
+
+Follow the [package audit](README.md) instructions for
+`scripts/run-stock-zend-subtype.mjs` from each immutable checkout.
+Use `CHROMIUM_PATH=/usr/bin/chromium` with the recorded launcher digest.
+Name the reports `subtype-$route-$stage.json`, using `ordinary-source` or
+`reviewed-ir` and `control` or `repair`. Run
+`node scripts/collect-stock-zend-process-audit.mjs subtype "$scratch" "$scratch/subtype-audit.json"`.
+
 ## PHP-Wasm bounds, defaults and specializations
 
 Six application receipts matched byte for byte under the guarded Node and Chromium launchers. Both callers ran in all twelve execution modes before and after relocation on both author routes. The [direct Fin control](zend-direct-fin-control.json) and [repaired installs](zend-direct-fin-installs.json) recheck four parameter and result positions. The [defaults control](zend-signature-defaults-control.json), [repaired defaults](zend-signature-defaults-installs.json), [dependent bounds](zend-signature-dependent-installs.json) and [specializations](zend-signature-specializations-installs.json) recheck ten signature positions. The latter two suites have no separate control in this batch.
@@ -1484,6 +1499,18 @@ Follow the [checked callback instructions](README.md#perl-checked-callbacks-boun
 Keep the files named `$suite-$route-$stage-stock.json`, for example
 `fin-ordinary-control-stock.json` and `subtype-reviewed-repair-stock.json`.
 Run `node scripts/collect-stock-portable-process-audit.mjs perl-checked "$scratch" "$scratch/checked-audit.json"`.
+
+## Perl direct Subtype
+
+The [direct Subtype audit](portable-perl-direct-subtype-process-audit.json)
+checks two parameter positions with 32 installations. Both original and
+repaired packages ran on all four Perl builds in both XS modes. The same
+five installer digests vary independently for each installation.
+
+Follow the [direct Subtype recipe](README.md#perl-direct-subtype-parameters).
+Save each report as `direct-subtype-$route-$stage-stock.json` using
+`ordinary-source` or `reviewed-ir` and `control` or `repair`. Run
+`node scripts/collect-stock-portable-process-audit.mjs perl-direct-subtype "$scratch" "$scratch/subtype-audit.json"`.
 
 ## Perl Tariff callbacks and resources
 

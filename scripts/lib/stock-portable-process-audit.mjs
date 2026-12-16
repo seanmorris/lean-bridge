@@ -322,7 +322,8 @@ export async function portableProcessAudit(suite,source)
 	if(suite==="scripting-null")return scriptingNullProcessAudit(source);
 	if(suite==="language-proof")return proofWorkers(source);
 	if(suite==="rust-workers")return rustWorkerAudit(source);
-	if(["perl-checked","perl-direct-subtype","perl-envelope"].includes(suite))return perlProcessAudit(suite,source);
+	if(["perl-checked","perl-direct-subtype","perl-envelope","perl-cursor","perl-pair"].includes(suite))
+		return perlProcessAudit(suite,source);
 	if(["cpan-corpus","perl-tariff"].includes(suite))return cpanAudit(suite,source);
 	const handlers={
 		nested,"direct-fin": directFin,ticket,specializations

@@ -55,6 +55,16 @@ for(const [name,slug,audit,count,digest] of [
 	});
 import {phpExactAudit,zendAuthorAudit} from "../scripts/lib/stock-php-exact-audit.mjs";
 
+test("the four guarded scalar Subtype executions match their own full release reports",async()=>{
+	const path="../docs/evidence/package-repair-f3376a0/zend-subtype-process-audit.json";
+	const raw=await readFile(new URL(path,import.meta.url));
+	assert.equal(sha256(raw),"20abaaf23fddaa28a9bb28164eb5ad346399d0cbbfbcef23917c0275e45b9b2f");
+	const audit=JSON.parse(raw);
+	assert.deepEqual(await zendAuthorAudit("subtype",audit),audit);
+	delete audit.reports["subtype-reviewed-ir-repair.json"];
+	await assert.rejects(zendAuthorAudit("subtype",audit),assert.AssertionError);
+});
+
 for(const [suite,count,sites] of [["subtype",4,4],["callbacks",8,10]])
 	test(suite+" binds the Chromium executable and stock report to each release and route",async()=>{
 		const reports=new Map();
