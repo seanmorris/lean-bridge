@@ -561,6 +561,7 @@ test("the hardened runtime sites use the guard while ordinary build tools retain
 		, "scripts/lib/candidate-ruby-worker-client.mjs": ['runCleanStockApplication(ruby,["public.rb"]','execFileSync(ruby,[join(dirname(ruby),"gem"),"install"']
 		, "scripts/lib/candidate-rust-worker-client.mjs": ['runCleanStockApplication(join(dir,app),[],','await observe(cold)','await observe(warm)','cargo("build","--locked","--offline","-j1")']
 		, "scripts/run-candidate-jvm-worker-delivery.mjs": ['[...guest,jre,...args]','runCleanStockApplication(command,argv,','out=runJre(jre,','["installed","relocated"]']
+		, "scripts/run-candidate-clr-worker-delivery.mjs": ['runCleanStockApplication(host,args,{cwd,env:clean,timeout:180000,maxBuffer:8*2**20})','o[arg]=invoke([join(app,"Client.dll"),arg])','["installed","relocated"]','run(sdk,["restore"','run(sdk,["build"']
 		, "scripts/lib/candidate-python-worker-client.mjs": ['runCleanStockApplication(py,["-I","-B",...args]','run(["public.py",','run(["-c","import sys,runpy;','execFileSync(py,["-I","-B","-m","pip"']
 		, "scripts/lib/successor-managed-null-maven.mjs": ['runCleanStockApplication(tools.java,[...args,name]','stdout=invoke(main)','probeRun=invoke("Bounds")']
 		, "scripts/lib/isolated-nuget-deployment.mjs": ['const output=runCleanStockApplication("docker",']

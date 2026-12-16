@@ -16,6 +16,7 @@ import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {clrWorkerArchive} from "./lib/candidate-clr-worker-archive.mjs";
 import {sdkFreeDotnet} from "./lib/candidate-clr-field-observer.mjs";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
 import {clrDonor,clrDeliveryInputs,clrProject,clrDeliverySites,clrDeliveryOutput,clrNugetCacheMembers} from "./lib/candidate-clr-worker-delivery.mjs";
 const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
 const candidate=repair?workshopPackageProduct:corpusCandidate,donorPin=repair?repairedClrWorkerReceipt:clrDonor;
@@ -108,8 +109,9 @@ try
 				{const old=app;app=join(scratch,"standalone deployment");await rename(old,app);await missing(old);}
 				assert.deepEqual(await deploymentFiles(app),files);const cwd=join(scratch,"empty-"+mode);await mkdir(cwd);
 				const clean={LANG: "C.UTF-8",PATH: "/no-publisher-tools",DOTNET_ROOT: runtime,DOTNET_MULTILEVEL_LOOKUP: "0",DOTNET_PROCESSOR_COUNT: "1",LEAN_NUM_THREADS: "1",HOME: cwd,TMPDIR: cwd};
-				assert.equal(run(host,["--list-sdks"],cwd,clean),"");const o={};
-				for(const arg of ["ab","ba","shutdown","delivery"])o[arg]=run(host,[join(app,"Client.dll"),arg],cwd,clean).split(/\r?\n/u);
+				const invoke=args=>runCleanStockApplication(host,args,{cwd,env: clean,timeout: 180000,maxBuffer: 8*2**20}).trim();
+				assert.equal(invoke(["--list-sdks"]),"");const o={};
+				for(const arg of ["ab","ba","shutdown","delivery"])o[arg]=invoke([join(app,"Client.dll"),arg]).split(/\r?\n/u);
 				clrDeliveryOutput(o);outputs[mode]=o;
 			}
 			const t={restored,expectedFiles,files,outputs,...repair?{resolution}:{}};closures[route]=t;
