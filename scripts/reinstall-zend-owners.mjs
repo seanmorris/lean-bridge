@@ -10,6 +10,7 @@ import {compareZendOwnerBuilds,summarizeZendOwners,zendOwnerBuildControl,zendOwn
 import {zendOwnerUpload} from "./lib/zend-owner-upload.mjs";
 import {corpusPhpEngine} from "./lib/successor-php-wasm-install.mjs";
 import {installZendOwnerRoute} from "./lib/stock-zend-owner-install.mjs";
+import {guardedZendLoader} from "./lib/stock-zend-browser-loader.mjs";
 import {checkStockZendOwnerApp,zendOwnerCallerInputs} from "./lib/stock-zend-owner-evidence.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 const [mode,checkout,tarball,php,emsdk,directory,...options]=process.argv.slice(2),repair=mode==="--repair",id=s=>/^[1-9]\d*$/u.test(s)&&Number.isSafeInteger(Number(s));
@@ -22,7 +23,8 @@ assert.ok(options.length===(repair?2:1)+(filter?1:0)&&(!filter||routes.includes(
 for(const r of selected)
 {const p=join(out,r+".json");if(checkOnly)assert.ok((await lstat(p)).isFile());else await assert.rejects(lstat(p),{code: "ENOENT"});}
 const {a,h}=zendOwnerUpload(repair,...options.slice(0,2)),verifier=h.verifier,saved=repair?(process.env.LEAN_BRIDGE_ZEND_OWNER_ZIP??null):await realpath(options[0]);
-const engine=await corpusPhpEngine(await realpath(tarball)),phpSource=await realpath(php),emsdkRoot=await realpath(emsdk),load=f=>import(pathToFileURL(join(kit,f)));
+const engine=await corpusPhpEngine(await realpath(tarball)),phpSource=await realpath(php),emsdkRoot=await realpath(emsdk);
+const load=guardedZendLoader(f=>import(pathToFileURL(join(kit,f))),f=>git("show",product+":"+f));
 process.chdir(kit);await withBoundedCandidateArchive(a,saved,160,async rawRoot=>{
 	const base=join(rawRoot,"owned-checked-record-php-wasm"),raw=await readFile(join(base,"packages.json")),doc=JSON.parse(raw);assert.equal(raw.toString(),canonicalJson(doc));
 	const rows=summarizeZendOwners(doc,repair);let buildSha=null;

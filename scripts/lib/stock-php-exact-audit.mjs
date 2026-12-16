@@ -9,9 +9,59 @@ import {installedStockZendFin,readStockZendFinControl} from "./stock-zend-direct
 import {installedPhpProofCases} from "./php-proof-keys.mjs";
 import {installedStockScalarSubtypeCases} from "./stock-zend-subtype-keys.mjs";
 import {installedStockCallbackCases} from "./stock-zend-callback-keys.mjs";
+import {installedZendWorkerInventory} from "./repaired-zend-worker-installs.mjs";
+import {installedRecursiveZendInventory} from "./repaired-zend-recursive-inventory.mjs";
+import {unpackZendOwnerStock,zendOwnerStockControls} from "./stock-zend-owner-evidence.mjs";
+import {qualifyStockZendOwnerDeliveries} from "./stock-zend-owner-qualification.mjs";
 
 const bytes=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
 const history=name=>readFile(new URL("../../docs/evidence/candidate-226b7fe8/zend-"+name+".json",import.meta.url));
+
+/**
+ * Require complete new application reports from both releases. The ownership
+ * deliveries wrap the installer report with independently checked lock data.
+ *
+ * @param suite - Installed workers, recursive callbacks or ownership.
+ * @param source - Fresh report reader or compact audit to verify.
+ */
+export async function zendInstallAudit(suite,source)
+{
+	const reports={},collect=typeof source==="function";
+	const compare=async(name,raw)=>{
+		reports[name]=sha256(raw);
+		if(collect)assert.equal(sha256(await source(name)),reports[name],name+" changed");
+	};
+	let positions;
+	if(suite==="owners")
+	{
+		const sites=JSON.parse(await bytes("zend-owner-repaired-sites.json")),deliveries=[];
+		for(const [route,pin] of Object.entries(zendOwnerStockControls))
+		{
+			const original=unpackZendOwnerStock(await bytes("zend-owner-stock-"+route+".json.gz"),pin);
+			const raw=await bytes("zend-owner-delivery-"+route+".json.gz");
+			const delivery=unpackZendOwnerStock(raw,sha256(raw));
+			assert.equal(delivery.route,route);
+			await compare("control/"+route+".json",canonicalJson(original.record));
+			await compare("repair/"+route+".json",canonicalJson(delivery.record));
+			deliveries.push(delivery);
+		}
+		positions=await qualifyStockZendOwnerDeliveries(sites,deliveries,sites.origin,new Set());
+	}
+	else
+	{
+		assert.ok(suite==="workers"||suite==="recursive");
+		const [before,after,validate]=suite==="workers"
+			?["zend-worker-install-control.json","zend-workers.json",installedZendWorkerInventory]
+			:["zend-recursive-install-control.json","zend-recursive-installs.json",installedRecursiveZendInventory];
+		const repaired=await bytes(after);
+		await compare(before,await bytes(before));
+		await compare(after,repaired);
+		positions=await validate(repaired,new Set());
+	}
+	const record={suite,reports,positions};
+	if(!collect)assert.deepEqual(source,record);
+	return record;
+}
 
 /**
  * The original scalar and callback receipts include one full execution per

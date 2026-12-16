@@ -9,10 +9,12 @@ import {zendProcessAudit} from "../scripts/lib/stock-zend-process-audit.mjs";
 import {guardedZendLoader} from "../scripts/lib/stock-zend-browser-loader.mjs";
 import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "../scripts/lib/stock-php-wasm-callable-audit.mjs";
 
-test("only identical worker and recursive clients may use the verifier's browser harness",async()=>{
+test("only identical worker, recursive and ownership clients may use the verifier's browser harness",async()=>{
 	const product=Symbol("product");
-	for(const name of ["php-wasm-task-browser","php-wasm-recursive-callable-hosts"])
-	{
+	for(const name of [
+		"php-wasm-task-browser","php-wasm-recursive-callable-hosts"
+		, "owned-php-wasm-browser","owned-checked-record-php-wasm-contexts"
+	]) {
 		const path="tests/helpers/"+name+".mjs",url=new URL("../"+path,import.meta.url);
 		const body=await readFile(url);
 		const load=guardedZendLoader(()=>product,file=>{
@@ -53,7 +55,28 @@ for(const [name,slug,audit,count,digest] of [
 			await assert.rejects(audit(changed),assert.AssertionError);
 		}
 	});
-import {phpExactAudit,zendAuthorAudit} from "../scripts/lib/stock-php-exact-audit.mjs";
+import {phpExactAudit,zendAuthorAudit,zendInstallAudit} from "../scripts/lib/stock-php-exact-audit.mjs";
+
+for(const [suite,count,sites] of [["workers",2,20],["recursive",2,12],["owners",8,24]])
+	test(suite+": bind each complete install including controls and relocated executions",async()=>{
+		const reports=new Map();
+		const load=async file=>{
+			const [stage,name]=file.split("/");
+			const path=suite==="owners"?"zend-owner-"+(stage==="control"?"stock":"delivery")+"-"+name+".gz":file;
+			const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/"+path,import.meta.url));
+			const bytes=suite==="owners"?canonicalJson(JSON.parse(gunzipSync(raw)).record):raw;
+			reports.set(file,bytes);
+			return bytes;
+		};
+		const audit=await zendInstallAudit(suite,load);
+		assert.equal(reports.size,count);
+		assert.equal(new Set(audit.positions).size,sites);
+		assert.deepEqual(await zendInstallAudit(suite,audit),audit);
+		const first=reports.keys().next().value;
+		await assert.rejects(zendInstallAudit(suite,()=>reports.get(first)),/changed/u);
+		delete audit.reports[first];
+		await assert.rejects(zendInstallAudit(suite,audit),assert.AssertionError);
+	});
 
 test("the four guarded scalar Subtype executions match their own full release reports",async()=>{
 	const path="../docs/evidence/package-repair-f3376a0/zend-subtype-process-audit.json";

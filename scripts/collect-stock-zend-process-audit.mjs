@@ -5,16 +5,17 @@ import {join} from "node:path";
 import {gzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {zendProcessAudit} from "./lib/stock-zend-process-audit.mjs";
-import {phpExactAudit,zendAuthorAudit} from "./lib/stock-php-exact-audit.mjs";
+import {phpExactAudit,zendAuthorAudit,zendInstallAudit} from "./lib/stock-php-exact-audit.mjs";
 import {readStockTicketTrace} from "./lib/stock-zend-ticket-trace.mjs";
 import {readStockGaugeTrace} from "./lib/stock-zend-gauge-trace.mjs";
 
 const [suite,dir,out,...extra]=process.argv.slice(2);
 assert.ok(out&&!extra.length);
-if(["exact","subtype","callbacks"].includes(suite))
+if(["exact","subtype","callbacks","workers","recursive","owners"].includes(suite))
 {
 	const load=file=>readFile(join(dir,file));
-	const result=suite==="exact"?await phpExactAudit(load):await zendAuthorAudit(suite,load);
+	const result=suite==="exact"?await phpExactAudit(load)
+		:await (["subtype","callbacks"].includes(suite)?zendAuthorAudit:zendInstallAudit)(suite,load);
 	const record=suite==="exact"?result.record:result;
 	const raw=canonicalJson(record);
 	await writeFile(out,raw,{flag: "wx"});

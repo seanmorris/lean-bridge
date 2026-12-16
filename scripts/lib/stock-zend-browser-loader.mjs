@@ -5,6 +5,8 @@ import {readFile} from "node:fs/promises";
 const clients=new Set([
 	"tests/helpers/php-wasm-task-browser.mjs"
 	, "tests/helpers/php-wasm-recursive-callable-hosts.mjs"
+	, "tests/helpers/owned-php-wasm-browser.mjs"
+	, "tests/helpers/owned-checked-record-php-wasm-contexts.mjs"
 ]);
 
 /**
