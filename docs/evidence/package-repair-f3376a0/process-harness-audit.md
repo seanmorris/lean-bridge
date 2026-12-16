@@ -398,6 +398,12 @@ The commands compare the complete fresh rows to the pinned
 result substitutes for a live run. These checks requalify existing cases;
 they neither regenerate the receipts nor count new positions.
 
+The [Workshop audit](npm-workshop-process-audit.json) records the two
+complete row digests printed by the successful replay at `08e570f`
+(VO #1224, comment 6885). It checks 40 object and 20 task and cancellation
+positions across the five clients. This index entry uses the earlier
+guarded runs, not another application execution.
+
 ## Managed installations
 
 ### Managed corpus replay

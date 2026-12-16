@@ -21,6 +21,7 @@ import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "./stock-p
 import {phpExactAudit} from "./stock-php-exact-audit.mjs";
 import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
 import {originalProcessGroups} from "./stock-original-process-groups.mjs";
+import {repairedWorkshopCases,repairedWorkshopSettlementCases} from "./workshop-package-repair-observations.mjs";
 
 const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const bytes=name=>readFile(new URL(name,evidence));
@@ -70,6 +71,24 @@ async function rustClients()
 	return ids;
 }
 
+/**
+ * Match the complete row digests printed by the two Workshop client replays.
+ *
+ * @param record - Original successful replay digests recorded in VO 1224, comment 6885.
+ */
+export async function workshopProcessCases(record)
+{
+	const objects=await bytes("npm-workshop-objects-hosted.json"),tasks=await bytes("workshop-settlements-hosted.json");
+	const ids=[...repairedWorkshopCases(objects),...repairedWorkshopSettlementCases(objects,tasks)];
+	assert.deepEqual(record,{
+		objects: sha256(canonicalJson(JSON.parse(objects).named.rows))
+		, settlements: sha256(canonicalJson(JSON.parse(tasks).report.rows))
+		, runner: sha256(await readFile(new URL("../replay-stock-workshop-clients.mjs",import.meta.url)))
+		, verifier: "08e570fca1e69d40de73c1bab9d34433825f1f1c"
+	});
+	return ids;
+}
+
 const derived={
 	composer: async record=>checked(await positions("native-php-corpus-hosted"),record.positions)
 	, "managed-corpus": async record=>(await managedCorpusAudit(record)).positions
@@ -85,6 +104,7 @@ const derived={
 	, "php-wasm-null": phpWasmNullAudit
 	, "php-exact": async record=>(await phpExactAudit(record)).positions
 	, "npm-corpus": ()=>positions("npm-named-corpus")
+	, "npm-workshop": workshopProcessCases
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
 	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)
