@@ -4,6 +4,8 @@ import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {beforeInstalledReleaseSource} from "../../tests/helpers/installed-release-source-history.mjs";
 import {compareWitReinstall} from "./repaired-wit-deliveries.mjs";
+import {installedWitSitePins,installedWitSitePositions} from "./repaired-wit-sites.mjs";
+import {repairedWitObjectPositions} from "./repaired-wit-object-installs.mjs";
 
 export const witProcessAuditSources={
 	"scripts/lib/stock-clean-exec.mjs": "7397283f0a4451a9488ca2ef06da57b10bab361015ef6c20ac1856dd650cd52c"
@@ -70,4 +72,76 @@ export function checkWitProcessAudit(audit,fresh=false)
 		else assert.deepEqual(row.receipt,old);
 	}
 	return audit;
+}
+
+const siteSources=[
+	"check-repaired-wit-site-upload.mjs","lib/repaired-wit-site-consumers.mjs"
+	, "lib/repaired-wit-sdk-consumer.mjs","reinstall-wit-sdk.mjs"
+	, "lib/candidate-deployment-digest.mjs","lib/stock-clean-exec.mjs"
+];
+const observerDigests=paths=>Object.fromEntries(paths.map(file=>["scripts/"+file,sha256(readFileSync(new URL("../"+file,import.meta.url)))]));
+
+/**
+ * Reconcile the independent C clients for every WIT site. Use existing
+ * pinned receipts as the full transcripts only on exact byte equality.
+ *
+ * @param input - Fresh report reader or a compact, retained audit.
+ */
+export async function witSiteProcessAudit(input)
+{
+	const collecting=typeof input==="function",seen=new Set(),reports={};
+	const read=name=>readFileSync(evidence(name));
+	for(const [key,{stem,control,receipt}] of Object.entries(installedWitSitePins))
+	{
+		const ids=await installedWitSitePositions(key,read,seen);
+		for(const id of ids)seen.add(id);
+		for(const [mode,pin] of [["control",control],["repair",receipt]])
+		{
+			const name=mode+"-"+stem;
+			if(collecting)assert.equal(sha256(await input(name)),pin,name+" guarded WIT replay changed");
+			reports[name]=pin;
+		}
+	}
+	const positions=[...seen].sort();
+	assert.equal(positions.length,32);
+	assert.equal(Object.keys(reports).length,22);
+	const record={
+		scope: "stock-wit-sites-process-audit",sources: observerDigests(siteSources)
+		, reports,positions: sha256(canonicalJson(positions))
+	};
+	if(!collecting)assert.deepEqual(input,record);
+	return {record,positions};
+}
+
+const objectSources=[
+	"check-successor-wit-object-upload.mjs","lib/stock-clean-exec.mjs"
+	, "run-candidate-wit-exchange.mjs","run-candidate-wit-meters.mjs"
+	, "lib/candidate-wit-exchange-guests.mjs","lib/successor-workshop-effects.mjs"
+	, "lib/candidate-workshop-delivery-replay.mjs","lib/workshop-diagnostic.mjs"
+];
+/**
+ * Require the independent five-package replay of each release, including
+ * the original failure probes, moved clients, cancellation and host domains.
+ *
+ * @param input - Fresh report reader or a retained object audit.
+ */
+export async function witObjectProcessAudit(input)
+{
+	const control=readFileSync(evidence("../successor-c601940/wit-objects-hosted.json"));
+	const repair=readFileSync(evidence("wit-objects.json"));
+	assert.equal(sha256(repair),"9df29730eb5b22cf38060e2193940640b9db983719b169d9f13250b325a7ae0e");
+	const positions=await repairedWitObjectPositions(control,repair,new Set());
+	const reports={"control-objects": sha256(control),"repair-objects": sha256(repair)};
+	const record={
+		scope: "stock-wit-objects-process-audit"
+		, sources: observerDigests(objectSources)
+		, reports,positions: sha256(canonicalJson(positions))
+	};
+	if(typeof input==="function")
+	{
+		for(const [name,pin] of Object.entries(reports))
+			assert.equal(sha256(await input(name)),pin,name+" guarded WIT replay changed");
+	}
+	else assert.deepEqual(input,record);
+	return {record,positions};
 }

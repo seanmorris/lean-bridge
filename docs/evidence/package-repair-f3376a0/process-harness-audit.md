@@ -992,6 +992,51 @@ Every complete fresh result agrees exactly with its accepted baseline, without n
 
 To reproduce, use a new directory and the exact compatible consumer image and toolchain described in the WIT SDK sections of the [evidence index](README.md). Run `node scripts/check-successor-wit-upload.mjs <suite> <directory>/<suite>-control.json --unified --rehearse` and the repaired counterpart ending in `--repair` for each of the four basic suites. Run `node scripts/check-repaired-recursive-wit-upload.mjs --control <directory>/wit-recursive-control.json` and its repaired counterpart without `--control`. Then collect with `node scripts/collect-stock-wit-process-audit.mjs <directory> <new-audit.json>`. Successful source pins and record comparisons are required; editing an old receipt cannot establish a new process observation.
 
+### Wasmtime signatures, fields and application objects
+
+The [site audit](wit-sites-process-audit.json) covers 32 existing positions.
+Eleven pairs of original and repaired uploads supply 48 installed clients:
+two author routes per product and a separate boundary program for fixed Fin.
+Each client runs in place, after moving the SDK and with the other author's SDK
+at the old path. Both the client and its isolated worker must exit cleanly.
+Every full report must reproduce the pinned bytes, including the executable
+and the libraries selected at all three locations.
+
+Use a fresh directory and the native consumer image above. For each entry in
+[the site inventory](../../../scripts/lib/repaired-wit-sites.mjs), use its key,
+file stem and repaired workflow and job IDs:
+
+```sh
+node scripts/check-repaired-wit-site-upload.mjs --control "$key" "$scratch/control-$stem.json"
+node scripts/check-repaired-wit-site-upload.mjs "$key" "$run" "$job" "$scratch/repair-$stem.json"
+```
+
+After all eleven pairs finish, collect the reports together:
+
+```sh
+node scripts/collect-stock-wit-process-audit.mjs --sites "$scratch" "$scratch/audit-sites.json"
+cmp "$scratch/audit-sites.json" docs/evidence/package-repair-f3376a0/wit-sites-process-audit.json
+```
+
+The [object audit](wit-objects-process-audit.json) checks another 22 positions.
+Each release reconstructs five archives, relocates the installed clients and
+runs the Workshop and Meters guests. The two producers must retain their own
+build identities. The guest programs check callback recovery, cancellation,
+expected traps and the Gauge peer in both package orders. A successful
+application or outer worker must have empty stderr. Deliberate guest
+failures have their own exit and diagnostic contracts.
+
+Use clean product checkouts at `c601940` and `f3376a0`, and the
+`wasm-tools` version in the [producer report](wit-objects.json). The original
+SDK and object audits use different programs and cover distinct cases.
+
+```sh
+node scripts/check-successor-wit-object-upload.mjs "$historical" "$scratch/control-objects.json"
+node scripts/check-successor-wit-object-upload.mjs --repair "$repaired" "$scratch/repair-objects.json"
+node scripts/collect-stock-wit-process-audit.mjs --objects "$scratch" "$scratch/audit-objects.json"
+cmp "$scratch/audit-objects.json" docs/evidence/package-repair-f3376a0/wit-objects-process-audit.json
+```
+
 ## Browser and worker policy controls
 
 `tests/helpers/installed-browser-diagnostics.mjs` observes a complete browser context, including dedicated-worker console messages, and rejects warnings, errors and unhandled execution errors even if the page produces correct-looking output. Application observations are not accepted until the context has closed. The existing generic installed-Chromium driver, current browser/React/worker corpus driver and independent PHP-Wasm signature observer use this guard. PHP signature replay deliberately imports the current observer instead of the unchecked helper in an immutable old SDK; original application and driver bytes still come from that SDK.

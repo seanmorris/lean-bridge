@@ -1,0 +1,18 @@
+{
+  "positions": "3bcff89ed06f58a3c6e9543b0cdb35a6b658b1f132076d67e289c4fc278e3f96",
+  "reports": {
+    "control-objects": "53161fca7896c0ad59c09942189a1d108ca58ae1cff23e685d635654e6e8262a",
+    "repair-objects": "9df29730eb5b22cf38060e2193940640b9db983719b169d9f13250b325a7ae0e"
+  },
+  "scope": "stock-wit-objects-process-audit",
+  "sources": {
+    "scripts/check-successor-wit-object-upload.mjs": "b3a17f6e6de3b1851f26357801400cf112478f01cc645497aa973b145008275e",
+    "scripts/lib/candidate-wit-exchange-guests.mjs": "e377e9bb1e1e7366b184b2248aeb86bc45d445cbc943697078100eba2a80a6e4",
+    "scripts/lib/candidate-workshop-delivery-replay.mjs": "b6e62d36ca42d613f984b70df05a6fa2b5f54d335d2514cfe278c393057bcf2c",
+    "scripts/lib/stock-clean-exec.mjs": "7397283f0a4451a9488ca2ef06da57b10bab361015ef6c20ac1856dd650cd52c",
+    "scripts/lib/successor-workshop-effects.mjs": "eac101a1bfbfa1792da3d0cdd0b76ca3689f05cfa4c62a1f50703809e00cafd1",
+    "scripts/lib/workshop-diagnostic.mjs": "4fb582ae8d39ae479a7e594a806ec2cf4e3963a2a3874102046f1576d0d38e60",
+    "scripts/run-candidate-wit-exchange.mjs": "f0363d8e6903064b9dceae508fc286b3f4a4971ea0df25862217cd1449a56f79",
+    "scripts/run-candidate-wit-meters.mjs": "a0f51d17294a8c0fd0f14de6135ed2b786b274dc07b7b4c7104793ac96746667"
+  }
+}

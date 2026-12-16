@@ -18,6 +18,7 @@ import {installedStockRustPairCases} from "./rust-pair-installed-keys.mjs";
 import {managedCorpusAudit} from "./stock-managed-corpus-audit.mjs";
 import {nativeContractAudit,nativeCorpusAudit,nativeEffectAudit,nativeSiteAudit,nativeValueAudit} from "./stock-native-corpus-audit.mjs";
 import {phpWasmCallableAudit} from "./stock-php-wasm-callable-audit.mjs";
+import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
 
 const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const bytes=name=>readFile(new URL(name,evidence));
@@ -98,6 +99,8 @@ const derived={
 	, "perl-worker": async()=>installedCpanWorkerInventory(await bytes("perl-worker-installs.json"),new Set())
 	, rust: rustClients
 	, wit: async()=>[...await positions("wit-sdk"),...await positions("wit-recursive-sdk")]
+	, "wit-sites": async record=>(await witSiteProcessAudit(record)).positions
+	, "wit-objects": async record=>(await witObjectProcessAudit(record)).positions
 };
 
 /** Read the companion index for the stock audit tests. These files confer no credit on their own. */
