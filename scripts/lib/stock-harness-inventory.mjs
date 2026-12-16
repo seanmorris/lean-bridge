@@ -221,7 +221,7 @@ export function inspectStockHarnessSource(path,source)
 }
 /**
  * Include the documented producer, installer and verifier commands in discovery.
- * Only literal repository script names are read. No shell fragments are evaluated.
+ * Read literal script names and the audit suite's fixed test glob. Never evaluate shell fragments.
  *
  * @param root - Verifier checkout containing the package audit and its scripts.
  */
@@ -235,8 +235,13 @@ export async function packageRepairHarnessRoots(root)
 		for(const match of text.matchAll(/\bscripts\/[a-zA-Z0-9_-]+\.mjs\b/gu))roots.add(match[0]);
 		// Installed acceptance also runs directly through Node's test runner.
 		if(file==="process-harness-audit.md")
+		{
 			for(const match of text.matchAll(/\bnode --test (tests\/(?:helpers\/)?[a-zA-Z0-9_-]+(?:\.test)?\.mjs)\b/gu))
 				roots.add(match[1]);
+			if(text.includes("tests/stock-*-audit.test.mjs"))
+				for(const name of await readdir(join(root,"tests")))
+					if(/^stock-.*-audit\.test\.mjs$/u.test(name))roots.add("tests/"+name);
+		}
 	}
 	for(const name of await readdir(join(root,"scripts")))
 		if(/^(?:check|collect|replay)-stock-.+\.mjs$/u.test(name))roots.add("scripts/"+name);

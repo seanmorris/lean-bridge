@@ -91,6 +91,24 @@ For the release review, run `node scripts/inventory-stock-harness.mjs "$scratch/
 
 ### Following the actual commands
 
+The audit command uses `tests/stock-*-audit.test.mjs`. Scanning only literal
+test names missed 14 of the 16 matching files. Discovery now lists the test
+directory and includes each matching filename as an entrypoint. It does
+not run shell commands from the documentation. The 14 added test files
+introduced no new process launches. Their 24 computed references read
+reports and source files, clone test data or exercise the PHP-Wasm loader.
+The loader compares each of four browser helpers with its original Git
+blob before it imports the verifier copy.
+
+When reviewing a change, compare the launch expressions and their callers,
+not just the totals. For example, the .NET worker's generic command runs
+SDK version, restore and build commands. The deployed program runs through
+`runCleanStockApplication`. In the JVM field replay, the Java invocation
+that runs `K2JVMCompiler` builds the consumer. The recursive field client
+checks both runtime exit codes and stderr, then checks stderr again after
+relocation. The standalone .NET application and the Fin SDK probes also
+check stderr before accepting the result.
+
 The scanner also follows script arguments passed to Node, including literal checker variables and sibling scripts dispatched through `run`. For example, the structural Subtype installer invokes `check-structural-subtype-ci.mjs` as a command, not an import. A filename in a historical citation alone does not make that file a command. The expanded pass at the same 381 entrypoints went from 550 to 574 launch sites. The 24 additional calls include Git and archive reads, coverage and report checkers, compiler and Wasm tooling, the portable ownership producer, and the Workshop guest runner.
 
 For Workshop, follow `workshopClient` through the returned `launch` function. The delivery, scalar, counter and effect callers await the guest, require empty stderr on success, and check the expected unsuccessful exits separately. The Wasm declaration probes parse and validate binaries; they do not supply guest execution results. For PHP workers, the earlier producer's build script and the independent installer are different paths. The latter uses `runStockComposer` with the original client. Likewise the Rust Dials installer uses the earlier crate reader, but runs the installed binary via `runCheckedStockChild`. Ruby Dials and Station direct stderr to a separate file and check that it is empty after the interpreter exits.

@@ -551,6 +551,12 @@ test("the closed discovery starts from every stock entrypoint and includes expli
 	}finally
 	{await rm(root,{recursive: true});}
 });
+test("the documented stock audit glob exposes every matching test to discovery",async()=>{
+	const roots=await packageRepairHarnessRoots(process.cwd());
+	const suites=(await readdir("tests")).filter(name=>name.startsWith("stock-")&&name.endsWith("-audit.test.mjs"));
+	assert.ok(suites.includes("stock-zend-process-audit.test.mjs"));
+	for(const suite of suites)assert.ok(roots.includes("tests/"+suite),suite);
+});
 test("package discovery includes documented nonstandard commands and fails on missing roots without executing them",async()=>{
 	const root=await mkdtemp(join(tmpdir(),"lb-repair-roots-"));
 	try
