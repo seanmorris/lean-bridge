@@ -8,7 +8,7 @@ import {pathToFileURL} from "node:url";
 import {observeOracleBuilds} from "../scripts/lib/candidate-oracle-handoff.mjs";
 import {systemsHostNull,systemsPositions} from "../scripts/lib/candidate-systems-null-packages.mjs";
 import {nullableStockPositions} from "../scripts/lib/successor-host-null.mjs";
-import {repairedSystemsNullPositions} from "../scripts/lib/repaired-systems-null-inventory.mjs";
+import {historicalSystemsNullPositions,repairedSystemsNullPositions} from "../scripts/lib/repaired-systems-null-inventory.mjs";
 import {readFileSync} from "node:fs";
 import {checkNamedSystemsNullRust,checkSystemsNullInputs} from "../scripts/lib/repaired-systems-null.mjs";
 import {sha256} from "../src/capsule/node.mjs";
@@ -25,6 +25,26 @@ test("repaired nullable cases require both uploaded routes, clean builds and an 
 		, v=>{v.records.ordinary.local.cargo.observations[1].outputs.pop();}
 		, v=>{const stock=v.records.reviewed.local.direct.cpp.stock;stock.reoccupied.providers={};}
 	]) {const bad=structuredClone(r);change(bad);assert.throws(()=>check(bad));}
+});
+
+test("earlier nullable deployments must pass the same process checks even with intact case lists",()=>{
+	const read=name=>JSON.parse(readFileSync(new URL("../docs/evidence/"+name+"/systems-host-null.json",import.meta.url)));
+	const original=read("candidate-226b7fe8").report.rows,old=read("successor-c601940");
+	const check=row=>historicalSystemsNullPositions(row,original);
+	assert.equal(check(old).length,40);
+	for(const route of ["ordinary","reviewed"])
+	{
+		for(const profile of Object.keys(systemsHostNull))
+			for(const mode of ["unaided","assisted"])
+			{
+				const changed=structuredClone(old);
+				changed.records[route].local.direct[profile][mode].stderr="shutdown failed\n";
+				assert.throws(()=>check(changed),assert.AssertionError);
+			}
+		const changed=structuredClone(old);
+		changed.records[route].local.cmake.results["wit-wasi/pkg-config"].relocated.search[0].paths=["/old/prefix"];
+		assert.throws(()=>check(changed),assert.AssertionError);
+	}
 });
 
 test("stock Cargo selects the historical crate and distinguishes null from an absent optional value",()=>{

@@ -920,6 +920,32 @@ The [worker audit](portable-rust-workers-process-audit.json) rechecks 18 positio
 
 The comparison retains each local executable digest separately. It checks the full remaining reports, including the runtime and component archives, resolved provider, lockfile, registry checksums, source hashes and both outputs. To reproduce, follow the [Rust worker instructions](README.md) with Cargo and rustc 1.90.0. Keep the two fresh reports as `rust-worker-install-control.json` and `rust-workers.json`. Run `node scripts/collect-stock-portable-process-audit.mjs rust-workers "$scratch" "$scratch/rust-audit.json"`.
 
+## Nullable values in C, C++, Rust and Wasmtime
+
+The [earlier deployment](../successor-c601940/systems-host-null.json) and
+[repaired deployment](systems-host-null.json) cover the same 40 positions.
+The verifier rechecks both author routes on both releases, including the
+direct caller's exit, stdout and empty stderr with and without loader
+assistance. It reconstructs the earlier release's 16 source identities from
+the pinned baseline and the one changed installer. The repaired release
+also changed the relocation helper. Neither change replaced a public caller.
+
+At the recorded verifiers `1cc436d` and `7e9280d`,
+`qualify-successor-host-null.mjs` required stock mode. The original
+`installCopiedConsumer` waited for process and stream closure and required
+empty stderr. The direct runner checked the same condition after moving
+the program. The CMake and pkg-config trials checked it before recording
+each successful build-tree, installed and relocated observation. Those
+summaries retain loader selections and check counts, not raw stderr.
+The [named Cargo control](systems-null-cargo-controls.json) and repaired
+install used `namedSystemsNullRust`, which checked both programs' output
+and diagnostic streams before and after relocation.
+
+Run `node --test tests/successor-host-null.test.mjs` to exercise both
+reports, including rejection of zero-exit shutdown diagnostics and an old
+library search path. This is a review of already strict launches, not a
+new application run or a second process receipt.
+
 ## Nullable values in Python, Ruby and Perl
 
 The [HostNull process audit](portable-scripting-null-process-audit.json) rechecks 30 positions. Each product and author route used two Python versions, one Ruby and four Perl configurations in both prebuilt-only and XS-only modes. All 44 installations ran the 36 assertions before and after relocation.
