@@ -1656,6 +1656,29 @@ Use `cursor-<route>-<stage>-stock.json` for the four installer outputs
 node scripts/collect-stock-portable-process-audit.mjs perl-cursor "$scratch" "$scratch/cursor-audit.json"
 ```
 
+## Perl proof erasure
+
+The [proof audit](portable-perl-proof-process-audit.json) compares the
+original and repaired CPAN installation reports on both author routes.
+Each release exercises four interpreter builds in both XS modes. The
+four installed positions concern parameters and signatures. Compiler
+refusals do not count as successful calls.
+
+Use the four Perl prefixes and pinned native replay image from the
+[direct Fin setup](README.md#perl-direct-fin-arguments-and-results).
+In `$AUTH`, save the
+[original acceptance](../candidate-226b7fe8/perl-proof-four-abi.json)
+as `acceptance.json`, plus GitHub artifact 16147964953 and its API
+metadata as `artifact.zip` and `artifact.json`. Use fresh result paths.
+
+```sh
+node scripts/reinstall-perl-proofs.mjs --control "$EARLIER_PRODUCT" "$PERL_PREFIXES" \
+  "$scratch/perl-proof-control.json" "$AUTH"
+node scripts/reinstall-perl-proofs.mjs --repair "$PRODUCT" "$PERL_PREFIXES" \
+  "$scratch/perl-proof-installs.json" 49214080398 151400316632
+node scripts/collect-stock-portable-process-audit.mjs perl-proof "$scratch" "$scratch/proof-audit.json"
+```
+
 ## Perl direct Subtype
 
 The [direct Subtype audit](portable-perl-direct-subtype-process-audit.json)

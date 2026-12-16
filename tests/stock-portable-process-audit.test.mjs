@@ -429,6 +429,22 @@ for(const [suite,control,repair,count] of [
 		])await assert.rejects(capture(change),assert.AssertionError);
 	});
 
+for(const [suite,pin,sites] of [
+	["perl-proof","7968d163cc57d628a7b92ec0c8bbd3bddb6b84709447f5217c6ead20b7138c24",4]
+])
+	test(suite+" binds every installed prefix to its release and interpreter",async()=>{
+		const raw=await read("portable-"+suite+"-process-audit");
+		assert.equal(sha256(raw),pin);
+		const receipt=JSON.parse(raw);
+		assert.deepEqual(await portableProcessAudit(suite,receipt),receipt);
+		assert.equal(new Set(receipt.positions).size,sites);
+		const groups=Object.values(receipt.reports),signatures=suite==="perl-signatures";
+		assert.equal(groups.length,signatures?12:2);
+		for(const group of groups)assert.equal(group.prefixes.length,signatures?8:16);
+		groups.at(-1).prefixes.pop();
+		await assert.rejects(portableProcessAudit(suite,receipt),assert.AssertionError);
+	});
+
 for(const [suite,sites] of [["perl-signatures",10],["perl-fin",2],["perl-proof",4],["perl-direct-fin",4]])
 	test(suite+" preserves hosted and relocated observations across private prefixes",async()=>{
 		const capture=change=>portableProcessAudit(suite,async name=>{
