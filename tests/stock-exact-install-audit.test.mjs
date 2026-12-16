@@ -8,14 +8,14 @@ import {exactInstallAudit} from "../scripts/lib/stock-exact-install-audit.mjs";
 const read=name=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
 const raw=await read("exact-install-process-audit.json"),record=JSON.parse(raw);
 test("the exact guarded installs cover six profiles without counting the four Maven Fin fields twice",async()=>{
-	assert.equal(sha256(raw),"1b035c82a082730155780268bd716c9030b27d4b9e05324c05581f834f259156");
-	assert.equal(Object.keys(record.reports).length,47);
+	assert.equal(sha256(raw),"05d90feea26809a6ad1e51ef6aea93fabcf0c90443e4ffd73834874e9601d858");
+	assert.equal(Object.keys(record.reports).length,63);
 	const {positions}=await exactInstallAudit(record);
 	const byHost=Map.groupBy(positions,id=>id.split("/")[0]);
 	assert.deepEqual(Object.fromEntries([...byHost].map(([host,ids])=>[host,ids.length])),{
-		dotnet: 18,java: 42,kotlin: 42,"php-native": 60,python: 18,ruby: 24
+		dotnet: 18,java: 42,kotlin: 42,"php-native": 60,python: 26,ruby: 24
 	});
-	assert.equal(new Set(positions).size,204);
+	assert.equal(new Set(positions).size,212);
 	assert.ok(!positions.some(id=>/^(java|kotlin)\/fin\/.+\/field$/u.test(id)));
 });
 test("the original control and the repaired application must match independently",async()=>{
@@ -28,7 +28,7 @@ test("the original control and the repaired application must match independently
 	const wrong=structuredClone(record);
 	wrong.reports["jvm-dials-repair.json"]=record.reports["jvm-dials-control.json"];
 	await assert.rejects(exactInstallAudit(wrong),assert.AssertionError);
-	for(const file of ["jvm-recursive-field-repair.json","ruby-dials-reviewed-ir-control.json"])
+	for(const file of ["jvm-recursive-field-repair.json","ruby-dials-reviewed-ir-control.json","python-rack-reviewed-repair.json"])
 	{
 		const incomplete=structuredClone(record);
 		delete incomplete.reports[file];

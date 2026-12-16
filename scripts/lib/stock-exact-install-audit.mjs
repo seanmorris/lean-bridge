@@ -10,6 +10,10 @@ import {installedComposerSignatures} from "./repaired-composer-signature-invento
 import {installedPhpDialsCases} from "./php-dials-keys.mjs";
 import {installedRubyDialsCases} from "./ruby-dials-keys.mjs";
 import {installedStockJvmRecursiveFields} from "./stock-jvm-recursive-field-keys.mjs";
+import {installedPythonJournalCases} from "./python-journal-keys.mjs";
+import {installedPythonCountingCases} from "./python-counting-keys.mjs";
+import {installedPythonRackCases} from "./python-rack-keys.mjs";
+import {installedPythonNominalCases} from "./python-nominal-keys.mjs";
 import {installedStationFields} from "./station-installed-keys.mjs";
 import {repairedPythonWorkerPositions} from "./repaired-python-worker-installs.mjs";
 import {installedRubyWorkerInventory} from "./repaired-ruby-worker-installs.mjs";
@@ -63,12 +67,18 @@ export async function exactInstallAudit(input)
 	const nullable=await installedPhpNullBatch(file=>file.startsWith("php-native-")?compare(file):read(file),seen);
 	add(nullable.filter(id=>id.startsWith("php-native/")));
 	add(installedPhpDialsCases(await compare("php-dials-control.json"),await compare("php-dials-installs.json"),seen));
-	const rubyControl=await read("ruby-dials-control.json"),rubyRepair=await read("ruby-dials-installs.json");
-	add(installedRubyDialsCases(rubyControl,rubyRepair,seen));
-	for(const [stage,raw] of [["control",rubyControl],["repair",rubyRepair]])
-	{
-		for(const [route,{stock}] of Object.entries(JSON.parse(raw).records))
-			await match("ruby-dials-"+route+"-"+stage+".json",canonicalJson(stock));
+	for(const [suite,validate] of [
+		["ruby-dials",installedRubyDialsCases]
+		, ["python-journal",installedPythonJournalCases]
+		, ["python-counting",installedPythonCountingCases]
+		, ["python-rack",installedPythonRackCases]
+		, ["python-nominal",installedPythonNominalCases]
+	]) {
+		const control=await read(suite+"-control.json"),repair=await read(suite+"-installs.json");
+		add(validate(control,repair,seen));
+		for(const [stage,raw] of [["control",control],["repair",repair]])
+			for(const [route,{stock}] of Object.entries(JSON.parse(raw).records))
+				await match(suite+"-"+route+"-"+stage+".json",canonicalJson(stock));
 	}
 	add(installedStationFields(await compare("station-control.json"),await compare("station-installs.json"),seen));
 	for(const host of ["php","python","ruby"])await compare(host+"-worker-install-control.json");

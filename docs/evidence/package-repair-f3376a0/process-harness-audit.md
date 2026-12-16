@@ -43,7 +43,7 @@ of evidence. It neither grants installed credit nor removes it.
 
 ### Rechecking byte-identical installs
 
-The [exact-install audit](exact-install-process-audit.json) groups 47
+The [exact-install audit](exact-install-process-audit.json) groups 63
 guarded reports described below. Recreate the reports under the names
 in its `reports` map, including `php-direct-fin-control.json` for the
 earlier native PHP Fin control. For [Dials](#managed-iterator-shutdown),
@@ -57,10 +57,27 @@ cmp "$scratch/exact-audit.json" docs/evidence/package-repair-f3376a0/exact-insta
 ```
 
 The collector compares whole files, then derives case IDs from the
-release validators. The 204 positions comprise 60 native PHP, 18 Python,
+release validators. The 212 positions comprise 60 native PHP, 26 Python,
 24 Ruby, 18 .NET, 42 Java and 42 Kotlin cases. The nested Maven reports
 also exercise four Fin fields already attributed to the refinement audit.
 The index counts those fields only there.
+
+### Python Journal, Counting, Rack and Nominal
+
+For each suite (`journal`, `counting`, `rack`, `nominal`), use the staged
+original and repaired wheels (`age=control` and `age=repair`). Set
+`stage` to that suite's corresponding input directory. Run both
+`route=ordinary` and `route=reviewed` with the pinned interpreters:
+
+```sh
+export LEAN_BRIDGE_COLLECTION_PYTHONS='["/path/to/python3.11","/path/to/python3.12"]'
+node "scripts/reinstall-python-$suite.mjs" "$stage" "$route" "$scratch/python-$suite-$route-$age.json"
+```
+
+All 16 complete reports matched the recorded installs byte for byte,
+including both callers before and after relocation. Only the original
+Journal caller permits the [specific CPython 3.12 warning](#native-effects-rust-tasks-and-zend-prices).
+The four suites account for eight existing positions.
 
 ## Boundary discovery
 
@@ -1518,6 +1535,19 @@ Follow the [direct Subtype recipe](README.md#perl-direct-subtype-parameters).
 Save each report as `direct-subtype-$route-$stage-stock.json` using
 `ordinary-source` or `reviewed-ir` and `control` or `repair`. Run
 `node scripts/collect-stock-portable-process-audit.mjs perl-direct-subtype "$scratch" "$scratch/subtype-audit.json"`.
+
+## Perl recursive Envelope fields
+
+The [Envelope audit](portable-perl-envelope-process-audit.json) checks
+both field positions across 32 installs. Both routes ran on the original
+and repaired packages, on four Perl builds in both XS modes. Only the
+five installation-specific metadata digests may vary. The loaded libraries,
+providers, callers and relocation results must still match.
+
+Follow the [Envelope recipe](README.md#perl-recursive-envelope-fields).
+Save each report as `envelope-$route-$stage-stock.json` using
+`ordinary-source` or `reviewed-ir` and `control` or `repair`. Run
+`node scripts/collect-stock-portable-process-audit.mjs perl-envelope "$scratch" "$scratch/envelope-audit.json"`.
 
 ## Perl Tariff callbacks and resources
 
