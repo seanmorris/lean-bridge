@@ -1697,6 +1697,24 @@ node scripts/reinstall-perl-proofs.mjs --repair "$PRODUCT" "$PERL_PREFIXES" \
 node scripts/collect-stock-portable-process-audit.mjs perl-proof "$scratch" "$scratch/proof-audit.json"
 ```
 
+## Perl bounded arguments and results
+
+The [direct Fin audit](portable-perl-direct-fin-process-audit.json)
+checks the scalar and wide-boundary callers on both author routes.
+For each release, the four Perl builds run in both XS modes before
+and after relocation. The 32 independent installations cover four
+positions. The audit recomputes the stock client digest from the fresh
+prefix hashes and compares the complete report to the retained release.
+
+Use the [direct Fin setup](README.md#perl-direct-fin-arguments-and-results)
+with these output names:
+
+```sh
+node scripts/reinstall-perl-direct-fin.mjs --control "$EARLIER_PRODUCT" "$PERL_PREFIXES" "$scratch/perl-direct-fin-control.json"
+node scripts/reinstall-perl-direct-fin.mjs --repair "$PRODUCT" "$PERL_PREFIXES" "$scratch/perl-direct-fin-installs.json"
+node scripts/collect-stock-portable-process-audit.mjs perl-direct-fin "$scratch" "$scratch/direct-fin-audit.json"
+```
+
 ## Perl direct Subtype
 
 The [direct Subtype audit](portable-perl-direct-subtype-process-audit.json)
