@@ -1020,6 +1020,14 @@ original origins and vendor inputs with retained copies of the handoffs
 from the repair. Each handoff matched the original route's entire receipt
 and all three archive hashes before installation.
 
+The [packet field audit](portable-packet-fields-process-audit.json) covers
+24 alias, variant, list and recursive fields in Python, Ruby and Rust.
+For each staged `aliases`, `variants` and `recursive` package, run
+`node scripts/reinstall-portable-packet.mjs "$stageDir" "$host" "$scratch/$stage-$suite-$route-$host.json"`.
+Use both author routes (`ordinary-source` and `reviewed-ir`) and both releases
+(`control` and `repaired`). Pass `packet-fields` to the collector with all
+36 reports. The variant application covers both the variant and list fields.
+
 These audits compare every report with its own release, including both
 Python versions and all observations before and after relocation. The only
 values allowed to vary are the hashes of the two locally compiled Rust

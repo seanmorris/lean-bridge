@@ -317,10 +317,11 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
 
-for(const [suite,pin,count,total] of [
+for(const [suite,pin,count,total,builds=8] of [
 	["owner-fields","8e1853f63825924319fcd1a8feba8695ac4398c9a52523d7b1f6cd7c4f3dfa80",6,24]
 	, ["bounded-callbacks","522f2efec4352cf070f013c8776454e7d2029b5c99724cb77be07d8422e99454",12,8]
 	, ["signatures","7893cdb1768058698e1dc21e65d85cd9fcf2156891e47a08755a867d76886a93",12,24]
+	, ["packet-fields","528ea411530f12ae3f8d584766015b0fd4b091397e5125d1661e117920ec22ec",24,36,12]
 ])
 	test(suite+" binds every original and repaired host report",async()=>{
 		const raw=await read("portable-"+suite+"-process-audit");
@@ -329,7 +330,7 @@ for(const [suite,pin,count,total] of [
 		assert.equal((await portableProcessAudit(suite,receipt)).positions.length,count);
 		const names=Object.keys(receipt.reports),rust=names.filter(name=>receipt.reports[name].executables.length);
 		assert.equal(names.length,total);
-		assert.equal(rust.length,8);
+		assert.equal(rust.length,builds);
 		for(const name of rust)assert.equal(receipt.reports[name].executables.length,1);
 		for(const change of [
 			rows=>{delete rows[names[0]];}

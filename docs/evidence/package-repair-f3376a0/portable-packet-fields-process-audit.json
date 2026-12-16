@@ -1,0 +1,271 @@
+{
+  "positions": [
+    "python/alias/ordinary-source/field",
+    "python/alias/reviewed-ir/field",
+    "ruby/alias/ordinary-source/field",
+    "ruby/alias/reviewed-ir/field",
+    "rust/alias/ordinary-source/field",
+    "rust/alias/reviewed-ir/field",
+    "python/variant/ordinary-source/field",
+    "python/list/ordinary-source/field",
+    "python/variant/reviewed-ir/field",
+    "python/list/reviewed-ir/field",
+    "ruby/variant/ordinary-source/field",
+    "ruby/list/ordinary-source/field",
+    "ruby/variant/reviewed-ir/field",
+    "ruby/list/reviewed-ir/field",
+    "rust/variant/ordinary-source/field",
+    "rust/list/ordinary-source/field",
+    "rust/variant/reviewed-ir/field",
+    "rust/list/reviewed-ir/field",
+    "python/recursive/ordinary-source/field",
+    "python/recursive/reviewed-ir/field",
+    "ruby/recursive/ordinary-source/field",
+    "ruby/recursive/reviewed-ir/field",
+    "rust/recursive/ordinary-source/field",
+    "rust/recursive/reviewed-ir/field"
+  ],
+  "reports": {
+    "control-aliases-ordinary-source-python": {
+      "baseline": "504c9be8271b1e78b2fd5a37e1ec7dbfa7bd1f869cfea4f19fd3c2f233af4101",
+      "executables": [],
+      "observed": "504c9be8271b1e78b2fd5a37e1ec7dbfa7bd1f869cfea4f19fd3c2f233af4101"
+    },
+    "control-aliases-ordinary-source-ruby": {
+      "baseline": "97c3aaa7bc35dad31a43bc393b343ffd96f915fa6180ee2d9ded9b14a115b1f9",
+      "executables": [],
+      "observed": "97c3aaa7bc35dad31a43bc393b343ffd96f915fa6180ee2d9ded9b14a115b1f9"
+    },
+    "control-aliases-ordinary-source-rust": {
+      "baseline": "681ac7ca119de6f9628a40befa07504e31fd6d4b10249c0e6237fcdcfea13516",
+      "executables": [
+        {
+          "bounds": "c36d36055afb99b91da493e24dc43923fe7a7b3985fdc12f29e99b51fa1c9b77",
+          "consumer": "7c2400d177805d6868289530f48679e237dc24dd73e63166ed73128b45eedbc7"
+        }
+      ],
+      "observed": "7a1cbe95831cf8f7e3d9a668599fabc5fbdef91996e0bc01bbd0dc86312ab7da"
+    },
+    "control-aliases-reviewed-ir-python": {
+      "baseline": "b8fdfebce555382551aa1e97f522394eeaf0a665a6e8cf67dcd346ad0bb1b509",
+      "executables": [],
+      "observed": "b8fdfebce555382551aa1e97f522394eeaf0a665a6e8cf67dcd346ad0bb1b509"
+    },
+    "control-aliases-reviewed-ir-ruby": {
+      "baseline": "03da05203345e3f66ab18c18e9ce73103111c4bbfe16b8b6544d3b35f51aa3ba",
+      "executables": [],
+      "observed": "03da05203345e3f66ab18c18e9ce73103111c4bbfe16b8b6544d3b35f51aa3ba"
+    },
+    "control-aliases-reviewed-ir-rust": {
+      "baseline": "1b4e154af4d72ef869491be888a7d90801e22207255b4651fe93ffc11bb5f5af",
+      "executables": [
+        {
+          "bounds": "17f24f8630058c518461ff57f3d84642a8cbf9474463f38840983d10b1a68ef9",
+          "consumer": "1ad6a5bbbfdb063de58f77eb16ed2dae3d5cede380737a5578ff9d947bd31708"
+        }
+      ],
+      "observed": "3aab7bfbd2be4db4641377a934456ce85768677b27d1bc89fb7297df0df8fb7d"
+    },
+    "control-recursive-ordinary-source-python": {
+      "baseline": "6e201cb915a090aa1eac56826b8219442e30569c76eb634a1e93877a41d2fb7d",
+      "executables": [],
+      "observed": "6e201cb915a090aa1eac56826b8219442e30569c76eb634a1e93877a41d2fb7d"
+    },
+    "control-recursive-ordinary-source-ruby": {
+      "baseline": "58b089f4507573e9c4b4554231460d76d5bc47af62ae521d1e84889ca6f715f6",
+      "executables": [],
+      "observed": "58b089f4507573e9c4b4554231460d76d5bc47af62ae521d1e84889ca6f715f6"
+    },
+    "control-recursive-ordinary-source-rust": {
+      "baseline": "6a3bca0efad68601d32ca9e989b6e447e394a68352aa6097801baa78d465f8d3",
+      "executables": [
+        {
+          "bounds": "a723941d2e5f65605e0a30c71af930a268eb8c80067fafc41d3bceb89b66a16a",
+          "consumer": "c171b57c8ff8a5835d3dd46567d3498e32e40aec01136a5a4e8e92cb5bd5b443"
+        }
+      ],
+      "observed": "ceedf6407804bf2b56c135706d398b50dba022d6b19c9859345c41290b4a2abb"
+    },
+    "control-recursive-reviewed-ir-python": {
+      "baseline": "ccd02b741923d68d3c79094bdb514439c3441ae59b0ce007c6137eed567b6ca2",
+      "executables": [],
+      "observed": "ccd02b741923d68d3c79094bdb514439c3441ae59b0ce007c6137eed567b6ca2"
+    },
+    "control-recursive-reviewed-ir-ruby": {
+      "baseline": "00f3ce970e6e68992fa254fdf0ae23fc941908c7bcd7bdd2aa5fa62cdb320c69",
+      "executables": [],
+      "observed": "00f3ce970e6e68992fa254fdf0ae23fc941908c7bcd7bdd2aa5fa62cdb320c69"
+    },
+    "control-recursive-reviewed-ir-rust": {
+      "baseline": "1a57eb3d5fa08ed8e2ccbaf2887ea7513dc13fc8e5b24eabaa63b4c3527da424",
+      "executables": [
+        {
+          "bounds": "127a96869ae800afe944b31363b71b4af0cba1d8b5e69b1131ecc1f9d72abd9c",
+          "consumer": "5c8f44af766547e587c32c9ae4c0a7ce21e4ce451e6f7314fb600a50f3d3e31d"
+        }
+      ],
+      "observed": "9054e1227ac6eeeab2c0e5a5f8c809822ef491c883644914e8e89d8618569024"
+    },
+    "control-variants-ordinary-source-python": {
+      "baseline": "a7f674a8f5e2041aa269b513cac88424d57ea51b4625045bb326d1f0f20437c2",
+      "executables": [],
+      "observed": "a7f674a8f5e2041aa269b513cac88424d57ea51b4625045bb326d1f0f20437c2"
+    },
+    "control-variants-ordinary-source-ruby": {
+      "baseline": "1ff84979254dce1533e0566ff9389ecface48345b16bbcc260cc3fbd08fa24cd",
+      "executables": [],
+      "observed": "1ff84979254dce1533e0566ff9389ecface48345b16bbcc260cc3fbd08fa24cd"
+    },
+    "control-variants-ordinary-source-rust": {
+      "baseline": "683bbb4a75f2dd7f5c5876528c9554e2458b50cbcccb2605564d91865688ec33",
+      "executables": [
+        {
+          "bounds": "d5e69c7e58e8814791633fbb8c1514dab298fbbd80008fd6e56e19729ad86223",
+          "consumer": "b58b6f7e54d22a83372732c0eddb9255f4f06fef48f0170dd967ce9468fb842c"
+        }
+      ],
+      "observed": "a775ffc5541d66260203b82b90f4b8630bd27b7d622492a0b4b11f7ed3554931"
+    },
+    "control-variants-reviewed-ir-python": {
+      "baseline": "342529acdc5079a85b2aaba688881c981a0f8e46cc5017c7c787fd5e090179b5",
+      "executables": [],
+      "observed": "342529acdc5079a85b2aaba688881c981a0f8e46cc5017c7c787fd5e090179b5"
+    },
+    "control-variants-reviewed-ir-ruby": {
+      "baseline": "540c581734956bc020e8a609b2671f30954ca666ad384aa5a98fbd8395a0efac",
+      "executables": [],
+      "observed": "540c581734956bc020e8a609b2671f30954ca666ad384aa5a98fbd8395a0efac"
+    },
+    "control-variants-reviewed-ir-rust": {
+      "baseline": "c058c0cdc6b515f97ab88aaee0e3e84c09d6bd585016ca54cc5b8de769f66f51",
+      "executables": [
+        {
+          "bounds": "303f93f7596c94518c8ebb2762f86db2b0549a374bf86ad710d894a7a87098d4",
+          "consumer": "f267ba88c22612429d33dcdfd8d5c5bf4d592a1f5f789761875a18f3add0c44c"
+        }
+      ],
+      "observed": "2b634f82790b2d530f13b5faef51b9e561c05706d9a8911da928663268035037"
+    },
+    "repaired-aliases-ordinary-source-python": {
+      "baseline": "9dd06f7eebed3ee2926c7e9c7a97020e1b96f9d6174ab09efb9fc7a001034042",
+      "executables": [],
+      "observed": "9dd06f7eebed3ee2926c7e9c7a97020e1b96f9d6174ab09efb9fc7a001034042"
+    },
+    "repaired-aliases-ordinary-source-ruby": {
+      "baseline": "6bf7bb7ebc72b78bd644d3480dd8a8d1d81d1fec17f406a1591a9ab143a70a54",
+      "executables": [],
+      "observed": "6bf7bb7ebc72b78bd644d3480dd8a8d1d81d1fec17f406a1591a9ab143a70a54"
+    },
+    "repaired-aliases-ordinary-source-rust": {
+      "baseline": "3af4833fe287a9f7e67ccfcd3b6b9ec6c79de216a4bd0d58861b2dddef78ff78",
+      "executables": [
+        {
+          "bounds": "8c617dc349b4d6bd68df1e6fca30954d8db7e6f50d950bc1d6f49d75a02b0cad",
+          "consumer": "9728e51173394401a68434c6bd8781bf8bee7b1b3ef0e7388ae0987b1ebc8f97"
+        }
+      ],
+      "observed": "62bbd0d574c12fa0c91bcd4fc2c0e3058683f5a69e61a16cece3cb0b4988010e"
+    },
+    "repaired-aliases-reviewed-ir-python": {
+      "baseline": "4bd42b8e1df4474ade2ba3ff03a13eeb7aef36218dfb17c7cc073ca14c79bce9",
+      "executables": [],
+      "observed": "4bd42b8e1df4474ade2ba3ff03a13eeb7aef36218dfb17c7cc073ca14c79bce9"
+    },
+    "repaired-aliases-reviewed-ir-ruby": {
+      "baseline": "c3d3948616c573f803041759a4ccd765bf7a9f059fba7ae465c2e95813d9d175",
+      "executables": [],
+      "observed": "c3d3948616c573f803041759a4ccd765bf7a9f059fba7ae465c2e95813d9d175"
+    },
+    "repaired-aliases-reviewed-ir-rust": {
+      "baseline": "2bc7728c91efc71080c8baee7ebc4c7734479f480343b283be7de70d72c36a0f",
+      "executables": [
+        {
+          "bounds": "543c79cf1da50ade91a7995231e335c7061dea53a5bce3a9e8cabcc869fad001",
+          "consumer": "ee60202ce4302d6e77cad656a29a6aff5bc4461e5325196ae8d9738aee441b7a"
+        }
+      ],
+      "observed": "e7c69529d99677cb8714db762c577d7a134697d63b0c73acfb828460ff58b482"
+    },
+    "repaired-recursive-ordinary-source-python": {
+      "baseline": "d9ea790b8fdd66890ccf64870b4adfc02a5f6c747d15b6d6185cc381eab97768",
+      "executables": [],
+      "observed": "d9ea790b8fdd66890ccf64870b4adfc02a5f6c747d15b6d6185cc381eab97768"
+    },
+    "repaired-recursive-ordinary-source-ruby": {
+      "baseline": "60bd86dc115240ec5d109f836383645d4db09f9defb8877d2bf80acb8040e699",
+      "executables": [],
+      "observed": "60bd86dc115240ec5d109f836383645d4db09f9defb8877d2bf80acb8040e699"
+    },
+    "repaired-recursive-ordinary-source-rust": {
+      "baseline": "8e5bf0013aab43bdd54eded4f85ccd30a3afac8f9c3c775b35f8b91b17464a21",
+      "executables": [
+        {
+          "bounds": "53fd67345030ab1a877f491b1f8e9eb95518dbe40a6a67ef96d808bcb6085258",
+          "consumer": "adcbca0c88a7e3c94d4b83827846adb8806a59974537970fdf23dd450c53d45c"
+        }
+      ],
+      "observed": "64626ed885af895bc620a19882ef79706341a0b2ccf5d5b8d8cc60ec03e83a6b"
+    },
+    "repaired-recursive-reviewed-ir-python": {
+      "baseline": "9ead58583555a3a51cad3c9fd9d6977ce9adaf5b9bab96a08f90d77d47385310",
+      "executables": [],
+      "observed": "9ead58583555a3a51cad3c9fd9d6977ce9adaf5b9bab96a08f90d77d47385310"
+    },
+    "repaired-recursive-reviewed-ir-ruby": {
+      "baseline": "908f28f38972e99e6fc9ac44f9f74eb77838c70820d38c8aa6e6760e40237577",
+      "executables": [],
+      "observed": "908f28f38972e99e6fc9ac44f9f74eb77838c70820d38c8aa6e6760e40237577"
+    },
+    "repaired-recursive-reviewed-ir-rust": {
+      "baseline": "023f39951a1f47cbc07b129dae2b34ae17b6cb90f75d797f96619180f1a88981",
+      "executables": [
+        {
+          "bounds": "ac9527979dc939cfe44e03ef5e7ba7197fa32ac2fcff5686034a63178f2775b8",
+          "consumer": "71895e21d82e366c404ea48c2fc2327de009fca1b572a0005f9602b605276ba3"
+        }
+      ],
+      "observed": "8b0922d36455b5d672acf482cff6a7e998e6fe9f477699d63732eacb40989717"
+    },
+    "repaired-variants-ordinary-source-python": {
+      "baseline": "ae79542decd143572d487a3cad06bd0ba1c35904de0b5cf17dba00c52d341b4c",
+      "executables": [],
+      "observed": "ae79542decd143572d487a3cad06bd0ba1c35904de0b5cf17dba00c52d341b4c"
+    },
+    "repaired-variants-ordinary-source-ruby": {
+      "baseline": "a741b158eae2dac1c70201bc54af966ed8d609c1084fce6e777289600fd37bc9",
+      "executables": [],
+      "observed": "a741b158eae2dac1c70201bc54af966ed8d609c1084fce6e777289600fd37bc9"
+    },
+    "repaired-variants-ordinary-source-rust": {
+      "baseline": "506beca3870f76d42463951e764fddcde0387bb32283f6414f079eafa362bbf9",
+      "executables": [
+        {
+          "bounds": "c24713542eb4bbfeed2bd616935d238c2a94a14f9bd6a48098eacd00c84db52b",
+          "consumer": "db308ee412901319c3500aed7ff13911031d275bb18ab3d27cddec928117afe3"
+        }
+      ],
+      "observed": "4333d215a0fce43fbf73ee9cfed6d9779035b521b2e50a008b046a0e6e6a0dc6"
+    },
+    "repaired-variants-reviewed-ir-python": {
+      "baseline": "32984f0c4e55f65660ba6a772961509d494d33f95eef11642f035c412f63ab74",
+      "executables": [],
+      "observed": "32984f0c4e55f65660ba6a772961509d494d33f95eef11642f035c412f63ab74"
+    },
+    "repaired-variants-reviewed-ir-ruby": {
+      "baseline": "a518bd9c9d08235c7b96b4d753e9386eab4a082508b4ecc39e3f687eb879460d",
+      "executables": [],
+      "observed": "a518bd9c9d08235c7b96b4d753e9386eab4a082508b4ecc39e3f687eb879460d"
+    },
+    "repaired-variants-reviewed-ir-rust": {
+      "baseline": "7910ba521bb86e6f0308a7eea6b7f73899b369f97a8616e550d765b85c1562f4",
+      "executables": [
+        {
+          "bounds": "57c72c2ef9a7dcb8e4028a6980eb3d55c7899388ec37e5c67c0c084e4414b299",
+          "consumer": "9859dbfb5cd15331598981080a9a6499efde5a1f275fdd6ac9760c37e497029a"
+        }
+      ],
+      "observed": "651b3aa9d5c725bdcaedd0d1d102a8ab60a7224a9e81353b62888bc8640204ae"
+    }
+  },
+  "suite": "packet-fields"
+}
