@@ -20,6 +20,9 @@ import {repairedNativeFunctionPositions} from "./repaired-native-function-invent
 import {repairedTariffFieldPositions} from "./repaired-tariff-field-inventory.mjs";
 import {repairedOwnerPositions} from "./repaired-owner-inventory.mjs";
 import {repairedOwnedWitPositions} from "./repaired-owned-wit-installs.mjs";
+import {installedStockSignatures} from "./repaired-native-signature-inventory.mjs";
+import {installedDependentSdks} from "./repaired-dependent-sdk-inventory.mjs";
+import {installedIteratorSdks} from "./repaired-iterator-inventory.mjs";
 
 const earlier=name=>readFile(new URL("../../docs/evidence/successor-c601940/"+name+".json",import.meta.url));
 const current=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
@@ -352,4 +355,42 @@ export async function nativeEffectAudit(input)
 		await check(host,canonicalJson(old),repair,units.filter(id=>id.startsWith(host+"/")));
 	}
 	return finish("stock-native-effects-process-audit",32,16);
+}
+
+/**
+ * Match all eight guarded application reports to the authenticated paired
+ * SDKs. Compare the application bytes, not just the producer summaries.
+ *
+ * @param input - Reader of installer outputs or the compact audit.
+ */
+export async function nativeSignatureAudit(input)
+{
+	const collecting=typeof input==="function",reports={},seen=new Set();
+	const bytes=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
+	for(const verify of [installedStockSignatures,installedDependentSdks,installedIteratorSdks])
+	{
+		for(const id of await verify(bytes,seen))
+		{
+			assert.ok(!seen.has(id),id);
+			seen.add(id);
+		}
+	}
+	const compare=async(name,expected)=>{
+		reports[name]=sha256(expected);
+		if(collecting)assert.equal(sha256(await input(name)),reports[name],name+" application report changed");
+	};
+	for(const family of ["optional","proof","dependent"])
+	{
+		const stem="native-"+family+"-signature";
+		await compare(stem+"-control",await current(stem+"-control"));
+		await compare(stem,canonicalJson(JSON.parse(await current(stem)).applications));
+	}
+	const iterator=JSON.parse(await current("iterator-sdks"));
+	await compare("iterator-control",canonicalJson(iterator.previousStock));
+	await compare("iterator-repaired",canonicalJson(iterator.apps));
+	const positions=[...seen].sort();
+	assert.equal(positions.length,30);
+	const record={scope: "stock-native-signature-process-audit",reports,positions: digest(positions)};
+	if(!collecting)assert.deepEqual(input,record);
+	return {record,positions};
 }

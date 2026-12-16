@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
-import {nativeContractAudit,nativeCorpusAudit,nativeEffectAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {nativeContractAudit,nativeCorpusAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
 import {nativeSiteControl} from "../scripts/lib/repaired-native-site-builds.mjs";
 import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
 import {replayRubyInstall} from "../scripts/lib/repaired-ruby-corpus.mjs";
@@ -73,6 +73,31 @@ test("native value process checks bind both releases without double-counting cal
 				return canonicalJson(changed);
 			}),assert.AssertionError);
 	}
+});
+
+test("native signatures require matching complete application reports from each release",async()=>{
+	const raw=await read("native-signature-process-audit"),audit=JSON.parse(raw);
+	assert.equal(sha256(raw),"f3d2b721f6a22623fd55103ff0bdec484b6e7943964e84b7336357b62a32c7cb");
+	const {positions}=await nativeSignatureAudit(audit);
+	for(const host of ["c","cpp","wit-wasi"])assert.equal(positions.filter(id=>id.startsWith(host+"/")).length,10);
+	const iterator=JSON.parse(await read("iterator-sdks"));
+	const reports={"iterator-control": iterator.previousStock,"iterator-repaired": iterator.apps};
+	for(const family of ["proof","optional","dependent"])
+	{
+		const name="native-"+family+"-signature";
+		reports[name]=JSON.parse(await read(name)).applications;
+		reports[name+"-control"]=JSON.parse(await read(name+"-control"));
+	}
+	const collect=()=>nativeSignatureAudit(name=>canonicalJson(reports[name]));
+	assert.deepEqual((await collect()).record,audit);
+	const damaged=structuredClone(audit);
+	damaged.reports["iterator-repaired"]=damaged.reports["iterator-control"];
+	await assert.rejects(nativeSignatureAudit(damaged),assert.AssertionError);
+	reports["iterator-repaired"]=iterator.previousStock;
+	await assert.rejects(collect(),/iterator-repaired application report changed/u);
+	reports["iterator-repaired"]=iterator.apps;
+	delete reports["native-proof-signature"].records[0].stages;
+	await assert.rejects(collect(),/native-proof-signature application report changed/u);
 });
 
 test("guarded effects compare both Unit passes, Gauge initialization, Pulse and Journal",async()=>{

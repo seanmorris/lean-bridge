@@ -547,6 +547,25 @@ The guarded offline launcher reproduced all six deployed iterator clients on eac
 
 Run `node scripts/check-successor-iterator-upload.mjs --stage --control "$stage"` and then `LEAN_BRIDGE_NATIVE_REPLAY_CPU="$CPU" node scripts/reinstall-iterator-applications.mjs "$stage" "$output"`. Repeat with `--repair` and new paths. Each application consumes only its own SDK in a network-disabled container.
 
+### Reconcile native signatures and iterators
+
+The [process audit](native-signature-process-audit.json) checks the eight
+complete installer outputs described above: 48 installations across two
+products, two author routes and three targets. They cover 30 existing cases.
+The collector compares each output with its authenticated application record,
+including the original control. A producer receipt alone is insufficient.
+
+Use `native-proof-signature`, `native-optional-signature` and
+`native-dependent-signature` as output stems, with `-control.json` for the
+earlier release and `.json` for the repair. Name the iterator outputs
+`iterator-control.json` and `iterator-repaired.json`. Collect all eight in
+one directory:
+
+```sh
+node scripts/collect-stock-native-corpus-audit.mjs --signatures "$reports" "$reports/signatures.json"
+cmp "$reports/signatures.json" docs/evidence/package-repair-f3376a0/native-signature-process-audit.json
+```
+
 ## Ownership in NuGet, Maven and Composer
 
 The [ownership process audit](managed-ownership-process-audit.json) rechecks 60 positions. The full and result-only applications ran on both author routes for both releases: eight C# applications, sixteen Java and Kotlin applications and eight PHP applications. Each ran before and after relocation. Both Maven and both Composer reports matched exactly. For NuGet, the verifier retains each local deployment digest and checks every other field, including the selected assembly, native libraries, caller, package resolution and both outputs.
