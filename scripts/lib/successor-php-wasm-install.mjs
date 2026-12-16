@@ -81,8 +81,9 @@ export function copiedPhpPackages(expectedName,entries)
  * @param git - Read a pinned candidate Git blob by path.
  * @param helper - Import the selected candidate fixture helper.
  * @param handoff - Directory containing the verified release archives.
+ * @param [observe] - Optional additional check in the same relocated deployment, before cleanup.
  */
-export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper,handoff=join(dir,"handoff"))
+export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper,handoff=join(dir,"handoff"),observe)
 {
 	const entries=[];
 	for(const role of ["component","runtime"])
@@ -138,6 +139,7 @@ export async function runCorpusPhpInstall(slug,dir,row,engine,git,helper,handoff
 			assert.deepEqual({realm: "node",arrangement: "embedded",loading,mode,...actual},matches[0]);
 			runs.push({loading,mode,observed: sha256(canonicalJson(actual))});
 		}
+		if(observe)await observe(moved,app);
 		return {graph,runs,callers: Object.fromEntries(Object.entries(files).map(([k,b])=>[k,sha256(b)]))};
 	}
 	finally

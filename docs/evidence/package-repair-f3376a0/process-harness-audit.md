@@ -1160,6 +1160,31 @@ Node result for the same mode, including library names and bailout recovery. The
 on 32 observations per release. Only the repaired release's 156 callable and 64 structured callable
 cases appear in the audit index.
 
+### Replaying PHP-Wasm fields
+
+Use the same interpreter and Chromium executable as for the callable clients.
+Run from the verifier checkout with three new output paths:
+
+```sh
+node scripts/replay-stock-php-wasm-fields.mjs historical "$PHP_WASM_0_1_0_TARBALL" "$scratch/fields-historical.json"
+node scripts/replay-stock-php-wasm-fields.mjs repaired "$PHP_WASM_0_1_0_TARBALL" "$scratch/fields-repaired.json"
+node scripts/collect-stock-php-wasm-callable-audit.mjs --fields \
+  "$scratch/fields-historical.json" "$scratch/fields-repaired.json" "$scratch/fields-audit.json.gz"
+```
+
+Each release has four suites: aliases, collections, compounds and variants.
+Both builds of each author route must reproduce the original relocated npm
+installation and the four embedded Node calls. In the same installation,
+Chromium runs each bundled caller twice. The replay checks the original
+browser executable, the complete request list and diagnostics through
+context shutdown. The collector compares each browser result and its
+library-loading sequence with the corresponding Node result. Composer
+calls are outside this replay.
+
+The four suites cover 72 distinct positions, including 22 already counted
+by the callable audit. The two audits together must reconstruct all 270
+positions in the paired PHP-Wasm corpus without double-counting.
+
 ### Gauge, Ticket and Envelope
 
 The [Gauge session audit](zend-gauge-process-audit.json.gz) retains four independent installs of Gauge and Sidekick. Each exercised embedded and Composer loading in Node and Chromium before and after relocation. All 32 observations passed. The audit rechecks the two existing field positions and the twelve original compiler handoffs, including the peer.
