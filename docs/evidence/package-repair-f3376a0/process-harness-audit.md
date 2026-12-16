@@ -20,8 +20,8 @@ node --test --test-concurrency=1 tests/stock-*-audit.test.mjs
 node scripts/compare-package-repair-coverage.mjs --check --process-audits
 ```
 
-Append `--ids` to the second command to list the cases in each report and
-the remaining IDs under `processAuditIndex.other`. The index counts each
+Append `--ids` to the second command to list the cases in each report.
+Use `processAuditIndex.remaining` for cases that lack evidence. The index counts each
 installed ID once, lists overlapping reports and rejects compiler controls
 or unknown IDs. Each report must have a registered verifier. The index
 checks the application evidence even when a separate release file supplies
@@ -37,8 +37,9 @@ investigate a failure.
 
 `notIndexed` means no separate process audit lists that case. It splits
 into `original` (the original installer already checked diagnostics) and
-`unclassified` (still to inspect). With `--ids`, use `originalCases` to
-see the release groups and `remaining` for the worklist. The original
+`unclassified` (still to inspect). With `--ids`, `other` includes **both**
+groups. Use `originalCases` to see which installers already checked each
+case. A complete audit can have a nonempty `other` list. The original
 cases come from the same paired receipt validators as the installed
 matrix. The index rejects duplicate attribution between the two kinds
 of evidence. It neither grants installed credit nor removes it.
@@ -366,23 +367,23 @@ launch sites. The independent stock installations below remain separate checks.
 
 ## Hardening and replay checklist
 
-| Boundary | Hardening | Required verification |
+| Boundary | What must be checked | Evidence and reproduction steps |
 | --- | --- | --- |
-| Python collections | Strict interpreter calls and outer worker guard | Completed: 12 named installations across both products and authors; details below |
-| Shop/Telemetry | Strict interpreter calls and outer worker guard | Completed: 24 Python/Ruby installs and 16 independent C/C++ deployments; details below |
-| Perl worker pair | Strict public/probe interpreter calls added | Completed: both products/authors, all four ABIs, both XS delivery modes, both load orders and placements; full tranche below |
-| JS and emitted TypeScript | Strict application calls added; npm and TypeScript compiler commands keep their tool policy | Requalify every affected named-install family and both placements |
-| WIT SDKs | Strict public programs and runtime rejection probe added; actual guard included in isolated payloads | Completed: ten original/repaired records covering both authors, recursive/fault workloads and three deployment states |
-| Portable nested records, specializations, Ticket and HostNull | Outer worker guard added; Ticket retains its stdin request | Completed: original and repaired named installs including all eight Perl variants per route; details below |
-| Shared offline container transport | Require clean terminal stderr; packet worker checks its two installer progress events in memory | Real Docker clean and late-diagnostic controls passed. Check the affected applications separately from these controls. |
-| Isolated .NET runtime | Strict terminal container observation added | Every affected public/boundary runtime deployment, both products/authors and placements |
-| Isolated JVM runtime | Strict terminal container observation added | Every affected Java/Kotlin runtime deployment, both products/authors and placements |
-| Native PHP/Composer | Strict outer worker observation added; inner PHP already checks stderr after process exit | Every affected named-install family and both placements |
-| Existing Python/Rust/Perl/Ruby guards | Previously accepted guards retained | Inspect all call-site policies; preserve prior independently replayed lifecycle and provider checks |
-| Browser diagnostics | Shared context observer rejects window/worker warnings, errors and uncaught exceptions through context close. The missing-runtime control separately verifies the exact loader failure before recovery. | Guard controls passed; installed families still require fresh execution in each supported engine, including recovery and worker/React lifecycle checks |
-| Other process/probe/orchestrator boundaries | Pure scripting/native replay workers now use the terminal guard; the Python import-location probe checks stderr as well as its path output | Classify every discovered launch and opaque helper; replay all affected contracts before declaring the wider inventory complete |
+| Python collections | Check the interpreter and the worker that launches it. | [12 named installations](#collection-clients-in-python-ruby-and-net) across both products and authors |
+| Shop and Telemetry | Check the installer worker and the deployed application. | [24 Python and Ruby installs and 16 C and C++ deployments](#shop-and-telemetry) |
+| Perl worker pair | Check both load orders and placements on four Perl builds in both XS modes. | [Original and repaired applications](#completed-perl-worker-pair-tranche) |
+| JavaScript and emitted TypeScript | Check application diagnostics separately from npm and compiler output. | [Five-host corpus](#five-host-corpus), [direct callbacks and closures](#direct-callbacks-closures-and-pulls-errors), [record clients](#five-host-record-clients) and [fields](#five-host-fields-and-callbacks) |
+| WIT SDKs | Include the guard in the isolated payload. Check successful programs and expected rejections. | [Ten original and repaired records](#completed-wit-replay-tranche) covering three deployment states |
+| Portable nested records, specializations, Ticket and HostNull | Check worker exit and preserve Ticket’s stdin request. | [Portable applications](#portable-python-ruby-and-rust-applications) and [nullable values](#nullable-values-in-python-ruby-and-perl) |
+| Offline containers | Require clean terminal stderr and verify both expected installer progress events separately. | [Perl packet installs](#installed-perl-packets) and [worker controls](#when-a-worker-writes-a-receipt-before-exiting) |
+| Isolated .NET runtime | Run deployed applications without the SDK. Check both placements and release versions. | [Managed corpus](#managed-corpus-replay) and [worker shutdown](#net-worker-shutdown) |
+| Isolated JVM runtime | Run Java and Kotlin independently and check diagnostics after relocation. | [Field clients](#java-and-kotlin-field-clients), [recursive fields](#jvm-recursive-fields) and [worker packages](#nested-maven-records-and-jvm-workers) |
+| Native PHP and Composer | Check the worker and PHP process separately, including weak and strict callers after relocation. | [Composer corpus](#native-composer-corpus), [signatures](#native-php-iterators-station-and-signatures) and [workers](#native-php-values-and-workers) |
+| Python, Rust, Perl and Ruby | Preserve lifecycle and provider checks. Check expected diagnostics against the exact caller. | [Python Journal](#python-journal-counting-rack-and-nominal), [Rust workers](#rust-workers), [Perl fields](#perl-host-object-fields) and [Ruby workers](#ruby-worker-clients) |
+| Browser diagnostics | Check window and worker messages through shutdown. Scope expected failure diagnostics to the injected request. | [Failure controls and signatures](#browser-failure-controls-and-signature-replays), [Chromium, Firefox and WebKit](#five-host-corpus) and [PHP-Wasm sessions](#php-wasm-application-sessions) |
+| Other workers and probes | Check terminal diagnostics before reading a worker receipt. Review computed command paths. | [Boundary discovery](#boundary-discovery) and [late diagnostics](#when-a-worker-writes-a-receipt-before-exiting) |
 
-The new hardening addresses verifier gaps. It does not claim that an algorithm produced a shutdown error, that every discovered launch is unsafe, or that all new guarded replays have completed. Replays must retain full original/repaired receipts, unchanged public callers, actual package/provider identities, source/worker identities and relocation checks. Differences in downstream build-path-dependent binaries must be checked explicitly, not removed through broad normalization. Failed runs do not earn acceptance and previous receipts are not rewritten to manufacture new process facts.
+Each replay must use the original public caller and verify the package, runtime provider, worker and relocated application. Compare build-path differences explicitly. Keep failed runs separate from accepted evidence and preserve the original receipts.
 
 ## Browser failure controls and signature replays
 
