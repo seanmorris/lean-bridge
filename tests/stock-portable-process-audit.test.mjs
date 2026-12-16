@@ -361,6 +361,7 @@ for(const [suite,pin,positions,total] of [
 	["perl-checked","51c0d61b86648666c2ab3759bded07fd9cad214d5c8bf8f95ea13b0193984751",10,8]
 	, ["perl-direct-subtype","b588705a9c15a80fdf6a474d696ad641f1c39a377fbca6d23b4ca92c2fa128f2",2,4]
 	, ["perl-envelope","c2ebe5a400e5cc2a656810e328faaa6e8716ffce184ae8bc48e6595ef3a32a4a",2,4]
+	, ["perl-pair","905df45461d554aece07b36744d1ebcb5d4cdab3bb2b24716efacae123dc6f90",2,4]
 ]) {
 	test(suite+" installs reconstruct their inventory and delivery evidence",async()=>{
 		const raw=await read("portable-"+suite+"-process-audit");
@@ -371,7 +372,7 @@ for(const [suite,pin,positions,total] of [
 		for(const report of reports)
 		{
 			assert.equal(report.metadata.length,8);
-			assert.ok(report.metadata.every(row=>row.length===5));
+			assert.ok(report.metadata.every(row=>row.length===(suite==="perl-pair"?7:5)));
 		}
 		reports.at(-1).metadata[7][4]="1".repeat(64);
 		await assert.rejects(portableProcessAudit(suite,receipt),assert.AssertionError);

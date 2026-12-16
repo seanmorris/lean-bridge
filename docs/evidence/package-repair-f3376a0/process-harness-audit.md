@@ -1622,6 +1622,25 @@ is stored separately. The collector checks both complete reports:
 node scripts/collect-stock-portable-process-audit.mjs perl-recursive "$scratch" "$scratch/recursive-perl-audit.json"
 ```
 
+## Perl host-object fields
+
+The [Gauge and Inspector audit](portable-perl-pair-process-audit.json)
+covers both author routes on the original and repaired releases. Each
+report has eight installs: four interpreters times two XS modes. The
+seven recorded metadata digests per install belong to three distributions
+and a shared `perllocal.pod`. The comparison still checks the path,
+size and loaded providers, including the single shared runtime and both
+import orders after relocation.
+
+Use the [host-record instructions](README.md#perl-application-owned-host-record-fields)
+for each release. Save the four installer outputs under
+`pair-<route>-<stage>-stock.json`, with routes `ordinary-source` and
+`reviewed-ir` and stages `control` and `repair`. Then run:
+
+```sh
+node scripts/collect-stock-portable-process-audit.mjs perl-pair "$scratch" "$scratch/pair-audit.json"
+```
+
 ## Perl direct Subtype
 
 The [direct Subtype audit](portable-perl-direct-subtype-process-audit.json)

@@ -206,7 +206,7 @@ for(const [prefix,verify,suites] of [
 		"alias-callbacks","bounded-callbacks","cpan-corpus","direct-fin"
 		, "language-proof","nested","owner-fields","packet-fields"
 		, "perl-checked","perl-direct-subtype","perl-envelope","perl-owned"
-		, "perl-recursive","perl-tariff"
+		, "perl-pair","perl-recursive","perl-tariff"
 		, "recursive","rust-workers","scripting-null","signatures"
 		, "specializations","ticket"
 	]]
