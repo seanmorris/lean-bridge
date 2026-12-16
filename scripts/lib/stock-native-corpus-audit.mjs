@@ -9,10 +9,22 @@ import {nativeValueDeliveries,valueParents} from "./repaired-native-value-delive
 import {repairedNativeValueInventory} from "./repaired-native-value-inventory.mjs";
 import {nativeUnitImage} from "./repaired-native-unit-installs.mjs";
 import {stockNativeCompilers} from "./stock-native-compiler.mjs";
+import {nativeSiteControl} from "./repaired-native-site-builds.mjs";
+import {installedNativeSiteInventory,repairedNativeSitePins} from "./repaired-native-site-inventory.mjs";
+import {recursiveSdkControl,repairedRecursiveInstalls} from "./repaired-recursive-sdk.mjs";
 
 const earlier=name=>readFile(new URL("../../docs/evidence/successor-c601940/"+name+".json",import.meta.url));
 const current=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
 const digest=value=>sha256(canonicalJson(value));
+const clientBuildDirectory="/tmp/callback-sdk-repro/app";
+const bindClient=(trial,hashes,profile,key)=>{
+	assert.deepEqual(Object.keys(hashes).sort(),["config","pkg"]);
+	for(const hash of Object.values(hashes))assert.match(hash,/^[a-f0-9]{64}$/u);
+	// C's pkg-config binary is path independent even in the random-path originals.
+	if(profile==="c")assert.equal(hashes.pkg,trial.binaries.pkg,key);
+	trial.binaries=hashes;
+	trial.clientBuildDirectory=clientBuildDirectory;
+};
 // SHA-256 of each first-attempt job log in the original 48879891829 release.
 const controlLogs={
 	"c-callables": "f0b4519ca956180f5e27d62fa61e5ff8ccfac8b676f0725630be854dd460996c"
@@ -106,7 +118,6 @@ export async function nativeValueAudit(input)
 	const positions=values.filter(id=>!oracle.has(id));
 	assert.equal(positions.length,76);
 	const collecting=typeof input==="function",binaries={},reports={};
-	const clientBuildDirectory="/tmp/callback-sdk-repro/app";
 	for(const [name,parent] of Object.entries({"native-value-install-controls": historical,"native-values": repaired}))
 	{
 		const raw=collecting?await input(name):null;
@@ -118,18 +129,13 @@ export async function nativeValueAudit(input)
 			{
 				const key=[suite,path,profile].join("/");
 				const hashes=collecting?rows[suite].fresh[i].trial.binaries:input.binaries[key];
-				assert.deepEqual(Object.keys(hashes).sort(),["config","pkg"]);
-				for(const hash of Object.values(hashes))assert.match(hash,/^[a-f0-9]{64}$/u);
-				// C's pkg-config binary is path independent even in the random-path originals.
-				if(profile==="c")assert.equal(hashes.pkg,trial.binaries.pkg,key);
+				bindClient(trial,hashes,profile,key);
 				if(parent===historical)binaries[key]=hashes;
 				else
 				{
 					assert.deepEqual(product.changes[i].changed,[],key);
 					assert.deepEqual(hashes,binaries[key],key+" independent builds differ");
 				}
-				trial.binaries=hashes;
-				trial.clientBuildDirectory=clientBuildDirectory;
 			}
 		}
 		reports[name]=digest(expected);
@@ -138,6 +144,66 @@ export async function nativeValueAudit(input)
 	assert.equal(Object.keys(binaries).length,8);
 	const record={
 		scope: "stock-native-values-process-audit"
+		, image: nativeUnitImage,compilers: stockNativeCompilers
+		, reports,binaries,clientBuildDirectory,positions: digest(positions)
+	};
+	if(!collecting)assert.deepEqual(input,record);
+	return {record,positions};
+}
+
+/**
+ * Reconstruct both independent installations from authenticated, identical SDK
+ * rows. The products retain distinct producer records, upload IDs and logs.
+ *
+ * @param input - Reader of complete paired reports, or the compact process audit.
+ */
+export async function nativeSiteAudit(input)
+{
+	const collecting=typeof input==="function",binaries={},reports={},seen=new Set();
+	const compare=async(suite,control,repaired,recursive=false)=>{
+		const {rows,installs,image}=repaired;
+		assert.deepEqual(rows,control.rows,suite);
+		const historical=recursive?{...control,image,installs}:{...control,suite,image,installs,scope: "historical-native-site-installer-control"};
+		const original=collecting?await input("control/"+suite):null;
+		const fresh=collecting?JSON.parse(original).installs:null;
+		if(collecting)assert.deepEqual(Object.keys(fresh).sort(),Object.keys(installs).sort(),suite+" historical installs changed");
+		for(const [i,{path,profile}] of rows.entries())
+		{
+			const key=[suite,path,profile].join("/"),index=recursive?path+"/"+profile:i;
+			assert.ok(!Object.hasOwn(binaries,key),key);
+			binaries[key]=collecting?fresh[index].binaries:input.binaries[key];
+			bindClient(installs[index],binaries[key],profile,key);
+		}
+		// The shared expected installs require exact equality on both releases,
+		// including specializations' rejection probes and both link interfaces.
+		const pair={control: digest(historical),repair: digest(repaired)};
+		if(collecting)
+		{
+			assert.equal(sha256(original),pair.control,suite+" historical installs changed");
+			assert.equal(sha256(await input("repair/"+suite)),pair.repair,suite+" repaired installs changed");
+		}
+		reports[suite]=pair;
+	};
+	for(const suite of Object.keys(repairedNativeSitePins))
+	{
+		const raw=await current("native-sites-"+suite);
+		for(const id of await installedNativeSiteInventory(suite,raw,seen))seen.add(id);
+		await compare(suite,await nativeSiteControl(suite),JSON.parse(raw));
+	}
+	const raw=await current("native-recursive-sdk");
+	assert.equal(sha256(raw),"854b08df2094abf43557ec7d885bd6c18248e44ad56ea20f1d48ee4756cae1e3");
+	const recursive=JSON.parse(raw);
+	for(const id of await repairedRecursiveInstalls(recursive))
+	{
+		assert.ok(!seen.has(id),id);
+		seen.add(id);
+	}
+	await compare("recursive-native-sdk",await recursiveSdkControl(),recursive,true);
+	const positions=[...seen].sort();
+	assert.equal(positions.length,96);
+	assert.equal(Object.keys(binaries).length,44);
+	const record={
+		scope: "stock-native-sites-process-audit"
 		, image: nativeUnitImage,compilers: stockNativeCompilers
 		, reports,binaries,clientBuildDirectory,positions: digest(positions)
 	};

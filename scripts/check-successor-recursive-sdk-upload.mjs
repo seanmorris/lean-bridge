@@ -10,11 +10,15 @@ import {inspectRecursiveSdk,recursiveOrigin,recursiveRoutes,recursiveSdkFixture,
 import {recursiveRepairOrigin,repairedRecursiveInstalls} from "./lib/repaired-recursive-sdk.mjs";
 import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+import {nativeUnitImage} from "./lib/repaired-native-unit-installs.mjs";
+import {checkValueTrial} from "./lib/successor-native-values.mjs";
 
 const args=process.argv.slice(2),repair=args[0]==="--repair";if(repair)args.shift();
+const fixed=args[0]==="--private-client-path";if(fixed)args.shift();
 const [output,saved,...extra]=args;assert.ok(output&&!extra.length);
 const product=repair?workshopPackageProduct:recursiveSdkProduct,image=process.env.LEAN_BRIDGE_NATIVE_REPLAY_IMAGE;
 if(repair)assert.match(image,/^sha256:[a-f0-9]{64}$/u);
+if(fixed)assert.equal(image,nativeUnitImage);
 const lane={
 	...repair?recursiveRepairOrigin:recursiveOrigin
 	, artifactPrefix: "",artifactProduct: product
@@ -46,7 +50,13 @@ const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=
 				const name=row.profile+"-deployment.json",bytes=await readFile(join(dir,name)),value=JSON.parse(bytes);
 				assert.equal(bytes.toString(),canonicalJson(value));inventory.push(join(path,name));
 				if(pass==="first")inventory.push(join(path,row.archive.path));
-				if(repair&&pass==="first")installs[route+"/"+row.profile]=await replayNativeCallbackInstall(recursiveSdkSuite,{...row,recursiveSdk: true},join(first,row.archive.path),fixture.sources[row.profile],row.selected);
+				if((repair||fixed)&&pass==="first")
+				{
+					const trial=await replayNativeCallbackInstall(recursiveSdkSuite,{...row,recursiveSdk: true},join(first,row.archive.path),fixture.sources[row.profile],row.selected,null,undefined,fixed);
+					if(fixed)assert.equal(trial.clientBuildDirectory,"/tmp/callback-sdk-repro/app");
+					checkValueTrial(trial,row,recursiveSdkSuite,row.selected);
+					installs[route+"/"+row.profile]=trial;
+				}
 				order.push("Recursive "+pass+" "+route+" "+row.profile+" "+row.checks+" "+row.archive.sha256);
 				trials[pass][route+"/"+row.profile]=value;return value;
 			}));
@@ -57,7 +67,7 @@ const observed=await withBoundedCandidateArchive(a,saved,lane.maxMiB,async root=
 	order.push("Recursive paired "+sha256(raw));
 	assert.deepEqual(events.filter(s=>/^Recursive (first |second |capture |paired )/u.test(s)),order);
 	assert.deepEqual(await nativeArtifactPaths(root),inventory.sort());
-	return {...r,comparison: sha256(raw),trials,...repair?{installs,image}:{}};
+	return {...r,comparison: sha256(raw),trials,...repair||fixed?{installs,image}:{}};
 });
 const hosted={run: lane.run,job: lane.job,attempt: 1,upload: a.id,bytes: a.size_in_bytes,digest: a.digest,log: sha256(log)};
 const receipt={...observed,scope: (repair?"repaired":"successor")+"-stock-recursive-sdk",hosted};

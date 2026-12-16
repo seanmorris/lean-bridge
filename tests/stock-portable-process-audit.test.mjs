@@ -4,7 +4,8 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
-import {nativeCorpusAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {nativeCorpusAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {nativeSiteControl} from "../scripts/lib/repaired-native-site-builds.mjs";
 import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
 import {replayRubyInstall} from "../scripts/lib/repaired-ruby-corpus.mjs";
 
@@ -71,6 +72,51 @@ test("native value process checks bind both releases without double-counting cal
 				mutate(changed.suites.compounds.fresh[2].trial);
 				return canonicalJson(changed);
 			}),assert.AssertionError);
+	}
+});
+
+test("both releases bind every fixed-path client and keep recursive SDK calls distinct from fields",async()=>{
+	const raw=await read("native-sites-process-audit"),audit=JSON.parse(raw);
+	assert.equal(sha256(raw),"b51cef223073cbc5e156ae8e2351955bfe37dca9dadefc9960394d467485d702");
+	const {positions}=await nativeSiteAudit(audit);
+	assert.equal(positions.length,96);
+	assert.equal(new Set(positions).size,96);
+	assert.equal(Object.keys(audit.reports).length,11);
+	assert.equal(Object.keys(audit.binaries).length,44);
+	for(const change of [
+		r=>{r.reports["recursive-native-sdk"].control=r.reports["recursive-native-sdk"].repair;}
+		, r=>{r.binaries["recursive-native-sdk/reviewed-ir/cpp"].config="0".repeat(64);}
+		, r=>{delete r.reports.specializations;}
+		, r=>{r.positions=sha256(canonicalJson(positions.slice(4)));}
+	]) {
+		const changed=structuredClone(audit);
+		change(changed);
+		await assert.rejects(nativeSiteAudit(changed),assert.AssertionError);
+	}
+});
+
+test("site collection cannot substitute a producer, change one client or skip the reoccupied prefix",async()=>{
+	const suite="recursive-field",repair=JSON.parse(await read("native-sites-"+suite));
+	const {image,installs}=repair;
+	for(const trial of installs)trial.clientBuildDirectory="/tmp/callback-sdk-repro/app";
+	const control={...await nativeSiteControl(suite),image,installs,suite,scope: "historical-native-site-installer-control"};
+	for(const target of ["control","repair"])
+	{
+		for(const change of [
+			r=>{r.hosted.upload++;}
+			, r=>{r.installs[1].binaries.config="f".repeat(64);}
+			, r=>{delete r.installs[0].reoccupied.pkg;}
+			, r=>{r.installs[2].clientBuildDirectory="/other";}
+			, r=>{r.installs.pop();}
+		]) {
+			await assert.rejects(nativeSiteAudit(name=>{
+				const [mode,id]=name.split("/");
+				if(id!==suite)throw new Error("accepted a changed site report");
+				const report=structuredClone(mode==="control"?control:repair);
+				if(mode===target)change(report);
+				return canonicalJson(report);
+			}),/installs changed/u);
+		}
 	}
 });
 

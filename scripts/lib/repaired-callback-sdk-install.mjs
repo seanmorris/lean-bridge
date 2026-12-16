@@ -37,7 +37,9 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 			const subtype=row.callbackSubtype===true&&suite==="callback-subtype";
 			const oracle=oracleHeader&&["shop","telemetry"].some(library=>suite===library+"/"+row.profile);
 			const values=row.valueSuite===suite&&["collections","compounds"].includes(suite);
-			assert.ok(image&&(subtype||oracle||values));
+			const site=row.siteSpec?.suite===suite&&typeof suite==="string";
+			const recursive=row.recursiveSdk===true&&suite==="recursive-native-sdk";
+			assert.ok(image&&(subtype||oracle||values||site||recursive));
 		}
 		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
 		if(units)

@@ -729,6 +729,41 @@ cmp "$scratch/audit-values.json" docs/evidence/package-repair-f3376a0/native-val
 Of 120 distinct installed positions, the callback audit already covers 24
 and the oracle audit covers another 20. The value audit indexes the other 76.
 
+### C and C++ fields and signatures
+
+The [site audit](native-sites-process-audit.json) checks eleven pairs of
+uploads. Each build has an ordinary and a reviewed author, with public
+C and C++ clients linked independently through pkg-config and CMake.
+The two products must agree on the SDK rows before the collector compares
+the installed clients. Their producer reports, job logs and upload IDs
+remain separate. Ten suites cover 72 existing cases, including nested records,
+specializations, subtype and bounded integer arguments, callback inputs and
+results, and collection and recursive fields. A separate recursive SDK
+provides 24 argument, result and callback cases.
+
+Use the native image above and a new scratch directory. For each entry
+in [the pinned jobs](../../../scripts/lib/repaired-native-site-inventory.mjs),
+set `suite` to the key and `run` and `job` to its hosted IDs:
+
+```sh
+mkdir -p "$scratch/control" "$scratch/repair"
+node scripts/check-repaired-native-site-upload.mjs --control --private-client-path \
+  "$suite" "$scratch/control/$suite.json"
+node scripts/check-repaired-native-site-upload.mjs --private-client-path \
+  "$suite" "$run" "$job" "$scratch/repair/$suite.json"
+```
+
+Then reinstall the recursive SDK on both releases. The private-path
+option runs the original historical clients as well as checking the
+producer's reports. Collect all 22 files together:
+
+```sh
+node scripts/check-successor-recursive-sdk-upload.mjs --private-client-path "$scratch/control/recursive-native-sdk.json"
+node scripts/check-successor-recursive-sdk-upload.mjs --repair --private-client-path "$scratch/repair/recursive-native-sdk.json"
+node scripts/collect-stock-native-corpus-audit.mjs --sites "$scratch" "$scratch/sites.json"
+cmp "$scratch/sites.json" docs/evidence/package-repair-f3376a0/native-sites-process-audit.json
+```
+
 ## Python worker clients
 
 Both the [earlier control](python-worker-install-control.json) and [repaired installs](python-workers.json) reproduced byte for byte with the guarded launcher. The public probe, ownership program and peer program ran before and after relocation on CPython 3.11.16 and 3.12.14, with both ordinary and reviewed packages. The 18 positions include callback errors, iterator cleanup and worker shutdown. The guard rejects diagnostics even when a program exits successfully after printing the expected output. Pip keeps its own installer diagnostics.
