@@ -535,11 +535,35 @@ application and separate field caller run before and after relocation. The
 collector compares their sources, installed versions, PHP and Composer
 digests, callback results, and lease counts, including zero after shutdown.
 
-The index covers 52 positions: 14 JVM exchange positions per author and
-12 PHP positions per author. It does not claim a fresh execution of the
-separate Java/Kotlin field clients or the C# clients. Those programs already
-check stderr through process exit in `run-candidate-managed-fields.mjs` and
-the C# application helpers.
+That audit covers 52 positions: 14 JVM exchange positions per author and
+12 PHP positions per author. The separate [field and C# audit](managed-ticket-fields-process-audit.json)
+covers the other 44: ten Java, ten Kotlin and 24 C# positions. Although
+the field clients checked stderr themselves, the outer launcher formerly
+accepted diagnostics on a successful exit.
+
+Use JDK 22.0.2 (`JAVA_HOME`), Kotlin 2.2.0 (`LEAN_BRIDGE_KOTLIN_HOME`),
+the offline Maven setup (`LEAN_BRIDGE_MAVEN`, `LEAN_BRIDGE_JVM_TASK_M2_SEED`)
+and the .NET 8.0.424 SDK host (`LEAN_BRIDGE_DOTNET`). With the pinned runtime
+images available locally, run each pair of arguments in a new report directory:
+
+```sh
+for release in historical repaired; do
+  for route in ordinary reviewed; do
+    node scripts/replay-stock-ticket-fields.mjs "$release" "$route" "$scratch"
+  done
+done
+node scripts/collect-stock-managed-process-audit.mjs ticket-fields "$scratch" "$scratch/ticket-fields.json"
+cmp "$scratch/ticket-fields.json" docs/evidence/package-repair-f3376a0/managed-ticket-fields-process-audit.json
+```
+
+An optional fourth argument supplies an original ZIP instead of fetching it.
+Each run verifies the release and both resolver inventories, then runs the
+clients before and after relocation without network access or the SDK.
+Both JVM class hashes must reproduce exactly. The collector records the
+locally compiled C# assembly hashes; if those differ, compare the new
+receipt with the retained one and investigate any other difference.
+The exchange caller checks nine ownership counts, ending at zero after
+thread exit.
 
 Use JDK 22.0.2, Kotlin 2.2.0, Maven 3.8.7, the offline Maven repository
 and the pinned local PHP 8.3.6 image. On hosts below glibc 2.38, select

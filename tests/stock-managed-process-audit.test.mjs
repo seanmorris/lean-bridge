@@ -43,6 +43,7 @@ for(const [family,digest,count,positions] of [
 	, ["jvm-fields","477cdb0827abe9773ae08c041a4ea42d6bfeb5f11f006e0efa8e740504d982a6",2,96]
 	, ["collections","1de3280b348a2d4b188c78da8634961e91cf87b17e2ba379f834281ea34db0cc",6,104]
 	, ["ticket","4061a37091bdeadeb9328c96ec47f392b2123b1723bf28111e49926a9c397c42",2,52]
+	, ["ticket-fields","c38055aaf1df3fe00b3620bd5b30a6704a5a5c0bfb30e83aa6c05598e5e17d3f",4,44]
 	, ["specializations","fc8dbe2e7b568b39ec0608833a6681d4f1ef99fb9e0597997a6c3b4776769de8",3,18]
 ]) {
 	test(family+" replays reconstruct every guarded application on both products",async()=>{
@@ -56,6 +57,21 @@ for(const [family,digest,count,positions] of [
 		await assert.rejects(managedProcessAudit(family,audit));
 	});
 }
+
+test("Ticket fields exclude the exchange audit and reject a substituted class or application report",async()=>{
+	const previous=JSON.parse(await read("managed-ticket-process-audit"));
+	const audit=JSON.parse(await read("managed-ticket-fields-process-audit"));
+	assert.equal(new Set([...previous.positions,...audit.positions]).size,96);
+	for(const change of [
+		row=>{row.binaries.java="0".repeat(64);}
+		, row=>{row.binaries.exchange=row.binaries.dotnet;}
+		, row=>{row.observed=audit.reports["ticket-fields-historical-reviewed"].observed;}
+	]) {
+		const bad=structuredClone(audit);
+		change(bad.reports["ticket-fields-repaired-reviewed"]);
+		await assert.rejects(managedProcessAudit("ticket-fields",bad),assert.AssertionError);
+	}
+});
 
 test("collections require each deployment file, original package bytes and both relocation results",async()=>{
 	const audit=JSON.parse(await read("managed-collections-process-audit"));

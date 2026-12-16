@@ -144,6 +144,7 @@ const derived={
 	, "portable-packet-fields": async record=>(await portableProcessAudit("packet-fields",record)).positions
 	, "portable-perl-checked": async record=>(await portableProcessAudit("perl-checked",record)).positions
 	, "managed-clr-workers": async record=>(await managedProcessAudit("clr-workers",record)).positions
+	, "managed-ticket-fields": async record=>(await managedProcessAudit("ticket-fields",record)).positions
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
 	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)

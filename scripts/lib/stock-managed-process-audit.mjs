@@ -15,6 +15,7 @@ import {installedClrWorkerPositions} from "./repaired-clr-worker-inventory.mjs";
 import {clrDeliveryOutput} from "./candidate-clr-worker-delivery.mjs";
 import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
 import {repairedManagedTicketPositions} from "./repaired-managed-ticket-inventory.mjs";
+import {ticketFieldAudit} from "./stock-ticket-field-audit.mjs";
 import {recheckJvmFields} from "./stock-jvm-field-audit.mjs";
 import {collectionProcessAudit} from "./stock-collection-process-audit.mjs";
 
@@ -317,6 +318,7 @@ async function workerAudit(family,source,positions,inputs)
  */
 export async function managedProcessAudit(family,source)
 {
+	if(family==="ticket-fields")return ticketFieldAudit(source);
 	if(family==="jvm-workers")return jvmWorkerAudit(source);
 	if(family==="clr-workers")return clrWorkerAudit(source);
 	if(family==="collections")return collectionProcessAudit(source);
