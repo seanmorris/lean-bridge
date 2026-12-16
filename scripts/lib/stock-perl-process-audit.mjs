@@ -4,6 +4,10 @@ import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {installedPerlCheckedCases} from "./perl-checked-keys.mjs";
 import {checkStockPerlCheckedReceipt} from "./stock-perl-checked-installs.mjs";
+import {installedPerlDirectSubtypeCases} from "./perl-direct-subtype-keys.mjs";
+import {installedPerlEnvelopeCases} from "./perl-envelope-keys.mjs";
+import {checkStockPerlDirectSubtypeReceipt} from "./stock-perl-direct-subtype-installs.mjs";
+import {checkStockPerlEnvelopeReceipt} from "./stock-perl-envelope-installs.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
@@ -41,27 +45,39 @@ function replayMetadata(expected,fresh,retained)
 }
 
 /**
- * Reconstruct each guarded checked callback and revalidate the full stock
+ * Reconstruct each guarded CPAN application and revalidate the full stock
  * installation, including both XS modes on every supported interpreter.
  *
+ * @param suite - CPAN family whose two pinned receipts supply the comparison.
  * @param source - Canonical report reader or previously collected audit.
  */
-export async function perlCheckedProcessAudit(source)
+export async function perlProcessAudit(suite,source)
 {
-	const control=await read("perl-checked-control"),repair=await read("perl-checked-installs");
-	const positions=installedPerlCheckedCases(control,repair,new Set());
+	const validators={
+		"perl-checked": [installedPerlCheckedCases,checkStockPerlCheckedReceipt]
+		, "perl-direct-subtype": [
+			installedPerlDirectSubtypeCases,checkStockPerlDirectSubtypeReceipt
+		]
+		, "perl-envelope": [installedPerlEnvelopeCases,checkStockPerlEnvelopeReceipt]
+	};
+	assert.ok(Object.hasOwn(validators,suite));
+	const [admit,validate]=validators[suite];
+	const control=await read(suite+"-control"),repair=await read(suite+"-installs");
+	const positions=admit(control,repair,new Set());
 	const collect=typeof source==="function",reports={};
 	for(const [stage,raw] of [["control",control],["repair",repair]])
 		for(const [key,{opened,stock}] of Object.entries(JSON.parse(raw).records))
 		{
-			const name=key+"-"+stage+"-stock",expected=structuredClone(stock);
+			const prefix=suite==="perl-checked"?"":suite.slice(5)+"-";
+			const name=prefix+key+"-"+stage+"-stock",expected=structuredClone(stock);
 			const fresh=collect?await source(name):null;
 			const metadata=replayMetadata(expected,fresh,collect?null:source.reports[name].metadata);
 			if(collect)assert.deepEqual(fresh,expected,name);
-			checkStockPerlCheckedReceipt(expected,opened,stock.product,stock.kind,stock.route);
+			if(suite==="perl-checked")validate(expected,opened,stock.product,stock.kind,stock.route);
+			else validate(expected,opened,stock.product,stock.route);
 			reports[name]={baseline: hash(stock),metadata,observed: hash(expected)};
 		}
-	const receipt={suite: "perl-checked",positions,reports};
+	const receipt={suite,positions,reports};
 	if(!collect)assert.deepEqual(receipt,source);
 	return receipt;
 }

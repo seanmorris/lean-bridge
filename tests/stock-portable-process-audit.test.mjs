@@ -372,6 +372,15 @@ test("all 64 checked Perl installs reconstruct their inventory and delivery evid
 	await assert.rejects(portableProcessAudit("perl-checked",receipt),assert.AssertionError);
 });
 
+for(const suite of ["perl-direct-subtype","perl-envelope"])
+	test(suite+" rejects a changed XS library even with a matching local inventory digest",async()=>{
+		const {stock}=JSON.parse(await read(suite+"-control")).records["ordinary-source"];
+		const execution=stock.executions[0],files=execution.traces[0]["installed-files"];
+		files[Object.keys(files).find(p=>p.endsWith(".so"))].sha256="2".repeat(64);
+		execution.client.installs[0].files=sha256(canonicalJson(files));
+		await assert.rejects(portableProcessAudit(suite,async()=>stock),/ordinary-source-control-stock/u);
+	});
+
 test("Perl installer metadata cannot mask a changed payload, provider, byte count or XS mode",async()=>{
 	const {stock}=JSON.parse(await read("perl-checked-control")).records["fin-ordinary"];
 	for(const change of [

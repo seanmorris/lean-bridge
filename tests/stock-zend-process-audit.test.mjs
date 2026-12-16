@@ -6,7 +6,25 @@ import {gunzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkZendInstallerFiles} from "../scripts/lib/stock-zend-install-metadata.mjs";
 import {zendProcessAudit} from "../scripts/lib/stock-zend-process-audit.mjs";
+import {guardedZendLoader} from "../scripts/lib/stock-zend-browser-loader.mjs";
 import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "../scripts/lib/stock-php-wasm-callable-audit.mjs";
+
+test("only identical worker and recursive clients may use the verifier's browser harness",async()=>{
+	const product=Symbol("product");
+	for(const name of ["php-wasm-task-browser","php-wasm-recursive-callable-hosts"])
+	{
+		const path="tests/helpers/"+name+".mjs",url=new URL("../"+path,import.meta.url);
+		const body=await readFile(url);
+		const load=guardedZendLoader(()=>product,file=>{
+			assert.equal(file,path);
+			return body;
+		});
+		assert.equal(await load(path),await import(url.href));
+		assert.equal(await load("tests/helpers/brick-math.mjs"),product);
+		const changed=guardedZendLoader(()=>product,()=>Buffer.concat([body,Buffer.from(" ")]));
+		await assert.rejects(changed(path),/changed since the product build/u);
+	}
+});
 
 for(const [name,slug,audit,count,digest] of [
 	["fields","variants",phpWasmFieldAudit,50,"859f6f286ce347470386fa58d6635df3afdb0ac7e481756a750bc0846e1be108"]
@@ -35,7 +53,30 @@ for(const [name,slug,audit,count,digest] of [
 			await assert.rejects(audit(changed),assert.AssertionError);
 		}
 	});
-import {phpExactAudit} from "../scripts/lib/stock-php-exact-audit.mjs";
+import {phpExactAudit,zendAuthorAudit} from "../scripts/lib/stock-php-exact-audit.mjs";
+
+for(const [suite,count,sites] of [["subtype",4,4],["callbacks",8,10]])
+	test(suite+" binds the Chromium executable and stock report to each release and route",async()=>{
+		const reports=new Map();
+		const load=async file=>{
+			const [,id,route,stage]=/^(.+)-(ordinary-source|reviewed-ir)-(control|repair)\.json$/u.exec(file);
+			const path="../docs/evidence/package-repair-f3376a0/zend-"+id+"-installs.json";
+			const parent=JSON.parse(await readFile(new URL(path,import.meta.url)));
+			const raw=canonicalJson(parent[stage].routes[route].execution);
+			reports.set(file,raw);
+			return raw;
+		};
+		const audit=await zendAuthorAudit(suite,load);
+		assert.equal(reports.size,count);
+		assert.equal(audit.positions.length,sites);
+		assert.deepEqual(await zendAuthorAudit(suite,audit),audit);
+		await assert.rejects(zendAuthorAudit(suite,name=>reports.get(name.replace("-repair.","-control."))),/changed/u);
+		await assert.rejects(zendAuthorAudit(suite,name=>{
+			const report=JSON.parse(reports.get(name));
+			report.stock.installed.boundary.chromium="0".repeat(64);
+			return canonicalJson(report);
+		}),/changed/u);
+	});
 
 test("exact PHP reports bind the installed signatures, prices, proofs and iterator",async()=>{
 	const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));

@@ -16,6 +16,7 @@ import {inspectZendWorkerArchive,zendWorkerCallerPins} from "./lib/candidate-zen
 import {exerciseZendWorkerPair,zendWorkerOutputs,zendWorkerDeployInputs} from "./lib/candidate-zend-worker-deploy.mjs";
 import {zendNpmPackages} from "./lib/candidate-zend-npm-install.mjs";
 import {corpusPhpEngine} from "./lib/successor-php-wasm-install.mjs";
+import {guardedZendLoader} from "./lib/stock-zend-browser-loader.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {checkZendWorkerBuilds,zendWorkerControl} from "./lib/repaired-zend-worker-builds.mjs";
 const args=process.argv.slice(2),freeze=args[0]==="--freeze-review",repair=args[0]==="--repair",install=repair||args[0]==="--install-control";
@@ -27,7 +28,8 @@ const [checkout,out,...extra]=args;assert.ok(checkout && out && !extra.length);
 const output=resolve(out),cwd=await realpath(checkout);process.chdir(cwd);
 const git=(...args)=>execFileSync("git",args,{cwd}),get=p=>git("show",product+":"+p);
 assert.equal(git("rev-parse","HEAD").toString().trim(),product);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
-const load=p=>import(pathToFileURL(join(cwd,p)).href),{prepareZendAuthorProject}=await load("tests/helpers/php-wasm-zend-project.mjs");
+const load=guardedZendLoader(p=>import(pathToFileURL(join(cwd,p)).href),get);
+const {prepareZendAuthorProject}=await load("tests/helpers/php-wasm-zend-project.mjs");
 const {inspectLeanProject}=await load("src/analyze/lean-project.mjs");
 const lane={
 	tag: repair?"repaired-zend-workers":"zend-workers"

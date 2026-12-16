@@ -18,7 +18,7 @@ import {installedStockPortableFinPositions} from "./stock-portable-fin-install-i
 import {installedPortableOwnerFields} from "./portable-owner-installs.mjs";
 import {installedPortableSignatures} from "./repaired-portable-signature-installs.mjs";
 import {installedPacketPositions} from "./repaired-packet-installs.mjs";
-import {perlCheckedProcessAudit} from "./stock-perl-process-audit.mjs";
+import {perlProcessAudit} from "./stock-perl-process-audit.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
 const hash=value=>sha256(canonicalJson(value));
@@ -322,7 +322,7 @@ export async function portableProcessAudit(suite,source)
 	if(suite==="scripting-null")return scriptingNullProcessAudit(source);
 	if(suite==="language-proof")return proofWorkers(source);
 	if(suite==="rust-workers")return rustWorkerAudit(source);
-	if(suite==="perl-checked")return perlCheckedProcessAudit(source);
+	if(["perl-checked","perl-direct-subtype","perl-envelope"].includes(suite))return perlProcessAudit(suite,source);
 	if(["cpan-corpus","perl-tariff"].includes(suite))return cpanAudit(suite,source);
 	const handlers={
 		nested,"direct-fin": directFin,ticket,specializations

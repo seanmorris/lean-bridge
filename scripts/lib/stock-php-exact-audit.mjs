@@ -7,9 +7,46 @@ import {installedZendPricePositions} from "./repaired-zend-price-inventory.mjs";
 import {installedStockZendSignatures,readStockZendSignatureControl} from "./stock-zend-signature-keys.mjs";
 import {installedStockZendFin,readStockZendFinControl} from "./stock-zend-direct-fin-keys.mjs";
 import {installedPhpProofCases} from "./php-proof-keys.mjs";
+import {installedStockScalarSubtypeCases} from "./stock-zend-subtype-keys.mjs";
+import {installedStockCallbackCases} from "./stock-zend-callback-keys.mjs";
 
 const bytes=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
 const history=name=>readFile(new URL("../../docs/evidence/candidate-226b7fe8/zend-"+name+".json",import.meta.url));
+
+/**
+ * The original scalar and callback receipts include one full execution per
+ * release and author. Compare the entire report, including the browser
+ * selected for that particular execution, before attributing any site.
+ *
+ * @param suite - Scalar Subtype or the pair of directional callback suites.
+ * @param source - Fresh execution reader or previously captured report hashes.
+ */
+export async function zendAuthorAudit(suite,source)
+{
+	assert.ok(["subtype","callbacks"].includes(suite));
+	const collect=typeof source==="function",reports={},inputs=new Map();
+	const read=async file=>{
+		const raw=await bytes(file);
+		if(file.endsWith("-installs.json"))inputs.set(file,JSON.parse(raw));
+		return raw;
+	};
+	const positions=suite==="subtype"
+		?installedStockScalarSubtypeCases(await read("zend-subtype-installs.json"),new Set())
+		:await installedStockCallbackCases(read,new Set());
+	assert.equal(inputs.size,suite==="subtype"?1:2);
+	for(const [file,parent] of inputs)
+		for(const stage of ["control","repair"])
+			for(const route of ["ordinary-source","reviewed-ir"])
+			{
+				const name=file.slice("zend-".length,-"-installs.json".length)+"-"+route+"-"+stage+".json";
+				const expected=canonicalJson(parent[stage].routes[route].execution);
+				reports[name]=sha256(expected);
+				if(collect)assert.equal(sha256(await source(name)),reports[name],name+" changed");
+			}
+	const record={suite,reports,positions};
+	if(!collect)assert.deepEqual(source,record);
+	return record;
+}
 
 /**
  * Check twelve existing reports. Only the repaired application positions count;

@@ -15,6 +15,7 @@ import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {zendRecursiveControl,checkRecursiveZendBuilds} from "./lib/repaired-zend-recursive-builds.mjs";
 import {portableRecursiveContract,recursivePortableReview} from "./lib/candidate-portable-recursive.mjs";
 import {checkZendRecursiveBuild} from "./lib/candidate-zend-recursive-build.mjs";
+import {guardedZendLoader} from "./lib/stock-zend-browser-loader.mjs";
 
 const args=process.argv.slice(2),install=args[0]==="--install-control"||args[0]==="--install-repaired",repair=args[0]==="--repair"||args[0]==="--install-repaired";
 if(install)args.shift();const enginePath=install?await realpath(args.shift()):null;
@@ -25,7 +26,8 @@ const [checkout,dest,saved,...rest]=args;assert.ok(checkout&&dest&&!rest.length)
 const candidate=repair?workshopPackageProduct:corpusCandidate;
 const cwd=await realpath(checkout),out=resolve(dest),zip=saved&&await realpath(saved),git=(...args)=>execFileSync("git",args,{cwd}),blob=p=>git("show",candidate+":"+p);
 const clean=()=>{assert.equal(git("rev-parse","HEAD").toString().trim(),candidate);assert.equal(git("status","--porcelain","--untracked-files=no").length,0);};clean();
-const load=p=>import(pathToFileURL(join(cwd,p))),{inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
+const load=guardedZendLoader(p=>import(pathToFileURL(join(cwd,p))),blob);
+const {inspectLeanProject}=await load("src/analyze/lean-project.mjs"),{nativeArtifactPaths}=await load("src/build/native-artifacts.mjs");
 const {createCompiledPhpWasmModel,generateCompiledPhpWasmLeanAdapters}=await load("src/build/php-wasm-graph-model.mjs"),{generateCompiledPhpWasmGraph}=await load("src/build/php-wasm-graph-component.mjs");
 const {nativeRecursiveCallableReviewedIr,nativeRecursiveCallableExports: exports,nativeRecursiveCallableArities: arities}=await load("tests/helpers/native-recursive-callable-fixture.mjs");
 const {phpRecursiveCallableDocumentation}=await load("tests/helpers/php-recursive-callable-docs.mjs"),{phpWasmRecursiveCallableConsumer}=await load("tests/helpers/php-wasm-recursive-callable-fixture.mjs");
