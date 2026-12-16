@@ -1185,6 +1185,21 @@ The four suites cover 72 distinct positions, including 22 already counted
 by the callable audit. The two audits together must reconstruct all 270
 positions in the paired PHP-Wasm corpus without double-counting.
 
+### Replaying PHP-Wasm HostNull
+
+HostNull has separate uploads. Both build reports refer to the same
+retained package set for each author route. The replay authenticates both
+reports and installs the recorded set independently for each pass. It
+checks that the browser and Node agree on the difference between an absent
+optional value and a present null. The native PHP controls are separate.
+
+```sh
+node scripts/replay-stock-php-wasm-fields.mjs --host-null historical "$PHP_WASM_0_1_0_TARBALL" "$scratch/null-historical.json"
+node scripts/replay-stock-php-wasm-fields.mjs --host-null repaired "$PHP_WASM_0_1_0_TARBALL" "$scratch/null-repaired.json"
+node scripts/collect-stock-php-wasm-callable-audit.mjs --host-null \
+  "$scratch/null-historical.json" "$scratch/null-repaired.json" "$scratch/null-audit.json.gz"
+```
+
 ### Gauge, Ticket and Envelope
 
 The [Gauge session audit](zend-gauge-process-audit.json.gz) retains four independent installs of Gauge and Sidekick. Each exercised embedded and Composer loading in Node and Chromium before and after relocation. All 32 observations passed. The audit rechecks the two existing field positions and the twelve original compiler handoffs, including the peer.

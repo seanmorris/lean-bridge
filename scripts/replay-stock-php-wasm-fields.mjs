@@ -10,14 +10,14 @@ import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {checkPhpWasmBuild} from "./lib/candidate-php-wasm-build.mjs";
 import {corpusPhpEngine,runCorpusPhpInstall} from "./lib/successor-php-wasm-install.mjs";
 import {repairedPhpWasmInventory} from "./lib/repaired-php-wasm-deliveries.mjs";
+import {installedPhpNullBatch} from "./lib/repaired-php-null-inventory.mjs";
 
-const [mode,tar,output,...extra]=process.argv.slice(2);
-assert.ok(["historical","repaired"].includes(mode)&&tar&&output&&!extra.length,"Expected historical|repaired ENGINE_TGZ NEW_REPORT");
-const read=folder=>readFile(new URL("../docs/evidence/"+folder+"/php-wasm-corpus-hosted.json",import.meta.url));
-const historical=await read("successor-c601940"),repaired=await read("package-repair-f3376a0");
-assert.equal(sha256(repaired),"6b8c44336572a0ef0a36b0e5c35cbc957843410212cef770c7835e3059a65c3f");
-repairedPhpWasmInventory(historical,JSON.parse(repaired));
-const raw=mode==="historical"?historical:repaired,{suites}=JSON.parse(raw),reports={};
+const nullable=process.argv[2]==="--host-null";
+const [mode,tar,output,...extra]=process.argv.slice(nullable?3:2);
+assert.ok(["historical","repaired"].includes(mode)&&tar&&output&&!extra.length,"Expected [--host-null] historical|repaired ENGINE_TGZ NEW_REPORT");
+const read=file=>readFile(new URL("../docs/evidence/"+file,import.meta.url));
+const repairedFile=name=>read("package-repair-f3376a0/"+name);
+const reports={};
 const engine=await corpusPhpEngine(tar);
 const blob=file=>readFileSync(new URL("../"+file,import.meta.url));
 const helper=name=>import("../tests/helpers/"+name+".mjs");
@@ -56,31 +56,59 @@ async function checkBrowser(slug,row,deployment,app)
 	return {executableSha256,version,executions};
 }
 
-for(const slug of ["aliases","collections","compounds","variants"])
+/**
+ * Check both passes against the authenticated route-level evidence before keeping one transcript.
+ *
+ * @param slug - Field suite or HostNull fixture.
+ * @param hosted - Original producer reports by build pass.
+ * @param install - Original upload, interpreter and relocated Node observations.
+ */
+async function replay(slug,hosted,install)
 {
-	const {hosted,install}=suites[slug],{upload: id,bytes: size,digest}=install.hosted;
-	assert.equal(engine.integrity,install.engine);
+	const {upload: id,bytes: size,digest}=install.hosted;
+	assert.equal(nullable?engine.sha256:engine.integrity,install.engine);
 	await withBoundedCandidateArchive({id,size_in_bytes: size,digest},null,128,async root=>{
 		for(const pass of ["first","second"])
 		{
 			const dir=join(root,pass),report=await readFile(join(dir,"report.json"));
 			assert.equal(sha256(report),hosted.originals[pass].report);
-			assert.deepEqual(await checkPhpWasmBuild(dir,"php-wasm-"+slug),hosted.rows);
+			if(!nullable)assert.deepEqual(await checkPhpWasmBuild(dir,"php-wasm-"+slug),hosted.rows);
 			const rows=[];
 			for(const row of JSON.parse(report).reports)
 			{
 				const route=row.path,source=join(dir,route);
+				const handoff=nullable?join(root,"packages",route):join(source,"handoff");
 				let browser;
-				const node=await runCorpusPhpInstall(slug,source,row,engine,blob,helper,join(source,"handoff"),async(root,app)=>{
+				const node=await runCorpusPhpInstall(slug,source,row,engine,blob,helper,handoff,async(root,app)=>{
 					browser=await checkBrowser(slug,row,root,app);
 				});
 				assert.deepEqual(node,install.routes[route]);
 				rows.push({route,browser,node: sha256(canonicalJson(node))});
 				console.log(slug,pass,route,"Node and Chromium passed");
 			}
+			assert.deepEqual(rows.map(r=>r.route),["ordinary-source","reviewed-ir"]);
 			if(pass==="first")reports[slug]=rows;
 			else assert.deepEqual(rows,reports[slug]);
 		}
 	});
+}
+let raw;
+if(nullable)
+{
+	await installedPhpNullBatch(repairedFile,new Set());
+	raw=await repairedFile(mode==="historical"?"php-wasm-null-control.json":"php-wasm-null.json");
+	const input=JSON.parse(raw),originals=Object.fromEntries(input.records.map(r=>[r.pass,r]));
+	const routes=Object.fromEntries(input.installs.map(r=>[r.route,r.run]));
+	await replay("host-null",{originals},{engine: input.engine,hosted: input.hosted,routes});
+}
+else
+{
+	const historical=await read("successor-c601940/php-wasm-corpus-hosted.json"),repaired=await repairedFile("php-wasm-corpus-hosted.json");
+	assert.equal(sha256(repaired),"6b8c44336572a0ef0a36b0e5c35cbc957843410212cef770c7835e3059a65c3f");
+	repairedPhpWasmInventory(historical,JSON.parse(repaired));
+	raw=mode==="historical"?historical:repaired;
+	const {suites}=JSON.parse(raw);
+	for(const slug of ["aliases","collections","compounds","variants"])
+		await replay(slug,suites[slug].hosted,suites[slug].install);
 }
 await writeFile(output,canonicalJson({mode,parent: sha256(raw),reports}),{flag: "wx"});

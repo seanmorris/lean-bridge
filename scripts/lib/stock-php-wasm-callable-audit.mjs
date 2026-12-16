@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {repairedPhpWasmInventory} from "./repaired-php-wasm-deliveries.mjs";
+import {installedPhpNullBatch} from "./repaired-php-null-inventory.mjs";
 
 const suites=["callables","structured-callables"];
 const fields=["aliases","collections","compounds","variants"];
@@ -54,19 +55,22 @@ export const phpWasmCallableAudit=pair=>checkPair(pair,suites,checkRelease);
  * @param raw - Authenticated corpus receipt.
  * @param mode - Release selection.
  * @param report - Relocated application transcript.
+ * @param [nullable] - Select the separate HostNull archive and its two authenticated callers.
  */
-function checkFields(raw,mode,report)
+function checkFields(raw,mode,report,nullable=false)
 {
-	const parent=JSON.parse(raw);
-	assert.deepEqual(Object.keys(report.reports).sort(),fields);
-	for(const slug of fields)
+	const parent=JSON.parse(raw),selected=nullable?["host-null"]:fields;
+	assert.deepEqual(Object.keys(report.reports).sort(),selected);
+	for(const slug of selected)
 	{
-		const {hosted,install}=parent.suites[slug],rows=report.reports[slug];
-		assert.deepEqual(rows.map(row=>row.route),hosted.rows.map(row=>row.path));
+		const hosted=nullable?parent:parent.suites[slug].hosted,rows=report.reports[slug];
+		assert.deepEqual(rows.map(row=>row.route),hosted.rows.map(row=>nullable?row.route:row.path));
 		for(const [i,{route,browser}] of rows.entries())
 		{
-			const original=hosted.rows[i],node=install.routes[route];
-			const rec=hosted.routes?.[route]??original.installed;
+			const original=hosted.rows[i];
+			const node=nullable?parent.installs[i].run:parent.suites[slug].install.routes[route];
+			if(nullable)assert.equal(parent.installs[i].route,route);
+			const rec=nullable?original:hosted.routes?.[route]??original.installed;
 			const driver=original.packet?.drivers??hosted.drivers??rec.programs;
 			const binary=original.packet?.browser??rec.browser??rec.tools.browser;
 			const {executions}=browser;
@@ -103,6 +107,24 @@ function checkFields(raw,mode,report)
  * @param pair - Historical and repaired field transcripts.
  */
 export const phpWasmFieldAudit=pair=>checkPair(pair,fields,checkFields);
+
+/**
+ * Authenticate the two independent HostNull application replays against their
+ * original Node and browser receipts, without claiming a native PHP run.
+ *
+ * @param pair - Historical and repaired HostNull transcripts.
+ */
+export async function phpWasmNullAudit(pair)
+{
+	const bytes=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
+	const ids=await installedPhpNullBatch(bytes,new Set());
+	assert.deepEqual(Object.keys(pair).sort(),["historical","repaired"]);
+	checkFields(await bytes("php-wasm-null-control.json"),"historical",pair.historical,true);
+	checkFields(await bytes("php-wasm-null.json"),"repaired",pair.repaired,true);
+	const positions=ids.filter(id=>id.startsWith("php-wasm/"));
+	assert.equal(positions.length,10);
+	return positions;
+}
 
 /**
  * Authenticate both parents and assign shared positions to the existing callable audit.
