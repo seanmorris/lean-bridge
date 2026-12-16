@@ -43,6 +43,28 @@ test("combined Maven CI selects the pinned Kotlin compiler instead of the runner
 	assert.ok(step.indexOf("export LEAN_BRIDGE_KOTLINC=") < step.indexOf("node --test tests/multi-profile-project.test.mjs"));
 });
 
+test("combined package CI keeps independent npm checks running and mandatory after failures", async () => {
+	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
+	const steps = workflow.split("\n  node-consumers:\n")[1].split("\n  reviewed-fin-wasm-entry:\n")[0].split("\n      - name: ");
+	const step = prefix => {
+		const matches = steps.filter(body => body.startsWith(prefix));
+		assert.equal(matches.length, 1, prefix);
+		assert.doesNotMatch(matches[0], /^ {8}continue-on-error:/mu);
+		return matches[0];
+	};
+	assert.match(step("Build one captured API for npm,"), /node --test tests\/multi-profile-project\.test\.mjs/u);
+	assert.match(step("Prepare shared npm package acceptance inputs"), /\n {8}id: npm_package_inputs\n/u);
+	assert.match(step("Prepare the standalone CLI archive"), /\n {8}id: cli_archive\n/u);
+	assert.match(step("Install the disposable npm registry"), /\n {8}id: registry_tools\n/u);
+	for(const [name, prerequisite] of [
+		["Check documentation API captures", "npm_package_inputs"]
+		, ["Build and consume a Lean project", "cli_archive"]
+		, ["Install the disposable npm registry", "cli_archive"]
+		, ["Publish through the installed CLI", "registry_tools"]
+	])
+		assert.ok(step(name).includes("        if: ${{ !cancelled() && steps." + prerequisite + ".outcome == 'success' }}\n"), name);
+});
+
 test("multi-profile API agreement rejects different sources, meaning, contracts and compiler evidence", () => {
 	const input = nativeMetadataFixture(), snapshot = "6".repeat(64);
 	input.sourceIdentity.lakeDependencies = { snapshotSha256: snapshot };
@@ -273,10 +295,14 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 		await processBuildRunner.capture({ command: "tar", args: ["-xzf", join(builds[0].output, pkg.archives[0].path), "-C", install] });
 		const root = join(install, (await readdir(install))[0]);
 		await saveLakeFile(install, "consumer.c", '#include "shop_wasmtime.h"\n#include <assert.h>\n#include <stdio.h>\nint main(void) { shop_wasmtime *session; assert(!shop_wasmtime_open(&session)); wasmtime_component_val_t input = {.kind = WASMTIME_COMPONENT_U32, .of.u32 = 20}, output = {0}; assert(!shop_wasmtime_call(session, "quote", &input, 1, &output)); printf("%u\\n", output.of.u32); wasmtime_component_val_delete(&output); shop_wasmtime_close(session); }\n');
-		const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: join(root, "lib/pkgconfig") };
+		const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_LIBDIR: join(root, "lib/pkgconfig") };
 		const flags = (await processBuildRunner.capture({ command: "pkg-config", args: ["--cflags", "--libs", "shop-wit"], env })).stdout.trim().split(/\s+/);
-		await processBuildRunner.capture({ command: "cc", args: ["consumer.c", ...flags, "-o", "consumer"], cwd: install, env });
-		assert.equal((await processBuildRunner.capture({ command: join(install, "consumer"), args: [], env })).stdout.trim(), expected);
+		// The SDK's linker response file resolves shared libraries at $ORIGIN/../lib.
+		await mkdir(join(root, "bin"), { recursive: true });
+		await processBuildRunner.capture({ command: "cc", args: ["consumer.c", ...flags, "-o", join(root, "bin/consumer")], cwd: install, env });
+		const deployed = join(consumer, "shop-wit");
+		await rename(root, deployed);
+		assert.equal((await processBuildRunner.capture({ command: join(deployed, "bin/consumer"), args: [], env: { PATH: "/no-tools" } })).stdout.trim(), expected);
 	}
 	if(nativeTargets.includes("pypi"))
 	{

@@ -9,6 +9,10 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const workflowPath = ".github/workflows/perl-consumer.yml";
+const manual = "standalone-resources";
+const dispatch = "github.event_name == 'workflow_dispatch' && inputs.suite == 'standalone-resources'";
+const fullSuite = "inputs.suite != 'standalone-resources'";
+const manualSparse = "          sparse-checkout: |\n            /*\n            !/docs/evidence/\n";
 const checkoutJobs = [
 	"checked-records", "nix-engine", "compiler-checks", "perl"
 	, "perl-receivers", "perl-summary"
@@ -47,18 +51,20 @@ const assertBoundedCheckouts = source => {
 	const blocks = jobs(source);
 	const actual = [...blocks].filter(([, body]) => body.includes(
 		"uses: actions/checkout@v6")).map(([name]) => name);
-	assert.deepEqual(actual, checkoutJobs);
-	for(const name of checkoutJobs)
+	assert.deepEqual(actual, [manual, ...checkoutJobs]);
+	for(const name of actual)
 	{
-		const input = checkoutInput(blocks.get(name));
+		const job = blocks.get(name), input = checkoutInput(job);
+		const condition = name === manual ? dispatch : name === "perl-summary" ? "always() && " + fullSuite : fullSuite;
+		assert.deepEqual([...job.matchAll(/^ {4}if: (.+)$/gmu)].map(match => match[1]), [condition], name);
 		assert.match(input, new RegExp(`^ {10}fetch-depth: ${name === "perl" ? 0 : 1}$`, "mu"));
 		for(const line of [
 			"          filter: blob:none\n"
 			, "          persist-credentials: false\n"
-			, "          sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}\n"
+			, name === manual ? manualSparse : "          sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}\n"
 			, "          sparse-checkout-cone-mode: false\n"
 		]) assert.equal(input.split(line).length, 2, `${name}: ${line.trim()}`);
-		assert.equal(blocks.get(name).split(receiptDownload).length, 2, name);
+		if(name !== manual) assert.equal(job.split(receiptDownload).length, 2, name);
 	}
 	return blocks;
 };
@@ -70,7 +76,7 @@ const requireHistory = source => {
 		< job.indexOf("      - uses: actions/setup-node@v6\n"));
 	assert.ok(job.indexOf(preflight)
 		< job.indexOf("      - name: Test both install paths on this Perl configuration\n"));
-	assert.doesNotMatch(job, /^ {4}(?:continue-on-error|if):/mu);
+	assert.doesNotMatch(job, /^ {4}continue-on-error:/mu);
 	assert.deepEqual([...job.matchAll(/^ {10}- (5\.\d+\.\d+-(?:un)?threaded)$/gmu)]
 		.map(match => match[1]), [
 		"5.36.3-threaded", "5.36.3-unthreaded"
@@ -78,21 +84,21 @@ const requireHistory = source => {
 	);
 };
 
-test("all six reusable Perl checkouts are sparse, blobless and bounded", async () => {
+test("the manual and six reusable Perl checkouts are sparse, blobless and bounded", async () => {
 	assertBoundedCheckouts(await readFile(workflowPath, "utf8"));
 });
 
 test("Perl checkout closure rejects every unbounded job and weakened manifest", async t => {
-	const source = await readFile(workflowPath, "utf8"), blocks = jobs(source);
+	const source = await readFile(workflowPath, "utf8"), blocks = assertBoundedCheckouts(source);
 	let mutations = 0;
-	for(const name of checkoutJobs)
+	for(const name of [manual, ...checkoutJobs])
 	{
 		const job = blocks.get(name), input = checkoutInput(job);
 		for(const line of [
 			`          fetch-depth: ${name === "perl" ? 0 : 1}\n`
 			, "          filter: blob:none\n"
 			, "          persist-credentials: false\n"
-			, "          sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}\n"
+			, name === manual ? manualSparse : "          sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}\n"
 			, "          sparse-checkout-cone-mode: false\n"
 		]) {
 			const changedJob = job.replace(input, () => input.replace(line, ""));
@@ -101,6 +107,10 @@ test("Perl checkout closure rejects every unbounded job and weakened manifest", 
 				source.replace(job, () => changedJob)), { name: "AssertionError" });
 			mutations++;
 		}
+		const rerouted = job.replace(/^ {4}if: .+$/mu, "    if: true");
+		assert.notEqual(rerouted, job);
+		assert.throws(() => assertBoundedCheckouts(source.replace(job, () => rerouted)), assert.AssertionError);
+		mutations++;
 	}
 	for(const line of ["    !/docs/evidence/*\n"
 		, "    /docs/evidence/*/index.json\n", receiptEnvironment]) {
@@ -119,7 +129,7 @@ test("Perl checkout closure rejects every unbounded job and weakened manifest", 
 			source.replace(job, () => changedJob)), { name: "AssertionError" });
 		mutations++;
 	}
-	assert.equal(mutations, 39);
+	assert.equal(mutations, 51);
 	t.diagnostic(`${mutations} per-job and manifest weakening controls`);
 });
 
@@ -130,6 +140,7 @@ test("Perl ABI CI fetches history bloblessly and checks it before installing too
 test("Perl ABI CI rejects shallow, absent and bypassed historical-evidence checks", async () => {
 	const source = await readFile(workflowPath, "utf8")
 		, job = jobs(source).get("perl");
+	requireHistory(source);
 	for(const changedJob of [
 		job.replace("          fetch-depth: 0\n", "          fetch-depth: 1\n")
 		, job.replace(preflight, "")

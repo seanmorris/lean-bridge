@@ -111,6 +111,11 @@ jobs:
           cache: npm
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
+      - name: Check live checkout and package routing before consumer builds
+        run: |
+          node --test tests/helpers/perl-history-checkout-tests.mjs
+          node --test --test-name-pattern='^Perl receiver CI ' tests/owned-perl-receiver-ci.test.mjs
+          node --test --test-name-pattern='^combined .* CI ' tests/multi-profile-project.test.mjs
       - name: Authenticate the exact type-surface corpus once
         run: |
           node scripts/create-core-type-surface-evidence-receipt.mjs \
@@ -1615,6 +1620,7 @@ jobs:
           nix build .#component-build-engine --out-link build/locked-lake-engine
           test -x build/locked-lake-engine/bin/lean-bridge-component-engine
       - name: Prepare the standalone CLI archive with its prebuilt runtime
+        id: cli_archive
         run: npm run build:cli-package -- --output build/cli-package --runtime build/consumer-ci-runtime/lazy
       - name: Compile locked and dependency-free projects and install relocated npm releases offline
         env:
@@ -1959,12 +1965,17 @@ jobs:
           source scripts/env.sh
           node --test tests/multi-profile-project.test.mjs
       - name: Check documentation API captures through compiler-backed public analysis
+        if: ${{ !cancelled() && steps.npm_package_inputs.outcome == 'success' }}
         run: LEAN_BRIDGE_BUILD_BACKEND=nix node scripts/capture-reference-apis.mjs
       - name: Build and consume a Lean project through the tarball-installed CLI
+        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' }}
         run: npm run acceptance:cli-package -- --candidate build/cli-package --runtime build/consumer-ci-runtime/lazy --output build/cli-package-acceptance --backend nix
       - name: Install the disposable npm registry
+        id: registry_tools
+        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' }}
         run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0
       - name: Publish through the installed CLI and consume only the component
+        if: ${{ !cancelled() && steps.registry_tools.outcome == 'success' }}
         run: >-
           node scripts/check-local-npm-release.mjs
           --verdaccio build/registry-tools/node_modules/.bin/verdaccio
@@ -5214,12 +5225,11 @@ jobs:
           export LEAN_BRIDGE_KOTLINC="$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
           export LEAN_BRIDGE_KOTLIN="$PWD/build/kotlin-tools/kotlinc/bin/kotlin"
           source scripts/env.sh
+          test -s "$LEAN_BRIDGE_CONSUMER_MAVEN_FEED"
           node --test tests/native-jvm.test.mjs
           export LEAN_BRIDGE_KOTLIN_HOME="$PWD/build/kotlin-tools/kotlinc"
           export LEAN_BRIDGE_JVM_IO_M2_SEED="$RUNNER_TEMP/jvm-record-m2"
-          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
-            "-Dmaven.repo.local=$LEAN_BRIDGE_JVM_IO_M2_SEED" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
-            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          node scripts/seed-candidate-jvm-maven.mjs "$LEAN_BRIDGE_CONSUMER_MAVEN_FEED" "$LEAN_BRIDGE_JVM_IO_M2_SEED"
           npm run test:jvm-host-records
       - name: Install dependencies for type_corpus_jvm
         timeout-minutes: 20

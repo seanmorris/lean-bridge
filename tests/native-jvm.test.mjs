@@ -19,6 +19,7 @@ import { createDeterministicZip } from "../src/release/deterministic-zip.mjs";
 import { nativeMetadataFixture } from "./helpers/native-metadata.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { runMavenPrerequisite } from "../scripts/maven-prerequisite.mjs";
+import { seedConsumerMaven } from "../scripts/lib/consumer-maven-feed.mjs";
 import "./helpers/maven-prerequisite-tests.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_JVM_TEST === "1";
@@ -158,12 +159,14 @@ ${scalars.map(([label, , , , value]) => `  same(output.leaf().v${cap(label)}(), 
 }
 `;
 
-const consume = async (working, build, name) => {
-	const root = join(working, `consumer-${name}`), repository = join(working, "maven-cache");
+const consume = async (working, build, name, repository, seeded) => {
+	const root = join(working, `consumer-${name}`);
 	await mkdir(root); await mkdir(join(root, "native-temp"));
 	const jar = build.packages.find(file => file.archive.endsWith(".jar")), pom = build.packages.find(file => file.archive.endsWith(".pom"));
-	await runMavenPrerequisite(["--batch-mode", `-Dmaven.repo.local=${repository}`, "org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file", `-Dfile=${join(build.output, "archives", jar.archive)}`, `-DpomFile=${join(build.output, "archives", pom.archive)}`]
-		, args => processBuildRunner.capture({ command: mvn, args, cwd: root, env: environment, timeoutMs: 180_000 }));
+	const install = ["--batch-mode", `-Dmaven.repo.local=${repository}`, "org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file", `-Dfile=${join(build.output, "archives", jar.archive)}`, `-DpomFile=${join(build.output, "archives", pom.archive)}`];
+	const invoke = args => processBuildRunner.capture({ command: mvn, args, cwd: root, env: environment, timeoutMs: 180_000 });
+	if(seeded) await invoke(["--offline", ...install]);
+	else await runMavenPrerequisite(install, invoke);
 	const installed = join(repository, "com/acme", `${name.toLowerCase()}-api`, jar.version, jar.archive);
 	assert.equal(sha256(await readFile(installed)), jar.sha256);
 	await saveLakeFile(root, "Consumer.java", javaConsumer(name));
@@ -181,6 +184,8 @@ test("ordinary Maven archives reproduce and execute installed Java and Kotlin AP
 	const working = await mkdtemp(join(tmpdir(), "lean-bridge-native-jvm-"));
 	t.after(() => rm(working, { recursive: true, force: true }));
 	const installed = [];
+	const repository = join(working, "maven-cache");
+	const seeded = await seedConsumerMaven(repository);
 	for(const name of ["Maple", "Cedar"])
 	{
 		const source = join(working, name), relocated = `${source}-relocated`;
@@ -192,7 +197,7 @@ test("ordinary Maven archives reproduce and execute installed Java and Kotlin AP
 		assert.deepEqual(builds[0].packages, builds[1].packages);
 		t.diagnostic(canonicalJson({ project: name, archives: builds[0].packages.map(({ archive, sha256 }) => ({ path: archive, sha256 })) }).trim());
 		await rename(source, `${source}-hidden`); await rename(relocated, `${relocated}-hidden`);
-		installed.push(await consume(working, builds[0], name));
+		installed.push(await consume(working, builds[0], name, repository, seeded));
 		const native = join(builds[0].output, `packages/maven/jar/META-INF/lean-bridge/native/linux-x64/lib${name.toLowerCase()}.so`);
 		const bytes = await readFile(native); bytes[bytes.length - 1] ^= 1;
 		await saveLakeFile(dirname(native), `lib${name.toLowerCase()}.so`, bytes);
