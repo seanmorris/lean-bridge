@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
-import {nativeContractAudit,nativeCorpusAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
+import {nativeContractAudit,nativeCorpusAudit,nativeEffectAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
 import {nativeSiteControl} from "../scripts/lib/repaired-native-site-builds.mjs";
 import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
 import {replayRubyInstall} from "../scripts/lib/repaired-ruby-corpus.mjs";
@@ -73,6 +73,52 @@ test("native value process checks bind both releases without double-counting cal
 				return canonicalJson(changed);
 			}),assert.AssertionError);
 	}
+});
+
+test("guarded effects compare both Unit passes, Gauge initialization, Pulse and Journal",async()=>{
+	const raw=await read("native-effects-process-audit"),audit=JSON.parse(raw);
+	assert.equal(sha256(raw),"9cafded593bfb42223badd409595d9d1f145393a6b1da6a8792095898ea1589f");
+	const {positions}=await nativeEffectAudit(audit);
+	assert.equal(positions.length,32);
+	assert.equal(new Set(positions).size,32);
+	assert.equal(Object.keys(audit.reports).length,10);
+	assert.equal(Object.keys(audit.binaries).length,16);
+	for(const change of [
+		r=>{r.reports["control-pulse"]=r.reports["repair-pulse"];}
+		, r=>{delete r.reports["repair-journal"];}
+		, r=>{r.binaries["gauge/ordinary/cpp"].pkg="f".repeat(64);}
+		, r=>{r.binaries["cpp/reviewed-ir/cpp"].config="0".repeat(64);}
+		, r=>{r.binaries["c/ordinary-source/c"].pkg="0".repeat(64);}
+	]) {
+		const bad=structuredClone(audit);change(bad);
+		await assert.rejects(nativeEffectAudit(bad),assert.AssertionError);
+	}
+});
+
+test("collection fails on a stale Gauge producer or a Journal client that leaves the file open",async()=>{
+	const audit=JSON.parse(await read("native-effects-process-audit"));
+	const reports={"gauge-producer": await read("native-gauge-producer")};
+	for(const [name,file] of [["control-gauge","native-gauge-install-control"],["repair-gauge","native-gauge-installs"]])
+	{
+		const gauge=JSON.parse(await read(file));
+		for(const {route,host,trial} of gauge.applications)
+		{
+			trial.clientBuildDirectory=audit.clientBuildDirectory;
+			trial.binaries=audit.binaries["gauge/"+route+"/"+host];
+		}
+		reports[name]=canonicalJson(gauge);
+	}
+	const old=JSON.parse(await read("../successor-c601940/native-journal-hosted"));
+	const {image,installs}=JSON.parse(await read("native-journal"));
+	for(const [i,{path,profile}] of old.rows.entries())
+	{
+		installs[i].clientBuildDirectory=audit.clientBuildDirectory;
+		installs[i].binaries=audit.binaries["journal/"+path+"/"+profile];
+	}
+	installs[1].reoccupied.pkg.effects.state="open";
+	reports["control-journal"]=canonicalJson({...old,installs,image,suite: "journal"});
+	await assert.rejects(nativeEffectAudit(name=>reports[name]),/control-journal guarded applications changed/u);
+	await assert.rejects(nativeEffectAudit(name=>name==="gauge-producer"?reports["control-gauge"]:reports[name]),assert.AssertionError);
 });
 
 test("paired application and ownership replays bind 112 distinct positions to eight installation reports",async()=>{

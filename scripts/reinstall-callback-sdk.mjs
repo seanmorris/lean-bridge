@@ -14,7 +14,7 @@ if(r.gauge)
 if(r.callbackSubtype===true)
 {
 	assert.ok(["c","cpp"].includes(r.profile));const expected="callback-subtype-native-ok:"+(r.profile==="c"?16:13)+"\n";
-	assert.equal(callbackBytes(expected),r.stdout);stock={privateClientPath: process.env.LB_PRIVATE_CLIENT_PATH==="1",normalize: output=>{assert.equal(output,expected);return output;}};
+	assert.equal(callbackBytes(expected),r.stdout);stock={normalize: output=>{assert.equal(output,expected);return output;}};
 }
 if(r.unitCallback===true)
 {
@@ -26,8 +26,7 @@ if(r.oracle)
 {
 	const header=await readFile("c-family.h");assert.equal(callbackBytes(header),r.oracle.header);
 	stock={
-		privateClientPath: process.env.LB_PRIVATE_CLIENT_PATH==="1"
-		, prepareClient: app=>writeFile(join(app,"c-family.h"),header,{flag: "wx"})
+		prepareClient: app=>writeFile(join(app,"c-family.h"),header,{flag: "wx"})
 		, normalize: stdout=>{
 			const o=JSON.parse(stdout);assert.deepEqual([o.results.length,o.errors.length],[r.checks,r.oracle.errors]);return stdout;
 		}
@@ -37,7 +36,6 @@ if(r.valueSuite)
 {
 	assert.ok(!r.oracle && ["collections","compounds"].includes(r.valueSuite));
 	stock=r.valueSuite==="collections"?{normalize: (out,sdk)=>collectionOutput(out,sdk,r.libraries,r.summary)}:{};
-	stock.privateClientPath=process.env.LB_PRIVATE_CLIENT_PATH==="1";
 }
 if(r.functionSources)
 {
@@ -50,25 +48,23 @@ if(r.functionSources)
 			const b=await readFile(join("units",name));assert.equal(callbackBytes(b),r.functionSources[name]);await writeFile(join(app,name),b,{flag: "wx"});
 		}
 	};
-	stock={privateClientPath: process.env.LB_PRIVATE_CLIENT_PATH==="1",linkSystemApis: true,observeBroker: !cpp,units: {files: extra,defines: cpp?[]:[r.profile==="wit-wasi"?"TARIFF_WIT":"TARIFF_NATIVE_C"]},prepareClient};
+	stock={linkSystemApis: true,observeBroker: !cpp,units: {files: extra,defines: cpp?[]:[r.profile==="wit-wasi"?"TARIFF_WIT":"TARIFF_NATIVE_C"]},prepareClient};
 }
 if(r.tariffFields)
 {
 	assert.ok(!stock);assert.deepEqual(r.checks,["source-released","closed-rejected","uint32-wrap","host-field","visitor","staged-reply","failed-then-recovered"]);
 	stock={normalize: out=>{assert.equal(out,"tariff:39,42,43,44\ntariff:89,42,93,94\ncallbacks:4,4,4\n");return out;}};
-	stock.privateClientPath=process.env.LB_PRIVATE_CLIENT_PATH==="1";
 }
 if(r.ownership)
 {
 	assert.ok(!stock);assert.ok(["c","cpp","wit-wasi"].includes(r.profile)&&["full","result-only"].includes(r.ownership));
 	const full=r.ownership==="full",count=r.profile==="cpp"?(full?197:3):(full?928:14);assert.equal(count,r.checks);
 	stock={ownerSanitizer: full&&r.profile==="cpp",normalize: out=>{assert.equal(out,"owned-checked-record-"+(full?"":"result-only-")+r.profile+":"+count+"\n");return out;}};
-	stock.privateClientPath=process.env.LB_PRIVATE_CLIENT_PATH==="1";
 }
 if(r.recursiveSdk)
 {
 	assert.ok(!stock);assert.ok(["c","cpp"].includes(r.profile));assert.equal(r.checks,r.profile==="c"?10207:14073);
-	stock={privateClientPath: process.env.LB_PRIVATE_CLIENT_PATH==="1"};
+	stock={};
 }
 if(r.siteSpec)
 {
@@ -76,8 +72,7 @@ if(r.siteSpec)
 	const json=["nested-records","subtype-field"].includes(suite);
 	assert.ok(json||["specializations","subtype-scalar","aliases","lists","fixed-fin","fin-callback-input","fin-callback-reply","recursive-field"].includes(suite));
 	stock={
-		privateClientPath: process.env.LB_PRIVATE_CLIENT_PATH==="1"
-		, normalize: out=>{
+		normalize: out=>{
 			if(json)assert.deepEqual(JSON.parse(out),JSON.parse(expected));else assert.equal(out,expected);return expected;
 		}
 	};
@@ -98,4 +93,5 @@ if(r.effectClient)
 		stock.checkEffects=async cwd=>{const state=await readFile(join(cwd,"state"),"utf8");assert.equal(state,"closed");return {state};};
 	}
 }
+if(stock)stock.privateClientPath=process.env.LB_PRIVATE_CLIENT_PATH==="1";
 process.stdout.write(JSON.stringify(await callbackSdkMove(r,archive,caller,stock)));

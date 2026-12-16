@@ -52,7 +52,25 @@ export function checkNativeUnitConsumer(host,parents,r,existing)
 	const {control,current,pin}=parents,ids=[];
 	assert.deepEqual([r.scope,r.product,r.parent,r.image,r.compiler,r.hosted,r.rows.map(v=>v.route)],
 		["installed-repaired-native-unit",product,pin,nativeUnitImage,control.compilers[host],current.hosted,unitRoutes]);
-	for(const {route,row,contract,trials} of r.rows)
+	checkNativeUnitTrials(host,parents,r.rows);
+	for(const {route} of r.rows)
+	{
+		const id=[host,"unit",route,"callback-parameter"].join("/");assert.ok(!existing.has(id),"already credited: "+id);ids.push(id);
+	}
+	return ids;
+}
+/**
+ * Compare both installed passes to the authenticated SDKs without awarding credit.
+ *
+ * @param host - Native profile.
+ * @param parents - Authenticated releases sharing the same SDK rows.
+ * @param rows - Actual caller replays.
+ */
+export function checkNativeUnitTrials(host,parents,rows)
+{
+	const {control,current}=parents;
+	assert.deepEqual(rows.map(v=>v.route),unitRoutes);
+	for(const {route,row,contract,trials} of rows)
 	{
 		const old=control.rows.find(v=>v.row.profile===host&&v.row.path===route);
 		assert.deepEqual(row,unitRow(host,route,current.routes[route]));assert.deepEqual(row,old.row);
@@ -63,7 +81,5 @@ export function checkNativeUnitConsumer(host,parents,r,existing)
 			for(const k of ["archive","binding","caller","receipt","manifest","unchangedExecutables","buildTree","installed","relocated","reoccupied"])
 				assert.deepEqual(trial[k],old.trials[p][k]);
 		}
-		const id=[host,"unit",route,"callback-parameter"].join("/");assert.ok(!existing.has(id),"already credited: "+id);ids.push(id);
 	}
-	return ids;
 }

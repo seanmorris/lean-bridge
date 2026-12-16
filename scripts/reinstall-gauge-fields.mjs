@@ -14,7 +14,8 @@ import {replayNativeCallbackInstall} from "./lib/repaired-callback-sdk-install.m
 import {nativeUnitImage} from "./lib/repaired-native-unit-installs.mjs";
 import {measureStockNativeCompilers} from "./lib/stock-native-compiler.mjs";
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
-const [out,mode,...extra]=process.argv.slice(2),repair=mode==="--repair";assert.ok(out&&(repair?extra.length===3:mode==="--control"&&!extra.length));
+const args=process.argv.slice(2),fixed=args[0]==="--private-client-path";if(fixed)args.shift();
+const [out,mode,...extra]=args,repair=mode==="--repair";assert.ok(out&&(repair?extra.length===3:mode==="--control"&&!extra.length));
 const [run,job]=extra.map(Number);if(repair)assert.ok([run,job].every(n=>Number.isSafeInteger(n)&&n>0));
 const original=await originalGaugeSdk(),name="host-fields",lane={...hostLanes[name],...repair?{run,job,tag: "repaired-sites-host-fields",verifier: gaugeRepairVerifier,artifactProduct: workshopPackageProduct}:{}};
 const {a,events,log}=singleSuccessorUpload(lane),compilers=measureStockNativeCompilers(),applications=[];
@@ -28,7 +29,7 @@ const producer=await withBoundedCandidateArchive(a,null,lane.maxMiB,async root=>
 		const {host: h,route}=row,folder=join(root,"first",h,route),fresh=await inspectGauge(folder,h,route);
 		assert.deepEqual([fresh.row,fresh.selected],[row,selected]);
 		const caller=await readFile(new URL("../tests/fixtures/"+h+"-host-record/consumer."+h,import.meta.url)),expected=gaugeNative[h];assert.equal(sha256(caller),expected.caller);
-		const trial=await replayNativeCallbackInstall("gauge-fields",{...row,gauge: {project: gaugeCmake(h),output: expected.output}},fresh.archivePath,caller,selected);
+		const trial=await replayNativeCallbackInstall("gauge-fields",{...row,gauge: {project: gaugeCmake(h),output: expected.output}},fresh.archivePath,caller,selected,null,undefined,fixed);
 		checkGaugeTrial(trial,row,selected);applications.push({host: h,route,caller: sha256(caller),trial});console.log("Verified",h,route,"stock Gauge owners and relocated providers");
 }
 	return p;

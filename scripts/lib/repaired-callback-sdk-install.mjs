@@ -42,7 +42,10 @@ export async function replayNativeCallbackInstall(suite,row,archive,caller,selec
 			const application=suite==="native-functions"&&row.functionSources&&units;
 			const fields=suite==="tariff-fields"&&row.tariffFields===true;
 			const ownership=["ownership","owned-wit"].includes(suite)&&["full","result-only"].includes(row.ownership);
-			assert.ok(image&&(subtype||oracle||values||site||recursive||application||fields||ownership));
+			const effect=["pulse","journal"].includes(suite)&&row.effectClient?.suite===suite;
+			const unit=suite==="unit"&&row.unitCallback===true;
+			const gauge=suite==="gauge-fields"&&row.gauge;
+			assert.ok(image&&(subtype||oracle||values||site||recursive||application||fields||ownership||effect||unit||gauge));
 		}
 		await copyFile(archive,join(dir,"sdk.tar.gz"));await writeFile(join(dir,"caller"),caller,{flag: "wx"});
 		if(units)

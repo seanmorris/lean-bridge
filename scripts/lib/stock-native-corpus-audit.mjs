@@ -7,7 +7,11 @@ import {repairedSdkUploads,verifiedRepairedSdkCases} from "./repaired-field-sdk-
 import {compareNativeSdkDeliveries} from "./repaired-callback-sdk-observations.mjs";
 import {nativeValueDeliveries,valueParents} from "./repaired-native-value-deliveries.mjs";
 import {repairedNativeValueInventory} from "./repaired-native-value-inventory.mjs";
-import {nativeUnitImage} from "./repaired-native-unit-installs.mjs";
+import {installedNativeUnitPositions,nativeUnitImage} from "./repaired-native-unit-installs.mjs";
+import {unitInputs,unitPasses} from "./successor-native-unit.mjs";
+import {nativeEffectControl} from "./repaired-native-effect-builds.mjs";
+import {installedNativeEffectReceipt} from "./repaired-native-effect-installs.mjs";
+import {installedGaugeFields} from "./repaired-gauge-installs.mjs";
 import {stockNativeCompilers} from "./stock-native-compiler.mjs";
 import {nativeSiteControl} from "./repaired-native-site-builds.mjs";
 import {installedNativeSiteInventory,repairedNativeSitePins} from "./repaired-native-site-inventory.mjs";
@@ -222,12 +226,17 @@ const contractTrials=(suite,r)=>{
 		case "fields": return r.data.trials;
 		case "owner": return r.independent;
 		case "wit": return r.installs;
+		case "gauge": return r.applications;
+		case "pulse":
+		case "journal": return r.rows.map(({path,profile},i)=>({route: path,host: profile,trial: r.installs[i]}));
+		case "c":
+		case "cpp": return r.rows.flatMap(({route,trials})=>unitPasses.map(pass=>({route,host: suite,trial: trials[pass]})));
 		default: throw new Error("Unknown native contract "+suite);
 	}
 };
 
 // Derive only the path-sensitive downstream hashes from the new historical
-// run. Require the same bytes in both products and both Tariff field passes.
+// run. Require the same bytes in both products and on every repeated pass.
 const bindContractClients=(suite,expected,fresh,binaries,retained)=>{
 	for(const [i,{route,host,trial}] of contractTrials(suite,expected).entries())
 	{
@@ -241,8 +250,8 @@ const bindContractClients=(suite,expected,fresh,binaries,retained)=>{
 			}:retained[key];
 		}
 		const {sanitizer,...hashes}=binaries[key];
-		// Only the C++ ownership clients also embed the source path in pkg-config builds.
-		if(!(suite==="owner"&&host==="cpp"))assert.equal(hashes.pkg,trial.binaries.pkg,key);
+		// Only C++ ownership and Gauge embed the source path in pkg-config builds.
+		if(!(host==="cpp"&&["owner","gauge"].includes(suite)))assert.equal(hashes.pkg,trial.binaries.pkg,key);
 		bindClient(trial,hashes,host,key);
 		if(trial.sanitized)
 		{
@@ -253,14 +262,7 @@ const bindContractClients=(suite,expected,fresh,binaries,retained)=>{
 	}
 };
 
-/**
- * Verify both products against the full application, Tariff and ownership
- * controls. Keep parent upload digests and sanitizer observations unchanged.
- *
- * @param input - Fresh report reader or a retained native contract audit.
- */
-export async function nativeContractAudit(input)
-{
+const nativePairs=input=>{
 	const collecting=typeof input==="function",binaries={},reports={},seen=new Set();
 	const check=async(suite,control,repair,ids)=>{
 		for(const id of ids)
@@ -278,6 +280,29 @@ export async function nativeContractAudit(input)
 			if(collecting)assert.equal(sha256(bytes),reports[name],name+" guarded applications changed");
 		}
 	};
+	const finish=(scope,cases,clients)=>{
+		const positions=[...seen].sort();
+		assert.equal(positions.length,cases);
+		assert.equal(Object.keys(binaries).length,clients);
+		const record={
+			scope,image: nativeUnitImage,compilers: stockNativeCompilers
+			, reports,binaries,clientBuildDirectory,positions: digest(positions)
+		};
+		if(!collecting)assert.deepEqual(input,record);
+		return {record,positions};
+	};
+	return {check,seen,finish};
+};
+
+/**
+ * Verify both products against the full application, Tariff and ownership
+ * controls. Keep parent upload digests and sanitizer observations unchanged.
+ *
+ * @param input - Fresh report reader or a retained native contract audit.
+ */
+export async function nativeContractAudit(input)
+{
+	const {check,seen,finish}=nativePairs(input);
 	const app=await current("native-functions"),appControl=await current("native-functions-install-controls");
 	assert.equal(sha256(app),"1c89b52026a78db978f81afa1fcb71d65d51863ecd0d2bbf62cf3e904e3d93f4");
 	await check("functions",appControl,app,repairedNativeFunctionPositions(await earlier("native-functions-hosted"),appControl,JSON.parse(app),seen));
@@ -290,14 +315,41 @@ export async function nativeContractAudit(input)
 	const wit=await current("owned-wit"),witControl=await current("owned-wit-install-controls");
 	assert.equal(sha256(wit),"9c2446091d0e8713df4b797e2407a492a36756a223140823bb5d0e31a93509da");
 	await check("wit",witControl,wit,await repairedOwnedWitPositions(witControl,wit,seen));
-	const positions=[...seen].sort();
-	assert.equal(positions.length,112);
-	assert.equal(Object.keys(binaries).length,24);
-	const record={
-		scope: "stock-native-contracts-process-audit"
-		, image: nativeUnitImage,compilers: stockNativeCompilers
-		, reports,binaries,clientBuildDirectory,positions: digest(positions)
-	};
-	if(!collecting)assert.deepEqual(input,record);
-	return {record,positions};
+	return finish("stock-native-contracts-process-audit",112,24);
+}
+
+/**
+ * Authenticate distinct Gauge, Journal, Pulse and Unit uploads. The older
+ * effect and Unit producers did not bundle independent installer reports:
+ * reconstruct those controls only after proving the SDK rows are identical.
+ *
+ * @param input - Fresh report reader or a retained process audit.
+ */
+export async function nativeEffectAudit(input)
+{
+	const {check,seen,finish}=nativePairs(input);
+	const bytes=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
+	const gauge=await installedGaugeFields(bytes,seen);
+	if(typeof input==="function")assert.equal(sha256(await input("gauge-producer")),sha256(await current("native-gauge-producer")));
+	await check("gauge",await current("native-gauge-install-control"),await current("native-gauge-installs"),gauge);
+	for(const suite of ["journal","pulse"])
+	{
+		const repair=await current("native-"+suite),ids=await installedNativeEffectReceipt(suite,repair,seen);
+		const old=await nativeEffectControl(suite),{rows,installs,image}=JSON.parse(repair);
+		assert.deepEqual(old.rows,rows);
+		await check(suite,canonicalJson({...old,suite,image,installs}),repair,ids);
+	}
+	const units=await installedNativeUnitPositions(bytes,seen);
+	for(const host of ["c","cpp"])
+	{
+		const repair=await current(host+"-unit-installs"),{parent,pin}=await unitInputs(host);
+		const sdk=JSON.parse(await current(host+"-callables-sdk"));
+		assert.deepEqual(parent.routes,sdk.routes);
+		const old={
+			...JSON.parse(repair),scope: "historical-native-unit-installs"
+			, product: parent.product,parent: pin,hosted: parent.hosted
+		};
+		await check(host,canonicalJson(old),repair,units.filter(id=>id.startsWith(host+"/")));
+	}
+	return finish("stock-native-effects-process-audit",32,16);
 }

@@ -1,0 +1,96 @@
+{
+  "binaries": {
+    "c/ordinary-source/c": {
+      "config": "a685cee18e01927dd2ebdcefef81bfe56e3b051fc2b2b18b8d936fe90f0b83ec",
+      "pkg": "37be06be8d26876cfc5a8cd5fd90e1116c87e1a5d426e995cfbf5e49fbc8aa23"
+    },
+    "c/reviewed-ir/c": {
+      "config": "a685cee18e01927dd2ebdcefef81bfe56e3b051fc2b2b18b8d936fe90f0b83ec",
+      "pkg": "37be06be8d26876cfc5a8cd5fd90e1116c87e1a5d426e995cfbf5e49fbc8aa23"
+    },
+    "cpp/ordinary-source/cpp": {
+      "config": "231dc6cd35619892ee6246dff4456d72ef08b173e95cafb79d47541e8de15078",
+      "pkg": "4385369f91c66ba9b113a25debbc344b63f5b2af1074ffb82627c68b0cd89966"
+    },
+    "cpp/reviewed-ir/cpp": {
+      "config": "231dc6cd35619892ee6246dff4456d72ef08b173e95cafb79d47541e8de15078",
+      "pkg": "4385369f91c66ba9b113a25debbc344b63f5b2af1074ffb82627c68b0cd89966"
+    },
+    "gauge/ordinary/c": {
+      "config": "72cd2e4b9ad57450005196fbb86e2fb4a24c3e2dedb06329f17733f92e7c5c6f",
+      "pkg": "9daa289c28804373906dfe6daa5a73d242d2ffabdb17a2d846ba8a0b9647d6af"
+    },
+    "gauge/ordinary/cpp": {
+      "config": "ab2a24fde4e635f04ac5d23997621c036f03540c3bc4fd87d1896bd6e2658f5a",
+      "pkg": "5f9a0fd0ae1b9d89ff6dd8e8473566b05e7362c429d17ea9172bf7ece1cbcbbf"
+    },
+    "gauge/reviewed/c": {
+      "config": "de02459e66974d2fd20f26ad7d9e050f9c55be3ac2823f03fb649ca719302d85",
+      "pkg": "13f3f12064a262000fb02390e5e8d9d496d1ddda3953a3c65439043e0ef5de73"
+    },
+    "gauge/reviewed/cpp": {
+      "config": "8ebed404955a43176592ad118991b2f2bae226a59b82e279471981f2d20ed937",
+      "pkg": "d52642a28d329180e4aeab5fa6cffc67d6ecfed5d58c212f9a9378723b202c5d"
+    },
+    "journal/ordinary-source/c": {
+      "config": "206aeeb75c9dfe9b8dc0e3ea13ca1e078bdce691b01d1d0123609893880eed74",
+      "pkg": "f9168867f590dbb750a4b7aaefdb1c150114f35b2a4a2e6673d625cd57c395b3"
+    },
+    "journal/ordinary-source/cpp": {
+      "config": "3176569c31136744eaf0863bf3bbf0e76ce12d386bffc4a7de7d5c9355697c4c",
+      "pkg": "fd35edbd19257b8afb6e1fb902c44f9025f2b80d08b6fa63473a2012079ddff9"
+    },
+    "journal/reviewed-ir/c": {
+      "config": "206aeeb75c9dfe9b8dc0e3ea13ca1e078bdce691b01d1d0123609893880eed74",
+      "pkg": "f9168867f590dbb750a4b7aaefdb1c150114f35b2a4a2e6673d625cd57c395b3"
+    },
+    "journal/reviewed-ir/cpp": {
+      "config": "3176569c31136744eaf0863bf3bbf0e76ce12d386bffc4a7de7d5c9355697c4c",
+      "pkg": "fd35edbd19257b8afb6e1fb902c44f9025f2b80d08b6fa63473a2012079ddff9"
+    },
+    "pulse/ordinary-source/c": {
+      "config": "12f05ba0a544a269e42c755fa78d2103bf0009341b1d6363ceec7aee8b000cd0",
+      "pkg": "2ca8f22a8c483c32a083002add4f82630f34cc24665dcd6840b4fca49eaf6c49"
+    },
+    "pulse/ordinary-source/cpp": {
+      "config": "e7aa3150d8cbfa1a6bd9b7f64f8ff94708adc2113df84740584d84b6a6aab87e",
+      "pkg": "a8f4296f3d606c0bb1fe456d3fca0b2014641bd19abe27c84bf4bcdcbf870d84"
+    },
+    "pulse/reviewed-ir/c": {
+      "config": "12f05ba0a544a269e42c755fa78d2103bf0009341b1d6363ceec7aee8b000cd0",
+      "pkg": "2ca8f22a8c483c32a083002add4f82630f34cc24665dcd6840b4fca49eaf6c49"
+    },
+    "pulse/reviewed-ir/cpp": {
+      "config": "e7aa3150d8cbfa1a6bd9b7f64f8ff94708adc2113df84740584d84b6a6aab87e",
+      "pkg": "a8f4296f3d606c0bb1fe456d3fca0b2014641bd19abe27c84bf4bcdcbf870d84"
+    }
+  },
+  "clientBuildDirectory": "/tmp/callback-sdk-repro/app",
+  "compilers": {
+    "c": {
+      "command": "/usr/bin/cc",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "version": "13.3.0"
+    },
+    "cpp": {
+      "command": "/usr/bin/c++",
+      "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+      "version": "13.3.0"
+    }
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "positions": "44063eaa2897bc4063921d248196830cd542ab07411502fbbd9b0bed6dfe195f",
+  "reports": {
+    "control-c": "84b105bb54cfed6e9a5509cd1d1bcd186c06751986fbb88f754bebd813953343",
+    "control-cpp": "cb2bfdac95cd25ccf943316c601ab4cc31569b7ab98737d80c1b6bcd15d9d69b",
+    "control-gauge": "6d89e1cdd7bb46954b368db626481f4ba80b3336683bce44a734d80ebae6265d",
+    "control-journal": "7aa1a758d9ce53f6d2db1159aec9fb151c08789f9c154114831c3c8d77a0b31f",
+    "control-pulse": "f208fd0fc43c48230443ee3e1f13c0ccdf6e0f96d12e06893824b810bb03d76b",
+    "repair-c": "864d90cd50ee8750dca5b630e44548ea9b4cf1ee29948a9153647400856c40ca",
+    "repair-cpp": "336ef4ccf0bae6397c4c0120ad1978abbcddb3eab5c5478dd2e91dbc1146ff70",
+    "repair-gauge": "ac1b30bea26a7f741488f8a4da5f695e11cb26b439d37335b6bb174db5245007",
+    "repair-journal": "822cec949f49ab50369ab27c95ca36c7f2afdf31a5b51833b02b6b1b6f5c187f",
+    "repair-pulse": "45f1fb448c9cc2a5e7f7e0f940ab496e9acff140f116f1c2fdbd8cb2c15d432a"
+  },
+  "scope": "stock-native-effects-process-audit"
+}

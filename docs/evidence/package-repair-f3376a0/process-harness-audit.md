@@ -808,6 +808,41 @@ node scripts/collect-stock-native-corpus-audit.mjs --contracts "$scratch" "$scra
 cmp "$scratch/contracts.json" docs/evidence/package-repair-f3376a0/native-contracts-process-audit.json
 ```
 
+### Gauge, Journal, Pulse and Unit
+
+The [native effects audit](native-effects-process-audit.json) links 32 existing
+cases to ten fresh installation reports. Gauge checks the order and origin
+of the libraries initialized by each client. Journal must change the caller's
+file from `open` to `closed`, including after moving the SDK and restoring the
+old path. Pulse exercises tasks and demand-driven streams. Unit uses its own caller on both
+build passes; general callback tests cannot stand in for its five calls.
+
+Each release supplies its own archive and source identity. The historical
+Journal, Pulse and Unit reports predate the independent installer format.
+The collector checks the old and new SDK rows for equality before comparing
+the new historical trials to the repaired trials. It checks the full reports
+against their respective producers. All fixed-path binaries must match across
+releases and repeat passes. Only CMake builds and Gauge's C++ pkg-config
+clients differ from the original random-path builds.
+
+Use the same native image and a fresh scratch directory:
+
+```sh
+node scripts/reinstall-gauge-fields.mjs --private-client-path "$scratch/control-gauge.json" --control
+node scripts/reinstall-gauge-fields.mjs --private-client-path "$scratch/repair-gauge.json" \
+  --repair 49077324828 150964215955 "$scratch/gauge-producer.json"
+for suite in journal pulse; do
+  node scripts/check-repaired-native-effects.mjs --control --private-client-path "$suite" "$scratch/control-$suite.json"
+  node scripts/check-repaired-native-effects.mjs --private-client-path "$suite" "$scratch/repair-$suite.json"
+done
+for host in c cpp; do
+  node scripts/reinstall-native-unit.mjs --control --private-client-path "$host" "$scratch/control-$host.json"
+  node scripts/reinstall-native-unit.mjs --private-client-path "$host" "$scratch/repair-$host.json"
+done
+node scripts/collect-stock-native-corpus-audit.mjs --effects "$scratch" "$scratch/effects.json"
+cmp "$scratch/effects.json" docs/evidence/package-repair-f3376a0/native-effects-process-audit.json
+```
+
 ## Python worker clients
 
 Both the [earlier control](python-worker-install-control.json) and [repaired installs](python-workers.json) reproduced byte for byte with the guarded launcher. The public probe, ownership program and peer program ran before and after relocation on CPython 3.11.16 and 3.12.14, with both ordinary and reviewed packages. The 18 positions include callback errors, iterator cleanup and worker shutdown. The guard rejects diagnostics even when a program exits successfully after printing the expected output. Pip keeps its own installer diagnostics.
