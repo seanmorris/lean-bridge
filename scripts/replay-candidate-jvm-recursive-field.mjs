@@ -73,7 +73,15 @@ for(const [i,route] of fieldRoutes.entries())
 							, dependencies
 							, environment: nativeFixtureEnvironment(fieldProfiles)
 							, clean: copiedCleanEnvironment
-							, fixture: {source: k=>clients[k],signatures: ()=>canonicalJson(author.sites),rejections: k=>[fieldRejection(k)],removeHandoffBeforeExecution: true}});
+							, fixture: {source: k=>clients[k],signatures: ()=>canonicalJson(author.sites),rejections: k=>[fieldRejection(k)],removeHandoffBeforeExecution: true,captureRuntimeExecutions: true}});
+						const launches=fresh.jvm.runtimeExecutions;
+						assert.equal(launches.length,2);
+						for(const launch of launches)
+						{
+							assert.deepEqual([launch.code,launch.stderr],[0,""]);
+							assert.deepEqual(JSON.parse(launch.stdout),launch.observation);
+							assert.deepEqual(launch.observation.results,fresh.observation.results.filter(r=>r.status!=="rejected-at-compile-time"));
+						}
 						assert.deepEqual(fieldObservations(p,fresh,pkg,jar.binding,author.sites,clients[p]),obs);
 						if(repair)stock[route][p]=await moveRecursiveJvmField(isolated,p,fresh);
 						await rm(isolated,{recursive: true});
