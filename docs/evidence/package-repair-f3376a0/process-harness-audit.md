@@ -953,6 +953,14 @@ Use the [portable replay commands](README.md) with the pinned consumer tools. In
 
 The same check covers [checked-record callbacks](portable-callback-checked-record-process-audit.json) (24 positions), [Subtype callbacks](portable-callback-subtype-process-audit.json) (12), [recursive values](portable-recursive-process-audit.json) (24) and [alias callbacks](portable-alias-callbacks-process-audit.json) (12). Name the fresh repaired reports `portable-$suite.json`, using `callback-checked-record`, `callback-subtype`, `recursive` or `alias-callbacks` as the suite.
 
+The index also checks the [outer return](portable-subtype-export-result.json)
+and [weighted field](portable-weighted-subtype-field.json) against the
+matching guarded package. These add six positions each across Python,
+Ruby and Rust. The return check uses the boundary program; the field
+check uses the main caller. Both require the archive, probe and
+observations for each route, including both Python versions. See the
+[reproduction commands](README.md#subtype-results-and-fields).
+
 The [Ticket audit](portable-ticket-process-audit.json) rechecks 72 positions. It records a third Rust executable for the ownership observer. Use the two named-install commands from the Ticket section, keeping `old-portable-installs.json` and `portable-installs.json`. The [specialization audit](portable-specializations-process-audit.json) rechecks 18 positions, including Cargo's rejection of all four uninstantiated names and recovery with the valid program. Keep both `control-$route.json` files and `repaired-portable.json`. Use the same collector with suite `ticket` or `specializations`.
 
 ## Rust corpus: original application checks

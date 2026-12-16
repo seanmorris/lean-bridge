@@ -4,6 +4,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {portableProcessAudit} from "../scripts/lib/stock-portable-process-audit.mjs";
+import {portableSiteCases} from "../scripts/lib/stock-process-reconciliation.mjs";
 import {nativeContractAudit,nativeCorpusAudit,nativeDeploymentAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "../scripts/lib/stock-native-corpus-audit.mjs";
 import {nativeSiteControl} from "../scripts/lib/repaired-native-site-builds.mjs";
 import {replayPythonInstall} from "../scripts/lib/repaired-python-corpus.mjs";
@@ -315,6 +316,21 @@ for(const [suite,[pin,count]] of Object.entries(pins))
 		report.executables[0].consumer="5".repeat(64);
 		await assert.rejects(portableProcessAudit(suite,receipt));
 	});
+
+test("only the matching guarded callback package can establish an outer result or weighted field",async()=>{
+	const subtype="callback-subtype",checked="callback-checked-record";
+	for(const [suite,position,other] of [[subtype,"result",checked],[checked,"field",subtype]])
+	{
+		const receipt=JSON.parse(await read("portable-"+suite+"-process-audit"));
+		const ids=await portableSiteCases(suite,receipt);
+		const extra=ids.filter(id=>!receipt.positions.includes(id));
+		assert.deepEqual(extra.sort(),["python","ruby","rust"].flatMap(host=>
+			["ordinary-source","reviewed-ir"].map(route=>[host,"subtype",route,position].join("/"))).sort());
+		await assert.rejects(portableSiteCases(other,receipt));
+		receipt.reports["portable-"+suite].observed="0".repeat(64);
+		await assert.rejects(portableSiteCases(suite,receipt),assert.AssertionError);
+	}
+});
 
 test("the offline Tariff audit preserves all 16 independent installs and both hosted builds",async()=>{
 	const raw=await read("portable-perl-tariff-process-audit");

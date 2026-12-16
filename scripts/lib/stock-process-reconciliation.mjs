@@ -22,6 +22,8 @@ import {phpExactAudit} from "./stock-php-exact-audit.mjs";
 import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
 import {originalProcessGroups} from "./stock-original-process-groups.mjs";
 import {directProcessAudit} from "./stock-direct-process-audit.mjs";
+import {portableProcessAudit} from "./stock-portable-process-audit.mjs";
+import {repairedPortableResultCases} from "./repaired-portable-result.mjs";
 import {repairedWorkshopCases,repairedWorkshopSettlementCases} from "./workshop-package-repair-observations.mjs";
 
 const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
@@ -90,6 +92,30 @@ export async function workshopProcessCases(record)
 	return ids;
 }
 
+/**
+ * Require the separate installed observation for the outer result or field.
+ * Callback coverage alone cannot establish either position.
+ *
+ * @param suite - Guarded parent application.
+ * @param record - Paired callback process audit with fresh binary identities.
+ */
+export async function portableSiteCases(suite,record)
+{
+	const field=suite==="callback-checked-record";
+	assert.ok(field||suite==="callback-subtype");
+	const guarded=await portableProcessAudit(suite,record);
+	const name=field?"weighted-subtype-field":"subtype-export-result";
+	const raw=await bytes("portable-"+name+".json");
+	assert.equal(sha256(raw),field
+		?"4f184bc61c79222c0512b9be8dbd761d30d7b5c56bd7e937f377c306ea903ade"
+		:"627aa5b323b58ae6a2236b7c357ae898e26152ff8dbd3cff477dab7e23c29139");
+	const site=JSON.parse(raw),key="portable-"+suite;
+	assert.equal(site.parent,guarded.reports[key].baseline);
+	const ids=repairedPortableResultCases(await bytes(key+".json"),site,field);
+	assert.deepEqual(ids,site.positions);
+	return [...guarded.positions,...ids];
+}
+
 const derived={
 	composer: async record=>checked(await positions("native-php-corpus-hosted"),record.positions)
 	, "managed-corpus": async record=>(await managedCorpusAudit(record)).positions
@@ -107,6 +133,8 @@ const derived={
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-workshop": workshopProcessCases
 	, "direct-callable": async record=>(await directProcessAudit(record)).positions
+	, "portable-callback-subtype": record=>portableSiteCases("callback-subtype",record)
+	, "portable-callback-checked-record": record=>portableSiteCases("callback-checked-record",record)
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
 	, "npm-nested-records": record=>npmRecords("npm-nested-records",record)
