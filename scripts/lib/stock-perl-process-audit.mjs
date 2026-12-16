@@ -14,9 +14,83 @@ import {checkStockPerlCursorReceipt} from "./stock-perl-cursor-installs.mjs";
 import {checkStockPerlPairReceipt} from "./stock-perl-pair-installs.mjs";
 import {installedPerlOwnedPositions} from "./repaired-perl-owned-inventory.mjs";
 import {installedRecursivePerl} from "./repaired-perl-recursive-installs.mjs";
+import {installedStockPerlSignatureInstalls} from "./stock-perl-signature-installs.mjs";
+import {installedStockPerlFin} from "./stock-perl-fin-evidence.mjs";
+import {installedStockPerlDirectFin,readStockPerlFinControl} from "./stock-perl-direct-fin-keys.mjs";
+import {installedPerlProofCases} from "./perl-proof-keys.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
+
+/**
+ * Identify only the private install prefix hashes. The hosted build traces
+ * also contain fields named "files"; those must remain byte-identical.
+ *
+ * @param suite - Independent CPAN installation family.
+ * @param report - One original or repaired report.
+ */
+function prefixRows(suite,report)
+{
+	if(suite==="perl-signatures")return report.client.installs;
+	if(suite==="perl-fin")return report.groups.flatMap(g=>g.runs.flatMap(run=>run.calls.map(call=>call.row)));
+	return Object.values(report.records).flatMap(({stock})=>stock.client.installs);
+}
+
+/**
+ * Reconcile the complete installed signatures, proofs and bounded values.
+ *
+ * @param suite - CPAN family whose exact paired release evidence to read.
+ * @param source - New application reader or retained audit to reconstruct.
+ */
+export async function perlValueAudit(suite,source)
+{
+	const inputs=new Map(),reports={},collect=typeof source==="function";
+	const bytes=async file=>{
+		const name=file.slice(0,-5),raw=await read(name);
+		if(name.startsWith("perl-")&&name!=="perl-fin-stock-producer")inputs.set(name,raw);
+		return raw;
+	};
+	const prior=new Set();
+	let positions;
+	if(suite==="perl-signatures")positions=await installedStockPerlSignatureInstalls(bytes,prior);
+	else if(suite==="perl-fin")positions=await installedStockPerlFin(bytes,prior);
+	else if(suite==="perl-proof")
+		positions=installedPerlProofCases(await bytes("perl-proof-control.json"),await bytes("perl-proof-installs.json"),prior);
+	else
+	{
+		assert.equal(suite,"perl-direct-fin");
+		const history=await read("../candidate-226b7fe8/perl-direct-fin");
+		readStockPerlFinControl(JSON.parse(history),await bytes("perl-direct-fin-control.json"));
+		positions=installedStockPerlDirectFin(history,await bytes("perl-direct-fin-installs.json"),prior);
+	}
+	assert.equal(inputs.size,suite==="perl-signatures"?12:2);
+	for(const [name,raw] of inputs)
+	{
+		const expected=JSON.parse(raw),fresh=collect?await source(name):null;
+		const rows=prefixRows(suite,expected);
+		const prefixes=collect?prefixRows(suite,fresh).map(row=>row.files):source.reports[name].prefixes;
+		assert.equal(rows.length,suite==="perl-signatures"?8:16);
+		assert.equal(prefixes.length,rows.length);
+		for(const [i,row] of rows.entries())
+		{
+			assert.match(prefixes[i],/^[a-f0-9]{64}$/u);
+			row.files=prefixes[i];
+		}
+		if(suite==="perl-direct-fin"||suite==="perl-proof")
+			for(const [route,{stock,release}] of Object.entries(expected.records))
+			{
+				const installs=stock.executions.flatMap(x=>x.client.installs);
+				for(const [i,row] of installs.entries())row.files=stock.client.installs[i].files;
+				if(suite==="perl-direct-fin")
+					stock.proof.original=hash({route,pass: "stock",release,clients: {perl: stock.client}});
+			}
+		if(collect)assert.deepEqual(fresh,expected,name);
+		reports[name]={baseline: sha256(raw),prefixes,observed: hash(expected)};
+	}
+	const record={suite,positions,reports};
+	if(!collect)assert.deepEqual(source,record);
+	return record;
+}
 
 /**
  * The early ownership and recursive installers recorded a single digest of

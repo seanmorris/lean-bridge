@@ -411,6 +411,35 @@ for(const [suite,control,repair,count] of [
 		])await assert.rejects(capture(change),assert.AssertionError);
 	});
 
+for(const [suite,sites] of [["perl-signatures",10],["perl-fin",2],["perl-proof",4],["perl-direct-fin",4]])
+	test(suite+" preserves hosted and relocated observations across private prefixes",async()=>{
+		const capture=change=>portableProcessAudit(suite,async name=>{
+			const report=JSON.parse(await read(name));
+			if(suite==="perl-signatures")change(report.client.installs[0]);
+			else if(suite==="perl-fin")change(report.groups[0].runs[0].calls[0].row);
+			else
+			{
+				const route="ordinary-source",{stock,release}=report.records[route];
+				change(stock.client.installs[0]);
+				change(stock.executions[0].client.installs[0]);
+				if(suite==="perl-direct-fin")
+					stock.proof.original=sha256(canonicalJson({route,pass: "stock",release,clients: {perl: stock.client}}));
+			}
+			return report;
+		});
+		const audit=await capture(row=>{row.files="a".repeat(64);});
+		assert.equal(new Set(audit.positions).size,sites);
+		assert.deepEqual(await portableProcessAudit(suite,audit),audit);
+		await assert.rejects(capture(row=>{row.relocated=null;}),assert.AssertionError);
+		await assert.rejects(capture(row=>{row.files="short";}),assert.AssertionError);
+		if(suite==="perl-direct-fin"||suite==="perl-proof")
+			await assert.rejects(portableProcessAudit(suite,async name=>{
+				const report=JSON.parse(await read(name));
+				report.records["ordinary-source"].stock.executions[0].client.installs[0].files="b".repeat(64);
+				return report;
+			}),assert.AssertionError);
+	});
+
 for(const [suite,digests] of [["cursor",5],["pair",7]])
 	test("Perl "+suite+" keeps installer metadata separate from the loaded providers",async()=>{
 		const load=async name=>{
