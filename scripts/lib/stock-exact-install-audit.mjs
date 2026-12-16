@@ -20,6 +20,8 @@ import {installedRepairedClrHostFields} from "./repaired-clr-host-field-keys.mjs
 import {installedRepairedJvmHostFields} from "./repaired-jvm-host-field-keys.mjs";
 import {qualifyRepairedRecursiveNuget} from "./repaired-nuget-recursive-inventory.mjs";
 import {managedRefinementReceiptCases} from "./repaired-managed-refinement-deliveries.mjs";
+import {installedManagedUnitPositions} from "./repaired-managed-unit-inventory.mjs";
+import {installedRepairedClrIterators,installedRepairedJvmIterators} from "./repaired-managed-iterator-installs.mjs";
 
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
 const history=name=>read("../candidate-226b7fe8/"+name+".json");
@@ -34,12 +36,13 @@ const history=name=>read("../candidate-226b7fe8/"+name+".json");
 export async function exactInstallAudit(input)
 {
 	const collect=typeof input==="function",reports={},seen=new Set();
-	const compare=async file=>{
-		const raw=await read(file);
+	const match=async(file,raw)=>{
+		assert.ok(!Object.hasOwn(reports,file),file);
 		reports[file]=sha256(raw);
 		if(collect)assert.equal(sha256(await input(file)),reports[file],file+" changed");
 		return raw;
 	};
+	const compare=async file=>match(file,await read(file));
 	const add=ids=>{
 		for(const id of ids)
 		{
@@ -81,6 +84,22 @@ export async function exactInstallAudit(input)
 	assert.equal(repaired.sites.filter(id=>fin.has(id)).length,4);
 	add(await qualifyStockNestedMaven(controls,repaired,fin));
 	add(await installedNestedWordFields(nested,await compare("maven-subtype-fields.json"),seen));
+	add(await installedManagedUnitPositions(async file=>{
+		const raw=await read(file);
+		if(!file.endsWith("-unit-restore.json"))return raw;
+		const group=file.includes("nuget-")?"nuget":"jvm";
+		const stage=file.startsWith("../")?"successor":"repair";
+		return match("unit-"+group+"-"+stage+(group==="nuget"?"-git":"")+".json",raw);
+	},seen));
+	for(const [host,name,manager,validate] of [
+		["jvm","jvm","maven",installedRepairedJvmIterators]
+		, ["clr","independent-clr","nuget",installedRepairedClrIterators]
+	]) {
+		const control=await history(host+"-immediate"),repair=await read(manager+"-iterator-installs.json");
+		await match(name+"-dials-control.json",control);
+		await match(name+"-dials-repair.json",canonicalJson(JSON.parse(repair).result));
+		add(validate(control,repair,seen));
+	}
 	const positions=[...seen].sort(),record={reports,positions: sha256(canonicalJson(positions))};
 	if(!collect)assert.deepEqual(input,record);
 	return {record,positions};

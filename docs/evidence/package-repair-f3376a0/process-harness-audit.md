@@ -36,10 +36,13 @@ of evidence. It neither grants installed credit nor removes it.
 
 ### Rechecking byte-identical installs
 
-The [exact-install audit](exact-install-process-audit.json) groups 33
+The [exact-install audit](exact-install-process-audit.json) groups 41
 guarded reports described below. Recreate the reports under the names
 in its `reports` map, including `php-direct-fin-control.json` for the
-earlier native PHP Fin control. Use a new output file:
+earlier native PHP Fin control. For [Dials](#managed-iterator-shutdown),
+compare the original report and the complete repaired `result`. For
+[Unit](#unit-callback-arguments), use both restore reports, including
+the NuGet builds with the original Git revision. Use a new output file:
 
 ```sh
 node scripts/collect-stock-exact-install-audit.mjs "$scratch" "$scratch/exact-audit.json"
@@ -47,8 +50,8 @@ cmp "$scratch/exact-audit.json" docs/evidence/package-repair-f3376a0/exact-insta
 ```
 
 The collector compares whole files, then derives case IDs from the
-release validators. The 186 positions comprise 60 native PHP, 18 Python,
-22 Ruby, 14 .NET, 36 Java and 36 Kotlin cases. The nested Maven reports
+release validators. The 198 positions comprise 60 native PHP, 18 Python,
+22 Ruby, 18 .NET, 40 Java and 40 Kotlin cases. The nested Maven reports
 also exercise four Fin fields already attributed to the refinement audit.
 The index counts those fields only there.
 
@@ -1020,6 +1023,14 @@ source file.
 Run `node --test tests/repaired-cargo-corpus.test.mjs` to check the pinned
 receipts, caller sources and rejection list. To execute the binaries again,
 use the [offline Cargo replay](README.md#replaying-the-rust-corpus).
+
+The [direct Subtype control](direct-subtype-install-control.json) at
+`e9dd0ff` and [repair](direct-subtype-installs.json) at `7565d27` used
+the same Cargo installer for both author routes. In the Rust branch of
+[`reinstall-direct-subtype.mjs`](../../../scripts/reinstall-direct-subtype.mjs),
+`runLanguageProofRust` rejects spawn errors, signals and nonzero exits.
+The caller checks both programs' stderr before accepting their output
+at either location. Only the two Rust parameter cases use this evidence.
 
 ## Rust workers
 

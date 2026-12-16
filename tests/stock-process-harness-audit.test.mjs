@@ -64,9 +64,11 @@ test("original process groups use verified receipts without double-counting Carg
 		, ["cargo-direct",4]
 		, ["rust-collections",40]
 		, ["rust-proof",4]
+		, ["rust-direct-subtype",2]
 		, ["systems-host-null",40]
 	]);
-	assert.equal(new Set([...original.values()].flat()).size,308);
+	assert.equal(new Set([...original.values()].flat()).size,310);
+	assert.ok(original.get("rust-direct-subtype").every(id=>id.startsWith("rust/subtype/")&&id.endsWith("/parameter")));
 	await assert.rejects(originalProcessGroups(file=>read(file==="rust-collections.json"?"rust-collections-control.json":file)),assert.AssertionError);
 });
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});

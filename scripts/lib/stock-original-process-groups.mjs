@@ -6,6 +6,7 @@ import {repairedRustCollectionPositions} from "./repaired-collection-inventory.m
 import {installedLanguageProof} from "./repaired-language-proof-inventory.mjs";
 import {repairedSystemsNullPositions} from "./repaired-systems-null-inventory.mjs";
 import {directProcessSites} from "./stock-direct-process-audit.mjs";
+import {installedDirectSubtype} from "./repaired-direct-subtype-installs.mjs";
 
 /**
  * Use the release validators, not case-name patterns, to recover original
@@ -24,6 +25,7 @@ export async function originalProcessGroups(bytes)
 	const collections=repairedRustCollectionPositions(await prior("rust-collections-hosted"),
 		await bytes("rust-collections-control.json"),JSON.parse(fields),new Set(cargo));
 	const proof=(await installedLanguageProof(bytes,new Set())).filter(id=>id.startsWith("rust/"));
+	const subtype=(await installedDirectSubtype(bytes,new Set())).filter(id=>id.startsWith("rust/"));
 	const nullable=await bytes("systems-host-null.json");
 	assert.equal(sha256(nullable),"b2b44d025fc35c0f7380005c94cb1a0862e4d214cd19765185afe7c8615762c6");
 	const systems=repairedSystemsNullPositions(await bytes("../candidate-226b7fe8/systems-host-null.json"),
@@ -33,6 +35,7 @@ export async function originalProcessGroups(bytes)
 		, ["cargo-direct",direct.positions]
 		, ["rust-collections",collections]
 		, ["rust-proof",proof]
+		, ["rust-direct-subtype",subtype]
 		, ["systems-host-null",systems]
 	]);
 }
