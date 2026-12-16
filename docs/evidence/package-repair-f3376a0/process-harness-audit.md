@@ -26,9 +26,13 @@ installed ID once, lists overlapping reports and rejects compiler controls
 or unknown IDs. It reconstructs indirect lists from the original receipts.
 The audit tests authenticate the reports; the index does not replace them.
 
-`notIndexed` means no separate process audit lists that case. Check the
-original runner and retained output before scheduling a replay. The index
-neither grants installed credit nor removes it.
+`notIndexed` means no separate process audit lists that case. It splits
+into `original` (the original installer already checked diagnostics) and
+`unclassified` (still to inspect). With `--ids`, use `originalCases` to
+see the release groups and `remaining` for the worklist. The original
+cases come from the same paired receipt validators as the installed
+matrix. The index rejects duplicate attribution between the two kinds
+of evidence. It neither grants installed credit nor removes it.
 
 ## Boundary discovery
 
@@ -1181,13 +1185,15 @@ context shutdown. The collector compares each browser result and its
 library-loading sequence with the corresponding Node result. Composer
 calls are outside this replay.
 
-The four suites cover 72 distinct positions, including 22 already counted
-by the callable audit. The two audits together must reconstruct all 270
-positions in the paired PHP-Wasm corpus without double-counting.
+The [field audit](php-wasm-fields-process-audit.json.gz) covers 72 distinct
+positions, including 22 already counted by the callable audit. Together
+they cover all 270 positions in the paired PHP-Wasm corpus. The collector
+retains one transcript per route only after the two builds agree.
 
 ### Replaying PHP-Wasm HostNull
 
-HostNull has separate uploads. Both build reports refer to the same
+The [HostNull audit](php-wasm-null-process-audit.json.gz) covers ten
+PHP-Wasm positions from separate uploads. Both build reports refer to the same
 retained package set for each author route. The replay authenticates both
 reports and installs the recorded set independently for each pass. It
 checks that the browser and Node agree on the difference between an absent
@@ -1240,6 +1246,22 @@ Use the [Prices replay commands](README.md) with Chromium SHA-256 `beb61b1a99645
 All 64 relocated calls reproduced the [independent iterator receipt](php-wasm-iterator-installs.json) byte for byte. Both builds of both author routes ran the strict and weak PHP programs in Node and Chromium with both loaders and both startup modes. The original Node observer already checked stderr; the shared Chromium launcher now checks the entire session through shutdown. The 64 calls recheck two existing signature positions.
 
 Repeat the [iterator replay](README.md#php-wasm-iterator-lifecycle) with the original `php-wasm@0.1.0` tarball and Chrome for Testing 151.0.7922.34. The complete receipt SHA-256 is `023523eaa4be7508ff501b7a87dd0f8cdb9d401d43ce02b321ead285910fdbf8`.
+
+The installed program includes its five helper hashes in the report.
+For the guarded replay, use an isolated export of verifier `0a41703`
+with `scripts/lib/candidate-zend-worker-deploy.mjs` and
+`tests/helpers/php-wasm-io-installed-browser.mjs` from the hosted
+verifier `de5eaa295`. Those two files were reformatted after the upload.
+The outer process guard stays at `0a41703`. The collector compares
+the entire receipt, including the original helper hashes.
+
+The [exact PHP audit](php-exact-process-audit.json) groups this replay
+with the eleven bounds, signature, proof and Prices reports described
+above. Place the twelve guarded outputs in a new directory using the
+filenames in the audit's `reports` map. Run
+`node scripts/collect-stock-zend-process-audit.mjs exact "$directory" "$scratch/php-exact.json"`.
+Controls and build reports do not add positions. The comparison covers
+36 PHP-Wasm and four native PHP positions.
 
 ## Managed specializations
 

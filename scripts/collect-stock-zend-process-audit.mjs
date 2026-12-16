@@ -1,15 +1,24 @@
-/** @file Combine four fresh installed application records without replacing the original release. */
+/** @file Compare guarded PHP application records without replacing the original release. */
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {gzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {zendProcessAudit} from "./lib/stock-zend-process-audit.mjs";
+import {phpExactAudit} from "./lib/stock-php-exact-audit.mjs";
 import {readStockTicketTrace} from "./lib/stock-zend-ticket-trace.mjs";
 import {readStockGaugeTrace} from "./lib/stock-zend-gauge-trace.mjs";
 
 const [suite,dir,out,...extra]=process.argv.slice(2);
 assert.ok(out&&!extra.length);
+if(suite==="exact")
+{
+	const {record,positions}=await phpExactAudit(file=>readFile(join(dir,file)));
+	const raw=canonicalJson(record);
+	await writeFile(out,raw,{flag: "wx"});
+	console.log(suite,positions.length,"existing positions",sha256(raw));
+	process.exit(0);
+}
 const read=async file=>{
 	const text=await readFile(file,"utf8"),value=JSON.parse(text);
 	assert.equal(text,canonicalJson(value));

@@ -17,8 +17,10 @@ import {installedRustJournalCases} from "./rust-journal-keys.mjs";
 import {installedStockRustPairCases} from "./rust-pair-installed-keys.mjs";
 import {managedCorpusAudit} from "./stock-managed-corpus-audit.mjs";
 import {nativeContractAudit,nativeCorpusAudit,nativeDeploymentAudit,nativeEffectAudit,nativeSignatureAudit,nativeSiteAudit,nativeValueAudit} from "./stock-native-corpus-audit.mjs";
-import {phpWasmCallableAudit} from "./stock-php-wasm-callable-audit.mjs";
+import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "./stock-php-wasm-callable-audit.mjs";
+import {phpExactAudit} from "./stock-php-exact-audit.mjs";
 import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
+import {originalProcessGroups} from "./stock-original-process-groups.mjs";
 
 const evidence=new URL("../../docs/evidence/package-repair-f3376a0/",import.meta.url);
 const bytes=name=>readFile(new URL(name,evidence));
@@ -79,6 +81,9 @@ const derived={
 	, "native-signature": async record=>(await nativeSignatureAudit(record)).positions
 	, "native-deployment": async record=>(await nativeDeploymentAudit(record)).positions
 	, "php-wasm-callable": phpWasmCallableAudit
+	, "php-wasm-fields": phpWasmFieldAudit
+	, "php-wasm-null": phpWasmNullAudit
+	, "php-exact": async record=>(await phpExactAudit(record)).positions
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-field": npmFields
 	, "npm-direct-proof": record=>npmRecords("npm-direct-proof",record)
@@ -119,7 +124,7 @@ export async function retainedProcessGroups()
 		groups.set(name,Object.hasOwn(derived,name)?await derived[name](record):record.positions);
 	}
 	for(const name of Object.keys(derived))assert.ok(groups.has(name),"Missing audit "+name);
-	return groups;
+	return {groups,original: await originalProcessGroups(bytes)};
 }
 
 /**
@@ -127,11 +132,12 @@ export async function retainedProcessGroups()
  * Other evidence (including original checked runners) is outside this index.
  *
  * @param installed - IDs already accepted by requireInstalledMatrix, excluding compiler controls.
- * @param groups - Case lists by process audit.
+ * @param sources - Separate maps for dedicated audits and already strict launchers.
  * @param detailed - Include case IDs for follow-up.
  */
-export function reconcileProcessGroups(installed,groups,detailed=false)
+export function reconcileProcessGroups(installed,sources,detailed=false)
 {
+	const {groups,original}=sources;
 	const calls=new Set(installed),owners=new Map(),profiles={},reports={};
 	assert.equal(calls.size,installed.length,"Repeated installed ID");
 	for(const [name,ids] of groups)
@@ -146,19 +152,43 @@ export function reconcileProcessGroups(installed,groups,detailed=false)
 			owners.get(id).push(name);
 		}
 	}
-	const notIndexed=[];
+	const strict=new Set(),originalReports={};
+	for(const [name,ids] of original)
+	{
+		assert.ok(Array.isArray(ids)&&ids.length>0,name+" needs original cases");
+		originalReports[name]=ids.length;
+		for(const id of ids)
+		{
+			assert.ok(calls.has(id),name+" references a non-installed case: "+id);
+			assert.ok(!owners.has(id)&&!strict.has(id),"Duplicate original process attribution: "+id);
+			strict.add(id);
+		}
+	}
+	const notIndexed=[],unclassified=[];
 	for(const id of installed)
 	{
-		const profile=profiles[id.split("/")[0]]??={indexed: 0,notIndexed: 0};
+		const profile=profiles[id.split("/")[0]]??={indexed: 0,notIndexed: 0,original: 0,unclassified: 0};
 		if(owners.has(id))profile.indexed++;
 		else
 		{
 			profile.notIndexed++;
 			notIndexed.push(id);
+			if(strict.has(id))profile.original++;
+			else
+			{
+				profile.unclassified++;
+				unclassified.push(id);
+			}
 		}
 	}
 	const overlaps=Object.fromEntries([...owners].filter(([,names])=>names.length>1));
 	return {reports,profiles,overlaps
 		, indexed: owners.size,notIndexed: notIndexed.length
-		, ...detailed?{cases: Object.fromEntries(groups),other: notIndexed.sort()}:{}};
+		, originalReports,original: strict.size,unclassified: unclassified.length
+		, ...detailed?{
+			cases: Object.fromEntries(groups)
+			, other: notIndexed.sort()
+			, originalCases: Object.fromEntries(original)
+			, remaining: unclassified.sort()
+		}:{}};
 }

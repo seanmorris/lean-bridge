@@ -15,6 +15,7 @@ import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-conta
 import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoots} from "../scripts/lib/stock-harness-inventory.mjs";
 import {reconcileProcessGroups} from "../scripts/lib/stock-process-reconciliation.mjs";
+import {originalProcessGroups} from "../scripts/lib/stock-original-process-groups.mjs";
 import {assertRelocatedPackageSet,checkedPackageSetVerification,createPackageSetHandoff} from "./helpers/package-set.mjs";
 
 test("a relocated receipt cannot hide a diagnostic after the real verifier prints success",async t=>{
@@ -41,13 +42,31 @@ test("a verification response must confirm local verification without claiming s
 test("process receipts index installed cases once without claiming the remainder",()=>{
 	const installed=["node/a","node/b","php/c"];
 	const groups=new Map([["first",["node/a"]],["second",["node/a","php/c"]]]);
-	const report=reconcileProcessGroups(installed,groups,true);
+	const sources={groups,original: new Map([["strict",["node/b"]]])};
+	const report=reconcileProcessGroups(installed,sources,true);
 	assert.deepEqual(report.overlaps,{"node/a": ["first","second"]});
 	assert.deepEqual([report.indexed,report.notIndexed,report.other],[2,1,["node/b"]]);
-	assert.deepEqual(report.profiles.node,{indexed: 1,notIndexed: 1});
-	assert.equal(reconcileProcessGroups(installed,groups).other,undefined);
+	assert.deepEqual(report.profiles.node,{indexed: 1,notIndexed: 1,original: 1,unclassified: 0});
+	assert.deepEqual([report.original,report.remaining,report.originalCases], [1,[],{strict: ["node/b"]}]);
+	assert.equal(reconcileProcessGroups(installed,sources).other,undefined);
+	const original=new Map();
+	assert.deepEqual(reconcileProcessGroups(installed,{groups,original},true).remaining,["node/b"]);
 	for(const ids of [[],["node/a","node/a"],["node/proof/ordinary-source/result"],"a".repeat(64)])
-		assert.throws(()=>reconcileProcessGroups(installed,new Map([["bad",ids]])),assert.AssertionError);
+		assert.throws(()=>reconcileProcessGroups(installed,{groups: new Map([["bad",ids]]),original}),assert.AssertionError);
+	for(const ids of [[],["node/a"],["node/b","node/b"],["unknown"]])
+		assert.throws(()=>reconcileProcessGroups(installed,{groups,original: new Map([["bad",ids]])}),assert.AssertionError);
+});
+test("original process groups use verified receipts without double-counting Cargo array fields",async()=>{
+	const read=name=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
+	const original=await originalProcessGroups(read);
+	assert.deepEqual([...original].map(([name,ids])=>[name,ids.length]),[
+		["cargo-corpus",220]
+		, ["rust-collections",40]
+		, ["rust-proof",4]
+		, ["systems-host-null",40]
+	]);
+	assert.equal(new Set([...original.values()].flat()).size,304);
+	await assert.rejects(originalProcessGroups(file=>read(file==="rust-collections.json"?"rust-collections-control.json":file)),assert.AssertionError);
 });
 const run=(source,options={})=>runCleanStockApplication(process.execPath,["-e",source],{env: {PATH: "/no-author-tools"},...options});
 test("a clean real child returns unchanged stdout",()=>assert.equal(run('process.stdout.write("application output\\n")'),"application output\n"));

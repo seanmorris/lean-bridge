@@ -6,7 +6,57 @@ import {gunzipSync} from "node:zlib";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkZendInstallerFiles} from "../scripts/lib/stock-zend-install-metadata.mjs";
 import {zendProcessAudit} from "../scripts/lib/stock-zend-process-audit.mjs";
-import {phpWasmCallableAudit} from "../scripts/lib/stock-php-wasm-callable-audit.mjs";
+import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "../scripts/lib/stock-php-wasm-callable-audit.mjs";
+
+for(const [name,slug,audit,count,digest] of [
+	["fields","variants",phpWasmFieldAudit,50,"859f6f286ce347470386fa58d6635df3afdb0ac7e481756a750bc0846e1be108"]
+	, ["null","host-null",phpWasmNullAudit,10,"5e5a6fbdd8928bf467f5b69048f51cc6ef6c888412b5b3619518a4b06d7651f8"]
+])
+	test("PHP-Wasm "+name+" binds both releases, public clients, observations and loaded libraries",async()=>{
+		const path="../docs/evidence/package-repair-f3376a0/php-wasm-"+name+"-process-audit.json.gz";
+		const raw=await readFile(new URL(path,import.meta.url));
+		assert.equal(sha256(raw),digest);
+		const text=gunzipSync(raw,{maxOutputLength: 16<<20}).toString(),pair=JSON.parse(text);
+		assert.equal(text,canonicalJson(pair));
+		const ids=await audit(pair);
+		assert.equal(new Set(ids).size,count);
+		assert.ok(ids.every(id=>id.startsWith("php-wasm/")));
+		for(const change of [
+			p=>{p.repaired.parent=p.historical.parent;}
+			, p=>{p.historical.reports[slug].reverse();}
+			, (p,row)=>{row.node="0".repeat(64);}
+			, (p,row)=>{row.browser.executions.pop();}
+			, (p,row,e)=>{e.requests.push(e.requests[0]);}
+			, (p,row,e)=>{e.requests.find(r=>r.path.endsWith(".so")).sha256="0".repeat(64);}
+			, (p,row,e)=>{if(name==="null")e.observation.nestedOptionDistinct=false;else e.observation.calls++;}
+		]) {
+			const changed=structuredClone(pair),row=changed.repaired.reports[slug][1];
+			change(changed,row,row.browser.executions[1]);
+			await assert.rejects(audit(changed),assert.AssertionError);
+		}
+	});
+import {phpExactAudit} from "../scripts/lib/stock-php-exact-audit.mjs";
+
+test("exact PHP reports bind the installed signatures, prices, proofs and iterator",async()=>{
+	const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
+	const raw=await read("php-exact-process-audit.json"),audit=JSON.parse(raw);
+	assert.equal(sha256(raw),"86ba665d1b69c4de3e4362ee6544d988020424bc65f08b6902bfe76bad7b8a1d");
+	const {positions}=await phpExactAudit(audit);
+	assert.equal(positions.filter(id=>id.startsWith("php-wasm/")).length,36);
+	assert.equal(positions.filter(id=>id.startsWith("php-native/")).length,4);
+	assert.deepEqual((await phpExactAudit(read)).record,audit);
+	const missing=structuredClone(audit);
+	delete missing.reports["zend-signature-defaults-control.json"];
+	await assert.rejects(phpExactAudit(missing),assert.AssertionError);
+	await assert.rejects(phpExactAudit(file=>read(file==="php-proof-installs.json"?"php-proof-control.json":file)),/php-proof-installs.json changed/u);
+	await assert.rejects(phpExactAudit(async file=>{
+		const bytes=await read(file);
+		if(file!=="php-wasm-iterator-installs.json")return bytes;
+		const altered=JSON.parse(bytes);
+		altered.replayReceipt="0".repeat(64);
+		return canonicalJson(altered);
+	}),/php-wasm-iterator-installs.json changed/u);
+});
 
 test("PHP-Wasm callable replays bind both public hosts to their own release and installed result",async()=>{
 	const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/php-wasm-callable-process-audit.json",import.meta.url));
