@@ -6,7 +6,9 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {corpusCandidate,successorNpmProduct,checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {corpusCandidate,successorNpmProduct} from "./lib/candidate-npm-corpus.mjs";
+import {runCleanStockApplication} from "./lib/stock-clean-exec.mjs";
+import {checkTicketTap} from "./lib/stock-ticket-tap.mjs";
 
 import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
 import {checkPortableTicketAuthor} from "./lib/repaired-portable-ticket-inputs.mjs";
@@ -94,11 +96,13 @@ else
 	const [file,title,key]=clients[stage],folder=join(out,stage),sets=join(out,"packages"),base=await json(join(out,"metadata/comparison.json"));
 	assert.deepEqual([base.schemaVersion,base.candidate,base.verifier,base.inputs],[1,candidate,verifier,inputs]);await mkdir(folder);
 	const env={...process.env,["LEAN_BRIDGE_"+key+"_APPLICATION_REPLAY"]: sets,["LEAN_BRIDGE_"+key+"_APPLICATION_OUTPUT"]: folder,LEAN_BRIDGE_JVM_APPLICATION_FUNCTIONS: "1"};
-	let tap;try
-	{tap=execFileSync(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","tests/helpers/"+file+".mjs"],{cwd,env,maxBuffer: 8<<20,timeout: 3600000});}
-	catch(error)
-	{console.error(String(error.stdout??"").slice(-7000));throw error;}
-	checkCorpusTap(tap.toString(),title);await writeFile(join(folder,"run.tap"),tap,{flag: "wx"});const reports={};
+	const tap=runCleanStockApplication(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","tests/helpers/"+file+".mjs"],{cwd,env,maxBuffer: 8<<20,timeout: 3600000});
+	checkTicketTap(tap,title,stage==="jvm"?{
+		ordinary: base.observed.ordinary[0].receiptSha256
+		, reviewed: base.observed.reviewed[0].receiptSha256
+		, handoffs: sets
+	}:null);
+	await writeFile(join(folder,"run.tap"),tap,{flag: "wx"});const reports={};
 	for(const route of routes)
 	{
 		const {result}=await readVerifiedPackageSetReceipt({receiptPath: join(sets,route,"package-set-receipt.json")}),r=await json(join(folder,route+".json"));

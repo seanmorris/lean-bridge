@@ -7,6 +7,7 @@ import test from "node:test";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {runInstalledJvm} from "../scripts/lib/stock-jvm-application.mjs";
 import {runTicketJvm} from "../scripts/lib/repaired-jvm-recursive-installs.mjs";
+import {checkTicketTap} from "../scripts/lib/stock-ticket-tap.mjs";
 import {runCorpusApplication,runSdkApplication} from "./helpers/installed-sdk-application.mjs";
 import {runNativeApplication,runNativeTool,runPythonEffectClient} from "./helpers/native-effect-consumers.mjs";
 import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candidate-python-worker-client.mjs";
@@ -175,6 +176,23 @@ test("stock discovery separates imported and historical tool calls from checked 
 	assert.deepEqual(report.toolCalls.map(site=>site.executable),["cc","npm","mvn"]);
 	assert.deepEqual(report.guardCalls.map(site=>site.executable),["client"]);
 	assert.deepEqual(report.launches,[]);
+});
+
+test("Ticket rejects a zero-exit test worker diagnostic even when Node moves it to TAP stdout",async t=>{
+	const dir=await mkdtemp(join(tmpdir(),"ticket-tap-"));
+	t.after(()=>rm(dir,{recursive: true,force: true}));
+	const file=join(dir,"example.mjs");
+	await writeFile(file,'import test from "node:test";test("ticket",()=>{});if(process.env.NOISY)process.on("exit",()=>console.error("shutdown warning"));');
+	const launch=env=>runCleanStockApplication(process.execPath,["--test","--test-reporter=tap",file],{env});
+	const clean=launch({});
+	checkTicketTap(clean,"ticket");
+	const noisy=launch({NOISY: "1"});
+	assert.match(noisy,/^# shutdown warning$/mu);
+	assert.throws(()=>checkTicketTap(noisy,"ticket"),/unexpected Ticket test diagnostic/u);
+	const jvm={ordinary: "0".repeat(64),reviewed: "1".repeat(64),handoffs: dir};
+	const reports=clean.replace("\n1..1\n","\n# ordinary: "+jvm.ordinary+"\n# reviewed: "+jvm.reviewed+"\n# Handoffs: "+dir+"\n1..1\n");
+	checkTicketTap(reports,"ticket",jvm);
+	assert.throws(()=>checkTicketTap(reports,"ticket",{...jvm,reviewed: jvm.ordinary}),/unexpected Ticket test diagnostic/u);
 });
 
 test("Ticket runtime transport cannot replace a class, switch route or inject a JAR",()=>{
@@ -394,6 +412,28 @@ test("discovery follows computed Node dispatch without running selectors or assi
 		, "scripts/probe-first.mjs","scripts/probe-second.mjs"
 	]);
 	assert.deepEqual(discovered.launches.map(site=>site.api),["execFileSync","execFileSync","execFileSync","execFile","execFileSync"]);
+});
+
+test("discovery follows literal dispatch columns without guessing computed or spread entries",()=>{
+	const source=[
+		'const clients={a:["ignored","one"],b:["ignored",computed()],c:[...parts,"wrong"]};'
+		, 'function another(){const clients={d:[0,"two"]};}'
+		, 'const [,file]=clients[stage];'
+		, 'run(process.execPath,["--test","tests/helpers/"+file+".mjs"]);'
+	].join("\n");
+	assert.deepEqual(inspectStockHarnessSource("scripts/example.mjs",source).references,[
+		"tests/helpers/one.mjs","tests/helpers/two.mjs"
+	]);
+});
+
+test("managed Ticket launcher discovers all three installed client entrypoints",async()=>{
+	const path="scripts/run-candidate-managed-exchange.mjs";
+	const result=inspectStockHarnessSource(path,await readFile(path,"utf8"));
+	assert.deepEqual(result.references.filter(name=>name.endsWith("-installed.mjs")),[
+		"tests/helpers/dotnet-application-installed.mjs"
+		, "tests/helpers/jvm-function-fields-installed.mjs"
+		, "tests/helpers/php-application-installed.mjs"
+	]);
 });
 
 test("WIT object and PHP-Wasm replay dispatch covers each real guest and verifier",async()=>{

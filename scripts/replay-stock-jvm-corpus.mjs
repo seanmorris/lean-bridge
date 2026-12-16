@@ -1,16 +1,13 @@
 /** @file Reinstall exact paired Maven archives and run the original JVM corpus through shutdown. */
 import assert from "node:assert/strict";
-import {cp,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
-import {tmpdir} from "node:os";
+import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {copiedCleanEnvironment} from "../tests/helpers/copied-fixture-install.mjs";
-import {installedJvmCorpus} from "../tests/helpers/type-corpus-jvm.mjs";
 import {jvmCallableConsumer,jvmCallablePublicChecks,jvmCallableRejections} from "../tests/helpers/jvm-callable-fixture.mjs";
 import {jvmCompoundConsumer,jvmCompoundPublicChecks,jvmCompoundRejections} from "../tests/helpers/jvm-compound-fixture.mjs";
 import {jvmStructuredCallableConsumer,jvmStructuredCallableExamples,jvmStructuredCallableRejections} from "../tests/helpers/jvm-structured-callable-fixture.mjs";
 import {checkJvmCorpusBuild,jvmCallerEvidence,jvmFixtures} from "./lib/candidate-jvm-corpus.mjs";
-import {provideLockedMavenDependencies} from "./lib/candidate-jvm-maven-prerequisites.mjs";
+import {replayJvmClient} from "./lib/stock-jvm-client.mjs";
 import {replayJvmArchive} from "./lib/successor-jvm-archive.mjs";
 import {verifiedRepairedJvmCases} from "./lib/successor-jvm-corpus.mjs";
 
@@ -48,32 +45,18 @@ const comparison=await replayJvmArchive(artifact,saved,Object.keys(jvmFixtures),
 		const {profile}=expected;
 		const original=reports.find(r=>r.path===row.path&&r.profile===profile);
 		const [pkg]=original.packages;
-		const consumer=await mkdtemp(join(tmpdir(),"stock-maven-"));
-		try
-		{
-			const handoff=join(consumer,"release");
-			await cp(join(dir,row.path,"handoff","archives"),join(handoff,"archives"),{recursive: true});
-			const dependencies=await provideLockedMavenDependencies({handoff,pkg});
-			const {observation,jvm}=await installedJvmCorpus({
-				library: {jvmModule: pkg.name.replace(":",".")}
-				, profile,consumer,handoff,pkg,dependencies
-				, environment: process.env,clean: copiedCleanEnvironment
-				, fixture: {...fixtures[suite],removeHandoffBeforeExecution: true}
-			});
-			const checks=Number(observation.results.find(entry=>entry.id===jvmFixtures[suite][1]+"/assertions").observed.integer);
-			const result=jvmCallerEvidence({
-				profile,packages: [pkg],jvm,observation,checks
-				, bindingIrSha256: row.bindingIr,sourceRemovedBeforeInstallation: true
-				, relocatedBeforeInstallation: true},pkg,suite);
-			assert.deepEqual(result,expected);
-			assert.deepEqual(jvm.documentation,original.jvm.documentation);
-			assert.deepEqual(observation.results.filter(entry=>entry.status==="rejected-at-compile-time").map(entry=>entry.sourceSha256)
-				,original.observation.results.filter(entry=>entry.status==="rejected-at-compile-time").map(entry=>entry.sourceSha256));
-			observations.push({suite,route: row.path,archive: jvm.archiveSha256,result});
-			console.log(suite,row.path,profile,checks,"checks, twice");
-		}
-		finally
-		{await rm(consumer,{recursive: true,force: true});}
+		const {observation,jvm}=await replayJvmClient(dir,original,fixtures[suite]);
+		const checks=Number(observation.results.find(entry=>entry.id===jvmFixtures[suite][1]+"/assertions").observed.integer);
+		const result=jvmCallerEvidence({
+			profile,packages: [pkg],jvm,observation,checks
+			, bindingIrSha256: row.bindingIr,sourceRemovedBeforeInstallation: true
+			, relocatedBeforeInstallation: true},pkg,suite);
+		assert.deepEqual(result,expected);
+		assert.deepEqual(jvm.documentation,original.jvm.documentation);
+		assert.deepEqual(observation.results.filter(entry=>entry.status==="rejected-at-compile-time").map(entry=>entry.sourceSha256)
+			,original.observation.results.filter(entry=>entry.status==="rejected-at-compile-time").map(entry=>entry.sourceSha256));
+		observations.push({suite,route: row.path,archive: jvm.archiveSha256,result});
+		console.log(suite,row.path,profile,checks,"checks, twice");
 	}
 },parent.sharedArchives);
 assert.equal(sha256(comparison),parent.comparison);

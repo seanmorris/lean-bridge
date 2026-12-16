@@ -13,6 +13,7 @@ import {compareNugetDeployments} from "./stock-nuget-path-audit.mjs";
 import {repairedJvmWorkerPositions} from "./repaired-jvm-worker-inventory.mjs";
 import {installedSpecializationCases} from "./repaired-specialization-inventory.mjs";
 import {repairedManagedTicketPositions} from "./repaired-managed-ticket-inventory.mjs";
+import {recheckJvmFields} from "./stock-jvm-field-audit.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
@@ -256,7 +257,7 @@ export async function managedProcessAudit(family,source)
 		callbacks: recheckCallbacks,ownership: recheckOwnership
 		, "option-fin": recheckOptionReplies,subtype: recheckSubtype
 		, envelope: recheckEnvelope,specializations: recheckSpecializations
-		, ticket: recheckTicket
+		, ticket: recheckTicket,"jvm-fields": recheckJvmFields
 	};
 	assert.ok(["proof","signatures"].includes(family)||Object.hasOwn(handlers,family));
 	const full=typeof source==="function",reports={};

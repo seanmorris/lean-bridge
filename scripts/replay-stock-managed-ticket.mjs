@@ -10,7 +10,7 @@ import {brickMathRepository} from "../tests/helpers/brick-math.mjs";
 import {runCorpusApplication} from "../tests/helpers/installed-sdk-application.mjs";
 import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
 import {exchangeValues} from "./lib/candidate-exchange-placements.mjs";
-import {checkCorpusTap} from "./lib/candidate-npm-corpus.mjs";
+import {checkTicketTap} from "./lib/stock-ticket-tap.mjs";
 import {runStockComposer} from "./lib/repaired-composer-install.mjs";
 import {repairedManagedTicketPositions} from "./lib/repaired-managed-ticket-inventory.mjs";
 
@@ -85,7 +85,11 @@ try
 	const env={...process.env,LEAN_BRIDGE_JVM_APPLICATION_FUNCTIONS: "1",LEAN_BRIDGE_JVM_APPLICATION_REPLAY: handoffs,LEAN_BRIDGE_JVM_APPLICATION_OUTPUT: reports};
 	for(const key of ["GITHUB_TOKEN","GH_TOKEN","LEAN_BRIDGE_JVM_APPLICATION_C","LEAN_BRIDGE_JVM_APPLICATION_ROUTE","LEAN_BRIDGE_JVM_APPLICATION_KEEP"])delete env[key];
 	const {stdout: tap}=await runCorpusApplication(process.execPath,["--test","--test-concurrency=1","--test-reporter=tap","tests/helpers/jvm-function-fields-installed.mjs"],root,env,900000);
-	checkCorpusTap(tap,"Java and Kotlin clients retain, repack and return functions from installed Maven packages");
+	checkTicketTap(tap,"Java and Kotlin clients retain, repack and return functions from installed Maven packages",{
+		ordinary: parent.packed.ordinary.receipt
+		, reviewed: parent.packed.reviewed.receipt
+		, handoffs
+	});
 	for(const route of routes)
 	{
 		const data=await readFile(join(reports,route+".json"));

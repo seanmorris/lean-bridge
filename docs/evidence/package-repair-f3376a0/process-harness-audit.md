@@ -429,7 +429,47 @@ release, including archive identities, caller sources, compiler refusals
 and public outcomes. Only the 432 repaired JVM and 218 repaired C# positions
 enter the process index. The controls do not add positions.
 
+### Java and Kotlin field clients
+
+The [field audit](managed-jvm-fields-process-audit.json) covers 96 installed
+positions. Each release ran 12 clients twice and checked 120 expected
+compiler rejections across the three suites.
+
+Resolving a Maven coordinate does not run the application. The field replay
+installs the original collections, aliases and variants JARs and POMs for
+both author routes. It verifies the compilation failures, removes the
+handoff, then runs each client twice on a Java-base-only runtime. Both
+executions must finish with empty stderr and leave the native scratch
+directory empty. The replay compares the actual results and caller hashes
+to the authenticated producer reports. It does not rerun the producer's
+fault injection tests.
+
+Use the same Maven tools and locked feed as the corpus replay above.
+The historical control takes the first upload for each suite. The repaired
+replay checks both build reports and executes the first copy of each
+reproduced archive. The two releases are installed separately even when
+their JARs match.
+
+```sh
+for mode in historical repaired; do
+  node scripts/replay-stock-jvm-fields.mjs "$mode" "$scratch/jvm-fields-$mode.json" || exit 1
+done
+node scripts/collect-stock-managed-process-audit.mjs jvm-fields "$scratch" "$scratch/audit-jvm-fields.json"
+cmp "$scratch/audit-jvm-fields.json" docs/evidence/package-repair-f3376a0/managed-jvm-fields-process-audit.json
+```
+
 ### Ticket exchange clients
+
+The launcher in `scripts/run-candidate-managed-exchange.mjs` selects the
+JVM, .NET or PHP test entrypoint from a table. Discovery follows all three
+literal filenames, regardless of the stage selected for any particular run.
+Finding an entrypoint does not count as executing it.
+
+Node forwards a test worker's stderr as comments in the TAP stream. The
+launcher requires an empty outer stderr and checks those comments before
+accepting the reports. JVM emits the two expected receipt hashes and the
+handoff directory; PHP and .NET emit no diagnostics. A warning from a
+zero-exit worker fails even when Node reports one passing test.
 
 The original Java, Kotlin and PHP exchange callers used a build-tool helper
 that accepted stderr on success. The [Ticket audit](managed-ticket-process-audit.json)

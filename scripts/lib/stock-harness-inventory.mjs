@@ -118,14 +118,39 @@ export function inspectStockHarnessSource(path,source)
 	});
 	// Node entrypoints may be passed as argv, without an import. Keep all literal
 	// bindings for a name so shadowing cannot hide a possible command target.
-	const literals=new Map(),siblingDirs=new Set(),dispatchers=new Map();
+	const literals=new Map(),siblingDirs=new Set(),dispatchers=new Map(),tables=new Map();
 	const bind=(name,values)=>{
 		if(!values.length)return;
 		if(!literals.has(name))literals.set(name,new Set());
 		for(const value of values)literals.get(name).add(value);
 	};
+	// A launcher can select a row at runtime, e.g. const [file]=clients[stage].
+	// Collect every literal row before resolving bindings, even across scopes.
 	walk(file,node=>{
-		if(!ts.isVariableDeclaration(node)||!ts.isIdentifier(node.name))return;
+		if(!ts.isVariableDeclaration(node)||!ts.isIdentifier(node.name)
+			||!node.initializer||!ts.isObjectLiteralExpression(node.initializer))return;
+		for(const property of node.initializer.properties)
+		{
+			if(!ts.isPropertyAssignment(property)||!ts.isArrayLiteralExpression(property.initializer))continue;
+			if(!tables.has(node.name.text))tables.set(node.name.text,[]);
+			tables.get(node.name.text).push(property.initializer.elements);
+		}
+	});
+	walk(file,node=>{
+		if(!ts.isVariableDeclaration(node))return;
+		const lookup=node.initializer&&ts.isElementAccessExpression(node.initializer)?node.initializer.expression:null;
+		if(ts.isArrayBindingPattern(node.name)&&lookup&&ts.isIdentifier(lookup))
+		{
+			for(const row of tables.get(lookup.text)??[])
+				for(const [index,element] of node.name.elements.entries())
+				{
+					const cell=row[index];
+					if(!cell||ts.isSpreadElement(cell))break;
+					if(ts.isBindingElement(element)&&!element.dotDotDotToken&&ts.isIdentifier(element.name)
+						&&ts.isStringLiteralLike(cell))bind(element.name.text,[cell.text]);
+				}
+		}
+		if(!ts.isIdentifier(node.name))return;
 		const name=node.name.text;
 		const parent=node.parent.parent;
 		if(ts.isForOfStatement(parent)&&ts.isArrayLiteralExpression(parent.expression))

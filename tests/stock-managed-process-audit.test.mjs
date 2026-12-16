@@ -4,6 +4,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {managedProcessAudit} from "../scripts/lib/stock-managed-process-audit.mjs";
+import {recheckJvmFields} from "../scripts/lib/stock-jvm-field-audit.mjs";
 import {managedCorpusAudit} from "../scripts/lib/stock-managed-corpus-audit.mjs";
 
 const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file+".json",import.meta.url));
@@ -38,6 +39,7 @@ for(const [family,digest,count,positions] of [
 	, ["subtype","b1355bbb8ae00b1faa6248dcf8e0413544bd7232809b13a89e11b3ba65921a09",6,6]
 	, ["option-fin","14fd0d4faadaa0e87a82c917cd6d8e65b965b47c2a1da697fb7194f3bfc16dbb",6,8]
 	, ["jvm-workers","4572667ef07ee63ef4009270f313b7fbf9392e497b02ad3ba7301a0863a3fe88",2,40]
+	, ["jvm-fields","477cdb0827abe9773ae08c041a4ea42d6bfeb5f11f006e0efa8e740504d982a6",2,96]
 	, ["ticket","4061a37091bdeadeb9328c96ec47f392b2123b1723bf28111e49926a9c397c42",2,52]
 	, ["specializations","fc8dbe2e7b568b39ec0608833a6681d4f1ef99fb9e0597997a6c3b4776769de8",3,18]
 ]) {
@@ -52,6 +54,26 @@ for(const [family,digest,count,positions] of [
 		await assert.rejects(managedProcessAudit(family,audit));
 	});
 }
+
+test("JVM field replay rejects a substituted caller, missing compiler refusal or missing route on either product",async()=>{
+	const originals=new Map();
+	await recheckJvmFields((name,row)=>originals.set(name,row));
+	assert.equal(originals.size,2);
+	for(const [target,report] of originals)
+	{
+		assert.equal(report.observations.length,12);
+		for(const change of [
+			rows=>{rows.find(r=>r.suite==="variants"&&r.profile==="kotlin").source="0".repeat(64);}
+			, rows=>{rows[0].rejections.pop();}
+			, rows=>{rows.pop();}
+		])
+			await assert.rejects(managedProcessAudit("jvm-fields",name=>{
+				const row=structuredClone(originals.get(name));
+				if(name===target)change(row.observations);
+				return row;
+			}),error=>error instanceof assert.AssertionError&&error.message.includes(target));
+	}
+});
 
 test("Ticket process evidence cannot claim .NET, separate JVM field calls or a replay of just one release",async()=>{
 	const audit=JSON.parse(await read("managed-ticket-process-audit"));
