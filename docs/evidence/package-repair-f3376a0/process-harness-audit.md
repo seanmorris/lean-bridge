@@ -34,6 +34,24 @@ cases come from the same paired receipt validators as the installed
 matrix. The index rejects duplicate attribution between the two kinds
 of evidence. It neither grants installed credit nor removes it.
 
+### Rechecking byte-identical installs
+
+The [exact-install audit](exact-install-process-audit.json) groups 33
+guarded reports described below. Recreate the reports under the names
+in its `reports` map, including `php-direct-fin-control.json` for the
+earlier native PHP Fin control. Use a new output file:
+
+```sh
+node scripts/collect-stock-exact-install-audit.mjs "$scratch" "$scratch/exact-audit.json"
+cmp "$scratch/exact-audit.json" docs/evidence/package-repair-f3376a0/exact-install-process-audit.json
+```
+
+The collector compares whole files, then derives case IDs from the
+release validators. The 186 positions comprise 60 native PHP, 18 Python,
+22 Ruby, 14 .NET, 36 Java and 36 Kotlin cases. The nested Maven reports
+also exercise four Fin fields already attributed to the refinement audit.
+The index counts those fields only there.
+
 ## Boundary discovery
 
 `node scripts/inventory-stock-harness.mjs /absolute/new/output.json` starts from every current `stock-*`, `reinstall-*` and `run-stock-*` entrypoint. It follows static imports and literal helper references without executing uploaded code. Named/namespace/default child-process imports, aliases and promisified executors are included. Computed module loaders remain visible for review; discovery is explicitly not acceptance evidence.

@@ -22,6 +22,7 @@ import {phpExactAudit} from "./stock-php-exact-audit.mjs";
 import {witSiteProcessAudit,witObjectProcessAudit} from "./stock-wit-process-audit.mjs";
 import {originalProcessGroups} from "./stock-original-process-groups.mjs";
 import {directProcessAudit} from "./stock-direct-process-audit.mjs";
+import {exactInstallAudit} from "./stock-exact-install-audit.mjs";
 import {portableProcessAudit} from "./stock-portable-process-audit.mjs";
 import {repairedPortableResultCases} from "./repaired-portable-result.mjs";
 import {repairedWorkshopCases,repairedWorkshopSettlementCases} from "./workshop-package-repair-observations.mjs";
@@ -133,6 +134,7 @@ const derived={
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-workshop": workshopProcessCases
 	, "direct-callable": async record=>(await directProcessAudit(record)).positions
+	, "exact-install": async record=>(await exactInstallAudit(record)).positions
 	, "portable-callback-subtype": record=>portableSiteCases("callback-subtype",record)
 	, "portable-callback-checked-record": record=>portableSiteCases("callback-checked-record",record)
 	, "npm-field": npmFields
