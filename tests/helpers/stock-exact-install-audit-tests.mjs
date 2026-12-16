@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {sha256} from "../src/capsule/node.mjs";
-import {exactInstallAudit} from "../scripts/lib/stock-exact-install-audit.mjs";
+import {sha256} from "../../src/capsule/node.mjs";
+import {exactInstallAudit} from "../../scripts/lib/stock-exact-install-audit.mjs";
 
-const read=name=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
+const read=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
 const raw=await read("exact-install-process-audit.json"),record=JSON.parse(raw);
 test("the exact guarded installs cover six profiles without counting the four Maven Fin fields twice",async()=>{
 	assert.equal(sha256(raw),"05d90feea26809a6ad1e51ef6aea93fabcf0c90443e4ffd73834874e9601d858");

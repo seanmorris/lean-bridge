@@ -4,6 +4,8 @@ import {copyFile,mkdtemp,mkdir,open,readFile,readdir,rm,symlink,writeFile} from 
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
+import "./helpers/stock-direct-process-audit-tests.mjs";
+import "./helpers/stock-exact-install-audit-tests.mjs";
 import {runCleanStockApplication} from "../scripts/lib/stock-clean-exec.mjs";
 import {runInstalledJvm} from "../scripts/lib/stock-jvm-application.mjs";
 import {runTicketJvm} from "../scripts/lib/repaired-jvm-recursive-installs.mjs";

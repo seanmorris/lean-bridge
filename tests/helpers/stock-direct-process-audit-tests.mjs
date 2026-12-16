@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {canonicalJson,sha256} from "../src/capsule/node.mjs";
-import {directProcessAudit,directProcessSites} from "../scripts/lib/stock-direct-process-audit.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {directProcessAudit,directProcessSites} from "../../scripts/lib/stock-direct-process-audit.mjs";
 
-const read=file=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
+const read=file=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
 const raw=await read("direct-callable-process-audit.json"),record=JSON.parse(raw);
 const lifetime=JSON.parse(await read("direct-callable-sites.json")).cases["npm-corpus"];
 const failures=JSON.parse(await read("pulls-failures.json"));
