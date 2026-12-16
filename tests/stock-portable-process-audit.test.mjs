@@ -387,17 +387,21 @@ for(const suite of ["perl-direct-subtype","perl-envelope"])
 		await assert.rejects(portableProcessAudit(suite,async()=>stock),/ordinary-source-control-stock/u);
 	});
 
-test("Perl ownership binds both installed releases and excludes prior resource positions",async()=>{
-	const raw=await read("portable-perl-owned-process-audit");
-	assert.equal(sha256(raw),"3fb7e58de293b055cdf826fd1dad090ed30fa0025a8d60a5c08be5953984dac1");
-	const audit=JSON.parse(raw);
-	assert.deepEqual(await portableProcessAudit("perl-owned",audit),audit);
-	assert.equal(new Set(audit.positions).size,20);
-	assert.ok(!audit.positions.some(id=>/^perl\/resource\/.+\/(?:parameter|result)$/u.test(id)));
-	for(const name of ["owned-control","owned-repair"])assert.equal(audit.reports[name].prefixes.length,32);
-	audit.reports["owned-repair"].prefixes[0]="0".repeat(64);
-	await assert.rejects(portableProcessAudit("perl-owned",audit),assert.AssertionError);
-});
+for(const [suite,pin,count,installs] of [
+	["owned","3fb7e58de293b055cdf826fd1dad090ed30fa0025a8d60a5c08be5953984dac1",20,32]
+	, ["recursive","1d0c2174f536b4a6c180a42f78ac191bd3ba4c9fddb52991b9567427ac98b38d",12,16]
+])
+	test("Perl "+suite+" binds both installed releases and excludes prior resource positions",async()=>{
+		const family="perl-"+suite,raw=await read("portable-"+family+"-process-audit");
+		assert.equal(sha256(raw),pin);
+		const audit=JSON.parse(raw);
+		assert.deepEqual(await portableProcessAudit(family,audit),audit);
+		assert.equal(new Set(audit.positions).size,count);
+		assert.ok(!audit.positions.some(id=>/^perl\/resource\/.+\/(?:parameter|result)$/u.test(id)));
+		for(const stage of ["control","repair"])assert.equal(audit.reports[suite+"-"+stage].prefixes.length,installs);
+		audit.reports[suite+"-repair"].prefixes[0]="0".repeat(64);
+		await assert.rejects(portableProcessAudit(family,audit),assert.AssertionError);
+	});
 
 for(const [suite,control,repair,count] of [
 	["perl-owned","perl-owned-record-control","perl-owned-record-installs",20]

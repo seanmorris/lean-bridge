@@ -164,6 +164,7 @@ const derived={
 	, "zend-subtype": async record=>(await zendAuthorAudit("subtype",record)).positions
 	, "zend-callbacks": async record=>(await zendAuthorAudit("callbacks",record)).positions
 	, "zend-workers": async record=>(await zendInstallAudit("workers",record)).positions
+	, "zend-recursive": async record=>(await zendInstallAudit("recursive",record)).positions
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-workshop": workshopProcessCases
 	, "direct-callable": async record=>(await directProcessAudit(record)).positions
@@ -205,7 +206,7 @@ for(const [prefix,verify,suites] of [
 		"alias-callbacks","bounded-callbacks","cpan-corpus","direct-fin"
 		, "language-proof","nested","owner-fields","packet-fields"
 		, "perl-checked","perl-direct-subtype","perl-envelope","perl-owned"
-		, "perl-tariff"
+		, "perl-recursive","perl-tariff"
 		, "recursive","rust-workers","scripting-null","signatures"
 		, "specializations","ticket"
 	]]

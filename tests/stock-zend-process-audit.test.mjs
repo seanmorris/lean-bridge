@@ -59,8 +59,9 @@ import {phpExactAudit,zendAuthorAudit,zendInstallAudit} from "../scripts/lib/sto
 
 for(const [suite,pin,sites] of [
 	["workers","90efa9c2df0b167bdec59ce82cce07bf95fd825fe0d755a34e50651619c96f63",20]
+	, ["recursive","2d2201f9acebc4373bbbb70f1227a94f853348f6c10bb7fe911761675c447700",12]
 ])
-	test("guarded PHP-Wasm "+suite+" installations reproduce both releases",async()=>{
+	test("guarded PHP-Wasm "+suite+": installations reproduce both releases",async()=>{
 		const path="../docs/evidence/package-repair-f3376a0/zend-"+suite+"-process-audit.json";
 		const raw=await readFile(new URL(path,import.meta.url));
 		assert.equal(sha256(raw),pin);

@@ -1,0 +1,63 @@
+{
+  "positions": [
+    "perl/recursive/ordinary-source/parameter",
+    "perl/recursive/ordinary-source/result",
+    "perl/recursive/ordinary-source/callback-parameter",
+    "perl/recursive/ordinary-source/callback-result",
+    "perl/alias/ordinary-source/callback-parameter",
+    "perl/alias/ordinary-source/callback-result",
+    "perl/recursive/reviewed-ir/parameter",
+    "perl/recursive/reviewed-ir/result",
+    "perl/recursive/reviewed-ir/callback-parameter",
+    "perl/recursive/reviewed-ir/callback-result",
+    "perl/alias/reviewed-ir/callback-parameter",
+    "perl/alias/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "recursive-control": {
+      "baseline": "b71cd91d2438741c8833f83956e948290494a475817484a1310e8b1bc41a6f38",
+      "observed": "401a4c127811a5960bfe157b44dcd7cc0ce6651110f008d3aa85b33f6366a898",
+      "prefixes": [
+        "99caa50a65fa1c285376a8d774b1104c8bd13f6516f7aa4c4742db92d5aaa169",
+        "d28e753870f23070d76ae939220e4b54812801699044aeadf73157046e6389b7",
+        "1c78578121613c63d6ce6fca7b92c09328af5587a6717daa4d2341581b263104",
+        "788c8b6b924e086e95cca8760ed03a491654421f222ddc1168edc0af76b4b0be",
+        "8adfffb972ab43f8220e46adf8f3805f85a7fb691aaab282c57a8bd9afd7791e",
+        "b20d2d889a2d25cc779fbf1aa560517c56cb078baeb49ed80c2746ad32ca177b",
+        "283246f9001bd17eaf6b67cc1df30989323450db18d066b72eda1ec10afff414",
+        "d52b09d48aee6ac989064120147c1b3fc924db0a20cecc1f5389e93663ef76ae",
+        "d90ca341d07025bf4bdc71b84801011217d336c2a42b634ca417277770082a46",
+        "ef7b2ad6f83918de51c519af3a5f298a7f51536cdd7ab2ce7c5f7fbf3dcf17b9",
+        "b683f6596305239654036e403a6c70357767164f3449f680e36bd115dafdbd54",
+        "a6c6587f570ec5fae767da475686bd469eacdf1f341cb3dc614d7b177543f5c4",
+        "fe3824a9c63bc4648d510dd9399f54f2252ed4aea9a3e0d8c202da45385b8112",
+        "e624cf406a7b22273f56d68ac5d90992914c917afbba10f9ffb0e9e66f3f0340",
+        "48cde24b9f3e8b640882b5cdb2c131cbb9f11b78f9cb9099eda0e573594c5689",
+        "857eb2ba04d15a2ca07d8725763787fb3e4fd42755359a54554d21a6bac2edcb"
+      ]
+    },
+    "recursive-repair": {
+      "baseline": "4b1f939e94298e3de6f177d334548669c37d4cefff8dfc0c2d07d55d3880ebec",
+      "observed": "7548904b9d444683028dd9eb75aac7345b8500a68a457124e15d85931883c834",
+      "prefixes": [
+        "184842936b4159470d9d127cfb2d2698d32ecf4c46bd787dec5117ead9021e9f",
+        "e37843bc2002f36c77cc394c82270bff39fa1203ba660f491b8f4bcce08691af",
+        "50c7c314b4f17b9d5b43cd6fee01874e5bce8c90a6c13ead55e6e933d55b5bed",
+        "71ae2273759db68a8dd32461bc07220aa2530951439f6abe76efa2a9663ecada",
+        "d5ad08fb11931fb293a190b9bf558d4ad94df1907bb34998b11c32d43c008073",
+        "51afb2d058961750bb8e0e2f9e75191ea304f5670b37d203b2abb27ee1d49191",
+        "58ff87175d8848d694949affa4fdec0577383361b1bb0de27672e5e34658421a",
+        "3ffcb596778da860e1f1f951b529e0d3a79bdd8e52fb9d5bd69ba4e4a5ec814d",
+        "dfb98bf9e992f9924b18db54366e7d20aee8d77210eb038e8ce31293f16f81df",
+        "30e0f187d9c2e5f960e3b40ba2866a33d8c964945eaf262f08e8b450392e548d",
+        "9f299cfda6115c6bb1e850ee555dee8859ba8d5ec04a903125685f6fefb734eb",
+        "4a0f51e2037e6821c4d11b7681d044624c6e13de930cf4a53234cc1c4a508295",
+        "f1345d8bc2ff30962c4bb87c2f0c680ae22670a42e9f7373ae9b96160eb96399",
+        "102f7f3175ff98ed0d378a61096124828371f930351e528a7af5d0033aecde64",
+        "3b3fcf44d798467a9fe9dc8e95a3610b8547d13d4902f16f568618f4088a4df7",
+        "bdcd65367c94f7a898550836114a3ac27f1e5bbfc46a393e1d52f14276e28f48"
+      ]
+    }
+  },
+  "suite": "perl-recursive"
+}

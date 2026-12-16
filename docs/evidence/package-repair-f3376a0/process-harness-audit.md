@@ -1446,6 +1446,29 @@ for the control and repaired packages. Name the control output
 Keep it beside `zend-workers.json` in the same scratch directory. Run
 `node scripts/collect-stock-zend-process-audit.mjs workers "$scratch" "$scratch/workers-audit.json"`.
 
+### Recursive PHP-Wasm callbacks
+
+The [recursive audit](zend-recursive-process-audit.json) compares the
+entire original and repaired installer reports with their own retained
+copies. The 12 positions include direct recursive arguments and results
+and both recursive and alias callback directions on both author routes.
+The browser digest for the independent installation comes from
+`installs[route].stages.installed.browser.executable`. The hosted build
+used a different browser, recorded under `tools.chromium`.
+
+Use the [recursive package inputs](README.md#php-wasm-in-node-and-chromium)
+and point `CHROMIUM_PATH` at the matching Chromium binary:
+
+```sh
+export CHROMIUM_PATH=/usr/lib/chromium/chromium
+node scripts/replay-candidate-zend-recursive.mjs --install-control \
+  "$PHP_WASM_0_1_0_TARBALL" "$EARLIER_PRODUCT" "$scratch/zend-recursive-install-control.json"
+node scripts/replay-candidate-zend-recursive.mjs --install-repaired \
+  "$PHP_WASM_0_1_0_TARBALL" 0895ddc73ec5db78d5a833495f285bd265fe25eb \
+  49039832605 150843319986 "$PRODUCT" "$scratch/zend-recursive-installs.json"
+node scripts/collect-stock-zend-process-audit.mjs recursive "$scratch" "$scratch/recursive-audit.json"
+```
+
 ## PHP-Wasm bounds, defaults and specializations
 
 Six application receipts matched byte for byte under the guarded Node and Chromium launchers. Both callers ran in all twelve execution modes before and after relocation on both author routes. The [direct Fin control](zend-direct-fin-control.json) and [repaired installs](zend-direct-fin-installs.json) recheck four parameter and result positions. The [defaults control](zend-signature-defaults-control.json), [repaired defaults](zend-signature-defaults-installs.json), [dependent bounds](zend-signature-dependent-installs.json) and [specializations](zend-signature-specializations-installs.json) recheck ten signature positions. The latter two suites have no separate control in this batch.
@@ -1579,6 +1602,24 @@ field against the original report, including XS traces and caller results.
 
 ```sh
 node scripts/collect-stock-portable-process-audit.mjs perl-owned "$scratch" "$scratch/owned-audit.json"
+```
+
+## Recursive Perl callbacks
+
+The [recursive callback audit](portable-perl-recursive-process-audit.json)
+checks 16 installs per release. Both author routes ran on four Perl builds
+in both XS modes. Every caller ran again after relocation. The 12 positions
+cover recursive parameters and results, both recursive callback directions
+and both alias callback directions for each route.
+
+Follow the [recursive CPAN instructions](README.md#recursive-callbacks-in-perl)
+with separate handoffs and result directories. Save the two installer
+reports as `recursive-control.json` and `recursive-repair.json`. As with
+owned records, only the digest of each private installation directory
+is stored separately. The collector checks both complete reports:
+
+```sh
+node scripts/collect-stock-portable-process-audit.mjs perl-recursive "$scratch" "$scratch/recursive-perl-audit.json"
 ```
 
 ## Perl direct Subtype
