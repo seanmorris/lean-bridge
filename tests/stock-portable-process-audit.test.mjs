@@ -386,6 +386,30 @@ for(const suite of ["perl-direct-subtype","perl-envelope"])
 		await assert.rejects(portableProcessAudit(suite,async()=>stock),/ordinary-source-control-stock/u);
 	});
 
+for(const [suite,control,repair,count] of [
+	["perl-owned","perl-owned-record-control","perl-owned-record-installs",20]
+	, ["perl-recursive","perl-recursive-install-control","perl-recursive-installs",12]
+])
+	test(suite+" keeps private prefixes separate from XS objects and execution results",async()=>{
+		const load=async name=>JSON.parse(await read(name.endsWith("-control")?control:repair));
+		const capture=async change=>portableProcessAudit(suite,async name=>{
+			const report=await load(name);
+			const row=report.routes.at(-1).calls.at(-1).rows[1];
+			row.files="f".repeat(64);
+			if(name.endsWith("-repair"))change(row);
+			return report;
+		});
+		const receipt=await capture(()=>{});
+		assert.equal(receipt.positions.length,count);
+		assert.ok(!receipt.positions.some(id=>/^perl\/resource\/.+\/(?:parameter|result)$/u.test(id)));
+		assert.deepEqual(await portableProcessAudit(suite,receipt),receipt);
+		for(const change of [
+			row=>{row.traces.component.xs="5".repeat(64);}
+			, row=>{row.relocated.result=null;}
+			, row=>{row.files="short";}
+		])await assert.rejects(capture(change),assert.AssertionError);
+	});
+
 for(const [suite,digests] of [["cursor",5],["pair",7]])
 	test("Perl "+suite+" keeps installer metadata separate from the loaded providers",async()=>{
 		const load=async name=>{

@@ -14,7 +14,7 @@ import {pythonWorkerBehavior,runPythonWorkerClient} from "../scripts/lib/candida
 import {runOfflineLinuxConsumer} from "../scripts/lib/repaired-perl-tariff-container.mjs";
 import {runCpanConsumer,runTariffConsumer} from "../scripts/lib/repaired-perl-corpus-worker.mjs";
 import {inspectStockHarnessSource,inventoryStockHarness,packageRepairHarnessRoots} from "../scripts/lib/stock-harness-inventory.mjs";
-import {reconcileProcessGroups} from "../scripts/lib/stock-process-reconciliation.mjs";
+import {reconcileProcessGroups,requireCompleteProcessAudit} from "../scripts/lib/stock-process-reconciliation.mjs";
 import {originalProcessGroups} from "../scripts/lib/stock-original-process-groups.mjs";
 import {assertRelocatedPackageSet,checkedPackageSetVerification,createPackageSetHandoff} from "./helpers/package-set.mjs";
 
@@ -56,6 +56,20 @@ test("process receipts index installed cases once without claiming the remainder
 	for(const ids of [[],["node/a"],["node/b","node/b"],["unknown"]])
 		assert.throws(()=>reconcileProcessGroups(installed,{groups,original: new Map([["bad",ids]])}),assert.AssertionError);
 });
+test("release process coverage rejects gaps, overlaps and a different installed matrix size",()=>{
+	const installed=["node/a","python/b","php/c"];
+	const groups=new Map([["current",["node/a","php/c"]]]);
+	const original=new Map([["strict",["python/b"]]]);
+	const report=()=>reconcileProcessGroups(installed,{groups,original});
+	requireCompleteProcessAudit(report(),3);
+	assert.throws(()=>requireCompleteProcessAudit(report(),4),/installed matrix/u);
+	groups.set("duplicate",["php/c"]);
+	assert.throws(()=>requireCompleteProcessAudit(report(),3),/Overlapping process audits: php\/c/u);
+	groups.delete("duplicate");
+	original.clear();
+	assert.throws(()=>requireCompleteProcessAudit(report(),3),/Missing process evidence: python=1/u);
+});
+
 test("original process groups use verified receipts without double-counting Cargo array fields",async()=>{
 	const read=name=>readFile(new URL("../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
 	const original=await originalProcessGroups(read);

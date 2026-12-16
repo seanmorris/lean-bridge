@@ -140,7 +140,7 @@ import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inve
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist",check=options[0]==="--check";
 const processIndex=check&&options[1]==="--process-audits";
-if(processIndex)assert.deepEqual(options.slice(2),options.length>2?["--ids"]:[]);
+if(processIndex)assert.ok(options.length===2||(options.length===3&&["--ids","--require-complete"].includes(options[2])));
 else assert.deepEqual(options,worklist?["--worklist"]:check?["--check"]:[]);
 const cwd=fileURLToPath(new URL("../",import.meta.url));
 const shape=rev=>execFileSync("git",["rev-parse",rev+":docs/type-surface.v1.json"],{cwd,encoding: "utf8"}).trim();
@@ -412,8 +412,9 @@ if(check)
 	assert.equal(summary.needsRepairedEvidence,0);
 	if(processIndex)
 	{
-		const {reconcileProcessGroups,retainedProcessGroups}=await import("./lib/stock-process-reconciliation.mjs");
+		const {reconcileProcessGroups,retainedProcessGroups,requireCompleteProcessAudit}=await import("./lib/stock-process-reconciliation.mjs");
 		report.processAuditIndex=reconcileProcessGroups(current,await retainedProcessGroups(),options[2]==="--ids");
+		if(options[2]==="--require-complete")requireCompleteProcessAudit(report.processAuditIndex,summary.installable);
 	}
 }
 console.log(JSON.stringify(report,null,2));

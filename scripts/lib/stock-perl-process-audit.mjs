@@ -12,9 +12,55 @@ import {installedPerlCursorCases} from "./perl-cursor-keys.mjs";
 import {installedPerlPairCases} from "./perl-pair-keys.mjs";
 import {checkStockPerlCursorReceipt} from "./stock-perl-cursor-installs.mjs";
 import {checkStockPerlPairReceipt} from "./stock-perl-pair-installs.mjs";
+import {installedPerlOwnedPositions} from "./repaired-perl-owned-inventory.mjs";
+import {installedRecursivePerl} from "./repaired-perl-recursive-installs.mjs";
 
 const hash=value=>sha256(canonicalJson(value));
 const read=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name+".json",import.meta.url));
+
+/**
+ * The early ownership and recursive installers recorded a single digest of
+ * the entire private CPAN prefix. Compare everything else exactly, including
+ * each loaded module, XS object, installation trace and relocation outcome.
+ *
+ * @param suite - Original downstream caller family.
+ * @param source - Canonical application report reader or retained hashes.
+ */
+export async function perlNamedAudit(suite,source)
+{
+	assert.ok(["perl-owned","perl-recursive"].includes(suite));
+	const owned=suite==="perl-owned",collect=typeof source==="function";
+	const bytes=name=>read(name.slice(0,-5));
+	// The owned record also exercises resource arguments and results already
+	// attributed to the language corpus. The release validator checks this set.
+	const prior=["ordinary-source","reviewed-ir"].flatMap(route=>
+		["parameter","result"].map(site=>"perl/resource/"+route+"/"+site));
+	const positions=owned?await installedPerlOwnedPositions(bytes,new Set(prior)):await installedRecursivePerl(bytes,new Set());
+	const reports={};
+	for(const stage of ["control","repair"])
+	{
+		const base=owned?"perl-owned-record":"perl-recursive";
+		const suffix=stage==="repair"?"installs":owned?"control":"install-control";
+		const raw=await read(base+"-"+suffix),expected=JSON.parse(raw);
+		const name=suite.slice(5)+"-"+stage,fresh=collect?await source(name):null;
+		const prefixes=[];
+		for(const [i,route] of expected.routes.entries())
+			for(const [j,call] of route.calls.entries())
+				for(const [k,row] of call.rows.entries())
+				{
+					const value=collect?fresh.routes[i].calls[j].rows[k].files:source.reports[name].prefixes[prefixes.length];
+					assert.match(value,/^[a-f0-9]{64}$/u);
+					prefixes.push(value);
+					row.files=value;
+				}
+		assert.equal(prefixes.length,owned?32:16);
+		if(collect)assert.deepEqual(fresh,expected,name);
+		reports[name]={baseline: sha256(raw),prefixes,observed: hash(expected)};
+	}
+	const record={suite,positions,reports};
+	if(!collect)assert.deepEqual(source,record);
+	return record;
+}
 
 /**
  * CPAN writes two records per distribution and one shared perllocal.pod.

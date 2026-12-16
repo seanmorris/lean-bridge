@@ -190,6 +190,23 @@ export async function retainedProcessGroups()
 }
 
 /**
+ * Final release check. Exploratory reports may list gaps and overlaps; the
+ * release must have exactly one process attribution for each installed case.
+ *
+ * @param index - Reconstructed process index, never a caller-supplied file.
+ * @param installed - Number of cases in the authenticated installed matrix.
+ */
+export function requireCompleteProcessAudit(index,installed)
+{
+	const duplicate=Object.keys(index.overlaps);
+	assert.equal(duplicate.length,0,"Overlapping process audits: "+duplicate.join(", "));
+	const missing=Object.entries(index.profiles).filter(([,p])=>p.unclassified>0)
+		.map(([profile,p])=>profile+"="+p.unclassified);
+	assert.equal(index.unclassified,0,"Missing process evidence: "+missing.join(", ")+"; use --process-audits --ids to list cases");
+	assert.equal(index.indexed+index.original,installed,"Process index does not match the installed matrix");
+}
+
+/**
  * Partition verified installed IDs by presence in a dedicated process audit.
  * Other evidence (including original checked runners) is outside this index.
  *

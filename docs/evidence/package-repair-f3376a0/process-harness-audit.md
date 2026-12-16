@@ -26,6 +26,13 @@ installed ID once, lists overlapping reports and rejects compiler controls
 or unknown IDs. It reconstructs indirect lists from the original receipts.
 The audit tests authenticate the reports; the index does not replace them.
 
+For the final release check, run
+`node scripts/compare-package-repair-coverage.mjs --check --process-audits --require-complete`.
+This exits unsuccessfully if any installed case has no process evidence
+or appears in more than one audit. It also checks the total against
+the installed matrix. Use `--ids` instead of `--require-complete` to
+investigate a failure.
+
 `notIndexed` means no separate process audit lists that case. It splits
 into `original` (the original installer already checked diagnostics) and
 `unclassified` (still to inspect). With `--ids`, use `originalCases` to
