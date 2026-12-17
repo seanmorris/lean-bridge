@@ -481,6 +481,41 @@ const fixtureGate = async ({ outputRoot, mutateSecond = null, inspectIsolation =
 	});
 };
 
+test("universal release analysis selects only the graph-pinned Alpha before building", async t => {
+	const root = await mkdtemp(join(tmpdir(), "lean-bridge-release-analysis-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	const spike = "poc/lean-link-spike";
+	const lock = `${spike}/graph-lock.json`;
+	const alpha = `${spike}/bindings/alpha.binding-ir.json`;
+	await mkdir(join(root, spike, "bindings"), { recursive: true });
+	for(const path of ["lean-toolchain", "package.json", lock, alpha])
+		await writeFile(join(root, path), await readFile(path));
+	await writeFile(join(root, "unrelated.binding-ir.json"), "not a selected contract");
+	let calls = 0;
+	const check = output => runReproducibilityGate({
+		projectRoot: root, outputRoot: join(root, output)
+		, sourcePreparer: async () => ({
+			roots: [root, root]
+			, source: {
+				repository: "https://github.com/seanmorris/lean-bridge"
+				, projectPath: "."
+				, revision: "1".repeat(40), tree: "2".repeat(40)
+				, flakeLockSha256: "3".repeat(64)
+			}
+		})
+		, build: async () => {
+			calls++;
+			throw Object.assign(new Error("Reached build A"), { code: "build-probe" });
+		}
+	});
+	await assert.rejects(check("valid"), { code: "build-probe" });
+	const graph = JSON.parse(await readFile(lock));
+	graph.libraries[0].bindingIr.semanticSha256 = "0".repeat(64);
+	await writeFile(join(root, lock), canonicalJson(graph));
+	await assert.rejects(check("tampered"), { code: "universal-fixture-binding-ir-mismatch" });
+	assert.equal(calls, 1);
+});
+
 test("build B cannot inherit build A source, output, or writable store markers", async () => {
   const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-release-isolation-"));
   try

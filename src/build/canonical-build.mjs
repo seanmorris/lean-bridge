@@ -943,6 +943,36 @@ const buildPlainComponentProject = async ({
 };
 
 /**
+ * Select the same graph-locked contract for release analysis and build planning.
+ *
+ * @param root - Universal fixture checkout.
+ * @param signal - Optional cancellation signal.
+ */
+export const inspectUniversalFixture = async (root, signal = undefined) => {
+	// The repository's universal fixture has its own package projections.
+	// Reviewed contracts in tests and evidence do not select this API.
+	const inspected = await inspectLeanProject(root, { signal });
+	const graph = JSON.parse(await readFile(join(root, "poc/lean-link-spike/graph-lock.json"), "utf8"));
+	const path = "poc/lean-link-spike/bindings/alpha.binding-ir.json";
+	const bytes = await readFile(join(root, path));
+	const document = parseBindingIr(bytes.toString("utf8"));
+	const semanticSha256 = hashBindingIr(document);
+	const matching = graph.libraries.filter(library => library.id === document.component.id);
+	const binding = matching[0]?.bindingIr;
+	if(matching.length !== 1
+		|| binding?.path !== "bindings/alpha.binding-ir.json"
+		|| binding.sha256 !== sha256(bytes)
+		|| binding.semanticSha256 !== semanticSha256
+		|| inspected.inputs.find(input => input.path === path)?.sha256 !== sha256(bytes)
+	) {
+		fail("universal-fixture-binding-ir-mismatch", "The universal fixture requires its exact graph-pinned Alpha contract");
+	}
+	const analysis = { ...inspected, adapterHints: []
+		, bindingIr: { origin: "existing-validated", path, semanticSha256, document } };
+	return { analysis, runtime: graph.runtime };
+};
+
+/**
  * Builds canonical project from validated inputs with deterministic output suitable for the isolated component build pipeline.
  *
  * @param root0 - Named inputs and dependency overrides used to build canonical project.
@@ -1057,27 +1087,8 @@ export const buildCanonicalProject = async ({
 	{
 		if(root === engine)
 		{
-			// The repository's universal fixture has its own package projections.
-			// Reviewed contracts in tests and evidence do not select this API.
-			const inspected = await inspectLeanProject(root, { signal });
-			const graph = JSON.parse(await readFile(join(engine, "poc/lean-link-spike/graph-lock.json"), "utf8"));
-			const path = "poc/lean-link-spike/bindings/alpha.binding-ir.json";
-			const bytes = await readFile(join(root, path));
-			const document = parseBindingIr(bytes.toString("utf8"));
-			const semanticSha256 = hashBindingIr(document);
-			const matching = graph.libraries.filter(library => library.id === document.component.id);
-			const binding = matching[0]?.bindingIr;
-			if(matching.length !== 1
-				|| binding?.path !== "bindings/alpha.binding-ir.json"
-				|| binding.sha256 !== sha256(bytes)
-				|| binding.semanticSha256 !== semanticSha256
-				|| inspected.inputs.find(input => input.path === path)?.sha256 !== sha256(bytes)
-			) {
-				fail("universal-fixture-binding-ir-mismatch", "The universal fixture requires its exact graph-pinned Alpha contract");
-			}
-			const analysis = { ...inspected, adapterHints: []
-				, bindingIr: { origin: "existing-validated", path, semanticSha256, document } };
-			componentPlan = createComponentBuildPlan({ analysis, runtime: graph.runtime, targets });
+			const { analysis, runtime } = await inspectUniversalFixture(root, signal);
+			componentPlan = createComponentBuildPlan({ analysis, runtime, targets });
 		}
 		else
 		{
