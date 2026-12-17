@@ -208,7 +208,7 @@ for(const [prefix,verify,suites] of [
 		, "perl-checked","perl-cursor","perl-direct-fin"
 		, "perl-direct-subtype","perl-envelope"
 		, "perl-fin","perl-owned","perl-pair","perl-proof"
-		, "perl-recursive","perl-tariff"
+		, "perl-recursive","perl-signatures","perl-tariff"
 		, "recursive","rust-workers","scripting-null","signatures"
 		, "specializations","ticket"
 	]]

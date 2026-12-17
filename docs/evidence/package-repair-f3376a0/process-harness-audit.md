@@ -1733,6 +1733,26 @@ node scripts/check-successor-perl-fin-upload.mjs "$scratch/producer-repair.json"
 node scripts/collect-stock-portable-process-audit.mjs perl-fin "$scratch" "$scratch/fin-audit.json"
 ```
 
+## Perl defaults, dependent bounds and specializations
+
+The [signature audit](portable-perl-signatures-process-audit.json)
+compares 12 reports: three suites, two author routes and two releases.
+Each report covers four Perl builds and both XS modes. The 96 installs
+check [ten signature positions](README.md#optional-dependent-and-specialized-perl-signatures).
+The audit accepts fresh private prefix hashes but requires the same
+interpreter, runtime, package resolution and public observations.
+
+```sh
+for suite in defaults dependent specializations; do
+  for route in ordinary-source reviewed-ir; do
+    name="$scratch/perl-signatures-stock-$suite-${route%%-*}"
+    node scripts/reinstall-stock-perl-signatures.mjs "$EARLIER_PRODUCT" "$PERL_PREFIXES" "$suite" "$route" "$name-control.json"
+    node scripts/reinstall-stock-perl-signatures.mjs --repair "$PRODUCT" "$PERL_PREFIXES" "$suite" "$route" "$name-repair.json"
+  done
+done
+node scripts/collect-stock-portable-process-audit.mjs perl-signatures "$scratch" "$scratch/signatures-audit.json"
+```
+
 ## Perl direct Subtype
 
 The [direct Subtype audit](portable-perl-direct-subtype-process-audit.json)
