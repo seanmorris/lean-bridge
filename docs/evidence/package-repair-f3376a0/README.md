@@ -25,8 +25,23 @@ pairs each path with its SHA-256 at `5f6cc9d`. The
 [lint policy](../../../scripts/lib/installed-release-style.mjs) checks the text
 ESLint receives. Only that exact path and digest qualify for the listed
 indentation, operator placement, comma placement, spacing and JSDoc exceptions.
-Changed text or a copied file gets the ordinary rules. Parse errors, constant
-conditions, unused bindings and other correctness diagnostics still fail lint.
+Changed text or a copied file gets the ordinary rules. ESLint still reports
+all correctness diagnostics.
+
+Ten TypeScript clients deliberately put invalid calls inside `if (false)`
+so the compiler checks them without executing them. One unused assignment
+also checks that a synchronous `Meter` is not a `Promise<Meter>`.
+`npm run lint` runs ESLint once over the repository and
+[checks these 11 diagnostics](../../../scripts/lib/installed-release-lint.mjs)
+as negative test results. Each must match the reviewed path, source hash,
+rule, severity, message and location. A missing client, a missing or changed
+diagnostic, or any additional error or warning fails the command.
+Running ESLint directly still shows the 11 errors.
+
+Run `node --test tests/helpers/installed-release-negative-types.mjs` to check
+the lint contract and both sets of archived declarations. The TypeScript
+tests remove only the expected-error directives in memory and require the
+16 intended compiler errors on each authoring route.
 
 When replacing an input, remove its entry and verify the new package or client.
 Do not refresh a digest to clear a lint failure. Run

@@ -8,7 +8,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import test from "node:test";
+import { ESLint } from "eslint";
 import ts from "typescript";
+import { checkReleaseLint } from "../../scripts/lib/installed-release-lint.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 
 const fixture = path => resolve("tests/fixtures", path);
@@ -34,6 +36,30 @@ const inputs = new Map(["observer", "host-field"].map(name => [
 	, readFileSync(fixture("structured-types/tariff-" + name + ".d.mts"), "utf8")
 ]));
 const roots = [...clients.keys()].map(fixture);
+test("lint requires every exact negative-client finding and no other diagnostics", async () => {
+	const results = await new ESLint().lintFiles(roots);
+	assert.equal(results.length, 10);
+	assert.equal(checkReleaseLint(results).length, 11);
+	const [first, ...rest] = results;
+	const [message] = first.messages;
+	assert.throws(() => checkReleaseLint(rest), /Missing lint clients/u);
+	for(const change of [
+		{ source: first.source + "\n" }
+		, { filePath: first.filePath + ".copy" }
+		, { messages: [] }
+		, { messages: [message, message] }
+		, ...[
+			{ line: message.line + 1 }, { column: 1 }, { endColumn: 99 }
+			, { messageId: "other" }, { message: "changed" }, { ruleId: "no-undef" }
+			, { severity: 1 }, { fatal: true }
+		].map(fields => ({ messages: [{ ...message, ...fields }] }))
+	]) assert.throws(() => checkReleaseLint([{ ...first, ...change }, ...rest]));
+	const other = { filePath: resolve("src/other.mjs"), messages: [] };
+	assert.equal(checkReleaseLint([...results, other]).length, 11);
+	for(const severity of [1, 2])
+		assert.throws(() => checkReleaseLint([...results, { ...other, messages: [{ ...message, severity }] }]));
+});
+
 const expected = [];
 for(const [path, codes] of clients)
 {

@@ -1690,7 +1690,7 @@
     "test:consumer:native": "nix --extra-experimental-features 'nix-command flakes' build .#universal-release-bundle --out-link build/consumer-universal-bundle && nix --extra-experimental-features 'nix-command flakes' develop . --command node scripts/test-native-consumers.mjs --bundle build/consumer-universal-bundle",
     "test:consumer:wasi": "nix --extra-experimental-features 'nix-command flakes' build .#universal-release-bundle --out-link build/consumer-universal-bundle && nix --extra-experimental-features 'nix-command flakes' develop . --command node scripts/test-wasi-consumer.mjs --bundle build/consumer-universal-bundle",
     "acceptance:plain-project-package": "node scripts/check-plain-project-package.mjs",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "node scripts/lint.mjs",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p jsconfig.checked.json --pretty false",
     "test": "npm run build:link-spike && npm run build:lean-link-spike && npm run build:lean-link-spike:threaded && npm run build:performance-wasm && npm run build:performance-scaling && node --test tests/**/*.test.mjs",
