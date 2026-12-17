@@ -298,6 +298,42 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "4411db50583a276a237806fc00e6a755e2699aeb",
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "7342eb2c7cf2b17585099348f371582d3527afda503ec6b15c9b7eb3a9ae593e",
+      "currentSha256": "69e34ceb6bf3191048ac18f17305f68bc8106c112937152b738b94af8cb97179",
+      "edits": [
+        {
+          "start": 1081120,
+          "current": "          \"sha256\": \"52fe2c0cac2974e61d856876c62df4f36d627ae74c1c14f419f2cd91a1b6264d\"\n",
+          "previous": "          \"sha256\": \"9a956e1ae139d30a8456c11c6775f001c1b3cdf5ed1d75a3b440b019b5e0c167\"\n"
+        },
+        {
+          "start": 1094830,
+          "current": "          \"sha256\": \"52fe2c0cac2974e61d856876c62df4f36d627ae74c1c14f419f2cd91a1b6264d\"\n",
+          "previous": "          \"sha256\": \"9a956e1ae139d30a8456c11c6775f001c1b3cdf5ed1d75a3b440b019b5e0c167\"\n"
+        },
+        {
+          "start": 1419270,
+          "current": "          \"sha256\": \"52fe2c0cac2974e61d856876c62df4f36d627ae74c1c14f419f2cd91a1b6264d\"\n",
+          "previous": "          \"sha256\": \"9a956e1ae139d30a8456c11c6775f001c1b3cdf5ed1d75a3b440b019b5e0c167\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "4411db50583a276a237806fc00e6a755e2699aeb",
+      "path": "site/workflows.test.mjs",
+      "previousSha256": "9a956e1ae139d30a8456c11c6775f001c1b3cdf5ed1d75a3b440b019b5e0c167",
+      "currentSha256": "52fe2c0cac2974e61d856876c62df4f36d627ae74c1c14f419f2cd91a1b6264d",
+      "edits": [
+        {
+          "start": 2542,
+          "current": "\tconst perl = exports.split(\"## Native Perl exports\")[1].split(\"\\n## \")[0];\n\tassert.match(perl, /Open generics and dependent signatures outside the supported direct earlier-Nat `Fin` parameter form are not admitted/);\n\tassert.match(perl, /\\[copied tasks and streams\\]\\(\\.\\.\\/publish\\/cpan\\.md#export-tasks-and-streams\\)/);\n\tassert.match(perl, /\\[Tasks that call Perl\\]\\(\\.\\.\\/publish\\/cpan\\.md#export-a-task-that-calls-perl\\) can retain a Perl callback until the task settles/);\n\tassert.match(perl, /This Perl ownership profile does not provide asynchronous delivery/);\n",
+          "previous": "\tassert.match(exports, /Open generics, dependent signatures outside the supported direct earlier-Nat `Fin` parameter form, asynchronous operations and retained host callbacks require further work/);\n"
+        }
+      ]
+    },
+    {
       "baseline": "079d90379cc613a25a45d32e21c9a7389abeee51",
       "path": "docs/type-surface.v1.json",
       "previousSha256": "df0b5e61cf73a131b0736fa6c5a4f99b4aff7d56a97e4d14de3592c4d1f77caa",
