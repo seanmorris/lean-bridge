@@ -6,6 +6,8 @@ import {join,resolve} from "node:path";
 import {tmpdir} from "node:os";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {candidateProbeTestRoot,originalProbe} from "./helpers/candidate-probe-test-root.mjs";
+import {phpProbeHeaderWitness,phpRecursiveNativeProbe} from "../scripts/lib/candidate-php-recursive-header.mjs";
 import {nativeRecursiveCallableExports as exportsList,nativeRecursiveCallableArities as arities} from "./helpers/native-recursive-callable-fixture.mjs";
 import {recursivePortableReview} from "../scripts/lib/candidate-portable-recursive.mjs";
 import {stageObservedPackageTest} from "../scripts/lib/candidate-handoff-observer.mjs";
@@ -13,10 +15,21 @@ import {recursiveComposerTitle} from "../scripts/lib/candidate-recursive-compose
 import {checkRecursiveComposerCaptures,originalPhpRecursive,stagePhpRecursiveCompiler} from "../scripts/lib/repaired-php-recursive-builds.mjs";
 test("observe the repaired PHP compiler without replacing either public consumer",async t=>{
 	const cwd=resolve("."),control=await originalPhpRecursive();
-	for(const [p,h] of Object.entries(control.inputs))assert.equal(sha256(await readFile(join(cwd,p))),h,p);
+	for(const [p,h] of Object.entries(control.inputs))
+	{
+		const bytes=p==="tests/helpers/"+phpRecursiveNativeProbe
+			?await originalProbe(phpRecursiveNativeProbe,phpProbeHeaderWitness.original)
+			:await readFile(join(cwd,p));
+		assert.equal(sha256(bytes),h,p);
+	}
 	const dir=await mkdtemp(join(tmpdir(),"lb-php-recursive-preflight-"));t.after(()=>rm(dir,{recursive: true}));
 	const folder=join(dir,"captures"),scratch=join(dir,"stage");await mkdir(folder);
-	const file=control.suite+".test.mjs",entry=await stageObservedPackageTest(cwd,file,scratch,folder);await stagePhpRecursiveCompiler(scratch);
+	const file=control.suite+".test.mjs";
+	const root=await candidateProbeTestRoot(dir,file,[
+		"php-recursive-callable-acceptance.mjs"
+		, "php-recursive-callable-probes.mjs",phpRecursiveNativeProbe
+	],phpProbeHeaderWitness.original);
+	const entry=await stageObservedPackageTest(root,file,scratch,folder);await stagePhpRecursiveCompiler(scratch);
 	assert.equal(sha256(await readFile(entry)),control.test);await assert.rejects(stagePhpRecursiveCompiler(scratch));
 	const env={...process.env,LEAN_BRIDGE_PHP_RECURSIVE_CALLABLE_TEST: "0"};delete env.NODE_TEST_CONTEXT;
 	const tap=execFileSync(process.execPath,["--test","--test-reporter=tap","--test-concurrency=1","--test-name-pattern=^"+recursiveComposerTitle+"$",entry],{cwd,env,encoding: "utf8"});

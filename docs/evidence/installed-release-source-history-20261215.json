@@ -298,6 +298,356 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "config/checked-javascript.json",
+      "previousSha256": "131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a",
+      "currentSha256": "43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f",
+      "edits": [
+        {
+          "start": 87055,
+          "current": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/backends/jvm/owned-host-records.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n\t\t{\n\t\t\t\"path\": \"src/backends/perl/owned-host-records.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n\t\t{\n\t\t\t\"path\": \"src/backends/php/owned-host-records.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n\t\t{\n\t\t\t\"path\": \"src/backends/php/owned-zend-host-records.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n\t\t{\n\t\t\t\"path\": \"src/release/linux-sdk-layout.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "docs/consume/wit-wasi.md",
+      "previousSha256": "df78913c2900f18508bcc48003e4994160fd0679c0686cab3541bd468ce11022",
+      "currentSha256": "98a2d1a3420047dac340fd3554acf4aa77a1c0ec90185b558cf2ef91facbfe3d",
+      "edits": [
+        {
+          "start": 89082,
+          "current": "### Retain a function field\n\nA function field belongs to its result owner. Retain the function before\nreleasing that owner if you need it later. A host callback supplied for one\ncall does not acquire a longer lifetime just because Lean returns it inside\na record. See the [installed Wasmtime example](../evidence/wit-function-fields-20261126.md)\nfor the difference and the generated retain and release calls.\n\n",
+          "previous": ""
+        },
+        {
+          "start": 140934,
+          "current": "",
+          "previous": "A function field belongs to its result owner. Retain the function before\nreleasing that owner if you need it later. A host callback supplied for one\ncall does not acquire a longer lifetime just because Lean returns it inside\na record. See the [installed Wasmtime example](../evidence/wit-function-fields-20261126.md)\nfor the difference and the generated retain and release calls.\n\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "tests/helpers/nominal-subtype-wit-ci-workflow-tests.mjs",
+      "previousSha256": "96f1c3fa49d1a06588409fe9229940b694399b408023df529beec000e8b74e45",
+      "currentSha256": "5ccaa7e38094c7ca9415c54a7688b89d762d6056317064a956a9e520d8024207",
+      "edits": [
+        {
+          "start": 2210,
+          "current": "\tconst qualifications = bodyOf(source, \"wasi-qualifications\");\n",
+          "previous": ""
+        },
+        {
+          "start": 3976,
+          "current": "\t\tconst changed = source.replace(qualifications, () => qualifications.replace(from, () => to));\n\t\tassert.notEqual(changed, source);\n",
+          "previous": "\t\tconst changed = source.replace(from, () => to); assert.notEqual(changed, source);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "tests/helpers/php-wasm-refinement-entry-hosted-replay-tests.mjs",
+      "previousSha256": "8f8a2138a85377951e112a9af9a8036a23680619abf6564c2a2779ab7fac40b4",
+      "currentSha256": "93f51c1660b43a931c443956a0377deb6b30285b8c6e4391e88966d516328e2d",
+      "edits": [
+        {
+          "start": 3727,
+          "current": "\tassert.equal(patchPaths.length, 4);\n",
+          "previous": "\tassert.equal(patchPaths.length, 3);\n"
+        },
+        {
+          "start": 3837,
+          "current": "\t\t, ...patchPaths, \"poc/lean-link-spike/component_scalar.h\"\n",
+          "previous": "\t\t, ...patchPaths\n"
+        },
+        {
+          "start": 11060,
+          "current": "test(\"PHP-Wasm replay authenticates site modules and new build inputs before execution\", async t => {\n",
+          "previous": "test(\"PHP-Wasm replay authenticates both imported site modules before execution\", async t => {\n"
+        },
+        {
+          "start": 11410,
+          "current": "\tconst inputs = [\n\t\t\"site/paths.mjs\", \"site/serve.mjs\"\n\t\t, \"patches/lean4-4.32.2-task-io-world.patch\"\n\t\t, \"poc/lean-link-spike/component_scalar.h\"\n\t];\n\tfor(const path of inputs)\n",
+          "previous": "\tfor(const path of [\"site/paths.mjs\", \"site/serve.mjs\"])\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "tests/helpers/php-wasm-refinement-entry-hosted-replay.mjs",
+      "previousSha256": "dd19db364000b77f4398959e63a34e44cf2ac5c301b27acdf43d30a8b4883a64",
+      "currentSha256": "d11c9f29be981c39e263596ebf0aad5607fde156a897038f21beb878d1c032b6",
+      "edits": [
+        {
+          "start": 1335,
+          "current": "const originalBuildInputs = Object.freeze([\n",
+          "previous": "export const phpWasmEntryReplayBuildInputScopes = Object.freeze([\n"
+        },
+        {
+          "start": 1954,
+          "current": "const additionalBuildInputs = [\n\t\"patches/lean4-4.32.2-task-io-world.patch\"\n\t, \"poc/lean-link-spike/component_scalar.h\"\n];\nexport const phpWasmEntryReplayBuildInputScopes = Object.freeze([\n\t...originalBuildInputs, ...additionalBuildInputs\n]);\nconst originalScopes = Object.freeze([\n",
+          "previous": "export const phpWasmEntryReplaySourceScopes = Object.freeze([\n"
+        },
+        {
+          "start": 2451,
+          "current": "\t, ...originalBuildInputs\n]);\nexport const phpWasmEntryReplaySourceScopes = Object.freeze([\n\t...originalScopes, ...additionalBuildInputs\n",
+          "previous": "\t, ...phpWasmEntryReplayBuildInputScopes\n"
+        },
+        {
+          "start": 2592,
+          "current": "// Only the three immutable captures predate the task patch and scalar dependency.\nconst sourceScopesAt = revision => phpWasmEntryReplayBuildInputSupplement.snapshots\n\t.some(snapshot => snapshot.revision === revision) ? originalScopes : phpWasmEntryReplaySourceScopes;\n",
+          "previous": ""
+        },
+        {
+          "start": 4509,
+          "current": "\tconst scopes = sourceScopesAt(revision);\n\tconst source = git([\"ls-tree\", \"-r\", \"-l\", \"-z\", revision, \"--\", ...scopes]);\n",
+          "previous": "\tconst source = git([\"ls-tree\", \"-r\", \"-l\", \"-z\", revision, \"--\", ...phpWasmEntryReplaySourceScopes]);\n"
+        },
+        {
+          "start": 5304,
+          "current": "\tfor(const scope of scopes)\n",
+          "previous": "\tfor(const scope of phpWasmEntryReplaySourceScopes)\n"
+        },
+        {
+          "start": 13008,
+          "current": "\tconst child = spawn(\"git\", [\"archive\", \"--format=zip\", \"-1\", revision, \"--\", ...sourceScopesAt(revision)]\n",
+          "previous": "\tconst child = spawn(\"git\", [\"archive\", \"--format=zip\", \"-1\", revision, \"--\", ...phpWasmEntryReplaySourceScopes]\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "tests/wit-list-evidence.test.mjs",
+      "previousSha256": "1b627b4ef65f4cea5bcbd54fd8d83b90e0198f6225871bbde785d5abddf4273e",
+      "currentSha256": "dfa808182b092f6294eb87f1e9388a186a530c6884a4ef5af8656d601debee9f",
+      "edits": [
+        {
+          "start": 494,
+          "current": "import { beforeInstalledReleaseSource } from \"./helpers/installed-release-source-history.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1490,
+          "current": "\tfor(const [path, hash] of Object.entries(record.sourceHashes))\n\t\tassert.equal(sha256(beforeInstalledReleaseSource(path, await readFile(path), hash)), hash, path);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes)) assert.equal(sha256(await readFile(path)), hash, path);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "5c37698dc67207874b21e50c06ffda1b628904aad7aef951e2a81ff01347cf8b",
+      "currentSha256": "df0b5e61cf73a131b0736fa6c5a4f99b4aff7d56a97e4d14de3592c4d1f77caa",
+      "edits": [
+        {
+          "start": 55736,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 78294,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 95489,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 111790,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 168843,
+          "current": "          \"sha256\": \"98a2d1a3420047dac340fd3554acf4aa77a1c0ec90185b558cf2ef91facbfe3d\"\n",
+          "previous": "          \"sha256\": \"df78913c2900f18508bcc48003e4994160fd0679c0686cab3541bd468ce11022\"\n"
+        },
+        {
+          "start": 178654,
+          "current": "          \"sha256\": \"dfa808182b092f6294eb87f1e9388a186a530c6884a4ef5af8656d601debee9f\"\n",
+          "previous": "          \"sha256\": \"1b627b4ef65f4cea5bcbd54fd8d83b90e0198f6225871bbde785d5abddf4273e\"\n"
+        },
+        {
+          "start": 432822,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 480010,
+          "current": "          \"sha256\": \"dfa808182b092f6294eb87f1e9388a186a530c6884a4ef5af8656d601debee9f\"\n",
+          "previous": "          \"sha256\": \"1b627b4ef65f4cea5bcbd54fd8d83b90e0198f6225871bbde785d5abddf4273e\"\n"
+        },
+        {
+          "start": 1012312,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1137944,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1167504,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1177618,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1189379,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1221940,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1252219,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1285370,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1325171,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1351741,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1374119,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1393786,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1417174,
+          "current": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
+          "previous": "          \"sha256\": \"131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a\"\n"
+        },
+        {
+          "start": 1417659,
+          "current": "          \"sha256\": \"98a2d1a3420047dac340fd3554acf4aa77a1c0ec90185b558cf2ef91facbfe3d\"\n",
+          "previous": "          \"sha256\": \"df78913c2900f18508bcc48003e4994160fd0679c0686cab3541bd468ce11022\"\n"
+        },
+        {
+          "start": 1436682,
+          "current": "          \"sha256\": \"41be899cf06449dde05c41ed5f156f6ddf2903c4318ff9dc3c42ec34a375fe10\"\n",
+          "previous": "          \"sha256\": \"0dd08d92d81f80c32bb77dc2b47364c0cd2f4061151042dc8c60d3d55ec6d387\"\n"
+        },
+        {
+          "start": 89614344,
+          "current": "          \"sha256\": \"d11c9f29be981c39e263596ebf0aad5607fde156a897038f21beb878d1c032b6\"\n",
+          "previous": "          \"sha256\": \"dd19db364000b77f4398959e63a34e44cf2ac5c301b27acdf43d30a8b4883a64\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "tests/helpers/fin-history-rolling-stage-tests.mjs",
+      "previousSha256": "cad271be99b3d0242ce013f183878c920adcad9b495e897bb6625c5aefbe0e6b",
+      "currentSha256": "70ec221dab74ff05ffbe7d7d030642a50498e306a43a9a682b777a901d6df4c2",
+      "edits": [
+        {
+          "start": 791,
+          "current": "const parse = (text, name = \"beforeFinRefinementSource\") => {\n",
+          "previous": "const parse = text => {\n"
+        },
+        {
+          "start": 980,
+          "current": "\t\tif(ts.isVariableDeclaration(node) && node.name.getText(file) === name)\n",
+          "previous": "\t\tif(ts.isVariableDeclaration(node) && node.name.getText(file) === \"beforeFinRefinementSource\")\n"
+        },
+        {
+          "start": 1084,
+          "current": "\tassert.ok(fn && ts.isArrowFunction(fn) && ts.isBlock(fn.body), name);\n",
+          "previous": "\tassert.ok(fn && ts.isArrowFunction(fn));\n"
+        },
+        {
+          "start": 7375,
+          "current": "\t// The public wrapper now scopes the digest cache around this pipeline.\n\tconst { stages, file } = parse(await readFile(path, \"utf8\"), \"restoreSource\");\n",
+          "previous": "\tconst { stages, file } = parse(await readFile(path, \"utf8\"));\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "tests/helpers/nominal-fin-contract-tests.mjs",
+      "previousSha256": "0dd08d92d81f80c32bb77dc2b47364c0cd2f4061151042dc8c60d3d55ec6d387",
+      "currentSha256": "41be899cf06449dde05c41ed5f156f6ddf2903c4318ff9dc3c42ec34a375fe10",
+      "edits": [
+        {
+          "start": 217,
+          "current": "",
+          "previous": "import { sha256 } from \"../../src/capsule/node.mjs\";\n"
+        },
+        {
+          "start": 879,
+          "current": "import { callbackFinHistoryPath } from \"./callback-fin-source-history.mjs\";\nimport { sourceAtProducer, typeSurfaceContractsAtProducer } from \"./producer-source.mjs\";\n",
+          "previous": "import { beforeCallbackFinSource } from \"./callback-fin-source-history.mjs\";\nimport { beforeFinRefinementSource } from \"./fin-refinement-source-history.mjs\";\n"
+        },
+        {
+          "start": 7383,
+          "current": "",
+          "previous": "\tconst { irSchema, consumers } = await readTypeSurface();\n"
+        },
+        {
+          "start": 7464,
+          "current": "\tconst { predecessorCommit } = JSON.parse(await readFile(callbackFinHistoryPath, \"utf8\"));\n\tconst { irSchema, consumers } = typeSurfaceContractsAtProducer(predecessorCommit);\n",
+          "previous": ""
+        },
+        {
+          "start": 7769,
+          "current": "\tconst source = sourceAtProducer(predecessorCommit, path, milestone);\n",
+          "previous": "\tconst current = beforeFinRefinementSource(\n\t\tpath, await readFile(path, \"utf8\"), milestone);\n\tconst source = beforeCallbackFinSource(path, current, milestone);\n\tassert.equal(sha256(source), milestone);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "8b9d0887015ee4f0684380d9f1c299d742f032b0",
+      "path": "tests/repaired-php-recursive-builds.test.mjs",
+      "previousSha256": "103816a49dde83c2c42190d99c26c8a288aff105c30c01ff060ecb277b3bb84e",
+      "currentSha256": "93f137b3d16da5a6af85c8894b625816289e6623b685148cf0a168b57a253dd9",
+      "edits": [
+        {
+          "start": 377,
+          "current": "import {candidateProbeTestRoot,originalProbe} from \"./helpers/candidate-probe-test-root.mjs\";\nimport {phpProbeHeaderWitness,phpRecursiveNativeProbe} from \"../scripts/lib/candidate-php-recursive-header.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1301,
+          "current": "\tfor(const [p,h] of Object.entries(control.inputs))\n\t{\n\t\tconst bytes=p===\"tests/helpers/\"+phpRecursiveNativeProbe\n\t\t\t?await originalProbe(phpRecursiveNativeProbe,phpProbeHeaderWitness.original)\n\t\t\t:await readFile(join(cwd,p));\n\t\tassert.equal(sha256(bytes),h,p);\n\t}\n",
+          "previous": "\tfor(const [p,h] of Object.entries(control.inputs))assert.equal(sha256(await readFile(join(cwd,p))),h,p);\n"
+        },
+        {
+          "start": 1759,
+          "current": "\tconst file=control.suite+\".test.mjs\";\n\tconst root=await candidateProbeTestRoot(dir,file,[\n\t\t\"php-recursive-callable-acceptance.mjs\"\n\t\t, \"php-recursive-callable-probes.mjs\",phpRecursiveNativeProbe\n\t],phpProbeHeaderWitness.original);\n\tconst entry=await stageObservedPackageTest(root,file,scratch,folder);await stagePhpRecursiveCompiler(scratch);\n",
+          "previous": "\tconst file=control.suite+\".test.mjs\",entry=await stageObservedPackageTest(cwd,file,scratch,folder);await stagePhpRecursiveCompiler(scratch);\n"
+        }
+      ]
+    },
+    {
       "baseline": "765ad6a15b8bea40e905913444ce81096a06e965",
       "path": "tests/type-surface.test.mjs",
       "previousSha256": "02d26058e82bdf6840e55b8fea4ba25c0038946e470f8c373f1c271ec294acd3",

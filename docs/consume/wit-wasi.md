@@ -1471,6 +1471,14 @@ The first invocation discovers its component relative to the executable and supp
 
 ## Values and cleanup
 
+### Retain a function field
+
+A function field belongs to its result owner. Retain the function before
+releasing that owner if you need it later. A host callback supplied for one
+call does not acquire a longer lifetime just because Lean returns it inside
+a record. See the [installed Wasmtime example](../evidence/wit-function-fields-20261126.md)
+for the difference and the generated retain and release calls.
+
 ### Arrays of generic records
 
 Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
@@ -1609,12 +1617,6 @@ wasm-tools validate --features component-model \
 - **An import cannot be resolved in another runtime:** use the packaged host, which supplies `lean-read-box` with the required type and native Lean implementation.
 
 ## Owned checked records
-
-A function field belongs to its result owner. Retain the function before
-releasing that owner if you need it later. A host callback supplied for one
-call does not acquire a longer lifetime just because Lean returns it inside
-a record. See the [installed Wasmtime example](../evidence/wit-function-fields-20261126.md)
-for the difference and the generated retain and release calls.
 
 [Hosted owned checked-record acceptance](../evidence/owned-checked-record-promotion-20261026-aligned.md) covers WIT/WASI on ordinary Lean-source and independently reviewed package routes. The tested forms are `Booking`, whose `Window` field is copied and checked, and `Claim`, whose `Ticket` resource stays owned while its quota is checked. Proof fields do not cross the boundary.
 

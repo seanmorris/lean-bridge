@@ -70,9 +70,9 @@ test("PHP-Wasm replay scopes retain runtime, packaging and preflight data", asyn
 	const patches = await readFile("scripts/lean-runtime-config.sh", "utf8");
 	const patchPaths = [...patches.matchAll(/\$LEAN_WASM_PROJECT_ROOT\/(patches\/[^"\n]+)/gu)]
 		.map(match => match[1]);
-	assert.equal(patchPaths.length, 3);
+	assert.equal(patchPaths.length, 4);
 	for(const path of ["LICENSE", "notices/runtime", "notices/php-wasm.txt"
-		, ...patchPaths
+		, ...patchPaths, "poc/lean-link-spike/component_scalar.h"
 		, "poc/lean-link-spike/graph-lock.json"
 		, "poc/lean-link-spike/bindings/alpha.binding-ir.json"
 		, "poc/lean-link-spike/bindings/php-wasm.package.json"
@@ -186,11 +186,16 @@ test("PHP-Wasm replay snapshots refuse existing or symlinked destinations", asyn
 	assert.equal(existsSync(join(root, "missing.zip")), false);
 });
 
-test("PHP-Wasm replay authenticates both imported site modules before execution", async t => {
+test("PHP-Wasm replay authenticates site modules and new build inputs before execution", async t => {
 	const { root, revision, files } = await fixture(t);
 	const records = join(root, "records"); await mkdir(records);
 	const invoke = `await source.replayPhpWasmEntryHostedArtifacts(${JSON.stringify(root)},'${revision}',${JSON.stringify(records)});`;
-	for(const path of ["site/paths.mjs", "site/serve.mjs"])
+	const inputs = [
+		"site/paths.mjs", "site/serve.mjs"
+		, "patches/lean4-4.32.2-task-io-world.patch"
+		, "poc/lean-link-spike/component_scalar.h"
+	];
+	for(const path of inputs)
 	{
 		assert.ok(phpWasmEntryReplaySourceScopes.includes(path));
 		git(root, ["update-index", "--assume-unchanged", path]);

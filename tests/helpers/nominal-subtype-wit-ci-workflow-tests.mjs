@@ -35,6 +35,7 @@ test("nominal WIT CI preserves every previous job and enforces all four componen
 
 test("nominal WIT CI refuses dropped gates, partial uploads and weakened bootstrap", async t => {
 	const source = await readFile(path, "utf8"), block = nominalSubtypeWitCiBlock;
+	const qualifications = bodyOf(source, "wasi-qualifications");
 	let controls = 0;
 	for(const [from, to] of [[block, ""]
 		, [block, block.replace("        run: |", "        continue-on-error: true\n        run: |")]
@@ -58,7 +59,8 @@ test("nominal WIT CI refuses dropped gates, partial uploads and weakened bootstr
 		, ...["LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR", "LEAN_BRIDGE_NOMINAL_SUBTYPE_WIT_ROUTES", "LEAN_BRIDGE_NOMINAL_SUBTYPE_WIT_MODES"].map(name =>
 			[block, block.replace("        run: |", `        env:\n          ${name}: override\n        run: |`)])
 	]) {
-		const changed = source.replace(from, () => to); assert.notEqual(changed, source);
+		const changed = source.replace(qualifications, () => qualifications.replace(from, () => to));
+		assert.notEqual(changed, source);
 		assert.throws(() => assertNominalSubtypeWitWorkflow(changed), assert.AssertionError); controls++;
 	}
 	const [beforeSummary, supportSummary] = source.split("\n  support-summary:\n");

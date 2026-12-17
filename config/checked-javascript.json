@@ -1385,6 +1385,26 @@
 		{
 			"path": "src/binding-ir/default-value.mjs",
 			"classification": "strict-migration-backlog"
+		},
+		{
+			"path": "src/backends/jvm/owned-host-records.mjs",
+			"classification": "strict-migration-backlog"
+		},
+		{
+			"path": "src/backends/perl/owned-host-records.mjs",
+			"classification": "strict-migration-backlog"
+		},
+		{
+			"path": "src/backends/php/owned-host-records.mjs",
+			"classification": "strict-migration-backlog"
+		},
+		{
+			"path": "src/backends/php/owned-zend-host-records.mjs",
+			"classification": "strict-migration-backlog"
+		},
+		{
+			"path": "src/release/linux-sdk-layout.mjs",
+			"classification": "strict-migration-backlog"
 		}
 	]
 }
