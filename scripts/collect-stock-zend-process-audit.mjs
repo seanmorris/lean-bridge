@@ -17,7 +17,9 @@ if(["exact","subtype","callbacks","workers","recursive","owners"].includes(suite
 	const result=suite==="exact"?await phpExactAudit(load)
 		:await (["subtype","callbacks"].includes(suite)?zendAuthorAudit:zendInstallAudit)(suite,load);
 	const record=suite==="exact"?result.record:result;
-	const raw=canonicalJson(record);
+	const raw=suite==="owners"
+		?gzipSync(canonicalJson(await zendInstallAudit(suite,record)),{level: 9})
+		:canonicalJson(record);
 	await writeFile(out,raw,{flag: "wx"});
 	console.log(suite,result.positions.length,"existing positions",sha256(raw));
 	process.exit(0);

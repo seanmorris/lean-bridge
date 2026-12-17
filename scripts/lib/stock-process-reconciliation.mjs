@@ -165,6 +165,7 @@ const derived={
 	, "zend-callbacks": async record=>(await zendAuthorAudit("callbacks",record)).positions
 	, "zend-workers": async record=>(await zendInstallAudit("workers",record)).positions
 	, "zend-recursive": async record=>(await zendInstallAudit("recursive",record)).positions
+	, "zend-owners": async record=>(await zendInstallAudit("owners",record)).positions
 	, "npm-corpus": ()=>positions("npm-named-corpus")
 	, "npm-workshop": workshopProcessCases
 	, "direct-callable": async record=>(await directProcessAudit(record)).positions

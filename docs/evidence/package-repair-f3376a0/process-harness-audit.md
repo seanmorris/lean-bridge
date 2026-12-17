@@ -1488,6 +1488,49 @@ node scripts/replay-candidate-zend-recursive.mjs --install-repaired \
 node scripts/collect-stock-zend-process-audit.mjs recursive "$scratch" "$scratch/recursive-audit.json"
 ```
 
+### PHP-Wasm ownership across two packages
+
+The [ownership audit](zend-owners-process-audit.json.gz) covers 24
+positions. Both the installed matrix and the process audit authenticate
+the [release index](zend-owner-stock-index.json) and use its SHA-256
+values to check each compressed delivery before decoding it. They derive
+the positions from the reports and compare them with the index.
+
+The audit checks the full and result-only APIs on both author routes
+and both releases. Each install exercises the primary package alone and
+beside a peer. Each route must reproduce the same 80 calls before and
+after relocation. The original directory must be absent after the move.
+
+Composer creates a private feed URL and a loader class ID at install
+time. The installer saves both applications’ generated files alongside
+each report. The collector keeps the four served Composer files from
+each capture. It checks package names, versions, ZIP identities and
+the local feed paths. The Composer entry point, npm component and
+shared runtime must match their release. The audit reconstructs each API’s
+`composer.json` from its installed entry and compares the length and SHA-256
+with every retained browser request for that manifest. This binds both
+component IDs to the shipped files. Adding a peer must leave
+the primary package and its math dependency unchanged apart from
+the feed location. The audit compares loader bodies across releases and
+author routes after replacing only the generated class ID. It uses the
+captured bytes to reconstruct every matching browser request and the
+relocation digest. The entire reconstructed report must then match
+the fresh report byte for byte, including all Node and browser results.
+
+Use the [original and repaired package inputs](README.md#php-wasm-ownership-across-two-installed-packages)
+and the pinned Chromium executable. Keep the `.primary.metadata` and
+`.pair.metadata` files beside their JSON reports.
+
+```sh
+mkdir "$scratch/control" "$scratch/repair"
+export LEAN_BRIDGE_ZEND_OWNER_ZIP="$REPAIRED_ZIP"
+node scripts/reinstall-zend-owners.mjs --control "$ORIGINAL_PRODUCT" "$ENGINE_TARBALL" "$PHP_HEADERS" \
+  "$EMSDK" "$scratch/control" "$ORIGINAL_RECEIPTS/artifact.zip"
+node scripts/reinstall-zend-owners.mjs --repair "$REPAIRED_PRODUCT" "$ENGINE_TARBALL" "$PHP_HEADERS" \
+  "$EMSDK" "$scratch/repair" 49092726266 151012691831
+node scripts/collect-stock-zend-process-audit.mjs owners "$scratch" "$scratch/owners-audit.json.gz"
+```
+
 ## PHP-Wasm bounds, defaults and specializations
 
 Six application receipts matched byte for byte under the guarded Node and Chromium launchers. Both callers ran in all twelve execution modes before and after relocation on both author routes. The [direct Fin control](zend-direct-fin-control.json) and [repaired installs](zend-direct-fin-installs.json) recheck four parameter and result positions. The [defaults control](zend-signature-defaults-control.json), [repaired defaults](zend-signature-defaults-installs.json), [dependent bounds](zend-signature-dependent-installs.json) and [specializations](zend-signature-specializations-installs.json) recheck ten signature positions. The latter two suites have no separate control in this batch.

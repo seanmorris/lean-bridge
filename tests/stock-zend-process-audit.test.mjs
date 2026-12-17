@@ -7,6 +7,7 @@ import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {checkZendInstallerFiles} from "../scripts/lib/stock-zend-install-metadata.mjs";
 import {zendProcessAudit} from "../scripts/lib/stock-zend-process-audit.mjs";
 import {guardedZendLoader} from "../scripts/lib/stock-zend-browser-loader.mjs";
+import {checkOwnerMutations} from "./helpers/stock-zend-owner-audit-checks.mjs";
 import {phpWasmCallableAudit,phpWasmFieldAudit,phpWasmNullAudit} from "../scripts/lib/stock-php-wasm-callable-audit.mjs";
 
 test("only identical worker, recursive and ownership clients may use the verifier's browser harness",async()=>{
@@ -73,14 +74,11 @@ for(const [suite,pin,sites] of [
 		await assert.rejects(zendInstallAudit(suite,audit),assert.AssertionError);
 	});
 
-for(const [suite,count,sites] of [["workers",2,20],["recursive",2,12],["owners",8,24]])
+for(const [suite,count,sites] of [["workers",2,20],["recursive",2,12]])
 	test(suite+": bind each complete install including controls and relocated executions",async()=>{
 		const reports=new Map();
 		const load=async file=>{
-			const [stage,name]=file.split("/");
-			const path=suite==="owners"?"zend-owner-"+(stage==="control"?"stock":"delivery")+"-"+name+".gz":file;
-			const raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/"+path,import.meta.url));
-			const bytes=suite==="owners"?canonicalJson(JSON.parse(gunzipSync(raw)).record):raw;
+			const bytes=await readFile(new URL("../docs/evidence/package-repair-f3376a0/"+file,import.meta.url));
 			reports.set(file,bytes);
 			return bytes;
 		};
@@ -93,6 +91,30 @@ for(const [suite,count,sites] of [["workers",2,20],["recursive",2,12],["owners",
 		delete audit.reports[first];
 		await assert.rejects(zendInstallAudit(suite,audit),assert.AssertionError);
 	});
+
+test("owners: validate both Composer applications on every route and release",async()=>{
+	const path="../docs/evidence/package-repair-f3376a0/zend-owners-process-audit.json.gz";
+	const raw=await readFile(new URL(path,import.meta.url));
+	assert.equal(sha256(raw),"0a630a41d69b482cbed0311c481c16a0e83d336fdc65a13ea0e96f617b229c6d");
+	const text=gunzipSync(raw,{maxOutputLength: 1<<20}).toString(),audit=JSON.parse(text);
+	assert.equal(text,canonicalJson(audit));
+	assert.equal(Object.keys(audit.reports).length,8);
+	assert.equal(new Set(audit.positions).size,24);
+	assert.deepEqual(await zendInstallAudit("owners",audit),audit);
+	await checkOwnerMutations(audit.reports["control/ordinary-result-only.json"]);
+	const name="repair/reviewed-result-only.json";
+	for(const alter of [
+		r=>{delete r[name];}
+		, r=>{r[name].observed=r[name].baseline;}
+		, r=>{r[name].metadata.pair=r[name].metadata.primary;}
+		, r=>{r[name].metadata.primary["vendor/autoload.php"]+=" ";}
+		, r=>{r[name].metadata.pair["vendor/composer/installed.json"]="{}";}
+	]) {
+		const bad=structuredClone(audit);
+		alter(bad.reports);
+		await assert.rejects(zendInstallAudit("owners",bad),assert.AssertionError);
+	}
+});
 
 test("the guarded callback audit binds all eight reports to ten existing positions",async()=>{
 	const path="../docs/evidence/package-repair-f3376a0/zend-callbacks-process-audit.json";

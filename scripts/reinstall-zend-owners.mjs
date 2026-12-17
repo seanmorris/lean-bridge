@@ -21,7 +21,12 @@ const git=(...a)=>execFileSync("git",a,{cwd: kit});assert.equal(git("rev-parse",
 const control=await zendOwnerBuildControl(),routes=Object.keys(control.rows),filter=options[repair?2:1];
 assert.ok(options.length===(repair?2:1)+(filter?1:0)&&(!filter||routes.includes(filter)));const selected=filter?[filter]:routes;
 for(const r of selected)
-{const p=join(out,r+".json");if(checkOnly)assert.ok((await lstat(p)).isFile());else await assert.rejects(lstat(p),{code: "ENOENT"});}
+{
+	const p=join(out,r+".json");
+	if(checkOnly)assert.ok((await lstat(p)).isFile());
+	else for(const suffix of ["",".primary.metadata",".pair.metadata"])
+		await assert.rejects(lstat(p+suffix),{code: "ENOENT"});
+}
 const {a,h}=zendOwnerUpload(repair,...options.slice(0,2)),verifier=h.verifier,saved=repair?(process.env.LEAN_BRIDGE_ZEND_OWNER_ZIP??null):await realpath(options[0]);
 const engine=await corpusPhpEngine(await realpath(tarball)),phpSource=await realpath(php),emsdkRoot=await realpath(emsdk);
 const load=guardedZendLoader(f=>import(pathToFileURL(join(kit,f))),f=>git("show",product+":"+f));
@@ -39,7 +44,10 @@ process.chdir(kit);await withBoundedCandidateArchive(a,saved,160,async rawRoot=>
 {
 		const [author,...suffix]=route.split("-"),group=doc.reports.find(r=>r.mode===suffix.join("-")),hosted=group.observations.find(o=>o.reviewed===(author==="reviewed"));
 		const file=join(out,route+".json"),savedApp=checkOnly?await readFile(file):null;
-		const app=checkOnly?JSON.parse(savedApp).app:await installZendOwnerRoute({base,route,ref: rows[route],hosted,load,engine,phpSource,emsdkRoot});
+		const app=checkOnly?JSON.parse(savedApp).app:await installZendOwnerRoute({
+			base,route,ref: rows[route],hosted,load,engine
+			, phpSource,emsdkRoot,output: file
+		});
 		checkStockZendOwnerApp(route,rows[route],zendOwnerCallerInputs(hosted),app);
 		const result={scope: "stock-installed-zend-owner",product,origin: h,buildSha,report: sha256(raw),engine: engine.sha256,row: rows[route],app};
 		const bytes=canonicalJson(result);

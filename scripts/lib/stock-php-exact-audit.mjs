@@ -12,7 +12,8 @@ import {installedStockCallbackCases} from "./stock-zend-callback-keys.mjs";
 import {installedZendWorkerInventory} from "./repaired-zend-worker-installs.mjs";
 import {installedRecursiveZendInventory} from "./repaired-zend-recursive-inventory.mjs";
 import {unpackZendOwnerStock,zendOwnerStockControls} from "./stock-zend-owner-evidence.mjs";
-import {qualifyStockZendOwnerDeliveries} from "./stock-zend-owner-qualification.mjs";
+import {retainedZendOwnerDeliveries} from "./stock-zend-owner-qualification.mjs";
+import {reconcileZendOwnerRecord} from "./stock-zend-owner-metadata.mjs";
 
 const bytes=name=>readFile(new URL("../../docs/evidence/package-repair-f3376a0/"+name,import.meta.url));
 const history=name=>readFile(new URL("../../docs/evidence/candidate-226b7fe8/zend-"+name+".json",import.meta.url));
@@ -26,26 +27,27 @@ const history=name=>readFile(new URL("../../docs/evidence/candidate-226b7fe8/zen
  */
 export async function zendInstallAudit(suite,source)
 {
-	const reports={},collect=typeof source==="function";
+	const reports={},collect=typeof source==="function",templates=new Map();
 	const compare=async(name,raw)=>{
+		if(suite==="owners")
+		{
+			reports[name]=await reconcileZendOwnerRecord(name,raw,source,templates);
+			return;
+		}
 		reports[name]=sha256(raw);
 		if(collect)assert.equal(sha256(await source(name)),reports[name],name+" changed");
 	};
 	let positions;
 	if(suite==="owners")
 	{
-		const sites=JSON.parse(await bytes("zend-owner-repaired-sites.json")),deliveries=[];
-		for(const [route,pin] of Object.entries(zendOwnerStockControls))
+		const retained=await retainedZendOwnerDeliveries(bytes,new Set());
+		for(const {route,record} of retained.packets)
 		{
-			const original=unpackZendOwnerStock(await bytes("zend-owner-stock-"+route+".json.gz"),pin);
-			const raw=await bytes("zend-owner-delivery-"+route+".json.gz");
-			const delivery=unpackZendOwnerStock(raw,sha256(raw));
-			assert.equal(delivery.route,route);
+			const original=unpackZendOwnerStock(await bytes("zend-owner-stock-"+route+".json.gz"),zendOwnerStockControls[route]);
 			await compare("control/"+route+".json",canonicalJson(original.record));
-			await compare("repair/"+route+".json",canonicalJson(delivery.record));
-			deliveries.push(delivery);
+			await compare("repair/"+route+".json",canonicalJson(record));
 		}
-		positions=await qualifyStockZendOwnerDeliveries(sites,deliveries,sites.origin,new Set());
+		positions=retained.positions;
 	}
 	else
 	{

@@ -9,6 +9,7 @@ import {installVerifiedNpmByName} from "./candidate-zend-npm-install.mjs";
 import {installZendComposerByName} from "./candidate-zend-worker-deploy.mjs";
 import {copiedPhpPackages} from "./successor-php-wasm-install.mjs";
 import {zendOwnerCalls} from "./repaired-zend-owner-builds.mjs";
+import {zendInstallerFiles} from "./stock-zend-install-metadata.mjs";
 const hash=v=>sha256(canonicalJson(v)),runtime="@lean-bridge/php-wasm-copied-runtime";
 /**
  * Open the verified Zend ownership packages.
@@ -39,8 +40,9 @@ async function openPackages(handoff,ref)
  * @param options.engine - PHP-Wasm interpreter package used by the application.
  * @param options.phpSource - Source of the PHP application.
  * @param options.emsdkRoot - Root of the Emscripten toolchain.
+ * @param options.output - Base path for the two independent installer captures.
  */
-export async function installZendOwnerRoute({base,route,ref,hosted,load,engine,phpSource,emsdkRoot})
+export async function installZendOwnerRoute({base,route,ref,hosted,load,engine,phpSource,emsdkRoot,output})
 {
 	const author=hosted.reviewed?"reviewed":"ordinary",mode=route.slice(author.length+1),full=mode==="full";assert.equal(route,author+"-"+mode);assert.ok(full||mode==="result-only");
 	const dir=join(base,"evidence",mode,author),primary=await openPackages(join(dir,"handoff"),ref.primary),peer=await openPackages(join(dir,"checked-peer-handoff"),ref.peer);
@@ -53,7 +55,7 @@ export async function installZendOwnerRoute({base,route,ref,hosted,load,engine,p
 	const source=await readFile("tests/fixtures/structured-types/owned-checked-record-"+(full?"":"result-only-")+"php-wasm.php");
 	const name=primary.component.name,namespace="LeanOwnedCheckedRecords",runner=ownedPhpWasmInstalledHost(name,false,namespace);
 	assert.deepEqual([sha256(source),sha256(runner)],[ref.calls.caller,ref.calls.runner]);
-	const root=await mkdtemp(join(tmpdir(),"lb-stock-zend-owners-")),installs={},stages={};
+	const root=await mkdtemp(join(tmpdir(),"lb-stock-zend-owners-")),installs={},stages={},captures={};
 	try
 	{
 		const original=join(root,"apps"),moved=join(root,"moved apps");await mkdir(original);
@@ -64,6 +66,17 @@ export async function installZendOwnerRoute({base,route,ref,hosted,load,engine,p
 			const npm=await installVerifiedNpmByName(app,[...components,one[1],engine],requests);
 			const composer=await installZendComposerByName({app,feed,home,archives: kind==="primary"?[primary.api]:[primary.api,peer.api],brickMathRepository,composerFileUrl});
 			assert.deepEqual(npm.direct,requests);assert.deepEqual(Object.keys(npm.packages).sort(),[...Object.keys(requests),runtime,engine.name].sort());
+			if(output)
+			{
+				const metadata={},files={};
+				for(const file of zendInstallerFiles)
+				{
+					const bytes=await readFile(join(app,file));
+					metadata[file]=bytes.toString("utf8");
+					files[file]={bytes: bytes.length,sha256: sha256(bytes)};
+				}
+				captures[kind]=canonicalJson({files,metadata});
+			}
 			await rm(feed,{recursive: true});await rm(home,{recursive: true});
 			installs[kind]={npm,composer};console.log(route,kind,"installed by name");
 		}
@@ -104,7 +117,10 @@ export async function installZendOwnerRoute({base,route,ref,hosted,load,engine,p
 				, peerBrowser: crossRuntime.browser.observations.map(b=>b.executions)};
 			console.log(route,stage,"80 original primary and cross-package calls matched");
 		}
-		assert.deepEqual(stages.relocated,stages.installed);return {
+		assert.deepEqual(stages.relocated,stages.installed);
+		for(const [kind,capture] of Object.entries(captures))
+			await writeFile(output+"."+kind+".metadata",capture,{flag: "wx"});
+		return {
 			route
 			, receipt: hash(ref.primary.receipt)
 			, peerReceipt: hash(ref.peer.receipt)
