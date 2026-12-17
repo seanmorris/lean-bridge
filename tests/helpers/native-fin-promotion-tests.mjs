@@ -6,8 +6,9 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurface } from "../../src/adoption/type-surface.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { nativeFinPromotionReferences } from "./native-fin-promotion-references.mjs";
 import { beforeNativeFinPromotionSource, nativeFinPromotionHistoryPath } from "./native-fin-promotion-source-history.mjs";
@@ -18,11 +19,13 @@ import "./fin-product-array-dispatch-evidence-tests.mjs";
 import "./fin-record-evidence-tests.mjs";
 
 const readPromotedSurface = async () => {
-	const result = await readTypeSurface();
-	result.document = JSON.parse(sourceAtHistoryMilestone(
-		nativeFinPromotionHistoryPath, "docs/type-surface.v1.json"
-	));
-	return result;
+	const history = JSON.parse(await readFile(nativeFinPromotionHistoryPath, "utf8"));
+	return {
+		document: JSON.parse(sourceAtHistoryMilestone(
+			nativeFinPromotionHistoryPath, "docs/type-surface.v1.json"
+		))
+		, ...typeSurfaceContractsAtProducer(history.predecessorCommit)
+	};
 };
 const nativeFinPromotionRevision = "b1199d39025fc12786a24bffdc7f412ea2a2b106";
 const promotedSource = path => execFileSync(

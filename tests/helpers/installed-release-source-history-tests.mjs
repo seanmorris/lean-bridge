@@ -22,6 +22,29 @@ test("old receipt path filters see every installed release and replay transition
 		assert.ok(finRefinementNormalizationPaths.includes(path), path);
 });
 
+test("receiver receipts can stop before either TypeScript documentation revision", async () => {
+	const paths = [
+		"docs/evidence/owned-javascript-borrows-20261001.md"
+		, "docs/evidence/owned-javascript-receivers-20261001.md"
+		, "docs/evidence/owned-javascript-transfers-20260930.md"
+	];
+	for(const path of paths)
+	{
+		const updates = history.updates.filter(row => row.path === path);
+		assert.equal(updates.length, 2, path);
+		const checkout = await readFile(path);
+		assert.equal(sha256(checkout), updates[0].currentSha256, path);
+		for(const { currentSha256, previousSha256 } of updates)
+		{
+			const source = beforeFinRefinementSource(path, checkout, currentSha256);
+			assert.equal(sha256(source), currentSha256, path);
+			assert.equal(sha256(beforeFinRefinementSource(path, checkout, previousSha256)), previousSha256, path);
+			const drift = source + "\n";
+			assert.equal(beforeFinRefinementSource(path, drift, previousSha256), drift, path);
+		}
+	}
+});
+
 test("scoped inventory hashing distinguishes equal-length text and never caches mutable input", () => {
 	const prefix = "x".repeat(32 * 1024 * 1024);
 	const a = prefix + "a", b = prefix + "b";

@@ -51,6 +51,11 @@ const redirectSourceReads = (source, path) => {
 		source = source.slice(0, edit.start) + edit.replacement + source.slice(edit.end);
 	return source;
 };
+// Both shims must read the complete CLI payload at the producer revision.
+const producerPaths = `
+const prefixes = new Set([".github", "config", "containers", "docs", "nix", "notices", "patches", "poc", "schema", "scripts", "site", "src", "tests"]);
+const rootFiles = new Set(["LICENSE", "SECURITY.md", "flake.lock", "flake.nix", "lakefile.lean", "lean-toolchain", "package.json"]);
+`;
 const sourceReadSyncShim = (revision, root, directory) => `
 import { execFileSync } from "node:child_process";
 import { readFileSync as liveReadFileSync, realpathSync as liveRealpathSync } from "node:fs";
@@ -61,7 +66,7 @@ const revision = ${JSON.stringify(revision)};
 const root = ${JSON.stringify(root)};
 const directory = ${JSON.stringify(directory)};
 const sources = new Map();
-const prefixes = new Set([".github", "config", "docs", "nix", "poc", "schema", "scripts", "site", "src", "tests"]);
+${producerPaths}
 const repositoryPath = input => {
 	let path;
 	if(input instanceof URL && input.protocol === "file:") path = fileURLToPath(input);
@@ -74,7 +79,7 @@ const repositoryPath = input => {
 		path = relative(base, path);
 	}
 	path = path.split(sep).join("/");
-	if(path === "package.json" || path === "flake.nix" || path === "lakefile.lean" || path === "lean-toolchain") return path;
+	if(rootFiles.has(path)) return path;
 	const parts = path.split("/");
 	if(!prefixes.has(parts[0]) || parts.some(part => !part || part === "." || part === "..")) return null;
 	return path;
@@ -109,7 +114,7 @@ const revision = ${JSON.stringify(revision)};
 const root = ${JSON.stringify(root)};
 const directory = ${JSON.stringify(directory)};
 const sources = new Map();
-const prefixes = new Set([".github", "config", "docs", "nix", "poc", "schema", "scripts", "site", "src", "tests"]);
+${producerPaths}
 const repositoryPath = input => {
 	let path;
 	if(input instanceof URL && input.protocol === "file:") path = fileURLToPath(input);
@@ -122,7 +127,7 @@ const repositoryPath = input => {
 		path = relative(base, path);
 	}
 	path = path.split(sep).join("/");
-	if(path === "package.json" || path === "flake.nix" || path === "lakefile.lean" || path === "lean-toolchain") return path;
+	if(rootFiles.has(path)) return path;
 	const parts = path.split("/");
 	if(!prefixes.has(parts[0]) || parts.some(part => !part || part === "." || part === "..")) return null;
 	return path;

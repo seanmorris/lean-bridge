@@ -124,7 +124,17 @@ test("Core candidate throughput authenticates additions and source pins"
 
 test("Core candidate throughput closes and balances all 1,123 roots"
 	, async () => {
-		const paths = await collectCoreContractTestPaths();
+		// Pair the historical cost model with its own tree and classifier.
+		// Independently require today's cost manifest to cover today's roots.
+		const live = await collectCoreContractTestPaths();
+		assert.deepEqual([...coreContractCosts(live).keys()], live);
+		const source = implementationSource("src/adoption/test-profiles.mjs");
+		const profiles = await import(`data:text/javascript;base64,${
+			Buffer.from(source).toString("base64")}`);
+		const roots = git(["ls-tree", "-r", "--name-only"
+			, vo1220CoreCandidateThroughputImplementation, "--", "tests"])
+			.trim().split("\n").filter(path => path.endsWith(".test.mjs"));
+		const paths = profiles.groupRepositoryTests(roots).contract;
 		assert.equal(paths.length, 1123);
 		// Authenticate the cost model sealed by this milestone, not whichever
 		// newer measurements happen to be live in the current checkout.

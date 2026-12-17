@@ -5,8 +5,9 @@
  */
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurface } from "../../src/adoption/type-surface.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { beforeCheckedRecordPromotionSource } from "./checked-record-promotion-source-history.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { finNativeBatchPromotionReferences } from "./fin-native-batch-promotion-references.mjs";
@@ -24,9 +25,11 @@ const previousSurface = async () => JSON.parse(beforeFinNativeBatchPromotionSour
 ));
 
 const readPromotedSurface = async () => {
-	const result = await readTypeSurface();
-	result.document = JSON.parse(await batchSurfaceSource());
-	return result;
+	const history = JSON.parse(await readFile(finNativeBatchPromotionHistoryPath, "utf8"));
+	return {
+		document: JSON.parse(await batchSurfaceSource())
+		, ...typeSurfaceContractsAtProducer(history.predecessorCommit)
+	};
 };
 
 test("native Fin batch promotion retains fourteen original selections and their distinct environments", async () => {

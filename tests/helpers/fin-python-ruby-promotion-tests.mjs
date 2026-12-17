@@ -5,8 +5,9 @@
  */
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurface } from "../../src/adoption/type-surface.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { finPythonRubyPromotionReferences, finPythonRubyReceiptPath } from "./fin-python-ruby-promotion-references.mjs";
 import { beforeFinPythonRubyPromotionSource, finPythonRubyPromotionHistoryPath } from "./fin-python-ruby-promotion-source-history.mjs";
@@ -25,9 +26,11 @@ const previousSurface = async () => JSON.parse(beforeFinPythonRubyPromotionSourc
 	"docs/type-surface.v1.json", await promotedSurfaceSource()
 ));
 const readPromotedSurface = async () => {
-	const result = await readTypeSurface();
-	result.document = JSON.parse(await promotedSurfaceSource());
-	return result;
+	const history = JSON.parse(await readFile(finPythonRubyPromotionHistoryPath, "utf8"));
+	return {
+		document: JSON.parse(await promotedSurfaceSource())
+		, ...typeSurfaceContractsAtProducer(history.predecessorCommit)
+	};
 };
 
 test("Python/Ruby promotion notes preserve host-specific runtime and earlier observation facts", async () => {

@@ -5,8 +5,9 @@
  */
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurface } from "../../src/adoption/type-surface.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { reviewedFinPromotionReferences } from "./reviewed-fin-promotion-references.mjs";
 import { beforeReviewedFinPromotionSource, reviewedFinPromotionHistoryPath } from "./reviewed-fin-promotion-source-history.mjs";
@@ -26,9 +27,11 @@ const promotedSurfaceSource = () => sourceAtFinHistoryRecord(
 );
 
 const readPromotedSurface = async () => {
-	const result = await readTypeSurface();
-	result.document = JSON.parse(await promotedSurfaceSource());
-	return result;
+	const history = JSON.parse(await readFile(reviewedFinPromotionHistoryPath, "utf8"));
+	return {
+		document: JSON.parse(await promotedSurfaceSource())
+		, ...typeSurfaceContractsAtProducer(history.predecessorCommit)
+	};
 };
 
 test("reviewed Fin promotion cites nineteen unchanged original reports and artifact sets", async () => {
