@@ -60,11 +60,18 @@ test("the gate requires the exact current cells and keeps compiler refusals out 
 
 test("every current position has its own repaired release witness",async()=>{
 	// The archived candidate and successor define comparisons, never substitute coverage.
-	const result=JSON.parse(execFileSync(process.execPath,["scripts/compare-package-repair-coverage.mjs","--check"],{
+	// Keep the command path literal here: Core discovers its sparse inputs from the call.
+	const result=JSON.parse(execFileSync(process.execPath,[
+		"scripts/compare-package-repair-coverage.mjs"
+		, "--check","--process-audits","--require-complete"
+	],{
 		cwd: new URL("../",import.meta.url),encoding: "utf8",maxBuffer: 4<<20
 	}));
 	assert.equal(result.needsRepairedEvidence,0);
 	assert.equal(result.verifiedOnRepair,result.installable);
+	assert.equal(result.processAuditIndex.unclassified,0);
+	assert.deepEqual(result.processAuditIndex.overlaps,{});
+	assert.equal(result.processAuditIndex.indexed+result.processAuditIndex.original,result.installable);
 	assert.ok(result.installable>0&&result.compilerControlsVerifiedOnRepair>0);
 	const totals=Object.values(result.profiles);
 	assert.equal(totals.reduce((n,r)=>n+r.installed,0),result.installable);

@@ -1,6 +1,14 @@
 # Installed-process completion audit
 
-The installed inventory verifies all 6,698 cases and all 34 compiler controls. This audit checks whether the application runners can incorrectly accept diagnostics produced during successful execution or shutdown. Inventory totals alone do not close this audit or #1224.
+The repaired release has 6,698 installed cases across 17 profiles.
+Eighty process audits account for 6,388 cases. The original installers
+already checked terminal diagnostics for the other 310. Every case has
+exactly one source of process evidence. The 34 compiler refusals are
+separate controls and do not count as installed calls.
+
+This audit checks whether an application can produce the expected output
+and still report an error during execution or shutdown. The commands below
+verify retained evidence. They do not rerun each consumer in hosted CI.
 
 ## Checking policy
 
@@ -28,12 +36,14 @@ checks the application evidence even when a separate release file supplies
 the case IDs. It rejects unknown reports and missing registered reports.
 Adding a file with a list of positions cannot fill an evidence gap.
 
-For the final release check, run
+Core and the downstream documentation job both require the final check:
 `node scripts/compare-package-repair-coverage.mjs --check --process-audits --require-complete`.
 This exits unsuccessfully if any installed case has no process evidence
 or appears in more than one audit. It also checks the total against
 the installed matrix. Use `--ids` instead of `--require-complete` to
-investigate a failure.
+investigate a failure. The downstream summary checks the projected counts
+for every profile against the type inventory. It rejects missing process
+data even if all workflow jobs report success.
 
 `notIndexed` means no separate process audit lists that case. It splits
 into `original` (the original installer already checked diagnostics) and
@@ -372,6 +382,8 @@ launch sites. The independent stock installations below remain separate checks.
 | Python collections | Check the interpreter and the worker that launches it. | [12 named installations](#collection-clients-in-python-ruby-and-net) across both products and authors |
 | Shop and Telemetry | Check the installer worker and the deployed application. | [24 Python and Ruby installs and 16 C and C++ deployments](#shop-and-telemetry) |
 | Perl worker pair | Check both load orders and placements on four Perl builds in both XS modes. | [Original and repaired applications](#completed-perl-worker-pair-tranche) |
+| Perl signatures | Check defaults, dependent bounds and specializations before and after relocation. | [96 installs on four Perl builds](#perl-defaults-dependent-bounds-and-specializations) |
+| PHP-Wasm ownership | Check the primary package alone and beside a peer in Node and Chromium. | [Eight reports with Composer metadata](#php-wasm-ownership-across-two-packages) |
 | JavaScript and emitted TypeScript | Check application diagnostics separately from npm and compiler output. | [Five-host corpus](#five-host-corpus), [direct callbacks and closures](#direct-callbacks-closures-and-pulls-errors), [record clients](#five-host-record-clients) and [fields](#five-host-fields-and-callbacks) |
 | WIT SDKs | Include the guard in the isolated payload. Check successful programs and expected rejections. | [Ten original and repaired records](#completed-wit-replay-tranche) covering three deployment states |
 | Portable nested records, specializations, Ticket and HostNull | Check worker exit and preserve Ticket’s stdin request. | [Portable applications](#portable-python-ruby-and-rust-applications) and [nullable values](#nullable-values-in-python-ruby-and-perl) |
@@ -1849,4 +1861,14 @@ Two additional independent installations of the same original archive set retain
 
 Reproduce each run with the existing `reinstall-cpan-worker-application.mjs` command, keeping original and repaired outputs separate as `perl-worker-<control-or-repair>-<configuration>-<mode>-<route>.json`. Repeat the original `5.36.3-threaded prebuilt-only ordinary` application twice with `--inventory`, naming those outputs `perl-inventory-repeat-1.json` and `perl-inventory-repeat-2.json`. Capture occurs before the physical move; the worker still requires the final relocated directory to match it. Collect with `node scripts/collect-stock-cpan-worker-process-audit.mjs <directory> <new-audit.json>`. No Lean/shared-runtime compilation and no additional installed-case credit are involved.
 
-After this checklist is complete, finish the requirements/documentation audit, reconcile inventory snapshots sequentially, and run aggregate hosted CI for the final revision. The two known workflow-count snapshots remain deferred: they are not reported as passing.
+## Release checks
+
+Run `node --test tests/workflow-trigger-policy.test.mjs` to check the
+workflow inventory. The policy distinguishes 187 tag-only producers
+from 130 dispatchable workflows. Of the latter, 112 have distinct
+weekly sweep slots. A producer gated by an exact tag and commit does
+not add a scheduled run.
+
+For release sign-off, check the Core quality contract and the Downstream
+consumer contract on the same commit. Check the downstream summary for
+both live consumer results and the retained package counts.

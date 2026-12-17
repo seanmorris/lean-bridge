@@ -191,6 +191,22 @@ test("the verifier branch is reachable only at its exact requested CLI source di
 	}
 });
 
+test("the process gate reverses only the exact workflow and its live inventory references", async () => {
+	const baseline = "041fe38f5f7a8cf1b05cf3ef1ba722793c261844";
+	const updates = history.updates.filter(row => row.baseline === baseline);
+	assert.deepEqual(updates.map(row => row.path), [".github/workflows/consumer-matrix.yml", "docs/type-surface.v1.json"]);
+	for(const {path, previousSha256, currentSha256} of updates)
+	{
+		const source = await readFile(path, "utf8");
+		assert.equal(sha256(source), currentSha256, path);
+		const previous = beforeInstalledReleaseSource(path, source, previousSha256);
+		assert.equal(sha256(previous), previousSha256, path);
+		const changed = source.replace(path.endsWith(".yml") ? "--require-complete" : updates[0].currentSha256, "invalid");
+		assert.notEqual(changed, source);
+		assert.equal(beforeInstalledReleaseSource(path, changed, previousSha256), changed);
+	}
+});
+
 test("the CLI reader stops at each exact historical version", async () => {
 	const path = "config/cli-package.v1.json";
 	const [repair, candidate] = history.updates.filter(row => row.path === path);

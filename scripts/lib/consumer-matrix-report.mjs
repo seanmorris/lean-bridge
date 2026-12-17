@@ -88,6 +88,25 @@ const requiredCounts = (inventory, profile) => {
 	return counts;
 };
 
+// A total alone can hide a gap on one host and double counting on another.
+const processCoverage = (audit, counts) => {
+	const overlaps = audit?.overlaps;
+	if(!overlaps || typeof overlaps !== "object" || Array.isArray(overlaps) || Object.keys(overlaps).length
+		|| audit.unclassified !== 0 || Object.keys(audit.profiles ?? {}).length !== profiles.length) return null;
+	let indexed = 0, original = 0;
+	for(const id of profiles)
+	{
+		const row = audit.profiles[id];
+		if(row?.unclassified !== 0 || !Number.isSafeInteger(row.indexed) || row.indexed < 0
+			|| !Number.isSafeInteger(row.original) || row.original < 0 || row.notIndexed !== row.original
+			|| row.indexed + row.original !== counts[id].installed) return null;
+		indexed += row.indexed;
+		original += row.original;
+	}
+	if(indexed !== audit.indexed || original !== audit.original || original !== audit.notIndexed) return null;
+	return {indexed, original};
+};
+
 const retainedCoverage = (text, revision, inventory) => {
 	const data = parseObject(text);
 	if(!/^[a-f0-9]{40}$/u.test(revision) || data?.revision !== revision || data.product !== workshopPackageProduct
@@ -107,7 +126,8 @@ const retainedCoverage = (text, revision, inventory) => {
 	}
 	if(installed !== data.installable || installed !== data.verifiedOnRepair
 		|| compilerOnly !== data.earlierCompilerOnly || compilerOnly !== data.compilerControlsVerifiedOnRepair) return null;
-	return {product: data.product, installed, compilerOnly, profiles: counts};
+	const processes = processCoverage(data.processAuditIndex, counts);
+	return processes ? {product: data.product, installed, compilerOnly, profiles: counts, processes} : null;
 };
 
 /**
@@ -155,6 +175,7 @@ export function matrixMarkdown(report)
 		, "", "## Retained package evidence (not live executions)", ""
 		, coverage ? `Product ${coverage.product}: ${coverage.installed} installed positions across ${Object.keys(coverage.profiles).length} profiles; ${coverage.compilerOnly} separate compiler-only controls.`
 			: "Missing or invalid coverage for this checkout."
+		, ...(coverage ? [`Process evidence: ${coverage.processes.indexed} audited positions and ${coverage.processes.original} checked by the original installers.`] : [])
 		, ""
 	].join("\n");
 }

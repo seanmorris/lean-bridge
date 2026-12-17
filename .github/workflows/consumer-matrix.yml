@@ -256,8 +256,12 @@ jobs:
         id: coverage
         run: |
           set -euo pipefail
-          node scripts/compare-package-repair-coverage.mjs --check |
-            jq -ce --arg revision "$GITHUB_SHA" '{revision: $revision, product, profiles, installable, verifiedOnRepair, needsRepairedEvidence, earlierCompilerOnly, compilerControlsVerifiedOnRepair}' |
+          node scripts/compare-package-repair-coverage.mjs --check --process-audits --require-complete |
+            jq -ce --arg revision "$GITHUB_SHA" '{
+              revision: $revision, product, profiles, installable, verifiedOnRepair,
+              needsRepairedEvidence, earlierCompilerOnly, compilerControlsVerifiedOnRepair,
+              processAuditIndex: (.processAuditIndex | {profiles, overlaps, indexed, notIndexed, original, unclassified})
+            }' |
             sed 's/^/installed=/' >> "$GITHUB_OUTPUT"
       - name: Check documentation and the versioned support contract
         if: ${{ !cancelled() }}

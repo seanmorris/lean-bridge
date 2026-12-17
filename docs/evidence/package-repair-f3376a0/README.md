@@ -120,13 +120,27 @@ node scripts/replay-successor-workshop-settlement.mjs \
 
 ### Check the complete installed matrix
 
-Run `node scripts/compare-package-repair-coverage.mjs --check` from a checkout with the original producer history and retained candidate, successor and repaired receipts. The Core contract runs the same command in `tests/repair-evidence-worklist.test.mjs`. It verifies the installed evidence on the repaired release, then checks the exact profile, shape, author route and position against the current type inventory. The command fails on a missing, duplicate or unexpected case, even when the totals match.
+Run the same check as Core and the downstream documentation job from a
+checkout with the original producer history and retained candidate,
+successor and repaired receipts:
+
+```sh
+node scripts/compare-package-repair-coverage.mjs --check --process-audits --require-complete
+```
+
+The check matches each repaired installation to the current profile,
+shape, author route and position. Each installed case must also have
+exactly one source of [process evidence](process-harness-audit.md).
+A missing, duplicate or unexpected case fails the check even when the
+totals match. Replace `--require-complete` with `--ids` to inspect gaps.
 
 The repaired product has 6,698 installed positions across 17 profiles. The other 34 positions are compiler refusals for proof results. They cannot substitute for installed calls. The per-profile totals in the strict report keep these two groups separate. This gate checks the retained releases; it does not treat a later source revision as a tested package.
 
 The downstream summary checks these profile counts against the shapes, routes,
-positions and exclusions in the current type inventory. The counts describe
-the retained product, not fresh calls on the workflow commit.
+positions and exclusions in the current type inventory. It checks that
+the separate audits and original installers account for every position
+in each profile without overlap. The counts describe the retained product,
+not fresh calls on the workflow commit.
 
 For the live run, each consumer row must come from its own shard's artifact
 for the tested commit. The report records those artifact names. If a shard

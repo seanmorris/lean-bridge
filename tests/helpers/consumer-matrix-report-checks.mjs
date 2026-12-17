@@ -53,12 +53,29 @@ const observation = item => ({
 	})
 });
 
+// Use the same projection that supplies the GitHub output, not the larger
+// in-memory comparison. Otherwise a missing workflow field goes unnoticed.
+const projectCoverage = (workflow, comparison) => {
+	const step = workflow.split("\n        id: coverage\n")[1].split("\n      - name:")[0];
+	const command = "node scripts/compare-package-repair-coverage.mjs --check --process-audits --require-complete |";
+	assert.match(step, /set -euo pipefail\n\s*node scripts\/compare-package-repair-coverage\.mjs/u);
+	assert.ok(step.includes(command));
+	const filter = step.split(command)[1].match(/^\s*jq -ce --arg revision "\$GITHUB_SHA" '([^']+)' \|/u);
+	assert.ok(filter);
+	const projected = spawnSync("jq", ["-ce", "--arg", "revision", revision, filter[1]], {
+		input: JSON.stringify(comparison), encoding: "utf8"
+	});
+	assert.equal(projected.status, 0, projected.error?.message ?? projected.stderr);
+	assert.equal(projected.stdout.trim().split("\n").length, 1);
+	return JSON.parse(projected.stdout);
+};
+
 /**
  * Exercise both the CLI artifact layout and the workflow's closed set of jobs.
  *
- * @param evidence - Checked output of the repaired package comparison.
+ * @param comparison - Checked output of the repaired package comparison.
  */
-export async function checkMatrixReport(evidence)
+export async function checkMatrixReport(comparison)
 {
 	const workflow = await readFile(workflowPath, "utf8");
 	checkOptionalNpmProducer(workflow);
@@ -66,15 +83,18 @@ export async function checkMatrixReport(evidence)
 	assert.match(summary, /merge-multiple: false/u);
 	assert.match(summary, /LEAN_BRIDGE_CONSUMER_NEEDS: \$\{\{ toJSON\(needs\) \}\}/u);
 	assert.ok(summary.includes("--workflow " + workflowPath));
-	assert.ok(workflow.includes("node scripts/compare-package-repair-coverage.mjs --check"));
+	const evidence = projectCoverage(workflow, comparison);
 	const ids = [...summary.matchAll(/^ {6}- ([\w-]+)$/gmu)].map(match => match[1]);
 	const needs = Object.fromEntries(ids.map(id => [id, {result: "success"}]));
-	const installed = JSON.stringify({...evidence, revision});
+	const installed = JSON.stringify(evidence);
 	needs.documentation.outputs = {installed, unrelated: "do-not-export"};
 	const inventory = JSON.parse(await readFile("docs/type-surface.v1.json", "utf8"));
 	const aggregate = context => aggregateConsumerMatrix({result: "passed"}, workflow, JSON.stringify(context), revision, inventory);
 	const good = aggregate(needs);
 	assert.equal(good.result, "passed");
+	const audit = comparison.processAuditIndex;
+	assert.deepEqual(good.retained.processes, {indexed: audit.indexed, original: audit.original});
+	assert.ok(matrixMarkdown(good).includes("Process evidence: " + audit.indexed + " audited positions"));
 	for(const job of ["node-consumers", "optional-parameter-matrix"])
 		assert.equal(aggregate({...needs, [job]: {result: "failure"}}).result, "failed");
 	assert.deepEqual(Object.keys(good.jobs).sort(), ids.sort());
@@ -94,7 +114,29 @@ export async function checkMatrixReport(evidence)
 	reduced.profiles.perl.compilerOnly--;
 	reduced.earlierCompilerOnly--;
 	reduced.compilerControlsVerifiedOnRepair--;
+	const processClaims = [
+		undefined, {...audit, overlaps: []}
+		, {...audit, overlaps: {duplicate: ["a", "b"]}}
+		, {...audit, unclassified: 1}, {...audit, indexed: audit.indexed - 1}
+		, {...audit, notIndexed: audit.notIndexed + 1}
+		, {...audit, original: audit.original - 1}
+		, {...audit, profiles: {...audit.profiles, perl: undefined}}
+	];
+	for(const edit of [
+		rows => { rows.java.indexed--; rows.kotlin.indexed++; }
+		, rows => { rows.python.unclassified++; }
+		, rows => { rows.rust.notIndexed--; }
+		, rows => { rows.perl.indexed++; rows.perl.original--; rows.perl.notIndexed--; }
+		, rows => { rows.perl.indexed -= 0.5; rows.perl.original += 0.5; rows.perl.notIndexed += 0.5; }
+	]) {
+		const altered = structuredClone(audit);
+		edit(altered.profiles);
+		for(const field of ["indexed", "original", "notIndexed"])
+			altered[field] = Object.values(altered.profiles).reduce((sum, row) => sum + row[field], 0);
+		processClaims.push(altered);
+	}
 	const invalidClaims = [null, "{", installed.replace(revision, "b".repeat(40))
+		, ...processClaims.map(processAuditIndex => JSON.stringify({...evidence, processAuditIndex}))
 		, JSON.stringify({...swapped, revision})
 		, JSON.stringify({...reduced, revision})
 		, JSON.stringify({...evidence, revision, profiles: {...evidence.profiles, kotlin: undefined}})
@@ -111,7 +153,7 @@ export async function checkMatrixReport(evidence)
 	try
 	{
 		const results = join(dir, "results"), output = join(dir, "report.json");
-		const check = async (status, live = true) => {
+		const check = async (status, live = true, context = needs) => {
 			const args = ["scripts/consumer-ci.mjs", "summary", "--results", results, "--output", output];
 			if(live) args.push("--workflow", workflowPath);
 			const run = spawnSync(process.execPath, args, {
@@ -120,7 +162,7 @@ export async function checkMatrixReport(evidence)
 					...process.env
 					, GITHUB_SHA: revision
 					, GITHUB_STEP_SUMMARY: ""
-					, LEAN_BRIDGE_CONSUMER_NEEDS: JSON.stringify(needs)
+					, LEAN_BRIDGE_CONSUMER_NEEDS: JSON.stringify(context)
 				}
 			});
 			assert.equal(run.status, status, run.stderr);
@@ -150,7 +192,20 @@ export async function checkMatrixReport(evidence)
 		const report = await check(0);
 		assert.equal(report.consumers.length, contract.consumers.length);
 		assert.equal(report.retained.installed, evidence.installable);
+		assert.deepEqual(report.retained.processes, good.retained.processes);
 		assert.equal(report.artifacts.cpp, "consumer-results-native-c-family-" + revision);
+		// Exercise the exit code with every live consumer and upstream job green.
+		// A gap or duplicate in retained evidence must still stop the workflow.
+		for(const index of [undefined, {...audit, overlaps: {duplicate: ["a", "b"]}}])
+		{
+			const context = structuredClone(needs);
+			context.documentation.outputs.installed = JSON.stringify({...evidence, processAuditIndex: index});
+			const failed = await check(1, true, context);
+			assert.equal(failed.complete, true);
+			assert.equal(failed.retained, null);
+			assert.equal(failed.result, "failed");
+			assert.equal(failed.consumers.length, contract.consumers.length);
+		}
 		assert.equal((await check(0, false)).jobs, undefined);
 		const correct = join(folder("managed-jvm"), "jvm.json");
 		const outside = join(dir, "jvm.json");
