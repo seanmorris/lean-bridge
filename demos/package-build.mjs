@@ -20,5 +20,6 @@ for(const file of [
 	, config.modules[0] + ".lean"
 ])
 	await copyFile(source + "/" + file, projectRoot + "/" + file);
-await buildCanonicalProject({ projectRoot, outputRoot, targets: ["npm"] });
+const environment = { ...process.env, LEAN_BRIDGE_RUNTIME_ROOT: resolve("build/gallery/runtime") };
+await buildCanonicalProject({ projectRoot, outputRoot, environment, targets: ["npm"] });
 execFileSync(process.execPath, ["demos/package-bundle.mjs", work], { stdio: "inherit" });
