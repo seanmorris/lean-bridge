@@ -9,6 +9,7 @@ import { startPreview } from './serve.mjs';
 import { checkIndexes, checkMetadata } from './check-discovery.mjs';
 import { checkLinks } from './check-links.mjs';
 import { checkCorpus, checkRetry } from './check-search.mjs';
+import { checkAssistant } from './check-assistant.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 
@@ -30,6 +31,7 @@ try
 	}
 	await checkLinks(browser, server.url);
 	await checkRetry(browser, server.url);
+	await checkAssistant(browser, server.url, root, identity);
 	const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 	const scripts = new Set();
 	const requests = [];
@@ -77,10 +79,11 @@ try
 	let bytes = 0;
 	for(const script of scripts)
 	{
-		assert.match(script, /\/assets\/(links|navigation)\.mjs$/);
+		assert.match(script, /\/(?:assets\/(?:links|navigation)\.mjs|__smgen-assistant\/loader\.js)$/);
 		bytes += gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
 	}
 	console.log(docPages.length, 'guides, three widths;', bytes, 'gzip bytes of guide JS');
+	assert(bytes <= 8 * 1024, 'Initial scripts exceed the 8 KiB guide budget');
 	const input = page.locator('#doc-search');
 	const index = url('/search.bin');
 	await Promise.all([

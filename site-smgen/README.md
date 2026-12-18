@@ -56,6 +56,19 @@ in `../site/registry.mjs`. Body search checks all normalized query terms against
 per-guide Bloom filters. It can return an occasional false positive and does
 not require an exact phrase. Results link only to the registered guide routes.
 
+## Ask Lean Bridge
+
+Current guides use [smgen-assistant](https://github.com/seanmorris/smgen-assistant).
+The build reads the same Markdown as search after the renderer assigns final
+heading IDs. The corpus excludes legacy pages and demo workbenches. Configure
+the prompt and model in `.smgen-assistant.yaml`.
+
+On compatible WebGPU devices, open the assistant in the lower right to load
+the documentation. The first question downloads the model (about 880 MB)
+from the model host. Questions and answers stay in the browser. Search and
+ordinary links work without WebGPU. The browser checks simulate the adapter
+and validate the citations without downloading a model.
+
 ## Discovery and updates
 
 Edit guide summaries in `descriptions.json` using the registry ID. Demo

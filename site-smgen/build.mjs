@@ -150,6 +150,14 @@ try
 			, OUTPUT_DIR: output, BUILD_JOBS: '2' }
 	});
 	await finishGuides(output, pages, context.commit, tracked);
+	// Read final heading IDs so citations follow the same bookmarks as guide links.
+	execFileSync(process.execPath, [
+		'node_modules/smgen-assistant/bin/smgen-assistant.mjs', 'build'
+		, '--pages', join(scratch, 'pages'), '--output', output
+		, '--config', '.smgen-assistant.yaml', '--base-url', base
+	], { cwd: project, stdio: 'inherit' });
+	for(const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md'])
+		await cp(join(project, 'node_modules/smgen-assistant', file), join(output, '__smgen-assistant', file));
 	await assemble({ output, root, base, context, tracked, render });
 	const staging = scratch + '-ready';
 	await rename(output, staging);

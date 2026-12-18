@@ -28,7 +28,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
     ob_start();
 ?>
 <!doctype html>
-<html lang="en" data-site-base="<?= $url('/') ?>">
+<html lang="en" class="dark" data-site-base="<?= $url('/') ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -97,6 +97,9 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <a href="<?= $url('/llms.txt') ?>">llms.txt</a>
 <a href="<?= $url('/build-identity.json') ?>">Build identity</a>
 <span id="build-identity">Source <?= $escape($site['revision']) ?></span></div></footer>
+<?php if ($meta['assistant']): ?>
+<script defer src="<?= $url('__smgen-assistant/loader.js') ?>"></script>
+<?php endif ?>
 </body>
 </html>
 <?php
