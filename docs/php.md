@@ -92,8 +92,7 @@ try {
 If Lean propagates a PHP method’s exception unchanged, the PHP caller catches
 the same `Throwable`. If Lean maps it to a typed `EIO` failure, the caller
 catches the generated exception and reads its `payload`. A returned `Except`
-is an `Ok` or `Err` value, not a thrown exception. This synchronous host-class
-profile is native PHP CLI only; it does not run PHP methods on a Lean worker.
+is an `Ok` or `Err` value, not a thrown exception. This synchronous host-class profile is native PHP CLI only; it does not run PHP methods on a Lean worker. PHP-Wasm packages use [let Lean call methods on your PHP objects](#let-lean-call-methods-on-your-php-objects).
 
 A synchronous native package can also pass your objects inside a record. In
 the [Panel example](evidence/php-host-record-fields-20261126.md), `mirror`
@@ -221,7 +220,7 @@ try {
 A failed Lean `IO` call such as `LeanJournal\read($path)` throws
 `LeanJournal\IOError`; its message comes from Lean and its `$declaration`
 identifies the function. Invalid argument types and ranges fail before Lean
-performs the effect. This profile targets native PHP CLI, not PHP-Wasm.
+performs the effect. This profile targets native PHP CLI. PHP-Wasm packages use [call synchronous IO in PHP-Wasm](#call-synchronous-io-in-php-wasm).
 See [export synchronous IO](publish/php.md#export-synchronous-io) and the
 [installed PHP 8.2 and 8.5 results](evidence/php-sync-io-20261123.json).
 
@@ -289,7 +288,7 @@ stream failure is thrown while iterating. A returned `Except` remains an
 
 Breaking out of a normal `foreach` closes the cursor. If you retain the iterator
 itself, call `$stream->close()` in a `finally` block when you stop consuming it.
-This path is for native PHP CLI, not PHP-Wasm. See [how to export tasks](publish/php.md#export-tasks-and-pull-streams)
+This path is for native PHP CLI. PHP-Wasm packages use [await a task in PHP-Wasm](#await-a-task-in-php-wasm). See [how to export tasks](publish/php.md#export-tasks-and-pull-streams)
 and the [installed results and archive hashes](evidence/php-task-delivery-20261123.json).
 
 ### Pass a callback to a Lean worker
@@ -331,7 +330,7 @@ thrown by the callable retires the shared native runtime.
 
 See [how to export a task with callbacks](publish/php.md#export-a-task-that-calls-php)
 and the [installed PHP results](evidence/php-retained-tasks-20261123.json).
-This applies to native Composer packages, not PHP-Wasm.
+This applies to native Composer packages. PHP-Wasm packages use [pass a PHP callback to a Lean worker](#pass-a-php-callback-to-a-lean-worker).
 
 ### Share a resource between native PHP packages
 
@@ -676,8 +675,7 @@ content comparison. PHP does not check match exhaustiveness.
 
 Native tags and union layouts stay private. The acyclic adapter uses a 32-level
 schema limit and separate 16 MiB conversion budgets. Native recursive packages
-use the limits below. Generic, indexed, proof-bearing, callable and
-identity-bearing payloads need further support.
+use the limits below. Variants that carry resources use [resource-containing values](#resource-containing-values). Generic, indexed, proof-bearing and callable variant payloads need further support.
 
 PHP-Wasm uses the same named cases with its 32-bit payload mappings. Inside
 PHP code loaded through the package's [installed descriptor](#ordinary-php-wasm-packages),
@@ -762,7 +760,7 @@ reproduce the archives and verify one runtime across recursive and acyclic
 packages, including duplicate descriptors, conflicting builds, failed lazy
 loads and permanent retirement. [Compatibility checks](evidence/php-wasm-shared-regressions-20260924.md)
 also run the original verifier and packager against fresh nonrecursive builds.
-Native-backend regression closure and final cross-language acceptance remain open.
+Recursive copied values have installed checks across all seventeen profiles; see the [type reference](reference/types.md#recursive-copied-values).
 
 ### Lean Lists
 
@@ -942,8 +940,7 @@ before downloading an extension; the peer remains usable from a normal call.
 After `php.refresh()`, require the autoloader again and initialize lazy peers
 outside callbacks. Do not reuse resource wrappers from an earlier request.
 Native and PHP-Wasm packages also support
-[owner-anchored results](#owner-anchored-results). Asynchronous callbacks remain
-unsupported in both transports.
+[owner-anchored results](#owner-anchored-results). This ownership profile has no asynchronous callbacks in either transport; worker callbacks are covered [for native PHP](#pass-a-callback-to-a-lean-worker) and [for PHP-Wasm](#pass-a-php-callback-to-a-lean-worker).
 
 ### Consuming inputs
 
@@ -1209,7 +1206,7 @@ The returned `LeanClosure` is invokable with exactly its declared positional arg
 
 Callbacks accept one to sixteen arguments with primitive, acyclic copied or [finite recursive payloads](#recursive-callback-values). Their PHPDoc states the signature, and the bridge validates inputs and results in weak and strict callers. `Nat`, `Int`, `UInt64` and native `USize` remain `Brick\Math\BigInteger`. Unit uses `null`, including a callback with a `void` return. Callback arguments are independent copies. The callback itself is borrowed for one synchronous call; Lean cannot invoke it afterward. Exceptions return as the same `Throwable`, preserving its trace and previous exception. Later callbacks in a failed call do not run.
 
-Reference parameters, reference returns and generators reject. Creation and invocation require the main NTS CLI execution context; calls from a Fiber reject. A Fiber can close a closure. Close defers native release until an active call returns. Start a fresh process after fork. Each native adapter permits 64 nested calls per thread, and the shared runtime permits 4,096 closure identities. Existing conversion limits still apply. [Resource-containing callbacks](#resource-containing-values) use the explicit ownership profile; asynchronous functions remain unsupported. See the [installed native PHP callable checks](evidence/php-callables-20260919.md).
+Reference parameters, reference returns and generators reject. Creation and invocation require the main NTS CLI execution context; calls from a Fiber reject. A Fiber can close a closure. Close defers native release until an active call returns. Start a fresh process after fork. Each native adapter permits 64 nested calls per thread, and the shared runtime permits 4,096 closure identities. Existing conversion limits still apply. [Resource-containing callbacks](#resource-containing-values) use the explicit ownership profile; tasks and worker callbacks use [await a Lean task or iterate a stream](#await-a-lean-task-or-iterate-a-stream). See the [installed native PHP callable checks](evidence/php-callables-20260919.md).
 
 ### Structured callback values
 
@@ -1257,7 +1254,7 @@ The [native checks](evidence/php-structured-callables-20260925.md) and
 weak and strict callers on both source paths. PHP-Wasm uses the same example
 inside its host after loading the package's autoloader. Native packages also
 support the recursive callback values below, as do PHP-Wasm packages.
-Resource-containing payloads remain separate work.
+Resource-containing payloads use the [explicit ownership profile](#resource-containing-values).
 
 ### Recursive callback values
 
@@ -1392,8 +1389,7 @@ Those earlier fixtures do not execute bare top-level `Fin` or direct
 `Array (Fin n)`, `List (Fin n)` or `Option (Fin n)` exports.
 Source-dispatch counters were not measured in these unmodified package runs.
 The separate instrumented matrix described above measures named fixture entries
-without changing the consumer packages. Refined callbacks and refinements
-combined with graph or owned transports remain unsupported.
+without changing the consumer packages. Refined callbacks use `with_recovery` as described under [recursive callback values](#recursive-callback-values), and refinements inside recursive graphs are described under [checked values](#checked-values). Owned transports have the acceptance stated under [owned checked records](#owned-checked-records).
 
 ### Checked records in native PHP
 
@@ -1514,7 +1510,7 @@ local runs use Node 22.23.2, Chromium 152.0.7977.75 and PHP 8.4.1 on wasm32.
 Constructor and dispatch counts were not measured in these unmodified package
 runs. The separate instrumented matrix described above measures named fixture
 entries without changing the consumer packages. The later structural checks
-below add containers. Refined callback and owned transports remain rejected.
+below add containers. Refined callbacks use `with_recovery` as described under [recursive callback values](#recursive-callback-values); owned transports have the acceptance stated under [owned checked records](#owned-checked-records).
 
 PHP-Wasm copied-graph packages also accept selected `Subtype` constructors and
 `Fin` bounds inside finite recursive records and variants. The adapter validates
@@ -1532,7 +1528,7 @@ relocate the installed trees and run startup and lazy weak/strict callers in
 Node and Chromium. The fixture covers two constructor choices for one recursive
 type, normalization, a late nested rejection, a shared input subgraph, inactive
 branches, mixed `Fin 3`, caller preservation, recovery and a constructor-free
-recursive result. Refined callbacks and owned graph values remain unsupported.
+recursive result. Refined callbacks use `with_recovery` as described under [recursive callback values](#recursive-callback-values). Owned graph values remain unsupported.
 
 ### Ordinary PHP-Wasm packages
 
@@ -1743,7 +1739,7 @@ records the exact package and execution boundary. These rules apply to
 synchronous copied-value callbacks; retained, asynchronous, open-dependent and
 recursive refined callbacks remain outside the profile.
 
-The private Zend adapter preserves callback `Throwable` identity after Lean cleanup and owns returned functions through PHP resources. It keeps nested reply storage alive until Lean finishes copying it. Closing a function releases its native state; destruction provides a fallback. Keep functions within their originating PHP instance and close them before disposing that instance. The pinned PHP-Wasm host cannot start Fibers; use the main execution context. Resource-containing payloads use the [explicit ownership profile](#resource-containing-values). Asynchronous delivery is not supported. [Primitive callable checks](evidence/php-wasm-callables-20260919.md) and [structured callable checks](evidence/php-wasm-structured-callables-20260925.md) cover both source paths and loading modes.
+The private Zend adapter preserves callback `Throwable` identity after Lean cleanup and owns returned functions through PHP resources. It keeps nested reply storage alive until Lean finishes copying it. Closing a function releases its native state; destruction provides a fallback. Keep functions within their originating PHP instance and close them before disposing that instance. The pinned PHP-Wasm host cannot start Fibers; use the main execution context. Resource-containing payloads use the [explicit ownership profile](#resource-containing-values). This synchronous profile does not deliver results asynchronously; see [await a task in PHP-Wasm](#await-a-task-in-php-wasm). [Primitive callable checks](evidence/php-wasm-callables-20260919.md) and [structured callable checks](evidence/php-wasm-structured-callables-20260925.md) cover both source paths and loading modes.
 
 `exit` ends the current PHP request. Before running PHP again, call `await php.refresh()`, require the package's autoloader again and recreate PHP values and closures. A zero return code from `php.run()` after `exit` does not by itself show that another program executed.
 
