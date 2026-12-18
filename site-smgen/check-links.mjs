@@ -29,6 +29,7 @@ export async function checkLinks(browser, home)
 
 		await page.mouse.down();
 		await page.waitForURL(target, { timeout: 3000 });
+		assert.equal(await page.locator('main h1:focus').count(), 0, 'Mouse navigation must not focus the heading');
 		await page.mouse.up();
 		await page.goBack();
 		assert.equal(page.url(), home);
@@ -60,6 +61,7 @@ export async function checkLinks(browser, home)
 		assert.equal(await card.evaluate(el => el.closest('a').dataset.count), '1');
 		await link.press('Enter');
 		await page.waitForURL(target, { timeout: 3000 });
+		assert.equal(await page.locator('main h1:focus').count(), 0, 'Keyboard navigation must not focus the heading');
 	} finally
 	{
 		await page.close();

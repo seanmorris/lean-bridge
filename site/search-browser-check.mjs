@@ -145,10 +145,10 @@ try
 		await page.keyboard.press("Enter");
 		await disclosure.locator('a[href$="/docs/lean/"]').click();
 		await page.waitForURL(new URL("docs/lean/", base).href);
-		await page.waitForFunction(() => globalThis.document.querySelector("main h1")?.textContent === "Build and publish a Lean package"
-			&& globalThis.document.activeElement === globalThis.document.querySelector("main h1"));
+		await hydrated(page);
+		assert.equal(await page.locator("main h1").innerText(), "Build and publish a Lean package");
 		await page.waitForFunction(() => !globalThis.document.querySelector(".doc-navigation").open);
-		assert.equal(await page.locator("main h1").evaluate(element => element === globalThis.document.activeElement), true);
+		assert.equal(await page.locator("main h1:focus").count(), 0, "Navigation must not force focus onto the page heading");
 		await summary.click();
 		await disclosure.locator('a[href$="/docs/lean/"]').click();
 		assert.equal(await summary.evaluate(element => element === globalThis.document.activeElement), true,
