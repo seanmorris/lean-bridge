@@ -1031,7 +1031,7 @@ Both source paths have [installed record checks](evidence/npm-records-20260920.m
 in Node, strict TypeScript and three browser engines, including React and workers.
 Closed generic records use the named specializations below. Node's inherited-record
 mapping has separate installed checks below. Dependent checked records have
-[hosted acceptance](evidence/dependent-checked-record-promotion.md) for top-level parameters and results. Recursive copies use the graph transport described below.
+hosted acceptance for top-level parameters and results; see [type conversions](#type-conversions). Recursive copies use the graph transport described below.
 Records cannot contain callbacks or resources. A component can export both copied
 records and synchronous callbacks with copied record arguments and results.
 
