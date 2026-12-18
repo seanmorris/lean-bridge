@@ -298,7 +298,7 @@ the full recursive and callable signatures before generating Rust or C.
 
 Cargo-only builds produce one crate with embedded native libraries. No public
 C package, GMP or Boost dependency is needed. Recursive callable APIs can also
-target `c`, `cpp` and `pypi`; each selected target must accept the complete API.
+target `c`, `cpp`, `pypi`, `rubygems`, `nuget`, `maven`, `cpan`, `php-native` and `wit-wasi`; each selected target must accept the complete API.
 Consumer Cargo builds compile Rust and link the prepared libraries without Lean
 or C source compilation. Runtime loading is automatic.
 
@@ -383,8 +383,8 @@ uses version 4 and records its input-transfer contract. Packaging regenerates
 the expected signatures and ownership rules before accepting these receipts.
 Packages without transfers keep their existing versions and API.
 
-A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
-Other targets still reject these contracts. No registry publication is part of
+A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
+It accepts these contracts only when every selected target is in that list. No registry publication is part of
 the build command.
 
 ## Anchor a result to an input
@@ -474,8 +474,8 @@ Receiver crates use `owned-rust-v4`, Rust ownership contract version 4, and
 compiled Rust/package receipts version 5. The shared C adapter uses version 6
 and authenticates both receiver and result-anchor descriptors. Receivers also
 work in resource-only APIs with no aggregate, callback or borrowed-result
-capability. C, C++ and Cargo may share a receiver build. Other targets reject
-receiver exports until their projections support them.
+capability. C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI may
+share a receiver build.
 
 ## Package identity and publisher prerequisites
 

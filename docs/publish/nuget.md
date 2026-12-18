@@ -523,10 +523,9 @@ Packaging reconstructs the expected sources and ownership rules from compiler
 metadata before accepting the artifacts. Borrow-only packages keep their
 existing versions and generated APIs.
 
-A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
+A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 C# keeps its private thread-exit adapter and GMP library while sharing the
-compiled Lean component. Other consumer bindings still reject transfer
-contracts. Building a package does not publish it.
+compiled Lean component. Building a package does not publish it.
 
 ### Borrow a result from an input
 
@@ -548,7 +547,7 @@ consuming parameters require that wrapper. `Get()` checks its lifetime;
 See the [consumer example](../consume/dotnet.md#results-borrowed-from-an-input)
 for disposal and declaration-selected copy factories.
 
-Combined anchored builds can select C, C++, Cargo, PyPI, RubyGems and NuGet.
+Combined anchored builds can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 C# retains its private thread-exit adapter and GMP while sharing the compiled
 Lean component and runtime. [Callback-result anchors](#anchor-a-callback-result-to-its-argument)
 use their own nested contracts.
@@ -591,7 +590,7 @@ owned-value description uses version 5. Packaging verifies the receiver
 declarations and generated member sources against compiler metadata. Packages
 without receiver exports retain their existing versions and generated APIs.
 
-A receiver-enabled build can select C, C++, Cargo, PyPI, RubyGems and NuGet
+A receiver-enabled build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI
 together. Each package shares the compiled Lean component and compatible
 runtime. The C# package also includes its private GMP library and thread-exit
 cleanup adapter. Building the archive does not publish it.

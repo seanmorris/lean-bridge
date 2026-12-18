@@ -589,10 +589,9 @@ copy selectors and canonical equality. Readers regenerate these rules from
 compiler metadata and reject changes. Packages without result anchors retain
 their existing API and contract versions.
 
-A combined anchored-result build can select C, C++, Cargo, PyPI and RubyGems.
+A combined anchored-result build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 The Ruby gem keeps its isolated GMP and private pointer-call adapter while
-sharing the compiled Lean component and runtime. Other consumer projections
-of result anchors remain unfinished.
+sharing the compiled Lean component and runtime.
 
 ## Export methods and properties
 
@@ -619,7 +618,7 @@ kinds and lifetimes against compiler metadata. Packages without receivers keep
 their existing APIs and versions. Receiver-only APIs need no callback, copied
 aggregate or borrowed-result capability unless their declarations use it.
 
-Combined receiver builds can select C, C++, Cargo, PyPI and RubyGems. Ruby keeps
+Combined receiver builds can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI. Ruby keeps
 its private pointer-call adapter and isolated GMP library. The targets share
 the compiled Lean component and runtime; each generated package carries its
 own authenticated loader and ownership contract.
@@ -667,7 +666,7 @@ Build with `--target rubygems`. Callback-result gems use `owned-ruby-v5`,
 Ruby ownership contract and gem receipt version 5, and native ownership model
 version 6. The builder keeps callback-result anchors separate from export-result
 anchors, receiver members and consuming inputs. Combined releases can select
-C, C++, Cargo, PyPI, RubyGems and npm when every target accepts the complete API.
+C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP, WIT/WASI and npm when every target accepts the complete API.
 Ruby retains its private adapter and GMP library while sharing the native Lean
 component with the other native packages.
 

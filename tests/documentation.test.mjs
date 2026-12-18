@@ -321,7 +321,7 @@ test("owned C# transfer docs and CI require offline packages and the combined co
 	assert.match(transfer, /Siblings?|Sibling resources/u);
 	const publisher = await readFile("docs/publish/nuget.md", "utf8");
 	assert.match(publisher, /ownership: "transfer"/u);
-	assert.match(publisher, /C, C\+\+, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN/u);
+	assert.match(publisher, /C, C\+\+, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT\/WASI/u);
 });
 
 test("owned Ruby documentation and CI require installed gems, companions and runtime coexistence", async () => {

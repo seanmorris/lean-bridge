@@ -226,7 +226,7 @@ The [recursive publisher example](c.md#export-recursive-callbacks) builds C and
 C++ archives from one Lean tree definition. Select only `--target cpp` if no C
 archive is needed. The [C++ consumer](../consume/cpp.md#recursive-callbacks) uses
 named constructors, owned containers and move-only returned closures.
-Recursive callback payloads currently work in C, C++ and npm packages. A combined
+Recursive callback payloads work in npm packages and in every native target: C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI. A combined
 release still requires every selected target to support every export.
 
 ## Resource-containing values
@@ -276,8 +276,8 @@ ownership.
 Select `ownership: "transfer"` for the consuming parameter through
 [export contracts](c.md#transfer-input-ownership). Ordinary configuration and an
 independently reviewed version-4 API support the same selection. Build with
-`--target cpp`, or select a combination of C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
-Other consumer targets still reject these transfer contracts.
+`--target cpp`, or select a combination of C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
+A combined native build accepts transfer contracts only when every selected target is in that list.
 
 C++ projects transferred arguments as rvalue references. Consumers pass
 `std::move(value)`; resource aliases close at the native handoff, before a host

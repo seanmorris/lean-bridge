@@ -563,7 +563,7 @@ end Structured
 Select both functions, build with `--target pypi`, and set
 `"arities": { "Structured.makeRecursive": 1 }` for ordinary source. A reviewed
 contract supplies the outer arity itself. No extra public C package is required.
-Combined recursive-callable builds currently support C, C++ and PyPI targets.
+Combined recursive-callable builds support C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI targets.
 
 Python receives `TreeLeaf` and `TreeBranch` constructors and precise recursive
 stubs. The wheel includes its compatible runtime; Python 3.11 resolves the

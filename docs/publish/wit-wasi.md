@@ -606,7 +606,8 @@ values within the existing depth bound. When an alias's WIT spelling matches
 a function, the alias receives an `alias-` prefix until its name is distinct.
 Other duplicate or reserved type spellings reject at build time.
 Acyclic aliases also work in callback signatures, including nested aliases used
-only by a callback. Recursive callback payloads and identity-bearing alias
+only by a callback. Recursive callback payloads use
+[export recursive callbacks](#export-recursive-callbacks). Identity-bearing alias
 targets still require separate support.
 
 ## Export copied variants
@@ -634,8 +635,9 @@ field type, including aliases. The build compares this contract with fresh
 compiler metadata. Payloads can nest copied primitives, arrays, Lists, records,
 options, results, products and other acyclic variants. Existing depth and copy
 limits apply, including in acyclic callback payloads. Recursive copied values
-use the bounded helpers in the consumer guide. Recursive callback payloads and
-identity-bearing fields still need separate support.
+use the bounded helpers in the consumer guide. Recursive callback payloads use
+[export recursive callbacks](#export-recursive-callbacks). Identity-bearing fields use
+[resource-containing values](#export-resource-containing-values).
 
 The Lean compiler's datatype limits also apply. Lean 4.32.2 supports boxed
 constructor tags through 243. Empty constructors can use higher tags. The
