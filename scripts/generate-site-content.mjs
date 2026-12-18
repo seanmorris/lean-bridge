@@ -231,6 +231,14 @@ function markdownMetadata(page, options, metadata)
 				node.data = { ...node.data, hProperties: { id } };
 				metadata.headings.push({ depth: node.depth, id, text });
 			}
+			if(node.type === 'paragraph')
+			{
+				const words = plainText(node).match(/\S+/gu)?.length ?? 0;
+				if(words >= 150)
+				{
+					metadata.longParagraphs.push(`${page.source}:${node.position.start.line} (${words} words)`);
+				}
+			}
 			if(['text', 'inlineCode', 'code'].includes(node.type))
 			{
 				search.push(node.value);
@@ -320,7 +328,7 @@ export async function compileDocumentationPage(markdown, page, options)
 	const highlighter = options.highlighter ?? await createHighlighter({
 		themes: ['github-dark-default'], langs: languages
 	});
-	const extracted = { headings: [], links: [], searchText: '' };
+	const extracted = { headings: [], links: [], searchText: '', longParagraphs: [] };
 	try
 	{
 		const compiled = await compile(markdown, {
@@ -339,6 +347,7 @@ export async function compileDocumentationPage(markdown, page, options)
 			code: String(compiled)
 			, metadata
 			, links: extracted.links
+			, longParagraphs: extracted.longParagraphs
 			, searchText: extracted.searchText
 		};
 	}
@@ -459,7 +468,8 @@ export async function generateSiteContent(options = {})
 	].join('\n'));
 	await writeFile(path.join(output, 'search-index.json'),
 		`${JSON.stringify(search)}\n`);
-	return { pages, revision, output };
+	const longParagraphs = Object.values(results).flatMap(result => result.longParagraphs);
+	return { pages, revision, output, longParagraphs };
 }
 
 if(process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))

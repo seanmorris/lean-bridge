@@ -798,7 +798,11 @@ LEAN_BRIDGE_PHP_WASM_BROWSER_TEST=1 \
   node --test --test-reporter=spec tests/php-wasm-ordinary.test.mjs
 ```
 
-Willow and Aspen each compile 46 ordinary Lean exports twice through a tarball-installed CLI's public `build --target php-wasm` command. The suite compares relocated builds and deterministic npm/Composer archives, installs offline, moves the installed application, and executes actual Lean without compiler commands on `PATH`. It checks embedded PHP files, Composer autoloading and Vite-built asset URLs in Node-hosted PHP-Wasm, each with startup and lazy loading. A seventh arrangement mixes the two loading modes. Each route checks exact values, strict validation, output-budget recovery, independent results despite shared Lean module names, repeated requests, duplicate registration and one runtime initialization. The composed Node check also passes a returned closure between packages and checks nested exception identity and recovery. Separate installed checks cover disabled `dl()`, missing registration, missing extensions and missing runtimes, including restoration of the application's PHP error handler. The [first-call record](../evidence/php-wasm-lazy-20260915.md) records the earlier copied-value checks; the [callable record](../evidence/php-wasm-callables-20260919.md) adds the two callable exports. Earlier [compiler](../evidence/php-wasm-ordinary-20260915.md), [installed package](../evidence/php-wasm-packages-20260915.md) and [public CLI](../evidence/php-wasm-cli-20260915.md) records retain each milestone's evidence.
+Willow and Aspen each compile 46 ordinary Lean exports twice through a tarball-installed CLI's public `build --target php-wasm` command. The suite compares relocated builds and deterministic npm/Composer archives, installs offline, moves the installed application, and executes actual Lean without compiler commands on `PATH`. It checks embedded PHP files, Composer autoloading and Vite-built asset URLs in Node-hosted PHP-Wasm, each with startup and lazy loading. A seventh arrangement mixes the two loading modes.
+
+Each route checks exact values, strict validation, output-budget recovery, independent results despite shared Lean module names, repeated requests, duplicate registration and one runtime initialization. The composed Node check also passes a returned closure between packages and checks nested exception identity and recovery. Separate installed checks cover disabled `dl()`, missing registration, missing extensions and missing runtimes, including restoration of the application's PHP error handler.
+
+The [first-call record](../evidence/php-wasm-lazy-20260915.md) records the earlier copied-value checks; the [callable record](../evidence/php-wasm-callables-20260919.md) adds the two callable exports. Earlier [compiler](../evidence/php-wasm-ordinary-20260915.md), [installed package](../evidence/php-wasm-packages-20260915.md) and [public CLI](../evidence/php-wasm-cli-20260915.md) records retain each milestone's evidence.
 
 Run the PHP-Wasm primitive callable acceptance with the same author toolchain and Chromium:
 
@@ -891,18 +895,24 @@ The native Python CI shard runs both interpreters sequentially. Its
 builds both ways through an offline-installed CLI: directly from source,
 then from a reviewed public API and a Lake lock. The tests verify both
 receipts, remove the tools, source and archives, and call each relocated
-installation. Negative cases cover unsupported exports, a mismatched public type,
+installation.
+
+Negative cases cover unsupported exports, a mismatched public type,
 an unimplemented axiom and an undeclared foreign call. See the
 [authoring steps](../publish/pypi.md#call-python-objects-from-lean).
 Dynamic members and compound or callable host-member values are not part
-of this installed profile. A separate [Timers fixture](../../tests/fixtures/python-lean-tasks/Timers.lean)
+of this installed profile.
+
+A separate [Timers fixture](../../tests/fixtures/python-lean-tasks/Timers.lean)
 builds standalone async wheels from both source routes with the installed CLI.
 The source-free consumer checks real task wakeup, typed startup failures,
 returned errors, cancellation before scheduling and during execution, late
 completion, loop shutdown, fork rejection and return to its file-descriptor
 baseline. It uses one Lean worker. Setting `LEAN_BRIDGE_HOST_OBJECT_EVIDENCE_DIR`
 retains these original wheels and receipts under `tasks/<tag>/<route>/`, with
-the shared runtime under `wheels/`. The installed [stream consumer](../../tests/fixtures/python-lean-tasks/streams.py)
+the shared runtime under `wheels/`.
+
+The installed [stream consumer](../../tests/fixtures/python-lean-tasks/streams.py)
 checks one pull per demand, scoped early exit, cancellation during a pull,
 typed failures, and loop shutdown using Lean-side counters. The independent
 broker audit checks cursor and task leases separately, including non-cooperative
@@ -1085,7 +1095,13 @@ After validating a library's observations and rechecking its receipts, the harne
 
 Native builds discard the duplicate release immediately after comparing archive bytes, binding IR and declarations. Only the first verified release supplies the consumer handoff. This avoids retaining two full package sets while copying archives and preparing offline build dependencies.
 
-The catalog contains 124 cases across both libraries. Python, Ruby, Perl and native PHP execute all of them: all 16 primitive parameter/result types, nested arrays, copied records, invalid inputs and recovery after rejection. PHP repeats the catalog in weak and strict caller modes. Rust executes 84 positive cases and records 40 invalid inputs as compiler rejections. Each npm corpus package selects scalar exports, executes 112 cases and leaves 12 unselected array/record cases as gaps for that release. Its negative-build copy adds an unsupported `Sum UInt32 UInt32` export; the original oracle modules are unchanged. The separate [npm array](../evidence/npm-arrays-20260920.md), [record](../evidence/npm-records-20260920.md) and [compound suites](../evidence/npm-compounds-20260920.md) exercise nested copied values and all nineteen primitives on both source paths in Node, strict TypeScript and three browser engines, including React and workers. Native and PHP-Wasm corpus negative copies also use `Sum UInt32 UInt32`; their original oracle modules remain unchanged. The [C/C++ compound suite](../evidence/native-compounds-20260920.md) covers options, results and products separately. The [npm List suite](../evidence/npm-lists-20260920.md) covers List parameters, results and fields on both source paths in the same five npm profiles. The [C/C++ List suite](../evidence/native-lists-20260920.md) adds installed native spans and vectors, nested payloads, budget recovery and allocation-failure cleanup. Run it with `LEAN_BRIDGE_NATIVE_LIST_TEST=1 node --test tests/native-lists.test.mjs`; CI retains `build/lists/native.json`.
+The catalog contains 124 cases across both libraries. Python, Ruby, Perl and native PHP execute all of them: all 16 primitive parameter/result types, nested arrays, copied records, invalid inputs and recovery after rejection. PHP repeats the catalog in weak and strict caller modes. Rust executes 84 positive cases and records 40 invalid inputs as compiler rejections.
+
+Each npm corpus package selects scalar exports, executes 112 cases and leaves 12 unselected array/record cases as gaps for that release. Its negative-build copy adds an unsupported `Sum UInt32 UInt32` export; the original oracle modules are unchanged. The separate [npm array](../evidence/npm-arrays-20260920.md), [record](../evidence/npm-records-20260920.md) and [compound suites](../evidence/npm-compounds-20260920.md) exercise nested copied values and all nineteen primitives on both source paths in Node, strict TypeScript and three browser engines, including React and workers.
+
+Native and PHP-Wasm corpus negative copies also use `Sum UInt32 UInt32`; their original oracle modules remain unchanged. The [C/C++ compound suite](../evidence/native-compounds-20260920.md) covers options, results and products separately.
+
+The [npm List suite](../evidence/npm-lists-20260920.md) covers List parameters, results and fields on both source paths in the same five npm profiles. The [C/C++ List suite](../evidence/native-lists-20260920.md) adds installed native spans and vectors, nested payloads, budget recovery and allocation-failure cleanup. Run it with `LEAN_BRIDGE_NATIVE_LIST_TEST=1 node --test tests/native-lists.test.mjs`; CI retains `build/lists/native.json`.
 
 The [C/C++ collection suite](../evidence/native-collections-20260921.md) checks
 all nineteen primitives, seven records and 24 fixed Array levels on both
@@ -1466,7 +1482,11 @@ Each browser profile gets a separate offline npm installation. React dependencie
 
 Browser checks cover repeated calls, recovery after a missing WASM asset, production React and development StrictMode effects, unmount/remount and unmount while WASM loads, and dedicated-worker reuse, termination and restart. Worker results must come from the worker realm. Reports retain each engine/variant's observations and lifecycle checks separately; extra engine runs do not multiply type-position coverage.
 
-Reports appear in `build/type-corpus/`, named for the sorted selected profiles, such as `python.json`, `rust.json` or `node-javascript-node-typescript.json`. The combined npm report is `browser-javascript-browser-react-browser-worker-node-javascript-node-typescript.json`. Reports record the input catalog, declaration checks, per-case observations, archive, runtime, binding IR, dependency, source and oracle identities. Perl also records its separate runtime archive and interpreter ABI. Rust adds compiler/Cargo identities, exact typed callers, compiler diagnostics, dependency locks and vendor checksums, runtime limit checks, and the relocated executable hash. `compileRejectedCases` counts compiler failures separately from `executedCases`; `rustRuntimeRejections` counts the additional limit/recovery checks. npm profiles record both archives; TypeScript records its compiler, consumer source and generated declaration hashes. Browser evidence adds engine versions, framework archives, bundled module paths, static deployment hashes and actual WASM responses. Every report lists all 17 consumer profiles and both source paths. All 17 ordinary-source adapters are implemented. Unsupported or unexecuted cases remain gaps. Separate reports cover compiler-checked reviewed native and Wasm builds. These scoped cases do not change the [type-support inventory](../reference/types.md).
+Reports appear in `build/type-corpus/`, named for the sorted selected profiles, such as `python.json`, `rust.json` or `node-javascript-node-typescript.json`. The combined npm report is `browser-javascript-browser-react-browser-worker-node-javascript-node-typescript.json`. Reports record the input catalog, declaration checks, per-case observations, archive, runtime, binding IR, dependency, source and oracle identities.
+
+Perl also records its separate runtime archive and interpreter ABI. Rust adds compiler/Cargo identities, exact typed callers, compiler diagnostics, dependency locks and vendor checksums, runtime limit checks, and the relocated executable hash. `compileRejectedCases` counts compiler failures separately from `executedCases`; `rustRuntimeRejections` counts the additional limit/recovery checks. npm profiles record both archives; TypeScript records its compiler, consumer source and generated declaration hashes. Browser evidence adds engine versions, framework archives, bundled module paths, static deployment hashes and actual WASM responses.
+
+Every report lists all 17 consumer profiles and both source paths. All 17 ordinary-source adapters are implemented. Unsupported or unexecuted cases remain gaps. Separate reports cover compiler-checked reviewed native and Wasm builds. These scoped cases do not change the [type-support inventory](../reference/types.md).
 
 The C/C++ report is `c-cpp.json`. It records GCC identities, public signature and caller hashes, source-located compiler diagnostics, pkg-config and CMake integration, deployed library/executable hashes, and repeated source-free execution. `cFamilyRuntimeRejections` counts the additional 60 invalid-input/recovery checks across both libraries. The two build integrations and repeated executions do not multiply catalog or coverage counts.
 

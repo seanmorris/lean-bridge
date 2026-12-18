@@ -35,12 +35,16 @@ cover Nat fields, aliases, mixed Fin guards and constructor-free results. The
 [expanded installed checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json)
 cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
 fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize` and `ISize`. Ordinary-source and independently reviewed packages,
+`Char`, `USize` and `ISize`.
+
+Ordinary-source and independently reviewed packages,
 including standalone result-only APIs, reproduce complete archives from two
 author roots, install offline after deleting those roots, and execute one
 compiled public C caller before and after relocating the installation. Caller
 compilation inputs are removed before execution. Generated package sources
-remain installed. Calls cross the actual Component Model adapter, which requires
+remain installed.
+
+Calls cross the actual Component Model adapter, which requires
 the packaged native Lean host with 64-bit machine words. The full API checks
 per-site constructor selection and normalization, fixed-width wrapping, signed
 zero, refused non-finite floats, Unicode scalars, embedded NUL text, binary

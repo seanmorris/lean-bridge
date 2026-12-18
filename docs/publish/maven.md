@@ -570,8 +570,8 @@ exit; normal JVM shutdown removes their extracted files.
 Reviewed contracts use the same ownership-aware Maven projection. Borrowed
 inputs, explicitly owned results and author-selected input transfers are
 supported. [Parameter-anchored results](#anchor-a-result-to-an-input-owner) use
-whole-value owners. Receiver anchors, callback-result anchors and asynchronous
-delivery need separate lifetime support.
+whole-value owners. For other lifetimes see [receiver anchors](#export-methods-and-properties)
+and [callback-result anchors](#anchor-a-callback-result).
 
 ### Transfer input ownership
 
@@ -655,7 +655,18 @@ or explicit runtime setup. See the [Java](../consume/java.md#borrowed-results-an
 and [Kotlin](../consume/kotlin.md#borrowed-results-and-whole-owners) examples.
 
 A combined anchored-result build can select C, C++, Cargo, PyPI, RubyGems,
-NuGet and Maven. Callback-result anchors remain unsupported.
+NuGet and Maven.
+
+### Anchor a callback result
+
+In `callable.result`, choose `"ownership": "borrow"` and set
+`"lifetime": { "scope": "parameter", "anchor": "arg0" }` to borrow from the
+callback's first argument. This index belongs to the callback, not the export.
+
+The generated closure expects a whole owner at that position. See the
+[Java](../consume/java.md#callback-result-owners) and
+[Kotlin](../consume/kotlin.md#callback-result-owners) examples and the
+[installed Maven checks](../evidence/owned-jvm-callback-results-20261003.json).
 
 ### Export methods and properties
 

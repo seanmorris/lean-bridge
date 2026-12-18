@@ -85,41 +85,55 @@ Prepared [C/C++ packages](../evidence/native-compounds-20260920.md),
 [CPAN packages](../evidence/perl-compounds-20260920.md),
 [native Composer packages](../evidence/php-native-compounds-20260920.md) and
 [PHP-Wasm packages](../evidence/php-wasm-compounds-20260920.md) also compile options,
-results and binary products on both source paths. Python uses explicit `Some`,
-`Ok` and `Err` wrappers. Rust uses its standard `Option`, `Result` and tuples,
-with an outer `Result` for bridge failures. C# uses generated `Option<T>` and
+results and binary products on both source paths.
+
+- Python uses explicit `Some`,
+`Ok` and `Err` wrappers.
+- Rust uses its standard `Option`, `Result` and tuples,
+with an outer `Result` for bridge failures.
+- C# uses generated `Option<T>` and
 `Result<T, E>` value types and native binary tuples; bridge failures throw
-exceptions. Java and Kotlin share generated sealed `Option<T>` and
+exceptions.
+- Java and Kotlin share generated sealed `Option<T>` and
 `Result<T, E>` types and a `Pair<A, B>` record, with boxed primitive payloads.
-Ruby uses `nil` or `Some`, `Ok` or `Err`, and two-element arrays. Branch wrappers
+- Ruby uses `nil` or `Some`, `Ok` or `Err`, and two-element arrays. Branch wrappers
 are frozen `Data` classes with pattern matching; nested mutable payloads are copied.
-Perl uses `undef` or `Some`, `Ok` or `Err`, and two-element array references.
+- Perl uses `undef` or `Some`, `Ok` or `Err`, and two-element array references.
 Its mutable branch objects preserve presence even when the payload is `undef`.
-Native PHP and PHP-Wasm use `null` or `Some`, `Ok` or `Err`, and two-element arrays;
+- Native PHP and PHP-Wasm use `null` or `Some`, `Ok` or `Err`, and two-element arrays;
 final readonly branch wrappers retain present `null` payloads.
 These adapters preserve Unit and nested options.
-WIT/WASI uses native option, result and tuple types, retaining explicit presence and binary nesting. All seventeen consumer profiles now have installed checks for this Option/Except/Prod round.
+- WIT/WASI uses native option, result and tuple types, retaining explicit presence and binary nesting.
+
+All seventeen consumer profiles now have installed checks for this Option/Except/Prod round.
 
 Lists have a distinct `constructor:list` in the shared compiler and Binding IR.
 The five npm profiles have installed checks on both source paths, using ordinary
 host arrays and typed Lean sequence conversions. Lists retain order and nest with
-the existing copied types. [C/C++ packages](../evidence/native-lists-20260920.md)
+the existing copied types.
+
+- [C/C++ packages](../evidence/native-lists-20260920.md)
 also have installed List checks on both paths, using typed C spans and owned
-C++ vectors. [Python wheels](../evidence/python-lists-20260920.md) accept exact
+C++ vectors.
+- [Python wheels](../evidence/python-lists-20260920.md) accept exact
 lists or tuples and return owned tuples on both paths.
-[Rust crates](../evidence/rust-lists-20260920.md) borrow slices and return owned
-vectors on both paths. [C# packages](../evidence/dotnet-lists-20260920.md) use
-owned typed arrays on both paths. [Java and Kotlin](../evidence/jvm-lists-20260920.md)
+- [Rust crates](../evidence/rust-lists-20260920.md) borrow slices and return owned
+vectors on both paths.
+- [C# packages](../evidence/dotnet-lists-20260920.md) use
+owned typed arrays on both paths.
+- [Java and Kotlin](../evidence/jvm-lists-20260920.md)
 use primitive or reference arrays from the same prepared Maven JAR on both paths.
-[Ruby gems](../evidence/ruby-lists-20260921.md) use copied Arrays on both paths.
-[Perl packages](../evidence/perl-lists-20260921.md) use plain array references on
+- [Ruby gems](../evidence/ruby-lists-20260921.md) use copied Arrays on both paths.
+- [Perl packages](../evidence/perl-lists-20260921.md) use plain array references on
 both paths, with installed checks on all four pinned Perl ABIs.
-[Native PHP packages](../evidence/php-native-lists-20260921.md) use consecutive-key
+- [Native PHP packages](../evidence/php-native-lists-20260921.md) use consecutive-key
 arrays on both paths, with weak and strict callers checked separately.
-[PHP-Wasm packages](../evidence/php-wasm-lists-20260921.md) use consecutive-key
+- [PHP-Wasm packages](../evidence/php-wasm-lists-20260921.md) use consecutive-key
 arrays with 32-bit PHP integer mappings in Node and Chromium on both paths.
-[WIT/WASI packages](../evidence/wit-lists-20260921.md) use canonical lists through
-the packaged Wasmtime host on both paths. Copied Lists now cover all seventeen
+- [WIT/WASI packages](../evidence/wit-lists-20260921.md) use canonical lists through
+the packaged Wasmtime host on both paths.
+
+Copied Lists now cover all seventeen
 consumer profiles. Aliases, arbitrary and recursive variants, and compound
 callables remain open.
 
@@ -152,7 +166,15 @@ The [combined npm/CPAN build](../publish/npm.md#build-npm-and-cpan-together) pas
 
 The native adapter model is now version 2 because its canonical declaration names and semantic type identities changed. Binding IR remains version 3; native ABI 1 and scalar ABI 2 are unchanged. CPAN staging reconstructs the model from compiler metadata and rejects stale models. Existing Perl call names are unchanged.
 
-The combined builder compiles each profile once and stages its archives privately. Source drift, mismatched APIs, failure or cancellation prevents the final directory from appearing. Ordinary builds accept npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT/WASI, PyPI, Cargo and native PHP together when every selected profile admits the API. C/C++, C#, Java/Kotlin, Ruby, WIT, Python, Rust and native PHP support all 19 copied primitives, arrays and acyclic records in concrete, pure function signatures. These targets reuse the compiled native component; generated record accessors keep its object layout private. C#, Java, Ruby, Python, Rust and native PHP wrap the shared C adapter with private scoped conversions. NuGet and Maven contain compiled managed code; RubyGems and PyPI contain host-language sources and compiled native libraries without an extension build. Arrays and acyclic copied records can also target npm when every selected profile admits the API. All seventeen consumer profiles support synchronous primitive callbacks and returned closures on ordinary-source and reviewed paths. Source-configured closure arities still require separate target builds. C++ supplies pinned Boost cpp_int values, typed callbacks and move-only closure ownership. Configured native identity resources still require CPAN-only builds.
+The combined builder compiles each profile once and stages its archives privately. Source drift, mismatched APIs, failure or cancellation prevents the final directory from appearing.
+
+Ordinary builds accept npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT/WASI, PyPI, Cargo and native PHP together when every selected profile admits the API. C/C++, C#, Java/Kotlin, Ruby, WIT, Python, Rust and native PHP support all 19 copied primitives, arrays and acyclic records in concrete, pure function signatures. These targets reuse the compiled native component; generated record accessors keep its object layout private.
+
+C#, Java, Ruby, Python, Rust and native PHP wrap the shared C adapter with private scoped conversions. NuGet and Maven contain compiled managed code; RubyGems and PyPI contain host-language sources and compiled native libraries without an extension build.
+
+Arrays and acyclic copied records can also target npm when every selected profile admits the API. All seventeen consumer profiles support synchronous primitive callbacks and returned closures on ordinary-source and reviewed paths. Source-configured closure arities still require separate target builds.
+
+C++ supplies pinned Boost cpp_int values, typed callbacks and move-only closure ownership. Configured native identity resources still require CPAN-only builds.
 
 The [ordinary WIT adapter](../evidence/native-wit-20260914.md) generates a native import interface, canonical-ABI forwarding component and public function interface. Its Wasmtime embedding library converts copied values through the same C adapter and automatically loads the shared Lean runtime. Canonical scratch memory resets after successful calls; trapped stores are replaced before reuse. The prepared archive includes the pinned Wasmtime C API and dependency licenses. It requires the packaged native host rather than an arbitrary WASI command runner. Other profile/type gaps and the shared corpus (1217) remain open.
 
