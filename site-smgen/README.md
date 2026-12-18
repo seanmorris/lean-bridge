@@ -9,7 +9,7 @@ use a separate `site-smgen/dist/` so they never replace the Pages candidate.
 ## Preview locally
 
 Use a Git checkout with Node.js 22, PHP 8.1+ with YAML and XMLWriter, Pandoc,
-Bash, GNU findutils, [yq 4](https://github.com/mikefarah/yq) and Chromium.
+Bash, GNU findutils and Chromium.
 Install the repository dependencies once with `npm ci`
 if they aren't already installed. Then, from the repository root:
 

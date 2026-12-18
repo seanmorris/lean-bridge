@@ -109,7 +109,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends php-cli php-yaml php-xml pandoc
           php -r 'exit(extension_loaded("yaml") && extension_loaded("xmlwriter") ? 0 : 1);'
-          yq --version | grep -E 'version v?4\.'
       - name: Read guide edit dates without historical file contents
         run: git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"
       - name: Build and verify demo artifacts

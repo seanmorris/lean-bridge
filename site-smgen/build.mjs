@@ -83,7 +83,8 @@ async function workbenches()
 	const input = join(project, 'hydrate.mjs');
 	const clientRoot = join(scratch, 'client');
 	await build({ ...config, build: {
-		outDir: clientRoot, manifest: true, rollupOptions: { input }
+		outDir: clientRoot, emptyOutDir: false
+		, manifest: true, rollupOptions: { input }
 	} });
 	await cp(join(clientRoot, 'assets'), assets, { recursive: true });
 	const manifest = JSON.parse(await readFile(join(clientRoot, '.vite/manifest.json')));
@@ -108,7 +109,7 @@ async function workbenches()
 		pages[demo.canonicalPage].styles = [...styles];
 	}
 	const server = join(scratch, 'server');
-	await build({ ...config, build: { ssr: join(project, 'render.mjs'), outDir: server } });
+	await build({ ...config, build: { ssr: join(project, 'render.mjs'), outDir: server, emptyOutDir: false } });
 	const { render } = await import(join(server, 'render.js'));
 	return { client, render };
 }

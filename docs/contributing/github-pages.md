@@ -12,7 +12,7 @@ Start with the reader's next decision. Put the command or example beside the dec
 
 Use Node 22.23.2 to match the Pages workflow. The site scripts require Node 22.22.0 or newer. Run commands from the repository root.
 
-Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash, GNU findutils and [yq 4](https://github.com/mikefarah/yq). Chromium renders the social preview image. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.
+Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash and GNU findutils. Chromium renders the social preview image. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.
 
 ```sh
 npm ci --ignore-scripts

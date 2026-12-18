@@ -26,6 +26,7 @@ export const observeExit = page => page.evaluate(() => {
 			handles: globalThis.__graphHandles?.() ?? globalThis.__portHandles?.()
 			, lifecycle: globalThis.__graphLifecycle?.()
 			, union: globalThis.unionBenchmarkAudit
+			, proof: globalThis.proofLifecycle?.()
 		};
 		globalThis.sessionStorage.setItem("audit:exit", JSON.stringify(snapshot));
 	}, { once: true });

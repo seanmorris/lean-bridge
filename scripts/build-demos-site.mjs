@@ -1,5 +1,5 @@
 /**
- * Assembles prerendered React routes and checked standalone demos for static hosting.
+ * Shared publication helpers and the legacy React comparison assembler.
  *
  * @file
  */
@@ -346,6 +346,8 @@ export async function assembleSite(options = {})
 
 if(process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
 {
-	const result = await assembleSite();
-	process.stdout.write(`Assembled ${demos.length} demos and ${prerenderPaths.length} React routes in ${result.output}\n`);
+	// Keep the original CLI entry point aligned with npm run demos:site.
+	execFileSync(process.execPath, [resolve(repositoryRoot, 'site-smgen/build.mjs'), '--pages'], {
+		cwd: repositoryRoot, stdio: 'inherit'
+	});
 }
