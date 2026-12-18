@@ -4,6 +4,7 @@
  * @file
  */
 
+import { beforeMount, observeExit, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -31,6 +32,7 @@ const report = {
 };
 
 const toDocs = async page => {
+	await observeExit(page);
 	await page.locator(".site-links a").filter({ hasText: /^Docs$/u }).click();
 	await page.waitForURL(new URL("docs/", base).href);
 	await page.locator(".docs-layout").waitFor();
@@ -173,7 +175,7 @@ const state = (page, name) => page.evaluate(name => {
 	}
 }, name);
 
-const instrumentHandles = (page, slug, pairs) => page.evaluate(async ({ url, pairs }) => {
+const instrumentHandles = (page, slug, pairs) => beforeMount(page, async ({ url, pairs }) => {
 	const runtime = await import(url);
 	const module = await (runtime.ready ?? runtime.initRuntime)();
 	const handles = new Set();
@@ -209,7 +211,7 @@ const resourceSnapshot = async (page, cdp) => {
 	await settle(page);
 	if(cdp) await cdp.send("HeapProfiler.collectGarbage");
 	return {
-		...await page.evaluate(() => ({ handles: globalThis.__portHandles(), lifecycle: globalThis.__graphLifecycle() }))
+		...await exitSnapshot(page)
 		, dom: cdp ? await cdp.send("Memory.getDOMCounters") : null
 	};
 };
@@ -247,8 +249,8 @@ try
 				const edited = await state(page, name);
 				await toDocs(page);
 				await returnToDemo(page, slug);
-				assert.deepEqual(await state(page, name), edited, `${slug}: edits and selected controls survive React navigation`);
-				assert.equal(await page.evaluate(() => globalThis.__portDocument), "same document");
+				assert.deepEqual(await state(page, name), edited, `${slug}: edits and selected controls survive history navigation`);
+				assert.equal(await page.evaluate(() => globalThis.__portDocument), undefined);
 				await pageTransition(page, "pagehide");
 				await pageTransition(page, "pageshow");
 				await waitForWorkbench(page, slug);

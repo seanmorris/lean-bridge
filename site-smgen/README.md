@@ -1,8 +1,10 @@
 # Lean Bridge on SMGen
 
-This is a parallel build of the documentation and demos. It writes only to
-`site-smgen/dist/` and temporary staging directories here. It does not switch
-the GitHub Pages workflow or replace the existing React site.
+SMGen builds the published documentation and gallery. React hydrates only
+the workbench on each demo page. Navigation uses ordinary document loads.
+From the repository root, `npm run demos:site` stages `build/github-pages/`;
+`npm run site:check` audits that exact output. The preview commands below
+use a separate `site-smgen/dist/` so they never replace the Pages candidate.
 
 ## Preview locally
 

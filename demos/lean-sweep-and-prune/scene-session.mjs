@@ -4,11 +4,16 @@
  * @file
  */
 
+import { previousInputs, rememberInputs } from "../shared/workbench-history.mjs";
 import { explanationScene, seededScene, placeBody, advanceScene } from "./scenario.mjs";
 
-/** Create an isolated scene session for a route mount or a test. */
-export const createSceneSession = () => {
-	let snapshot = {
+/**
+ * Create an isolated scene session for a route mount or a test.
+ *
+ * @param saved Optional history entry.
+ */
+export const createSceneSession = saved => {
+	let snapshot = saved ?? {
 		bodies: explanationScene(), revision: 0, axis: 0, selected: 0, allLinks: true
 		, seed: "1141", count: 12, seedEdited: false
 		, seedNote: "The example uses six boxes. Enter a seed to reproduce a generated scene."
@@ -59,5 +64,12 @@ export const createSceneSession = () => {
 let browserSession;
 
 /** Reuse only input data across client routes; server renders stay isolated. */
-export const getBrowserSceneSession = () => typeof globalThis.window === "undefined"
-	? createSceneSession() : browserSession ??= createSceneSession();
+export const getBrowserSceneSession = () => {
+	if(typeof globalThis.window === "undefined") return createSceneSession();
+	if(!browserSession)
+	{
+		browserSession = createSceneSession(previousInputs());
+		rememberInputs(browserSession.getSnapshot);
+	}
+	return browserSession;
+};

@@ -14,6 +14,7 @@ import {
 	attachBrowserBenchmark, measureAsyncBenchmark, measureSyncBenchmark
 } from "./shared/browser-benchmark.mjs";
 import { renderGalleryCard } from "./shared/gallery-card.mjs";
+import { checkCorpus } from "../site-smgen/check-search.mjs";
 import { demos, docPages, prerenderPaths } from "../site/registry.mjs";
 import { normalizeBase, withBase } from "../site/paths.mjs";
 
@@ -494,13 +495,10 @@ test("published routes, static pages, and search retain exact output identities"
 	}
 	assert.ok(identity.staticFiles["404.html"]);
 	assert.ok(identity.staticFiles["routes.json"]);
-	assert.ok(identity.staticFiles["search-index.json"]);
+	assert.ok(identity.staticFiles["search.bin"]);
 	assert.equal(await readFile(resolve(siteRoot, "404.html"), "utf8"),
 		await readFile(resolve(siteRoot, "404/index.html"), "utf8"));
-	const search = JSON.parse(await readFile(resolve(siteRoot, "search-index.json"), "utf8"));
-	assert.deepEqual(search.map(page => page.id).sort(),
-		docPages.filter(page => page.source && !page.legacy).map(page => page.id).sort());
-	for(const entry of search) assert.equal(entry.source, docPages.find(page => page.id === entry.id)?.source);
+	await checkCorpus(siteRoot);
 });
 
 test("every canonical guide renders its content without hidden streaming fragments", async () => {
@@ -508,7 +506,7 @@ test("every canonical guide renders its content without hidden streaming fragmen
 	{
 		const html = await readFile(resolve(siteRoot, page.route.slice(1), "index.html"), "utf8");
 		assert.doesNotMatch(html, /Loading guide|<(?:div|template)\b[^>]*id="[SB]:/u, page.route);
-		assert.match(html, /<article><(?:!--\$-->|h1)/u, page.route);
+		assert.match(html, /<article>\s*<(?:!--\$-->|h1)/u, page.route);
 	}
 });
 

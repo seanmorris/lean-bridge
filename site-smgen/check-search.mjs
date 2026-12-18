@@ -1,14 +1,19 @@
 /** @file Verify the actual binary index, reader and on-demand browser path. */
+import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { docPages } from '../site/registry.mjs';
 
-/** Check every guide name and alias against the bundled reader. */
-export async function checkCorpus()
+/**
+ * Check every guide name and alias against the bundled reader.
+ *
+ * @param root - Checked deployment directory.
+ */
+export async function checkCorpus(root)
 {
-	const { openSearch } = await import('./dist/assets/search.mjs');
-	const bytes = await readFile(import.meta.dirname + '/dist/search.bin');
+	const { openSearch } = await import(pathToFileURL(root + '/assets/search.mjs'));
+	const bytes = await readFile(root + '/search.bin');
 	const rank = openSearch(bytes);
 	let count = 0;
 	for(const guide of docPages.filter(page => !page.legacy))
@@ -22,6 +27,7 @@ export async function checkCorpus()
 		}
 	}
 	assert.equal(rank('unreachable')[0]?.route, '/docs/concepts/dijkstra/');
+	for(const prefix of ['reproducib', 'unreach']) assert(rank(prefix).length, prefix);
 	assert.deepEqual(rank('zzyzxnomatchingterm'), []);
 	assert.throws(() => openSearch(bytes.subarray(0, -1)));
 	const unknown = Buffer.from(bytes);

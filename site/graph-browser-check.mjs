@@ -4,6 +4,7 @@
  * @file
  */
 
+import { observeExit } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -41,6 +42,7 @@ const browser = await chromium.launch({ executablePath, headless: true, args: ["
 const positions = page => page.locator(".body").evaluateAll(nodes => nodes.map(node => node.getAttribute("transform")));
 const frame = page => page.locator("#frame-number").textContent();
 const toDocs = async page => {
+	await observeExit(page);
 	await page.locator(".site-links a").filter({ hasText: /^Docs$/u }).click();
 	await page.waitForURL(docs);
 	await page.locator(".docs-layout").waitFor();
@@ -54,7 +56,7 @@ const returnToDemo = async (page, url) => {
 };
 
 /**
- * Edits survive client navigation but not a full document reload.
+ * Edits survive history navigation but not a full document reload.
  *
  * @param {import('playwright').Page} page Browser page.
  * @param {string} url Canonical workbench URL.
@@ -218,6 +220,7 @@ const auditRoute = async configuration => {
 	page.on("pageerror", error => errors.push(error.message));
 	page.on("request", request => requests.push(request.url()));
 	await instrumentLifecycle(page);
+	await instrumentRuntime(page, new URL(`${configuration.slug}/runtime.mjs`, base).href, configuration.prefix);
 	const cdp = await page.context().newCDPSession(page);
 	await cdp.send("HeapProfiler.enable");
 	try
@@ -226,7 +229,6 @@ const auditRoute = async configuration => {
 		await ready(page);
 		assert.equal(requests.some(request => request.endsWith(".lean")), false, "Proof sources load only when viewed");
 		assert.equal(requests.some(request => request.includes("benchmark-workload")), false, "Benchmark imports stay offscreen");
-		await instrumentRuntime(page, new URL(`${configuration.slug}/runtime.mjs`, base).href, configuration.prefix);
 		await page.evaluate(() => { globalThis.__graphDocument = "same-document"; });
 		if(configuration.prefix === "sweep") await sweepState(page, url);
 		else await dinicState(page, url);
@@ -251,7 +253,7 @@ const auditRoute = async configuration => {
 			const current = await resourceSnapshot(page, cdp);
 			snapshots.push(current);
 			assertReleased(current, baseline);
-			assert.equal(await page.evaluate(() => globalThis.__graphDocument), "same-document");
+			assert.equal(await page.evaluate(() => globalThis.__graphDocument), undefined);
 		}
 		await returnToDemo(page, url);
 		await page.reload();

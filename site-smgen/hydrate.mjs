@@ -1,11 +1,18 @@
 /** @file Attach a single interactive workbench to its static HTML. */
-import { createElement } from 'react';
+import { createElement, useEffect } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { loadWorkbench } from './workbenches.mjs';
 
 const element = globalThis.document.querySelector('[data-workbench]');
 loadWorkbench(element.dataset.workbench).then(({ default: Workbench }) => {
-	hydrateRoot(element, createElement(Workbench));
+	const Demo = () => {
+		useEffect(() => { globalThis.performance.mark('site-ready'); }, []);
+		return createElement(Workbench);
+	};
+	const root = hydrateRoot(element, createElement(Demo));
+	globalThis.addEventListener('pagehide', event => {
+		if(!event.persisted) root.unmount();
+	});
 }).catch(error => {
 	console.error(error);
 	const status = globalThis.document.createElement('p');

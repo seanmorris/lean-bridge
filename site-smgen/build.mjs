@@ -1,6 +1,5 @@
 /**
- * Build an isolated SMGen site from the same allowlisted guides and demos.
- * Never write to docs/, demos/, or the React site's build directories.
+ * Build the preview or Pages artifact from allowlisted guides and demos.
  *
  * @file
  */
@@ -26,7 +25,9 @@ const context = readBuildContext(root);
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 ** 2 });
 context.modified ||= Boolean(git('ls-files', '--others', '--exclude-standard', '--', 'site-smgen'));
 const tracked = new Set(git('ls-files', '-z').split('\0'));
-const scratch = await mkdtemp(join(project, '.work-'));
+const destination = process.argv.includes('--pages') ? join(root, 'build/github-pages') : join(project, 'dist');
+await mkdir(dirname(destination), { recursive: true });
+const scratch = await mkdtemp(join(dirname(destination), '.work-'));
 const assets = join(scratch, 'static/assets');
 const output = join(scratch, 'rendered');
 const pages = {
@@ -143,7 +144,7 @@ try
 			, BASE_URL: baseUrl
 			, SMG_SEARCH: join(project, 'node_modules/.bin/smgen-search')
 			, MIN_NGRAMS: '1', MAX_NGRAMS: '1', BLOOM_ERROR_RATE: '0.0001'
-			, MIN_PREFIX: '3', MAX_PREFIX: '5'
+			, MIN_PREFIX: '3', MAX_PREFIX: '16'
 			, PAGES_DIR: join(scratch, 'pages'), STATIC_DIR: join(scratch, 'static')
 			, OUTPUT_DIR: output, BUILD_JOBS: '2' }
 	});
@@ -151,8 +152,8 @@ try
 	await assemble({ output, root, base, context, tracked, render });
 	const staging = scratch + '-ready';
 	await rename(output, staging);
-	await publishStagedSite(staging, join(project, 'dist'));
-	console.log('Built', Object.keys(pages).length, 'routes in site-smgen/dist for', base);
+	await publishStagedSite(staging, destination);
+	console.log('Built', Object.keys(pages).length, 'routes in', destination, 'for', base);
 } finally
 {
 	await rm(scratch, { recursive: true, force: true });

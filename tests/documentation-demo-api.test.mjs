@@ -21,7 +21,10 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	const sparse = source => /^ {2}LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT: \|\n(?<body>(?: {4}.*\n)+)/mu
 		.exec(source)?.groups?.body;
 	assert.ok(sparse(demos));
-	assert.equal(sparse(demos), sparse(consumers));
+	assert.equal(sparse(demos), sparse(consumers).replace("    /site/\n", "    /site/\n    /site-smgen/\n"));
+	assert.match(demos, /git fetch --no-tags --filter=blob:none --unshallow origin "\$GITHUB_SHA"/u);
+	assert.equal(packageDocument.scripts["demos:site"], "node site-smgen/build.mjs --pages");
+	assert.ok(demos.indexOf("run: npm run site:check") > demos.indexOf("run: npm run demos:verify"));
 	const checkout = demos.split("      - name: Check out the exact revision\n")[1]
 		?.split("      - name:")[0];
 	assert.match(checkout

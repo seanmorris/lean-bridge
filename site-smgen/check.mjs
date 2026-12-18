@@ -1,4 +1,5 @@
 /** @file Exercise the static site without running the old React dev server. */
+import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
@@ -11,16 +12,22 @@ import { checkCorpus, checkRetry } from './check-search.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 
-const root = import.meta.dirname + '/dist';
+const root = resolve(process.env.SITE_ARTIFACT_ROOT ?? import.meta.dirname + '/dist');
 const identity = JSON.parse(await readFile(root + '/build-identity.json'));
 if(identity.sourceState === 'clean') await verifyPagesInventory(root, identity.commit);
-await checkCorpus();
+await checkCorpus(root);
 const browser = await openBrowser();
-const server = await startPreview(identity.siteBase);
+const server = await startPreview(identity.siteBase, 0, root);
 const url = route => server.url + route.slice(1);
 const errors = [];
 try
 {
+	for(const path of ['/no/such/guide/', '/missing.html'])
+	{
+		const missing = await fetch(url(path));
+		assert.equal(missing.status, 404);
+		assert.equal(await missing.text(), await readFile(root + '/404.html', 'utf8'));
+	}
 	await checkLinks(browser, server.url);
 	await checkRetry(browser, server.url);
 	const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
@@ -38,6 +45,8 @@ try
 	const dates = await checkIndexes(page, identity.siteBase);
 	await checkMetadata(page, dates);
 	assert.equal(await page.locator('.demo-card').count(), demos.length);
+	for(const id of ['start-title', 'business-title', 'gallery-title'])
+		assert.equal(await page.locator('section[aria-labelledby="' + id + '"] h2#' + id).count(), 1);
 	await page.goto(url('/404/'));
 	await checkMetadata(page, dates);
 	await page.goto(url('/demos/'));

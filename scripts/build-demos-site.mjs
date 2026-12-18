@@ -207,7 +207,7 @@ export async function assembleSite(options = {})
 	validateOutputDirectory(root, output, client);
 	if(options.build !== false)
 	{
-		execFileSync('npm', ['run', 'site:build'], {
+		execFileSync('npm', ['run', 'site:build:react'], {
 			cwd: root
 			, stdio: 'inherit'
 			, env: { ...process.env, LEAN_BRIDGE_SITE_BASE: base }

@@ -11,19 +11,40 @@ if(sidebar)
 	const menu = sidebar.querySelector('details');
 	const desktop = globalThis.matchMedia('(min-width: 761px)');
 	const key = 'lean-bridge:docs-sidebar-scroll:' + base;
-	const save = () => {
+	let offset = globalThis.name.startsWith(key) ? Number(globalThis.name.slice(key.length)) || 0 : 0;
+	if(globalThis.name.startsWith(key)) globalThis.name = '';
+	const save = event => {
 		if(!desktop.matches || sidebar.scrollHeight <= sidebar.clientHeight) return;
+		offset = sidebar.scrollTop;
 		try
-		{ globalThis.sessionStorage.setItem(key, String(sidebar.scrollTop)); } catch { /* Storage disabled. */ }
+		{ globalThis.sessionStorage.setItem(key, String(offset)); } catch
+		{
+			// Transfer only the offset to the next guide when storage is blocked.
+			const link = event.target.closest?.('a');
+			if(!globalThis.name && link?.origin === globalThis.location.origin
+				&& link.pathname.startsWith(base + 'docs/') && !link.target
+				&& !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey)
+				globalThis.name = key + offset;
+		}
 	};
 	const resize = () => {
+		if(!desktop.matches && menu.contains(globalThis.document.activeElement)) menu.querySelector('summary').focus();
 		menu.open = desktop.matches;
 		if(menu.open)
 		{
 			try
-			{ sidebar.scrollTop = Number(globalThis.sessionStorage.getItem(key)) || 0; } catch { /* Storage disabled. */ }
+			{ sidebar.scrollTop = Number(globalThis.sessionStorage.getItem(key)) || 0; } catch
+			{ sidebar.scrollTop = offset; }
 		}
 	};
+	menu.addEventListener('click', event => {
+		const link = event.target.closest('a');
+		if(desktop.matches || link?.href !== globalThis.location.href || event.metaKey || event.ctrlKey || event.shiftKey) return;
+		event.preventDefault();
+		menu.open = false;
+		menu.querySelector('summary').focus();
+	});
+	globalThis.document.addEventListener('click', save);
 	resize();
 	desktop.addEventListener('change', resize);
 	sidebar.addEventListener('scroll', save, { passive: true });
@@ -54,6 +75,7 @@ if(sidebar)
 		if(!input.value.trim()) return;
 		try
 		{
+			results.textContent = 'Loading index…';
 			const rank = await loadSearch();
 			if(current !== revision) return;
 			const matches = rank(input.value);
@@ -76,7 +98,10 @@ if(sidebar)
 			if(current !== revision) return;
 			const retry = globalThis.document.createElement('button');
 			retry.textContent = 'Retry search';
-			retry.onclick = search;
+			retry.onclick = () => {
+				input.focus();
+				search();
+			};
 			results.replaceChildren('Search could not load. ', retry);
 		}
 	}

@@ -79,3 +79,16 @@ const reset = () => {
 };
 globalThis.addEventListener('blur', reset);
 globalThis.addEventListener('pagehide', reset);
+
+if(!document.querySelector('[data-workbench]')) globalThis.performance.mark('site-ready');
+const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+const navigation = globalThis.performance.getEntriesByType('navigation')[0];
+if(fromSite && !location.hash && navigation?.type === 'navigate')
+{
+	const heading = document.querySelector('main h1');
+	if(heading)
+	{
+		heading.tabIndex = -1;
+		heading.focus({ preventScroll: true });
+	}
+}

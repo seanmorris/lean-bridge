@@ -46,6 +46,7 @@ export const createWorkbenchScope = (root, { remember = () => {}, fail = () => {
 		/** Whether this controller may still update its page. */
 		get active() { return active; }
 		, root
+		, snapshot: () => snapshot?.()
 		, remember: read => { snapshot = read; }
 		, fail: error => { if(active) fail(error); }
 		, onDispose: callback => {
