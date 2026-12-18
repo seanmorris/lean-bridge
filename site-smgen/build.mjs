@@ -119,6 +119,7 @@ try
 	const catalog = join(scratch, 'catalog.json');
 	await writeFile(catalog, JSON.stringify({ base, revision, pages, navigation, client, demos }));
 	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
+	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
 	await cp(join(root, 'site/search.mjs'), join(assets, 'search.mjs'));
 	const shared = await readFile(join(root, 'demos/shared/site.css'), 'utf8');
 	const styles = await readFile(join(root, 'site/app/styles.css'), 'utf8');

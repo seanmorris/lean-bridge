@@ -60,6 +60,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <?php endif ?>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='6' y='26' font-size='30' fill='%23adf7b6'%3Eλ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="<?= $url('assets/site.css') ?>">
+<script type="module" src="<?= $url('assets/links.mjs') ?>"></script>
 <?php if ($kind === 'demo'): ?>
 <?php foreach ($page['styles'] as $style): ?>
 <link rel="stylesheet" href="<?= $url($style) ?>">

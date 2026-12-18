@@ -29,6 +29,10 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
 - Edit the static layout in `templates/`. SMGen and Pandoc render the guides.
   `guides.mjs` preserves link targets and highlights code at build time.
   Guides work without JavaScript. Search loads its index on demand.
+- `links.mjs` adapts SMGen’s hover and mouse-down behavior for internal
+  pages. A 75 ms hover hints that the browser should fetch the HTML, unless
+  the connection reports data saving or 2G. Shortcuts, external links,
+  downloads and same-page fragments keep their native behavior.
 - Edit interactive demos in `../site/app/`. Only demo pages load React.
   The build uses the existing styles and prebuilt WebAssembly runtimes.
   It checks Lean source hashes against the receipts; it does not recompile

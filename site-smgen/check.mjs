@@ -6,6 +6,7 @@ import { openBrowser } from './browser.mjs';
 import { docPages, demos } from '../site/registry.mjs';
 import { startPreview } from './serve.mjs';
 import { checkIndexes, checkMetadata } from './check-discovery.mjs';
+import { checkLinks } from './check-links.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 
@@ -18,6 +19,7 @@ const url = route => server.url + route.slice(1);
 const errors = [];
 try
 {
+	await checkLinks(browser, server.url);
 	const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 	const scripts = new Set();
 	const requests = [];
@@ -63,7 +65,7 @@ try
 	let bytes = 0;
 	for(const script of scripts)
 	{
-		assert.match(script, /\/assets\/(navigation|search)\.mjs$/);
+		assert.match(script, /\/assets\/(links|navigation|search)\.mjs$/);
 		bytes += gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
 	}
 	console.log(docPages.length, 'guides, three widths;', bytes, 'gzip bytes of guide JS');
