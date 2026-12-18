@@ -21,7 +21,7 @@
 </nav></details>
 </aside>
 <main class="doc-content" id="main-content">
-<p class="eyebrow">Documentation / <?= $escape($page['group']) ?></p>
+<?= $breadcrumbs ?>
 <article><!--body--></article>
 <?php if ($page['neighbors']): ?>
 <nav class="doc-pagination" aria-label="Continue reading">

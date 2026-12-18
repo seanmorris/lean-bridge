@@ -6,8 +6,8 @@ the GitHub Pages workflow or replace the existing React site.
 
 ## Preview locally
 
-Use a Git checkout with Node.js 22, PHP 8.1+ with the YAML extension, Pandoc,
-Bash and GNU findutils. Install the repository dependencies once with `npm ci`
+Use a Git checkout with Node.js 22, PHP 8.1+ with YAML and XMLWriter, Pandoc,
+Bash, GNU findutils and Chromium. Install the repository dependencies once with `npm ci`
 if they aren't already installed. Then, from the repository root:
 
 ```sh
@@ -19,7 +19,7 @@ npm --prefix site-smgen run preview
 
 Open the loopback URL printed by the preview server. Omit
 `LEAN_BRIDGE_SITE_BASE` to build at the domain root. Rerun the build after
-editing sources. The browser checks use `CHROMIUM_PATH`, system Chromium at
+editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chromium at
 `/usr/bin/chromium`, or Playwright's Chromium (`npx playwright install chromium`).
 
 ## Where to edit
@@ -35,6 +35,19 @@ editing sources. The browser checks use `CHROMIUM_PATH`, system Chromium at
   Lean or create new proof evidence.
 - `check.mjs` exercises all guides and demos in Chromium and checks the
   Pages inventory for clean builds.
+
+## Discovery and updates
+
+Edit guide summaries in `descriptions.json` using the registry ID. Demo
+summaries come from `../demos/manifest.json`. The build shares these summaries
+across page descriptions, Open Graph, JSON-LD, `llms.txt` and the docs RSS feed.
+SMGen groups the machine-readable index by workflow in `.smgen.yaml`.
+
+`sitemap.xml` and `llms.txt` list current pages only. The 404 and legacy guides
+stay available with `noindex`. The sitemap dates guides by their last committed
+source edit. `rss.xml` lists the 20 most recently changed guides, one item per
+guide. Use a full checkout for complete dates. Shallow history can omit older
+guides from RSS; a checkout boundary is not a publication date.
 
 SMGen is pinned to a [GitHub revision](https://github.com/seanmorris/smgen/commit/04af8b116317724863af544c023818eb8b67d135)
 in this directory's package manifest and lockfile. Update both together

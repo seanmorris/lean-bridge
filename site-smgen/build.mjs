@@ -15,10 +15,13 @@ import { readBuildContext } from '../site/build-context.mjs';
 import { publishStagedSite } from '../scripts/build-demos-site.mjs';
 import { finishGuides } from './guides.mjs';
 import { assemble } from './inventory.mjs';
+import { discovery, guideDates } from './discovery.mjs';
+import { renderCard } from './browser.mjs';
 
 const project = import.meta.dirname;
 const root = dirname(project);
 const base = normalizeBase(process.env.LEAN_BRIDGE_SITE_BASE);
+const baseUrl = 'https://seanmorris.github.io' + base.slice(0, -1);
 const context = readBuildContext(root);
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 ** 2 });
 context.modified ||= Boolean(git('ls-files', '--others', '--exclude-standard', '--', 'site-smgen'));
@@ -27,8 +30,10 @@ const scratch = await mkdtemp(join(project, '.work-'));
 const assets = join(scratch, 'static/assets');
 const output = join(scratch, 'rendered');
 const pages = {
-	'/': { kind: 'home', title: 'Checked Lean, ordinary application code' }
-	, '/demos/': { kind: 'gallery', title: 'Verified demos' }
+	'/': { kind: 'home', title: 'Checked Lean, ordinary application code'
+		, summary: 'Prove properties of a Lean library, publish it for other languages and call its functions from your application.' }
+	, '/demos/': { kind: 'gallery', title: 'Verified demos'
+		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs and compare browser benchmarks.' }
 	, '/404/': { kind: 'missing', title: 'Page not found' }
 };
 const navigation = {};
@@ -56,14 +61,17 @@ async function preparePages()
 		pages[route] = { ...guide, kind: 'guide', neighbors
 			, sourceUrl: 'https://github.com/seanmorris/lean-bridge/blob/' + context.commit + '/' + source };
 	}
+	const dates = guideDates(git, docPages);
+	let weight = 0;
 	for(const [route, page] of Object.entries(pages))
 	{
 		const dir = join(scratch, 'pages', route);
 		await mkdir(dir, { recursive: true });
 		const body = page.source ? await readFile(join(root, page.source), 'utf8') : '';
 		if(page.source) page.sourceSha256 = createHash('sha256').update(body).digest('hex');
-		const frontmatter = ['---', 'title: ' + JSON.stringify(page.title), 'route: ' + route, 'toc: false', '---', ''];
-		await writeFile(join(dir, 'index.md'), frontmatter.join('\n') + '\n' + body);
+		const fields = discovery(route, page, { baseUrl, weight: weight++, dates });
+		const metadata = Object.entries(fields).map(([key, value]) => key + ': ' + JSON.stringify(value));
+		await writeFile(join(dir, 'index.md'), ['---', ...metadata, '---', '', body].join('\n'));
 	}
 }
 
@@ -114,11 +122,14 @@ try
 	await cp(join(root, 'site/search.mjs'), join(assets, 'search.mjs'));
 	const shared = await readFile(join(root, 'demos/shared/site.css'), 'utf8');
 	const styles = await readFile(join(root, 'site/app/styles.css'), 'utf8');
-	await writeFile(join(assets, 'site.css'), styles.replace(/^@import .*;$/m, () => shared));
+	const crumbs = await readFile(join(project, 'breadcrumbs.css'), 'utf8');
+	const css = styles.replace(/^@import .*;$/m, () => shared) + '\n' + crumbs;
+	await writeFile(join(assets, 'site.css'), css);
+	await renderCard(join(assets, 'social.png'), css);
 	execFileSync('php', ['node_modules/smgen/bin/smgen.php', 'build'], {
 		cwd: project, stdio: ['ignore', 'pipe', 'inherit']
 		, env: { ...process.env, BRIDGE_CATALOG: catalog
-			, BASE_URL: 'https://seanmorris.github.io' + base.slice(0, -1)
+			, BASE_URL: baseUrl
 			, PAGES_DIR: join(scratch, 'pages'), STATIC_DIR: join(scratch, 'static')
 			, OUTPUT_DIR: output, BUILD_JOBS: '2' }
 	});

@@ -21,6 +21,7 @@
 </section>
 <div class="section-heading"><p class="eyebrow">Run and inspect</p><h2>Verified demos</h2><p>Change the inputs. Watch the result. Read the proof behind it.</p></div>
 <?php else: ?>
+<?= $breadcrumbs ?>
 <header class="page-intro"><p class="eyebrow">Lean 4 → WebAssembly</p><h1>Algorithms you can run and inspect.</h1><p class="lede"><?= count($site['demos']) ?> interactive implementations, each with checked Lean proofs and a browser benchmark.</p></header>
 <label class="gallery-search" hidden>Find a demo<input type="search" placeholder="Algorithm, category, or use case"></label>
 <p class="empty-gallery" role="status" hidden>No demos match. Try an algorithm name or category.</p>

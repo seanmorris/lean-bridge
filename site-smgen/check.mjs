@@ -1,20 +1,19 @@
 /** @file Exercise the static site without running the old React dev server. */
 import assert from 'node:assert/strict';
-import { access, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
-import { chromium } from 'playwright';
+import { openBrowser } from './browser.mjs';
 import { docPages, demos } from '../site/registry.mjs';
-import { startSiteServer } from '../site/serve.mjs';
+import { startPreview } from './serve.mjs';
+import { checkIndexes, checkMetadata } from './check-discovery.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 
 const root = import.meta.dirname + '/dist';
 const identity = JSON.parse(await readFile(root + '/build-identity.json'));
 if(identity.sourceState === 'clean') await verifyPagesInventory(root, identity.commit);
-const executablePath = process.env.CHROMIUM_PATH
-	?? await access('/usr/bin/chromium').then(() => '/usr/bin/chromium', () => chromium.executablePath());
-const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
-const server = await startSiteServer({ root, base: identity.siteBase });
+const browser = await openBrowser();
+const server = await startPreview(identity.siteBase);
 const url = route => server.url + route.slice(1);
 const errors = [];
 try
@@ -31,13 +30,19 @@ try
 		if(response.status() >= 400) errors.push(response.status() + ' ' + response.url());
 	});
 	await page.goto(server.url);
+	const dates = await checkIndexes(page, identity.siteBase);
+	await checkMetadata(page, dates);
 	assert.equal(await page.locator('.demo-card').count(), demos.length);
+	await page.goto(url('/404/'));
+	await checkMetadata(page, dates);
 	await page.goto(url('/demos/'));
+	await checkMetadata(page, dates);
 	await page.locator('.gallery-search input').fill('Dijkstra shortest path');
 	assert.equal(await page.locator('.demo-card:visible').count(), 1);
 	for(const { route, legacy } of docPages)
 	{
 		await page.goto(url(route));
+		await checkMetadata(page, dates);
 		assert.equal(await page.locator('main article h1').count(), 1, route);
 		assert.equal(await page.locator('.docs-sidebar [aria-current]').count(), legacy ? 0 : 1, route);
 		for(const width of [390, 1150, 1600])
@@ -81,6 +86,7 @@ try
 	{
 		requests.length = 0;
 		await page.goto(url(canonicalPage));
+		await checkMetadata(page, dates);
 		await waitForWorkbench(page, slug);
 		await page.locator('#audit-status').scrollIntoViewIfNeeded();
 		await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
