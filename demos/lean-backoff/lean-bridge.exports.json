@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Backoff"
+  ],
+  "exports": [
+    "Backoff.delay",
+    "Backoff.ceilingMs"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/backoff",
+      "version": "1.0.0"
+    }
+  },
+  "nativeEffects": []
+}
