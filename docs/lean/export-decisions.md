@@ -254,6 +254,8 @@ array for a payload-free case. Only the active case runs its constructors. The
 [selection fixture](../../tests/helpers/nominal-subtype-selection-fixture.mjs)
 shows variants, nested aliases and repeated records with different choices.
 
+Compare the installed [C and C++](../evidence/nominal-subtype-native-acceptance-20261011.md), [browser](../evidence/nominal-subtype-browser-promotion-20261014.md) and [PHP-Wasm](../evidence/nominal-subtype-php-wasm-promotion-20261014.md) packages. The [Node checks](../evidence/nominal-primitive-subtype-npm-20261014/index.json) exercise all nineteen primitive bases.
+
 A reviewed API puts the same named record/case structure in the declaration's
 `lean-lang.org/refinements` tree. It includes exact Fin bounds, not a null
 selection in their place. Constructor-free result leaves use
@@ -270,6 +272,8 @@ The [hosted synchronous callback Subtype matrix](../evidence/callback-subtype-pr
 A refined callback result needs a recovery value. A bare `Fin 0` result has no possible value, so the build rejects it. For retained callbacks with copied primitives, see [Java and Kotlin tasks](../publish/maven.md#export-a-retained-task-callback).
 
 ### Choose an owner
+
+For a Subtype field inside an owned record, check the field before transferring ownership. The [hosted owned-Subtype matrix](../evidence/owned-subtype-promotion-20261023.md) shows how the caller keeps ownership when validation fails in the tested acyclic `Bundle` example.
 
 Use [input transfer](../publish/c.md#transfer-input-ownership) when a call consumes its argument. For a borrowed result, name the input that keeps it alive.
 
@@ -294,7 +298,7 @@ For a borrowed callback reply, [anchor the result to a callback argument](existi
 
 If a proof relates two fields, such as the start and end of a span, use a [checked constructor over the payload fields](existing-package.md#export-a-record-with-proof-fields). The caller supplies the fields, not a proof. Lean checks them together and returns only the data.
 
-- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs.
+- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs. See the [C and C++ checks](../evidence/nested-checked-record-native-20261016/index.json) and [Java and Kotlin checks](../evidence/nested-checked-record-jvm-20261016/index.json).
 - **Inherited records:** The [`Span → Ticket → Stamped` example](../evidence/inherited-checked-record-promotion-20261018.md) uses independently selected parent and child constructors. It does not cover value-carrying receiver-dependent fields.
 - **Closed indices:** `Nat`, `Bool` and `String` indices stay in [type metadata](../evidence/checked-record-value-index-matrix-promotion-20261020.md). They are not host fields.
 - **Proof-only records:** Declare the record with `: Type` and select a nullary constructor such as `def mkWitness : Option Witness`. The host still passes an empty record, distinct from null, omission or a default. If the record also has a `Unit` field, keep it.
@@ -522,7 +526,7 @@ cover both ordinary and reviewed releases on all four native targets.
 
 Ordinary `c` and `cpp` builds accept all 19 pure primitive parameter/result types above, including compiler-resolved aliases and concrete specializations. C uses exact-width scalars, copied buffers and GMP `mpz_t` for Nat/Int; C++ supplies owned standard-library values and Boost.Multiprecision cpp_int. Packages include and configure the exact-integer dependency. Both targets share one compiled native component and include the runtime automatically. Use the [C/C++ author recipe](../publish/c.md#build-an-ordinary-lean-project).
 
-The native C/C++ adapters also accept arrays, Lists and acyclic copied records, including nested combinations, Option/Except/product payloads and primitive record fields. [List inputs, results and fields](../evidence/native-lists-20260920.md) use typed C spans or owned C++ vectors. C uses typed spans and structs with generated deep cleanup; C++ uses owned vectors and structs. [Concrete copied aliases](../publish/c.md#named-copied-aliases) retain public names through C typedefs and C++ using declarations, including alias chains and nested containers. Both targets support synchronous primitive callbacks and returned closures: [C uses signature-specific function/context structs](../publish/c.md#export-callbacks-and-closures), while [C++ uses typed lambdas and move-only LeanClosure values](../publish/cpp.md#primitive-callbacks-and-returned-closures). Both targets additionally support acyclic copied callback payloads, including arrays, Lists, options, results, products, records, variants and aliases. Asynchronous functions remain unsupported. A selected unsupported signature stops the build at its Lean source location. Selecting npm alongside C/C++ requires an API admitted by both profiles.
+The native C/C++ adapters also accept arrays, Lists and acyclic copied records, including nested combinations, Option/Except/product payloads and primitive record fields. [List inputs, results and fields](../evidence/native-lists-20260920.md) use typed C spans or owned C++ vectors. C uses typed spans and structs with generated deep cleanup; C++ uses owned vectors and structs. [Concrete copied aliases](../publish/c.md#named-copied-aliases) retain public names through C typedefs and C++ using declarations, including alias chains and nested containers. Both targets support synchronous primitive callbacks and returned closures: [C uses signature-specific function/context structs](../publish/c.md#export-callbacks-and-closures), while [C++ uses typed lambdas and move-only LeanClosure values](../publish/cpp.md#primitive-callbacks-and-returned-closures). Both targets additionally support acyclic copied callback payloads, including arrays, Lists, options, results, products, records, variants and aliases. Tasks and pull streams use the [C](../publish/c.md#export-tasks-and-pull-streams) and [C++](../publish/cpp.md#export-tasks-and-streams) task sections. A selected unsupported signature stops the build at its Lean source location. Selecting npm alongside C/C++ requires an API admitted by both profiles.
 
 C and C++ builds also support [resource-containing aggregates](../publish/c.md#resource-containing-c-values) when the author selects resource identities and an explicit aggregate ownership policy. The version-4 transport exposes named values with session/result owners in C and checked RAII leases in [C++](../consume/cpp.md#resource-containing-values), including recursive values, captured Lean closures and call-scoped host callbacks. Both ordinary source and independently reviewed contracts compile into prepared archives. [Resource-containing callbacks](../consume/c.md#callbacks-containing-resources) use typed recovery and preserve resource identity through temporary reply cleanup. C++ copies of callback resource wrappers expire on return unless explicitly retained. Input transfers require an explicit export contract; C and C++ also support parameter-anchored borrowed results.
 
@@ -742,6 +746,6 @@ Required questions identify the declaration, reason, and closed choices. Current
 | Duplicate public names | Qualify, rename, or exclude the conflicting names. |
 | Several Binding IR documents | Select the intended component. |
 
-Analysis stays noninteractive unless `--interactive` is supplied. The CLI does not rewrite Lean source or generate a guessed adapter. Resolve required questions before `build`.
+Analysis never prompts. It reports each required decision in `prompts` and exits with code 2; `--interactive` is recorded in the result and changes nothing else. The CLI does not rewrite Lean source or generate a guessed adapter. Resolve each reported decision in `lean-bridge.exports.json` or the Lean source, then run `analyze` again before `build`.
 
 The [analyzer contract](../../src/analyze/README.md) and [Binding IR contract](../../src/binding-ir/README.md) define those boundaries. For a blocked command, use the [diagnostic table](diagnostics.md#match-the-diagnostic).

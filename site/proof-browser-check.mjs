@@ -4,6 +4,7 @@
  * @file
  */
 
+import { observeExit, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
@@ -31,9 +32,9 @@ const checked = async page => {
 };
 const retiredLifecycle = async page => {
 	await page.locator(".proof-section").waitFor({ state: "detached" });
-	await page.evaluate(() => new Promise(resolve =>
-		globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(resolve))));
-	return page.evaluate(() => globalThis.proofLifecycle());
+	const { proof } = await exitSnapshot(page);
+	assert.equal(proof.observers, 0, "Leaving the workbench disconnects its observers");
+	return proof;
 };
 
 try
@@ -88,6 +89,7 @@ try
 		});
 		await page.locator(".proof-section").scrollIntoViewIfNeeded();
 		await page.waitForFunction(() => globalThis.document.querySelector("#proof-code")?.getAttribute("aria-busy") === "true");
+		await observeExit(page);
 		await page.locator(".site-links a").filter({ hasText: "Docs" }).click();
 		await page.waitForURL(new URL("docs/", base).href);
 		const retired = await retiredLifecycle(page);
@@ -158,6 +160,7 @@ try
 		assert.match(await page.locator("[data-benchmark-summary]").textContent(), /^100 checked shortest scripts/u);
 		assert.equal(await page.locator(".benchmark-bar").count(), 10);
 		assert.doesNotMatch(await page.locator(".browser-benchmark-metrics").textContent(), /NaN|Infinity/u);
+		await observeExit(page);
 		await page.locator(".site-links a").filter({ hasText: "Docs" }).click();
 		await page.waitForURL(new URL("docs/", base).href);
 		assert.deepEqual(await retiredLifecycle(page), retired,

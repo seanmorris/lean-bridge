@@ -11,32 +11,35 @@ import { docPages } from "./registry.mjs";
 const base = new URL(process.env.SITE_BASE_URL ?? process.argv[2] ?? "http://127.0.0.1:8765/");
 if(!base.pathname.endsWith("/")) base.pathname += "/";
 const docs = new URL("docs/", base);
-const search = new URL("search-index.json", base);
+const search = new URL("search.bin", base);
 const browser = await chromium.launch({
 	executablePath: process.env.CHROMIUM_PATH ?? "/usr/bin/chromium"
 	, headless: true, args: ["--no-sandbox"]
 });
 
 const hydrated = page => page.waitForFunction(() =>
-	globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+	globalThis.performance.getEntriesByName("site-ready").length > 0);
 
 try
 {
-	for(const failure of ["unavailable", "malformed", "invalid-route", "invalid-aliases"])
+	for(const failure of ["unavailable", "malformed", "invalid-route", "invalid-title"])
 	{
 		const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 		const errors = [];
 		page.on("pageerror", error => errors.push(error.message));
 		let requests = 0;
-		await page.route(search.href, route => {
+		await page.route(search.href, async route => {
 			requests++;
 			if(requests > 1) return route.continue();
-			const body = failure === "invalid-route"
-				? JSON.stringify([{ title: "Untrusted", searchText: "ABI", route: "https://example.invalid/" }])
-				: failure === "invalid-aliases"
-					? JSON.stringify([{ title: "Guide", searchText: "ABI", route: "/docs/", searchAliases: [false] }])
-					: "{}";
-			return route.fulfill({ status: failure === "unavailable" ? 503 : 200, contentType: "application/json", body });
+			let body = Buffer.from("not a binary index");
+			if(failure.startsWith("invalid-"))
+			{
+				body = await (await route.fetch()).body();
+				const start = body.indexOf(failure === "invalid-route" ? "docs/" : "Documentation map");
+				assert.ok(start >= 0);
+				body.write("fake", start);
+			}
+			return route.fulfill({ status: failure === "unavailable" ? 503 : 200, contentType: "application/octet-stream", body });
 		});
 		try
 		{
@@ -142,10 +145,10 @@ try
 		await page.keyboard.press("Enter");
 		await disclosure.locator('a[href$="/docs/lean/"]').click();
 		await page.waitForURL(new URL("docs/lean/", base).href);
-		await page.waitForFunction(() => globalThis.document.querySelector("main h1")?.textContent === "Build and publish a Lean package"
-			&& globalThis.document.activeElement === globalThis.document.querySelector("main h1"));
+		await hydrated(page);
+		assert.equal(await page.locator("main h1").innerText(), "Build and publish a Lean package");
 		await page.waitForFunction(() => !globalThis.document.querySelector(".doc-navigation").open);
-		assert.equal(await page.locator("main h1").evaluate(element => element === globalThis.document.activeElement), true);
+		assert.equal(await page.locator("main h1:focus").count(), 0, "Navigation must not force focus onto the page heading");
 		await summary.click();
 		await disclosure.locator('a[href$="/docs/lean/"]').click();
 		assert.equal(await summary.evaluate(element => element === globalThis.document.activeElement), true,

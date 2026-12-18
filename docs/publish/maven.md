@@ -498,9 +498,7 @@ and deterministic closure cleanup. Callback inputs, returned values and
 captures keep independent copied storage. Recursive conversion permits 128
 value levels, 262,144 visited values and separate 16 MiB native-copy and
 accounted host-storage budgets. Callbacks are synchronous and call-scoped;
-returned functions own explicit leases. Resources and callable identities
-inside copied aggregates, retained host callbacks and asynchronous delivery
-remain unsupported.
+returned functions own explicit leases. Resources and callable identities inside copied aggregates, retained host callbacks and asynchronous delivery are not part of this callable profile; see [owned resources and aggregates](#owned-resources-and-aggregates) and [export a retained task callback](#export-a-retained-task-callback).
 
 ## Owned resources and aggregates
 
@@ -606,8 +604,8 @@ consumed. Two consuming arguments cannot share a lease. Callback borrows require
 an explicit retain before transfer. See the [Java](../consume/java.md#consuming-inputs)
 and [Kotlin](../consume/kotlin.md#consuming-inputs) examples.
 
-A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet,
-Maven and CPAN. Every selected target must admit the complete API.
+A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
+Every selected target must admit the complete API.
 
 ### Anchor a result to an input owner
 
@@ -654,8 +652,7 @@ contains both APIs and their native dependencies. Consumers need no Lean tools
 or explicit runtime setup. See the [Java](../consume/java.md#borrowed-results-and-whole-owners)
 and [Kotlin](../consume/kotlin.md#borrowed-results-and-whole-owners) examples.
 
-A combined anchored-result build can select C, C++, Cargo, PyPI, RubyGems,
-NuGet and Maven.
+A combined anchored-result build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 
 ### Anchor a callback result
 
@@ -705,8 +702,7 @@ independent one. Both return the nominal owner type. Packages with receivers
 use `owned-jvm-v4`, version-4 JVM receipts and version-5 native ownership
 contracts. Packages without receiver declarations retain their existing format.
 
-Maven can share one receiver build with C, C++, Cargo, PyPI, RubyGems and NuGet.
-Other targets still reject receiver declarations. See the executable
+Maven can share one receiver build with C, C++, Cargo, PyPI, RubyGems, NuGet, CPAN, native PHP and WIT/WASI. See the executable
 [Java](../consume/java.md#methods-and-properties) and
 [Kotlin](../consume/kotlin.md#methods-and-properties) examples.
 

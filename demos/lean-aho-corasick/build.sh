@@ -19,7 +19,7 @@ RUNTIME_BUILD="$RUNTIME_ROOT/cmake"
 RUNTIME_SOURCE="$RUNTIME_ROOT/source"
 OUTPUT_DIR="$DEMO_ROOT/runtime"
 
-if [[ ! -f "$RUNTIME_BUILD/lib/lean/libInit.a" || ! -f "$RUNTIME_BUILD/lib/lean/libleanrt.a" ]]; then
+if [[ ${1:-} != --proof-only && ( ! -f "$RUNTIME_BUILD/lib/lean/libInit.a" || ! -f "$RUNTIME_BUILD/lib/lean/libleanrt.a" ) ]]; then
   bash "$REPOSITORY_ROOT/scripts/build-lean-runtime.sh"
 fi
 
@@ -33,6 +33,7 @@ LEAN_PATH="$GENERATED_DIR${LEAN_PATH:+:$LEAN_PATH}" lean -R "$DEMO_ROOT" \
 LEAN_PATH="$GENERATED_DIR:$DEMO_ROOT${LEAN_PATH:+:$LEAN_PATH}" lean -R "$DEMO_ROOT" "$DEMO_ROOT/Tests.lean"
 
 node "$DEMO_ROOT/generate-proof-audit.mjs"
+if [[ ${1:-} == --proof-only ]]; then exit 0; fi
 
 INCLUDES=(-I"$GENERATED_DIR" -I"$RUNTIME_BUILD/include" -I"$RUNTIME_SOURCE/src/include")
 emcc -O3 "${LEAN_WASM_PROFILE_CC_FLAGS[@]}" "${INCLUDES[@]}" \

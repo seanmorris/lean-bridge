@@ -6,6 +6,8 @@ For ordinary-source builds, declare the library's [description, authors and URLs
 
 Upload the generated platform wheel with Twine, then download and verify that same file before running the Python consumer. Twine uploads existing distribution files without rebuilding them. This guide uses TestPyPI for the operator-authorized registry exercise. [Twine documentation](https://twine.readthedocs.io/en/stable/).
 
+Check the wheel filenames before you upload. The commands below target a single `py3-none-manylinux_2_38_x86_64` wheel. Host-object, IO and task profiles produce two wheels: a CPython-specific component tagged `linux_x86_64` and `lean-bridge-host-runtime` with a local version of the form `1+<runtime hash>.<loader hash>`. Distribute those two wheels directly or through a private index, not PyPI or TestPyPI.
+
 ## Build an ordinary Lean project
 
 Prepare the source and select exports using [shared export configuration](../lean/existing-package.md#configure-exports). The ordinary Python path accepts pure functions over nineteen copied primitives, concrete copied aliases, arrays, Lists, copied records, tagged variants, `Option`, `Except` and nested binary products, including bounded recursive values. A separate callable profile accepts synchronous primitive callbacks and returned closures. Set the distribution name and an exact normalized three-part PEP 440 version:
@@ -534,8 +536,7 @@ containers from callback arguments and closure results. Run the
 [structured consumer example](../consume/python.md#structured-callback-values)
 against the prepared wheel before publishing.
 
-Host callbacks remain call-scoped borrows. Resource-containing aggregates,
-higher-order callbacks and asynchronous delivery still need adapter support.
+Host callbacks remain call-scoped borrows. Resource-containing aggregates and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a Lean task to asyncio](#export-a-lean-task-to-asyncio). Higher-order callbacks still need adapter support.
 Combined builds require every selected target to accept the same structured
 signature.
 
@@ -563,7 +564,7 @@ end Structured
 Select both functions, build with `--target pypi`, and set
 `"arities": { "Structured.makeRecursive": 1 }` for ordinary source. A reviewed
 contract supplies the outer arity itself. No extra public C package is required.
-Combined recursive-callable builds currently support C, C++ and PyPI targets.
+Combined recursive-callable builds support C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI targets.
 
 Python receives `TreeLeaf` and `TreeBranch` constructors and precise recursive
 stubs. The wheel includes its compatible runtime; Python 3.11 resolves the

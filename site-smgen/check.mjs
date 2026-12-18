@@ -1,0 +1,162 @@
+/** @file Exercise the static site without running the old React dev server. */
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+import { openBrowser } from './browser.mjs';
+import { docPages, demos } from '../site/registry.mjs';
+import { startPreview } from './serve.mjs';
+import { checkIndexes, checkMetadata } from './check-discovery.mjs';
+import { checkLinks } from './check-links.mjs';
+import { checkCorpus, checkRetry } from './check-search.mjs';
+import { checkAssistant } from './check-assistant.mjs';
+import { waitForWorkbench } from '../site/workbench-readiness.mjs';
+import { checkLab } from './check-labs.mjs';
+import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
+import { typeEvidenceForms, typeEvidenceFragment, typeEvidencePath, typeGuideProfiles } from '../scripts/generate-type-docs.mjs';
+
+const root = resolve(process.env.SITE_ARTIFACT_ROOT ?? import.meta.dirname + '/dist');
+const identity = JSON.parse(await readFile(root + '/build-identity.json'));
+if(identity.sourceState === 'clean') await verifyPagesInventory(root, identity.commit);
+await checkCorpus(root);
+const browser = await openBrowser();
+const server = await startPreview(identity.siteBase, 0, root);
+const url = route => server.url + route.slice(1);
+const errors = [];
+try
+{
+	for(const path of ['/no/such/guide/', '/missing.html'])
+	{
+		const missing = await fetch(url(path));
+		assert.equal(missing.status, 404);
+		assert.equal(await missing.text(), await readFile(root + '/404.html', 'utf8'));
+	}
+	await checkLinks(browser, server.url);
+	await checkRetry(browser, server.url);
+	await checkAssistant(browser, server.url, root, identity);
+	const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+	const scripts = new Set();
+	const requests = [];
+	page.on('pageerror', error => errors.push(error.message));
+	page.on('request', request => {
+		requests.push(request.url());
+		if(request.resourceType() === 'script') scripts.add(request.url());
+	});
+	page.on('response', response => {
+		if(response.status() >= 400) errors.push(response.status() + ' ' + response.url());
+	});
+	await page.goto(server.url);
+	const dates = await checkIndexes(page, identity.siteBase);
+	await checkMetadata(page, dates);
+	assert.equal(await page.locator('.demo-card').count(), demos.length);
+	for(const id of ['start-title', 'business-title', 'gallery-title'])
+		assert.equal(await page.locator('section[aria-labelledby="' + id + '"] h2#' + id).count(), 1);
+	await page.goto(url('/404/'));
+	await checkMetadata(page, dates);
+	await page.goto(url('/demos/'));
+	await checkMetadata(page, dates);
+	await page.locator('.gallery-search input').fill('Dijkstra shortest path');
+	assert.equal(await page.locator('.demo-card:visible').count(), 1);
+	const evidence = docPages.find(guide => guide.source === typeEvidencePath);
+	const targets = new Set();
+	for(const { route, legacy, source } of docPages)
+	{
+		await page.goto(url(route));
+		await checkMetadata(page, dates);
+		assert.equal(await page.locator('main article h1').count(), 1, route);
+		assert.equal(await page.locator('.docs-sidebar [aria-current]').count(), legacy ? 0 : 1, route);
+		if(Object.hasOwn(typeGuideProfiles, source))
+		{
+			const links = await page.locator('article table a').filter({ hasText: /^Tested scope$/ })
+				.evaluateAll(items => items.map(item => item.href));
+			const expected = Object.keys(typeEvidenceForms).map(shape =>
+				url(evidence.route) + '#' + typeEvidenceFragment(shape, source));
+			assert.deepEqual(links.sort(), expected.sort(), route);
+			for(const href of links) targets.add(new URL(href).hash);
+		}
+		for(const width of [390, 1150, 1600])
+		{
+			await page.setViewportSize({ width, height: 900 });
+			const ok = await page.evaluate(() => {
+				const layout = globalThis.document.querySelector('.docs-layout');
+				const outline = layout.querySelector('.doc-outline').getBoundingClientRect();
+				const article = layout.querySelector('article').getBoundingClientRect();
+				const edge = outline.width ? outline.left - parseFloat(globalThis.getComputedStyle(layout).columnGap)
+					: layout.getBoundingClientRect().right;
+				return globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth && Math.abs(article.right - edge) < 1;
+			});
+			assert(ok, route + ' at width ' + width);
+		}
+	}
+	assert.equal(targets.size, Object.keys(typeGuideProfiles).length * Object.keys(typeEvidenceForms).length);
+	await page.goto(url(evidence.route));
+	for(const target of targets) assert.equal(await page.locator('article h3' + target).count(), 1, target);
+	assert(!requests.some(path => /search-index\.json|search\.bin|\.wasm/.test(path)));
+	let bytes = 0;
+	for(const script of scripts)
+	{
+		assert.match(script, /\/(?:assets\/(?:links|navigation)\.mjs|__smgen-assistant\/loader\.js)$/);
+		bytes += gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
+	}
+	console.log(docPages.length, 'guides, three widths;', bytes, 'gzip bytes of guide JS');
+	assert(bytes <= 8 * 1024, 'Initial scripts exceed the 8 KiB guide budget');
+	const input = page.locator('#doc-search');
+	const index = url('/search.bin');
+	await Promise.all([
+		page.waitForRequest(index), page.waitForRequest(url('/assets/search.mjs'))
+		, input.focus()
+	]);
+	await input.fill('Java');
+	await input.fill('C++');
+	await page.locator('.search-results a').first().waitFor();
+	assert.equal(requests.filter(path => path === index).length, 1);
+	assert.equal(await page.locator('.search-results a').first().evaluate(link => link.href), url('/docs/consume/cpp/'));
+	await page.locator('#doc-search').fill('');
+	await page.locator('.search-results a').waitFor({ state: 'detached' });
+	const saved = await page.locator('.docs-sidebar').evaluate(el => el.scrollTop = 240);
+	await page.waitForFunction(() => globalThis.document.querySelector('.docs-sidebar').scrollTop === 240);
+	await page.reload();
+	assert.equal(await page.locator('.docs-sidebar').evaluate(el => el.scrollTop), saved);
+	const plain = await browser.newPage({ javaScriptEnabled: false });
+	await plain.goto(url('/docs/lean/export-decisions/'));
+	assert(await plain.locator('article pre.shiki').count() > 0);
+	assert(await plain.locator('.doc-navigation nav').isVisible());
+	await plain.close();
+
+	for(const { slug, canonicalPage, runtimeKind } of demos)
+	{
+		requests.length = 0;
+		await page.goto(url(canonicalPage));
+		await checkMetadata(page, dates);
+		await waitForWorkbench(page, slug);
+		if(runtimeKind === 'package') await checkLab(page, slug);
+		await page.locator('#audit-status').scrollIntoViewIfNeeded();
+		await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
+		assert(requests.some(path => path.includes(slug + '.wasm')), slug);
+		assert.deepEqual(errors, []);
+		console.log('Verified workbench and proof:', slug);
+	}
+
+	// A loopback browser normally has Web Crypto even when a LAN preview does not.
+	const lan = await browser.newPage();
+	await lan.addInitScript(() => Object.defineProperty(globalThis.crypto, 'subtle', { value: undefined }));
+	const ring = url('/demos/lean-ring/');
+	await lan.goto(ring);
+	await waitForWorkbench(lan, 'lean-ring');
+	await lan.locator('#audit-status').scrollIntoViewIfNeeded();
+	await lan.locator('#audit-status.verified').waitFor({ timeout: 15000 });
+	await lan.route('**/lean-ring.wasm', async route => {
+		const response = await route.fetch();
+		const body = await response.body();
+		body[body.length - 1] ^= 1;
+		await route.fulfill({ response, body });
+	});
+	await lan.reload();
+	await lan.locator('#runtime-status').filter({ hasText: 'Lean component integrity mismatch' }).waitFor();
+	await lan.close();
+	console.log('Without Web Crypto: verified proof and package; rejected changed Wasm');
+} finally
+{
+	await browser.close();
+	await server.close();
+}

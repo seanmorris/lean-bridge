@@ -21,7 +21,7 @@ const browser = await chromium.launch({
 
 try
 {
-	for(const { slug, entrypoint } of manifest.demos)
+	for(const { slug, entrypoint, runtimeKind } of manifest.demos)
 	{
 		const page = await browser.newPage();
 		const errors = [];
@@ -49,6 +49,26 @@ try
 		try
 		{
 			await page.goto(fixture);
+			if(runtimeKind === "package")
+			{
+				// Failed top-level ESM imports stay rejected for this document.
+				// The workbench offers a reload into a fresh module registry.
+				const rejected = await page.evaluate(url => import(url).then(() => false, () => true), runtime);
+				assert(rejected && rejectedFetches > 0, slug);
+				failing = false;
+				await page.reload();
+				const matched = await page.evaluate(async url => {
+					const workload = await import(url);
+					const bench = await workload.createBenchmark();
+					try
+{ return Number.isFinite(bench.sample(0).leanMs); }
+					finally
+{ bench.dispose(); }
+				}, new URL("benchmark-workload.mjs", root).href);
+				assert(matched && successfulFetches === 1, slug);
+				assert.deepEqual(errors, []);
+				continue;
+			}
 			const first = await page.evaluate(async url => {
 				globalThis.retryRuntime = await import(url);
 				globalThis.retryLoad = globalThis.retryRuntime.initRuntime ?? globalThis.retryRuntime.ready;

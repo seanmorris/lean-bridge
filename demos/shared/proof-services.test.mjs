@@ -5,6 +5,8 @@
  */
 
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { sha256Bytes } from "./sha256.mjs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import {
@@ -22,6 +24,14 @@ const receipt = async () => ({
 	checker: "Lean 4", theorems: ["Demo.total"]
 	, sourceFiles: Object.fromEntries(await Promise.all([...sources].map(async ([name, source]) =>
 		[name, { sha256: await sha256Source(source) }])))
+});
+
+test("HTTP preview digests match SHA-256 across padding boundaries and binary inputs", () => {
+	for(const length of [0, 1, 55, 56, 63, 64, 65, 255, 256, 4097])
+	{
+		const bytes = Uint8Array.from({ length }, (_, i) => i);
+		assert.equal(sha256Bytes(bytes), createHash("sha256").update(bytes).digest("hex"));
+	}
 });
 
 test("proof highlighting escapes source text without browser DOM", () => {

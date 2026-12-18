@@ -218,15 +218,19 @@ test("Core evidence planning follows documentation named by contracts", async ()
 				, resolve(dirname(reference), target)).replaceAll("\\", "/");
 			if(/^docs\/evidence\/[^/]+\//u.test(path)) expected.add(path);
 		}
-	assert.ok(expected.size > 20);
+	// The consolidated guide links to fewer archives. Check the distinct
+	// receipt and index forms rather than imposing a minimum on the prose.
+	assert.ok(expected.has(
+		"docs/evidence/nested-checked-record-browser-20261016/index.json"));
 	assert.ok(expected.has(
 		"docs/evidence/scalar-fin-source-entry-20261008/receipt.json"));
 	assert.ok(expected.has(
 		"docs/evidence/browser-callback-fin-20261008/receipt.json"));
 	const selected = new Set();
+	const tracked = [...expected, "docs/evidence/unrelated/index.json"];
 	for(const { reference, source: document } of documents)
 		for(const value of coreContractDocumentationEvidenceFiles(
-			document, reference, [...expected]))
+			document, reference, tracked))
 			selected.add(value);
 	assert.deepEqual([...selected].sort(), [...expected].sort());
 	assert.deepEqual([...await coreContractDocumentationReferences(

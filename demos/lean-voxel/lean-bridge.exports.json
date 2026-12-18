@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Voxel"
+  ],
+  "exports": [
+    "Voxel.trace"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/voxel",
+      "version": "1.0.0"
+    }
+  },
+  "nativeEffects": [],
+  "iterators": [
+    {
+      "open": "Voxel.trace",
+      "next": "Voxel.next",
+      "close": "Voxel.finish"
+    }
+  ]
+}

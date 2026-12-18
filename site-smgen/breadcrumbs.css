@@ -1,0 +1,11 @@
+.breadcrumbs { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: 0 0 14px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 0; margin: 0; list-style: none; }
+.breadcrumbs li { margin: 0; overflow-wrap: anywhere; }
+.breadcrumbs li + li::before { content: "/"; color: var(--muted); margin-right: 10px; }
+.breadcrumbs a { color: var(--cyan); text-decoration: none; }
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible { text-decoration: underline; }
+body > .breadcrumbs { max-width: 1440px; width: calc(100% - 48px); margin: 14px auto 0; }
+@media (max-width: 760px) {
+    body > .breadcrumbs { width: calc(100% - 28px); }
+    .breadcrumbs { font-size: .8125rem; }
+}

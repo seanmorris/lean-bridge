@@ -1,0 +1,15 @@
+{
+  "name": "@lean-gallery/rendezvous",
+  "digests": {
+    "lean-rendezvous/Rendezvous.lean": "991ae2a15263029575d9821db676573c2e408f57222bcfeca79229fed72979e8",
+    "lean-rendezvous/lakefile.toml": "c008fe63003c2fbb15ab1cc486d2583e9255825590825ae7175b05b0f4929677",
+    "lean-rendezvous/lean-bridge.exports.json": "0711d73d8e877a571d73660e7ece9503eac69b6ab6f8fb4362718404164cac1f",
+    "lean-rendezvous/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-rendezvous/runtime/lean-rendezvous.mjs": "8452a5020e3bb6d3136a2ab4d9cca65063716deb7db1f0504d54bdd857e5701d",
+    "lean-rendezvous/runtime/lean-rendezvous.wasm": "086fac76a57878eb186ec420c5863e71e6d0d5fe985ed8191ea179ce883375ee",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "951081c65468636d48f9a2ec48486c1a7a153d4d8262f6adfd028ea0ddc8131c",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Rendezvous.Batch. */\nexport interface BatchInput {\n  readonly \"library\": Library;\n  readonly \"first\": number;\n  readonly \"others\": ReadonlyArray<number>;\n}\n\nexport interface Batch {\n  readonly \"library\": Library;\n  readonly \"first\": number;\n  readonly \"others\": ReadonlyArray<number>;\n}\n\n/** Checked Lean Rendezvous.Library. */\nexport interface Library extends LeanLease {\n  readonly [leanResource]: \"lean:Rendezvous.Library\";\n}\n\n/** Checked Lean Rendezvous.Placement. */\nexport interface PlacementInput {\n  readonly \"key\": number;\n  readonly \"owner\": number;\n}\n\nexport interface Placement {\n  readonly \"key\": number;\n  readonly \"owner\": number;\n}\n\n/** Call Rendezvous.library. */\nexport function library(arg0: ReadonlyArray<number>): Library;\n\n/** Call Rendezvous.place. */\nexport function place(arg0: BatchInput): ReadonlyArray<Placement>;\n\n/** Call Rendezvous.score. */\nexport function score(arg0: number, arg1: number): number;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  library: typeof library;\n  place: typeof place;\n  score: typeof score;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

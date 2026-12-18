@@ -1,0 +1,54 @@
+/** @file Reuse only committed Wasm identical to a successful ancestor on master. */
+import { execFileSync } from 'node:child_process';
+import { appendFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// An allowlist, not a list of known compiler inputs. Unrecognized paths trigger a full build.
+const presentation = [
+	/^docs\/(?!evidence\/).+\.md$/u
+	, /^(?:site\/app|demos|site-smgen)\/.+\.css$/u
+	, /^site-smgen\/templates\/[^/]+\.php$/u
+	, /^site\/(?:docs|header|sidebar|search)-browser-check\.mjs$/u
+];
+const execute = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 30000 });
+
+/**
+ * Select the fast path only with positive evidence from the Pages workflow.
+ *
+ * @param env - GitHub Actions context.
+ * @param run - Command runner, replaceable for offline failure tests.
+ */
+export function verifiedBaseline(env, run = execute)
+{
+	const { GITHUB_REPOSITORY: repo, GITHUB_EVENT_NAME: event, GITHUB_SHA: sha } = env;
+	if(!['push', 'pull_request'].includes(event) || !repo || !sha) return null;
+	try
+	{
+		const endpoint = 'repos/' + repo + '/actions/workflows/demos-pages.yml/runs';
+		const response = run('gh', ['api', endpoint + '?branch=master&status=success&per_page=1']);
+		const base = JSON.parse(response).workflow_runs[0];
+		if(base?.head_repository?.full_name !== repo || base.head_branch !== 'master'
+			|| base.path !== '.github/workflows/demos-pages.yml' || base.conclusion !== 'success'
+			|| !['push', 'workflow_dispatch'].includes(base.event)
+			|| !/^[0-9a-f]{40}$/u.test(base.head_sha)) return null;
+		if(run('git', ['rev-parse', 'HEAD']).trim() !== sha) return null;
+		run('git', ['merge-base', '--is-ancestor', base.head_sha, sha]);
+		// Compare both ends of renames, including deletions, outside the sparse checkout.
+		const changed = run('git', ['diff', '--no-renames', '--name-only', '-z', base.head_sha, sha, '--']);
+		if(changed.split('\0').some(path => path && !presentation.some(pattern => pattern.test(path)))) return null;
+		return base.head_sha;
+	}
+	catch
+	{
+		console.warn('Cannot establish a verified Pages baseline; rebuilding all demos.');
+		return null;
+	}
+}
+
+if(process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+{
+	const baseline = verifiedBaseline(process.env);
+	console.log(baseline ? 'Recheck proofs and reuse tracked Wasm from ' + baseline : 'Full demo rebuild');
+	appendFileSync(process.env.GITHUB_OUTPUT, 'reuse=' + Boolean(baseline) + '\n');
+}

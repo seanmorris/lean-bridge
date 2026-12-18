@@ -12,7 +12,9 @@ This catalog is generated from the demo manifest, each adapter's exported declar
 
 Keep each `runtime.mjs` beside its `runtime/` artifact directory. One-shot calls initialize their module as needed. Prepared solvers snapshot their input, can run repeatedly, and must be disposed by their owner. Cache and bucket factories return mutable resource objects; their method contracts are in their linked algorithm guides.
 
-The export listings below show public names and call parameters read from source. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
+The export listings show public names and call parameters. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
+
+The [generated package demos](../../demos/packages.md) also need the shared loader and Wasm files in `demos/shared/`. Their tables use the installed TypeScript declarations, checked against the named exports of each browser bundle. The adapter re-exports named values only.
 
 Work through [Dijkstra on a delivery graph](../concepts/dijkstra.md), [flood fill with capabilities](../concepts/flood-fill.md), or the [box-overlap API recipe](../demo-api.md). No example requires React to run the core.
 

@@ -14,7 +14,7 @@ import {
 	typeSurfaceCells, validateTypeSurface
 } from "../src/adoption/type-surface.mjs";
 import {
-	renderTypeDocuments, typeGuideProfiles
+	renderTypeDocuments, renderTypeEvidenceBlock, typeGuideProfiles
 } from "../scripts/generate-type-docs.mjs";
 import {
 	ownedSubtypeJavaScriptPromotionReference
@@ -154,9 +154,14 @@ test("owned Subtype promotion documents every affected consumer", async t => {
 		root, inventory: { document: promoted, ...contracts }
 	});
 	const evidence = /owned-subtype-promotion-20261023\.md/u;
-	for(const [path, source] of Object.entries(after.documents))
+	// The statement is on the evidence page, in each guide's Subtypes block.
+	for(const path of Object.keys(after.documents))
 	{
 		assert.doesNotMatch(before.documents[path], evidence, path);
+		const source = renderTypeEvidenceBlock({
+			document: promoted, ...contracts
+		}, path, "subtype");
+		assert.equal(after.evidence.split(source).length, 2, path);
 		assert.match(source, evidence, path);
 		assert.match(source, /validates host input before a successful ownership transfer/u
 			, path);
@@ -164,6 +169,7 @@ test("owned Subtype promotion documents every affected consumer", async t => {
 		assert.match(source, /explicit close or release performs cleanup/u, path);
 		assert.match(source, /PHP-Wasm keeps its separately audited/u, path);
 	}
+	assert.doesNotMatch(before.evidence, evidence);
 	assert.doesNotMatch(before.reference, evidence);
 	assert.match(after.reference, evidence);
 	assert.match(after.reference, /all sixteen non-PHP-Wasm consumer profiles/u);

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "checker": "Lean v4.32.2",
+  "assurance": "The buffer retains the newest frame and shifts older frames by one age until capacity. Resizing keeps the selected suffix. Physics and rendering run in JavaScript.",
+  "sourceFiles": {
+    "Ring.lean": {
+      "bytes": 1193,
+      "sha256": "a40003c44247bc23acc1bb0fad9b0a309e862b7ef830407c2c44aa9bf06ea810"
+    },
+    "Proof.lean": {
+      "bytes": 1539,
+      "sha256": "7eeb9a408b14d62d75664963f4dbe9618cd8a5f254bafe0f2197f6d7709404ea"
+    }
+  },
+  "theorems": [
+    "capacity",
+    "newest",
+    "previous",
+    "resized",
+    "exported_push"
+  ]
+}

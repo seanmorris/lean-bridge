@@ -8,6 +8,7 @@
 export interface WorkbenchScope {
 	readonly active: boolean;
 	readonly root: HTMLElement;
+	snapshot(): object | undefined;
 	remember(read: () => object): void;
 	fail(error: unknown): void;
 	onDispose(callback: () => void): void;

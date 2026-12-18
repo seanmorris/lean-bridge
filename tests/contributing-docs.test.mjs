@@ -24,7 +24,7 @@ test("Contributing owns bridge maintenance under the two-workflow navigation", (
 		, ["/docs/contributing/production-release/", "docs/contributing/production-release.md"]
 		, ["/docs/contributing/github-pages/", "docs/contributing/github-pages.md"]
 	]);
-	assert.equal(docPages.filter(page => !page.legacy).length, 66);
+	assert.equal(docPages.filter(page => !page.legacy).length, 67);
 	assert.ok(docPages.filter(page => page.group === "Contributing").every(page => !page.legacy));
 });
 

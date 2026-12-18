@@ -2,6 +2,8 @@ name: Dependent checked-record matrix
 
 on:
   push:
+    branches: [master]
+    tags: ['**']
     paths:
       - ".github/workflows/dependent-checked-record-matrix.yml"
       - "docs/consume/**"

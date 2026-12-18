@@ -21,12 +21,19 @@ This catalog is generated from the demo manifest, each adapter's exported declar
 | [Maximum flow / minimum cut](#lean-dinic) | Change a connection's capacity and watch the bottleneck move. Lean returns a maximum flow and a minimum cut through a generic directed network. |
 | [Myers shortest edit script](#lean-myers) | Edit two documents and inspect their smallest insertion/deletion script. Lean proves that replay reaches the target and no shorter script exists. |
 | [Sweep-and-prune collision pairs](#lean-sweep-and-prune) | Drag moving boxes and see one-axis candidates narrowed to exact overlaps. Lean proves that no overlapping pair is missed or repeated. |
+| [Photo library · Rendezvous hashing](#lean-rendezvous) | Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placement with a stable score for every file and drive. |
+| [Rewind time · Ring buffer](#lean-ring) | Launch a ball, pause the simulation and scrub back through its recorded states. Edit a past frame to start a different timeline. |
+| [Airport gates · Hopcroft–Karp matching](#lean-matching) | Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Can you do better than the first free gate? |
+| [Laser laboratory · Amanatides–Woo traversal](#lean-voxel) | Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell. |
+| [Thundering herd · Exponential backoff with jitter](#lean-backoff) | Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made. |
 
 ## Call an adapter
 
 Keep each `runtime.mjs` beside its `runtime/` artifact directory. One-shot calls initialize their module as needed. Prepared solvers snapshot their input, can run repeatedly, and must be disposed by their owner. Cache and bucket factories return mutable resource objects; their method contracts are in their linked algorithm guides.
 
-The export listings below show public names and call parameters read from source. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
+The export listings show public names and call parameters. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
+
+The [generated package demos](../../demos/packages.md) also need the shared loader and Wasm files in `demos/shared/`. Their tables use the installed TypeScript declarations, checked against the named exports of each browser bundle. The adapter re-exports named values only.
 
 Work through [Dijkstra on a delivery graph](../concepts/dijkstra.md), [flood fill with capabilities](../concepts/flood-fill.md), or the [box-overlap API recipe](../demo-api.md). No example requires React to run the core.
 
@@ -274,6 +281,102 @@ Selected theorems: `solve_total`, `exported_candidates_exact`, `exported_overlap
 The [proof receipt](../../demos/lean-sweep-and-prune/runtime/proof-audit.json) records 41 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-sweep-and-prune/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-sweep-and-prune/test.mjs)
+
+## lean-rendezvous
+
+Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placement with a stable score for every file and drive.
+
+[Open Photo library · Rendezvous hashing](../../demos/lean-rendezvous/) · [Input and result contract](../../demos/lean-rendezvous/README.md) · [Adapter source](../../demos/lean-rendezvous/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `library(arg0)` | Returns `Library`. |
+| `place(arg0)` | Returns `ReadonlyArray<Placement>`. |
+| `score(arg0, arg1)` | Returns `number`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `wins`, `stable`, `remove_only_owner`, `add_only_new`, `exported_owner`.
+
+The [proof receipt](../../demos/lean-rendezvous/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-rendezvous/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-rendezvous/test.mjs)
+
+## lean-ring
+
+Launch a ball, pause the simulation and scrub back through its recorded states. Edit a past frame to start a different timeline.
+
+[Open Rewind time · Ring buffer](../../demos/lean-ring/) · [Input and result contract](../../demos/lean-ring/README.md) · [Adapter source](../../demos/lean-ring/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `create(arg0)` | Returns `Frame`. |
+| `edit(arg0, arg1, arg2)` | Returns `Frame`. |
+| `push(arg0, arg1)` | Returns `Frame`. |
+| `read(arg0, arg1)` | Returns `(Readonly<{ tag: "none" }> \| Readonly<{ tag: "some"; value: string }>)`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `capacity`, `newest`, `previous`, `resized`, `exported_push`.
+
+The [proof receipt](../../demos/lean-ring/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-ring/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-ring/test.mjs)
+
+## lean-matching
+
+Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Can you do better than the first free gate?
+
+[Open Airport gates · Hopcroft–Karp matching](../../demos/lean-matching/) · [Input and result contract](../../demos/lean-matching/README.md) · [Adapter source](../../demos/lean-matching/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `graph(arg0)` | Returns `Graph`. |
+| `solve(arg0)` | Returns `(Readonly<{ ok: Answer }> \| Readonly<{ error: string }>)`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `cover_bound`, `exported_optimal`.
+
+The [proof receipt](../../demos/lean-matching/runtime/proof-audit.json) records 2 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-matching/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-matching/test.mjs)
+
+## lean-voxel
+
+Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell.
+
+[Open Laser laboratory · Amanatides–Woo traversal](../../demos/lean-voxel/) · [Input and result contract](../../demos/lean-voxel/README.md) · [Adapter source](../../demos/lean-voxel/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `EIO_Voxel_trace` | Generated error class. |
+| `Step_Voxel_trace` | Generated error class. |
+| `trace(x, y, z, u, v, w)` | Returns `IterableIterator<number> & { return(): IteratorResult<number> }`. |
+
+Selected theorems: `crossing`, `axis`, `axis_order`, `ordered`, `first_obstacle`, `exported_crossings`.
+
+The [proof receipt](../../demos/lean-voxel/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-voxel/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-voxel/test.mjs)
+
+## lean-backoff
+
+Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made.
+
+[Open Thundering herd · Exponential backoff with jitter](../../demos/lean-backoff/) · [Input and result contract](../../demos/lean-backoff/README.md) · [Adapter source](../../demos/lean-backoff/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `EIO_Backoff_delay` | Generated error class. |
+| `ceiling_ms(base, cap, attempt)` | Returns `number`. |
+| `delay(base, cap, attempt, seed)` | Returns `number`. |
+
+Selected theorems: `bounded`, `grows`, `saturated`, `jitter`, `exported_delay`.
+
+The [proof receipt](../../demos/lean-backoff/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-backoff/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-backoff/test.mjs)
 
 ## Interpret the evidence
 

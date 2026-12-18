@@ -2,6 +2,8 @@ name: Complete direct proof-erasure acceptance
 
 on:
   push:
+    branches: [master]
+    tags: ['**']
     paths:
       - ".github/workflows/direct-proof-erasure-complete.yml"
       - "docs/consume/**"

@@ -52,6 +52,7 @@ export const BenchmarkPanel = <T extends BenchmarkWorkload,>({ artifactBase, con
 		if(progress) progress.textContent = "Waiting to enter view";
 		const controls = attachBrowserBenchmark({
 			root: element
+			, canRun: () => !element.parentElement?.querySelector('.lab-host[data-running="true"]')
 			, prepare: async () => {
 				if(benchmark || disposed) return;
 				const current = lifetime;
@@ -70,6 +71,8 @@ export const BenchmarkPanel = <T extends BenchmarkWorkload,>({ artifactBase, con
 			}
 			, summarize: ({ trialCount }) => config.summarize(benchmark!, trialCount)
 		});
+		const page = element.parentElement;
+		page?.addEventListener("activity", controls.refresh);
 		const hide = () => {
 			lifetime++;
 			controls.cancel();
@@ -80,6 +83,7 @@ export const BenchmarkPanel = <T extends BenchmarkWorkload,>({ artifactBase, con
 		return () => {
 			disposed = true;
 			hide();
+			page?.removeEventListener("activity", controls.refresh);
 			controls.dispose();
 			globalThis.removeEventListener("pagehide", hide);
 		};

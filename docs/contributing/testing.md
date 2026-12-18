@@ -23,6 +23,23 @@ predecessor, with a 64 MiB string budget and at most 1,024 entries. Changed text
 is checked again. Unknown text and failed checks are not cached. Verifiers still
 authenticate every recorded source transition and installed execution receipt.
 
+## Choose a CI run
+
+Open a pull request for automatic Core, Consumer Matrix and Pages checks.
+The six path-filtered acceptance workflows also run when their inputs change.
+Pushing another commit updates those checks without starting a second copy
+on the source branch. A push to `master` checks the integrated revision and
+runs the performance suite. Tag triggers are unchanged.
+
+To check a pushed branch before opening a pull request, dispatch just the
+workflow you need. For example:
+
+```sh
+gh workflow run quality.yml --ref YOUR_BRANCH
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH
+gh workflow run performance.yml --ref YOUR_BRANCH
+```
+
 ## Run the complete PHP-Wasm entry matrix
 
 The complete measurement workflow builds 30 ordinary/reviewed routes in 27
