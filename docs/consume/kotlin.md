@@ -1253,6 +1253,8 @@ Both `Box` and `OwnedTransform` implement `AutoCloseable`. Kotlin's `use` releas
 
 ## Errors and troubleshooting
 
+This section describes the Alpha fixture. `CallbackThrewException`, `DisposedResourceException` and `LEAN_BRIDGE_NATIVE_ROOT` exist only in its generated code; ordinary packages report failures as their own sections above describe.
+
 - Invalid unsigned values raise `IllegalArgumentException` at the Java API boundary.
 - A callback exception becomes `CallbackThrewException`; its `cause` retains the original Kotlin exception. Closed resources raise `DisposedResourceException`.
 - If Kotlin cannot find `Alpha` or `Box`, verify that `LEAN_BRIDGE_JAR` points at the JAR in the application-local Maven cache, and pass the classpath at both compile and run time.

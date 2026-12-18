@@ -802,6 +802,8 @@ Request `lean_bridge_alpha-0.0.0.crate` and the authentication files in [Use a p
 
 ## Create the project
 
+This walkthrough builds against the Alpha fixture crate that this repository produces. For a published crate, follow [ordinary project packages](#ordinary-project-packages).
+
 In an empty project directory, place the archive and run:
 
 ```sh
@@ -1152,6 +1154,8 @@ Calls return `Result<T, lean_bridge_alpha::Error>`; the example's `?` propagates
 `Box` and the returned `Transform` own Lean resource leases. `Drop` releases them on normal scope exit and unwinding. Explicit `drop` releases them early. `identity()` returns a borrow of the same `Box`; Rust prevents the owner from being dropped while that borrow remains in use. Invoke a returned Lean closure with `.call(value)`.
 
 ### Deploy and troubleshoot
+
+This section applies to the Alpha crate only. Ordinary crates embed their libraries, so you can move the executable without the Cargo source tree; see [ordinary project packages](#ordinary-project-packages).
 
 The current crate locates its shared libraries using its build-time `CARGO_MANIFEST_DIR`. Keep `vendor/lean_bridge_alpha-0.0.0` at that absolute location when running the executable. Copying only `target/release/lean-alpha-docs` to another machine does not produce a self-contained deployment.
 

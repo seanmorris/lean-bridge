@@ -1271,6 +1271,8 @@ Alpha's `RoundTrip` flips `Enabled` and increments `Count`, preserving the label
 
 ## Errors and troubleshooting
 
+These notes apply to the Alpha example above.
+
 - An exception thrown by your callback propagates back as the original .NET exception. The example handles `InvalidOperationException`.
 - Other reported Lean/native failures raise `LeanBridgeException` or its generated subclasses. Catch the specific failure your application can handle.
 - If restore cannot find `LeanBridge.Alpha`, check that the source directory contains the original `LeanBridge.Alpha.0.0.0.nupkg` and the project requests version `0.0.0`.

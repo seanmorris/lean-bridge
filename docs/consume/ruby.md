@@ -917,6 +917,8 @@ The remaining example uses `lean_bridge_alpha-0.0.0.gem`. It exercises resources
 
 ## Install the gem
 
+This walkthrough installs the Alpha fixture gem that this repository builds. For a published gem, follow [call an ordinary Lean package](#call-an-ordinary-lean-package).
+
 From an empty application directory, install the authenticated archive into a local gem home:
 
 ```sh
@@ -1252,6 +1254,8 @@ Alpha's `round_trip` flips `enabled` and increments `count`, preserving the othe
 Call `close` on each `Box` and `OwnedTransform`. The `ensure` block releases resources if any assertion or callback throws, including when creation of the second resource fails. Repeated close is harmless. `closed?` reports the state, and operations after close raise `DisposedResourceError`. Do not rely on the garbage collector for timely cleanup.
 
 ## Errors and troubleshooting
+
+This section describes the Alpha fixture. `LEAN_BRIDGE_NATIVE_ROOT` and the `lean_bridge/alpha` load path exist only for that gem; ordinary gems report failures as their own sections above describe.
 
 - Invalid argument types raise `TypeError`. Integers outside the unsigned range raise `RangeError`.
 - Ruby exceptions raised by a callback propagate as the original exception. The example handles an `ArgumentError`.

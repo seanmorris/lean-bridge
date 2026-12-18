@@ -1002,6 +1002,8 @@ Obtain `lean_bridge_alpha-0.0.0-py3-none-manylinux_2_38_x86_64.whl` from the pub
 
 ## Install the wheel
 
+This walkthrough installs the Alpha fixture wheel that this repository builds. For a published package, follow [ordinary project packages](#ordinary-project-packages). The Alpha wheel declares no dependencies, so the command below passes `--no-deps`; keep dependency resolution enabled for every other wheel.
+
 Put the original release wheel in your project directory, then install it in an isolated environment:
 
 ```sh
@@ -1321,6 +1323,8 @@ Alpha's `round_trip` toggles `enabled`, increments `count`, and preserves the la
 Use `with` for `Box` and the `Transform` returned by `make_adder`. Both release their Lean resources when the block exits, including on exceptions. `close()` is idempotent; a closed `Box` raises `DisposedResourceError` on reuse. Ordinary copied `Payload` values need no cleanup.
 
 ## Troubleshooting
+
+These notes apply to the Alpha walkthrough above.
 
 - If `venv` is missing, install your distribution's Python venv package before creating the environment.
 - If pip rejects the wheel's platform, use a supported Linux environment. Updating pip cannot provide a missing glibc version.
