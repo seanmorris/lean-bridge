@@ -78,16 +78,24 @@ test(
 test(
 	"nominal Subtype entry documentation states the instrumented boundary"
 	, async () => {
-	const sources = Object.fromEntries(await Promise.all(
-		Object.entries(nominalSubtypeEntryDocumentationPaths).map(
-			async ([name, path]) => [name, await readFile(path, "utf8")]
-		)
-	));
-	const rendered = renderNominalSubtypeEntryDocumentation(sources);
-	for(const text of Object.values(rendered))
+	// Replay the insertion against its actual input, not an already promoted guide.
+	const sources = {};
+	for(const [name, path] of Object.entries(nominalSubtypeEntryDocumentationPaths))
 	{
-		assert.match(text, /instrumented/u);
-		assert.match(text, /unmodified/u);
+		const chunks = [];
+		for await(const chunk of gitSourceBytes(implementation, path)) chunks.push(chunk);
+		sources[name] = Buffer.concat(chunks).toString("utf8");
+	}
+	const rendered = renderNominalSubtypeEntryDocumentation(sources);
+	for(const [name, text] of Object.entries(rendered))
+	{
+		const [claim, ...duplicates] = text.split("\n\n").filter(paragraph =>
+			paragraph.includes("nominal-subtype-entry-promotion-20261026.md"));
+		assert.equal(duplicates.length, 0, name);
+		assert.match(claim, /instrumented/u);
+		assert.match(claim, /unmodified/u);
+		const live = await readFile(nominalSubtypeEntryDocumentationPaths[name], "utf8");
+		assert.equal(live.split(claim).length, 2, name);
 	}
 	const receipt = renderNominalSubtypeEntryPromotion(references);
 	assert.match(receipt, /C\+\+ executes without entry counters/u);
