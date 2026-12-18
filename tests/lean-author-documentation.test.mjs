@@ -293,7 +293,7 @@ test("the author table names structural Fin hosts from retained family and route
 	assert.doesNotMatch(document, /Direct WIT product exports, Java\/Kotlin and native PHP products\/fields still need their own installed acceptance/);
 });
 
-test("callback guidance separates installed browser and reviewed directions from remaining host replies", async () => {
+test("callback guidance separates installed browser and reviewed directions and points later host replies to the table", async () => {
 	const document = await readFile("docs/lean/existing-package.md", "utf8");
 	const references = await callbackFinPromotionReferences();
 	const browser = references.find(item => item.id === "browser-callback-fin-ordinary-installed");
@@ -303,7 +303,7 @@ test("callback guidance separates installed browser and reviewed directions from
 	assert.deepEqual(reviewed.map(item => item.id), ["reviewed-callback-fin-c-cpp-installed", "reviewed-callback-fin-npm-r1-installed", "reviewed-callback-fin-npm-r2-installed"]);
 	assert.match(reviewed[0].scope, /Native host-produced refined replies are not covered/);
 	assert.match(reviewed[2].scope, /scalar Fin 3 host-produced callback reply/);
-	assert.match(document, /Node and browser installed/);
+	assert.match(document, /\| `Fin n` in callbacks and closures \| Node, TypeScript, Chromium, Firefox, WebKit, React and workers installed, both source routes \|/);
 	assert.match(document, /C\/C\+\+ execute closure inputs, Lean-produced results and arguments sent to host callbacks/);
 	assert.match(document, /Node R2 fixture additionally checks a host-produced `Fin 3` reply/);
 	assert.match(document, /The reviewed Fin archive does not establish reviewed-browser execution, native host-produced replies, `Fin 0` or wider bounds/);
@@ -312,7 +312,8 @@ test("callback guidance separates installed browser and reviewed directions from
 	assert.equal(replies.scope.sourcePath, "ordinary-source"); assert.equal(replies.scope.reviewedContracts, false);
 	assert.deepEqual(replies.scope.installedChecks, { c: 81, cpp: 74 });
 	assert.match(document, /executes 81 C checks and 74 C\+\+ checks/);
-	assert.match(document, /Reviewed host replies and other native hosts remain pending/);
+	assert.match(document, /Reviewed host replies and the other native hosts have later records/);
+	assert.doesNotMatch(document, /Reviewed host replies and other native hosts remain pending/);
 });
 
 test("CPAN guidance distinguishes scalar and container four-ABI relocation from reviewed Subtype", async () => {
