@@ -2,6 +2,12 @@
 
 The Pages workflow deploys `build/github-pages/`. That directory contains prerendered documentation, the algorithm workbenches, their Lean sources, compiled browser runtimes, and proof receipts. It does not contain a registry release candidate or registry credentials.
 
+## Write a guide
+
+Start with the reader's next decision. Put the command or example beside the decision, and link to the reference for per-language evidence. Update generated content through its source in `site/reference/` or `scripts/generate-type-docs.mjs`, then run `npm run docs:reference:write`.
+
+`npm run site:test` reports every paragraph of 150 words or more with its source file and line. Markdown line wraps count as spaces. Use a blank line between ideas, a list for alternatives or a table for comparisons. The check counts visible prose, including link labels and inline code, but excludes fenced code and tables.
+
 ## Build for the deployment path
 
 Use Node 22.23.2 to match the Pages workflow. The site scripts require Node 22.22.0 or newer. Run commands from the repository root.

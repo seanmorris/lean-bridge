@@ -122,6 +122,19 @@ test('reviewed workflow references remain source links without allowing private 
 	assert.throws(() => rewriteDocumentationLink('../.github/private.json', page, { revision }), /Private/u);
 });
 
+test('readability counts visible prose across soft wraps, not URLs, tables or code blocks', async () => {
+	const words = count => Array(count).fill('word').join(' ');
+	const markdown = [
+		words(149), '', words(148), '[link](https://example.org/long-url) `Nat`'
+		, '', '| Column |', '| --- |', `| ${words(155)} |`
+		, '', '```text', words(164), '```', '', words(151)
+	].join('\n');
+	const result = await compileDocumentationPage(markdown, page, { revision });
+	assert.deepEqual(result.longParagraphs, [
+		`${page.source}:3 (150 words)`, `${page.source}:14 (151 words)`
+	]);
+});
+
 test('Markdown metadata matches generated headings and keeps search text separate', async () => {
 	const markdown = [
 		'# Example `Nat`'
@@ -224,6 +237,8 @@ test('all generated modules render without browser runtimes and match source has
 		const result = await generateSiteContent({
 			output, retainedContracts: 'deferred'
 		});
+		assert.deepEqual(result.longParagraphs, [],
+			'Keep paragraphs below 150 words. Split decisions and link to supporting evidence.');
 		const generated = await import(pathToFileURL(path.join(output, 'index.mjs')).href);
 		const index = await readFile(path.join(output, 'index.mjs'), 'utf8');
 		const metadata = await readFile(path.join(output, 'metadata.mjs'), 'utf8');

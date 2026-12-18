@@ -1,8 +1,17 @@
 # Choose an export shape
 
-Choose the Lean API's meaning before choosing a host-language representation. Export public operations, preserve their input constraints, and specify how values, identity, failures, and effects cross the boundary.
+Start with the values your caller supplies and what it can do with the result. Use the [export configuration](existing-package.md#configure-exports) to name your Lean declarations.
 
-Use the shared [export configuration](existing-package.md#configure-exports) to select modules and declarations. The [type reference](../reference/types.md#full-type-surface) inventories every supported or pending source form; the language tables below record current implementation evidence.
+| What does the API need? | Start here |
+| --- | --- |
+| Pass a number below a bound | [Use `Fin`](existing-package.md#export-bounded-integers). |
+| Enforce a predicate on an input | [Choose a checked constructor](#choose-a-checked-constructor). |
+| Validate several fields together | [Export a record with proof fields](#validate-fields-together). |
+| Distinguish null from omission | [Choose a host-null wrapper](#select-an-explicit-host-null-wrapper). |
+| Keep a resource alive across calls | [Choose an owner](#choose-an-owner). |
+| Read files or use other OS services | [Declare native OS access](#declare-native-os-access). |
+
+Check the [type reference](../reference/types.md#full-type-surface) for the positions and package routes tested in your target language.
 
 ## Choose value and callable semantics
 
@@ -87,146 +96,18 @@ consumer profiles. Owned or asynchronous values and generic or dependent
 HostNull combinations remain separate work; selecting a target never silently
 drops this distinction.
 
-Declare supported ownership, lifetime, refinement policy and boundary-effect requirements through [export contracts](existing-package.md#declare-export-contracts). The compiler checks them after resolving the signature; unsupported choices fail before linking. Contracts enforce copied values, native call-scoped resource/callback borrowing, explicit returned leases, and synchronous callback effects. Ordinary-source npm packages accept [bounded integers inside containers, copied fields, aliases, recursive values, callbacks, and returned closures](existing-package.md#export-bounded-integers) and [checked top-level `Subtype` constructors](existing-package.md#export-a-checked-subtype) over primitive bases. PHP-Wasm copied-graph packages also retain selected constructors and `Fin` bounds through [finite recursive copied values](../evidence/recursive-subtype-php-wasm-20261015.md). Refined callback results must have a finite recovery value; bare `Fin 0` results are rejected at build time. C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm, JavaScript/TypeScript and WIT/WASI packages also support [explicit input transfers](../publish/c.md#transfer-input-ownership). That refinement evidence does not cover retained worker callbacks carrying refined values. For copied primitives, [Java and Kotlin tasks can invoke host callbacks](../publish/maven.md#export-a-retained-task-callback).
+### Choose a checked constructor
 
-For a reviewed `Subtype` API, select the checked constructor by public export
-name in the review. Two finite specializations of one generic can select
-different constructors. Lean Bridge reconciles the exact input base type,
-result subtype and selected constructor with fresh Lean compilation; the
-consumer passes the base value. [Reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
-and [reviewed browser checks](../evidence/reviewed-subtype-browser-promotion-20261010.md)
-record installed top-level primitive-base parameters and results. The later
-[structural checks](../evidence/structural-subtype-promotion-20261011.md) cover
-`Array`, `List`, `Option`, products and `Except` on both source routes across
-all seventeen profiles. Each present leaf keeps its selected constructor and
-normalization, including through transparent aliases and the tested closed
-`List` specialization. Acyclic plain record and variant fields have
-[native](../evidence/nominal-subtype-native-20261011.md) and
-[component](../evidence/component-nominal-subtype-20261011.md) compiler checks,
-with constructor choices attached to each use rather than to the shared type.
-Both compiler paths also project constructor-free results.
-[Installed npm checks](../evidence/nominal-subtype-npm-acceptance-20261011.md)
-cover the tested Nat fields, aliases and constructor-free outputs on both source
-routes in Node 22.23.2 with strict TypeScript, including result-only packages.
-[Nineteen-base npm checks](../evidence/nominal-primitive-subtype-npm-20261014/index.json)
-extend those Node fields to every admitted primitive base, including signed
-and heap-backed values, floats, Unicode text and bytes. Constructors still
-belong to each input site; results project existing payloads. Both author
-routes and API modes pass offline installation and relocated replay with
-wasm32 machine words. [Nineteen-base browser checks](../evidence/nominal-primitive-subtype-browser-20261014/index.json)
-extend these fields and constructor-free results to pages, React
-production/Strict Mode and workers in Chromium, Firefox and WebKit. All four
-source/API selections execute source-free bundles after offline installation,
-with asset recovery, remount, pending-unmount and worker restart/disposal
-checks. Python, C/C++, Perl, Ruby, Rust and C# also have nineteen-base checks
-below; the remaining host checks cover their tested Nat forms.
-[Installed C/C++ checks](../evidence/nominal-subtype-native-acceptance-20261011.md)
-cover the same Nat forms on both source routes in Linux x64/glibc 2.36, including
-standalone result-only packages. [Nineteen-base C/C++ checks](../evidence/nominal-primitive-subtype-native-20261014/index.json)
-extend these fields to all admitted primitive bases with independent C11/GMP
-and C++20 callers. Each field retains its public native representation and
-64-bit machine words. Both source routes check normalization, active branches,
-input snapshots, C output preservation and recovery after rejection in the full
-API. Standalone result-only packages omit input constructor selections. All
-four source/API selections reproduce complete packages from two author roots,
-install offline after author removal and replay after relocation.
-[Installed Perl checks](../evidence/nominal-subtype-perl-acceptance-20261012.md)
-cover those Nat fields and constructor-free outputs on both source routes, with
-all four pinned ABIs and both installation modes on Linux x64/glibc 2.36.
-[Nineteen-base Perl checks](../evidence/nominal-primitive-subtype-perl-20261015/index.json)
-extend those fields to all admitted primitive bases on the same four ABIs and
-both delivery modes, with per-site normalization, active branches, caller
-snapshots and recovery after rejection in the full API and constructor-free
-standalone result-only packages.
-[Installed Python checks](../evidence/nominal-subtype-python-acceptance-20261012.md)
-cover those Nat forms on both source routes in CPython 3.11 and 3.12, with the
-same reproduced wheel installed offline and replayed after relocation.
-[Nineteen-base Python checks](../evidence/nominal-primitive-subtype-python-20261014/index.json)
-extend the copied fields to all admitted primitive bases and test standalone
-result-only packages. Both author routes reproduce complete wheels and replay
-on CPython 3.11.16 and 3.12.14 after offline installation and relocation, using
-Linux x64/glibc 2.36 and 64-bit machine words.
-[Installed Ruby checks](../evidence/nominal-subtype-ruby-acceptance-20261012.md)
-add those Nat forms on MRI Ruby 3.3.12, with reproduced gems, offline installation
-and relocated replay on Linux x64/glibc 2.36.
-[Nineteen-base Ruby checks](../evidence/nominal-primitive-subtype-ruby-20261015/index.json)
-extend those fields and constructor-free results to all admitted primitive
-bases. Both author routes and API modes reproduce complete gems from two roots,
-install offline after author removal and replay after physical relocation on
-MRI Ruby 3.3.12 and Linux x64/glibc 2.36 with 64-bit machine words.
-[Installed Rust checks](../evidence/nominal-subtype-rust-acceptance-20261012.md)
-add those Nat forms with Rust and Cargo 1.90.0, offline crate installation,
-relocated replay and execution after deleting all consumer sources.
-[Nineteen-base Rust checks](../evidence/nominal-primitive-subtype-rust-20261015/index.json)
-extend those fields and constructor-free results to all admitted primitive
-bases with exact Rust representations and 64-bit machine words. Both author
-routes and API modes reproduce complete crates from two roots, install offline
-with fourteen authenticated dependencies, replay after relocation and execute
-again after deleting all consumer sources on Linux x64/glibc 2.36.
-[Installed C# checks](../evidence/nominal-subtype-dotnet-20261012.md)
-add those Nat forms with .NET SDK 8.0.424 and shared framework 8.0.30, offline
-NuGet installation, relocated replay and source-free deployment on Linux
-x64/glibc 2.36.
-[Nineteen-base C# checks](../evidence/nominal-primitive-subtype-dotnet-20261015/index.json)
-extend those fields and constructor-free results to all admitted primitive
-bases with their exact C# representations and 64-bit machine words. Both author
-routes and API modes reproduce complete NuGet packages from two roots, install
-offline after author removal, replay after relocation and execute again after
-deleting all consumer sources. Full APIs check per-site normalization, active
-branches, exact rejection paths, caller snapshots and recovery after rejection
-on .NET SDK 8.0.424 and shared framework 8.0.30 with Linux x64/glibc 2.36.
-[Installed Java/Kotlin checks](../evidence/nominal-subtype-jvm-20261013.md)
-add those Nat forms with JDK 22.0.2 and Kotlin 2.2.0. Both consumers install
-offline and replay after relocation and consumer-source removal on Linux
-x64/glibc 2.36; separate compiled probes check invalid callers and nullability.
-[Installed native PHP acceptance](../evidence/nominal-subtype-php-20261013.md)
-adds PHP 8.2.33 and Composer 2.5.5 with offline installation and weak/strict
-replay before and after relocation on Linux x64/glibc 2.36. Author/build roots
-are removed before installation; consumer PHP source remains required at runtime.
-[Nineteen-base native PHP checks](../evidence/nominal-primitive-subtype-php-20261015/index.json)
-extend those fields and constructor-free results to all admitted primitive bases
-with 64-bit machine words. Both author routes and API modes reproduce complete
-Composer ZIPs, install offline after author and build removal, and run weak and
-strict callers before and after relocation. Full APIs check per-site
-normalization, active branches, nested copied containers, exact rejection paths,
-caller snapshots and recovery after rejection.
-[Installed WIT/WASI acceptance](../evidence/nominal-subtype-wit-promotion-20261013.md)
-adds those Nat forms through the actual Component Model adapter and its required
-packaged native Lean host. Both source routes reproduce packages from two roots,
-install offline and replay after relocation on Linux x64/glibc 2.36 with
-Wasmtime 42.0.1.
-[Installed browser acceptance](../evidence/nominal-subtype-browser-promotion-20261014.md)
-adds both source routes and API modes in Chromium 151.0.7922.34, Firefox 153.0
-and WebKit 26.5 pages, React and workers. The reproduced npm packages pass
-missing-asset recovery, remount, pending-unmount, worker restart and disposal
-checks.
-[Installed PHP-Wasm acceptance](../evidence/nominal-subtype-php-wasm-promotion-20261014.md)
-adds both source routes and API modes on wasm32 PHP 8.4.1 in Node 22.23.2 and
-Chromium 151.0.7922.34. Embedded, Composer and bundled callers pass startup/lazy
-loading and weak/strict execution twice after relocation. The archive
-retains all three reproduced packages.
-[Nineteen-base PHP-Wasm acceptance](../evidence/nominal-primitive-subtype-php-wasm-20261015/index.json)
-extends those fields and constructor-free results to every admitted primitive
-base with 32-bit machine words. Both author routes and API modes reproduce the
-complete Composer API, npm component and npm shared runtime, install offline,
-and run twelve Node and Chromium contexts twice after relocation. Full APIs
-check per-site normalization, active branches, exact rejection paths, caller
-snapshots and recovery.
-[Nineteen-base WIT acceptance](../evidence/nominal-primitive-subtype-wit-20261015/index.json)
-extends the same fields and constructor-free results to every admitted primitive
-base through the Component Model adapter and its 64-bit native Lean host. Both
-author routes and API modes reproduce the complete WIT archive, install offline
-and execute one compiled public C caller before and after relocation.
-[Nineteen-base Java and Kotlin acceptance](../evidence/nominal-primitive-subtype-jvm-20261015/index.json)
-extends the same fields and constructor-free results to Java and Kotlin
-packages with 64-bit machine words. Both author routes and API modes reproduce
-the complete Maven package, install offline, and run Java and Kotlin callers
-after relocation and from a source-free deployment. Synchronous `Fin` callbacks outside C/C++, retained or asynchronous refined
-callbacks, recursive owned Subtypes, and Subtype fields in generic records remain
-unfinished. The [hosted owned-Subtype matrix](../evidence/owned-subtype-promotion-20261023.md) establishes one selected
-`Nat` field in the tested acyclic `Bundle` owner across all sixteen non-PHP-Wasm
-profiles and both author routes. PHP-Wasm retains its separate selected-`Int`
-owned-Subtype qualification.
+Use [`Fin n`](existing-package.md#export-bounded-integers) for a fixed upper bound. Lean Bridge gets the bound from the type. For a predicate such as `0 < value`, [define a checked Subtype](existing-package.md#export-a-checked-subtype) and select its constructor in the [export contract](existing-package.md#declare-export-contracts).
+
+| Who supplies the value? | What crosses the boundary? |
+| --- | --- |
+| The caller | The caller passes the base value. The selected Lean constructor checks it before the exported function runs. |
+| Lean | The caller receives the base value without the proof. No input constructor is needed for a result. |
+
+For a reviewed API, select the constructor by public export name. Two specializations of the same generic function can use different constructors. Lean Bridge checks each selection against the freshly compiled signature.
+
+The [native](../evidence/reviewed-subtype-native-promotion-20261010.md) and [browser](../evidence/reviewed-subtype-browser-promotion-20261010.md) reports cover primitive inputs and results. For nested values, see the [structural checks](../evidence/structural-subtype-promotion-20261011.md) and [per-language evidence](../reference/types.md#subtype-evidence).
 
 ### Select constructors inside containers
 
@@ -306,68 +187,10 @@ refinement trees and reconcile them against fresh Lean metadata.
 
 ### Select constructors in native records
 
-This native compiler-stage example uses a copied record with a Subtype field
-and a Fin sibling. The shared component compiler now admits the same field
-choices and result projections. [Installed npm acceptance](../evidence/nominal-subtype-npm-acceptance-20261011.md)
-and [installed C/C++ acceptance](../evidence/nominal-subtype-native-acceptance-20261011.md)
-cover the separate Nat nominal fixture on Node and Linux x64/glibc 2.36.
-[Installed Perl acceptance](../evidence/nominal-subtype-perl-acceptance-20261012.md)
-adds all four pinned Perl ABIs and both installation modes on the same glibc floor.
-[Nineteen-base Perl acceptance](../evidence/nominal-primitive-subtype-perl-20261015/index.json)
-extends that matrix to every admitted primitive base.
-[Installed Python acceptance](../evidence/nominal-subtype-python-acceptance-20261012.md)
-adds CPython 3.11 and 3.12 with offline installation and relocated replay.
-[Installed Ruby acceptance](../evidence/nominal-subtype-ruby-acceptance-20261012.md)
-adds MRI Ruby 3.3.12 with offline gem installation and relocated replay.
-[Nineteen-base Ruby acceptance](../evidence/nominal-primitive-subtype-ruby-20261015/index.json)
-extends that matrix to every admitted primitive base on both author routes and
-API modes.
-[Installed Rust acceptance](../evidence/nominal-subtype-rust-acceptance-20261012.md)
-adds Rust and Cargo 1.90.0 with offline crate installation, relocated replay
-and execution after deleting all consumer sources.
-[Nineteen-base Rust acceptance](../evidence/nominal-primitive-subtype-rust-20261015/index.json)
-extends that matrix to every admitted primitive base on both author routes and
-API modes.
-[Installed C# acceptance](../evidence/nominal-subtype-dotnet-20261012.md)
-adds .NET SDK 8.0.424 and shared framework 8.0.30 with offline NuGet installation,
-relocated replay and source-free deployment on Linux x64/glibc 2.36.
-[Nineteen-base C# acceptance](../evidence/nominal-primitive-subtype-dotnet-20261015/index.json)
-extends that matrix to every admitted primitive base on both author routes and
-API modes.
-[Installed Java/Kotlin acceptance](../evidence/nominal-subtype-jvm-20261013.md)
-adds JDK 22.0.2 and Kotlin 2.2.0 with offline installation, relocated replay
-and source-free deployment of both consumers on Linux x64/glibc 2.36.
-[Installed native PHP acceptance](../evidence/nominal-subtype-php-20261013.md)
-adds PHP 8.2.33 and Composer 2.5.5 with offline installation and weak/strict
-replay before and after relocation on Linux x64/glibc 2.36. Author/build roots
-are removed before installation; consumer PHP source remains required at runtime.
-[Nineteen-base native PHP acceptance](../evidence/nominal-primitive-subtype-php-20261015/index.json)
-extends that matrix to every admitted primitive base on both author routes and
-API modes, including standalone result-only packages.
-[Installed WIT/WASI acceptance](../evidence/nominal-subtype-wit-promotion-20261013.md)
-adds those Nat forms through the actual Component Model adapter and its required
-packaged native Lean host. Both source routes reproduce packages from two roots,
-install offline and replay after relocation on Linux x64/glibc 2.36 with
-Wasmtime 42.0.1.
-[Installed browser acceptance](../evidence/nominal-subtype-browser-promotion-20261014.md)
-adds both source routes and API modes in Chromium 151.0.7922.34, Firefox 153.0
-and WebKit 26.5 pages, React and workers. The reproduced npm packages pass
-missing-asset recovery, remount, pending-unmount, worker restart and disposal
-checks.
-[Installed PHP-Wasm acceptance](../evidence/nominal-subtype-php-wasm-promotion-20261014.md)
-adds both source routes and API modes on wasm32 PHP 8.4.1 in Node 22.23.2 and
-Chromium 151.0.7922.34. Embedded, Composer and bundled callers pass startup/lazy
-loading and weak/strict execution twice after relocation. The archive
-retains all three reproduced packages.
-[Nineteen-base PHP-Wasm acceptance](../evidence/nominal-primitive-subtype-php-wasm-20261015/index.json)
-extends that matrix to every admitted primitive base on both author routes and
-API modes, including standalone result-only packages with 32-bit machine words.
-[Nineteen-base WIT acceptance](../evidence/nominal-primitive-subtype-wit-20261015/index.json)
-extends that matrix to every admitted primitive base on both author routes and
-API modes through Wasmtime 42.0.1, with 64-bit native machine words.
-[Nineteen-base Java and Kotlin acceptance](../evidence/nominal-primitive-subtype-jvm-20261015/index.json)
-extends that matrix to every admitted primitive base on both author routes and
-API modes through Maven packages on JDK 22.0.2 and Kotlin 2.2.0.
+In this example, `Packet.count` must be positive and `Packet.digit` must be less than three. Select `checkedPositive` for the first field. Lean Bridge reads the second field's bound from `Fin 3`.
+
+The [native](../evidence/nominal-subtype-native-20261011.md) and [component](../evidence/component-nominal-subtype-20261011.md) compilers attach the selection to the input site, so two functions can accept the same record with different checks.
+
 Save `NominalSubtypes.lean`:
 
 ```lean
@@ -438,7 +261,17 @@ selection in their place. Constructor-free result leaves use
 constructor. The null marker belongs to reviewed result metadata, not ordinary
 configuration syntax. Fresh Lean reconciles every member, bound and choice.
 
-For synchronous callback Subtypes, select each constructor according to who produces the value. A selected value produced by Lean crosses a host callback argument or returned-closure result as its proof-erased base value. A value produced by the host is checked by the selected Lean constructor when it is returned from a callback or passed into a returned Lean closure. Host callback replies use the target's generated exact typed recovery value. Missing or invalid recovery prevents callback entry, caller values remain unchanged and a later valid call succeeds. The [hosted synchronous callback Subtype matrix](../evidence/callback-subtype-promotion-20261022.md) establishes this directional contract in all sixteen non-PHP-Wasm profiles on ordinary-source and reviewed-IR packages. [PHP-Wasm callback Subtypes](../evidence/callback-subtype-php-wasm-local-qualification-20261022.md) have a separate local Node/Chromium qualification. Retained or asynchronous callbacks, arbitrary predicates, checked-record or owned callback positions, recursive or generic refined payloads, dispatch cost and peak memory require separate evidence.
+### Check callback inputs and replies
+
+For synchronous callback Subtypes, select each constructor according to who produces the value. A selected value produced by Lean crosses a host callback argument or returned-closure result as its proof-erased base value. A value produced by the host is checked by the selected Lean constructor when it is returned from a callback or passed into a returned Lean closure. Host callback replies use the target's generated exact typed recovery value. Missing or invalid recovery prevents callback entry, caller values remain unchanged and a later valid call succeeds.
+
+The [hosted synchronous callback Subtype matrix](../evidence/callback-subtype-promotion-20261022.md) establishes this directional contract in all sixteen non-PHP-Wasm profiles on ordinary-source and reviewed-IR packages. [PHP-Wasm callback Subtypes](../evidence/callback-subtype-php-wasm-local-qualification-20261022.md) have a separate local Node/Chromium qualification. Retained or asynchronous callbacks, arbitrary predicates, checked-record or owned callback positions, recursive or generic refined payloads, dispatch cost and peak memory require separate evidence.
+
+A refined callback result needs a recovery value. A bare `Fin 0` result has no possible value, so the build rejects it. For retained callbacks with copied primitives, see [Java and Kotlin tasks](../publish/maven.md#export-a-retained-task-callback).
+
+### Choose an owner
+
+Use [input transfer](../publish/c.md#transfer-input-ownership) when a call consumes its argument. For a borrowed result, name the input that keeps it alive.
 
 C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm, JavaScript/TypeScript and WIT/WASI packages also support [parameter-anchored function results](../publish/c.md#anchor-a-result-to-an-input). The [JavaScript/TypeScript owner API](../javascript-typescript.md#borrowed-results-and-whole-value-owners) uses `LeanValue<T>`; the [WIT/WASI API](../consume/wit-wasi.md#borrowed-results) carries the original owner through the Component Model call.
 The result expires with the selected input owner; callers explicitly retain or
@@ -454,10 +287,19 @@ with named members in [C++](../publish/cpp.md#export-methods-and-properties),
 [native PHP and PHP-Wasm](../publish/php.md#export-methods-and-properties) and
 [JavaScript/TypeScript](../publish/npm.md#export-methods-and-properties).
 WIT/WASI exposes [typed receiver-first functions](../publish/wit-wasi.md#export-methods-and-properties), including owned-record and variant receivers.
-Callback-result anchors are available for C, C++, Rust, Python, Ruby, C# and npm;
-the other targets remain in development.
 
-For a record whose proofs relate its fields, use a [checked constructor over the payload fields](existing-package.md#export-a-record-with-proof-fields). The host supplies no proof. The compiler checks each input through the selected Lean constructor and erases proofs from Lean-produced results. Closed `Nat`, `Bool`, and `String` indices stay in authenticated type metadata and never become host fields; the [complete hosted value-index matrix](../evidence/checked-record-value-index-matrix-promotion-20261020.md) exercises all three closed forms at top-level copied checked-record parameters and results in all 17 consumer profiles. Top-level inputs and results have installed acceptance in C/C++, Node JavaScript/TypeScript, browser pages, React, workers, Python, Rust, Ruby, .NET, Java/Kotlin, Perl, native PHP, PHP-Wasm and WIT/WASI. npm has [installed nested acceptance](../evidence/nested-checked-record-browser-20261016/index.json), C/C++ have an [installed nested archive](../evidence/nested-checked-record-native-20261016/index.json), .NET has an [installed NuGet archive](../evidence/nested-checked-record-dotnet-20261016/index.json), Java/Kotlin have an [installed Maven archive](../evidence/nested-checked-record-jvm-20261016/index.json), Perl has an [installed CPAN archive](../evidence/nested-checked-record-perl-20261016/index.json), native PHP has an [installed Composer archive](../evidence/nested-checked-record-php-20261016/index.json), Python has an [installed wheel archive](../evidence/nested-checked-record-python-20261016/index.json), Ruby has an [installed gem archive](../evidence/nested-checked-record-ruby-20261016/index.json), WIT/WASI has an [installed component archive](../evidence/nested-checked-record-wit-20261016/index.json), PHP-Wasm has an [installed Node/Chromium archive](../evidence/nested-checked-record-php-wasm-20261016/index.json), and Rust has an [installed Cargo archive](../evidence/nested-checked-record-rust-20261016/index.json). They cover direct and repeated parameters, arrays, lists, options, products, `Except`/`Result`, enclosing record fields, active variant fields and constructor-free container results. [Installed inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md) additionally covers the tested acyclic `Span → Ticket → Stamped` chain, with independently selected parent and child constructors and proof-free results. Select the record constructor and each nested checked field's constructor independently at every public input site; only an active variant branch runs. A record whose only fields are proofs is still a checked record: declare it with an explicit `: Type`, select a nullary constructor such as `def mkWitness : Option Witness`, and the host passes and receives an empty carrier that is distinct from an absent, null or default value; a record with one `Unit` field beside its proofs keeps that field. The [hosted C/C++ zero-payload archive](../evidence/zero-payload-checked-record-native-20261021.md) validates that boundary through options, arrays and active/inactive variants in ordinary and reviewed full/result-only packages. The [hosted Java/Kotlin zero-payload archive](../evidence/zero-payload-checked-record-jvm-20261021.md) validates the same boundary through nominal non-null JVM objects in all four Maven routes. The [hosted .NET zero-payload archive](../evidence/zero-payload-checked-record-dotnet-20261021.md) validates nominal non-null zero-component C# records through the same four NuGet routes. The [hosted Rust zero-payload archive](../evidence/zero-payload-checked-record-rust-20261021.md) validates nominal empty Rust structs through all four Cargo routes. The [complete hosted zero-payload matrix](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) adds independent npm/browser, native PHP, Python, Ruby, Perl, WIT/WASI and PHP-Wasm evidence and closes all four routes across all seventeen profiles at copied parameter and result sites. It does not promote fields, callbacks, owned positions or other zero-payload shapes. The [hosted callback checked-record matrix](../evidence/callback-checked-record-promotion-20261023.md) establishes synchronous host callbacks and returned Lean closures in all sixteen non-PHP-Wasm profiles on both author routes. Generic checked records, value-carrying receiver-dependent inherited fields, PHP-Wasm callback positions, retained or asynchronous callbacks, owned records and open dependent combinations remain separate work.
+For a borrowed callback reply, [anchor the result to a callback argument](existing-package.md#anchor-callback-results). The argument belongs to the callback's own signature, not the outer function.
+
+### Validate fields together
+
+If a proof relates two fields, such as the start and end of a span, use a [checked constructor over the payload fields](existing-package.md#export-a-record-with-proof-fields). The caller supplies the fields, not a proof. Lean checks them together and returns only the data.
+
+- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs.
+- **Inherited records:** The [`Span → Ticket → Stamped` example](../evidence/inherited-checked-record-promotion-20261018.md) uses independently selected parent and child constructors. It does not cover value-carrying receiver-dependent fields.
+- **Closed indices:** `Nat`, `Bool` and `String` indices stay in [type metadata](../evidence/checked-record-value-index-matrix-promotion-20261020.md). They are not host fields.
+- **Proof-only records:** Declare the record with `: Type` and select a nullary constructor such as `def mkWitness : Option Witness`. The host still passes an empty record, distinct from null, omission or a default. If the record also has a `Unit` field, keep it.
+
+The [zero-payload matrix](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers copied parameters and results. It does not promote fields, callbacks, owned positions or other zero-payload shapes. See [checked-record evidence](../reference/types.md#checked-record-evidence) for nested, inherited and callback cases.
 
 ## Owned checked records
 
@@ -528,7 +370,11 @@ A [schema-3 reviewed contract](existing-package.md#compile-a-reviewed-contract) 
 
 [Inherited records](existing-package.md#export-inherited-records) retain Lean's own parent subobjects and field order. A generic parent's unnamed type requires one matching alias in the compiled source closure. Missing or ambiguous aliases stop that export; explicitly named fields keep their chosen alias.
 
-Alias-named generic records can contain arrays and appear as array elements. The [native Array checks](../evidence/generic-record-array-rollout-20261009.md) exercise `Box (Array Nat)`, `Array NatBox` and `Box (Array NatBox)` across all eleven native profiles. Name each structure instantiation with an alias; generated consumers use concrete host record and array types. A selected Subtype field inside an alias-named generic record follows the same rule. The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence. Subtype fields in other generic records remain unfinished.
+Alias-named generic records can contain arrays and appear as array elements. The [native Array checks](../evidence/generic-record-array-rollout-20261009.md) exercise `Box (Array Nat)`, `Array NatBox` and `Box (Array NatBox)` across all eleven native profiles. Name each structure instantiation with an alias; generated consumers use concrete host record and array types.
+
+A selected Subtype field inside an alias-named generic record follows the same rule. The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor.
+
+PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence. Subtype fields in other generic records remain unfinished.
 
 Analysis reports separate reasons for unresolved implicit, instance, dependent, generic, effectful and unsupported value types. The [compiler metadata](../architecture/elaborated-export-metadata.md) retains the binder types and source positions for inspection. Theorem references record direct relationships in Lean's environment; assurance claims require separate verification.
 
@@ -604,19 +450,24 @@ is required. Source discovery alone cannot check OS access; use the build's
 before returning. A thrown `EIO` error
 retains its declared payload; an `Except` returned by the same function is
 ordinary data. Pure companions can share the package. Leave `nativeEffects`
-out of a pure-only package to use its usual projection. The [four-target
+out of a pure-only package to use its usual projection.
+
+The [four-target
 install checks](../evidence/native-sync-cpp-rust-20261122.json) include exact
 archives, toolchains and replay commands, as well as a C++ and Rust example
 that passes one Lean resource between a synchronous package and a task package.
 The [original C11 and CPython receipts](../evidence/native-sync-io-20261122.json)
 remain available for those earlier packages.
+
 The [Ruby IO package](../publish/rubygems.md#export-synchronous-io) uses the
 same checked effects and exposes ordinary Ruby methods and exceptions. Its
 [installed-gem receipts](../evidence/ruby-sync-io-20261122.json) include the
 missing-grant and altered-library checks.
+
 The [NuGet IO package](../publish/nuget.md#export-synchronous-io) runs the
 same operations as synchronous C# methods. Returned `Result<T,E>` values and
 thrown `DeclaredError<T>` exceptions remain distinct.
+
 For genuine Lean tasks and pull streams, use the separate
 [NuGet task profile](../publish/nuget.md#export-tasks-and-pull-streams);
 it exposes C# `Task<T>` and `IAsyncEnumerable<T>`. A
@@ -675,7 +526,13 @@ The native C/C++ adapters also accept arrays, Lists and acyclic copied records, 
 
 C and C++ builds also support [resource-containing aggregates](../publish/c.md#resource-containing-c-values) when the author selects resource identities and an explicit aggregate ownership policy. The version-4 transport exposes named values with session/result owners in C and checked RAII leases in [C++](../consume/cpp.md#resource-containing-values), including recursive values, captured Lean closures and call-scoped host callbacks. Both ordinary source and independently reviewed contracts compile into prepared archives. [Resource-containing callbacks](../consume/c.md#callbacks-containing-resources) use typed recovery and preserve resource identity through temporary reply cleanup. C++ copies of callback resource wrappers expire on return unless explicitly retained. Input transfers require an explicit export contract; C and C++ also support parameter-anchored borrowed results.
 
+## Other package targets
+
+### C#
+
 Ordinary [C# / NuGet builds](../publish/nuget.md#build-an-ordinary-lean-project) use the same private native adapter. C# exposes exact-width scalars, `BigInteger`, `T[]` arrays and Lists, and sealed records. [Installed List checks](../evidence/dotnet-lists-20260920.md) cover inputs, results and record fields on both source paths. [Copied aliases](../publish/nuget.md#export-named-copied-aliases) keep ordinary CLR values and preserve their names and targets in installed metadata and XML API documentation. Synchronous primitive and [acyclic structured callbacks](../publish/nuget.md#structured-callback-values) use `Func`/`Action`; returned functions use disposable `LeanClosure<TDelegate>` values. Generated code handles native buffers, callback exception recovery, deep cleanup and compatible runtime loading. The [explicit ownership profile](../publish/nuget.md#export-resource-containing-values) also supports resources inside records, variants, recursive values and synchronous callback payloads. Sealed resource wrappers implement `IDisposable` and explicit `Retain`; callback borrows expire on return. Consumers call the installed assembly without unsafe C#, Lean, a native compiler or a separate runtime installation.
+
+### Java and Kotlin
 
 Ordinary [Java/Kotlin Maven builds](../publish/maven.md#build-an-ordinary-lean-project) support copied primitives, arrays, Lists, records, bounded recursive values and synchronous primitive, [acyclic structured](../publish/maven.md#structured-callback-values) or [recursive callables](../publish/maven.md#recursive-callback-values). [Installed List checks](../evidence/jvm-lists-20260920.md) cover both languages on both source paths, using primitive or reference arrays. [Copied aliases](../publish/maven.md#export-named-copied-aliases) retain target values and preserve their names and chains in installed metadata and generated Java source documentation. Unsigned values use wider checked JVM types: UInt8/UInt16 become `int`, UInt32 becomes `long`, and UInt64/Nat/Int become `BigInteger`. Callbacks use typed functional interfaces; returned functions implement the matching interface and `AutoCloseable`. Public APIs keep FFM and native layouts private.
 
@@ -686,13 +543,29 @@ values and synchronous callback payloads. Java and Kotlin use typed,
 return, and creating-thread exit drains native owners. The prepared JAR
 includes both language APIs, compatible shared libraries and private GMP.
 
-Ordinary [RubyGems builds](../publish/rubygems.md#build-an-ordinary-lean-project) support those copied types through Ruby `Integer`, `Float`, `String`, `Array` and generated record classes. [Lists](../evidence/ruby-lists-20260921.md) use copied Arrays for inputs, results and fields on both source paths. [Copied aliases](../publish/rubygems.md#export-named-copied-aliases) retain target values and preserve their names and chains in gem metadata and API comments. The generated `UNIT` singleton represents Unit in every position; `nil` is valid only for Option.None. Options use `nil` or `Some`, results use `Ok` or `Err`, and binary products use two-element arrays. Fixed-width integers are range checked, Nat/Int remain exact, and consumers need no native declarations or extension build. Synchronous primitive, [structured](../publish/rubygems.md#structured-callback-values) and [recursive callbacks](../publish/rubygems.md#export-recursive-callbacks-and-closures) accept callables or blocks; returned `LeanClosure` values support `with` and `close`. The [explicit ownership profile](../publish/rubygems.md#export-resource-containing-values) also admits resources in records, variants, recursive values and synchronous callback payloads. Generated wrappers use checked leases and explicit retention; callback borrows expire on return. Prepared gems load their native libraries and private GMP automatically.
+### Ruby
 
-Ordinary [Python/PyPI builds](../publish/pypi.md#build-an-ordinary-lean-project) expose `None`, `bool`, exact `int`, `float`, `str`, `bytes`, arrays, Lists and frozen record classes. Arrays and Lists accept exact lists or tuples and return owned tuples. [Installed List checks](../evidence/python-lists-20260920.md) cover both source paths, including nested copied values. [Concrete copied aliases](../publish/pypi.md#export-named-copied-aliases) retain public names as `TypeAlias` declarations in modules, stubs, signatures and fields without adding wrappers. [Recursive records and variants](../consume/python.md#recursive-values) use named frozen constructor classes, finite runtime annotations and precise stubs, with bounded depth and storage. Generated private conversions validate values, clear native results and share the bundled runtime automatically. Consumers install a prepared wheel without Lean, native declarations or an extension build. Synchronous primitive, [structured](../publish/pypi.md#structured-callback-values) and [recursive callbacks](../publish/pypi.md#export-recursive-callbacks-and-closures) accept Python callables; returned `LeanClosure` values support `with` and `close()`. The [explicit ownership profile](../publish/pypi.md#export-resource-containing-values) also supports resources inside records, variants, recursive values and callback payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return. The prepared wheel handles native loading and cleanup.
+Ordinary [RubyGems builds](../publish/rubygems.md#build-an-ordinary-lean-project) support those copied types through Ruby `Integer`, `Float`, `String`, `Array` and generated record classes. [Lists](../evidence/ruby-lists-20260921.md) use copied Arrays for inputs, results and fields on both source paths. [Copied aliases](../publish/rubygems.md#export-named-copied-aliases) retain target values and preserve their names and chains in gem metadata and API comments. The generated `UNIT` singleton represents Unit in every position; `nil` is valid only for Option.None. Options use `nil` or `Some`, results use `Ok` or `Err`, and binary products use two-element arrays. Fixed-width integers are range checked, Nat/Int remain exact, and consumers need no native declarations or extension build.
 
-Ordinary [Rust/Cargo builds](../publish/cargo.md#build-an-ordinary-lean-project) expose typed functions returning `Result`, fixed-width Rust integers, `BigUint`/`BigInt`, `String`, `Vec` and named structs. [Lists](../evidence/rust-lists-20260920.md) borrow slices and return owned vectors, including nested copied values on both source paths. [Concrete copied aliases](../publish/cargo.md#export-named-copied-aliases) export `pub type` declarations, keeping alias chains and named fields without newtype wrappers. Aggregate inputs are borrowed; results own independent values. [Recursive values](../consume/rust.md#recursive-values) use owned enums, structs and Box fields, with depth, node and storage limits. Private C conversions and RAII guards handle native ownership. The crate embeds the native libraries and loads a shared runtime automatically. Synchronous primitive, [structured](../publish/cargo.md#structured-callback-values) and [recursive callbacks](../publish/cargo.md#export-recursive-callbacks-and-closures) use typed `FnMut` functions returning `Result`; returned `LeanClosure` values use `Drop` or explicit `close`. Rust prevents sending or sharing these closures across threads. The [explicit ownership profile](../publish/cargo.md#export-resource-containing-values) admits resource leaves in aggregates, recursive values and callable payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return.
+Synchronous primitive, [structured](../publish/rubygems.md#structured-callback-values) and [recursive callbacks](../publish/rubygems.md#export-recursive-callbacks-and-closures) accept callables or blocks; returned `LeanClosure` values support `with` and `close`. The [explicit ownership profile](../publish/rubygems.md#export-resource-containing-values) also admits resources in records, variants, recursive values and synchronous callback payloads. Generated wrappers use checked leases and explicit retention; callback borrows expire on return. Prepared gems load their native libraries and private GMP automatically.
+
+### Python
+
+Ordinary [Python/PyPI builds](../publish/pypi.md#build-an-ordinary-lean-project) expose `None`, `bool`, exact `int`, `float`, `str`, `bytes`, arrays, Lists and frozen record classes. Arrays and Lists accept exact lists or tuples and return owned tuples. [Installed List checks](../evidence/python-lists-20260920.md) cover both source paths, including nested copied values. [Concrete copied aliases](../publish/pypi.md#export-named-copied-aliases) retain public names as `TypeAlias` declarations in modules, stubs, signatures and fields without adding wrappers. [Recursive records and variants](../consume/python.md#recursive-values) use named frozen constructor classes, finite runtime annotations and precise stubs, with bounded depth and storage. Generated private conversions validate values, clear native results and share the bundled runtime automatically. Consumers install a prepared wheel without Lean, native declarations or an extension build.
+
+Synchronous primitive, [structured](../publish/pypi.md#structured-callback-values) and [recursive callbacks](../publish/pypi.md#export-recursive-callbacks-and-closures) accept Python callables; returned `LeanClosure` values support `with` and `close()`. The [explicit ownership profile](../publish/pypi.md#export-resource-containing-values) also supports resources inside records, variants, recursive values and callback payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return. The prepared wheel handles native loading and cleanup.
+
+### Rust
+
+Ordinary [Rust/Cargo builds](../publish/cargo.md#build-an-ordinary-lean-project) expose typed functions returning `Result`, fixed-width Rust integers, `BigUint`/`BigInt`, `String`, `Vec` and named structs. [Lists](../evidence/rust-lists-20260920.md) borrow slices and return owned vectors, including nested copied values on both source paths. [Concrete copied aliases](../publish/cargo.md#export-named-copied-aliases) export `pub type` declarations, keeping alias chains and named fields without newtype wrappers. Aggregate inputs are borrowed; results own independent values. [Recursive values](../consume/rust.md#recursive-values) use owned enums, structs and Box fields, with depth, node and storage limits. Private C conversions and RAII guards handle native ownership. The crate embeds the native libraries and loads a shared runtime automatically.
+
+Synchronous primitive, [structured](../publish/cargo.md#structured-callback-values) and [recursive callbacks](../publish/cargo.md#export-recursive-callbacks-and-closures) use typed `FnMut` functions returning `Result`; returned `LeanClosure` values use `Drop` or explicit `close`. Rust prevents sending or sharing these closures across threads. The [explicit ownership profile](../publish/cargo.md#export-resource-containing-values) admits resource leaves in aggregates, recursive values and callable payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return.
+
+### WIT and WASI
 
 Ordinary [WIT/WASI builds](../publish/wit-wasi.md#build-an-ordinary-lean-project) support copied primitives, arrays, Lists, acyclic records, options, results, products, aliases and [named variants](../publish/wit-wasi.md#export-copied-variants) through Component Model functions and a packaged Wasmtime/native Lean host. Variant cases carry named payload records; empty cases and Unit fields remain distinct. [List parameters, results and fields](../evidence/wit-lists-20260921.md) use canonical WIT lists on both source paths; returned Wasmtime values own independent storage. Unit uses a single-case enum. Nat uses least-significant-first `u32` limbs; Int adds a sign flag. Empty records also use a single-case enum. Synchronous primitive, [acyclic structured](../publish/wit-wasi.md#export-structured-callbacks) and [recursive callbacks](../publish/wit-wasi.md#export-recursive-callbacks) use borrowed Component Model resources; returned Lean closures own resources with explicit close. Callback values preserve copied aliases, active branches and independent storage. Recursive packages expose typed C helpers that convert finite values to WIT node tables. Every selected function receives an executable adapter; the separate Alpha resource/callback fixture keeps its narrower WIT path.
+
+### PHP
 
 Ordinary [native PHP builds](../publish/php.md#build-an-ordinary-lean-project) expose checked functions, readonly records, arrays, Lists, [named copied variants](../publish/php.md#export-copied-variants), and exact `Brick\Math\BigInteger` values through Composer. Generated packages declare the pinned Brick Math dependency. [List parameters, results and fields](../evidence/php-native-lists-20260921.md) use consecutive-key PHP arrays on both source paths. [Copied aliases](../publish/php.md#export-named-copied-aliases) retain target values and preserve their names and chains in installed metadata and PHPDoc. They use the shared C adapter and automatic FFI loading. Parameters carry precise PHPDoc and use runtime checks to prevent weak-mode PHP coercion. Synchronous primitive, [acyclic structured](../publish/php.md#export-structured-callbacks) and [recursive callbacks](../publish/php.md#export-recursive-callbacks) accept PHP callables; returned `LeanClosure` objects are invokable and provide `close()` and `isClosed()`. This path covers NTS CLI; the Alpha Zend and PHP-Wasm profiles retain their separate adapters.
 
@@ -707,12 +580,14 @@ expire on return unless retained. Ordinary source and reviewed contracts can
 select [consuming inputs](../publish/php.md#export-consuming-inputs) in both
 transports. Both also support [owner-anchored function results](../php.md#owner-anchored-results).
 Both transports support [methods, read-only properties and receiver-anchored
-results](../publish/php.md#export-methods-and-properties). Callback-result
-anchors and asynchronous delivery remain unfinished.
+results](../publish/php.md#export-methods-and-properties). A synchronous callback
+can also [borrow its result from a callback argument](../php.md#callback-result-lifetimes).
 
 ## Native Perl exports
 
-The [native Perl backend](../publish/cpan.md) checks freshly elaborated declarations and the pinned Lean compiler's representations. It supports primitive values, finite acyclic copied records, arrays, Lists, options, results, binary products, configured identity resources, synchronous host callbacks, and returned Lean closures. [Lists](../evidence/perl-lists-20260921.md) use plain array references for inputs, results and fields on both source paths. [Copied aliases](../publish/cpan.md#export-named-copied-aliases) retain target values and preserve names and original targets in archive metadata and installed POD. Options use `undef` or `Some`, results use `Ok` or `Err`, and products use two-element array references. Unit uses `undef`; `Some(undef)` retains presence. [Structured callbacks](../publish/cpan.md#export-structured-callbacks) also accept arrays, Lists, options, results, products, acyclic records, variants and transparent aliases. [Recursive callbacks](../publish/cpan.md#export-recursive-callbacks-and-closures) also accept finite recursive records and variants, including aliases nested only in callback signatures. CODE references receive independent copies; returned Lean closures keep captured copies and support explicit `close()`. Its shared compiler report preserves documentation, source ranges and theorem references alongside the native types; the C compiler checks the adapter prototypes against Lean's emitted definitions.
+The [native Perl backend](../publish/cpan.md) checks freshly elaborated declarations and the pinned Lean compiler's representations. It supports primitive values, finite acyclic copied records, arrays, Lists, options, results, binary products, configured identity resources, synchronous host callbacks, and returned Lean closures. [Lists](../evidence/perl-lists-20260921.md) use plain array references for inputs, results and fields on both source paths. [Copied aliases](../publish/cpan.md#export-named-copied-aliases) retain target values and preserve names and original targets in archive metadata and installed POD. Options use `undef` or `Some`, results use `Ok` or `Err`, and products use two-element array references. Unit uses `undef`; `Some(undef)` retains presence.
+
+[Structured callbacks](../publish/cpan.md#export-structured-callbacks) also accept arrays, Lists, options, results, products, acyclic records, variants and transparent aliases. [Recursive callbacks](../publish/cpan.md#export-recursive-callbacks-and-closures) also accept finite recursive records and variants, including aliases nested only in callback signatures. CODE references receive independent copies; returned Lean closures keep captured copies and support explicit `close()`. Its shared compiler report preserves documentation, source ranges and theorem references alongside the native types; the C compiler checks the adapter prototypes against Lean's emitted definitions.
 
 Shared export configuration selects modules, optional exact exports, resources, closure arities and checked export contracts. The builder supports local modules, the pinned Lean standard library, and [locked Lake dependencies](../publish/cpan.md#build-with-locked-lake-dependencies), including generated public modules. For [copied tasks and streams](../publish/cpan.md#export-tasks-and-streams), select real task results or a Lean open/next/close protocol. Synchronous companions remain ordinary calls. [Tasks that call Perl](../publish/cpan.md#export-a-task-that-calls-perl) can retain a Perl callback until the task settles. Open generics and dependent signatures outside the supported direct earlier-Nat `Fin` parameter form are not admitted by these profiles.
 
@@ -743,13 +618,14 @@ Nested arrays, Lists, copied records, variants, aliases, bounded recursive value
 
 For resource-containing values, select `resources` and an explicit `ownedAggregates` policy. The analyzer then projects resource identities, owned records and variants, containers, recursive values and synchronous callbacks through the shared ownership model. Its schema-4 Binding IR records borrowed inputs and explicitly leased results. It also preserves explicit input-transfer decisions from ordinary configuration or a reviewed API. C packages compile those decisions into [owner-consuming calls](../consume/c.md#transferred-inputs); C++ packages use [rvalue references](../consume/cpp.md#transferred-inputs), Rust packages use [mutable references](../consume/rust.md#transferred-inputs), and the other implemented bindings consume checked resource leases ([Python](../consume/python.md#transferred-inputs), [Ruby](../consume/ruby.md#transferred-inputs), [C#](../consume/dotnet.md#consuming-inputs), [Java](../consume/java.md#consuming-inputs), [Kotlin](../consume/kotlin.md#consuming-inputs), [Perl](../consume/perl.md#consuming-inputs), [native PHP and PHP-Wasm](../php.md#consuming-inputs), [JavaScript/TypeScript](../javascript-typescript.md#consuming-inputs), [WIT/WASI](../consume/wit-wasi.md#consuming-inputs)). These profiles also preserve [owner-anchored borrowed results](../publish/c.md#anchor-a-result-to-an-input), including the [WIT/WASI Component Model path](../consume/wit-wasi.md#borrowed-results). C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm, JavaScript/TypeScript and WIT/WASI also support [receiver-bound results](../publish/c.md#export-methods-and-properties).
 
-For C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP,
+For C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm,
 JavaScript/TypeScript and WIT/WASI, a nested
 [`callable.result` contract](../publish/c.md#anchor-a-callback-result-to-its-argument)
 can borrow a callback's result from one of that callback's arguments. Argument
 names are local to each callable. The selected argument's original owner
 controls expiration; outer export parameters and receiver anchors cannot stand
-in for callback arguments. PHP-Wasm still rejects callback-result anchors.
+in for callback arguments.
+
 Rust callers pass a checked [`Value<T>` owner](../consume/rust.md#borrowed-callback-results),
 Python callers pass a [`Value[T]` owner](../consume/python.md#callback-results-borrowed-from-an-argument),
 Ruby callers pass a [`Value` owner](../consume/ruby.md#results-borrowed-from-a-callback-argument),

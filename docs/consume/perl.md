@@ -895,7 +895,11 @@ whole-value owners even when they declare no borrowed results.
 
 The [scalar Fin checks](../evidence/perl-scalar-20261009.md) and [container refinement checks](../evidence/perl-refinements-20261009.md) cover ordinary-source and reviewed-IR packages on Perl 5.36.3 and 5.38.2, each threaded and unthreaded. Both suites rerun the installed consumer after moving its complete installation. The scalar suite also measures entry into three named Lean functions and confirms that its invalid-only calls enter none of them.
 
-A Lean `Fin n` parameter or result is a `Math::BigInt`, the same as `Nat`. For `Library.mirror (value : Fin 10) : Fin 10`, `mirror(Math::BigInt->new(3))` returns `6`. `mirror(Math::BigInt->new(10))` dies with the message `arg0 is not below its Fin 10 bound`. A negative value dies with the error that `Nat` raises, and a value that is not a `Math::BigInt` dies as for `Nat`. The generated XS compares each argument with its exact bound, including bounds wider than 64 bits, before the guarded adapter or the exported function runs, so caller data is unchanged. `Fin` inside an array, `List` or option is checked the same way for every present element: an empty array reference or `undef` is accepted even for `Fin 0`, a present `Fin 0` element is rejected, and the message names the failing element's path and bound, for example `arg0[2]? is not below its Fin 10 bound` for the third element of an array of options or `arg0[1][0] is not below its Fin 10 bound` for the first element of the second row. The package POD lists each checked path, such as `arg0[*]? < 10`.
+A Lean `Fin n` parameter or result is a `Math::BigInt`, the same as `Nat`. For `Library.mirror (value : Fin 10) : Fin 10`, `mirror(Math::BigInt->new(3))` returns `6`. `mirror(Math::BigInt->new(10))` dies with the message `arg0 is not below its Fin 10 bound`. A negative value dies with the error that `Nat` raises, and a value that is not a `Math::BigInt` dies as for `Nat`.
+
+The generated XS compares each argument with its exact bound, including bounds wider than 64 bits, before the guarded adapter or the exported function runs, so caller data is unchanged.
+
+`Fin` inside an array, `List` or option is checked the same way for every present element: an empty array reference or `undef` is accepted even for `Fin 0`, a present `Fin 0` element is rejected, and the message names the failing element's path and bound, for example `arg0[2]? is not below its Fin 10 bound` for the third element of an array of options or `arg0[1][0] is not below its Fin 10 bound` for the first element of the second row. The package POD lists each checked path, such as `arg0[*]? < 10`.
 
 Both ordinary-source and independently reviewed packages preserve Fin bounds in pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. Use `Math::BigInt` for each bounded value. The [hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json) cover all four Perl ABIs. Empty containers, absent options and inactive Fin 0 payloads are valid; present Fin 0 values reject without changing caller data. These reports do not add recursive, generic, indexed or callback refinements.
 
@@ -1019,20 +1023,26 @@ case runs its field constructors. Rejected calls identify the field or active
 case, leave caller data unchanged, and do not prevent later valid calls.
 
 Copied results contain the values Lean produced. They do not run an input
-constructor, including in standalone result-only packages. The
+constructor, including in standalone result-only packages.
+
+The
 [original nominal checks](../evidence/nominal-subtype-perl-acceptance-20261012.md)
 cover Nat fields, aliases, nested containers, repeated fields, mixed Fin checks
 and 100-bit results. The
 [expanded installed checks](../evidence/nominal-primitive-subtype-perl-20261015/index.json)
 cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
 fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize` and `ISize`. Ordinary and reviewed packages reproduce the same
+`Char`, `USize` and `ISize`.
+
+Ordinary and reviewed packages reproduce the same
 complete CPAN component and runtime archives from two author roots. Full and
 standalone result-only APIs install offline after author removal, as
 prebuilt-only and build-xs deliveries, and replay unchanged callers after
 physical relocation on all four pinned Perl ABIs (5.36.3 and 5.38.2, threaded
 and unthreaded), using Linux x64/glibc 2.36 with an explicit 2.36 package
-floor. The four accepted selections ran serially under two frozen producer
+floor.
+
+The four accepted selections ran serially under two frozen producer
 revisions with recorded per-run host-load admission ceilings; four other
 launches are preserved in the archive and not counted. The Perl caller's check
 counts equal the Python caller's; that equality is a consistency check between

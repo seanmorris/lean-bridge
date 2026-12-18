@@ -766,7 +766,7 @@ another argument follows that argument's lifetime. Raw resource views expose
 only members that do not borrow from or consume the receiver. Consuming methods
 invalidate the original owner and its aliases before Lean or its callbacks run.
 
-Callback results anchored to a callback argument remain unsupported.
+For a result tied to a callback argument, see [callback-result owners](#callback-result-owners).
 
 #### Receiver lifetimes and garbage collection
 
@@ -780,12 +780,11 @@ captures an owner keeps it reachable until you release the callable.
 Use `use` for prompt cleanup. The [Java garbage-collection rules](java.md#receiver-lifetimes-and-garbage-collection)
 also apply to Kotlin owners and their creating threads.
 
-#### Callback-result owners (unreleased)
+#### Callback-result owners
 
-This profile is under development. These examples target the callback-result
-owned-aggregates fixture, whose returned callable borrows its result from the
-whole invocation argument. Use the package and generated API for that contract;
-ordinary leased callback results have different signatures.
+Use this pattern when the [package contract](../publish/maven.md#anchor-a-callback-result)
+ties a returned closure's result to its argument. An independently owned result
+has a different signature.
 
 Pass the original whole owner to the returned native closure. Closing that owner
 expires the callback result and its borrowed descendants. Retain the result
@@ -1007,7 +1006,13 @@ Errors and cleanup: passed
 
 ### Bounded integers
 
-A Lean `Fin n` parameter or result is a `java.math.BigInteger`, the same as `Nat`. For `Library.mirror (value : Fin 10) : Fin 10`, `Api.mirror(BigInteger.valueOf(3))` returns 6. `Api.mirror(BigInteger.TEN)` throws `IllegalArgumentException` with the message `arg0 is not below its Fin 10 bound`. A negative value throws the `IllegalArgumentException` that `Nat` throws. The package checks the bound before it calls Lean, so caller data is unchanged and a later valid call still works. `Fin 0` parameters reject every value, and bounds wider than 64 bits are compared exactly. The package README states each bound. Top-level parameters and results are supported, including inside `Array`, `List` and `Option` (for example `Array (Fin 10)` or `Option (List (Fin 10))`): every element is checked before Lean is called, an empty array or `none` is valid even for `Fin 0`, and a rejection names the parameter and the bound of the element that failed. Both ordinary-source and independently reviewed packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. The [hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json) exercise those shapes through the installed Kotlin API. `Fin` in callback signatures is rejected at build time. See the [installed checks](../evidence/native-fin-hosts-20261006.md) and the [container checks](../evidence/native-fin-containers-20261006.md).
+A Lean `Fin n` parameter or result is a `java.math.BigInteger`, the same as `Nat`. For `Library.mirror (value : Fin 10) : Fin 10`, `Api.mirror(BigInteger.valueOf(3))` returns 6. `Api.mirror(BigInteger.TEN)` throws `IllegalArgumentException` with the message `arg0 is not below its Fin 10 bound`. A negative value throws the `IllegalArgumentException` that `Nat` throws.
+
+The package checks the bound before it calls Lean, so caller data is unchanged and a later valid call still works. `Fin 0` parameters reject every value, and bounds wider than 64 bits are compared exactly. The package README states each bound.
+
+Top-level parameters and results are supported, including inside `Array`, `List` and `Option` (for example `Array (Fin 10)` or `Option (List (Fin 10))`): every element is checked before Lean is called, an empty array or `none` is valid even for `Fin 0`, and a rejection names the parameter and the bound of the element that failed. Both ordinary-source and independently reviewed packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. The [hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json) exercise those shapes through the installed Kotlin API.
+
+`Fin` in callback signatures is rejected at build time. See the [installed checks](../evidence/native-fin-hosts-20261006.md) and the [container checks](../evidence/native-fin-containers-20261006.md).
 
 The separate [scalar entry-counter receipt](../evidence/jvm-fin-dispatch-20261009/receipt.json) records ordinary-source and reviewed-IR JARs after source removal, offline installation and relocation, with Java and Kotlin callers in separate processes. Rejected `mirror`, `impossible` and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both Kotlin consumers passed 2,022 checks on Kotlin 2.2.0 compiling for OpenJDK 22.0.2 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. GDB counted the entries in the one verified directory the JAR extracted, without changing the generated loader or the extracted files. It covers these top-level scalar calls, not containers, nested refinements or other platforms.
 
@@ -1097,9 +1102,13 @@ generated `Unit` singleton, `Boolean`, `Int` for `UInt8` and `UInt16`, `Long`
 for `UInt32`, `BigInteger` for `UInt64`, `Nat`, `Int` and `USize`, `Byte`,
 `Short`, `Int` and `Long` for the signed fixed-width integers, `Long` for
 `ISize`, `Float` and `Double`, `String`, `ByteArray`, and `Int`
-Unicode scalars for `Char`. The packages use 64-bit machine words. A Lean record
+Unicode scalars for `Char`. The packages use 64-bit machine words.
+
+A Lean record
 named `Pair` is generated as `PacketPair` so it does not collide with the
-generated tuple class. Both author routes and API modes reproduce the Maven
+generated tuple class.
+
+Both author routes and API modes reproduce the Maven
 package from two author roots, install offline after author removal, and run
 Java and Kotlin callers after relocation and again from a source-free
 deployment. The full API checks per-site constructor selection and

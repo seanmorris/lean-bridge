@@ -823,38 +823,8 @@ React remounts and pending unmounts, and worker restart and disposal. The
 [npm CI workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-npm.yml) and
 [browser CI workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-browser.yml)
 require both routes and API modes and retain the original package records.
-Python has separate [nineteen-base nominal checks](evidence/nominal-primitive-subtype-python-20261014/index.json).
-[C/C++ checks](evidence/nominal-primitive-subtype-native-20261014/index.json) cover
-their native representations and 64-bit machine words on both author routes.
-[Perl checks](evidence/nominal-primitive-subtype-perl-20261015/index.json) cover
-the same fields on all four pinned CPAN ABIs in both delivery modes.
-[Ruby checks](evidence/nominal-primitive-subtype-ruby-20261015/index.json) cover
-all nineteen primitive fields on MRI Ruby 3.3.12. Both author routes and API
-modes reproduce complete gems, install offline after author removal and replay
-after physical relocation on Linux x64/glibc 2.36 with 64-bit machine words.
-[Rust checks](evidence/nominal-primitive-subtype-rust-20261015/index.json) cover
-the same fields using their exact Rust representations and 64-bit machine words.
-Both author routes and API modes reproduce complete crates, install them offline
-with fourteen authenticated dependencies, replay after relocation and execute
-again after deleting all consumer sources on Linux x64/glibc 2.36.
-[C# checks](evidence/nominal-primitive-subtype-dotnet-20261015/index.json) cover
-the same fields using their exact C# representations and 64-bit machine words.
-Both author routes and API modes reproduce complete NuGet packages, install them
-offline after author removal, replay after relocation and execute again after
-deleting all consumer sources on .NET SDK 8.0.424 and shared framework 8.0.30
-with Linux x64/glibc 2.36.
-[Java and Kotlin checks](evidence/nominal-primitive-subtype-jvm-20261015/index.json)
-cover the same fields in Maven packages on JDK 22.0.2 and Kotlin 2.2.0 with
-64-bit machine words.
-[Native PHP checks](evidence/nominal-primitive-subtype-php-20261015/index.json)
-cover them in Composer packages on PHP 8.2.33 with 64-bit machine words, and
-[PHP-Wasm checks](evidence/nominal-primitive-subtype-php-wasm-20261015/index.json)
-cover them on wasm32 PHP 8.4.1 with 32-bit machine words.
-[WIT checks](evidence/nominal-primitive-subtype-wit-20261015/index.json) cover
-them through the Component Model adapter on Wasmtime 42.0.1 with the 64-bit
-native Lean host. All seventeen consumer profiles now have primitive-base
-nominal acceptance. Callback, owned, recursive and dependent Subtype
-combinations, plus generic Subtypes beyond the closed `GenericNat` alias, need their own checks.
+
+For other targets, see the [per-language checks](reference/types.md#subtype-checks-across-nineteen-primitive-bases). These record and variant checks do not establish support for callback, owned, recursive or dependent Subtypes.
 
 The [hosted generic-Subtype matrix](evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
 

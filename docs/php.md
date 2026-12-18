@@ -1354,7 +1354,13 @@ checked-record contracts, but they do not contain diagnostic entry counters.
 
 ### Bounded integers
 
-In native PHP packages, a Lean `Fin n` parameter or result is a `Brick\Math\BigInteger`, the same as `Nat`. For `Library.mirror (value : Fin 10) : Fin 10`, `mirror(BigInteger::of(3))` returns 6. `mirror(BigInteger::of(10))` throws `LeanBridgeError` with code 1 and the message `arg0 is not below its Fin 10 bound`. A negative value throws `ValueError` and a non-BigInteger argument throws `TypeError`, as they do for `Nat`. The package checks the bound before it calls Lean, so caller data is unchanged and a later valid call still works. `Fin 0` parameters reject every value, and bounds wider than 64 bits are compared exactly. PHPDoc on each function and the package README state the bound. Top-level parameters and results are supported, including inside `Array`, `List` and `Option` (for example `Array (Fin 10)` or `Option (List (Fin 10))`): every element is checked before Lean is called, an empty array or `none` is valid even for `Fin 0`, and a rejection names the parameter and the bound of the element that failed. See the [installed scalar checks](evidence/native-fin-hosts-20261006.md) and the [container checks](evidence/native-fin-containers-20261006.md). Both ordinary-source and independently reviewed native PHP packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. The [hosted product and field checks](evidence/fin-native-hosted-20261010/receipt.json) exercise those shapes through installed Composer packages. These reports do not add PHP-Wasm or Fin callback coverage.
+In native PHP packages, a Lean `Fin n` parameter or result is a `Brick\Math\BigInteger`, the same as `Nat`. For `Library.mirror (value : Fin 10) : Fin 10`, `mirror(BigInteger::of(3))` returns 6. `mirror(BigInteger::of(10))` throws `LeanBridgeError` with code 1 and the message `arg0 is not below its Fin 10 bound`. A negative value throws `ValueError` and a non-BigInteger argument throws `TypeError`, as they do for `Nat`.
+
+The package checks the bound before it calls Lean, so caller data is unchanged and a later valid call still works. `Fin 0` parameters reject every value, and bounds wider than 64 bits are compared exactly. PHPDoc on each function and the package README state the bound.
+
+Top-level parameters and results are supported, including inside `Array`, `List` and `Option` (for example `Array (Fin 10)` or `Option (List (Fin 10))`): every element is checked before Lean is called, an empty array or `none` is valid even for `Fin 0`, and a rejection names the parameter and the bound of the element that failed. See the [installed scalar checks](evidence/native-fin-hosts-20261006.md) and the [container checks](evidence/native-fin-containers-20261006.md).
+
+Both ordinary-source and independently reviewed native PHP packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. The [hosted product and field checks](evidence/fin-native-hosted-20261010/receipt.json) exercise those shapes through installed Composer packages. These reports do not add PHP-Wasm or Fin callback coverage.
 
 The separate [scalar entry-counter receipt](evidence/php-fin-dispatch-20261008/receipt.json) records ordinary-source and reviewed-IR native PHP Composer packages after source removal, offline installation and relocation. Rejected `mirror`, `impossible` and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,028 checks on PHP 8.2.33 with FFI on x86-64 Linux and a glibc 2.36 package floor. An `LD_PRELOAD` interposer counted the entries without changing the installed package. It covers these top-level scalar calls, not nested refinements, PHP-Wasm or other platforms.
 
@@ -2355,11 +2361,15 @@ The [nineteen-base PHP-Wasm checks](evidence/nominal-primitive-subtype-php-wasm-
 extend those records, variants, aliases, nested copied containers and
 constructor-free results to all nineteen primitive bases. `UInt32`, `UInt64`,
 `Int64`, `Nat`, `Int` and 32-bit `USize` use `Brick\Math\BigInteger`; `ISize`
-uses a signed 32-bit PHP integer. The full API checks per-site constructor
+uses a signed 32-bit PHP integer.
+
+The full API checks per-site constructor
 selection and normalization, fixed-width overflow, signed zero, refused
 non-finite floats, Unicode scalars, embedded NUL text, binary bytes, active
 variant branches, mixed `Fin` guards, caller snapshots and recovery. The
-standalone result-only API has no input constructor selections. All four
+standalone result-only API has no input constructor selections.
+
+All four
 author/API selections reproduce the Composer API, npm component and npm shared
 runtime from two author roots, install offline after removing author and build
 roots, and run twelve startup/lazy, weak/strict Node and Chromium contexts twice

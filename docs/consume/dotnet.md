@@ -1142,11 +1142,14 @@ A failed call preserves the caller's values and allows later valid calls.
 
 Copied results project the values Lean already constructed. Packages that only
 return these values need no input constructors; their generated API omits the
-checked-input methods. The [installed C# checks](../evidence/nominal-subtype-dotnet-20261012.md)
+checked-input methods.
+
+The [installed C# checks](../evidence/nominal-subtype-dotnet-20261012.md)
 cover ordinary-source and independently reviewed full/result-only packages,
 including aliases, nested containers and active variant cases. They ran on
 .NET SDK 8.0.424 and shared framework 8.0.30, Linux x64/glibc 2.36, after offline
 NuGet installation, installed-tree relocation and removal of consumer sources.
+
 The [nineteen-base C# checks](../evidence/nominal-primitive-subtype-dotnet-20261015/index.json)
 cover all nineteen primitive bases in copied records, variants, aliases and
 constructor-free results. The full packages check each site's constructor and
@@ -1155,7 +1158,9 @@ and recovery after rejection. Both author routes reproduce complete NuGet
 packages, install offline after author removal, replay after relocation and run
 again after deleting consumer sources. Standalone result-only packages omit
 input constructor selections. These checks use 64-bit machine words, .NET SDK
-8.0.424 and shared framework 8.0.30 on Linux x64/glibc 2.36. The
+8.0.424 and shared framework 8.0.30 on Linux x64/glibc 2.36.
+
+The
 [hosted C# workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-dotnet.yml)
 repeats the four source/API selections. Synchronous `Fin` callbacks, retained or asynchronous refined callbacks, owned,
 recursive and dependent Subtypes, plus generic Subtypes beyond the closed `GenericNat` alias, still need

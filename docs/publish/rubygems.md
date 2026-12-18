@@ -32,11 +32,13 @@ Build with `lean-bridge build --project . --target rubygems --output release`.
 The publisher needs Ruby 3.3 development headers; the consumer only needs the
 matching Ruby runtime. For a reviewed build, keep the import contract and Lean
 sources: the build checks the review against freshly compiled members.
+
 You can select a `taskExports` or `asyncIterators` entry that carries the class.
 For example, the [worker fixture](../../tests/fixtures/ruby-host-workers/Workers.lean)
 takes a `Box → IO Box` callback and passes its original box to it. The Ruby
 consumer services the callback when it awaits the task. Calling a Ruby member
 from the Lean worker, even through a helper function, fails the build.
+
 Use an imported class in `Except` results or `EIO` errors when callers need
 the original Ruby object. The generated contract records a lease on the
 result or error payload, including when the object is nested in another
