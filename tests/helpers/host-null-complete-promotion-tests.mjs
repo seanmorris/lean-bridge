@@ -7,7 +7,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
-	renderTypeTable, typeGuideProfiles
+	renderTypeEvidenceBlock, renderTypeTable, typeEvidenceFragment
+	, typeGuideProfiles
 } from "../../scripts/generate-type-docs.mjs";
 import {
 	typeSurfaceCells, validateTypeSurface
@@ -138,22 +139,28 @@ test("complete HostNull promotion renders every canonical consumer guide", async
 		}, profiles, "reference/types.md");
 		const row = generatedRow(source, "Explicit nullable host value");
 		assert.ok(row, guide);
-		assert.match(source
-			, /\[Complete hosted HostNull acceptance\]\(evidence\/host-null-complete-20261029\/index\.json\)/u
+		// The tested scope is on the evidence page; the guide row links to its block.
+		const block = renderTypeEvidenceBlock({
+			document: proposed, ...contracts
+		}, guide, "host-null");
+		assert.ok(row.includes(`#${typeEvidenceFragment("host-null", guide)})`)
 			, guide);
-		assert.match(source
+		assert.match(block
+			, /\[Complete hosted HostNull acceptance\]\(\.\.\/evidence\/host-null-complete-20261029\/index\.json\)/u
+			, guide);
+		assert.match(block
 			, /This rule applies only to explicit `HostNull`: `Option\.none`, `Unit`, erased proofs, and omitted or default arguments retain separate representations/u
 			, guide);
-		assert.match(source
+		assert.match(block
 			, /parameters, results, record fields, and synchronous callback parameters and results/u
 			, guide);
 		assert.match(row
 			, /Ordinary source: Installed checks passed\. Reviewed IR: Installed checks passed/u
 			, guide);
-		assert.match(row
+		assert.match(block
 			, /Only the declared HostNull null constructor uses the nullable branch/u
 			, guide);
-		assert.match(row
+		assert.match(block
 			, /Option, Unit, erased proofs and omitted\/default arguments retain their own representations/u
 			, guide);
 		for(const profile of profiles)

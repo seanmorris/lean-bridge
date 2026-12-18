@@ -100,6 +100,7 @@ export default [
 	, route("docs/reference/cli", "routes/guides/reference-cli.tsx")
 	, route("docs/reference/package-api", "routes/guides/reference-package-api.tsx")
 	, route("docs/reference/types", "routes/guides/reference-types.tsx")
+	, route("docs/reference/type-evidence", "routes/guides/reference-type-evidence.tsx")
 	, route("docs/reference/algorithms", "routes/guides/reference-algorithms.tsx")
 	, route("status", "routes/guides/status.tsx")
 	, route("*", "routes/not-found.tsx")
