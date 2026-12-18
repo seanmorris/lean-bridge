@@ -30,6 +30,19 @@ export interface PackageFacts
 interface PackageUsageProps { id: string; module: string; facts?: PackageFacts; failed?: boolean; }
 
 const targets = "PyPI, Cargo, NuGet, Maven, RubyGems, CPAN, PHP, C, C++ and WIT/WASI";
+// Component packages also export these two helpers, which are not Lean functions.
+const helpers = new Set(["close", "withRecovery"]);
+
+/**
+ * Tell whether a line of the generated declarations declares an exported Lean function.
+ *
+ * @param line One line of the generated TypeScript declarations.
+ */
+function isLeanFunction(line: string)
+{
+	const name = /^export (?:declare )?function (\w+)/u.exec(line)?.[1];
+	return name !== undefined && !helpers.has(name);
+}
 
 /**
  * Render the four stages side by side, with commands that work before the
@@ -48,6 +61,7 @@ export function PackageUsage({ id, module, facts, failed }: PackageUsageProps)
 		+ "npm install ./release/packages/npm/*.tgz";
 	const pending = failed ? "This file could not be loaded. Reload the page to try again." : "Loading…";
 	const lean = useMemo(() => facts ? highlightSource(facts.core) : "", [facts]);
+	const declarations = useMemo(() => facts ? facts.types.split("\n").filter(isLeanFunction).join("\n") : "", [facts]);
 	return <section className="package-usage" id="use-it" aria-labelledby="usage-title">
 		<div className="usage-heading">
 			<h2 id="usage-title">From Lean to your application</h2>
@@ -73,11 +87,13 @@ export function PackageUsage({ id, module, facts, failed }: PackageUsageProps)
 			</li>
 			<li className="usage-stage">
 				<h3><span>3</span> Call it from your code</h3>
+				<p className="usage-file">Generated TypeScript, one declaration per exported Lean function</p>
+				<pre tabIndex={0} aria-label="Generated function declarations">{facts ? declarations : pending}</pre>
 				<p className="usage-file">example.mjs</p>
 				<pre tabIndex={0} aria-label="Example caller">{facts?.example ?? pending}</pre>
 				<details>
-					<summary>Generated TypeScript declarations</summary>
-					<pre tabIndex={0} aria-label="Generated TypeScript declarations">{facts?.types ?? pending}</pre>
+					<summary>All generated declarations</summary>
+					<pre tabIndex={0} aria-label="All generated TypeScript declarations">{facts?.types ?? pending}</pre>
 				</details>
 				<p><a href={assetHref("/docs/consume/javascript/")}>Use a package from JavaScript or TypeScript</a></p>
 			</li>

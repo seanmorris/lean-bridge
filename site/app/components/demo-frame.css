@@ -82,8 +82,16 @@
 	.demo-page .demo-steps ol { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-	.demo-page .demo-intro, .demo-page .demo-steps, .demo-page .package-usage, .demo-page .demo-nav, .demo-page .proof-section .section-heading, .demo-page .demo-boundary { margin-inline: 12px; }
+	/* Pages with the shared workbench shell run edge to edge here, so their frame sections carry the gutter. */
+	.workbench-page .demo-intro, .workbench-page .demo-steps, .workbench-page .package-usage, .workbench-page .demo-nav, .workbench-page .proof-section .section-heading, .workbench-page .demo-boundary { margin-inline: 12px; }
 	.demo-page .demo-intro { padding: 22px 0 20px; }
+	/* On a phone the workbench comes before its three steps, so it starts on the first screen.
+	   The steps hold no controls, so reading order and focus order stay as written. */
+	.demo-page { display: flex; flex-direction: column; }
+	.demo-page > .workbench-error { order: -4; }
+	.demo-page .demo-intro { order: -3; }
+	.demo-page .theme-lab, .demo-page .lab, .demo-page .tutte-lab { order: -2; }
+	.demo-page .demo-steps { order: -1; margin-top: 20px; margin-bottom: 4px; }
 	.demo-page .demo-roles > div { grid-template-columns: 1fr; gap: 2px; }
 	.demo-page .demo-nav { grid-template-columns: 1fr; }
 	.demo-page .demo-nav a + a { border-top: 1px solid var(--frame-line); border-left: 0; }
