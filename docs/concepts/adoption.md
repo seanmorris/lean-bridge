@@ -14,7 +14,7 @@ Write down the requirement before selecting a theorem. Then read the selected th
 
 If you are consuming a library, obtain its prepared release and follow the [language guide](../consume.md). Confirm that its generated API exposes the operation you need. The [runtime support contract](../consumer-support.v1.json) records tested environments, not universal compatibility for every Lean signature.
 
-If you own the Lean source, follow the [author tutorial](../lean/first-component.md). Ordinary-project npm components currently compile pure primitive signatures. A local graph demo adapter is not automatically an installable algorithm package; packaging that API is separate work.
+If you own the Lean source, follow the [author tutorial](../lean/first-component.md). Ordinary-project npm components compile the forms listed in the [type reference](../reference/types.md#full-type-surface), including copied collections, records and synchronous callbacks. A local graph demo adapter is not automatically an installable algorithm package; packaging that API is separate work.
 
 ## Measure the whole feature
 
