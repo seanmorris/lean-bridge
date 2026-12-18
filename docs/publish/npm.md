@@ -690,6 +690,8 @@ npm whoami --registry "$LEAN_BRIDGE_NPM_REGISTRY"
 
 Compare the printed name, version, dependencies, and hash with the reviewed record. Inspect `publishConfig`: its registry and access settings must agree with the selected sandbox. Correct a mismatch upstream and regenerate the candidate. `npm login` saves credentials in npm's user configuration; keep that file outside source control and release artifacts. [npm login](https://docs.npmjs.com/cli/v11/commands/npm-login/), [publishConfig](https://github.com/npm/cli/blob/latest/docs/lib/content/configuring-npm/package-json.md#publishconfig).
 
+The example coordinate is scoped. Run `npm config get @your-org:registry` with your own scope before the dry run. When a scope has a configured registry, npm sends that scope's packages there, and `--registry` does not override the mapping. If the command prints a registry, add `--@your-org:registry="$LEAN_BRIDGE_NPM_REGISTRY"` to every `npm publish`, `npm view`, `npm pack` and `npm install` command below. The Lean Bridge release adapter passes both flags for the same reason.
+
 First check the proposed upload without writing:
 
 ```sh

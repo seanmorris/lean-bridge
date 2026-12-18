@@ -304,7 +304,7 @@ int main(void) {
 }
 ```
 
-Build with `cc main.c $(pkg-config --cflags --libs meter-wit) -o main`. Open and use the session on the process main thread. `await` blocks that thread; if another task or a UI needs to run there, use the generated `poll` function instead. A pending poll returns a descriptor to register with your event loop. Do not read or close it. When it becomes readable, poll the task again.
+Create `"$METER_WIT_PACKAGE/bin"`, then build with `cc main.c $(pkg-config --cflags --libs meter-wit) -o "$METER_WIT_PACKAGE/bin/main"`; `METER_WIT_PACKAGE` is the extracted package directory. The SDK links with a run path of `$ORIGIN/../lib`, so the executable must sit in `bin/` next to the SDK's `lib/`. Open and use the session on the process main thread. `await` blocks that thread; if another task or a UI needs to run there, use the generated `poll` function instead. A pending poll returns a descriptor to register with your event loop. Do not read or close it. When it becomes readable, poll the task again.
 
 Each task delivers at most one value. Cancel stops delivery and returns whether this request won; it need not stop the Lean worker immediately. Drop a task to free its slot, or close the session to release all outstanding tasks. A session has 256 resource slots, including completed tasks not yet dropped. Packages that pass Lean objects reserve space for delivery; a borrow temporarily uses a slot. If a start returns `LIMIT`, drop owners you no longer need before retrying. A copied task refers to the same resource; it becomes stale on drop and cannot be used in another session. Returned strings are independent of the task and session; dispose them with the generated `string_dispose` function.
 
@@ -493,7 +493,7 @@ An unexpected runtime failure wakes a parked `await` with `UNAVAILABLE`. Close t
 
 If two packages use the same Lean resource declaration and runtime, their generated headers accept each other's values. For example, Depot issues a `depot_wit_lease_ticket`. Pass it directly to `peer_wit_start_bump` to update that Ticket in Peer. Depot will see the new count. The sessions remain separate; a task or cursor from one session cannot be polled in another.
 
-Put both packages' `lib/pkgconfig` directories on `PKG_CONFIG_PATH` and build the [two-package example](../../tests/fixtures/wit-task-package/leases.c) with `cc leases.c $(pkg-config --cflags --libs depot-wit peer-wit) -o leases`. The headers and shared libraries come from the releases. The consumer needs no Lean compiler or Wasmtime SDK.
+Put both packages' `lib/pkgconfig` directories on `PKG_CONFIG_PATH`. Create an application directory with `bin/` and `lib/`, and link each package's `lib/*.so*` files into that `lib/`. Then build the [two-package example](../../tests/fixtures/wit-task-package/leases.c) with `cc leases.c $(pkg-config --cflags --libs depot-wit peer-wit) -o app/bin/leases`. Each SDK links with a run path of `$ORIGIN/../lib`, so one executable finds both packages' libraries only through that shared `lib/`. The headers and shared libraries come from the releases. The consumer needs no Lean compiler or Wasmtime SDK.
 
 A task input is a borrow. Its result, an iterator item, and a typed failure can each hand back a separately owned Ticket. Initialize each output to zero; call `drop_lease_ticket` once for every owner you receive. To keep another owner, call `retain_lease_ticket`; assigning the C struct only copies the same lease. An owned Ticket outlives its session. `same_lease_ticket` compares object identity, not field values.
 
