@@ -1106,7 +1106,7 @@ The [installed structural checks](../evidence/structural-subtype-promotion-20261
 cover primitive `Nat`, `String` and `UInt8` bases, mixed `Fin`, transparent
 aliases with distinct constructor choices, and one closed `List` specialization.
 They cover both author routes.
-Synchronous `Fin` callbacks and retained or asynchronous refined callbacks
+Retained or asynchronous refined callbacks
 remain pending. The [hosted owned-Subtype matrix](../evidence/owned-subtype-promotion-20261023.md) covers one selected `Nat` Subtype field in the tested acyclic `Bundle` owner on both source routes. Host input is validated before ownership transfer; rejection keeps ownership with the caller. Leased or retained results preserve the owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs and owned Subtype callback positions remain separate work. Owned checked-record fields have [separate acceptance](../evidence/owned-checked-record-promotion-20261025.md). The structural-container runs above do not
 measure dispatch counts or establish hosted release-floor acceptance.
 
@@ -1162,7 +1162,7 @@ input constructor selections. These checks use 64-bit machine words, .NET SDK
 
 The
 [hosted C# workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-dotnet.yml)
-repeats the four source/API selections. Synchronous `Fin` callbacks, retained or asynchronous refined callbacks, owned,
+repeats the four source/API selections. Retained or asynchronous refined callbacks, owned,
 recursive and dependent Subtypes, plus generic Subtypes beyond the closed `GenericNat` alias, still need
 separate acceptance.
 

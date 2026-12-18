@@ -1318,7 +1318,7 @@ This table describes the prepared Alpha wheel used above. Names such as `Payload
 
 `Payload` is a frozen dataclass. It copies bytes and sequence inputs into `bytes` and `tuple`. Alpha uses unsigned 32-bit integers, so pass integers from 0 through 4,294,967,295. Generated validation rejects out-of-range inputs before calling Lean.
 
-Alpha's `round_trip` toggles `enabled`, increments `count`, and preserves the label, bytes, and values. Its callback fixture also adds two to the callback result: the example callback produces 42, and Lean returns 44.
+Alpha's `round_trip` toggles `enabled`, increments `count`, and preserves the label, bytes, and values. `with_callback` calls your callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example.
 
 Use `with` for `Box` and the `Transform` returned by `make_adder`. Both release their Lean resources when the block exits, including on exceptions. `close()` is idempotent; a closed `Box` raises `DisposedResourceError` on reuse. Ordinary copied `Payload` values need no cleanup.
 

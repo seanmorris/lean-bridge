@@ -742,6 +742,6 @@ Required questions identify the declaration, reason, and closed choices. Current
 | Duplicate public names | Qualify, rename, or exclude the conflicting names. |
 | Several Binding IR documents | Select the intended component. |
 
-Analysis stays noninteractive unless `--interactive` is supplied. The CLI does not rewrite Lean source or generate a guessed adapter. Resolve required questions before `build`.
+Analysis never prompts. It reports each required decision in `prompts` and exits with code 2; `--interactive` is recorded in the result and changes nothing else. The CLI does not rewrite Lean source or generate a guessed adapter. Resolve each reported decision in `lean-bridge.exports.json` or the Lean source, then run `analyze` again before `build`.
 
 The [analyzer contract](../../src/analyze/README.md) and [Binding IR contract](../../src/binding-ir/README.md) define those boundaries. For a blocked command, use the [diagnostic table](diagnostics.md#match-the-diagnostic).

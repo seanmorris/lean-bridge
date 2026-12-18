@@ -2226,7 +2226,7 @@ npm start --silent
 Expected output:
 
 ```json
-{"box":41,"identity":true,"payload":[true,9,"consumer","007fff",[1,5,13]],"callback":42,"closure":42}
+{"box":"41","identity":true,"payload":[true,"9","consumer","007fff",["1","5","13"]],"callback":"42","closure":"42"}
 ```
 
 Register the output listeners before awaiting initialization. `php.run()` returns an exit status; its return value does not contain the PHP output.

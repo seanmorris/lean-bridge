@@ -779,7 +779,9 @@ consume the original owner. Borrowed values must be retained before transfer. A
 call cannot transfer its own result's anchor or an ancestor of that anchor.
 
 Call `get()` again when you need a fresh lifetime check. A previously obtained
-C++ reference does not check later access automatically; copied resource wrappers
+C++ reference does not check later access automatically. It stays valid only
+while at least one `Value<T>` copy remains open: closing or destroying the last
+copy frees the storage the reference points into. Copied resource wrappers
 still reject use after their borrowed lifetime ends. Resource equality uses Lean
 identity, including when the two wrappers belong to different result owners.
 
@@ -1023,7 +1025,7 @@ Its generated `lean_alpha.hpp` defines the available API.
 
 ## Types, errors, and cleanup
 
-`Payload` owns its `std::string` and `std::vector` fields. `round_trip` toggles `enabled`, increments `count`, and preserves the other values. Alpha adds two to the host callback result, giving 44 in the example. Scalar values use `std::uint32_t`.
+`Payload` owns its `std::string` and `std::vector` fields. `round_trip` toggles `enabled`, increments `count`, and preserves the other values. `with_callback` calls the host callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example. Scalar values use `std::uint32_t`.
 
 `Box` and returned `Transform` objects are move-only. Their destructors release the Lean resources, including when an exception unwinds the stack. Call `close()` for early release; repeated close is safe. `identity()` returns a reference to the same wrapper, so its lifetime cannot exceed the owning object. Copied payloads need no explicit cleanup.
 

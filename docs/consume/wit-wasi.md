@@ -56,7 +56,7 @@ local load-admission ceiling of 8.
 
 The [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)
 runs those four selections on the pinned Wasmtime 42.0.1 C API. The local
-archive does not establish its hosted glibc 2.38 result. Synchronous `Fin` callbacks, retained or asynchronous refined callbacks, owned
+archive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned
 values, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
 plus constructor/source entry counts, remain separate work.
 
@@ -1501,7 +1501,7 @@ The [installed structural checks](../evidence/structural-subtype-promotion-20261
 cover primitive `Nat`, `String` and `UInt8` bases, mixed `Fin`, transparent
 aliases with distinct constructor choices, and one closed `List` specialization.
 They cover both author routes.
-Synchronous `Fin` callbacks, retained or asynchronous refined callbacks and owned
+Retained or asynchronous refined callbacks and owned
 Subtypes remain unsupported. These local runs do not measure dispatch
 counts or establish hosted release-floor acceptance.
 

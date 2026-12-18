@@ -1280,7 +1280,7 @@ Input buffers may borrow application storage for the call. Returned buffers carr
 
 ## Types, errors, and cleanup
 
-Alpha's scalar values use `uint32_t`. Strings, bytes, and arrays pair a pointer with an explicit length; a string need not be null-terminated. `round_trip` returns copied buffers, toggles `enabled`, and increments `count`. Alpha adds two to the host callback result, giving 44 in the example.
+Alpha's scalar values use `uint32_t`. Strings, bytes, and arrays pair a pointer with an explicit length; a string need not be null-terminated. `round_trip` returns copied buffers, toggles `enabled`, and increments `count`. `lean_alpha_with_callback` calls the host callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example.
 
 Check each status before reading an output. Error messages carry `message_length`; the example prints them with `fwrite` instead of assuming a terminator.
 

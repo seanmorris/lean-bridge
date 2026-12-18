@@ -1239,8 +1239,11 @@ Keep calls and handles in the creating process, Perl interpreter and thread.
 Calls and fresh imports reject inherited runtime state after a fork. Automatic
 cleanup discards inherited wrappers without entering Lean or changing the
 parent's resources. Start a fresh process before importing the module when
-process isolation is needed. Cross-interpreter handles, retained host callbacks,
-asynchronous calls and iterators are not supported.
+process isolation is needed. Cross-interpreter handles are not supported.
+Synchronous packages do not retain host callbacks or deliver results
+asynchronously: [task packages](#wait-for-a-task-or-read-a-stream) and
+[worker callbacks](#pass-a-callback-to-a-lean-worker) cover those, and
+iterators come from [immediate iterator](#read-an-immediate-iterator) packages.
 
 ### Verify the installation
 
