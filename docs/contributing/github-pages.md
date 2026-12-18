@@ -88,7 +88,11 @@ The tar contains the exact inventory, including `.nojekyll` and React navigation
 
 ## Review the deployment workflow
 
-The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Its build job installs dependencies, checks TypeScript and tests, rebuilds the demos, rejects stale generated files, assembles the site, and runs all three browser engines.
+The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Both three-engine browser suites run in parallel against one assembled site. Packaging waits for both to pass.
+
+For guide Markdown, styles, layout templates and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Runtime tests, benchmark assertions, generated-file checks and browser audits run on both paths.
+
+Any other change or an unavailable baseline triggers the full build. Use a manual dispatch to force recompilation, or run `npm run demos:verify` locally.
 
 Pull requests run the checks, package the site locally, and upload audit reports, but do not upload or deploy a Pages artifact. Non-pull-request runs upload the checked tar as `github-pages`, then a separate job deploys it to the `github-pages` environment. A manual dispatch can select a ref, so review that ref before starting a deployment.
 
