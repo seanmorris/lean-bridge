@@ -15,7 +15,7 @@ import { validateBindingIr } from '../src/binding-ir/contract.mjs';
 import { generateJavaScriptPackage } from '../src/backends/javascript/generate.mjs';
 import { componentScalarTypes, scalarCopyLimit } from '../src/abi/component-scalars.mjs';
 import { cliUsage, cliExitCodes, parseCliArguments } from '../src/cli/contract.mjs';
-import { renderTypeDocuments } from './generate-type-docs.mjs';
+import { renderTypeDocuments, typeEvidencePath } from './generate-type-docs.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../', import.meta.url));
 export const referenceNames = Object.freeze(['cli', 'package-api', 'types', 'algorithms']);
@@ -168,7 +168,7 @@ export async function renderReferenceDocuments({
 			, `[Benchmark source](../../${item.directory}/${item.benchmark}) · [Correctness tests](../../${item.directory}/test.mjs)`
 		].join('\n')).join('\n\n')
 	};
-	const documents = { ...typeDocuments.documents };
+	const documents = { ...typeDocuments.documents, [typeEvidencePath]: typeDocuments.evidence };
 	for(const name of referenceNames)
 	{
 		const template = await readFile(path.join(root, 'site/reference', `${name}.md`), 'utf8');

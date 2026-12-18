@@ -7,7 +7,8 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
 import {
-	renderTypeTable, typeGuideProfiles
+	renderTypeEvidenceBlock, renderTypeTable, typeEvidenceFragment
+	, typeGuideProfiles
 } from "../../scripts/generate-type-docs.mjs";
 import {
 	typeSurfaceCells, validateTypeSurface
@@ -139,20 +140,26 @@ test("complete dependent-signature promotion renders every consumer guide", asyn
 		const source = renderTypeTable({
 			document: proposed, ...contracts
 		}, profiles, "reference/types.md");
-		assert.match(source
-			, /\[Complete hosted dependent-signature acceptance\]\(evidence\/dependent-signatures-hosted-20261028\/index\.json\)/u
+		// The tested scope is on the evidence page; the guide row links to its block.
+		const block = renderTypeEvidenceBlock({
+			document: proposed, ...contracts
+		}, guide, "dependent");
+		assert.match(block
+			, /\[Complete hosted dependent-signature acceptance\]\(\.\.\/evidence\/dependent-signatures-hosted-20261028\/index\.json\)/u
 			, guide);
-		assert.match(source
+		assert.match(block
 			, /explicit `Nat` bound followed by `Fin bound`/u, guide);
-		assert.match(source
+		assert.match(block
 			, /Dependent results, fields, callbacks, owned values/u, guide);
 		const row = generatedRow(source, "Dependent parameters and results");
 		assert.ok(row, guide);
+		assert.ok(row.includes(`#${typeEvidenceFragment("dependent", guide)})`)
+			, guide);
 		assert.match(row
 			, /Ordinary source: Installed checks passed\. Reviewed IR: Installed checks passed/u
 			, guide);
 		assert.match(row, /payload < the live earlier bound/u, guide);
-		assert.match(row, /no proof value crosses the host boundary/u, guide);
+		assert.match(block, /no proof value crosses the host boundary/u, guide);
 	}
 	assert.deepEqual([...seenProfiles].sort()
 		, [...dependentSignatureCompleteProfiles].sort());
