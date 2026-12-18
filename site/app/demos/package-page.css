@@ -1,0 +1,163 @@
+/* Shared workbench surfaces for the package gallery. */
+.package-page.workbench-page .hero {
+	min-height: 0;
+	padding: 2.5rem 0;
+	gap: 2rem;
+}
+.package-page.workbench-page .hero h1 {
+	font-size: clamp(36px, 4.9vw, 66px);
+}
+.package-page .lab {
+	position: relative;
+	margin: 24px auto;
+	background: #101d31;
+	border: 1px solid #293d54;
+	border-radius: 9px;
+	overflow: hidden;
+	color: #edf7ff;
+}
+.package-page #runtime-status {
+	padding: 12px 20px;
+	color: #adf7b6;
+	background: #0c1728;
+	font:
+		13px ui-monospace,
+		monospace;
+}
+.package-page .lab-host {
+	padding: clamp(12px, 2vw, 26px);
+	line-height: 1.5;
+}
+.lab-host .row,
+.lab-host .toolbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.lab-host .toolbar {
+	margin-bottom: 18px;
+}
+.lab-host .split {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+.lab-host .surface {
+	padding: 14px;
+	background: #091526;
+	border: 1px solid #2c425b;
+	border-radius: 6px;
+	min-width: 0;
+}
+.lab-host h2,
+.consumer h2 {
+	font-size: clamp(22px, 2vw, 32px);
+	margin: 0 0 8px;
+	letter-spacing: -0.035em;
+}
+.lab-host p,
+.consumer p {
+	color: #b3c9df;
+	margin: 0.6em 0;
+}
+.lab-host b,
+.lab-host output {
+	color: #adf7b6;
+}
+.lab-host svg,
+.lab-host canvas {
+	display: block;
+	max-width: 100%;
+	width: 100%;
+	touch-action: none;
+}
+.lab-host button,
+.lab-host select,
+.lab-host input[type="number"] {
+	border: 1px solid #425b77;
+	color: #e6f2ff;
+	background: #192e47;
+	padding: 8px 13px;
+	border-radius: 5px;
+	font: inherit;
+	cursor: pointer;
+}
+.lab-host button:hover,
+.lab-host button:focus-visible {
+	border-color: #adf7b6;
+}
+.lab-host button[aria-pressed="true"],
+.lab-host .primary {
+	background: #91e6fb;
+	color: #061827;
+	border-color: #91e6fb;
+	font-weight: 700;
+}
+.lab-host button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.lab-host input {
+	accent-color: #72d8ff;
+	max-width: 100%;
+	vertical-align: middle;
+}
+.lab-host .wide {
+	width: 100%;
+}
+.lab-host .stat {
+	font-size: clamp(19px, 2.3vw, 34px);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+}
+.lab-host .hint {
+	font-size: 14px;
+	color: #b3c9df;
+}
+.lab-host .track {
+	padding: 12px;
+	background: #081221;
+	margin: 12px 0;
+	border-radius: 5px;
+}
+.consumer {
+	padding: 32px 0 64px;
+	border-top: 1px solid #28415a;
+	overflow-wrap: anywhere;
+}
+.consumer pre {
+	padding: 16px;
+	white-space: pre-wrap;
+	background: #0b1727;
+	border: 1px solid #294059;
+	border-radius: 6px;
+	line-height: 1.6;
+	color: #b3f0cf;
+}
+.consumer summary {
+	padding: 12px 0;
+	cursor: pointer;
+	color: #91e6fb;
+}
+@media (max-width: 800px) {
+	.lab-host .split {
+		grid-template-columns: 1fr;
+	}
+	.package-page.workbench-page .hero {
+		display: grid;
+		gap: 14px;
+		padding: 24px 0;
+	}
+}
+.lab-host .counts {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  font-size:clamp(12px,1.15vw,16px);
+  gap:0;
+}
+@media(max-width:540px) {
+  .lab-host :is(.planes,.gates) button { font-size:13px; line-height:1.2; overflow-wrap:anywhere; }
+  .lab-host .counts { font-size:11px; }
+}

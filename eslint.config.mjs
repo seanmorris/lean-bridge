@@ -24,6 +24,7 @@ const typedBindings = {
 const browserFiles = [
 	'demos/{gallery,shared/{site-nav,proof-viewer}}.mjs'
 	, 'demos/lean-*/workbench.mjs'
+	, 'demos/lean-backoff/worker.mjs'
 	, 'demos/lean-dijkstra/{app,runtime}.mjs'
 	, 'demos/lean-flood-fill/{app,runtime}.mjs'
 	, 'demos/lean-union-find/{app,runtime}.mjs'
@@ -115,6 +116,8 @@ export default [
 			, 'demos/lean-myers/runtime/lean-myers.mjs'
 			, 'demos/lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs'
 			, 'demos/lean-tutte/runtime/lean-tutte.mjs'
+			, 'demos/lean-{backoff,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'
+			, 'demos/shared/gallery-B_oBBdJw.mjs'
 			, 'result*/**'
 		]
 	}
