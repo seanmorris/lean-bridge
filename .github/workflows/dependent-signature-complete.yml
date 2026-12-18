@@ -2,6 +2,8 @@ name: Complete dependent-signature acceptance
 
 on:
   push:
+    branches: [master]
+    tags: ['**']
     paths:
       - ".github/workflows/dependent-signature-complete.yml"
       - "docs/consume/**"

@@ -2,6 +2,8 @@ name: Complete optional-parameter matrix
 
 on:
   push:
+    branches: [master]
+    tags: ['**']
     paths:
       - ".github/workflows/optional-parameter-complete.yml"
       - "docs/evidence/optional-parameter-hosted-*/**"

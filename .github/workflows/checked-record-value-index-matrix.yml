@@ -2,6 +2,8 @@ name: Checked-record value-index matrix
 
 on:
   push:
+    branches: [master]
+    tags: ['**']
     paths:
       - ".github/workflows/checked-record-value-index-matrix.yml"
       - "docs/evidence/checked-record-value-index-*/**"
