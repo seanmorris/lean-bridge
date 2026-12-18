@@ -139,11 +139,20 @@ const checkGuide = async (page, noScript, guide) => {
 		await page.waitForFunction(desktop => globalThis.document.querySelector(".doc-navigation").open === desktop,
 			width > 760);
 		await page.evaluate(() => globalThis.scrollTo(0, 0));
-		const dimensions = await page.evaluate(() => ({
-			width: globalThis.innerWidth
-			, scrollWidth: globalThis.document.documentElement.scrollWidth
-		}));
+		const dimensions = await page.evaluate(() => {
+			const layout = globalThis.document.querySelector(".docs-layout");
+			const outline = layout.querySelector(".doc-outline").getBoundingClientRect();
+			const article = layout.querySelector("main article").getBoundingClientRect();
+			const gap = parseFloat(globalThis.getComputedStyle(layout).columnGap);
+			const edge = outline.width ? outline.left - gap : layout.getBoundingClientRect().right;
+			return {
+				width: globalThis.innerWidth
+				, scrollWidth: globalThis.document.documentElement.scrollWidth
+				, unusedWidth: edge - article.right
+			};
+		});
 		assert.ok(dimensions.scrollWidth <= width, `${guide.id}: page overflow at ${width}px`);
+		assert.ok(Math.abs(dimensions.unusedWidth) <= 1, `${guide.id}: article must fill its column at ${width}px`);
 		const containers = await checkContainedContent(page);
 		for(const container of containers)
 		{
