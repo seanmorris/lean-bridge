@@ -1,0 +1,67 @@
+/** @file Exercise SMGen navigation without relying on the browser's cache policy. */
+import assert from 'node:assert/strict';
+
+/**
+ * Check prefetch intent, primary activation and native interaction paths.
+ *
+ * @param browser - Playwright browser.
+ * @param home - Preview root including deployment prefix.
+ */
+export async function checkLinks(browser, home)
+{
+	const page = await browser.newPage();
+	try
+	{
+		await page.goto(home);
+		const hints = page.locator('link[rel="prefetch"][as="document"]');
+		const target = home + 'docs/';
+		const link = page.locator('.site-links a').filter({ hasText: /^Docs$/ });
+		// A quick pass over a link must not queue a fetch. Exercise a nested target.
+		const card = page.locator('.demo-card h3').first();
+		await card.evaluate(el => {
+			for(const type of ['mouseover', 'mouseout'])
+				el.dispatchEvent(new globalThis.MouseEvent(type, { bubbles: true }));
+		});
+		await link.hover();
+		await hints.first().waitFor({ state: 'attached', timeout: 3000 });
+		assert.deepEqual(await hints.evaluateAll(els => els.map(el => el.href)), [target]);
+		assert.equal(page.url(), home);
+
+		await page.mouse.down();
+		await page.waitForURL(target, { timeout: 3000 });
+		await page.mouse.up();
+		await page.goBack();
+		assert.equal(page.url(), home);
+		const native = await link.evaluate(el => {
+			const cases = [
+				{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }
+				, { altKey: true }, { button: 1 }, { button: 2 }
+			];
+			const down = (anchor, options) => anchor.dispatchEvent(new globalThis.MouseEvent('mousedown', {
+				bubbles: true, cancelable: true, ...options
+			}));
+			return cases.every(options => down(el, options))
+				&& down(globalThis.document.querySelector('.skip-link'))
+				&& down(globalThis.document.querySelector('.site-links a[href^="https:"]'))
+				&& down(globalThis.document.querySelector('.footer-links a[href$=".xml"]'));
+		});
+		assert(native, 'Modified clicks, anchors, offsite links and feeds should remain native');
+
+		// Block the synthetic activation so mouseup happens on the same document.
+		await card.evaluate(el => {
+			const anchor = el.closest('a');
+			anchor.dataset.count = '0';
+			anchor.addEventListener('click', event => {
+				event.preventDefault();
+				anchor.dataset.count = String(Number(anchor.dataset.count) + 1);
+			});
+		});
+		await card.click();
+		assert.equal(await card.evaluate(el => el.closest('a').dataset.count), '1');
+		await link.press('Enter');
+		await page.waitForURL(target, { timeout: 3000 });
+	} finally
+	{
+		await page.close();
+	}
+}

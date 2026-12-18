@@ -294,7 +294,7 @@ For a borrowed callback reply, [anchor the result to a callback argument](existi
 
 If a proof relates two fields, such as the start and end of a span, use a [checked constructor over the payload fields](existing-package.md#export-a-record-with-proof-fields). The caller supplies the fields, not a proof. Lean checks them together and returns only the data.
 
-- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs.
+- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs. See the [C and C++ checks](../evidence/nested-checked-record-native-20261016/index.json).
 - **Inherited records:** The [`Span → Ticket → Stamped` example](../evidence/inherited-checked-record-promotion-20261018.md) uses independently selected parent and child constructors. It does not cover value-carrying receiver-dependent fields.
 - **Closed indices:** `Nat`, `Bool` and `String` indices stay in [type metadata](../evidence/checked-record-value-index-matrix-promotion-20261020.md). They are not host fields.
 - **Proof-only records:** Declare the record with `: Type` and select a nullary constructor such as `def mkWitness : Option Witness`. The host still passes an empty record, distinct from null, omission or a default. If the record also has a `Unit` field, keep it.

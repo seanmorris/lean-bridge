@@ -1,0 +1,87 @@
+# Lean Bridge on SMGen
+
+SMGen builds the published documentation and gallery. React hydrates only
+the workbench on each demo page. Navigation uses ordinary document loads.
+From the repository root, `npm run demos:site` stages `build/github-pages/`;
+`npm run site:check` audits that exact output. The preview commands below
+use a separate `site-smgen/dist/` so they never replace the Pages candidate.
+
+## Preview locally
+
+Use a Git checkout with Node.js 22, PHP 8.1+ with YAML and XMLWriter, Pandoc,
+Bash, GNU findutils and Chromium.
+Install the repository dependencies once with `npm ci`
+if they aren't already installed. Then, from the repository root:
+
+```sh
+npm --prefix site-smgen ci --ignore-scripts
+LEAN_BRIDGE_SITE_BASE=/lean-bridge/ npm --prefix site-smgen run build
+npm --prefix site-smgen test
+npm --prefix site-smgen run preview
+```
+
+Open the loopback URL printed by the preview server. Omit
+`LEAN_BRIDGE_SITE_BASE` to build at the domain root. Rerun the build after
+editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chromium at
+`/usr/bin/chromium`, or Playwright's Chromium (`npx playwright install chromium`).
+
+## Where to edit
+
+- Edit guides in their original Markdown files. The route list, navigation
+  order and demo metadata come from `../site/registry.mjs`.
+- Edit the static layout in `templates/`. SMGen and Pandoc render the guides.
+  `guides.mjs` preserves link targets and highlights code at build time.
+  Guides work without JavaScript. Search loads its index on demand.
+- `links.mjs` adapts SMGen’s hover and mouse-down behavior for internal
+  pages. A 75 ms hover hints that the browser should fetch the HTML, unless
+  the connection reports data saving or 2G. Shortcuts, external links,
+  downloads and same-page fragments keep their native behavior.
+- Edit interactive demos in `../site/app/`. Only demo pages load React.
+  The build uses the existing styles and prebuilt WebAssembly runtimes.
+  It checks Lean source hashes against the receipts; it does not recompile
+  Lean or create new proof evidence.
+- `check.mjs` exercises all guides and demos in Chromium, tests the generated
+  search index and checks the Pages inventory for clean builds.
+
+## Guide search
+
+SMGen invokes the pinned local `smgen-search` command to build `search.bin`
+from current guides. No full-text JSON index ships. The first focus on the
+search field fetches the binary index and reader in parallel. With data
+saving enabled, typing starts the fetch instead.
+
+Titles and aliases use the existing language-aware ranking, including short
+names such as C, C# and JS. To add a synonym, edit the guide's `searchAliases`
+in `../site/registry.mjs`. Body search checks all normalized query terms against
+per-guide Bloom filters. It can return an occasional false positive and does
+not require an exact phrase. Results link only to the registered guide routes.
+
+## Ask Lean Bridge
+
+Current guides use [smgen-assistant](https://github.com/seanmorris/smgen-assistant).
+The build reads the same Markdown as search after the renderer assigns final
+heading IDs. The corpus excludes legacy pages and demo workbenches. Configure
+the prompt and model in `.smgen-assistant.yaml`.
+
+On compatible WebGPU devices, open the assistant in the lower right to load
+the documentation. The first question downloads the model (about 880 MB)
+from the model host. Questions and answers stay in the browser. Search and
+ordinary links work without WebGPU. The browser checks simulate the adapter
+and validate the citations without downloading a model.
+
+## Discovery and updates
+
+Edit guide summaries in `descriptions.json` using the registry ID. Demo
+summaries come from `../demos/manifest.json`. The build shares these summaries
+across page descriptions, Open Graph, JSON-LD, `llms.txt` and the docs RSS feed.
+SMGen groups the machine-readable index by workflow in `.smgen.yaml`.
+
+`sitemap.xml` and `llms.txt` list current pages only. The 404 and legacy guides
+stay available with `noindex`. The sitemap dates guides by their last committed
+source edit. `rss.xml` lists the 20 most recently changed guides, one item per
+guide. Use a full checkout for complete dates. Shallow history can omit older
+guides from RSS; a checkout boundary is not a publication date.
+
+SMGen is pinned to a [GitHub revision](https://github.com/seanmorris/smgen/commit/04af8b116317724863af544c023818eb8b67d135)
+in this directory's package manifest and lockfile. Update both together
+when changing the generator.

@@ -22,6 +22,17 @@ test("old receipt path filters see every installed release and replay transition
 		assert.ok(finRefinementNormalizationPaths.includes(path), path);
 });
 
+test("the author guide split preserves the generated type reference for older receipts", async () => {
+	const path = "docs/reference/types.md";
+	const prior = "d6d1bf036c0ac7133ea8a3a71fb8800aefbcf88eff66db06261ccfbd5e03546d";
+	const live = await readFile(path, "utf8");
+	const restored = beforeFinRefinementSource(path, live, prior);
+	assert.equal(sha256(restored), prior);
+	assert.notEqual(restored, live);
+	const drift = live + "\n";
+	assert.equal(beforeFinRefinementSource(path, drift, prior), drift);
+});
+
 test("receiver receipts can stop before either TypeScript documentation revision", async () => {
 	const paths = [
 		"docs/evidence/owned-javascript-borrows-20261001.md"

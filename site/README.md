@@ -1,6 +1,6 @@
 # Develop the documentation site
 
-This directory owns the React presentation layer. Lean algorithms, C bridges, runtime APIs, proof sources, and benchmarks remain in `demos/`.
+[SMGen](../site-smgen/README.md) renders the published pages. This directory owns the registry, shared styles, React workbenches and browser checks. Lean algorithms, C bridges, runtime APIs, proof sources, and benchmarks remain in `demos/`.
 
 The site renders the documentation and all registered workbenches, including the squared-rectangle visual construction. Build-and-publish and consumer guides share searchable Markdown, grouped navigation, and previous/next links. Concepts, reference material, and Contributing support those two workflows. Building this site does not publish an algorithm package.
 
@@ -10,10 +10,11 @@ Use Node.js 22.22.0 or newer. The Pages workflow pins 22.23.2. Run commands from
 
 ```sh
 npm ci --ignore-scripts
+npm --prefix site-smgen ci --ignore-scripts
 npm run site:dev
 ```
 
-The development server serves the existing demo artifacts through the same allowlist as the static assembler. If they are missing or stale, run `npm run build:demos` first. Canonical Markdown is compiled before startup; restart the command after changing a guide. TSX and CSS use Vite's development updates.
+For React workbench development only, the legacy development server serves the existing demo artifacts through the same allowlist as the static assembler. If they are missing or stale, run `npm run build:demos` first. Canonical Markdown is compiled before startup; restart the command after changing a guide. TSX and CSS use Vite's development updates.
 
 ## Build and check
 
@@ -24,6 +25,7 @@ npm run bootstrap
 npm run test:docs
 npm run test:docs:proof
 npm run demos:verify
+npm run site:check
 SITE_BROWSERS=chromium,firefox,webkit npm run site:browser
 DEMO_BROWSERS=chromium,firefox,webkit npm run demos:browser
 ```
@@ -70,13 +72,12 @@ The npm API examples use compiler-captured fixtures in `tests/fixtures/documenta
 - The reference generator uses actual CLI help and result schemas, emitted TypeScript declarations, the scalar capability list, and each algorithm's adapter exports and proof receipt. It rejects selected theorems missing from a receipt and Lean sources whose hashes differ. The downstream support table remains owned by `docs/consumer-support.v1.json` and its existing checked guide.
 - Concept examples for Dijkstra, flood fill, and prepared ownership execute against the maintained compiled adapters in `npm run test:docs`. The [prepared-package reference check](../docs/contributing/testing.md#reference-package-examples) also runs the documented imports from installed archives in Node and three browser engines.
 - `registry.mjs` maps the existing demo manifest and canonical Markdown sources to public routes. Register each canonical source once; compatibility pages use separate Markdown sources and remain outside primary navigation and search.
-- `app/routes/guides/` gives each guide a separate route chunk. Guides import generated MDX instead of duplicating prose.
-- `scripts/generate-site-content.mjs` compiles the explicit allowlist with MDX, GFM, and build-time Shiki highlighting. Output lives in `build/site-content`.
-- `site:build` compiles the routes into `build/react-site/client`. `demos:site` combines that output with the raw demo artifacts in `build/github-pages`.
+- `app/routes/guides/` and the generated MDX in `build/site-content` serve the legacy React development shell. `site:test` runs the shared source and reference checks.
+- `site:build` creates a separate SMGen preview. `demos:site` builds the Pages deployment in `build/github-pages` using the registered Markdown, templates and raw demo artifacts.
 - Source-relative Markdown links become documentation routes or revision-pinned GitHub links. Unknown images, raw HTML, private paths, untracked source links, and broken fragments fail generation.
-- Documentation search loads its separate index only on use. Prose pages do not import or request a Wasm runtime. The initial JavaScript budget is 200 KiB gzip per landing or documentation page.
-- `app/components/DocSidebar.tsx` retains the desktop rail's scroll position across guide navigation and reloads using tab-scoped storage for the deployment base. Mobile navigation leaves that offset intact; blocked storage falls back to in-page memory. Article scroll history remains independent.
-- `demos/shared/site.css` supplies the header styles for both React and standalone pages. `app/root.tsx` and `demos/shared/site-nav.mjs` render the same brand, navigation, active section, and mobile menu. `site:browser` checks their layout and links across all registered demos, along with guide-rail scroll restoration.
+- Documentation search loads its separate index only on use. Prose pages do not import or request a Wasm runtime. The initial JavaScript budget is 8 KiB gzip per landing or documentation page.
+- `site-smgen/navigation.mjs` retains desktop rail position in tab-scoped storage. Mobile navigation leaves it intact. When storage is blocked, a guide click can still transfer the offset to the next guide.
+- `site-smgen/templates/page.smgen.php` renders the shared header. `site:browser` checks its layout and links across all demos and tests guide-rail scroll restoration.
 - `app/components/ProofViewer.tsx` owns source loading and controls. Framework-neutral proof services verify hashes and construct checker payloads; legacy pages use the same services.
 - `BenchmarkPanel.tsx` owns one scoped controller and prepared solver. The controller owns metric and histogram leaves. Unmount disposes observers, listeners, animation frames, and prepared handles.
 - Each React route supplies its benchmark copy and summary projection; workload modules and sample counts stay unchanged. `app/components/demo-page.css` supplies shared proof, receipt, and benchmark styling.

@@ -298,6 +298,1843 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": ".github/workflows/consumer-matrix.yml",
+      "previousSha256": "13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00",
+      "currentSha256": "2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1",
+      "edits": [
+        {
+          "start": 1357,
+          "current": "    /site-smgen/README.md\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": ".github/workflows/quality.yml",
+      "previousSha256": "588031402f87a2d07c9f8a255328d9bbcf53e021ecc8280a605909994b9c1521",
+      "currentSha256": "6802419f7d4b34f2fc3e2b7df6fb1474a9d1372f21c2ffb1687789e6cb102b24",
+      "edits": [
+        {
+          "start": 2931,
+          "current": "            /site-smgen/README.md\n",
+          "previous": ""
+        },
+        {
+          "start": 6062,
+          "current": "            /site-smgen/README.md\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": "docs/lean/export-decisions.md",
+      "previousSha256": "bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8",
+      "currentSha256": "7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd",
+      "edits": [
+        {
+          "start": 18806,
+          "current": "- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs. See the [C and C++ checks](../evidence/nested-checked-record-native-20261016/index.json).\n",
+          "previous": "- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs.\n"
+        }
+      ]
+    },
+    {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": "tests/documentation-demo-api.test.mjs",
+      "previousSha256": "be8a580dc02b168c2143d7c3375f57fccbaf116b2bf6be02dc85843010d59b7d",
+      "currentSha256": "24ba4d93fb823457cc61c777a38cffe49f07b19d3952589165dd8e5cfcaacdc8",
+      "edits": [
+        {
+          "start": 863,
+          "current": "\tassert.match(sparse(consumers), /^ {4}\\/site-smgen\\/README\\.md$/mu);\n\tassert.equal(sparse(demos), sparse(consumers).replace(\"/site-smgen/README.md\", \"/site-smgen/\"));\n",
+          "previous": "\tassert.equal(sparse(demos), sparse(consumers).replace(\"    /site/\\n\", \"    /site/\\n    /site-smgen/\\n\"));\n"
+        }
+      ]
+    },
+    {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": "tests/helpers/core-contract-evidence-tests.mjs",
+      "previousSha256": "31f6a8b115d572fbf3c0e8f4526c3151d241001aa2c260c311f6fd44b9bbd5a6",
+      "currentSha256": "cf5a956a3a58a9c94359f69e490cc096874450362e7cbba9b53341b3ea4e1d6d",
+      "edits": [
+        {
+          "start": 9669,
+          "current": "\t// The consolidated guide links to fewer archives. Check the distinct\n\t// receipt and index forms rather than imposing a minimum on the prose.\n\tassert.ok(expected.has(\n\t\t\"docs/evidence/nested-checked-record-browser-20261016/index.json\"));\n",
+          "previous": "\tassert.ok(expected.size > 20);\n"
+        },
+        {
+          "start": 10119,
+          "current": "\tconst tracked = [...expected, \"docs/evidence/unrelated/index.json\"];\n",
+          "previous": ""
+        },
+        {
+          "start": 10307,
+          "current": "\t\t\tdocument, reference, tracked))\n",
+          "previous": "\t\t\tdocument, reference, [...expected]))\n"
+        }
+      ]
+    },
+    {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": "tests/helpers/core-quality-budget-tests.mjs",
+      "previousSha256": "02be02bf3b0c56b5be074a092e3b9098e8d8beae2bce544a910823f25e4c120d",
+      "currentSha256": "012309c32f9100072744b693f6275431e933535b6c5fadc79a431f7c22222045",
+      "edits": [
+        {
+          "start": 5137,
+          "current": "\t\t, \"/poc/\", \"/schema/\", \"/scripts/\", \"/site/\", \"/site-smgen/README.md\"\n\t\t, \"/src/\", \"/tests/\"\n",
+          "previous": "\t\t, \"/poc/\", \"/schema/\", \"/scripts/\", \"/site/\", \"/src/\", \"/tests/\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": "tests/helpers/nominal-subtype-entry-promotion-tests.mjs",
+      "previousSha256": "974cb017fd176e3b8f02d205d1cfc264df9d25744648bce9c5ba45a1ad9968cc",
+      "currentSha256": "7749dd75aed1617461c301a2ce2ecdb692939f085ab54b9a33731b4790205e81",
+      "edits": [
+        {
+          "start": 3230,
+          "current": "\t// Replay the insertion against its actual input, not an already promoted guide.\n\tconst sources = {};\n\tfor(const [name, path] of Object.entries(nominalSubtypeEntryDocumentationPaths))\n\t{\n\t\tconst chunks = [];\n\t\tfor await(const chunk of gitSourceBytes(implementation, path)) chunks.push(chunk);\n\t\tsources[name] = Buffer.concat(chunks).toString(\"utf8\");\n\t}\n",
+          "previous": "\tconst sources = Object.fromEntries(await Promise.all(\n\t\tObject.entries(nominalSubtypeEntryDocumentationPaths).map(\n\t\t\tasync ([name, path]) => [name, await readFile(path, \"utf8\")]\n\t\t)\n\t));\n"
+        },
+        {
+          "start": 3652,
+          "current": "\tfor(const [name, text] of Object.entries(rendered))\n",
+          "previous": "\tfor(const text of Object.values(rendered))\n"
+        },
+        {
+          "start": 3708,
+          "current": "\t\tconst [claim, ...duplicates] = text.split(\"\\n\\n\").filter(paragraph =>\n\t\t\tparagraph.includes(\"nominal-subtype-entry-promotion-20261026.md\"));\n\t\tassert.equal(duplicates.length, 0, name);\n\t\tassert.match(claim, /instrumented/u);\n\t\tassert.match(claim, /unmodified/u);\n\t\tconst live = await readFile(nominalSubtypeEntryDocumentationPaths[name], \"utf8\");\n\t\tassert.equal(live.split(claim).length, 2, name);\n",
+          "previous": "\t\tassert.match(text, /instrumented/u);\n\t\tassert.match(text, /unmodified/u);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "3f40bb9a99c2b909e2ba84213ca0bdc3b1f827de",
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "494ec3224bd6cdc5fa8d23c4c4efebddd41bf59fff57d63db053c5194a0e592e",
+      "currentSha256": "af1429484e69e5ffb1009a5bfd2acb4b070ea9436a4c532d86a8fc20d90ff0e2",
+      "edits": [
+        {
+          "start": 78134,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 95329,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 111630,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 126398,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 135680,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 145305,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 168689,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 181658,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 196553,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 209337,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 222557,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 231090,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 239520,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 248537,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 256911,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 276191,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 286030,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 298165,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 316763,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 326059,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 338742,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 347997,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 357280,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 366413,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 375272,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 382659,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 390583,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 401229,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 415335,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 422433,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 432662,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 440406,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 446780,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 452943,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 459040,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 465561,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 473227,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 482521,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 493743,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 503440,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 524575,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 533140,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 544148,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 576033,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 582662,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 592921,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 613794,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 622317,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 633267,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 664785,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 674004,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 681344,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 693627,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 700487,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 709515,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 723541,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 734583,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 748631,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 759377,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 771448,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 782736,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 791319,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 797777,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 806163,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 823753,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 844749,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 900090,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1012152,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1072393,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1073069,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1079787,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1080658,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1086385,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1087259,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1093487,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1094367,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1100987,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1101861,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1108037,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1108917,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1115647,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1116518,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1126799,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1137621,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1139132,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1149508,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1150220,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1157379,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1158106,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1167344,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1168530,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1177458,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1178648,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1189219,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1192591,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1221780,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1225134,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1252059,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1255413,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1285045,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1288380,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1324846,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1329790,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1351422,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1351581,
+          "current": "          \"sha256\": \"6802419f7d4b34f2fc3e2b7df6fb1474a9d1372f21c2ffb1687789e6cb102b24\"\n",
+          "previous": "          \"sha256\": \"588031402f87a2d07c9f8a255328d9bbcf53e021ecc8280a605909994b9c1521\"\n"
+        },
+        {
+          "start": 1355638,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1373959,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1378318,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1393626,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1398010,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1417014,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1418495,
+          "current": "          \"sha256\": \"7139e5f01625499bcce2875f958124672bd1c98b1e9fc23749383ba01786b0dd\"\n",
+          "previous": "          \"sha256\": \"bdce3f1c6d1310db84dc29abd7df08894180abad50875b1f9903405cd22cf2c8\"\n"
+        },
+        {
+          "start": 1428642,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1451788,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        },
+        {
+          "start": 1951925,
+          "current": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
+          "previous": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "c95d3ea3770d2fa4f49f44e89f02b2147d0b1574",
+      "path": "tests/documentation-demo-api.test.mjs",
+      "previousSha256": "6821ab9ece3e77f0e9347fc546f7a61c99fb2b6dc2d7068d544ab04f5a2772fa",
+      "currentSha256": "be8a580dc02b168c2143d7c3375f57fccbaf116b2bf6be02dc85843010d59b7d",
+      "edits": [
+        {
+          "start": 863,
+          "current": "\tassert.equal(sparse(demos), sparse(consumers).replace(\"    /site/\\n\", \"    /site/\\n    /site-smgen/\\n\"));\n\tassert.match(demos, /git fetch --no-tags --filter=blob:none --unshallow origin \"\\$GITHUB_SHA\"/u);\n\tassert.equal(packageDocument.scripts[\"demos:site\"], \"node site-smgen/build.mjs --pages\");\n\tassert.equal(packageDocument.scripts[\"demos:verify\"], \"npm run build:demos && npm run demos:verify:artifacts\");\n\tassert.match(demos, /if: steps\\.baseline\\.outputs\\.reuse != 'true'\\n +run: npm run demos:verify\\n/u);\n\tassert.match(demos, /node scripts\\/check-demo-proofs\\.mjs\\n +npm run demos:verify:artifacts/u);\n\tassert.ok(demos.indexOf(\"run: npm run site:check\") > demos.indexOf(\"run: npm run demos:verify\"));\n",
+          "previous": "\tassert.equal(sparse(demos), sparse(consumers));\n"
+        },
+        {
+          "start": 2350,
+          "current": "\t\t, /run: npm run site:typecheck && npm run site:test:prepared\\n/u);\n",
+          "previous": "\t\t, /run: npm run site:typecheck && npm run site:test/u);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "a90384d5544c3e76c1b111735bdd73289f9adf7e",
+      "path": "docs/reference/types.md",
+      "previousSha256": "d6d1bf036c0ac7133ea8a3a71fb8800aefbcf88eff66db06261ccfbd5e03546d",
+      "currentSha256": "a82e78e6370de2031565c0188a2fceceedec2d80d47befe6894f607c3eb4262b",
+      "edits": [
+        {
+          "start": 322,
+          "current": "",
+          "previous": "[Hosted owned checked-record acceptance](../evidence/owned-checked-record-promotion-20261026-aligned.md) binds eleven immutable archives to exactly 170 cells across seventeen profiles and both source routes. The acyclic Booking carries a copied checked Window; Claim retains its Ticket resource and checked quota. Full packages check borrowed and transferred inputs before ownership moves, project leased proof-free results, and exercise synchronous host callbacks and returned Lean closures. Standalone result-only packages expose Claim results without checked-input, transfer or callback metadata. Native PHP and PHP-Wasm have independent archives. Grant and its nested Subtype, arbitrary owned containers, recursive owned graphs, retained or asynchronous callbacks, other predicates, dispatch cost and peak memory are not covered.\n\n[Complete hosted direct proof-erasure acceptance](../evidence/direct-proof-erasure-hosted-20261030/index.json) binds ten immutable installed-package archives, their same-run aggregate receipt, and a fresh-Lean refusal to all 204 proof cells across seventeen profiles, both author routes and six direct positions. Proof-only parameters, fields and synchronous callback positions have no runtime slot; proof-free public signatures omit them. A proof-valued export is refused. The evidence does not erase runtime data, refinement checks or assumptions from assurance metadata, and it does not establish host-supplied proofs or arbitrary proof-bearing data structures.\n\n"
+        },
+        {
+          "start": 2504,
+          "current": "",
+          "previous": "[Structural Subtype packages](../evidence/structural-subtype-promotion-20261011.md) have installed checks across all seventeen profiles on both source routes. The fixtures cover primitive leaves inside Array, List, Option, products and Except, mixed Fin, transparent aliases and one closed List specialization. [Nominal npm checks](../evidence/nominal-subtype-npm-acceptance-20261011.md) add the tested Nat record/variant fields, aliases and constructor-free results on Node 22.23.2 with strict TypeScript. [Nominal C/C++ checks](../evidence/nominal-subtype-native-acceptance-20261011.md) add those Nat forms on both source routes in Linux x64/glibc 2.36, including standalone result-only packages. [Nominal Perl checks](../evidence/nominal-subtype-perl-acceptance-20261012.md) add those Nat fields, aliases and constructor-free results on all four pinned ABIs via prebuilt-only and build-xs installation on Linux x64/glibc 2.36. [Nominal Python checks](../evidence/nominal-subtype-python-acceptance-20261012.md) add those Nat forms on CPython 3.11 and 3.12 using the same reproduced wheel, offline installation and relocated replay. [Nominal Ruby checks](../evidence/nominal-subtype-ruby-acceptance-20261012.md) add those Nat forms on MRI Ruby 3.3.12 through reproduced gems, offline installation and relocated replay on Linux x64/glibc 2.36. [Nominal Rust checks](../evidence/nominal-subtype-rust-acceptance-20261012.md) add those Nat forms with Rust and Cargo 1.90.0, offline crate installation, relocated replay and execution after deleting all consumer sources on Linux x64/glibc 2.36. [Nominal C# checks](../evidence/nominal-subtype-dotnet-20261012.md) add those Nat forms with .NET SDK 8.0.424 and shared framework 8.0.30, offline NuGet installation, relocated replay and source-free deployment on Linux x64/glibc 2.36. [Nominal Java/Kotlin checks](../evidence/nominal-subtype-jvm-20261013.md) add those Nat forms with JDK 22.0.2 and Kotlin 2.2.0, offline installation, relocated replay and source-free deployment of both consumers on Linux x64/glibc 2.36. [Nominal native PHP checks](../evidence/nominal-subtype-php-20261013.md) add those Nat forms with PHP 8.2.33 and Composer 2.5.5, offline installation and weak/strict replay before and after relocation on Linux x64/glibc 2.36. Author/build roots are removed before installation; consumer PHP source remains required at runtime. [Nominal WIT/WASI checks](../evidence/nominal-subtype-wit-promotion-20261013.md) add the tested Nat records, variants, aliases and constructor-free results through the actual Component Model adapter and its required packaged native Lean host. Both source routes reproduce packages from two roots, install offline and replay after relocation on Linux x64/glibc 2.36 with Wasmtime 42.0.1. [Nominal browser checks](../evidence/nominal-subtype-browser-promotion-20261014.md) add the tested Nat fields and constructor-free outputs on both source routes in Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5 pages, React and workers, with reproduced component/runtime archives and missing-asset and lifecycle recovery checks. [Nominal PHP-Wasm checks](../evidence/nominal-subtype-php-wasm-promotion-20261014.md) add both source routes and API modes on wasm32 PHP 8.4.1 in Node 22.23.2 and Chromium 151.0.7922.34. Embedded, Composer and bundled callers pass startup/lazy loading and weak/strict execution twice after relocation; all three reproduced archives are retained. [Nineteen-base npm checks](../evidence/nominal-primitive-subtype-npm-20261014/index.json) extend Node record and variant fields to every admitted primitive base on both source routes, with per-site normalization, constructor-free results, offline installation and relocated JavaScript/strict-TypeScript replay. Complete component/runtime archives are retained. [Nineteen-base Python checks](../evidence/nominal-primitive-subtype-python-20261014/index.json) extend the same nominal fields and constructor-free results to both author routes on CPython 3.11.16 and 3.12.14. Two author roots reproduce each complete wheel; both interpreter floors install it offline after author removal and replay after physical relocation on Linux x64/glibc 2.36 with 64-bit machine words. [Nineteen-base browser checks](../evidence/nominal-primitive-subtype-browser-20261014/index.json) add all four source/API selections in Chromium, Firefox and WebKit pages, React production/Strict Mode and dedicated workers. Source-free bundles run after offline installation of both reproduced npm archives and removal of installed sources. They check missing-asset recovery, React remounts and pending unmounts, and worker restart/disposal using wasm32 payloads. [Nineteen-base C/C++ checks](../evidence/nominal-primitive-subtype-native-20261014/index.json) extend those fields and constructor-free results to both native projections. All four author/API selections reproduce complete packages, install offline after author removal and replay independent C11/GMP and C++20 callers after relocation on Linux x64/glibc 2.36. Both API modes retain native representations and 64-bit machine words. Full APIs check per-site normalization, active branches, caller snapshots, C output preservation and recovery after rejection; standalone result-only packages omit input constructor selections. [Nineteen-base Perl checks](../evidence/nominal-primitive-subtype-perl-20261015/index.json) extend those fields and constructor-free results to all four pinned Perl ABIs through reproduced CPAN component and runtime archives, prebuilt-only and build-xs offline installation after author removal and relocated replay on Linux x64/glibc 2.36 with 64-bit machine words. The four accepted selections ran serially under two frozen revisions with recorded per-run load admission ceilings; four non-accepted launches are preserved and not counted. [Nineteen-base Ruby checks](../evidence/nominal-primitive-subtype-ruby-20261015/index.json) extend the same fields and constructor-free results to both author routes on MRI Ruby 3.3.12. Full and result-only APIs reproduce complete gems, install offline after author removal and replay after physical relocation on Linux x64/glibc 2.36 with 64-bit machine words. [Nineteen-base Rust checks](../evidence/nominal-primitive-subtype-rust-20261015/index.json) extend the same fields and constructor-free results to both author routes using exact Rust representations and 64-bit machine words. Full and result-only APIs reproduce complete crates from two author roots, install offline with fourteen authenticated dependencies after author removal, replay after relocation and execute again after deleting all consumer sources on Rust and Cargo 1.90.0 with Linux x64/glibc 2.36. [Nineteen-base C# checks](../evidence/nominal-primitive-subtype-dotnet-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact C# representations and 64-bit machine words. Full and result-only APIs reproduce complete NuGet packages from two author roots, install offline after author removal, replay after relocation and execute again after deleting all consumer sources on .NET SDK 8.0.424 and shared framework 8.0.30 with Linux x64/glibc 2.36. [Nineteen-base native PHP checks](../evidence/nominal-primitive-subtype-php-20261015/index.json) extend the same fields and constructor-free results to both author routes with native PHP representations and 64-bit machine words. Full and result-only APIs reproduce complete Composer ZIPs from two author roots, install offline after author and build removal, and run weak and strict callers before and after relocation on PHP 8.2.33 and Composer 2.5.5 with Linux x64/glibc 2.36. Consumer PHP source remains required at runtime. [Nineteen-base PHP-Wasm checks](../evidence/nominal-primitive-subtype-php-wasm-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact wasm32 PHP representations and 32-bit machine words. Full and standalone result-only APIs reproduce complete Composer API, npm component and npm shared-runtime archives from two author roots, install offline after author and build removal, and run twelve startup/lazy, weak/strict Node and Chromium contexts twice after relocation on wasm32 PHP 8.4.1, Node 22.23.2 and Chromium 152.0.7977.75. Consumer PHP source remains required at runtime. [Recursive PHP-Wasm checks](../evidence/recursive-subtype-php-wasm-20261015.md) add selected constructors and shared Fin bounds inside a recursive variant, its alias and nested array/option carriers on both source routes. All twelve installed Node and Chromium arrangements pass after offline installation and relocation; exact late failures preserve shared caller values and later calls recover. [Nineteen-base WIT checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact WIT wire representations and 64-bit native machine words. Full and standalone result-only APIs reproduce complete WIT archives from two author roots, install offline after author and build removal, and execute one compiled public C caller through Wasmtime 42.0.1 before and after relocation on Linux x64/glibc 2.36. [Nineteen-base Java and Kotlin checks](../evidence/nominal-primitive-subtype-jvm-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact JVM representations and 64-bit machine words. Full and standalone result-only APIs reproduce complete Maven packages from two author roots, install offline after author removal, and run Java and Kotlin callers after relocation and again from a source-free deployment on JDK 22.0.2 and Kotlin 2.2.0 with Linux x64/glibc 2.36. Selected synchronous callback Subtypes have installed native and PHP-Wasm acceptance. Owned, dependent, broader generic and recursive refined-callback positions remain separate profiles.\n\n[PHP-Wasm owned Subtype checks](../evidence/owned-subtype-php-wasm-local-qualification-20261022.md) add one proof-erased `Int` field inside the tested acyclic `Bundle` owner on both source routes. Source-free offline packages are physically relocated before eight Node and eight Chromium executions per route cover borrowed and transferred inputs, leased results, exact constructor selection, rejection before transfer, explicit retain/close behavior, queued-finalizer cleanup and request recovery. [PHP-Wasm owned checked-record checks](../evidence/owned-checked-record-php-wasm-local-qualification-20261022.md) add the tested copied `Window` inside `Booking` and the proof-backed `Claim` across `Ticket` owners, transfers, synchronous callbacks and returned Lean closures on both source routes. Invalid explicit recovery rejects before callback entry; standalone result-only packages retain no checked-input or callback metadata. Recursive owned graphs, retained or asynchronous callbacks and broader predicates remain separate work. [Hosted owned Subtype acceptance](../evidence/owned-subtype-promotion-20261023.md) establishes one proof-erased selected Nat Subtype field in the tested acyclic `Bundle` owner across all sixteen non-PHP-Wasm consumer profiles and both source routes. Host values are validated before a successful ownership transfer; rejection leaves ownership with the caller. Leased or retained results preserve their owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs, owned checked-record fields, owned callback positions, arbitrary predicates, dispatch cost and peak memory remain separate work. PHP-Wasm retains its separately audited owned-Subtype boundary. [PHP-Wasm callback Subtype checks](../evidence/callback-subtype-php-wasm-local-qualification-20261022.md) add synchronous host callback replies and returned Lean closure inputs on both source routes. Two author roots reproduce the Composer API, npm component and npm shared-runtime archives before source removal, offline installation and relocation. Eight Node and four Chromium startup/lazy, weak/strict contexts per route check scalar, mixed and nested copied carriers, exact typed recovery, exception identity, cleanup and later-call recovery. Retained or asynchronous callbacks, arbitrary predicates, recursive or generic refined payloads, owned callback payloads, dispatch counts and memory bounds remain separate work. [Hosted synchronous callback Subtype acceptance](../evidence/callback-subtype-promotion-20261022.md) establishes proof-erased selected Nat Subtypes in host callback replies and returned Lean closure inputs across all sixteen non-PHP-Wasm consumer profiles and both source routes. Lean-produced values cross as base values. Host-produced replies use the target's exact typed recovery wrapper; invalid or missing recovery prevents callback entry, caller values remain unchanged and a later valid call succeeds. Retained or asynchronous callbacks, checked-record and owned callback positions, arbitrary predicates, recursive or generic refined payloads, dispatch cost and peak memory remain separate work.\n\n[Hosted zero-payload checked-record acceptance](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers all seventeen consumer profiles through eleven independently retained host archives and all four ordinary/reviewed full/result-only routes. The exact copied parameter and result cells distinguish proof-only Witness, Unit-bearing Token, plain empty Marker, Option presence, arrays and active or inactive Mark branches. The matrix contains 44 route evidence identities and promotes 68 profile/path/position cells. It does not promote fields, callbacks, owned positions or other zero-payload shapes, and it never infers one host from another. [Checked-record browser packages](../evidence/checked-record-browser-promotion-20261011.md) have installed checks in Node, strict TypeScript, Chromium, Firefox and WebKit pages, React and workers on both source routes, including standalone result-only packages. [Hosted npm/browser checked-record value-index acceptance](../evidence/checked-record-value-index-browser-promotion-20261019.md) adds closed Bool, String and Nat indices at top-level copied parameters and results across Node JavaScript, strict TypeScript, Chromium, Firefox and WebKit pages, React and workers on both source routes. Full and standalone result-only packages are retained. The [complete hosted value-index matrix](../evidence/checked-record-value-index-matrix-promotion-20261020.md) establishes the same boundary in all 17 consumer profiles. Open or opaque indices, other index kinds, fields, callbacks and owned positions remain separate work. [Hosted dependent checked-record acceptance](../evidence/dependent-checked-record-promotion.md) covers top-level copied parameters and results in all seventeen consumer profiles through eleven independently retained host archives and all four ordinary/reviewed full/result-only routes. The proof-free host value carries `bound` and `below : Fin bound` as payload fields. Full packages rebuild host inputs through `DependentRecords.mkDependent`, reject `below >= bound` before Lean code runs, preserve rejected caller values and recover on a later valid call. Fields, callbacks, owned positions, other dependent field kinds, nested or recursive dependent records and open or opaque indices remain separate work. [Nested checked-record npm/browser packages](../evidence/nested-checked-record-browser-20261016/index.json) add direct and repeated parameters, Array, List, Option, Product and Except copies, enclosing record and active variant fields, and constructor-free Array/Option results. [Nested checked-record C/C++ packages](../evidence/nested-checked-record-native-20261016/index.json) establish the same positions through independent C11/GMP and C++20 callers on both author routes and API modes, with reproduced packages, source-free offline installation and unchanged replay after relocation on Linux x64/glibc 2.36. [Nested checked-record .NET packages](../evidence/nested-checked-record-dotnet-20261016/index.json) establish the same copied positions through generated C# records, typed arrays and Result values in reproduced, source-free and relocated NuGet installations on .NET SDK 8.0.424 and shared framework 8.0.30. [Nested checked-record Java/Kotlin packages](../evidence/nested-checked-record-jvm-20261016/index.json) establish those positions through generated Java records and Kotlin classes in reproduced, source-free and relocated Maven installations on JDK 22.0.2 and Kotlin 2.2.0. The tested Packet carries Fin 10 and checked Nat Subtype fields; every selected constructor, exact rejection path, caller snapshot and recovery is checked. [Nested checked-record Perl packages](../evidence/nested-checked-record-perl-20261016/index.json) establish the same copied positions through generated blessed Packet, Holder and Choice::Packet classes on both author routes and API modes. Two author roots reproduce complete CPAN component and runtime archives before source-free offline installation on threaded and unthreaded Perl 5.36.3 and 5.38.2 in prebuilt-only and build-XS modes. Unchanged callers run before and after moving each installation on Linux x64/glibc 2.36; exact constructor failures preserve caller graphs and later calls recover. [Nested checked-record native PHP packages](../evidence/nested-checked-record-php-20261016/index.json) establish the same copied positions through generated final readonly Packet, Holder and ChoicePacket classes on both author routes and API modes. Two author roots reproduce complete Composer ZIPs before author and build removal and offline installation; unchanged weak and strict callers run before and after moving each installation on PHP 8.2.33 and Composer 2.5.5 with Linux x64/glibc 2.36. Exact constructor failures preserve caller graphs and later calls recover; consumer PHP source remains required at runtime. [Nested checked-record Python wheels](../evidence/nested-checked-record-python-20261016/index.json) establish the same copied positions through generated frozen Packet, Holder and ChoicePacket dataclasses on both author routes and API modes. Two author roots reproduce one complete wheel for both CPython floors before author removal and offline installation; the unchanged caller runs on CPython 3.11.16 and 3.12.14 before and after moving each installation on Linux x64/glibc 2.36. Exact constructor failures preserve caller graphs and later calls recover. [Nested checked-record Ruby gems](../evidence/nested-checked-record-ruby-20261016/index.json) establish the same copied positions through generated frozen Packet, Holder and Choice::Packet classes on both author routes and API modes. Two author roots reproduce complete native gems before author removal and offline installation; the unchanged caller runs before and after moving each installation on MRI 3.3.12 with Linux x64/glibc 2.36. Exact constructor failures preserve caller graphs and later calls recover. [Nested checked-record WIT/WASI components](../evidence/nested-checked-record-wit-20261016/index.json) establish the same copied positions through Component Model Packet and Holder records and the packet case of a Choice variant on both author routes and API modes. Two author roots reproduce complete component archives before author removal and offline installation; one public C caller is compiled, its source is removed, and the executable runs before and after moving each installation through Wasmtime 42.0.1 on Linux x64/glibc 2.36. Exact constructor failures preserve caller value trees and output sentinels, and later calls recover. The component requires its packaged native Lean host rather than running as a standalone WASI command. [PHP-Wasm checked-record packages](../evidence/checked-record-php-wasm-promotion-20261011.md) pass the earlier top-level forms in all four routes through weak/strict Node/Chromium callers on wasm32 PHP 8.4.1. [Nested checked-record PHP-Wasm packages](../evidence/nested-checked-record-php-wasm-20261016/index.json) establish the same copied positions through generated Packet, Holder and ChoicePacket classes on both author routes and API modes. Two author roots reproduce complete Composer API, npm component and npm shared-runtime archives before author and build removal, offline installation and physical relocation. Unchanged weak and strict callers run in eight Node embedded/Composer and four Chromium bundled startup/lazy contexts on wasm32 PHP 8.4.1, Node 22.23.2 and Chromium 152.0.7977.75. Exact constructor failures preserve caller graphs and later calls recover; consumer PHP source remains required at runtime. [Nested checked-record Rust crates](../evidence/nested-checked-record-rust-20261016/index.json) establish the same copied positions through generated Packet and Holder structs and the Packet case of a Choice enum on both author routes and API modes. Two author roots reproduce complete Cargo crates before author removal, offline installation from an authenticated vendored dependency closure and physical relocation. The unchanged compiled caller runs from the installed tree, after relocation and again with only its executable retained on Rust and Cargo 1.90.0 with Linux x64/glibc 2.36 and a 2.36 package floor. Exact constructor failures preserve caller graphs and later calls recover. [Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md) preserves the tested Span → Ticket → Stamped parent-subobject chain, its Ticket alias, repeated parameters, nested Fin field and proof-free results in installed packages across all seventeen profiles and both author routes. Full and result-only packages are separately retained. Generic or recursive inheritance, other index kinds, open dependent or zero-payload records, callbacks and owned positions remain separate work. [Recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) covers finite self-recursive Packet and mutually recursive Envelope/Step graphs across all seventeen profiles and both author routes. The retained packages preserve nominal identities and aliases, Array/Option carriers and active branches; validate selected checked fields and Fin bounds; erase proofs; preserve rejected inputs; recover on later valid calls; and return constructor-free copied results. Other recursive graph shapes, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload records, callbacks, owned positions, retained identity and cyclic host-object inputs remain separate work. All seventeen profiles have separate installed acceptance for this tested nested copied boundary. [Hosted synchronous callback checked-record acceptance](../evidence/callback-checked-record-promotion-20261023.md) adds proof-free host callback arguments and replies and returned Lean closure inputs and results in all sixteen non-PHP-Wasm profiles on both source routes. Host-produced values run the selected nested-field and record constructors with exact typed recovery; Lean-produced values project payloads without proof fields. [Hosted copied PHP-Wasm acceptance](../evidence/callback-refinements-php-wasm-promotion-20261023.md) establishes Interval and Weighted callbacks in twelve Node and Chromium arrangements per route; its companion Fin corpus covers all four callback and returned-closure directions. [Local owned PHP-Wasm acceptance](../evidence/owned-checked-record-php-wasm-local-qualification-20261022.md) establishes the tested owned `Claim` callback and returned closure on both source routes, including rejection of invalid explicit recovery before callback entry. Retained or asynchronous callbacks, recursive owned records and unarchived indexed or recursive callback combinations remain separate work.\n\n"
+        },
+        {
+          "start": 26270,
+          "current": "### Package coverage\n\n",
+          "previous": ""
+        },
+        {
+          "start": 28112,
+          "current": "[Complete hosted direct proof-erasure acceptance](../evidence/direct-proof-erasure-hosted-20261030/index.json) binds ten immutable installed-package archives, their same-run aggregate receipt, and a fresh-Lean refusal to all 204 proof cells across seventeen profiles, both author routes and six direct positions. Proof-only parameters, fields and synchronous callback positions have no runtime slot; proof-free public signatures omit them. A proof-valued export is refused. The evidence does not erase runtime data, refinement checks or assumptions from assurance metadata, and it does not establish host-supplied proofs or arbitrary proof-bearing data structures.\n\n",
+          "previous": ""
+        },
+        {
+          "start": 29589,
+          "current": "### Subtype evidence\n\n[Structural Subtype packages](../evidence/structural-subtype-promotion-20261011.md) have installed checks across all seventeen profiles on both source routes. The fixtures cover primitive leaves inside Array, List, Option, products and Except, mixed Fin, transparent aliases and one closed List specialization.\n\n[Nominal npm checks](../evidence/nominal-subtype-npm-acceptance-20261011.md) add the tested Nat record/variant fields, aliases and constructor-free results on Node 22.23.2 with strict TypeScript.\n\n[Nominal C/C++ checks](../evidence/nominal-subtype-native-acceptance-20261011.md) add those Nat forms on both source routes in Linux x64/glibc 2.36, including standalone result-only packages.\n\n[Nominal Perl checks](../evidence/nominal-subtype-perl-acceptance-20261012.md) add those Nat fields, aliases and constructor-free results on all four pinned ABIs via prebuilt-only and build-xs installation on Linux x64/glibc 2.36.\n\n[Nominal Python checks](../evidence/nominal-subtype-python-acceptance-20261012.md) add those Nat forms on CPython 3.11 and 3.12 using the same reproduced wheel, offline installation and relocated replay.\n\n[Nominal Ruby checks](../evidence/nominal-subtype-ruby-acceptance-20261012.md) add those Nat forms on MRI Ruby 3.3.12 through reproduced gems, offline installation and relocated replay on Linux x64/glibc 2.36.\n\n[Nominal Rust checks](../evidence/nominal-subtype-rust-acceptance-20261012.md) add those Nat forms with Rust and Cargo 1.90.0, offline crate installation, relocated replay and execution after deleting all consumer sources on Linux x64/glibc 2.36.\n\n[Nominal C# checks](../evidence/nominal-subtype-dotnet-20261012.md) add those Nat forms with .NET SDK 8.0.424 and shared framework 8.0.30, offline NuGet installation, relocated replay and source-free deployment on Linux x64/glibc 2.36.\n\n[Nominal Java/Kotlin checks](../evidence/nominal-subtype-jvm-20261013.md) add those Nat forms with JDK 22.0.2 and Kotlin 2.2.0, offline installation, relocated replay and source-free deployment of both consumers on Linux x64/glibc 2.36.\n\n[Nominal native PHP checks](../evidence/nominal-subtype-php-20261013.md) add those Nat forms with PHP 8.2.33 and Composer 2.5.5, offline installation and weak/strict replay before and after relocation on Linux x64/glibc 2.36. Author/build roots are removed before installation; consumer PHP source remains required at runtime.\n\n[Nominal WIT/WASI checks](../evidence/nominal-subtype-wit-promotion-20261013.md) add the tested Nat records, variants, aliases and constructor-free results through the actual Component Model adapter and its required packaged native Lean host. Both source routes reproduce packages from two roots, install offline and replay after relocation on Linux x64/glibc 2.36 with Wasmtime 42.0.1.\n\n[Nominal browser checks](../evidence/nominal-subtype-browser-promotion-20261014.md) add the tested Nat fields and constructor-free outputs on both source routes in Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5 pages, React and workers, with reproduced component/runtime archives and missing-asset and lifecycle recovery checks.\n\n[Nominal PHP-Wasm checks](../evidence/nominal-subtype-php-wasm-promotion-20261014.md) add both source routes and API modes on wasm32 PHP 8.4.1 in Node 22.23.2 and Chromium 151.0.7922.34. Embedded, Composer and bundled callers pass startup/lazy loading and weak/strict execution twice after relocation; all three reproduced archives are retained.\n\n### Subtype checks across nineteen primitive bases\n\n[Nineteen-base npm checks](../evidence/nominal-primitive-subtype-npm-20261014/index.json) extend Node record and variant fields to every admitted primitive base on both source routes, with per-site normalization, constructor-free results, offline installation and relocated JavaScript/strict-TypeScript replay. Complete component/runtime archives are retained.\n\n[Nineteen-base Python checks](../evidence/nominal-primitive-subtype-python-20261014/index.json) extend the same nominal fields and constructor-free results to both author routes on CPython 3.11.16 and 3.12.14. Two author roots reproduce each complete wheel; both interpreter floors install it offline after author removal and replay after physical relocation on Linux x64/glibc 2.36 with 64-bit machine words.\n\n[Nineteen-base browser checks](../evidence/nominal-primitive-subtype-browser-20261014/index.json) add all four source/API selections in Chromium, Firefox and WebKit pages, React production/Strict Mode and dedicated workers. Source-free bundles run after offline installation of both reproduced npm archives and removal of installed sources. They check missing-asset recovery, React remounts and pending unmounts, and worker restart/disposal using wasm32 payloads.\n\n[Nineteen-base C/C++ checks](../evidence/nominal-primitive-subtype-native-20261014/index.json) extend those fields and constructor-free results to both native projections. All four author/API selections reproduce complete packages, install offline after author removal and replay independent C11/GMP and C++20 callers after relocation on Linux x64/glibc 2.36. Both API modes retain native representations and 64-bit machine words. Full APIs check per-site normalization, active branches, caller snapshots, C output preservation and recovery after rejection; standalone result-only packages omit input constructor selections.\n\n[Nineteen-base Perl checks](../evidence/nominal-primitive-subtype-perl-20261015/index.json) extend those fields and constructor-free results to all four pinned Perl ABIs through reproduced CPAN component and runtime archives, prebuilt-only and build-xs offline installation after author removal and relocated replay on Linux x64/glibc 2.36 with 64-bit machine words. The four accepted selections ran serially under two frozen revisions with recorded per-run load admission ceilings; four non-accepted launches are preserved and not counted.\n\n[Nineteen-base Ruby checks](../evidence/nominal-primitive-subtype-ruby-20261015/index.json) extend the same fields and constructor-free results to both author routes on MRI Ruby 3.3.12. Full and result-only APIs reproduce complete gems, install offline after author removal and replay after physical relocation on Linux x64/glibc 2.36 with 64-bit machine words.\n\n[Nineteen-base Rust checks](../evidence/nominal-primitive-subtype-rust-20261015/index.json) extend the same fields and constructor-free results to both author routes using exact Rust representations and 64-bit machine words. Full and result-only APIs reproduce complete crates from two author roots, install offline with fourteen authenticated dependencies after author removal, replay after relocation and execute again after deleting all consumer sources on Rust and Cargo 1.90.0 with Linux x64/glibc 2.36.\n\n[Nineteen-base C# checks](../evidence/nominal-primitive-subtype-dotnet-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact C# representations and 64-bit machine words. Full and result-only APIs reproduce complete NuGet packages from two author roots, install offline after author removal, replay after relocation and execute again after deleting all consumer sources on .NET SDK 8.0.424 and shared framework 8.0.30 with Linux x64/glibc 2.36.\n\n[Nineteen-base native PHP checks](../evidence/nominal-primitive-subtype-php-20261015/index.json) extend the same fields and constructor-free results to both author routes with native PHP representations and 64-bit machine words. Full and result-only APIs reproduce complete Composer ZIPs from two author roots, install offline after author and build removal, and run weak and strict callers before and after relocation on PHP 8.2.33 and Composer 2.5.5 with Linux x64/glibc 2.36. Consumer PHP source remains required at runtime.\n\n[Nineteen-base PHP-Wasm checks](../evidence/nominal-primitive-subtype-php-wasm-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact wasm32 PHP representations and 32-bit machine words. Full and standalone result-only APIs reproduce complete Composer API, npm component and npm shared-runtime archives from two author roots, install offline after author and build removal, and run twelve startup/lazy, weak/strict Node and Chromium contexts twice after relocation on wasm32 PHP 8.4.1, Node 22.23.2 and Chromium 152.0.7977.75. Consumer PHP source remains required at runtime.\n\n[Nineteen-base WIT checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact WIT wire representations and 64-bit native machine words. Full and standalone result-only APIs reproduce complete WIT archives from two author roots, install offline after author and build removal, and execute one compiled public C caller through Wasmtime 42.0.1 before and after relocation on Linux x64/glibc 2.36.\n\n[Nineteen-base Java and Kotlin checks](../evidence/nominal-primitive-subtype-jvm-20261015/index.json) extend the same fields and constructor-free results to both author routes with exact JVM representations and 64-bit machine words. Full and standalone result-only APIs reproduce complete Maven packages from two author roots, install offline after author removal, and run Java and Kotlin callers after relocation and again from a source-free deployment on JDK 22.0.2 and Kotlin 2.2.0 with Linux x64/glibc 2.36.\n\n### Recursive values, ownership and callbacks\n\n[Recursive PHP-Wasm checks](../evidence/recursive-subtype-php-wasm-20261015.md) add selected constructors and shared Fin bounds inside a recursive variant, its alias and nested array/option carriers on both source routes. All twelve installed Node and Chromium arrangements pass after offline installation and relocation; exact late failures preserve shared caller values and later calls recover.\n\nSelected synchronous callback Subtypes have installed native and PHP-Wasm acceptance. Owned, dependent, broader generic and recursive refined-callback positions remain separate profiles.\n\n[PHP-Wasm owned Subtype checks](../evidence/owned-subtype-php-wasm-local-qualification-20261022.md) add one proof-erased `Int` field inside the tested acyclic `Bundle` owner on both source routes. Source-free offline packages are physically relocated before eight Node and eight Chromium executions per route cover borrowed and transferred inputs, leased results, exact constructor selection, rejection before transfer, explicit retain/close behavior, queued-finalizer cleanup and request recovery. [PHP-Wasm owned checked-record checks](../evidence/owned-checked-record-php-wasm-local-qualification-20261022.md) add the tested copied `Window` inside `Booking` and the proof-backed `Claim` across `Ticket` owners, transfers, synchronous callbacks and returned Lean closures on both source routes. Invalid explicit recovery rejects before callback entry; standalone result-only packages retain no checked-input or callback metadata. Recursive owned graphs, retained or asynchronous callbacks and broader predicates remain separate work.\n\n[Hosted owned Subtype acceptance](../evidence/owned-subtype-promotion-20261023.md) establishes one proof-erased selected Nat Subtype field in the tested acyclic `Bundle` owner across all sixteen non-PHP-Wasm consumer profiles and both source routes. Host values are validated before a successful ownership transfer; rejection leaves ownership with the caller. Leased or retained results preserve their owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs, owned checked-record fields, owned callback positions, arbitrary predicates, dispatch cost and peak memory remain separate work. PHP-Wasm retains its separately audited owned-Subtype boundary.\n\n[PHP-Wasm callback Subtype checks](../evidence/callback-subtype-php-wasm-local-qualification-20261022.md) add synchronous host callback replies and returned Lean closure inputs on both source routes. Two author roots reproduce the Composer API, npm component and npm shared-runtime archives before source removal, offline installation and relocation. Eight Node and four Chromium startup/lazy, weak/strict contexts per route check scalar, mixed and nested copied carriers, exact typed recovery, exception identity, cleanup and later-call recovery. Retained or asynchronous callbacks, arbitrary predicates, recursive or generic refined payloads, owned callback payloads, dispatch counts and memory bounds remain separate work.\n\n[Hosted synchronous callback Subtype acceptance](../evidence/callback-subtype-promotion-20261022.md) establishes proof-erased selected Nat Subtypes in host callback replies and returned Lean closure inputs across all sixteen non-PHP-Wasm consumer profiles and both source routes. Lean-produced values cross as base values. Host-produced replies use the target's exact typed recovery wrapper; invalid or missing recovery prevents callback entry, caller values remain unchanged and a later valid call succeeds. Retained or asynchronous callbacks, checked-record and owned callback positions, arbitrary predicates, recursive or generic refined payloads, dispatch cost and peak memory remain separate work.\n\n### Checked-record evidence\n\n[Hosted zero-payload checked-record acceptance](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers all seventeen consumer profiles through eleven independently retained host archives and all four ordinary/reviewed full/result-only routes. The exact copied parameter and result cells distinguish proof-only Witness, Unit-bearing Token, plain empty Marker, Option presence, arrays and active or inactive Mark branches. The matrix contains 44 route evidence identities and promotes 68 profile/path/position cells. It does not promote fields, callbacks, owned positions or other zero-payload shapes, and it never infers one host from another.\n\n[Hosted npm/browser checked-record value-index acceptance](../evidence/checked-record-value-index-browser-promotion-20261019.md) adds closed Bool, String and Nat indices at top-level copied parameters and results across Node JavaScript, strict TypeScript, Chromium, Firefox and WebKit pages, React and workers on both source routes. Full and standalone result-only packages are retained. The [complete hosted value-index matrix](../evidence/checked-record-value-index-matrix-promotion-20261020.md) establishes the same boundary in all 17 consumer profiles. Open or opaque indices, other index kinds, fields, callbacks and owned positions remain separate work.\n\n[Hosted dependent checked-record acceptance](../evidence/dependent-checked-record-promotion.md) covers top-level copied parameters and results in all seventeen consumer profiles through eleven independently retained host archives and all four ordinary/reviewed full/result-only routes. The proof-free host value carries `bound` and `below : Fin bound` as payload fields. Full packages rebuild host inputs through `DependentRecords.mkDependent`, reject `below >= bound` before Lean code runs, preserve rejected caller values and recover on a later valid call. Fields, callbacks, owned positions, other dependent field kinds, nested or recursive dependent records and open or opaque indices remain separate work.\n\n[Checked-record browser packages](../evidence/checked-record-browser-promotion-20261011.md) have installed checks in Node, strict TypeScript, Chromium, Firefox and WebKit pages, React and workers on both source routes, including standalone result-only packages.\n\n[PHP-Wasm checked-record packages](../evidence/checked-record-php-wasm-promotion-20261011.md) pass the earlier top-level forms in all four routes through weak/strict Node/Chromium callers on wasm32 PHP 8.4.1.\n\n### Nested checked records\n\n[Nested checked-record npm/browser packages](../evidence/nested-checked-record-browser-20261016/index.json) add direct and repeated parameters, Array, List, Option, Product and Except copies, enclosing record and active variant fields, and constructor-free Array/Option results.\n\n[Nested checked-record C/C++ packages](../evidence/nested-checked-record-native-20261016/index.json) establish the same positions through independent C11/GMP and C++20 callers on both author routes and API modes, with reproduced packages, source-free offline installation and unchanged replay after relocation on Linux x64/glibc 2.36.\n\n[Nested checked-record .NET packages](../evidence/nested-checked-record-dotnet-20261016/index.json) establish the same copied positions through generated C# records, typed arrays and Result values in reproduced, source-free and relocated NuGet installations on .NET SDK 8.0.424 and shared framework 8.0.30.\n\n[Nested checked-record Java/Kotlin packages](../evidence/nested-checked-record-jvm-20261016/index.json) establish those positions through generated Java records and Kotlin classes in reproduced, source-free and relocated Maven installations on JDK 22.0.2 and Kotlin 2.2.0. The tested Packet carries Fin 10 and checked Nat Subtype fields; every selected constructor, exact rejection path, caller snapshot and recovery is checked.\n\n[Nested checked-record Perl packages](../evidence/nested-checked-record-perl-20261016/index.json) establish the same copied positions through generated blessed Packet, Holder and Choice::Packet classes on both author routes and API modes. Two author roots reproduce complete CPAN component and runtime archives before source-free offline installation on threaded and unthreaded Perl 5.36.3 and 5.38.2 in prebuilt-only and build-XS modes. Unchanged callers run before and after moving each installation on Linux x64/glibc 2.36; exact constructor failures preserve caller graphs and later calls recover.\n\n[Nested checked-record native PHP packages](../evidence/nested-checked-record-php-20261016/index.json) establish the same copied positions through generated final readonly Packet, Holder and ChoicePacket classes on both author routes and API modes. Two author roots reproduce complete Composer ZIPs before author and build removal and offline installation; unchanged weak and strict callers run before and after moving each installation on PHP 8.2.33 and Composer 2.5.5 with Linux x64/glibc 2.36. Exact constructor failures preserve caller graphs and later calls recover; consumer PHP source remains required at runtime.\n\n[Nested checked-record Python wheels](../evidence/nested-checked-record-python-20261016/index.json) establish the same copied positions through generated frozen Packet, Holder and ChoicePacket dataclasses on both author routes and API modes. Two author roots reproduce one complete wheel for both CPython floors before author removal and offline installation; the unchanged caller runs on CPython 3.11.16 and 3.12.14 before and after moving each installation on Linux x64/glibc 2.36. Exact constructor failures preserve caller graphs and later calls recover.\n\n[Nested checked-record Ruby gems](../evidence/nested-checked-record-ruby-20261016/index.json) establish the same copied positions through generated frozen Packet, Holder and Choice::Packet classes on both author routes and API modes. Two author roots reproduce complete native gems before author removal and offline installation; the unchanged caller runs before and after moving each installation on MRI 3.3.12 with Linux x64/glibc 2.36. Exact constructor failures preserve caller graphs and later calls recover.\n\n[Nested checked-record WIT/WASI components](../evidence/nested-checked-record-wit-20261016/index.json) establish the same copied positions through Component Model Packet and Holder records and the packet case of a Choice variant on both author routes and API modes. Two author roots reproduce complete component archives before author removal and offline installation; one public C caller is compiled, its source is removed, and the executable runs before and after moving each installation through Wasmtime 42.0.1 on Linux x64/glibc 2.36. Exact constructor failures preserve caller value trees and output sentinels, and later calls recover. The component requires its packaged native Lean host rather than running as a standalone WASI command.\n\n[Nested checked-record PHP-Wasm packages](../evidence/nested-checked-record-php-wasm-20261016/index.json) establish the same copied positions through generated Packet, Holder and ChoicePacket classes on both author routes and API modes. Two author roots reproduce complete Composer API, npm component and npm shared-runtime archives before author and build removal, offline installation and physical relocation. Unchanged weak and strict callers run in eight Node embedded/Composer and four Chromium bundled startup/lazy contexts on wasm32 PHP 8.4.1, Node 22.23.2 and Chromium 152.0.7977.75. Exact constructor failures preserve caller graphs and later calls recover; consumer PHP source remains required at runtime.\n\n[Nested checked-record Rust crates](../evidence/nested-checked-record-rust-20261016/index.json) establish the same copied positions through generated Packet and Holder structs and the Packet case of a Choice enum on both author routes and API modes. Two author roots reproduce complete Cargo crates before author removal, offline installation from an authenticated vendored dependency closure and physical relocation. The unchanged compiled caller runs from the installed tree, after relocation and again with only its executable retained on Rust and Cargo 1.90.0 with Linux x64/glibc 2.36 and a 2.36 package floor. Exact constructor failures preserve caller graphs and later calls recover.\n\nAll seventeen profiles have separate installed acceptance for this tested nested copied boundary.\n\n### Inheritance, recursion and ownership\n\n[Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md) preserves the tested Span → Ticket → Stamped parent-subobject chain, its Ticket alias, repeated parameters, nested Fin field and proof-free results in installed packages across all seventeen profiles and both author routes. Full and result-only packages are separately retained. Generic or recursive inheritance, other index kinds, open dependent or zero-payload records, callbacks and owned positions remain separate work.\n\n[Recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) covers finite self-recursive Packet and mutually recursive Envelope/Step graphs across all seventeen profiles and both author routes. The retained packages preserve nominal identities and aliases, Array/Option carriers and active branches; validate selected checked fields and Fin bounds; erase proofs; preserve rejected inputs; recover on later valid calls; and return constructor-free copied results. Other recursive graph shapes, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload records, callbacks, owned positions, retained identity and cyclic host-object inputs remain separate work.\n\n[Hosted owned checked-record acceptance](../evidence/owned-checked-record-promotion-20261026-aligned.md) binds eleven immutable archives to exactly 170 cells across seventeen profiles and both source routes. The acyclic Booking carries a copied checked Window; Claim retains its Ticket resource and checked quota. Full packages check borrowed and transferred inputs before ownership moves, project leased proof-free results, and exercise synchronous host callbacks and returned Lean closures. Standalone result-only packages expose Claim results without checked-input, transfer or callback metadata. Native PHP and PHP-Wasm have independent archives. Grant and its nested Subtype, arbitrary owned containers, recursive owned graphs, retained or asynchronous callbacks, other predicates, dispatch cost and peak memory are not covered.\n\n[Hosted synchronous callback checked-record acceptance](../evidence/callback-checked-record-promotion-20261023.md) adds proof-free host callback arguments and replies and returned Lean closure inputs and results in all sixteen non-PHP-Wasm profiles on both source routes. Host-produced values run the selected nested-field and record constructors with exact typed recovery; Lean-produced values project payloads without proof fields.\n\n[Hosted copied PHP-Wasm acceptance](../evidence/callback-refinements-php-wasm-promotion-20261023.md) establishes Interval and Weighted callbacks in twelve Node and Chromium arrangements per route; its companion Fin corpus covers all four callback and returned-closure directions. [Local owned PHP-Wasm acceptance](../evidence/owned-checked-record-php-wasm-local-qualification-20261022.md) establishes the tested owned `Claim` callback and returned closure on both source routes, including rejection of invalid explicit recovery before callback entry. Retained or asynchronous callbacks, recursive owned records and unarchived indexed or recursive callback combinations remain separate work.\n\n### Arrays, records and compound values\n\nThe tables retain the separately audited type/position inventory, including older Alpha-only generator observations. Standalone Binding IR generators and compiler-backed packages have different coverage: Rust's older Alpha resource projection rejects arbitrary-precision integers; its copied-value generator and compiled packages use BigUint and BigInt. npm's [copied-array ABI](../evidence/npm-arrays-20260920.md) supports nested arrays of all nineteen primitives on both source paths in Node, strict TypeScript, Chromium, Firefox and WebKit, including React and workers.\n\nIts [record ABI](../evidence/npm-records-20260920.md) adds named copied structures, including primitive fields, nested records and arrays of records in the same contexts. Its [compound ABI](../evidence/npm-compounds-20260920.md) preserves explicit Option tags, Except success/error branches and nested binary products, including arrays and record fields. These constructors are installed-tested on both npm source paths in all three browser engines.\n\n[Perl arrays and records](../evidence/perl-collections-20260921.md) have installed checks for all nineteen primitives, nested arrays and seven named structures on both source paths and four pinned ABIs. [C/C++ arrays and records](../evidence/native-collections-20260921.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths, including independent copies and allocation-failure cleanup. [Ruby arrays and records](../evidence/ruby-collections-20260922.md) have installed checks for every primitive, seven records and 24 fixed Array levels on both source paths, including builtin-bound snapshots, value equality and failure cleanup.\n\n[C# arrays and records](../evidence/dotnet-collections-20260922.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths, including structural record equality, matching hashes, failure cleanup and runtime-only execution. [Python arrays and records](../evidence/python-collections-20260922.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths across Python 3.11 and 3.12, including automatic typing dependencies, bounded runtime annotations, strict public types and failure cleanup. [Rust arrays and records](../evidence/rust-collections-20260922.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths, including exact typed callers, independently owned results, allocation/panic cleanup and source-free execution.\n\n[C/C++](../evidence/native-compounds-20260920.md), [Python](../evidence/python-compounds-20260920.md), [Rust](../evidence/rust-compounds-20260920.md), [C#](../evidence/dotnet-compounds-20260920.md), [Java/Kotlin](../evidence/jvm-compounds-20260920.md), [Ruby](../evidence/ruby-compounds-20260920.md), [Perl](../evidence/perl-compounds-20260920.md), [native PHP](../evidence/php-native-compounds-20260920.md), [PHP-Wasm](../evidence/php-wasm-compounds-20260920.md) and [WIT/WASI](../evidence/wit-compounds-20260920.md) also have installed compound checks on both source paths. npm also has [installed List checks](../evidence/npm-lists-20260920.md) for all nineteen primitive elements and nested copied values on both source paths in all five npm profiles.\n\n### Lists and aliases\n\nLists retain a distinct IR constructor and use ordinary host arrays.\n\n[C/C++ Lists](../evidence/native-lists-20260920.md) have installed checks on both source paths, using typed spans and owned vectors. [Python Lists](../evidence/python-lists-20260920.md) accept exact lists or tuples and return owned tuples, with installed checks on both source paths. [Rust Lists](../evidence/rust-lists-20260920.md) borrow slices and return owned vectors, with installed checks on both source paths.\n\n[C# Lists](../evidence/dotnet-lists-20260920.md) use copied typed arrays, with installed checks and SDK-free deployment on both source paths. [Java/Kotlin Lists](../evidence/jvm-lists-20260920.md) use primitive or reference arrays, with independently compiled consumers and runtime-only deployment on both paths. [Ruby Lists](../evidence/ruby-lists-20260921.md) use copied Arrays, with installed checks and relocated gem execution on both paths.\n\n[Perl Lists](../evidence/perl-lists-20260921.md) use plain array references, with installed checks on both source paths and all four pinned Perl ABIs. [Native PHP Lists](../evidence/php-native-lists-20260921.md) use consecutive-key arrays, with installed weak/strict checks on both source paths. [PHP-Wasm Lists](../evidence/php-wasm-lists-20260921.md) use consecutive-key arrays with 32-bit PHP mappings, with installed Node/Chromium checks on both source paths. [WIT/WASI Lists](../evidence/wit-lists-20260921.md) use canonical lists through the packaged Wasmtime host, with installed checks on both source paths.\n\nCopied Lists and transparent aliases now cover all seventeen consumer profiles, including [WIT/WASI aliases](../evidence/wit-aliases-20260921.md). Concrete, non-recursive tagged variants have installed checks in all five [npm profiles](../evidence/npm-variants-20260921.md), [C++](../evidence/cpp-variants-20260921.md), [C/C-GMP](../evidence/c-variants-20260921.md), [Python](../evidence/python-variants-20260921.md), [Rust](../evidence/rust-variants-20260921.md), [C#](../evidence/dotnet-variants-20260921.md), [Java/Kotlin](../evidence/jvm-variants-20260921.md), [Ruby](../evidence/ruby-variants-20260921.md), [Perl](../evidence/perl-variants-20260921.md), [native PHP](../evidence/php-native-variants-20260921.md), [PHP-Wasm](../evidence/php-wasm-variants-20260921.md) and [WIT/WASI](../evidence/wit-variants-20260921.md).\n\n### Recursive copied values\n\n[Recursive npm values](../evidence/npm-recursive-20260922.md) have installed checks on both source paths across all five npm profiles, including Chromium, Firefox and WebKit. [Recursive C/C++ packages](../evidence/native-recursive-packages-20260923.md) also pass installed checks on both source paths, including source-free deployment.\n\n[Recursive Rust packages](../evidence/rust-recursive-packages-20260923.md), [Python wheels](../evidence/python-recursive-packages-20260923.md), [Ruby gems](../evidence/ruby-recursive-packages-20260923.md) and [Perl CPAN archives](../evidence/perl-recursive-packages-20260923.md) have installed checks on both source paths. Perl covers four pinned ABIs and both prebuilt-only and generated-XS-only installation.\n\n[C#, Java, Kotlin, native PHP and PHP-Wasm](../evidence/recursive-managed-acceptance-20260924.md) also pass installed recursive checks on both source paths. [WIT/WASI acceptance](../evidence/wit-recursive-acceptance-20260924.md) completes the copied family. Recursive copied values have installed checks across all seventeen profiles.\n\n### Callable values\n\n",
+          "previous": ""
+        },
+        {
+          "start": 62144,
+          "current": "[Structured C callbacks](../evidence/c-structured-callables-20260924.md), [C++ callbacks](../evidence/cpp-structured-callables-20260924.md), [Rust callbacks](../evidence/rust-structured-callables-20260924.md), [Python callbacks](../evidence/python-structured-callables-20260924.md), [Ruby callbacks](../evidence/ruby-structured-callables-20260924.md), [C# callbacks](../evidence/dotnet-structured-callables-20260924.md), [Java/Kotlin callbacks](../evidence/jvm-structured-callables-20260925.md), [Perl callbacks](../evidence/perl-structured-callables-20260925.md), [native PHP callbacks](../evidence/php-structured-callables-20260925.md), [PHP-Wasm callbacks](../evidence/php-wasm-structured-callables-20260925.md) and [WIT/WASI callbacks](../evidence/wit-structured-callables-20260925.md) additionally have installed checks for arrays, Lists, options, results, products, acyclic records, variants and aliases. [Structured npm callbacks](../evidence/npm-structured-callables-20260925.md) have installed checks for all nine copied shapes, including recursive values, across Node, TypeScript, Chromium, Firefox and WebKit page, React and worker contexts.\n\nC and C++ have [installed recursive callback checks](../evidence/native-recursive-callables-20260925.md), as do [Python](../evidence/python-recursive-callables-20260925.md), [Rust](../evidence/rust-recursive-callables-20260925.md), [Ruby](../evidence/ruby-recursive-callables-20260925.md), [Perl](../evidence/perl-recursive-callables-20260925.md), [C#](../evidence/dotnet-recursive-callables-20260926.md), [Java/Kotlin](../evidence/jvm-recursive-callables-20260926.md), [native PHP](../evidence/php-recursive-callables-20260926.md), [PHP-Wasm](../evidence/php-wasm-recursive-callables-20260926.md) and [WIT/WASI](../evidence/wit-recursive-callables-20260926.md). Recursive callback payloads now have installed checks across all seventeen profiles. Explicitly owned resource aggregates remain assigned work. Missing mappings and positions remain assigned work in the [type inventory](../type-surface.v1.json).\n",
+          "previous": "The tables retain the separately audited type/position inventory, including older Alpha-only generator observations. Standalone Binding IR generators and compiler-backed packages have different coverage: Rust's older Alpha resource projection rejects arbitrary-precision integers; its copied-value generator and compiled packages use BigUint and BigInt. npm's [copied-array ABI](../evidence/npm-arrays-20260920.md) supports nested arrays of all nineteen primitives on both source paths in Node, strict TypeScript, Chromium, Firefox and WebKit, including React and workers. Its [record ABI](../evidence/npm-records-20260920.md) adds named copied structures, including primitive fields, nested records and arrays of records in the same contexts. Its [compound ABI](../evidence/npm-compounds-20260920.md) preserves explicit Option tags, Except success/error branches and nested binary products, including arrays and record fields. These constructors are installed-tested on both npm source paths in all three browser engines. [Perl arrays and records](../evidence/perl-collections-20260921.md) have installed checks for all nineteen primitives, nested arrays and seven named structures on both source paths and four pinned ABIs. [C/C++ arrays and records](../evidence/native-collections-20260921.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths, including independent copies and allocation-failure cleanup. [Ruby arrays and records](../evidence/ruby-collections-20260922.md) have installed checks for every primitive, seven records and 24 fixed Array levels on both source paths, including builtin-bound snapshots, value equality and failure cleanup. [C# arrays and records](../evidence/dotnet-collections-20260922.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths, including structural record equality, matching hashes, failure cleanup and runtime-only execution. [Python arrays and records](../evidence/python-collections-20260922.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths across Python 3.11 and 3.12, including automatic typing dependencies, bounded runtime annotations, strict public types and failure cleanup. [Rust arrays and records](../evidence/rust-collections-20260922.md) have installed checks for all nineteen primitives, seven records and 24 fixed Array levels on both source paths, including exact typed callers, independently owned results, allocation/panic cleanup and source-free execution. [C/C++](../evidence/native-compounds-20260920.md), [Python](../evidence/python-compounds-20260920.md), [Rust](../evidence/rust-compounds-20260920.md), [C#](../evidence/dotnet-compounds-20260920.md), [Java/Kotlin](../evidence/jvm-compounds-20260920.md), [Ruby](../evidence/ruby-compounds-20260920.md), [Perl](../evidence/perl-compounds-20260920.md), [native PHP](../evidence/php-native-compounds-20260920.md), [PHP-Wasm](../evidence/php-wasm-compounds-20260920.md) and [WIT/WASI](../evidence/wit-compounds-20260920.md) also have installed compound checks on both source paths. npm also has [installed List checks](../evidence/npm-lists-20260920.md) for all nineteen primitive elements and nested copied values on both source paths in all five npm profiles. Lists retain a distinct IR constructor and use ordinary host arrays. [C/C++ Lists](../evidence/native-lists-20260920.md) have installed checks on both source paths, using typed spans and owned vectors. [Python Lists](../evidence/python-lists-20260920.md) accept exact lists or tuples and return owned tuples, with installed checks on both source paths. [Rust Lists](../evidence/rust-lists-20260920.md) borrow slices and return owned vectors, with installed checks on both source paths. [C# Lists](../evidence/dotnet-lists-20260920.md) use copied typed arrays, with installed checks and SDK-free deployment on both source paths. [Java/Kotlin Lists](../evidence/jvm-lists-20260920.md) use primitive or reference arrays, with independently compiled consumers and runtime-only deployment on both paths. [Ruby Lists](../evidence/ruby-lists-20260921.md) use copied Arrays, with installed checks and relocated gem execution on both paths. [Perl Lists](../evidence/perl-lists-20260921.md) use plain array references, with installed checks on both source paths and all four pinned Perl ABIs. [Native PHP Lists](../evidence/php-native-lists-20260921.md) use consecutive-key arrays, with installed weak/strict checks on both source paths. [PHP-Wasm Lists](../evidence/php-wasm-lists-20260921.md) use consecutive-key arrays with 32-bit PHP mappings, with installed Node/Chromium checks on both source paths. [WIT/WASI Lists](../evidence/wit-lists-20260921.md) use canonical lists through the packaged Wasmtime host, with installed checks on both source paths. Copied Lists and transparent aliases now cover all seventeen consumer profiles, including [WIT/WASI aliases](../evidence/wit-aliases-20260921.md). Concrete, non-recursive tagged variants have installed checks in all five [npm profiles](../evidence/npm-variants-20260921.md), [C++](../evidence/cpp-variants-20260921.md), [C/C-GMP](../evidence/c-variants-20260921.md), [Python](../evidence/python-variants-20260921.md), [Rust](../evidence/rust-variants-20260921.md), [C#](../evidence/dotnet-variants-20260921.md), [Java/Kotlin](../evidence/jvm-variants-20260921.md), [Ruby](../evidence/ruby-variants-20260921.md), [Perl](../evidence/perl-variants-20260921.md), [native PHP](../evidence/php-native-variants-20260921.md), [PHP-Wasm](../evidence/php-wasm-variants-20260921.md) and [WIT/WASI](../evidence/wit-variants-20260921.md). [Recursive npm values](../evidence/npm-recursive-20260922.md) have installed checks on both source paths across all five npm profiles, including Chromium, Firefox and WebKit. [Recursive C/C++ packages](../evidence/native-recursive-packages-20260923.md) also pass installed checks on both source paths, including source-free deployment. [Recursive Rust packages](../evidence/rust-recursive-packages-20260923.md), [Python wheels](../evidence/python-recursive-packages-20260923.md), [Ruby gems](../evidence/ruby-recursive-packages-20260923.md) and [Perl CPAN archives](../evidence/perl-recursive-packages-20260923.md) have installed checks on both source paths. Perl covers four pinned ABIs and both prebuilt-only and generated-XS-only installation. [C#, Java, Kotlin, native PHP and PHP-Wasm](../evidence/recursive-managed-acceptance-20260924.md) also pass installed recursive checks on both source paths. [WIT/WASI acceptance](../evidence/wit-recursive-acceptance-20260924.md) completes the copied family. Recursive copied values have installed checks across all seventeen profiles. [Structured C callbacks](../evidence/c-structured-callables-20260924.md), [C++ callbacks](../evidence/cpp-structured-callables-20260924.md), [Rust callbacks](../evidence/rust-structured-callables-20260924.md), [Python callbacks](../evidence/python-structured-callables-20260924.md), [Ruby callbacks](../evidence/ruby-structured-callables-20260924.md), [C# callbacks](../evidence/dotnet-structured-callables-20260924.md), [Java/Kotlin callbacks](../evidence/jvm-structured-callables-20260925.md), [Perl callbacks](../evidence/perl-structured-callables-20260925.md), [native PHP callbacks](../evidence/php-structured-callables-20260925.md), [PHP-Wasm callbacks](../evidence/php-wasm-structured-callables-20260925.md) and [WIT/WASI callbacks](../evidence/wit-structured-callables-20260925.md) additionally have installed checks for arrays, Lists, options, results, products, acyclic records, variants and aliases. [Structured npm callbacks](../evidence/npm-structured-callables-20260925.md) have installed checks for all nine copied shapes, including recursive values, across Node, TypeScript, Chromium, Firefox and WebKit page, React and worker contexts. C and C++ have [installed recursive callback checks](../evidence/native-recursive-callables-20260925.md), as do [Python](../evidence/python-recursive-callables-20260925.md), [Rust](../evidence/rust-recursive-callables-20260925.md), [Ruby](../evidence/ruby-recursive-callables-20260925.md), [Perl](../evidence/perl-recursive-callables-20260925.md), [C#](../evidence/dotnet-recursive-callables-20260926.md), [Java/Kotlin](../evidence/jvm-recursive-callables-20260926.md), [native PHP](../evidence/php-recursive-callables-20260926.md), [PHP-Wasm](../evidence/php-wasm-recursive-callables-20260926.md) and [WIT/WASI](../evidence/wit-recursive-callables-20260926.md). Recursive callback payloads now have installed checks across all seventeen profiles. Explicitly owned resource aggregates remain assigned work. Missing mappings and positions remain assigned work in the [type inventory](../type-surface.v1.json).\n"
+        }
+      ]
+    },
+    {
+      "baseline": "a90384d5544c3e76c1b111735bdd73289f9adf7e",
+      "path": "scripts/generate-site-content.mjs",
+      "previousSha256": "2fc124986365b0fdef2b1ff2c6b0b821aa8c720310043387e6f71f1fb6d8848a",
+      "currentSha256": "2ad8f74eec570fa8452a1fc789ff93c9abe1750ec94f5d1219ba18dc1836ef0c",
+      "edits": [
+        {
+          "start": 7149,
+          "current": "\t\t\tif(node.type === 'paragraph')\n\t\t\t{\n\t\t\t\tconst words = plainText(node).match(/\\S+/gu)?.length ?? 0;\n\t\t\t\tif(words >= 150)\n\t\t\t\t{\n\t\t\t\t\tmetadata.longParagraphs.push(`${page.source}:${node.position.start.line} (${words} words)`);\n\t\t\t\t}\n\t\t\t}\n",
+          "previous": ""
+        },
+        {
+          "start": 10579,
+          "current": "\tconst extracted = { headings: [], links: [], searchText: '', longParagraphs: [] };\n",
+          "previous": "\tconst extracted = { headings: [], links: [], searchText: '' };\n"
+        },
+        {
+          "start": 11183,
+          "current": "\t\t\t, longParagraphs: extracted.longParagraphs\n",
+          "previous": ""
+        },
+        {
+          "start": 15819,
+          "current": "\tconst longParagraphs = Object.values(results).flatMap(result => result.longParagraphs);\n\treturn { pages, revision, output, longParagraphs };\n",
+          "previous": "\treturn { pages, revision, output };\n"
+        }
+      ]
+    },
+    {
+      "baseline": "a90384d5544c3e76c1b111735bdd73289f9adf7e",
+      "path": "site/content.test.mjs",
+      "previousSha256": "11e1b6bc78eec6200f67a1644ce566794ad89f200f22023698f74afeda0d3bac",
+      "currentSha256": "cc41fb6804617e3f8fdb990af9c27bf6efc7157e7dd58009069cab95cb6f8290",
+      "edits": [
+        {
+          "start": 6116,
+          "current": "test('readability counts visible prose across soft wraps, not URLs, tables or code blocks', async () => {\n\tconst words = count => Array(count).fill('word').join(' ');\n\tconst markdown = [\n\t\twords(149), '', words(148), '[link](https://example.org/long-url) `Nat`'\n\t\t, '', '| Column |', '| --- |', `| ${words(155)} |`\n\t\t, '', '```text', words(164), '```', '', words(151)\n\t].join('\\n');\n\tconst result = await compileDocumentationPage(markdown, page, { revision });\n\tassert.deepEqual(result.longParagraphs, [\n\t\t`${page.source}:3 (150 words)`, `${page.source}:14 (151 words)`\n\t]);\n});\n\n",
+          "previous": ""
+        },
+        {
+          "start": 11186,
+          "current": "\t\tassert.deepEqual(result.longParagraphs, [],\n\t\t\t'Keep paragraphs below 150 words. Split decisions and link to supporting evidence.');\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/checked-record-value-index-matrix.yml",
+      "previousSha256": "5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5",
+      "currentSha256": "e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35",
+      "edits": [
+        {
+          "start": 53,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/consumer-matrix.yml",
+      "previousSha256": "336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47",
+      "currentSha256": "13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00",
+      "edits": [
+        {
+          "start": 48,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/dependent-checked-record-matrix.yml",
+      "previousSha256": "7572950f0750e507f067877c0932ab44a11266856e93b9310c60ff9092af17bb",
+      "currentSha256": "0d09ed0a5134c7d9a6d68bc46afcc266b82f964f8acab4a1acad70c25f40bd89",
+      "edits": [
+        {
+          "start": 51,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/dependent-signature-complete.yml",
+      "previousSha256": "d4d6f43b15f73c0659b1a8b20aae2192d973d3b2645bd6b29439eaa1dd7abe7a",
+      "currentSha256": "58a110d97ddc583b9515b0a4a30ad02bc6290629a402ea3924b4712795119620",
+      "edits": [
+        {
+          "start": 59,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/direct-proof-erasure-complete.yml",
+      "previousSha256": "fc564b08a166d221a3f55beaeeeab4ad388de4708a136be60fa76ef9096def97",
+      "currentSha256": "efe401c6bab2ef2c46665af420521faefdff8ef88bf1966bc064440ea26d32df",
+      "edits": [
+        {
+          "start": 60,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/host-null-complete.yml",
+      "previousSha256": "4e385e57c8536a87721a259bf4cb41228055899f74d8b2ea01fc399c25a758a7",
+      "currentSha256": "b3cf34db224aaf825f2fd5d535d6d1c83df64c4bb710d697641a27e008553a2b",
+      "edits": [
+        {
+          "start": 48,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/optional-parameter-complete.yml",
+      "previousSha256": "d44ce04089a6d5f57c55fa4132d58df6bcfb5860f2b12108881e547f27753bf3",
+      "currentSha256": "0b300bb9670a3c3f5fb9f8de685e26191adc13a9a9079eda337b82b4787643bf",
+      "edits": [
+        {
+          "start": 54,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/performance.yml",
+      "previousSha256": "15343442b61afa0a8cc98af77744f6417075e47bcb61a394980af9f311711ac4",
+      "currentSha256": "b8dfa706363ebbe96d91ee87d0ec9a1a05e16bb63267351a565911ae1ffc094f",
+      "edits": [
+        {
+          "start": 49,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/quality.yml",
+      "previousSha256": "97006ebbe1166a885dd1207c9712d730e615bf7253cdd8e8f92d391c3869729a",
+      "currentSha256": "588031402f87a2d07c9f8a255328d9bbcf53e021ecc8280a605909994b9c1521",
+      "edits": [
+        {
+          "start": 41,
+          "current": "    branches: [master]\n    tags: ['**']\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": "docs/contributing/testing.md",
+      "previousSha256": "1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd",
+      "currentSha256": "fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d",
+      "edits": [
+        {
+          "start": 1382,
+          "current": "## Choose a CI run\n\nOpen a pull request for automatic Core, Consumer Matrix and Pages checks.\nThe six path-filtered acceptance workflows also run when their inputs change.\nPushing another commit updates those checks without starting a second copy\non the source branch. A push to `master` checks the integrated revision and\nruns the performance suite. Tag triggers are unchanged.\n\nTo check a pushed branch before opening a pull request, dispatch just the\nworkflow you need. For example:\n\n```sh\ngh workflow run quality.yml --ref YOUR_BRANCH\ngh workflow run consumer-matrix.yml --ref YOUR_BRANCH\ngh workflow run performance.yml --ref YOUR_BRANCH\n```\n\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": "tests/workflow-trigger-policy.test.mjs",
+      "previousSha256": "86cd9d24b6b9fabb2cba03e96224b8cd0c21ec09361060a7eed8944b4e4534cc",
+      "currentSha256": "e2018ee844fe9ca178a03b6d65bfe40f9dcbc5fe6a148f1b61180e80b955f0a0",
+      "edits": [
+        {
+          "start": 1057,
+          "current": "",
+          "previous": "\t, [\"reviewed-fin-wasm-entry.yml\", [\"push\"]]\n"
+        },
+        {
+          "start": 1333,
+          "current": "",
+          "previous": "\t, \"reviewed-fin-wasm-entry.yml\"\n"
+        },
+        {
+          "start": 4250,
+          "current": "\t// PRs test the proposed merge. Do not also launch the branch copy.\n\t// Pages is master-only; other workflows retain their existing tag coverage.\n\tif(expectedAutomatic.includes(\"push\"))\n\t{\n\t\tconst filter = eventBody(block, \"push\").split(\"    paths:\\n\")[0].trimEnd();\n\t\tconst tags = name === \"demos-pages.yml\" ? \"\" : \"\\n    tags: ['**']\";\n\t\tassert.equal(filter, \"    branches: [master]\" + tags, `${name} push refs`);\n\t}\n\n",
+          "previous": ""
+        },
+        {
+          "start": 7007,
+          "current": "\tassert.equal(approvedAutomaticEvents.size, 11);\n\tassert.equal(pathScopedAutomaticWorkflows.size, 6);\n",
+          "previous": "\tassert.equal(approvedAutomaticEvents.size, 12);\n\tassert.equal(pathScopedAutomaticWorkflows.size, 7);\n"
+        },
+        {
+          "start": 7157,
+          "current": "test(\"feature pushes cannot duplicate PR checks or launch the performance suite\", async () => {\n\tconst sources = await readWorkflows();\n\tfor(const [name, events] of approvedAutomaticEvents)\n\t{\n\t\tif(!events.includes(\"push\")) continue;\n\t\tconst source = sources.get(name);\n\t\tfor(const replacement of [\"\", \"    branches: ['**']\\n\"])\n\t\t{\n\t\t\tconst changed = source.replace(\"    branches: [master]\\n\", replacement);\n\t\t\tassert.notEqual(changed, source, name);\n\t\t\tassert.throws(() => assertWorkflowTriggerPolicy(name, changed), /push refs/u);\n\t\t}\n\t}\n});\n\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "afaa1fb3a72640ee565a5a2a3201912afbb24d6c6f118a7fe5682a0bfacfbd5b",
+      "currentSha256": "494ec3224bd6cdc5fa8d23c4c4efebddd41bf59fff57d63db053c5194a0e592e",
+      "edits": [
+        {
+          "start": 56928,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 78134,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 79486,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 95329,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 96689,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 111630,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 112982,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 126398,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 135680,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 145305,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 168689,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 181658,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 196553,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 209337,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 222557,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 231090,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 239520,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 248537,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 256911,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 276191,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 286030,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 298165,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 316763,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 326059,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 338742,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 347997,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 357280,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 366413,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 375272,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 382659,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 390583,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 401229,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 415335,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 422433,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 432662,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 433628,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 440406,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 446780,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 452943,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 459040,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 465561,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 473227,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 482521,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 493743,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 503440,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 524575,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 533140,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 544148,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 576033,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 582662,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 592921,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 613794,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 622317,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 633267,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 664785,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 674004,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 681344,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 693627,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 700487,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 709515,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 723541,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 734583,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 748631,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 759377,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 771448,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 782736,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 791319,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 797777,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 806163,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 823753,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 844749,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 900090,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1012152,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1013515,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1072393,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1079787,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1086385,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1093487,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1100987,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1108037,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1115647,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1137621,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1137784,
+          "current": "          \"sha256\": \"b8dfa706363ebbe96d91ee87d0ec9a1a05e16bb63267351a565911ae1ffc094f\"\n",
+          "previous": "          \"sha256\": \"15343442b61afa0a8cc98af77744f6417075e47bcb61a394980af9f311711ac4\"\n"
+        },
+        {
+          "start": 1139594,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1149508,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1157379,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1167344,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1167818,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1168992,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1177458,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1177932,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1179252,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1189219,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1189868,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1193345,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1221780,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1222429,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1225889,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1252059,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1252708,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1256171,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1285045,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1285859,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1289134,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1324846,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1325962,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1330686,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1351422,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1351581,
+          "current": "          \"sha256\": \"588031402f87a2d07c9f8a255328d9bbcf53e021ecc8280a605909994b9c1521\"\n",
+          "previous": "          \"sha256\": \"97006ebbe1166a885dd1207c9712d730e615bf7253cdd8e8f92d391c3869729a\"\n"
+        },
+        {
+          "start": 1352382,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1356238,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1373959,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1375062,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1378775,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1393626,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1394729,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1398467,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1417014,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1417817,
+          "current": "          \"sha256\": \"fc6e127ae5b57c751cd4641672609104540b9432a9e99a488fb0dea624fffc9d\"\n",
+          "previous": "          \"sha256\": \"1e6f9072cdb317e9d22e0e6901f8d4080f9e98affb04c0c9a18778c5864bf6fd\"\n"
+        },
+        {
+          "start": 1418957,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1428642,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1429450,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 1451788,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 1951925,
+          "current": "          \"sha256\": \"13cea2fd4d7d54690ce6f800ed2457e7eb8b79d18dc5872b0512d39e33a76c00\"\n",
+          "previous": "          \"sha256\": \"336a2045e3d1e19856b58c5e72c1ddad9a2d5227a2904661247ed8d1d9835c47\"\n"
+        },
+        {
+          "start": 49231860,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 49629526,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 50027496,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 50425566,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 50824021,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 51033879,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 51243865,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 51454409,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 51665152,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 52069963,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 52474996,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 52877414,
+          "current": "          \"sha256\": \"e98276057174fcb4435a6dbfbec4d995779faf0af0d715481e1d6a8480baba35\"\n",
+          "previous": "          \"sha256\": \"5cf90167f8624e2a04759619809ff2e4e1c5f1c35f49f5a5ac218c792f4abeb5\"\n"
+        },
+        {
+          "start": 75698846,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 75703681,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 75708510,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 75715384,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 75722269,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 75729195,
+          "current": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n",
+          "previous": "          \"sha256\": \"9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9\"\n"
+        },
+        {
+          "start": 89696832,
+          "current": "          \"sha256\": \"0b300bb9670a3c3f5fb9f8de685e26191adc13a9a9079eda337b82b4787643bf\"\n",
+          "previous": "          \"sha256\": \"d44ce04089a6d5f57c55fa4132d58df6bcfb5860f2b12108881e547f27753bf3\"\n"
+        },
+        {
+          "start": 89703770,
+          "current": "          \"sha256\": \"58a110d97ddc583b9515b0a4a30ad02bc6290629a402ea3924b4712795119620\"\n",
+          "previous": "          \"sha256\": \"d4d6f43b15f73c0659b1a8b20aae2192d973d3b2645bd6b29439eaa1dd7abe7a\"\n"
+        },
+        {
+          "start": 89710885,
+          "current": "          \"sha256\": \"efe401c6bab2ef2c46665af420521faefdff8ef88bf1966bc064440ea26d32df\"\n",
+          "previous": "          \"sha256\": \"fc564b08a166d221a3f55beaeeeab4ad388de4708a136be60fa76ef9096def97\"\n"
+        },
+        {
+          "start": 89717621,
+          "current": "          \"sha256\": \"b3cf34db224aaf825f2fd5d535d6d1c83df64c4bb710d697641a27e008553a2b\"\n",
+          "previous": "          \"sha256\": \"4e385e57c8536a87721a259bf4cb41228055899f74d8b2ea01fc399c25a758a7\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": ".github/workflows/reviewed-fin-wasm-entry.yml",
+      "previousSha256": "ea6c58410018ea27c653af896209e982959e0c932db5787c3640d8d36bd2c662",
+      "currentSha256": "c1afc07c17849fc23d4b03b3b30c2fe9a2c0c40660b89354f1c26388735c3a9f",
+      "edits": [
+        {
+          "start": 44,
+          "current": "",
+          "previous": "  # The branch-scoped push permits pre-merge evidence; once this workflow is\n  # present on the default branch, workflow_dispatch remains the normal entry.\n  push:\n    branches:\n      - codex/vo2166-fin-completion\n    paths:\n      - .github/workflows/reviewed-fin-wasm-entry.yml\n      - scripts/check-reviewed-fin-wasm-entry-run.mjs\n      - tests/reviewed-fin-wasm-entry.test.mjs\n      - tests/helpers/reviewed-fin-wasm-**\n"
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": "tests/reviewed-fin-wasm-entry-workflow.test.mjs",
+      "previousSha256": "d12cafe409066ece63376256571829c121cf62b6360e8e1b471e2d4a7ca64b89",
+      "currentSha256": "1b1c0d394f886c760d29b39e3cdd330b52e585effa0ba46876c538f346da9139",
+      "edits": [
+        {
+          "start": 472,
+          "current": "\t\tassert.doesNotMatch(source, /^ {2}(?:push|pull_request|schedule):/mu);\n",
+          "previous": "\t\tassert.match(source, /^ {2}push:\\s*$/mu);\n\t\tassert.match(source, /^ {4}branches:\\s*$/mu);\n\t\tassert.match(source, /^ {6}- codex\\/vo2166-fin-completion$/mu);\n\t\tassert.match(source, /^ {4}paths:\\s*$/mu);\n\t\tassert.doesNotMatch(source, /^ {2}(?:pull_request|schedule):/mu);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "ef001081e2203cadcd5ffefdaef3c3fc67219346",
+      "path": "tests/helpers/optional-parameter-trigger-policy-source-history-tests.mjs",
+      "previousSha256": "c4488c26424349ff29def2626d7d1873f3c8c130f15981b70c3de90276d340e5",
+      "currentSha256": "3b2c88bb77bc66161f8f05bfa35ec7d3481ee7fcd02336a6069bb5cb673b9302",
+      "edits": [
+        {
+          "start": 3449,
+          "current": "\t\tconst source = await sourceAtFinHistoryMilestone(\n\t\t\t\"tests/workflow-trigger-policy.test.mjs\", history.updates[0].currentSha256);\n",
+          "previous": "\t\tconst source = await readFile(\"tests/workflow-trigger-policy.test.mjs\"\n\t\t\t, \"utf8\");\n"
+        }
+      ]
+    },
+    {
+      "baseline": "c95d3ea3770d2fa4f49f44e89f02b2147d0b1574",
+      "path": "package.json",
+      "previousSha256": "9f7450d32486d083fcd742693e9e06c0941408a6b2bd2c42eaadf2ca1442fad9",
+      "currentSha256": "4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380",
+      "edits": [
+        {
+          "start": 54389,
+          "current": "    \"demos:site\": \"node site-smgen/build.mjs --pages\",\n    \"site:check\": \"SITE_ARTIFACT_ROOT=build/github-pages node site-smgen/check.mjs\",\n",
+          "previous": "    \"demos:site\": \"node scripts/build-demos-site.mjs\",\n"
+        },
+        {
+          "start": 54732,
+          "current": "    \"site:build\": \"node site-smgen/build.mjs\",\n    \"site:build:react\": \"node scripts/site-preflight.mjs && node scripts/generate-site-content.mjs && node scripts/build-react-site.mjs\",\n",
+          "previous": "    \"site:build\": \"node scripts/site-preflight.mjs && node scripts/generate-site-content.mjs && node scripts/build-react-site.mjs\",\n"
+        },
+        {
+          "start": 55067,
+          "current": "    \"site:test\": \"node scripts/generate-site-content.mjs && npm run site:test:prepared\",\n    \"site:test:prepared\": \"node --test site/*.test.mjs demos/shared/*.test.mjs demos/lean-myers/*.test.mjs demos/lean-sweep-and-prune/*.test.mjs demos/lean-dinic/*.test.mjs demos/lean-tutte/test.mjs\",\n",
+          "previous": "    \"site:test\": \"node scripts/generate-site-content.mjs && node --test site/*.test.mjs demos/shared/*.test.mjs demos/lean-myers/*.test.mjs demos/lean-sweep-and-prune/*.test.mjs demos/lean-dinic/*.test.mjs demos/lean-tutte/test.mjs\",\n"
+        },
+        {
+          "start": 55498,
+          "current": "    \"demos:verify\": \"npm run build:demos && npm run demos:verify:artifacts\",\n    \"demos:verify:artifacts\": \"npm run demos:site && node --test demos/site.test.mjs demos/lean-tutte/test.mjs demos/lean-dijkstra/test.mjs demos/lean-flood-fill/test.mjs demos/lean-union-find/test.mjs demos/lean-topological-sort/test.mjs demos/lean-aho-corasick/test.mjs demos/lean-lru-cache/test.mjs demos/lean-a-star/test.mjs demos/lean-tarjan/test.mjs demos/lean-token-bucket/test.mjs demos/lean-dinic/test.mjs demos/lean-myers/test.mjs demos/lean-sweep-and-prune/test.mjs && node demos/lean-dijkstra/benchmark.mjs --assert && node demos/lean-flood-fill/benchmark.mjs --assert && node demos/lean-union-find/benchmark.mjs --assert && node demos/lean-topological-sort/benchmark.mjs --assert && node demos/lean-aho-corasick/benchmark.mjs --assert && node demos/lean-lru-cache/benchmark.mjs --assert && node demos/lean-a-star/benchmark.mjs --assert && node demos/lean-tarjan/benchmark.mjs --assert && node demos/lean-token-bucket/benchmark.mjs --assert && node demos/lean-dinic/benchmark.mjs --assert && node demos/lean-myers/benchmark.mjs --assert && node demos/lean-sweep-and-prune/benchmark.mjs --assert && node demos/lean-tutte/benchmark.mjs --assert\",\n",
+          "previous": "    \"demos:verify\": \"npm run build:demos && npm run demos:site && node --test demos/site.test.mjs demos/lean-tutte/test.mjs demos/lean-dijkstra/test.mjs demos/lean-flood-fill/test.mjs demos/lean-union-find/test.mjs demos/lean-topological-sort/test.mjs demos/lean-aho-corasick/test.mjs demos/lean-lru-cache/test.mjs demos/lean-a-star/test.mjs demos/lean-tarjan/test.mjs demos/lean-token-bucket/test.mjs demos/lean-dinic/test.mjs demos/lean-myers/test.mjs demos/lean-sweep-and-prune/test.mjs && node demos/lean-dijkstra/benchmark.mjs --assert && node demos/lean-flood-fill/benchmark.mjs --assert && node demos/lean-union-find/benchmark.mjs --assert && node demos/lean-topological-sort/benchmark.mjs --assert && node demos/lean-aho-corasick/benchmark.mjs --assert && node demos/lean-lru-cache/benchmark.mjs --assert && node demos/lean-a-star/benchmark.mjs --assert && node demos/lean-tarjan/benchmark.mjs --assert && node demos/lean-token-bucket/benchmark.mjs --assert && node demos/lean-dinic/benchmark.mjs --assert && node demos/lean-myers/benchmark.mjs --assert && node demos/lean-sweep-and-prune/benchmark.mjs --assert && node demos/lean-tutte/benchmark.mjs --assert\",\n"
+        }
+      ]
+    },
+    {
+      "baseline": "c95d3ea3770d2fa4f49f44e89f02b2147d0b1574",
+      "path": ".github/workflows/demos-pages.yml",
+      "previousSha256": "a71f712c84697213a896c0ad1a47f4ce196f7a59cc5fef80bdbf389697cc6b72",
+      "currentSha256": "82de58b4ebaa28c741e073defdf0b68bdca8d168912c7b1b619d98e0e839e7b3",
+      "edits": [
+        {
+          "start": 135,
+          "current": "  actions: read\n",
+          "previous": ""
+        },
+        {
+          "start": 237,
+          "current": "  # Add the SMGen publisher to Consumer Matrix’s documentation input\n",
+          "previous": "  # Keep this identical to Consumer Matrix's authenticated documentation input\n"
+        },
+        {
+          "start": 641,
+          "current": "    /site-smgen/\n",
+          "previous": ""
+        },
+        {
+          "start": 2614,
+          "current": "          cache-dependency-path: |\n            package-lock.json\n            site-smgen/package-lock.json\n      - name: Read guide edit dates without historical file contents\n        run: git fetch --no-tags --filter=blob:none --unshallow origin \"$GITHUB_SHA\"\n      - name: Identify presentation-only changes since verified master\n        id: baseline\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node scripts/pages-demo-scope.mjs\n",
+          "previous": ""
+        },
+        {
+          "start": 3101,
+          "current": "        run: |\n          npm ci --ignore-scripts\n          npm --prefix site-smgen ci --ignore-scripts\n",
+          "previous": "        run: npm ci --ignore-scripts\n"
+        },
+        {
+          "start": 3267,
+          "current": "        run: npm run site:typecheck && npm run site:test:prepared\n",
+          "previous": "        run: npm run site:typecheck && npm run site:test\n"
+        },
+        {
+          "start": 3389,
+          "current": "        if: steps.baseline.outputs.reuse != 'true'\n",
+          "previous": ""
+        },
+        {
+          "start": 3471,
+          "current": "      - name: Bootstrap only the pinned Lean compiler\n        if: steps.baseline.outputs.reuse == 'true'\n        run: bash scripts/bootstrap-toolchains.sh --lean-only\n",
+          "previous": ""
+        },
+        {
+          "start": 3842,
+          "current": "",
+          "previous": "      - name: Build and verify demo artifacts\n        run: npm run demos:verify\n      - name: Reject stale generated artifacts\n        run: git diff --exit-code -- demos\n      - name: Assemble the static site\n        run: npm run demos:site\n"
+        },
+        {
+          "start": 4104,
+          "current": "      - name: Install SMGen render tools\n        timeout-minutes: 10\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y --no-install-recommends php-cli php-yaml php-xml pandoc\n          php -r 'exit(extension_loaded(\"yaml\") && extension_loaded(\"xmlwriter\") ? 0 : 1);'\n      - name: Build and verify demo artifacts\n        if: steps.baseline.outputs.reuse != 'true'\n        run: npm run demos:verify\n      - name: Recheck Lean proofs and verify unchanged demo artifacts\n        if: steps.baseline.outputs.reuse == 'true'\n        run: |\n          node scripts/check-demo-proofs.mjs\n          npm run demos:verify:artifacts\n      - name: Reject stale generated artifacts\n        run: git diff --exit-code -- demos\n      - name: Check the SMGen site, discovery files and binary search\n        run: npm run site:check\n      - name: Audit demos and static navigation in three browser engines\n",
+          "previous": "      - name: Audit the assembled gallery in three browser engines\n"
+        },
+        {
+          "start": 5080,
+          "current": "",
+          "previous": "        run: npm run demos:browser\n      - name: Audit static documentation and React navigation\n        env:\n"
+        },
+        {
+          "start": 5129,
+          "current": "        run: |\n          npm run demos:browser &\n          gallery=$!\n          npm run site:browser &\n          site=$!\n          result=0\n          wait \"$gallery\" || result=1\n          wait \"$site\" || result=1\n          exit \"$result\"\n",
+          "previous": "        run: npm run site:browser\n"
+        }
+      ]
+    },
+    {
       "baseline": "a90384d5544c3e76c1b111735bdd73289f9adf7e",
       "path": "docs/architecture/cross-language-authoring.md",
       "previousSha256": "fa565df813c380f26f2d88ad4cb9d846b868bae2c4a18b07d8eecbeaf4b37120",

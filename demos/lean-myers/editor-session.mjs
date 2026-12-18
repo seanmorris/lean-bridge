@@ -4,6 +4,7 @@
  * @file
  */
 
+import { previousInputs, rememberInputs } from "../shared/workbench-history.mjs";
 import { PRESETS, textareaValue } from "./scenario.mjs";
 
 const HISTORY_BYTES = 8 * 1024 * 1024;
@@ -24,13 +25,15 @@ const makeEditor = source => ({
  * Create an independent editor session. No DOM, storage, runtime, or SSR side effects.
  *
  * @param preset Initial exact strings and comparison mode.
+ * @param saved Optional history entry.
  */
-export const createEditorSession = (preset = PRESETS[0]) => {
+export const createEditorSession = (preset = PRESETS[0], saved) => {
 	const listeners = new Set();
 	let editors = { before: makeEditor(preset.before), after: makeEditor(preset.after) };
 	let mode = preset.mode;
 	let presetId = preset.id;
 	let revision = 0;
+	if(saved) ({ editors, mode, presetId, revision } = saved);
 	let snapshot;
 	const refresh = () => {
 		snapshot = {
@@ -45,7 +48,8 @@ export const createEditorSession = (preset = PRESETS[0]) => {
 	const notify = () => { revision++; refresh(); for(const listener of listeners) listener(); };
 	refresh();
 	return {
-		getSnapshot: () => snapshot
+		getHistory: () => ({ editors, mode, presetId, revision })
+		, getSnapshot: () => snapshot
 		, subscribe: listener => { listeners.add(listener); return () => listeners.delete(listener); }
 		, getSelection: side => ({ ...editors[side].selection })
 		, select: (side, value) => {
@@ -123,4 +127,12 @@ export const createEditorSession = (preset = PRESETS[0]) => {
 let browserSession;
 
 /** Call from a client effect only. A full reload discards this single bounded session. */
-export const getBrowserEditorSession = () => browserSession ??= createEditorSession();
+export const getBrowserEditorSession = () => {
+	if(typeof globalThis.window === "undefined") return createEditorSession();
+	if(!browserSession)
+	{
+		browserSession = createEditorSession(undefined, previousInputs());
+		rememberInputs(browserSession.getHistory);
+	}
+	return browserSession;
+};

@@ -24,7 +24,6 @@ const approvedAutomaticEvents = new Map([
 	, ["performance.yml", ["push"]]
 	, ["quality.yml", ["pull_request", "push"]]
 	, ["reproducible-release.yml", ["pull_request"]]
-	, ["reviewed-fin-wasm-entry.yml", ["push"]]
 ]);
 
 const pathScopedAutomaticWorkflows = new Set([
@@ -34,7 +33,6 @@ const pathScopedAutomaticWorkflows = new Set([
 	, "direct-proof-erasure-complete.yml"
 	, "host-null-complete.yml"
 	, "optional-parameter-complete.yml"
-	, "reviewed-fin-wasm-entry.yml"
 ]);
 
 const nonSweepWorkflows = new Set([
@@ -114,6 +112,15 @@ const assertWorkflowTriggerPolicy = (name, source) => {
 	assert.deepEqual(actualAutomatic, expectedAutomatic
 		, `${name} has only reviewed push and pull-request activation`);
 
+	// PRs test the proposed merge. Do not also launch the branch copy.
+	// Pages is master-only; other workflows retain their existing tag coverage.
+	if(expectedAutomatic.includes("push"))
+	{
+		const filter = eventBody(block, "push").split("    paths:\n")[0].trimEnd();
+		const tags = name === "demos-pages.yml" ? "" : "\n    tags: ['**']";
+		assert.equal(filter, "    branches: [master]" + tags, `${name} push refs`);
+	}
+
 	if(pathScopedAutomaticWorkflows.has(name))
 	{
 		for(const event of expectedAutomatic)
@@ -169,9 +176,24 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 	assert.equal(new Set(crons).size, sweep.length
 		, "weekly sweep slots do not overlap");
 
-	assert.equal(approvedAutomaticEvents.size, 12);
-	assert.equal(pathScopedAutomaticWorkflows.size, 7);
+	assert.equal(approvedAutomaticEvents.size, 11);
+	assert.equal(pathScopedAutomaticWorkflows.size, 6);
 	assert.equal(nonSweepWorkflows.size, 18);
+});
+
+test("feature pushes cannot duplicate PR checks or launch the performance suite", async () => {
+	const sources = await readWorkflows();
+	for(const [name, events] of approvedAutomaticEvents)
+	{
+		if(!events.includes("push")) continue;
+		const source = sources.get(name);
+		for(const replacement of ["", "    branches: ['**']\n"])
+		{
+			const changed = source.replace("    branches: [master]\n", replacement);
+			assert.notEqual(changed, source, name);
+			assert.throws(() => assertWorkflowTriggerPolicy(name, changed), /push refs/u);
+		}
+	}
 });
 
 test("candidate producers reject branch creation, arbitrary tags and bypassed jobs", async () => {

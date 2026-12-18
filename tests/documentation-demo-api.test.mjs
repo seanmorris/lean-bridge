@@ -21,7 +21,14 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	const sparse = source => /^ {2}LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT: \|\n(?<body>(?: {4}.*\n)+)/mu
 		.exec(source)?.groups?.body;
 	assert.ok(sparse(demos));
-	assert.equal(sparse(demos), sparse(consumers));
+	assert.match(sparse(consumers), /^ {4}\/site-smgen\/README\.md$/mu);
+	assert.equal(sparse(demos), sparse(consumers).replace("/site-smgen/README.md", "/site-smgen/"));
+	assert.match(demos, /git fetch --no-tags --filter=blob:none --unshallow origin "\$GITHUB_SHA"/u);
+	assert.equal(packageDocument.scripts["demos:site"], "node site-smgen/build.mjs --pages");
+	assert.equal(packageDocument.scripts["demos:verify"], "npm run build:demos && npm run demos:verify:artifacts");
+	assert.match(demos, /if: steps\.baseline\.outputs\.reuse != 'true'\n +run: npm run demos:verify\n/u);
+	assert.match(demos, /node scripts\/check-demo-proofs\.mjs\n +npm run demos:verify:artifacts/u);
+	assert.ok(demos.indexOf("run: npm run site:check") > demos.indexOf("run: npm run demos:verify"));
 	const checkout = demos.split("      - name: Check out the exact revision\n")[1]
 		?.split("      - name:")[0];
 	assert.match(checkout
@@ -33,7 +40,7 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	assert.match(demos
 		, /jobs:\n {2}build:\n {4}runs-on: ubuntu-24\.04\n {4}timeout-minutes: 45\n {4}env:\n {6}LEAN_BRIDGE_RETAINED_CONTRACTS: deferred/u);
 	assert.match(demos
-		, /run: npm run site:typecheck && npm run site:test/u);
+		, /run: npm run site:typecheck && npm run site:test:prepared\n/u);
 	assert.match(demos, /run: npm run test:docs:demo/u);
 	assert.match(packageDocument.scripts["test:docs"], /type-surface-docs\.test\.mjs/u);
 	assert.doesNotMatch(packageDocument.scripts["test:docs:demo"]

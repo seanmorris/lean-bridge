@@ -4,6 +4,7 @@
  * @file
  */
 
+import { beforeMount, observeExit, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,7 +25,7 @@ export const checkUnionFindBenchmarkScheduling = async (browser, baseURL) => {
 	try
 	{
 		await page.goto(new URL("docs/", base).href);
-		await page.evaluate(async url => {
+		await beforeMount(page, async url => {
 			const runtime = await import(url);
 			const module = await runtime.ready();
 			const audit = { prepared: 0, released: 0, calls: 0, concurrent: 0, firstPreparation: null };
@@ -74,10 +75,11 @@ export const checkUnionFindBenchmarkScheduling = async (browser, baseURL) => {
 		assert.match(await page.locator("[data-benchmark-summary]").textContent(), /^100 checked partitions agreed/u);
 		assert.equal(await page.locator(".benchmark-bar").count(), 10);
 		assert.equal(await page.evaluate(() => globalThis.unionBenchmarkAudit.concurrent), 0, "No prepared benchmark calls overlap a demo run");
+		await observeExit(page);
 		await page.locator('.site-links a[href$="/docs/"]').click();
 		await page.waitForURL(new URL("docs/", base).href);
-		await page.waitForFunction(() => globalThis.unionBenchmarkAudit.released === globalThis.unionBenchmarkAudit.prepared);
-		const finished = await page.evaluate(() => ({ ...globalThis.unionBenchmarkAudit }));
+		const finished = (await exitSnapshot(page)).union;
+		assert.equal(finished.released, finished.prepared);
 		assert.deepEqual(errors, []);
 		return { status: "passed", ...finished, checks: ["offscreen preparation", "animation settling", "scroll suspension", "demo rerun priority", "100 fresh samples", "handle disposal"] };
 	}
