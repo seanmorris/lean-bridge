@@ -576,7 +576,7 @@ cleanup return a process error; start a fresh consumer with `exec`.
 
 This API does not expose raw Wasmtime handles or custom caller-owned stores.
 The supplied component requires its native host, not a standalone WASI runtime.
-Retained host callbacks and asynchronous callbacks remain unsupported.
+This resource profile has no retained or asynchronous host callbacks; see [give a task a host callback](#give-a-task-a-host-callback).
 
 ### Borrowed results
 

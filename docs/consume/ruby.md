@@ -419,7 +419,7 @@ existing 32-level type limit and conversion budgets apply. Scoped cleanup
 releases partial conversions on failure. See the
 [installed variant checks](../evidence/ruby-variants-20260921.md).
 For recursive families, use the [recursive value profile](#recursive-values).
-Callable and identity-bearing payloads remain unsupported.
+Variants that carry functions or resources use [resource-containing values](#resource-containing-values).
 
 ### Named copied aliases
 
@@ -614,8 +614,9 @@ strings and arrays remain mutable independent copies. Aliases use their target
 values without extra Ruby constants.
 
 The same lifetime and exception rules apply. Scoped buffers retain nested
-callback results until native copying finishes. Resources inside copied values
-and asynchronous callbacks remain unsupported.
+callback results until native copying finishes. This callable profile does not
+carry resources or asynchronous callbacks: see [resource-containing values](#resource-containing-values)
+and [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
 The [installed checks](../evidence/ruby-structured-callables-20260924.md) cover
 both source paths, the example above, nested mutation and exception cleanup.
 
@@ -663,8 +664,8 @@ cleanup. Non-local block exits raise `LocalJumpError`.
 The [recursive conversion limits](#recursive-values) apply to callback values.
 Native reentry allows at most 64 active calls, with 4,096 shared closure slots.
 Callbacks cannot be retained after the exporting call, and resources or callable
-identities cannot appear inside copied fields. Asynchronous delivery, post-fork
-reuse, Ractors and M:N threads remain unsupported.
+identities cannot appear inside copied fields in this profile. Asynchronous
+delivery belongs to [task packages](#await-a-task-or-read-a-stream). Post-fork reuse, Ractors and M:N threads are unsupported.
 
 ### Resource-containing values
 
@@ -727,7 +728,7 @@ exit closes remaining owners; Ractors, M:N threads and calls after fork reject.
 Inputs, callbacks and results share depth 128, 262,144 visits and a 16 MiB native
 conversion budget, with a separate 16 MiB Ruby conversion-storage budget.
 Packages with parameter-anchored results use the whole-owner API below.
-Asynchronous callbacks remain unsupported.
+This ownership profile has no asynchronous callbacks; [task packages](#pass-a-callback-to-a-lean-task) provide them.
 
 ### Transferred inputs
 
@@ -908,7 +909,7 @@ or receiver methods. A package that also accepts Ruby callbacks can receive raw
 argument values or a correctly typed whole `Value` as the reply or recovery
 value. The bridge converts the reply before expiring its callback-local views.
 Returned Lean functions can be passed back as callbacks using either their
-whole owner or their checked `get` value. Asynchronous delivery remains unsupported.
+whole owner or their checked `get` value. This profile does not deliver results asynchronously.
 
 ### Alpha interoperability example
 
@@ -1112,7 +1113,7 @@ A returned Lean closure checks selected `Subtype` leaves in its Ruby arguments
 before its body runs, including admitted copied containers. Rejection leaves
 the closure usable for a later valid call. Call `close` when finished; repeated
 close calls are harmless. Directional checks currently require synchronous MRI callbacks. Retained or
-asynchronous host callbacks remain unsupported. The [hosted owned-Subtype matrix](../evidence/owned-subtype-promotion-20261023.md) covers one selected `Nat` Subtype field in the tested acyclic `Bundle` owner on both source routes. Host input is validated before ownership transfer; rejection keeps ownership with the caller. Leased or retained results preserve the owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs and owned Subtype callback positions remain separate work. Owned checked-record fields have [separate acceptance](../evidence/owned-checked-record-promotion-20261025.md).
+asynchronous host callbacks are outside the hosted callback Subtype acceptance. The [hosted owned-Subtype matrix](../evidence/owned-subtype-promotion-20261023.md) covers one selected `Nat` Subtype field in the tested acyclic `Bundle` owner on both source routes. Host input is validated before ownership transfer; rejection keeps ownership with the caller. Leased or retained results preserve the owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs and owned Subtype callback positions remain separate work. Owned checked-record fields have [separate acceptance](../evidence/owned-checked-record-promotion-20261025.md).
 
 ### Subtypes in copied records
 

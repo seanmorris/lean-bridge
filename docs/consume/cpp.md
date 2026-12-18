@@ -502,7 +502,7 @@ int main() {
 
 Use the archive's CMake target or pkg-config flags to compile it. Callback results must have the declared value type, not a borrowed reference. C++ exceptions retain their original type when rethrown; partial conversions release their storage before the exception reaches the caller.
 
-The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. Resources inside copied values, nested callback identities and asynchronous calls remain unsupported.
+The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. This structured-callable profile does not place callback identities inside copied values or make calls asynchronous. Values that carry resources use the [resource-containing values](#resource-containing-values) API, and tasks have [their own section](#await-a-task-or-pull-a-stream).
 
 ### Recursive callbacks
 
@@ -587,8 +587,9 @@ keywords gain a trailing underscore, as in `bool_` and `char_`. Naming collision
 reject during generation.
 
 The [installed variant checks](../evidence/cpp-variants-20260921.md) cover both
-source paths, malformed inputs and allocation-failure cleanup. Variant callback
-payloads and identity-bearing fields remain separate work.
+source paths, malformed inputs and allocation-failure cleanup. Variants also work
+as [callback payloads](#structured-callbacks-and-closures); variants that carry resources use the
+[resource-containing values](#resource-containing-values) API.
 
 ## Recursive copied values
 

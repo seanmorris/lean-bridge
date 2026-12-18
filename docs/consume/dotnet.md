@@ -753,7 +753,7 @@ by value and retain constructor identity. The existing
 32-level type bound and 16 MiB native copy budget apply. Failures release
 scoped scratch buffers and native outputs. See the
 [installed variant checks](../evidence/dotnet-variants-20260921.md).
-See [recursive values](#recursive-values) for recursive families. Acyclic variants also work in [structured callbacks](#structured-callback-values). Identity-bearing copied fields remain separate work.
+See [recursive values](#recursive-values) for recursive families. Acyclic variants also work in [structured callbacks](#structured-callback-values). Variants that carry resources use [resource-containing values](#resource-containing-values).
 
 ### Comparing copied values
 
@@ -805,7 +805,7 @@ A callback exception returns to the C# caller as the same exception object, with
 
 Returned functions use `LeanClosure<TDelegate>`. Call `Invoke` on the thread that created the closure. `Dispose` is idempotent, can run on another thread, and defers native release until an active invocation finishes. All aliases, including a saved `Invoke` delegate, reject calls after disposal. Keeping that delegate keeps the lease alive. `IsClosed` reports explicit disposal; finalization releases abandoned leases as a fallback. Use `using` for deterministic cleanup.
 
-The runtime shares a capacity of 4,096 closure identities. Each call has a 16 MiB conversion budget; the limit does not bound Lean's own allocations. Calls in a forked child require starting a fresh process. Recursive callable payloads, resource-containing aggregates and asynchronous delivery remain separate work. The [installed callable checks](../evidence/dotnet-callables-20260919.md) record exact values, exceptions, ownership and source-free execution.
+The runtime shares a capacity of 4,096 closure identities. Each call has a 16 MiB conversion budget; the limit does not bound Lean's own allocations. Calls in a forked child require starting a fresh process. This callable profile does not carry recursive payloads or resources or deliver results asynchronously: see [recursive callback values](#recursive-callback-values), [resource-containing values](#resource-containing-values) and [tasks and streams](#await-tasks-and-pull-streams). The [installed callable checks](../evidence/dotnet-callables-20260919.md) record exact values, exceptions, ownership and source-free execution.
 
 If a record contains a leased Lean function, retain the function if it must
 outlive the record's original wrapper. For example, in the
@@ -945,7 +945,7 @@ includes both source paths, fault injection, typed callers, and SDK-free executi
 
 ### Alpha interoperability example
 
-The following example consumes `LeanBridge.Alpha.0.0.0.nupkg`. Its separate fixture API also demonstrates identity-bearing resources, which ordinary NuGet source builds do not yet admit.
+The following example consumes `LeanBridge.Alpha.0.0.0.nupkg`. Its fixture API is separate from the ordinary packages above and also demonstrates identity-bearing resources.
 
 ## Create the application
 

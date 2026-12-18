@@ -456,7 +456,7 @@ A returned `LeanClosure<fn(...) -> T>` provides typed `.call(...)`, idempotent `
 
 A callback can call another Lean export or an owned closure on the same thread. Its first `Err` stops further callback execution and returns the original error. With unwinding enabled, a panic is caught inside the callback, then resumed on the Rust side after the native call returns. `panic=abort`, out-of-memory aborts and a panic hook that terminates the process cannot be recovered. Rust's normal panic-hook and destructor behavior still applies. Conversion limits cover all callbacks in one call, including retained result buffers. A callback that Lean stores beyond the call becomes invalid; later invocation returns an error instead of accessing expired Rust state.
 
-The [Rust callable acceptance record](../evidence/rust-callables-20260919.md) covers both package paths, compile-time rejections, error and panic cleanup, exhausted closure registries, nested calls and source-free execution. Recursive callback values use the graph adapter described below. Resource-containing values use the explicit ownership profile described further down. Asynchronous callbacks remain unsupported.
+The [Rust callable acceptance record](../evidence/rust-callables-20260919.md) covers both package paths, compile-time rejections, error and panic cleanup, exhausted closure registries, nested calls and source-free execution. Recursive callback values use the graph adapter described below. Resource-containing values use the explicit ownership profile described further down. This callable profile has no asynchronous callbacks; see [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
 
 #### Borrow a Lean function inside a Rust callback
 
@@ -990,8 +990,9 @@ Returned Lean closures check selected `Subtype` leaves in borrowed Rust inputs
 before their body runs, including admitted copied containers. Rejection leaves
 the closure open for later calls. Use `close()` for deterministic release;
 repeated calls are harmless. Directional checks are implemented for synchronous
-copied-value callbacks. Retained or asynchronous host callbacks and owned
-`Subtype` payloads remain unsupported.
+copied-value callbacks. Retained or asynchronous host callbacks are outside the
+hosted callback Subtype acceptance. Owned `Subtype` fields have the hosted
+acceptance stated under [type conversions](#type-conversions).
 
 ### Subtypes in copied records
 

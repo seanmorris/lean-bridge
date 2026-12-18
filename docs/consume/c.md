@@ -526,7 +526,8 @@ Payloads may nest supported copied primitives, records, variants and containers.
 Constructor fields use snake_case, with a trailing underscore for C keywords.
 The [installed checks](../evidence/c-variants-20260921.md) cover plain C and C/GMP
 archives on both source paths. Packages containing recursive types use the
-graph API below. Callable and identity-bearing payloads remain separate work.
+graph API below. Variants that carry functions or resources use the
+[resource-containing values](#resource-containing-values) API.
 
 ## Recursive copied values
 
@@ -1003,9 +1004,10 @@ Same-thread nested C/Lean calls are supported up to 64 active callable invocatio
 
 The [structured callable checks](../evidence/c-structured-callables-20260924.md)
 cover acyclic signatures up to 32 types deep. Packages containing recursive
-callback values use the graph API and limits described below. Callbacks inside
-copied containers, asynchronous delivery and resource-containing aggregates
-remain unsupported.
+callback values use the graph API and limits described below. This copied-value
+profile does not deliver results asynchronously. Functions stored in records and
+callbacks that carry resources use the [resource-containing values](#resource-containing-values)
+API, and tasks have [their own section](#wait-for-a-task-or-pull-a-stream).
 
 The [hosted Fin matrix](../evidence/fin-native-hosted-20261010/receipt.json) also verifies ordinary-source and independently reviewed products, arrays of products, and plain record/variant fields on this host. It retains the original installed-package reports and does not extend the earlier reports' dispatch measurements.
 

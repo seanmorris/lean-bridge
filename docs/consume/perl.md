@@ -420,7 +420,8 @@ Input and output conversion share a 16 MiB copied-value budget. Schema nesting
 is limited to 32 levels. These limits do not bound the whole Perl heap or Lean
 working memory. The [installed collection checks](../evidence/perl-collections-20260921.md)
 cover both source paths and all four pinned Perl ABIs. [Recursive copies](#recursive-values)
-use a separate bounded adapter. Identity-bearing fields remain separate work.
+use a separate bounded adapter. Records with resource fields use
+[resource-containing values](#resource-containing-values).
 
 ### Lists
 
@@ -540,8 +541,9 @@ an active call keeps its borrow if the wrapper closes during conversion.
 
 These acyclic payloads retain the 16 MiB conversion-scope budget and 32-level
 schema bound. [Recursive callback payloads](#recursive-callback-values) use the
-bounded graph adapter. Resources inside copied aggregates and asynchronous
-delivery remain unsupported. The
+bounded graph adapter. This callable profile does not carry resources or deliver
+results asynchronously: see [resource-containing values](#resource-containing-values) and
+[tasks and streams](#wait-for-a-task-or-read-a-stream). The
 [installed callback checks](../evidence/perl-structured-callables-20260925.md)
 cover both source paths, all four pinned Perl ABIs and the exact example above.
 
@@ -591,7 +593,8 @@ not cover Lean working memory or every Perl allocation. Native reentry permits
 64 active calls, and closures share 4,096 identity slots. Input, callback and
 limit failures leave the runtime usable; malformed native results retire it.
 Resources and callable identities inside copied aggregates, retained host
-callbacks and asynchronous delivery remain unsupported.
+callbacks and asynchronous delivery are not part of this callable profile; see
+[resource-containing values](#resource-containing-values) and [worker callbacks](#pass-a-callback-to-a-lean-worker).
 
 The [installed acceptance record](../evidence/perl-recursive-callables-20260925.md)
 covers both source paths, all four Perl ABIs and both installation modes.
@@ -702,8 +705,9 @@ into a successful result.
 Input, callback and result conversions share depth 128, 262,144 visits and a
 16 MiB native data budget, with a separate 16 MiB conversion-storage budget.
 Native reentry permits 64 active calls. [Borrowed results](#borrowed-results)
-use whole-value owners. Retained host callbacks and asynchronous delivery remain
-unsupported.
+use whole-value owners. Retained host callbacks and asynchronous delivery are not
+part of this ownership profile; [worker callbacks](#pass-a-callback-to-a-lean-worker) and
+[task packages](#wait-for-a-task-or-read-a-stream) provide them.
 
 ### Consuming inputs
 

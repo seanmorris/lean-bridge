@@ -646,7 +646,7 @@ Python call and its callbacks share a 16 MiB conversion allowance. Native
 conversions have a separate 16 MiB allowance; neither limit bounds the Lean
 algorithm's working memory or all Python allocator overhead. Resource-containing
 aggregates use the separate [ownership profile](#resource-containing-values).
-Asynchronous delivery and callbacks inside copied containers remain unsupported.
+This callable profile does not deliver results asynchronously or place callbacks inside copied containers: see [await a Lean task](#await-a-lean-task) and [calling a function stored in a record](#calling-a-function-stored-in-a-record).
 
 The [installed structured callback checks](../evidence/python-structured-callables-20260924.md)
 cover both source paths on CPython 3.11 and 3.12, strict typing, relocated wheels,

@@ -495,7 +495,9 @@ disposal and recovery. The
 [reviewed Node checks](evidence/reviewed-callback-fin-20261008/receipt.json)
 cover bounds 3, 5 and 10; the R2 fixture also checks a host-produced `Fin 3`
 reply. TypeScript checks the generated declarations; the installed Node package
-provides the runtime checks. Reviewed browser callback coverage remains open.
+provides the runtime checks. The
+[hosted reviewed browser checks](evidence/reviewed-callback-fin-browser-hosted-20261028/index.json)
+cover reviewed packages in Chromium, Firefox and WebKit pages, React and dedicated workers.
 
 For top-level `Fin n` arguments, both public JavaScript calls and direct compiled
 runtime calls reject values outside `0 <= value < n`. The
