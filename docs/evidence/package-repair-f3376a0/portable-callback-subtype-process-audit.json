@@ -1,0 +1,33 @@
+{
+  "positions": [
+    "python/subtype/ordinary-source/callback-parameter",
+    "python/subtype/ordinary-source/callback-result",
+    "python/subtype/reviewed-ir/callback-parameter",
+    "python/subtype/reviewed-ir/callback-result",
+    "ruby/subtype/ordinary-source/callback-parameter",
+    "ruby/subtype/ordinary-source/callback-result",
+    "ruby/subtype/reviewed-ir/callback-parameter",
+    "ruby/subtype/reviewed-ir/callback-result",
+    "rust/subtype/ordinary-source/callback-parameter",
+    "rust/subtype/ordinary-source/callback-result",
+    "rust/subtype/reviewed-ir/callback-parameter",
+    "rust/subtype/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "portable-callback-subtype": {
+      "baseline": "8b55b211a8bd5bbf8b137423d2d864d3acfc153923e8a3f0d0bb424b45a89b4e",
+      "executables": [
+        {
+          "bounds": "bb0d33d53a8cf4de547725dfc8b7e622ee3c6cd77b2073f116000db9348c8bab",
+          "consumer": "79a1a7ea5902514f5246e78e3166bad4107fc05c9e0bebf5fb90b1acb3d50715"
+        },
+        {
+          "bounds": "f14b2d7d0317c05bf831651474f50ace4d64af505f4a15a9467d9debe4216f85",
+          "consumer": "01483e02b5964078715835b854203bb4beed9bc1f748d63a02da8f07fa9d1461"
+        }
+      ],
+      "observed": "906191bce819302524a2b3271e6e0e0351193bf9ef0735ace8bcc71e9a867220"
+    }
+  },
+  "suite": "callback-subtype"
+}

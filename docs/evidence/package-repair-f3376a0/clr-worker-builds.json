@@ -1,0 +1,938 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "comparison": "ed55fae2f6f9e428c57d1647f1e10674afb07113649c1a536ad8ca72bb24c03b",
+  "control": {
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "inputs": {
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "config/cli-package.v1.json": "087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5",
+      "tests/fixtures/dotnet-host-workers/Installed.cs": "4bb58774589bdda1c793c23c2efd43741f536afe8d6326eb3f6fce337f127fd1",
+      "tests/fixtures/dotnet-host-workers/Workers.lean": "4949009a437faa0a484cdc50272476b2bc56d05457b06ca22910ce657fd46efb",
+      "tests/fixtures/dotnet-sync-io/Audit.cs": "aa5bb1391377472075d9ba816fdbf75f65973edac8ba7df44d80da38451a74f9",
+      "tests/fixtures/ruby-host-meter/Workshop.lean": "056ba7985a91f1d1ddb62f886fb9f217fa6131df939c7bc400886cb8db51b17e",
+      "tests/fixtures/ruby-host-meter/consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+      "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+      "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+      "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+      "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "tests/fixtures/ruby-host-meter/nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+      "tests/fixtures/ruby-host-meter/scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe",
+      "tests/helpers/dotnet-host-installed.mjs": "fd8ce3c4de17850b8a55a08e4c66bb50121baa97c4e192fcbc7ec271763c9c33",
+      "tests/helpers/dotnet-worker-packages.mjs": "b7e18a8f1b94fabbedd3d3401e198d6026cdcc026a057b2e6b3eb775698a514b",
+      "tests/helpers/dotnet-worker-project.mjs": "095f6c41cda1f06d3634e0b09da2f7e7c58cdd619963a9c05fef0d9b0f04e131",
+      "tests/helpers/dotnet-worker-release.mjs": "b0bdecc17f81ac873bca190a81f790112fcec04f78e2e4b8a4029fc3543a8101",
+      "tests/helpers/native-effect-consumers.mjs": "3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285",
+      "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193"
+    },
+    "passes": {
+      "first": "113076feda6a923b71c09e4435e929191c8792927d5d32f8c69bdeee38baa4b3",
+      "second": "b6cda84039600515bf2c903bf8ac94921554f27c21466afcd30ad581c0287913"
+    },
+    "review": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+    "schemaVersion": 1,
+    "verifier": "e8cd8427f24d62f17e3789f400a0124ea209aa78"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 150932494226,
+    "run": 49067292608,
+    "uploads": {
+      "control": {
+        "bytes": 47608,
+        "digest": "sha256:2ab1543f48ab3e89b08e2fddfba09f7698c6a71650f89032de3b719b7da49c95",
+        "upload": 16656352726
+      },
+      "first-ordinary": {
+        "bytes": 51486452,
+        "digest": "sha256:e29f345e88f97a4f79da672e2050a9b9a6651d98dbbc5f4ddc5c9b84ec5f5e74",
+        "upload": 16656775871
+      },
+      "first-peer": {
+        "bytes": 51486206,
+        "digest": "sha256:e3d50b3a8fe34b3abb104c72495b82894f4fc56d75f7a5e2fdb0925c40332033",
+        "upload": 16655913865
+      },
+      "first-reviewed": {
+        "bytes": 51486563,
+        "digest": "sha256:e3c03ea7a17629c087203c490f06807b911af4bf4fc8fc1ccf202004ab7b434e",
+        "upload": 16656098486
+      }
+    }
+  },
+  "log": "c4638623fc5bbf3a78fba78a9604a81b024cd72a6d09b9026276ea52e1275860",
+  "passes": {
+    "first": {
+      "captures": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51430311,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85"
+          },
+          "author": "fea7de93ce17eb73cfd2388002bc9839d97f8626d653e0e57d6347d91203eb56",
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4",
+          "elaboration": "0c1bdeb2b45460127f9bdea815b0b77c9dec395f88823fb9a315743bd734c9a0",
+          "entry": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "output": "f6120c91d0e0c9cddb470a1cd65237f832be98eefeaf5ea1df26b31dbebd61dc",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "nuget"
+          ],
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        },
+        "peer": {
+          "archive": {
+            "bytes": 51430113,
+            "path": "archives/Acme.Peer.1.0.0.nupkg",
+            "sha256": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          },
+          "author": "6c7c5b590b0ce1dcd1011306680558f52af36fb01c74a8d7d30af7b1cbf20b77",
+          "binding": "02e0f8a4c1b4f37a987fe5c6f14a0d2d0d04419eb7b34023e498f692fb7c4309",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4",
+          "elaboration": "dc80dcb0b1cc74e63c73b9cc916b96012ea966ab8d61bbea72cc207c553dfba5",
+          "entry": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "output": "249bd4ab62042531c74f59208e38f935d19170c8d4df091b11a4ac1f93c36d60",
+          "publicIr": "2ab2e29e5544afde064c6ce0b4cec63992cf124cd8acf0440729090144367930",
+          "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+          "route": "peer",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "nuget"
+          ],
+          "tree": "910e338f019027b22504d1d6a4617759466c97053aff04e14681917a841b7bf6"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51430360,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          },
+          "author": "e840bc3c2454a713972f59b4b7fbaa8461b18316c0283371e161f0d694435249",
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4",
+          "elaboration": "70df3781f0ba9e792c3b42204d8951fad560277b62d8f8388145323c18e13305",
+          "entry": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "output": "44939c9c9408a2eb7b7e5bb988b356ec25c15617a30f133b481e6021a65317ae",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "nuget"
+          ],
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        }
+      },
+      "contracts": {
+        "ordinary": {
+          "cursor": {
+            "assembly": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+            "facade": "8bf8158df06d7f931acf90a52c5d0f8de5c4c41ce5ed2bec3deb214554ff6550",
+            "site": {
+              "failure": {
+                "errors": [
+                  "error:AsyncStep.Workers.series"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workers.close",
+                "next": "Workers.next",
+                "open": "Workers.series"
+              },
+              "result": {
+                "lifetime": {
+                  "anchor": null,
+                  "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                  "id": "host:meter.Box",
+                  "kind": "named"
+                }
+              }
+            }
+          },
+          "delivery": {
+            "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+            "sites": {
+              "Workers.echo": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.outcome": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.recover": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.reject": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workers.reject"
+                ],
+                "mode": "promise"
+              },
+              "Workers.relay": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.scalar": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workshop.mapped": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workshop.mapped"
+                ],
+                "mode": "value"
+              },
+              "Workshop.read": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              },
+              "Workshop.update": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "cursor": {
+            "assembly": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+            "facade": "8bf8158df06d7f931acf90a52c5d0f8de5c4c41ce5ed2bec3deb214554ff6550",
+            "site": {
+              "failure": {
+                "errors": [
+                  "error:AsyncStep.Workers.series"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workers.close",
+                "next": "Workers.next",
+                "open": "Workers.series"
+              },
+              "result": {
+                "lifetime": {
+                  "anchor": null,
+                  "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                  "id": "host:meter.Box",
+                  "kind": "named"
+                }
+              }
+            }
+          },
+          "delivery": {
+            "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+            "sites": {
+              "Workers.echo": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.outcome": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.recover": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.reject": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workers.reject"
+                ],
+                "mode": "promise"
+              },
+              "Workers.relay": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.scalar": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workshop.mapped": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workshop.mapped"
+                ],
+                "mode": "value"
+              },
+              "Workshop.read": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              },
+              "Workshop.update": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              }
+            }
+          }
+        }
+      },
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51430311,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "0c1bdeb2b45460127f9bdea815b0b77c9dec395f88823fb9a315743bd734c9a0",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ba83d0c1e39766c5764ec19a178773e070a867b656023617bb94eb2d9bfbb5f9",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        },
+        "peer": {
+          "archive": {
+            "bytes": 51430113,
+            "path": "archives/Acme.Peer.1.0.0.nupkg",
+            "sha256": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          },
+          "binding": "02e0f8a4c1b4f37a987fe5c6f14a0d2d0d04419eb7b34023e498f692fb7c4309",
+          "component": "ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "dc80dcb0b1cc74e63c73b9cc916b96012ea966ab8d61bbea72cc207c553dfba5",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ed0e1e9a5f637098ed98b475b284fa032b3dfe3fcdb16ff2ffcb87ab555ff2af",
+          "publicIr": "2ab2e29e5544afde064c6ce0b4cec63992cf124cd8acf0440729090144367930",
+          "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+          "route": "peer",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "910e338f019027b22504d1d6a4617759466c97053aff04e14681917a841b7bf6"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51430360,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "70df3781f0ba9e792c3b42204d8951fad560277b62d8f8388145323c18e13305",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "24c8f2466b765a7fac34b917c9322d2f1ed8fda029fec5cf85c3045f4d539924",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        }
+      },
+      "results": [
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+              "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+              "route": "ordinary"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        },
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae",
+              "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+              "route": "reviewed"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        }
+      ],
+      "tap": "33a41ebd9c8ae576a3c155f334ab4bb01b4be7daefa3e96a388a62e383b499ac"
+    },
+    "second": {
+      "captures": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51430311,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85"
+          },
+          "author": "e957c945f663f850cbf2f2fd3a06853cdfd34f8ec5aad5fa468913d0d1a25c11",
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4",
+          "elaboration": "0c1bdeb2b45460127f9bdea815b0b77c9dec395f88823fb9a315743bd734c9a0",
+          "entry": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "output": "37611081410c70182592e2cb78f34231bd4a1fa94c1d2667c7f8eb2cf9a083fd",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "nuget"
+          ],
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        },
+        "peer": {
+          "archive": {
+            "bytes": 51430113,
+            "path": "archives/Acme.Peer.1.0.0.nupkg",
+            "sha256": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          },
+          "author": "6e84b96e9de75d6070d78f6e1af0b896958928c334a38f4b8cce1c85c715fb36",
+          "binding": "02e0f8a4c1b4f37a987fe5c6f14a0d2d0d04419eb7b34023e498f692fb7c4309",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4",
+          "elaboration": "dc80dcb0b1cc74e63c73b9cc916b96012ea966ab8d61bbea72cc207c553dfba5",
+          "entry": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "output": "2a7e8452f202b1582ac838d0c5892b52d6f8327bfe4c78c73ae7c4df44a2ec0b",
+          "publicIr": "2ab2e29e5544afde064c6ce0b4cec63992cf124cd8acf0440729090144367930",
+          "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+          "route": "peer",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "nuget"
+          ],
+          "tree": "910e338f019027b22504d1d6a4617759466c97053aff04e14681917a841b7bf6"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51430360,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          },
+          "author": "294295c675e3af9001df88fecc86b06f962255d0d4ac618922c59cfdeb3bc626",
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "cli": "42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4",
+          "elaboration": "70df3781f0ba9e792c3b42204d8951fad560277b62d8f8388145323c18e13305",
+          "entry": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20",
+          "output": "a8470d61e55b87626157b4f5101d7869c39cc1bb1e0895bba61ddc3086a970a1",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "nuget"
+          ],
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        }
+      },
+      "contracts": {
+        "ordinary": {
+          "cursor": {
+            "assembly": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+            "facade": "8bf8158df06d7f931acf90a52c5d0f8de5c4c41ce5ed2bec3deb214554ff6550",
+            "site": {
+              "failure": {
+                "errors": [
+                  "error:AsyncStep.Workers.series"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workers.close",
+                "next": "Workers.next",
+                "open": "Workers.series"
+              },
+              "result": {
+                "lifetime": {
+                  "anchor": null,
+                  "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                  "id": "host:meter.Box",
+                  "kind": "named"
+                }
+              }
+            }
+          },
+          "delivery": {
+            "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+            "sites": {
+              "Workers.echo": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.outcome": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.recover": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.reject": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workers.reject"
+                ],
+                "mode": "promise"
+              },
+              "Workers.relay": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.scalar": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workshop.mapped": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workshop.mapped"
+                ],
+                "mode": "value"
+              },
+              "Workshop.read": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              },
+              "Workshop.update": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              }
+            }
+          }
+        },
+        "reviewed": {
+          "cursor": {
+            "assembly": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+            "facade": "8bf8158df06d7f931acf90a52c5d0f8de5c4c41ce5ed2bec3deb214554ff6550",
+            "site": {
+              "failure": {
+                "errors": [
+                  "error:AsyncStep.Workers.series"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+              },
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workers.close",
+                "next": "Workers.next",
+                "open": "Workers.series"
+              },
+              "result": {
+                "lifetime": {
+                  "anchor": null,
+                  "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                  "id": "host:meter.Box",
+                  "kind": "named"
+                }
+              }
+            }
+          },
+          "delivery": {
+            "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+            "sites": {
+              "Workers.echo": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.outcome": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workers.recover": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.reject": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workers.reject"
+                ],
+                "mode": "promise"
+              },
+              "Workers.relay": {
+                "effect": "BaseIO",
+                "errors": [
+                  "error:TaskIO.Error",
+                  "error:DotNetCallbackException"
+                ],
+                "mode": "promise"
+              },
+              "Workers.scalar": {
+                "effect": "pure",
+                "errors": [],
+                "mode": "promise"
+              },
+              "Workshop.mapped": {
+                "effect": "EIO",
+                "errors": [
+                  "error:EIO.Workshop.mapped"
+                ],
+                "mode": "value"
+              },
+              "Workshop.read": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              },
+              "Workshop.update": {
+                "effect": "IO",
+                "errors": [
+                  "error:IO.Error",
+                  "error:DotNetHostException"
+                ],
+                "mode": "value"
+              }
+            }
+          }
+        }
+      },
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51430311,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "0c1bdeb2b45460127f9bdea815b0b77c9dec395f88823fb9a315743bd734c9a0",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ba83d0c1e39766c5764ec19a178773e070a867b656023617bb94eb2d9bfbb5f9",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        },
+        "peer": {
+          "archive": {
+            "bytes": 51430113,
+            "path": "archives/Acme.Peer.1.0.0.nupkg",
+            "sha256": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          },
+          "binding": "02e0f8a4c1b4f37a987fe5c6f14a0d2d0d04419eb7b34023e498f692fb7c4309",
+          "component": "ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "dc80dcb0b1cc74e63c73b9cc916b96012ea966ab8d61bbea72cc207c553dfba5",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ed0e1e9a5f637098ed98b475b284fa032b3dfe3fcdb16ff2ffcb87ab555ff2af",
+          "publicIr": "2ab2e29e5544afde064c6ce0b4cec63992cf124cd8acf0440729090144367930",
+          "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+          "route": "peer",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "910e338f019027b22504d1d6a4617759466c97053aff04e14681917a841b7bf6"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51430360,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "70df3781f0ba9e792c3b42204d8951fad560277b62d8f8388145323c18e13305",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "24c8f2466b765a7fac34b917c9322d2f1ed8fda029fec5cf85c3045f4d539924",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        }
+      },
+      "results": [
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+              "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+              "route": "ordinary"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        },
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae",
+              "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+              "route": "reviewed"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        }
+      ],
+      "tap": "352b0af67ec8de36a52e9548737a8f3c4f2bc53864827f6a1be4a42373bfac39"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "repaired-clr-worker-cold-builds",
+  "verifier": "e8cd8427f24d62f17e3789f400a0124ea209aa78"
+}

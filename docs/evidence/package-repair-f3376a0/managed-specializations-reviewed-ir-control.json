@@ -1,0 +1,209 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "installed": {
+    "dotnet": [
+      {
+        "api": "52362591b9bd51811ee3cb21b43c4d6d7be4960862a847055179c164e8d97e42",
+        "archive": "cbce68e7d90123147de441dd25ac4e02a4e12e5da956e490d6003459de446442",
+        "caller": "aefe683414e9a9a11530a5a6bd07a96310a75a2e29014eaf54f7a3d2713bdece",
+        "deployed": "0d7cf91e284ce36581ef0010b57b291c50aba966b05c0ab728d604bb0c4792ef",
+        "files": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+        "first": "specialization-ok:2030\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_75bc2559180d469db20c.so": {
+            "bytes": 28448,
+            "sha256": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libspecialized.so": {
+            "bytes": 35320,
+            "sha256": "172400a9ca0ba487c3ae3cde124f6147971cbea0081ff1eee055f6fdf66e2ee7"
+          }
+        },
+        "receipt": "a55847d1164c28d732c9b1adcb608bc7d65e4b6b959a7b01ff1a8f7b3a40fa9c",
+        "relocated": "specialization-ok:2030\n",
+        "resolved": {
+          "archiveSha512": "dBugsO0aKb6HvBiqKwJjXermN5xgr0GOsoYRXI0XDUwCUzoP0GxtAhGGZrUDE3UojLogeXnAliO2kitwK32Log==",
+          "compile": "lib/net8.0/LeanBridge.Specialized.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "Specialized.Api": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "Specialized.Api/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.Specialized.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        },
+        "version": "8.0.30"
+      },
+      {
+        "api": "52362591b9bd51811ee3cb21b43c4d6d7be4960862a847055179c164e8d97e42",
+        "archive": "cbce68e7d90123147de441dd25ac4e02a4e12e5da956e490d6003459de446442",
+        "caller": "bbb374051d15e33a84d87d512f94bce04944b9360ffa7e14b43cac177f27990d",
+        "deployed": "7ddf3dc7ca1165062bfb0236756c36b4042c8b9b03abfd04744afddb2863a8e9",
+        "files": "344b2027bfeb104fa1d6a4d5d686b1a90dd2162326d3dd0d2710422d44bea1fe",
+        "first": "15,4,37,0,0\n15,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_75bc2559180d469db20c.so": {
+            "bytes": 28448,
+            "sha256": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd"
+          },
+          "runtimes/linux-x64/native/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "runtimes/linux-x64/native/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "runtimes/linux-x64/native/libspecialized.so": {
+            "bytes": 35320,
+            "sha256": "172400a9ca0ba487c3ae3cde124f6147971cbea0081ff1eee055f6fdf66e2ee7"
+          }
+        },
+        "receipt": "a55847d1164c28d732c9b1adcb608bc7d65e4b6b959a7b01ff1a8f7b3a40fa9c",
+        "relocated": "15,4,37,0,0\n15,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+        "resolved": {
+          "archiveSha512": "dBugsO0aKb6HvBiqKwJjXermN5xgr0GOsoYRXI0XDUwCUzoP0GxtAhGGZrUDE3UojLogeXnAliO2kitwK32Log==",
+          "compile": "lib/net8.0/LeanBridge.Specialized.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "Specialized.Api": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "Specialized.Api/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.Specialized.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        },
+        "version": "8.0.30"
+      }
+    ],
+    "java": [
+      {
+        "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+        "installed": "specialization-ok:2070\n",
+        "relocated": "specialization-ok:2070\n",
+        "resolution": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385"
+          },
+          "consumerPom": "8f858ffc6bf9578dcc7787b8bb400055d05021f2f90384be9218ca2af9d57f14",
+          "direct": [
+            "org.leanbridge:specialized:1.0.0"
+          ],
+          "installedPom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+          "paths": [
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        },
+        "source": "ea480a4537a2c3bb903e76791c1ac7e8def6b5b8299926cdd513449892b97e21"
+      },
+      {
+        "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+        "installed": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+        "relocated": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+        "resolution": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385"
+          },
+          "consumerPom": "8f858ffc6bf9578dcc7787b8bb400055d05021f2f90384be9218ca2af9d57f14",
+          "direct": [
+            "org.leanbridge:specialized:1.0.0"
+          ],
+          "installedPom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+          "paths": [
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        },
+        "source": "679f992b931c1b4f3718cd09560a38a045992fbdbab93b6a4959db9347efb8a3"
+      }
+    ],
+    "kotlin": [
+      {
+        "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+        "installed": "specialization-ok:2036\n",
+        "relocated": "specialization-ok:2036\n",
+        "resolution": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385"
+          },
+          "consumerPom": "8f858ffc6bf9578dcc7787b8bb400055d05021f2f90384be9218ca2af9d57f14",
+          "direct": [
+            "org.leanbridge:specialized:1.0.0"
+          ],
+          "installedPom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+          "paths": [
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        },
+        "source": "92d46b0957df6c6c2537ed1245a2b65c65225ac35a22284e066f3155e133f81c"
+      },
+      {
+        "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+        "installed": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+        "relocated": "11,4,37,0,0\n11,4,37,1361129467683753853853498429727072845831,2722258935367507707706996859454145691662\n",
+        "resolution": {
+          "closure": {
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar": "b9ebd65a6000dc36c349de8be8feb24b23f45c5ce3f5c7a2e64211eb6f488385"
+          },
+          "consumerPom": "8f858ffc6bf9578dcc7787b8bb400055d05021f2f90384be9218ca2af9d57f14",
+          "direct": [
+            "org.leanbridge:specialized:1.0.0"
+          ],
+          "installedPom": "c2b4b0b373bc733d9bdac5f445110e5aef842cd770fe5be4ef8a514a32db6dec",
+          "paths": [
+            "org/leanbridge/specialized/1.0.0/specialized-1.0.0.jar",
+            "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+            "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+          ],
+          "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+          "seedFiles": 460
+        },
+        "source": "79d13900b4b122a842539eb35fbc5edcbffa0413ddd3119daba0ae545e5b8b53"
+      }
+    ]
+  },
+  "parent": "cd24ae2e7928a7640e6a221ec225007fa509c80b22d9e926c74cc42c14248126",
+  "route": "reviewed-ir",
+  "scope": "historical-stock-managed-specializations",
+  "upload": 16228814763
+}

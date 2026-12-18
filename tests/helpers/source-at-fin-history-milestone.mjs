@@ -71,12 +71,25 @@ const revisionBatchLine = async batch => {
 	return line;
 };
 
-const revisionBatchBytes = async (batch, length) => {
-	while(batch.buffer.length < length + 1)
-		await appendRevisionBatchOutput(batch);
-	const value = batch.buffer.subarray(0, length);
-	assert.equal(batch.buffer[length], 10, "git cat-file response delimiter");
-	batch.buffer = batch.buffer.subarray(length + 1);
+/**
+ * Read an exact Git blob without repeatedly copying its accumulated prefix.
+ *
+ * @param batch - Buffered cat-file output, positioned after the header.
+ * @param length - Blob byte count from the validated header.
+ */
+export const revisionBatchBytes = async (batch, length) => {
+	const value = Buffer.alloc(length);
+	let offset = 0;
+	while(offset < length)
+	{
+		if(!batch.buffer.length) await appendRevisionBatchOutput(batch);
+		const copied = batch.buffer.copy(value, offset);
+		offset += copied;
+		batch.buffer = batch.buffer.subarray(copied);
+	}
+	while(!batch.buffer.length) await appendRevisionBatchOutput(batch);
+	assert.equal(batch.buffer[0], 10, "git cat-file response delimiter");
+	batch.buffer = batch.buffer.subarray(1);
 	return value;
 };
 

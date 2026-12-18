@@ -73,11 +73,8 @@ const installedRoot = (root, profile, pkg) => join(root
 	, profile === "rust" ? `${pkg.name}-${pkg.version}`
 		: `${pkg.name}-${pkg.version}-${profile}`);
 
-const runtimeEnvironment = (root, profile, pkg) => ({
+const runtimeEnvironment = Object.freeze({
 	...copiedCleanEnvironment
-	, LD_LIBRARY_PATH: profile === "rust"
-		? join(installedRoot(root, profile, pkg), "lean-bridge/lib")
-		: join(installedRoot(root, profile, pkg), "lib")
 	, CARGO_HOME: "/unavailable/cargo"
 	, RUSTC: "/unavailable/rustc"
 });
@@ -130,6 +127,7 @@ export const runHostNullSystemsAcceptance = async t => {
 		t.diagnostic(`${route}: compiling authenticated C, C++, Rust and WIT/WASI HostNull packages`);
 		const built = await buildCanonicalProject({
 			projectRoot, outputRoot: release, targets: Object.keys(targets), environment
+			, cache: { policy: "off", directory: null }
 		}).catch(error => {
 			error.message += `: ${JSON.stringify(error.details)}`;
 			throw error;
@@ -189,6 +187,7 @@ export const runHostNullSystemsAcceptance = async t => {
 		for(const item of installed)
 		{
 			const current = join(consumer, item.profile);
+			const executableSha256 = sha256(await readFile(executable(current, item.profile)));
 			await rm(join(current, `consumer.${item.extension}`), { force: true });
 			if(item.profile === "rust") await Promise.all([
 				rm(join(current, "Cargo.toml"), { force: true })
@@ -206,13 +205,15 @@ export const runHostNullSystemsAcceptance = async t => {
 				, receiptPath: receiptByProfile[item.profile]
 				, receiptBytes: item.receiptBytes
 			});
-			const rerun = await runCopied(executable(relocated, item.profile), [], relocated
-				, runtimeEnvironment(relocated, item.profile, item.pkg));
+			const movedExecutable = executable(relocated, item.profile);
+			assert.equal(sha256(await readFile(movedExecutable)), executableSha256);
+			assert.ok(!Object.keys(runtimeEnvironment).some(key => key.startsWith("LD_")));
+			const rerun = await runCopied(movedExecutable, [], consumer, runtimeEnvironment);
 			assert.equal(rerun.stderr, "");
 			assert.equal(rerun.stdout
 				, `host-null-${item.profile}:${hostNullSystemsChecks[item.profile]}\n`);
 			observations.push({
-				profile: item.profile, checks: item.result.checks
+				profile: item.profile, checks: item.result.checks, executableSha256
 				, consumerSha256: sha256(item.source)
 				, offlineInstall: item.result.offlineInstall
 				, compilerFreePath: item.result.compilerFreePath

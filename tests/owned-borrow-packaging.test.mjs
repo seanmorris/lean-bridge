@@ -17,6 +17,7 @@ import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs"
 import { ownedBorrowReviewedIr, ownedBorrowConfiguration, ownedBorrowSource } from "./helpers/owned-borrow-fixture.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -133,10 +134,11 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 	const page = await readFile("docs/consume/c.md", "utf8");
 	const example = page.split("### Borrowed results\n")[1]?.split("```c\n")[1]?.split("```")[0];
 	assert.ok(example); await saveLakeFile(cRoot, "borrow.c", example);
+	const sdkBin = await prepareSdkBin(join(cRoot, "deployment"), relocated);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], cRoot
 		, { ...compileEnv, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
-	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "borrow.c", ...flags, "-o", "borrow"], cRoot, compileEnv);
-	const documentation = await runCopied(join(cRoot, "borrow"), [], cRoot);
+	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "borrow.c", ...flags, "-o", join(sdkBin, "borrow")], cRoot, compileEnv);
+	const documentation = await runCopied(join(sdkBin, "borrow"), [], cRoot);
 	assert.equal(documentation.stderr, ""); assert.equal(documentation.stdout, "42\n");
 	await saveLakeFile(resolve("build/owned-borrows"), `installed-${mode}.json`, canonicalJson({
 		schemaVersion: 1, planNode: 1219, mode, compiledLean: true

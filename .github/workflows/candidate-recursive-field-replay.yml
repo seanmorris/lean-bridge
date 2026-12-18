@@ -1,0 +1,74 @@
+name: Verify original recursive field packages
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-recursive-field-replay/{0}', github.sha) }}
+    name: Verify the original wheel, gem, and crate uploads
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      PRODUCER: 97fb8a57f2dafc1d3077522bfc52853c74a470e9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          path: callers
+          ref: ${{ env.PRODUCER }}
+          persist-credentials: false
+          sparse-checkout: tests/fixtures/candidate-portable-packets
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install pinned verifier dependencies
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../candidate rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../callers rev-parse HEAD)" = "$PRODUCER"
+          cmp package-lock.json ../candidate/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../candidate/node_modules
+      - name: Replay both builds from original uploads
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipt"
+          export LEAN_BRIDGE_PACKET_PRODUCER_CHECKOUT="$GITHUB_WORKSPACE/callers"
+          node scripts/replay-candidate-portable-packets.mjs "$GITHUB_WORKSPACE/candidate" "$PRODUCER" 48338110099 148424672115 "$RUNNER_TEMP/receipt/recursive-fields.json" --recursive-field
+          sha256sum "$RUNNER_TEMP/receipt/recursive-fields.json"
+      - name: Retain only the checked receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: recursive-fields-verified-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt/recursive-fields.json
+          if-no-files-found: error
+          retention-days: 30

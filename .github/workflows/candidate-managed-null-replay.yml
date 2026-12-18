@@ -1,0 +1,85 @@
+name: Independent managed HostNull archive consumers
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  downstream:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-null-replay/{0}', github.sha) }}
+    name: Install the original JARs and NuGet packages without Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the archive verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the original downstream callers
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.424'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Install pinned downstream tools only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          mkdir -p build "$GITHUB_WORKSPACE/replay"
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin.zip
+          unzip -q build/kotlin.zip -d build/kotlin-tools
+      - name: Reinstall and execute all three relocated consumer languages
+        timeout-minutes: 24
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export LEAN_BRIDGE_JAVA="$JAVA_HOME/bin/java" LEAN_BRIDGE_JAVAC="$JAVA_HOME/bin/javac"
+          export LEAN_BRIDGE_KOTLINC="$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+          LEAN_BRIDGE_DOTNET=$(command -v dotnet)
+          export LEAN_BRIDGE_DOTNET
+          "$LEAN_BRIDGE_JAVA" -version
+          "$LEAN_BRIDGE_KOTLINC" -version
+          "$LEAN_BRIDGE_DOTNET" --list-sdks
+          for group in jvm dotnet; do
+            node ../verifier/scripts/replay-candidate-managed-host-null.mjs "$group" "$PWD" --execute "$GITHUB_WORKSPACE/replay/$group.json"
+          done
+      - name: Retain only the independent observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-managed-null-replay-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: replay/
+          if-no-files-found: error
+          retention-days: 30

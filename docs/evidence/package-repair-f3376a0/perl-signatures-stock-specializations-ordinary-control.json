@@ -1,0 +1,794 @@
+{
+  "client": {
+    "component": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+    "installs": [
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.36.3-threaded",
+        "files": "1c7bc4c9c38c8295146d8f73415d092880f9ffa023e50064925f2e28c003ad38",
+        "interpreter": {
+          "configuration": "5.36.3-threaded",
+          "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.36.3"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "prebuilt-xs",
+            "receipt": "514363a6f2585f9b7a63dba68a25ed5f28315880557a50b8bd1334eb032d69fd",
+            "trace": "b0be8d81d346d5894244b8a97d889be9ae139f84a0745f3b7c65c1cc87747258"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+            "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+          }
+        }
+      },
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.36.3-threaded",
+        "files": "feb192f3dfbf238c39c4107b4a88995ba154beeb2045ebd6034ea8151f7b3ab0",
+        "interpreter": {
+          "configuration": "5.36.3-threaded",
+          "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.36.3"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "generated-xs-only",
+            "receipt": "ea51ee2698ae9de3f5bfc9641724a4bc8f212c4110f056e1e93d86bb0f29686d",
+            "trace": "886e487047c27a387e62abff5be6cf1c045528e2eb7bec0511a6c59c0d6b37af"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "779266cd4e77e1a8b7de5b61709caa8e74b94dc62fd44f58d2eec00df30127a4",
+            "trace": "3debce827b632eef72a9cfb262826aec66fc565ec4536cbc6f14e31e1cc92db7"
+          }
+        }
+      },
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.36.3-unthreaded",
+        "files": "53d0f929fcac9135459f2caad72498599405a648b0c5cd27edb03b192b760b35",
+        "interpreter": {
+          "configuration": "5.36.3-unthreaded",
+          "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.36.3"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "prebuilt-xs",
+            "receipt": "0c6137b5d08dfc077875eee76ba23121eb50ab3c63cedac674735024c09724ec",
+            "trace": "1ded950a2ff116d6501b2ee846bcfb161613936fd12692b0e1d20c4930be5cc3"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+            "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+          }
+        }
+      },
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.36.3-unthreaded",
+        "files": "e78fd49a918e989ab25e9e8d882722d77587f282a36a4ee1e76aa6f8c3659340",
+        "interpreter": {
+          "configuration": "5.36.3-unthreaded",
+          "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.36.3"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "generated-xs-only",
+            "receipt": "2640bc48c4553aa2eff9bc950a9e1c32b4800a50376c65e294b45dba5e4ccff8",
+            "trace": "dad319641fc2f7ada2e127e5a6470cbb713d1d64c75ef813189507462fcf5993"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "74ecb9bf76d00c7ec33fd5690ff4f897aab4a2c3f81e0f30999893770289a0d8",
+            "trace": "19a5224b33f78c08fe6f5a216daa734bd4078eb4394350ae5ebddeb25ccfe967"
+          }
+        }
+      },
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.38.2-threaded",
+        "files": "9eb1750ff609363f4ef504cba96f05977ec5704bbc5e6cb17161899328548304",
+        "interpreter": {
+          "configuration": "5.38.2-threaded",
+          "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.38.2"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "prebuilt-xs",
+            "receipt": "bc630fd0054386f4b544e72907919c67fa83e0ecdfc404fc5c6cd481e9ff5fee",
+            "trace": "4b668c7869471e2a1b0895125e73defe54ad6015c3bfdd0b548f86eff04bf75f"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+            "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+          }
+        }
+      },
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.38.2-threaded",
+        "files": "34dbb9f63c60ba40e32c705aac515e14fec0ad3bf8f7ccb446e9909984826cdb",
+        "interpreter": {
+          "configuration": "5.38.2-threaded",
+          "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.38.2"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "generated-xs-only",
+            "receipt": "f965e4d5377885e86adc66316a54fb097c95d1f11ac073180a6170db4bcd0e30",
+            "trace": "434c38f465495d144eb1199c5c44ff0a4b65e683d13a188f906d9bc5922a618f"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "eb712c8eba38095318035a5178a775ac7c4d627e53c8dfa4efb84111ec57bafb",
+            "trace": "15cff2d07f6f7249851d2934018f5b43b5807fe9b047cff821186f8fae3481f7"
+          }
+        }
+      },
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.38.2-unthreaded",
+        "files": "ac91dd941ef3954d6487e3f7d6bda3f70b639664537c7cb6ec7206306cc0dfcb",
+        "interpreter": {
+          "configuration": "5.38.2-unthreaded",
+          "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.38.2"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "prebuilt-xs",
+            "receipt": "1da796239b34e171512fdcd66203cbf6de82f097929b4659bcee483525b585c6",
+            "trace": "62313019902d2a85c8a6d292afb22c2eff8b0f31dee1abdc645db1eb8b89ecfd"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+            "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+          }
+        }
+      },
+      {
+        "caller": "98913c32637cc6fc306f113ef31a89d2cd30899df235b166f915186001ba7026",
+        "checks": 2019,
+        "cold": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "configuration": "5.38.2-unthreaded",
+        "files": "2cc1488d85e6d1dbd5befc8909d3709f3e6daf2c26e6c7ff742c8873594dcd7f",
+        "interpreter": {
+          "configuration": "5.38.2-unthreaded",
+          "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.38.2"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "2f79b10146f35190adbc428362939d3957799591254bcc0faac8eedeb72858b9",
+        "relocated": [
+          "specialization-ok:2019\n",
+          "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+        ],
+        "resolution": "cfe8d87ac27f283ef51c3589555f476ba48d02bb2357f126ad30d01bc3e73173",
+        "traces": {
+          "component": {
+            "archive": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+            "operation": "generated-xs-only",
+            "receipt": "f5b65f87c8e2a1f63a9f4b13f92cc46043df2404b84483051c189b9087cd7bdf",
+            "trace": "34a3e54df3ac90b5fb7a3f10de13da6a2f7ecc4d1a7b417cb298af28ddee5c73"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "ebc5cb156a1d13dda531e572cba12e32ab15435dc6844149cf600dc050b211d4",
+            "trace": "cbfe1b5148a6544f8a00f5c55e5e538068136abe22dc1edfcdee36b4512a1416"
+          }
+        }
+      }
+    ],
+    "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+  },
+  "entries": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51423155,
+          "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        }
+      ],
+      "ecosystem": "cpan",
+      "name": "LeanBridge-Runtime",
+      "profile": "native-library-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "target": "cpan",
+      "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 98255,
+          "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+          "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963"
+        }
+      ],
+      "ecosystem": "cpan",
+      "name": "LeanBridge-Specialized",
+      "profile": "native-library-v1",
+      "requires": [
+        {
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "target": "cpan",
+      "version": "1.000"
+    }
+  ],
+  "hosted": {
+    "attempt": 1,
+    "job": 148303338891,
+    "run": 48303958429
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "interpreters": {
+    "5.36.3-threaded": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+    "5.36.3-unthreaded": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+    "5.38.2-threaded": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+    "5.38.2-unthreaded": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c"
+  },
+  "log": "99ccb7e3b784327983c3f47a516b8b6167c346037f8658aa80308a34452c532a",
+  "producer": {
+    "captures": [],
+    "comparison": "00ca8b18492f62c2a3210731f6057fdf2f7cab7cdc32dc4065962b78a3edeca6",
+    "group": "56040f743b95aedbe922b53e886555ec606d046487a430fdf87a739cf612b6e3",
+    "observations": [
+      {
+        "original": "310dfde8299b64877478fa78855f96393c3f453c2b5cef595c979ae7a7d8d835",
+        "semantic": "bc162f3043ba08911600979e6f4e86edc946252f16eb738c43b34e8b9f2d487b"
+      },
+      {
+        "original": "74c59c59fa0716a62a94bee1ed1b56e1b99ac1db7e529601f566953d56bf54d6",
+        "semantic": "bc162f3043ba08911600979e6f4e86edc946252f16eb738c43b34e8b9f2d487b"
+      }
+    ],
+    "verifier": "c1e3208234ca3012ee8ae1c30397b99b3e576771"
+  },
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "release": {
+    "archives": {
+      "component": {
+        "bytes": 98255,
+        "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+        "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963"
+      },
+      "runtime": {
+        "bytes": 51423155,
+        "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+        "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+      }
+    },
+    "binding": "289a5559258b287bb15e4e6248eeac26eefe6281ee30de3d22032416b1d3cef1",
+    "contract": {
+      "applications": {
+        "chooseText": "(@_root_.Specialized.choose.{0} (@_root_.String) (@_root_.String.instInhabited))",
+        "chooseWord": "(@_root_.Specialized.choose.{0} (@_root_.UInt32) (@_root_.Specialized.instInhabitedUInt32_specialized))",
+        "chooseWords": "(@_root_.Specialized.choose.{0} (@_root_.Specialized.Words) ((@_root_.Array.instInhabited.{0} (@_root_.Specialized.Word))))",
+        "doubleNat": "(@_root_.Specialized.duplicate.{0} (@_root_.Nat) (@_root_.instAddNat))",
+        "doubleWord": "(@_root_.Specialized.duplicate.{0} (@_root_.UInt32) (@_root_.instAddUInt32))",
+        "echoNat": "(@_root_.Specialized.echo.{0} (@_root_.Nat))",
+        "echoText": "(@_root_.Specialized.echo.{0} (@_root_.String))",
+        "echoWord": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Word))",
+        "echoWords": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Words))",
+        "firstTextWord": "(@_root_.Specialized.first.{0, 0} (@_root_.String) (@_root_.UInt32))"
+      },
+      "closedExports": [
+        "chooseText",
+        "chooseWord",
+        "chooseWords",
+        "doubleNat",
+        "doubleWord",
+        "echoNat",
+        "echoText",
+        "echoWord",
+        "echoWords",
+        "firstTextWord",
+        "plain"
+      ],
+      "shapes": [
+        "generic",
+        "implicit",
+        "instance"
+      ]
+    },
+    "model": "619d245b4640129152139c9f4c8d3d2fc3ce335391eace5dd6a9e5d34a1b3988",
+    "receipt": "05cbd70422b62496e091ff8f4cfb6991493e7e22e1ddb21b899be6118f3a14dd",
+    "sourceTree": "1acbb185f77c0bc6165aa03d80fd6fd4889b93515452715854f379df67893ad2"
+  },
+  "route": "ordinary-source",
+  "scope": "stock-cpan-signature-control",
+  "stock": [
+    {
+      "abi": "5.36.3-threaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    },
+    {
+      "abi": "5.36.3-unthreaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    },
+    {
+      "abi": "5.38.2-threaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    },
+    {
+      "abi": "5.38.2-unthreaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            },
+            {
+              "dist": "LeanBridge-Specialized-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz",
+              "module": "LeanBridge::Specialized",
+              "path": "archives/LeanBridge-Specialized-1.000.tar.gz",
+              "role": "component",
+              "sha256": "416b9e89c1e324ca98af701f2233b1a00d0222340cb13f16eed8da0739065963",
+              "version": "1.000"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "30df9fb5b0eebcd73dbdda89a093218ac20ee132c956b1920503dba18cf6165a",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-Specialized-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::Specialized\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Specialized-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-Specialized-1.000 ... OK\nBuilding and testing LeanBridge-Specialized-1.000 ... OK\nSuccessfully installed LeanBridge-Specialized-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::Specialized"
+          ],
+          "source": "bc1736364ac8d21d5aacdb8bd8b87a610afd13ca8217f668b1b6a5b266412da7"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    }
+  ],
+  "suite": "specializations",
+  "upload": {
+    "bytes": 103430618,
+    "digest": "sha256:d55a89506ebc799602d34071bc784346072f04ec3d7c2f33db9a295e2c287248",
+    "id": 16288616100
+  }
+}

@@ -1,0 +1,436 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "67a15f855a3f372d43598e5f05086f509f93a959666dd8dd3f9f35b1421d0af3",
+  "controls": {
+    "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+    "tests/fixtures/dotnet-host-record/Workshop.lean": "b99bfa355b6cdc6c4c982ec75380faf864a8c2e8529ebaf6dc4be3d83629ac86",
+    "tests/fixtures/jvm-host-record/Installed.java": "abcd2b89a634c3dbaf59cb8d17d1cc108227ffdce8a83ce4c400ed60d72c6ae0",
+    "tests/fixtures/jvm-host-record/Installed.kt": "6f845543bd93b6a90bb145c72bfcf38cc4bda3cabd4b868a95a4f72fc55f9ecd",
+    "tests/fixtures/jvm-host-record/WrongMeter.java": "ceef80c36e1b5fd3ab9140eab9c5e2923248801b4f301308919d8d794c321856",
+    "tests/fixtures/jvm-host-record/WrongMeter.kt": "ec1391c720e311713e28d10fc2fa8a186f6e8a2d3fa60fdedd4ff311edd80f17",
+    "tests/fixtures/jvm-sync-io/prerequisites.xml": "93346d59a1496faf9bd0a4f48dd368cab835acf4aa1db7c8876eb5cba2705861",
+    "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+    "tests/helpers/jvm-host-record-installed.mjs": "bf62ab0b1a6b5dfaed0ffe73dfc376087d26772d3e16ad5858e98558cb99a7ef",
+    "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+    "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193",
+    "tests/helpers/offline-author-cli.mjs": "c7c4779378b64c832878dc83dc7188fc5a19c753746a88c370f052bdac37b1b7",
+    "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148177717955,
+    "run": 48267844555,
+    "uploads": {
+      "control": {
+        "bytes": 26568,
+        "digest": "sha256:d56808eb4fafbe47d08affc080fd48358886f182574d8bf4e61d17a279c23cfd",
+        "upload": 16265978680
+      },
+      "first-ordinary": {
+        "bytes": 51407956,
+        "digest": "sha256:f086820c6f8767edef3830b04a33f4fc0e41e96992e804f66716ab837ccc9f03",
+        "upload": 16265932333
+      },
+      "first-reviewed": {
+        "bytes": 51408007,
+        "digest": "sha256:2b928bd542e89120dead42e80fca539d899dee8b2a8273bd353f000b56716843",
+        "upload": 16265864115
+      },
+      "second-ordinary": {
+        "bytes": 51407956,
+        "digest": "sha256:9af89e0b2fa0ed0667d19f91302d7f5e8751b51bece4ce82d0e66b03647fed41",
+        "upload": 16265498998
+      },
+      "second-reviewed": {
+        "bytes": 51408007,
+        "digest": "sha256:2a7d70d6903b551faf66359c95e1d1ec9aa4351ace0eae9aa3fbbb78bcd55694",
+        "upload": 16266003765
+      }
+    }
+  },
+  "inputs": {
+    "clients": {
+      "java": {
+        "path": "tests/fixtures/jvm-host-record/Installed.java",
+        "sha256": "abcd2b89a634c3dbaf59cb8d17d1cc108227ffdce8a83ce4c400ed60d72c6ae0"
+      },
+      "kotlin": {
+        "path": "tests/fixtures/jvm-host-record/Installed.kt",
+        "sha256": "6f845543bd93b6a90bb145c72bfcf38cc4bda3cabd4b868a95a4f72fc55f9ecd"
+      }
+    },
+    "history": {
+      "default": {
+        "ordinary": {
+          "execution": "2e13c91c9a13fe9aa87ddc4501369eca18c29ba4553cca0afaeaa606dab730e0",
+          "receipt": "5c195f4124ae5d732d9641dd702de2669180a5c4c038cac91a4fc6bf9d787182",
+          "tree": "a91695af65658f89ca8a8c8eca7651ecf33f2fd474db53dcf7507decf9fc0d9c"
+        },
+        "reviewed": {
+          "execution": "9afd8239bb4dc3802737457130f9e19fa3598734a31f789ab6da333c243e0391",
+          "receipt": "57632c13169440e63ee6a1332b44bfb7bbc4906a76f4d7cbf78e2ac213ab65c6",
+          "tree": "b640b83c1fc51f2e860217f8ccfd9264feb092d201adbeea60225bbb415352da"
+        }
+      }
+    },
+    "reviewedInput": "f1408f61dd910dc4ae23111c7a1e5f2ab3a72b36ce8d407dcd49d3d8a055c9f5",
+    "target": "maven",
+    "test": "tests/helpers/jvm-host-record-installed.mjs",
+    "testSha": "bf62ab0b1a6b5dfaed0ffe73dfc376087d26772d3e16ad5858e98558cb99a7ef"
+  },
+  "installs": {
+    "first": {
+      "ordinary": {
+        "classes": {
+          "Installed$Action.class": "acc834bc75771e906497233b797ad2fd7d6fd7aa3438ccd5e3f356a6c08ea96d",
+          "Installed$Capture.class": "97fcd2b4e809b958845a44877b0130299104896612285ee583927082ddd5896c",
+          "Installed$Meter.class": "d891cf9eaf6190a54714a7c899cabca6f45e30289a25aaecdccfeabb16d422d5",
+          "Installed$Outside.class": "7731dd216887d1fa0c1927cb4407df1aafe02cb953dbf173a36a502f93bb3b90",
+          "Installed.class": "dace0471d8229e0df4ce3bc1c3d536618f53966a821812abca930d53118cf6a1",
+          "InstalledKt.class": "d54a169c08acc00d64df5ca12a9307310ea5eb32b0c1c55d20547ff917d91746",
+          "META-INF/main.kotlin_module": "d39b8a1b2df233e85a5a5bafd915ab194df7000b7835a949edaf1c8aa8dced9d"
+        },
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "8e5e3d2b43dc5ff5a0db70e4547575fee8f3e5c1704149edad1a3d942c255ed1"
+        },
+        "compilerFree": true,
+        "observations": {
+          "Installed": "Java: original meters, copied arrays, checked Nat, partial-result cleanup, retained closure and final release",
+          "InstalledKt": "Kotlin: original meters, property copies, wide Nat, retained choose and independent disposal"
+        },
+        "offline": true,
+        "rejections": [
+          "WrongMeter.java",
+          "WrongMeter.kt"
+        ],
+        "resolvedPom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+        "secondMove": true,
+        "sourceFree": true
+      },
+      "reviewed": {
+        "classes": {
+          "Installed$Action.class": "acc834bc75771e906497233b797ad2fd7d6fd7aa3438ccd5e3f356a6c08ea96d",
+          "Installed$Capture.class": "97fcd2b4e809b958845a44877b0130299104896612285ee583927082ddd5896c",
+          "Installed$Meter.class": "d891cf9eaf6190a54714a7c899cabca6f45e30289a25aaecdccfeabb16d422d5",
+          "Installed$Outside.class": "7731dd216887d1fa0c1927cb4407df1aafe02cb953dbf173a36a502f93bb3b90",
+          "Installed.class": "dace0471d8229e0df4ce3bc1c3d536618f53966a821812abca930d53118cf6a1",
+          "InstalledKt.class": "d54a169c08acc00d64df5ca12a9307310ea5eb32b0c1c55d20547ff917d91746",
+          "META-INF/main.kotlin_module": "d39b8a1b2df233e85a5a5bafd915ab194df7000b7835a949edaf1c8aa8dced9d"
+        },
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "140624a51be63fa5fcd013ff640f020430d465629de0e606f8334e39b439a0f6"
+        },
+        "compilerFree": true,
+        "observations": {
+          "Installed": "Java: original meters, copied arrays, checked Nat, partial-result cleanup, retained closure and final release",
+          "InstalledKt": "Kotlin: original meters, property copies, wide Nat, retained choose and independent disposal"
+        },
+        "offline": true,
+        "rejections": [
+          "WrongMeter.java",
+          "WrongMeter.kt"
+        ],
+        "resolvedPom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+        "secondMove": true,
+        "sourceFree": true
+      }
+    },
+    "second": {
+      "ordinary": {
+        "classes": {
+          "Installed$Action.class": "acc834bc75771e906497233b797ad2fd7d6fd7aa3438ccd5e3f356a6c08ea96d",
+          "Installed$Capture.class": "97fcd2b4e809b958845a44877b0130299104896612285ee583927082ddd5896c",
+          "Installed$Meter.class": "d891cf9eaf6190a54714a7c899cabca6f45e30289a25aaecdccfeabb16d422d5",
+          "Installed$Outside.class": "7731dd216887d1fa0c1927cb4407df1aafe02cb953dbf173a36a502f93bb3b90",
+          "Installed.class": "dace0471d8229e0df4ce3bc1c3d536618f53966a821812abca930d53118cf6a1",
+          "InstalledKt.class": "d54a169c08acc00d64df5ca12a9307310ea5eb32b0c1c55d20547ff917d91746",
+          "META-INF/main.kotlin_module": "d39b8a1b2df233e85a5a5bafd915ab194df7000b7835a949edaf1c8aa8dced9d"
+        },
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "8e5e3d2b43dc5ff5a0db70e4547575fee8f3e5c1704149edad1a3d942c255ed1"
+        },
+        "compilerFree": true,
+        "observations": {
+          "Installed": "Java: original meters, copied arrays, checked Nat, partial-result cleanup, retained closure and final release",
+          "InstalledKt": "Kotlin: original meters, property copies, wide Nat, retained choose and independent disposal"
+        },
+        "offline": true,
+        "rejections": [
+          "WrongMeter.java",
+          "WrongMeter.kt"
+        ],
+        "resolvedPom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+        "secondMove": true,
+        "sourceFree": true
+      },
+      "reviewed": {
+        "classes": {
+          "Installed$Action.class": "acc834bc75771e906497233b797ad2fd7d6fd7aa3438ccd5e3f356a6c08ea96d",
+          "Installed$Capture.class": "97fcd2b4e809b958845a44877b0130299104896612285ee583927082ddd5896c",
+          "Installed$Meter.class": "d891cf9eaf6190a54714a7c899cabca6f45e30289a25aaecdccfeabb16d422d5",
+          "Installed$Outside.class": "7731dd216887d1fa0c1927cb4407df1aafe02cb953dbf173a36a502f93bb3b90",
+          "Installed.class": "dace0471d8229e0df4ce3bc1c3d536618f53966a821812abca930d53118cf6a1",
+          "InstalledKt.class": "d54a169c08acc00d64df5ca12a9307310ea5eb32b0c1c55d20547ff917d91746",
+          "META-INF/main.kotlin_module": "d39b8a1b2df233e85a5a5bafd915ab194df7000b7835a949edaf1c8aa8dced9d"
+        },
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "140624a51be63fa5fcd013ff640f020430d465629de0e606f8334e39b439a0f6"
+        },
+        "compilerFree": true,
+        "observations": {
+          "Installed": "Java: original meters, copied arrays, checked Nat, partial-result cleanup, retained closure and final release",
+          "InstalledKt": "Kotlin: original meters, property copies, wide Nat, retained choose and independent disposal"
+        },
+        "offline": true,
+        "rejections": [
+          "WrongMeter.java",
+          "WrongMeter.kt"
+        ],
+        "resolvedPom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+        "secondMove": true,
+        "sourceFree": true
+      }
+    }
+  },
+  "log": "5019911e057557ea4d31bd18054ae1e3b5f60d47d29530600e604455297a3432",
+  "schemaVersion": 1,
+  "scope": "installed-jvm-host-object-fields",
+  "tools": {
+    "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+    "javac": "javac 22.0.2",
+    "kotlinCompiler": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+    "maven": "\u001b[1mApache Maven 3.8.7\u001b[m",
+    "runtime": "java.base@22.0.2"
+  },
+  "trials": [
+    {
+      "packs": {
+        "ordinary": {
+          "artifacts": [
+            {
+              "bytes": 51403551,
+              "path": "archives/workshop-1.0.0.jar",
+              "sha256": "8e5e3d2b43dc5ff5a0db70e4547575fee8f3e5c1704149edad1a3d942c255ed1"
+            },
+            {
+              "bytes": 618,
+              "path": "archives/workshop-1.0.0.pom",
+              "sha256": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833"
+            }
+          ],
+          "binding": "5ab0ae40c0252782024e1d19b5f0567203b47579deea39b73c91c94c719f4814",
+          "classes": {
+            "java": "c812cd82539220cb5d61c6312cf67eb30bdf77c12cd762006b8dfebbfbe644c8",
+            "kotlin": "a5ffa6f800aa81141ef50f3f6963e77483c2b4e4a0139819a8008d1a2dc5ad15"
+          },
+          "component": "6961d1688b9ab0818d8f1fcac8e1ecce76b682852463aef6b0047c8d00b99b34",
+          "jar": "8e5e3d2b43dc5ff5a0db70e4547575fee8f3e5c1704149edad1a3d942c255ed1",
+          "jni": {
+            "library": "liblb_jni_6961d1688b9ab0818d8f1fcac8e1ecce76b682852463aef6b0047c8d00b99b34.so",
+            "sha256": "d1848eb754720d26f69c518620aa0cc903379db342a4274c034578bb9dc80008"
+          },
+          "libraries": {
+            "liblb_jvm_host_6961d1688b9ab0818d8f1fcac8e1ecce76b682852463aef6b0047c8d00b99b34.so": "9495a95d10186bce82ec0b8ca44c0d459b1c9b6e1289d04299c4d721e58c73e0",
+            "liblb_jvm_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "025d859057b7fbd47f515532162202ff0cd57db8505bfd39f7a5338fd08b6521",
+            "liblb_jvm_owner_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "624c6ed75a4a919b0b5c3755cec4bb7c2481ab99ef1ba90ac4b89621af1ac462",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "manifest": "fc1fdd63f6d866458d78935966a07b45eb9b481029df3011489f35412f716612",
+          "members": "a4e62c904cf972d49d3b330fb0d1589617ee2ec36bb7f0932c2c7f27f88a7684",
+          "pom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+          "publicIr": "0f91bb08b3de7bf3b0d0aef113b2a744b71f477429ffa66aa45139f8e74f45db",
+          "receipt": "892855955f32dd1d5dd0af2d0b2aa163acb508e1125689325b7c859979fdbeda",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "fields": [
+              "lead",
+              "spare"
+            ],
+            "operation": "Gauge.flip",
+            "type": "lean:Gauge.Pair"
+          },
+          "tree": "a91695af65658f89ca8a8c8eca7651ecf33f2fd474db53dcf7507decf9fc0d9c"
+        },
+        "reviewed": {
+          "artifacts": [
+            {
+              "bytes": 51403602,
+              "path": "archives/workshop-1.0.0.jar",
+              "sha256": "140624a51be63fa5fcd013ff640f020430d465629de0e606f8334e39b439a0f6"
+            },
+            {
+              "bytes": 618,
+              "path": "archives/workshop-1.0.0.pom",
+              "sha256": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833"
+            }
+          ],
+          "binding": "9c47030295492d04a734eba5d79d4be5d359a5fc9a4bb74ff33ab8fd65076766",
+          "classes": {
+            "java": "c812cd82539220cb5d61c6312cf67eb30bdf77c12cd762006b8dfebbfbe644c8",
+            "kotlin": "a5ffa6f800aa81141ef50f3f6963e77483c2b4e4a0139819a8008d1a2dc5ad15"
+          },
+          "component": "c712c3c0d056a5c3f69f5d377ec8994d9ed3bcc80f2e369c4c69d2d01fe99103",
+          "jar": "140624a51be63fa5fcd013ff640f020430d465629de0e606f8334e39b439a0f6",
+          "jni": {
+            "library": "liblb_jni_c712c3c0d056a5c3f69f5d377ec8994d9ed3bcc80f2e369c4c69d2d01fe99103.so",
+            "sha256": "496cf838f171d1a15f025079c81e75a00700cb54cf43a95c68c4476cff6b7bf7"
+          },
+          "libraries": {
+            "liblb_jvm_host_c712c3c0d056a5c3f69f5d377ec8994d9ed3bcc80f2e369c4c69d2d01fe99103.so": "54274a70b29700eba60554ff179ca9c72226ce9537402cbeda40856445d74555",
+            "liblb_jvm_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "025d859057b7fbd47f515532162202ff0cd57db8505bfd39f7a5338fd08b6521",
+            "liblb_jvm_owner_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "624c6ed75a4a919b0b5c3755cec4bb7c2481ab99ef1ba90ac4b89621af1ac462",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "manifest": "3367534a1198767a95790cb691ff39c78542e81f9d2b148a2a8353cbba2d83d4",
+          "members": "ba031b2060cad5565c8135b1e40a61bf44a90249c3ca9552b5c645bfd8a6d8a4",
+          "pom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+          "publicIr": "f1408f61dd910dc4ae23111c7a1e5f2ab3a72b36ce8d407dcd49d3d8a055c9f5",
+          "receipt": "05ef11a3620bb5a252a7df052d2d55e2471e075afe75a8279a5b299f92b0dc10",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "fields": [
+              "lead",
+              "spare"
+            ],
+            "operation": "Gauge.flip",
+            "type": "lean:Gauge.Pair"
+          },
+          "tree": "b640b83c1fc51f2e860217f8ccfd9264feb092d201adbeea60225bbb415352da"
+        }
+      },
+      "pass": "first",
+      "results": {
+        "ordinary": {
+          "install": "765b09d87a6bfc5a37adaf6ead31e116576593038d368a43b48d399e7ad9ded8",
+          "report": "4f5d421ec2b880dc7033f45dc202eb24b12d197fdd97ac43fa50528c48cd3c6b"
+        },
+        "reviewed": {
+          "install": "3dd34dcfe70a6a2e76216e809af6c4d3a1e09689bf96fbef25b388464eaf8a5f",
+          "report": "75c276cc6dee08e4f21b0786daf7c723a7aff8661445d7e4f3b54bde61863008"
+        }
+      },
+      "tap": "4cba29ee88f12fb4862540504b9f4fb7f4cfb731e13f9904d48a4b89b2844ea9"
+    },
+    {
+      "packs": {
+        "ordinary": {
+          "artifacts": [
+            {
+              "bytes": 51403551,
+              "path": "archives/workshop-1.0.0.jar",
+              "sha256": "8e5e3d2b43dc5ff5a0db70e4547575fee8f3e5c1704149edad1a3d942c255ed1"
+            },
+            {
+              "bytes": 618,
+              "path": "archives/workshop-1.0.0.pom",
+              "sha256": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833"
+            }
+          ],
+          "binding": "5ab0ae40c0252782024e1d19b5f0567203b47579deea39b73c91c94c719f4814",
+          "classes": {
+            "java": "c812cd82539220cb5d61c6312cf67eb30bdf77c12cd762006b8dfebbfbe644c8",
+            "kotlin": "a5ffa6f800aa81141ef50f3f6963e77483c2b4e4a0139819a8008d1a2dc5ad15"
+          },
+          "component": "6961d1688b9ab0818d8f1fcac8e1ecce76b682852463aef6b0047c8d00b99b34",
+          "jar": "8e5e3d2b43dc5ff5a0db70e4547575fee8f3e5c1704149edad1a3d942c255ed1",
+          "jni": {
+            "library": "liblb_jni_6961d1688b9ab0818d8f1fcac8e1ecce76b682852463aef6b0047c8d00b99b34.so",
+            "sha256": "d1848eb754720d26f69c518620aa0cc903379db342a4274c034578bb9dc80008"
+          },
+          "libraries": {
+            "liblb_jvm_host_6961d1688b9ab0818d8f1fcac8e1ecce76b682852463aef6b0047c8d00b99b34.so": "9495a95d10186bce82ec0b8ca44c0d459b1c9b6e1289d04299c4d721e58c73e0",
+            "liblb_jvm_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "025d859057b7fbd47f515532162202ff0cd57db8505bfd39f7a5338fd08b6521",
+            "liblb_jvm_owner_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "624c6ed75a4a919b0b5c3755cec4bb7c2481ab99ef1ba90ac4b89621af1ac462",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "manifest": "fc1fdd63f6d866458d78935966a07b45eb9b481029df3011489f35412f716612",
+          "members": "a4e62c904cf972d49d3b330fb0d1589617ee2ec36bb7f0932c2c7f27f88a7684",
+          "pom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+          "publicIr": "0f91bb08b3de7bf3b0d0aef113b2a744b71f477429ffa66aa45139f8e74f45db",
+          "receipt": "892855955f32dd1d5dd0af2d0b2aa163acb508e1125689325b7c859979fdbeda",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "fields": [
+              "lead",
+              "spare"
+            ],
+            "operation": "Gauge.flip",
+            "type": "lean:Gauge.Pair"
+          },
+          "tree": "a91695af65658f89ca8a8c8eca7651ecf33f2fd474db53dcf7507decf9fc0d9c"
+        },
+        "reviewed": {
+          "artifacts": [
+            {
+              "bytes": 51403602,
+              "path": "archives/workshop-1.0.0.jar",
+              "sha256": "140624a51be63fa5fcd013ff640f020430d465629de0e606f8334e39b439a0f6"
+            },
+            {
+              "bytes": 618,
+              "path": "archives/workshop-1.0.0.pom",
+              "sha256": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833"
+            }
+          ],
+          "binding": "9c47030295492d04a734eba5d79d4be5d359a5fc9a4bb74ff33ab8fd65076766",
+          "classes": {
+            "java": "c812cd82539220cb5d61c6312cf67eb30bdf77c12cd762006b8dfebbfbe644c8",
+            "kotlin": "a5ffa6f800aa81141ef50f3f6963e77483c2b4e4a0139819a8008d1a2dc5ad15"
+          },
+          "component": "c712c3c0d056a5c3f69f5d377ec8994d9ed3bcc80f2e369c4c69d2d01fe99103",
+          "jar": "140624a51be63fa5fcd013ff640f020430d465629de0e606f8334e39b439a0f6",
+          "jni": {
+            "library": "liblb_jni_c712c3c0d056a5c3f69f5d377ec8994d9ed3bcc80f2e369c4c69d2d01fe99103.so",
+            "sha256": "496cf838f171d1a15f025079c81e75a00700cb54cf43a95c68c4476cff6b7bf7"
+          },
+          "libraries": {
+            "liblb_jvm_host_c712c3c0d056a5c3f69f5d377ec8994d9ed3bcc80f2e369c4c69d2d01fe99103.so": "54274a70b29700eba60554ff179ca9c72226ce9537402cbeda40856445d74555",
+            "liblb_jvm_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "025d859057b7fbd47f515532162202ff0cd57db8505bfd39f7a5338fd08b6521",
+            "liblb_jvm_owner_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "624c6ed75a4a919b0b5c3755cec4bb7c2481ab99ef1ba90ac4b89621af1ac462",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "manifest": "3367534a1198767a95790cb691ff39c78542e81f9d2b148a2a8353cbba2d83d4",
+          "members": "ba031b2060cad5565c8135b1e40a61bf44a90249c3ca9552b5c645bfd8a6d8a4",
+          "pom": "8228f87088f2850f3526e526bd3bfce592cac7d1d1c52d64a7a319743997e833",
+          "publicIr": "f1408f61dd910dc4ae23111c7a1e5f2ab3a72b36ce8d407dcd49d3d8a055c9f5",
+          "receipt": "05ef11a3620bb5a252a7df052d2d55e2471e075afe75a8279a5b299f92b0dc10",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "fields": [
+              "lead",
+              "spare"
+            ],
+            "operation": "Gauge.flip",
+            "type": "lean:Gauge.Pair"
+          },
+          "tree": "b640b83c1fc51f2e860217f8ccfd9264feb092d201adbeea60225bbb415352da"
+        }
+      },
+      "pass": "second",
+      "results": {
+        "ordinary": {
+          "install": "765b09d87a6bfc5a37adaf6ead31e116576593038d368a43b48d399e7ad9ded8",
+          "report": "4f5d421ec2b880dc7033f45dc202eb24b12d197fdd97ac43fa50528c48cd3c6b"
+        },
+        "reviewed": {
+          "install": "3dd34dcfe70a6a2e76216e809af6c4d3a1e09689bf96fbef25b388464eaf8a5f",
+          "report": "75c276cc6dee08e4f21b0786daf7c723a7aff8661445d7e4f3b54bde61863008"
+        }
+      },
+      "tap": "6d3196aebfa61217a908c3b1d6f087513b1ca3483d252e6dc20782499cc4a29d"
+    }
+  ],
+  "verifier": "778b4985758bb8a02b260807773312ad9ec914a3"
+}

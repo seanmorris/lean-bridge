@@ -1,0 +1,3302 @@
+{
+  "producer": "924f680e5b76f4bb6c7aca9c2f04bd5aaaf37b20989484537ed5521c8de0940c",
+  "rows": [
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f84716b67d6986aeb76ce806d4b93efedd8b7a44eb915ff0646a928ad41ddaab",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "2a2250f8e4d72ba01a006efdbdd702715048f6a86f99e7ad50ffa17cbd3e8028",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "e6e9d80af5080cd56208d6337787a5dd4d83f901305563b51a442252704dde18",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-threaded",
+        "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.36.3"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f84716b67d6986aeb76ce806d4b93efedd8b7a44eb915ff0646a928ad41ddaab",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "2a2250f8e4d72ba01a006efdbdd702715048f6a86f99e7ad50ffa17cbd3e8028",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "6fe558871b4e3274e61658d55664344b5890011176a20b3aede3d2296c553b05",
+          "trace": "e456e0c6e8e64970d58a44e7840a76c14e53d1ee2d5cec12346b40e889f67333",
+          "xs": "4f8736f79e59d617e43eef6c2844ce54fa32f09425d51c8ba6607231cbd64c70"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+          "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0",
+          "xs": "f80d2047c7a76147589b99e7b9fdfe89c6a2dadcac6215bf6df14b92019619fe"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "prebuilt-xs",
+          "receipt": "b0e493e9500cae2b116abd7ef1b1cc366685e1e46ffd43e519a6f39624752916",
+          "trace": "314b3dee6b143d926d30efab6b16ae3b1cf964392d476c0a6212dcaf109057bf",
+          "xs": "0a584dd8d60d3a9687d79ef4c8a9f722427c9b66ff2ab5db9662f94253a78fed"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f84716b67d6986aeb76ce806d4b93efedd8b7a44eb915ff0646a928ad41ddaab",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "e72024cb6b2e01eeab7342ede3a4fe1630c0106e891505c9ee9b6e28267ad57e",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "db7fd8fe901f55b7649a10f1a369c056bd4fff3e5115b7282c54f3593518bc4e",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-threaded",
+        "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.36.3"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f84716b67d6986aeb76ce806d4b93efedd8b7a44eb915ff0646a928ad41ddaab",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "e72024cb6b2e01eeab7342ede3a4fe1630c0106e891505c9ee9b6e28267ad57e",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "6fe558871b4e3274e61658d55664344b5890011176a20b3aede3d2296c553b05",
+          "trace": "e456e0c6e8e64970d58a44e7840a76c14e53d1ee2d5cec12346b40e889f67333",
+          "xs": "4f8736f79e59d617e43eef6c2844ce54fa32f09425d51c8ba6607231cbd64c70"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+          "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0",
+          "xs": "f80d2047c7a76147589b99e7b9fdfe89c6a2dadcac6215bf6df14b92019619fe"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "prebuilt-xs",
+          "receipt": "429ff7682462ccb3599382069eb9e75c180823e373ed9a916df6362f02c9389c",
+          "trace": "dda4a3fff88459c68fee1d2f383091ab5860387dcec7393deb5ac17f262852a8",
+          "xs": "ff3bc9ca98dcb0518d83cfde0c48912d6cec8817042d10acb513b7d203fb17c6"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "222abaa949f15552c507e098527634406fcb0f6b2e233536482d6748a34c3c94",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "1c064fdd52858dee40fcadc4fac39f7c8560812dd83bd2333e8ce19a76bc70cd",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "fa592eb47c3e3eb0088896c5478e50963f45796dc0181a30efa05d0a0b674bc5",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-threaded",
+        "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.36.3"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "222abaa949f15552c507e098527634406fcb0f6b2e233536482d6748a34c3c94",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "1c064fdd52858dee40fcadc4fac39f7c8560812dd83bd2333e8ce19a76bc70cd",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "e43c8f0b46abb1a3a02b0545d6d463f8c733f02238303c6ff6731109b208cb6b",
+          "trace": "3e85040edd5e3767ed5008715a12564eb16c961bebe820154a8f042c5701a591",
+          "xs": "471d40278614200463145a9bcc83bccd16ba30788c1dfa1edc504f69b77cf1cb"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "6c7b9257f9e93219285a17ba509ab07af769a0b0cae47779c904843c2da2fd6b",
+          "trace": "3debce827b632eef72a9cfb262826aec66fc565ec4536cbc6f14e31e1cc92db7",
+          "xs": "8d7133365bcdb73a0cf622a195ff3ba5c6a84eb96f85c4fbb73c2c7ce3003e13"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "generated-xs-only",
+          "receipt": "f42b36e8478e34f6f725146225be35e2c6b120c72de15e080eda140f00a4c8d5",
+          "trace": "6cd5c5261d4312b54053d24e9dd615c4c39439b46dc127f8815d5b1bf0cf690b",
+          "xs": "9f0c378eadbd5a06e1ce37e197e6cf6d3a5d6da9bb2420c5050ff5030a3e961a"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "222abaa949f15552c507e098527634406fcb0f6b2e233536482d6748a34c3c94",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "e23c9fe2ebe001ba8cf74bf360b1851b233846af8d84991bb3ee59d43da0a9e1",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "b34e4f4db58d127b24af02c68bc9bfe3e24967e0f1fa515cd592bf6eb8e4b58b",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-threaded",
+        "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.36.3"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "222abaa949f15552c507e098527634406fcb0f6b2e233536482d6748a34c3c94",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "e23c9fe2ebe001ba8cf74bf360b1851b233846af8d84991bb3ee59d43da0a9e1",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "e43c8f0b46abb1a3a02b0545d6d463f8c733f02238303c6ff6731109b208cb6b",
+          "trace": "3e85040edd5e3767ed5008715a12564eb16c961bebe820154a8f042c5701a591",
+          "xs": "471d40278614200463145a9bcc83bccd16ba30788c1dfa1edc504f69b77cf1cb"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "6c7b9257f9e93219285a17ba509ab07af769a0b0cae47779c904843c2da2fd6b",
+          "trace": "3debce827b632eef72a9cfb262826aec66fc565ec4536cbc6f14e31e1cc92db7",
+          "xs": "8d7133365bcdb73a0cf622a195ff3ba5c6a84eb96f85c4fbb73c2c7ce3003e13"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "generated-xs-only",
+          "receipt": "2283f18fb72757e8fa94069a3c82a4d0cfe5d3d6f2d40df7d82639e2ed2d70a3",
+          "trace": "9749c0c6a390b75c663ad4188971df32226002692ab4baa0544f6e7644de5ac5",
+          "xs": "7c3fce03f63dfa26ebc611d211012617ced521142c7193dff84aa4cf4a9c860d"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f781307372d3b011310c64efec13c3be4d75050c6cac64c751ad7b9634c91027",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "3742466b35a45971b2af4ad994f7292c7ffc92ee19c03d98ef65e43ad06c01a9",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "63e3ff1f826d616faceb4bee06fb7d8a6f98c7204f599da30e7203dc3c2e53e4",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-unthreaded",
+        "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.36.3"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f781307372d3b011310c64efec13c3be4d75050c6cac64c751ad7b9634c91027",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "3742466b35a45971b2af4ad994f7292c7ffc92ee19c03d98ef65e43ad06c01a9",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "2c4a902aeff97d038ec3fe09c68fb9a8f21852b3e5052bd83b272e9aafa9d018",
+          "trace": "21448ad0c16a29db543d17c1e412f3e233f788b400a5e3a51193f6ad40f0b12a",
+          "xs": "bfcc5cfb0209cbd502a062dfeff99c2e6e8c365689f8fadbe542a306da642bb0"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+          "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a",
+          "xs": "5bbb1b3343aa1b39683cb4672a233692b3a24de3cafd5ed7d86bfc0d79f83446"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "prebuilt-xs",
+          "receipt": "25ed6395e7210ff2c1583df5ffa8688911cc1b4887b7eed75a29f7dbcdc49166",
+          "trace": "e8c67433d4d96f8795574e09c5c450f92e712601bd9aad4520026bb59f5be820",
+          "xs": "d07d8da62605e9610b177ae6ef6dfea1b17983c64f3afa2b5cfe4461396607ff"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f781307372d3b011310c64efec13c3be4d75050c6cac64c751ad7b9634c91027",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "0753ec23692210d7bca8c57b129b54652fe45317eaf4fa2488e6a4dc096cacc0",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "ee0c41d9bacc2471993eebc12fea9863b258ffd2e34948e578ffbf73df11b0e2",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-unthreaded",
+        "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.36.3"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "f781307372d3b011310c64efec13c3be4d75050c6cac64c751ad7b9634c91027",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "0753ec23692210d7bca8c57b129b54652fe45317eaf4fa2488e6a4dc096cacc0",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "2c4a902aeff97d038ec3fe09c68fb9a8f21852b3e5052bd83b272e9aafa9d018",
+          "trace": "21448ad0c16a29db543d17c1e412f3e233f788b400a5e3a51193f6ad40f0b12a",
+          "xs": "bfcc5cfb0209cbd502a062dfeff99c2e6e8c365689f8fadbe542a306da642bb0"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+          "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a",
+          "xs": "5bbb1b3343aa1b39683cb4672a233692b3a24de3cafd5ed7d86bfc0d79f83446"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "prebuilt-xs",
+          "receipt": "ef5b68bbb6ef94505572c7c4b3aac5ebea4ca3d1f100904aa41b52cf6efc0ea2",
+          "trace": "8269d12714159034702901b4b6631ecce72a37098aa3388789cccf6c79794317",
+          "xs": "fd18f3e9315f148e375478bdadb03a6d2046073c05a0380e2e508ec377a756c5"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "9704410716910958bf2849b44f4d8a51f04406c7595c6061a936889501ada41d",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "f9902538e0292917ef85773fe01dc58ea9fc42cbb8b1b3b37b9bd151dcbf78c6",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "9149802797b36e83c0bb12fd2c636d676a35cc28dc4554f1798a766932818cc8",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-unthreaded",
+        "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.36.3"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "9704410716910958bf2849b44f4d8a51f04406c7595c6061a936889501ada41d",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "f9902538e0292917ef85773fe01dc58ea9fc42cbb8b1b3b37b9bd151dcbf78c6",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "75441a52352a3c6b3a29ccf94c10c458813c8c9756e6773e83b79507a49694a1",
+          "trace": "31c6b2eaa4499bedc5331dd94c04e1bfa88b1e7ce25d3a3ecf3b4845a74fbcd3",
+          "xs": "edfbe21ae3a6e46fcc3a571d0ce83702de5e1e5f691a3927d776746679bd9a2f"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "e265e37dad9bf72a0f4a870d120ad484343fdb68bb1a8365a9f028d8c915b0cd",
+          "trace": "19a5224b33f78c08fe6f5a216daa734bd4078eb4394350ae5ebddeb25ccfe967",
+          "xs": "1cda2c1117b56b42afd51514bab35f21dce66d925c7624bc01278a75bc808b0e"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "generated-xs-only",
+          "receipt": "09f1c1df29a18b2f32a0d1cedd0d4df1757a87a79f825f086f0c0d89536bb68e",
+          "trace": "6c691f296378d18912a64e0ed70d4bde75845bacb1f9ca18fd6d00de03ca3895",
+          "xs": "bf74181389098a08c4dfb7dba0a4878c4e3cb570251a1b30c0f3f7cfb764c9db"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "9704410716910958bf2849b44f4d8a51f04406c7595c6061a936889501ada41d",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "0a7c3794dc79a94eed22d91d1a59b0b5fb61b086e7fa1017a83af552da1279f4",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.36.3-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "4459076919393de6763c4390aa9d0589d65b743251296b591143a9603d9bafaa",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.36.3-unthreaded",
+        "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.36.3"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "9704410716910958bf2849b44f4d8a51f04406c7595c6061a936889501ada41d",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "0a7c3794dc79a94eed22d91d1a59b0b5fb61b086e7fa1017a83af552da1279f4",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "75441a52352a3c6b3a29ccf94c10c458813c8c9756e6773e83b79507a49694a1",
+          "trace": "31c6b2eaa4499bedc5331dd94c04e1bfa88b1e7ce25d3a3ecf3b4845a74fbcd3",
+          "xs": "edfbe21ae3a6e46fcc3a571d0ce83702de5e1e5f691a3927d776746679bd9a2f"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "e265e37dad9bf72a0f4a870d120ad484343fdb68bb1a8365a9f028d8c915b0cd",
+          "trace": "19a5224b33f78c08fe6f5a216daa734bd4078eb4394350ae5ebddeb25ccfe967",
+          "xs": "1cda2c1117b56b42afd51514bab35f21dce66d925c7624bc01278a75bc808b0e"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "generated-xs-only",
+          "receipt": "7d6ae4784ac6f34d8b597aa43bf43286dab1efdddc8b0f30adcaa0a9b5d39a65",
+          "trace": "b640ea98d164dbc13065adb1e147314df695b8737a06329c7a47747f62fcc05a",
+          "xs": "7ef809a475fc46afb5a8d0e0e04f0d66dac7aa94dbf2ba7b80c24e38df2d9ddb"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "b10d80f913054a1aa6a01ac90d607964bcc11aa41d4f6798759c4a20207fde6a",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "28b8992e803ad1693696ced811e368bfa8bfa721e32386695667f501fc7b67cd",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "65705e4ece61ff591ea055235a6b73b64feb0b4ec6036cc7a8fe6497d52948ef",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-threaded",
+        "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.38.2"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "b10d80f913054a1aa6a01ac90d607964bcc11aa41d4f6798759c4a20207fde6a",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "28b8992e803ad1693696ced811e368bfa8bfa721e32386695667f501fc7b67cd",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "4712ae377853eb90f9a04b37f3a594c256d42a4cc4010b988f9495351325c21d",
+          "trace": "a2f733afca15ca76ce1e68e630319eeb4960ae244ccbdf019a3f03b5615363e8",
+          "xs": "9961bdf6757d7bea0e0f8063be9dad65110b3e967be3a556870b9d461516def3"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+          "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760",
+          "xs": "360177332351dfea1cb60940ea4ba0eeb714d706445cb8ad9a86d3391892fc62"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "prebuilt-xs",
+          "receipt": "84c8c29b983c4d74cbbce6bb260574127800c2989bd9b47b21ce6d9d9a4cac94",
+          "trace": "a3453bedab7aa2f18b023b2411b8c35c568cc03c2151ab68b62e7d7413fb24f5",
+          "xs": "d3ad21d38dcef588ae564586720c187cde62f057c3cf21935d738f03f9e3c7b3"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "b10d80f913054a1aa6a01ac90d607964bcc11aa41d4f6798759c4a20207fde6a",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "b73aac6fd73db45a34e95e6ddc393b88bc78de270848ded1138d6dfb503b35bb",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "25ab0f2fb5a0e416b5e8b43fcb86db097d41fcca2618d242821a85728b1ff7e3",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-threaded",
+        "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.38.2"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "b10d80f913054a1aa6a01ac90d607964bcc11aa41d4f6798759c4a20207fde6a",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "b73aac6fd73db45a34e95e6ddc393b88bc78de270848ded1138d6dfb503b35bb",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "4712ae377853eb90f9a04b37f3a594c256d42a4cc4010b988f9495351325c21d",
+          "trace": "a2f733afca15ca76ce1e68e630319eeb4960ae244ccbdf019a3f03b5615363e8",
+          "xs": "9961bdf6757d7bea0e0f8063be9dad65110b3e967be3a556870b9d461516def3"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+          "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760",
+          "xs": "360177332351dfea1cb60940ea4ba0eeb714d706445cb8ad9a86d3391892fc62"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "prebuilt-xs",
+          "receipt": "0ce2d9269b1122aecf2d178dcfef1c29578cd8e29162b3c75625d7d86015a42a",
+          "trace": "26cbb9b238a330dabeb3c7a1b88fdb0ceede0bf7c5b9fad1bf97a61faf0fada9",
+          "xs": "2039844156941f70e2305af33c47d81341a0c0cf571f148b536274d820065193"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "824dd22b789d342e42b13996ed3657fbc79ffd6e1adf9f90e35eb1644adb78db",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "e72562748afcf3243828ee2a66987fd2ae2812db9a8ad64531d5579d28209800",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "5474bc5535f418bb6884a54132543895da0e009b5eea4bba6a3d527549b1b38a",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-threaded",
+        "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.38.2"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "824dd22b789d342e42b13996ed3657fbc79ffd6e1adf9f90e35eb1644adb78db",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "e72562748afcf3243828ee2a66987fd2ae2812db9a8ad64531d5579d28209800",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "efe09b3b963f4225025e1b497aaae0b26ad9931e3d953572db9cb8a8306741da",
+          "trace": "23e7efd5ded4959bb9d2d4f34aed11c0a66e41155d8c259c6eefcd9b6a14b4d2",
+          "xs": "c3837f94f736ca5bc7d2d267760a4567e4f8b341ac674a9ad6a463d775cefa06"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "9521cc29eea78d7708c3b65ead1ae5d8010aec562ce9095783c790f72b75491e",
+          "trace": "15cff2d07f6f7249851d2934018f5b43b5807fe9b047cff821186f8fae3481f7",
+          "xs": "a38677fd9a304213cc2c5710c4a719b94dbe2f422bea3bdb2c90ba669d81c813"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "generated-xs-only",
+          "receipt": "9c593e3635164305ca1cb0dc6679536aa61517da8eaeecacc66f1e3d828124d2",
+          "trace": "5d6da3c964b25a804ce3f66833aea91972a983b8f2712c543cbe2cfa93861e39",
+          "xs": "ecd8305b2febf18ed375133e54a4ec2585906ac5cd892fac543b49a68f0e2a89"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "824dd22b789d342e42b13996ed3657fbc79ffd6e1adf9f90e35eb1644adb78db",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "b9cb7f16eaa0957a9c394c4e8689b7b2caa03db032042cc9ba73b6d4da956828",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-threaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "69385dda523b1fd713b6d16ebbe7ef9b7c51b692dcc34c0d917dbdfc50d59e5d",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-threaded",
+        "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+        "identity": {
+          "archname": "x86_64-linux-thread-multi",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": "define",
+          "usemultiplicity": "define",
+          "version": "5.38.2"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "824dd22b789d342e42b13996ed3657fbc79ffd6e1adf9f90e35eb1644adb78db",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "b9cb7f16eaa0957a9c394c4e8689b7b2caa03db032042cc9ba73b6d4da956828",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "efe09b3b963f4225025e1b497aaae0b26ad9931e3d953572db9cb8a8306741da",
+          "trace": "23e7efd5ded4959bb9d2d4f34aed11c0a66e41155d8c259c6eefcd9b6a14b4d2",
+          "xs": "c3837f94f736ca5bc7d2d267760a4567e4f8b341ac674a9ad6a463d775cefa06"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "9521cc29eea78d7708c3b65ead1ae5d8010aec562ce9095783c790f72b75491e",
+          "trace": "15cff2d07f6f7249851d2934018f5b43b5807fe9b047cff821186f8fae3481f7",
+          "xs": "a38677fd9a304213cc2c5710c4a719b94dbe2f422bea3bdb2c90ba669d81c813"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "generated-xs-only",
+          "receipt": "726f1ad3bf39dc8b6548851333181cc75b15e6de43d25ad3d8024849d629a8b4",
+          "trace": "8078056c906dd83c377f3bb90357a757bcfe649f9211048e3627670bc47c2980",
+          "xs": "55b644473cbd1f4631fa8942bb29bc0ce47df820f95308c738a273e7a591c8d0"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "a606e38c22d35fc0a6b4cdc8486dc590235f939bcb1866f62ad6b8faa526f49f",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "9b7e9b5eabc37b41807638f1eaa3dac68698c26e7a99d0926cdba79e32ec4d1d",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "e3149bb6e88bed634a283997ce448ce563c96748bdda521bcfef3fb2c0dfe774",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-unthreaded",
+        "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.38.2"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "a606e38c22d35fc0a6b4cdc8486dc590235f939bcb1866f62ad6b8faa526f49f",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "9b7e9b5eabc37b41807638f1eaa3dac68698c26e7a99d0926cdba79e32ec4d1d",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "4ccc0feebb29a8e95f4c55ef9412e3b8152c977b8b5b75889c80a81b02235001",
+          "trace": "d5d50170b523b677ae98818d9a6333dc863ea7551e506af809b1b2e8767c6a48",
+          "xs": "ec479eeed7d1a82b278930a872bb7c6200efbf82542f67c5dcd3b31c29edd643"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+          "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7",
+          "xs": "a53030a90cf528ad65936117e69291d63abd1b053d4bb6d3675dc54b6834fd40"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "prebuilt-xs",
+          "receipt": "942158bc558ab6d201c1b87550f6a034caf01c4cfbadcd442ad1b6f4cebcb6e0",
+          "trace": "ede22194519222a2437a7beadbc3be94ae85a63ef5064d63eb6dd48ea826f2dd",
+          "xs": "f8e367cf4420a74a766fc21927d42653da8af4cf5b0c50a523b3037da96c4369"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "a606e38c22d35fc0a6b4cdc8486dc590235f939bcb1866f62ad6b8faa526f49f",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "93f395ca9f39fe970fde391b4ed8daddbcdff6a9492c35840af080cddb3f1c37",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "505e84731b70c6fd18b153cf6dbbed8730318c72ce5a2ce75e69eb587eb854cb",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-unthreaded",
+        "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.38.2"
+        }
+      },
+      "mode": "prebuilt-only",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "a606e38c22d35fc0a6b4cdc8486dc590235f939bcb1866f62ad6b8faa526f49f",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "93f395ca9f39fe970fde391b4ed8daddbcdff6a9492c35840af080cddb3f1c37",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "prebuilt-xs",
+          "receipt": "4ccc0feebb29a8e95f4c55ef9412e3b8152c977b8b5b75889c80a81b02235001",
+          "trace": "d5d50170b523b677ae98818d9a6333dc863ea7551e506af809b1b2e8767c6a48",
+          "xs": "ec479eeed7d1a82b278930a872bb7c6200efbf82542f67c5dcd3b31c29edd643"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "prebuilt-xs",
+          "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+          "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7",
+          "xs": "a53030a90cf528ad65936117e69291d63abd1b053d4bb6d3675dc54b6834fd40"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "prebuilt-xs",
+          "receipt": "30e9784668352634190739eeac25a99cdd69546f207a074c0ff7262b9897d524",
+          "trace": "451b31107fd6c47d4298c2245b2a6f956ed4ba52b7f9d2587720f7d1fb70e3dd",
+          "xs": "2a5de30172e60af59c8cc4bb6e5e581e066902063cb465b7dd3ac340125c3c13"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "cb9eb27dbcfae02feb6a9fdf7fc11b97ca7aeb72cf03e198d57d4ff72a66cef5",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "a8660d051beee49e60049187745a46b6dd22a0d9488fe74f8143807a3eaa5dc0",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "4fee41d06d7af067ca9eff887b7b3059e28b157a0aebaeebae6103e4a0d4c3f4",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-unthreaded",
+        "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.38.2"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "cb9eb27dbcfae02feb6a9fdf7fc11b97ca7aeb72cf03e198d57d4ff72a66cef5",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "a8660d051beee49e60049187745a46b6dd22a0d9488fe74f8143807a3eaa5dc0",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "ordinary",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "7dbe7140865872d0757067cd76f661255140cf156a0d67c2f0e21b120993aec8",
+          "trace": "bb2bbbac71d27f9d7cdb5bfcc5c35e60280e6f399637b1a188e46315eb190c9b",
+          "xs": "749ac7b12878f29bfbe58da8d4e82d2099c876c4219e756dc15c44b7118949d7"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "96f4c4f80346c5f74fdce022bf2023286637d603c3347bdb92122df91e991d4d",
+          "trace": "cbfe1b5148a6544f8a00f5c55e5e538068136abe22dc1edfcdee36b4512a1416",
+          "xs": "89eb858e1fd160e4dc404c0c8966a321c840f8a69a343783f0c125dd1d6b02d5"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "d2637e330d1ee2ea872d4d262d042a5be681cc11b0b9a19d80eb3a108a649677",
+          "operation": "generated-xs-only",
+          "receipt": "4438750c8040e81681b8df59033e1a422bf7c385bf41543c3bd58735628ec8cc",
+          "trace": "7499c45642f1eee56285470b8693acd2165ee94a37231da0df284e5064a1c501",
+          "xs": "99dc16554625e5f488cd366fe5f0d58ed72b23943b346afc329ac7cbd423cd55"
+        }
+      }
+    },
+    {
+      "cold": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "cb9eb27dbcfae02feb6a9fdf7fc11b97ca7aeb72cf03e198d57d4ff72a66cef5",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "3887de40095002638ec65cfdac0422444446bf87b4d69c37e5a5f5334822e14f",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "configuration": "5.38.2-unthreaded",
+      "feed": {
+        "Future-0.54": {
+          "path": "P/PE/PEVANS/Future-0.54.tar.gz",
+          "sha256": "9af138ff632292bfc45c11906e3c39739fae07be729ff2f89f44d092319c5967"
+        },
+        "IO-Async-0.805": {
+          "path": "P/PE/PEVANS/IO-Async-0.805.tar.gz",
+          "sha256": "77f997b74953dbdf63a750fcff4338d1bfacd89100e1fb27c3473f0a222a9a0c"
+        },
+        "LeanBridge-Peer-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Peer-0.001.tar.gz",
+          "sha256": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba"
+        },
+        "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "LeanBridge-Workshop-0.001": {
+          "path": "L/LB/LBRIDGE/LeanBridge-Workshop-0.001.tar.gz",
+          "sha256": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378"
+        },
+        "Module-Build-0.4234": {
+          "path": "L/LE/LEONT/Module-Build-0.4234.tar.gz",
+          "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+        },
+        "Struct-Dumb-0.14": {
+          "path": "P/PE/PEVANS/Struct-Dumb-0.14.tar.gz",
+          "sha256": "13c148536b10e28c6e0b4e132f29e4ca6e69b5749059c44157a27e84a5459436"
+        }
+      },
+      "files": "56ec7ededb275c98cbaf909ea81dcae941d3aabe9de8ebd5b62b6391ecacd7a2",
+      "frontend": {
+        "/usr/bin/cpanm": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+        "/usr/share/perl5/App/cpanminus/script.pm": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88"
+      },
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "index": "a6b66b264c06164f98592cfc279afd7f8d01f734ddcfb0d9d57f66eae84e3f0c",
+      "interpreter": {
+        "configuration": "5.38.2-unthreaded",
+        "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+        "identity": {
+          "archname": "x86_64-linux",
+          "ivsize": "8",
+          "ptrsize": "8",
+          "useithreads": null,
+          "usemultiplicity": null,
+          "version": "5.38.2"
+        }
+      },
+      "mode": "build-xs",
+      "relocated": {
+        "modules": {
+          "Future.pm": "2aeb5a6d9892fb1c33ad5a523582b3a4fa69594a5df1256919a93d4bbfcd451d",
+          "IO/Async/Loop.pm": "2e8678ae60f114d9990eebbbe76cdfa2b11c108d71ac25ffed6f1c52b540f57e",
+          "IO/Async/Loop/Poll.pm": "9cbfd4ee2884c6e1df73fe27e61db7426deafd65a15cb40ffc9e9a24ca84f523",
+          "LeanBridge/Peer.pm": "cb9eb27dbcfae02feb6a9fdf7fc11b97ca7aeb72cf03e198d57d4ff72a66cef5",
+          "LeanBridge/Runtime.pm": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+          "LeanBridge/Workshop.pm": "3887de40095002638ec65cfdac0422444446bf87b4d69c37e5a5f5334822e14f",
+          "Struct/Dumb.pm": "b49ea1d5979766978fc79dd792f24e48d21506e65f03e1ac8c944616d1160fe7"
+        },
+        "result": {
+          "orders": [
+            {
+              "order": [
+                "Workshop",
+                "Peer"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Workshop",
+                "reads": 1,
+                "worker": "Peer",
+                "workerCalls": 1
+              }
+            },
+            {
+              "order": [
+                "Peer",
+                "Workshop"
+              ],
+              "pair": "Independent Perl worker objects, reentry, load order and sibling shutdown passed\n",
+              "policy": {
+                "after": 42,
+                "before": 23,
+                "caught": 1,
+                "destructions": 1,
+                "injectedFailureId": 2,
+                "liveIdentities": 0,
+                "nativeFailureId": 1,
+                "outer": "Peer",
+                "reads": 1,
+                "worker": "Workshop",
+                "workerCalls": 1
+              }
+            }
+          ],
+          "public": "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation\n"
+        }
+      },
+      "resolution": {
+        "installed": [
+          "Future-0.54",
+          "IO-Async-0.805",
+          "LeanBridge-Peer-0.001",
+          "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+          "LeanBridge-Workshop-0.001",
+          "Module-Build-0.4234",
+          "Struct-Dumb-0.14"
+        ],
+        "output": "6882b9247b1b4cac35a689186348d4bf235fcc082f832427193d63c4f91c1fac",
+        "requested": [
+          "LeanBridge::Workshop",
+          "LeanBridge::Peer"
+        ]
+      },
+      "route": "reviewed",
+      "sourcePin": "039e7d1db39530e4dab797a9f14de0bb7e08de2deaa1fb58bac764cfa90ac618",
+      "traces": {
+        "LeanBridge::Peer": {
+          "archive": "d24ae6bb9cdf0874d1cc881e0d00ba9e0837ac75933274daa5cf1114108f36ba",
+          "operation": "generated-xs-only",
+          "receipt": "7dbe7140865872d0757067cd76f661255140cf156a0d67c2f0e21b120993aec8",
+          "trace": "bb2bbbac71d27f9d7cdb5bfcc5c35e60280e6f399637b1a188e46315eb190c9b",
+          "xs": "749ac7b12878f29bfbe58da8d4e82d2099c876c4219e756dc15c44b7118949d7"
+        },
+        "LeanBridge::Runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "operation": "generated-xs-only",
+          "receipt": "96f4c4f80346c5f74fdce022bf2023286637d603c3347bdb92122df91e991d4d",
+          "trace": "cbfe1b5148a6544f8a00f5c55e5e538068136abe22dc1edfcdee36b4512a1416",
+          "xs": "89eb858e1fd160e4dc404c0c8966a321c840f8a69a343783f0c125dd1d6b02d5"
+        },
+        "LeanBridge::Workshop": {
+          "archive": "c1714ceb5ae5ff48cc288d3a276bb4fc94d21bfcd93e25d7088bc79813c50378",
+          "operation": "generated-xs-only",
+          "receipt": "cb8aec63b1e755b6b33224eca72d043f1653cbb5db30d08869e4d38c2cec2edf",
+          "trace": "469d3bac104ec6e029074fc2996863720efe3fe91218b487bb62690275d669ee",
+          "xs": "f99c482073238b91dacc063b6c2613a87ce03ce68cc0bf7fa1b94511fe25c103"
+        }
+      }
+    }
+  ],
+  "scope": "repaired-stock-cpan-worker-installs"
+}

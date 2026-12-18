@@ -1,0 +1,87 @@
+{
+  "build": {
+    "archives": {
+      "archives/nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1",
+      "archives/nestedcheckedrecords-1.0.0.pom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18"
+    },
+    "bindingIrSha256": "9ba32d1630e360547cc93083a2dd43bc327260eb875c2263ff70c686c521f41f",
+    "compiledSha256": "8d2d3fd0c43353f4f79fdfcc231ad379ca7a4a17c37c1d03435ac52a354adda1",
+    "modelSha256": "d5d3127f8b2f2724ecaf8dc64e06547ad4243dc9847951e419ced195eefad7b2",
+    "receiptSha256": "9e1266333cad616892d981ee4ffa2116d846e611158c20932ca5aa2ba642fe8d"
+  },
+  "callers": {
+    "java": {
+      "api": "464230cf781e03062962b58814da0b19964b0006ce486bd4fd073914affc7486",
+      "classpath": "8ed7ff19f90dc20386cfad0084913a17c1c5d7105036fc47951829ea05be42af",
+      "counts": {
+        "checks": 3924,
+        "hostRejections": 7,
+        "recoveries": 528,
+        "rejections": 524,
+        "rounds": 256,
+        "snapshots": 1054,
+        "wordBits": 64
+      },
+      "positions": [
+        "checked-record/parameter",
+        "checked-record/result",
+        "checked-record/field",
+        "fin/field",
+        "proof/field"
+      ],
+      "source": "1a707c6f336c55908b17b81458b946ea078107f95c2431e2df95faa1a63d8df7"
+    },
+    "kotlin": {
+      "api": "8bf1ee435312eae9ba662436dce3b2aba493eb5ede9d2bbbbc77101941f2a79f",
+      "classpath": "6c967d8bca64fd98b8a87d3e4dd34e4e79b7b307fb5d368f815d73cc3330be70",
+      "counts": {
+        "checks": 3924,
+        "hostRejections": 7,
+        "recoveries": 528,
+        "rejections": 524,
+        "rounds": 256,
+        "snapshots": 1054,
+        "wordBits": 64
+      },
+      "positions": [
+        "checked-record/parameter",
+        "checked-record/result",
+        "checked-record/field",
+        "fin/field",
+        "proof/field"
+      ],
+      "source": "1ad53393117b754ac42aebfa5c0aba09e9f7e160b40ea400860e875ccdd17416"
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "counts": {
+    "checks": 23544,
+    "executions": 6,
+    "hostRejections": 42,
+    "recoveries": 3168,
+    "rejections": 3144,
+    "snapshots": 6324
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 52400397,
+    "conclusion": "success",
+    "digest": "sha256:fb53148b92e101b580220e518850d71a6a2ef879b11c87895f3a5e8a93470a0f",
+    "job": 147474663349,
+    "run": 48065594161,
+    "upload": 16170842165
+  },
+  "log": "136f874f85e786a3ac98357ab64d69442b5255d5856147bbd1ee657a7976c69c",
+  "mode": "full",
+  "report": "3007b5d42a967703bb586e7f3418f8d3e47933201075d7006a177c55d54892ea",
+  "route": "ordinary",
+  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+  "schemaVersion": 1,
+  "scope": "installed-jvm-fields",
+  "suite": "jvm-nested-ordinary-full",
+  "tap": "b3b32137da192cc31b8571381be2be4e19d96b66e992f1344beab9ffa679bbb3",
+  "test": "95bdf280e4bc6505c62679efe97d5eae942336ae4e45fc669928d200f5544f43",
+  "tools": "badf6ec2a5ccc97070f0efe0a04884f7bb481ae73bc8d6f286d83d54e79fae22",
+  "verification": "888b811c0b6a13dfc33a357bbe37dfd8a8d5fce58bc3bf317ae2c8f342abc500",
+  "verifier": "ef950037f191da978850bdc57ad005890311cdfc"
+}

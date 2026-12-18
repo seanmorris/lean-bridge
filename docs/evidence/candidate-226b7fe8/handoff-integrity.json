@@ -1,0 +1,61 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "results": {
+    "npm": {
+      "artifact": 16140352994,
+      "base": "423ea3c127bc546cc14ba3fa4391145c69ec119afa538750c5001622306b608d",
+      "checker": "6bc85e777d0e5c4116997ec5e8ffbea49fdd4fed",
+      "mutations": [
+        {
+          "id": "other-authoring-route",
+          "rejected": "package archive differs from the receipt: callables-1.0.0.tgz"
+        },
+        {
+          "id": "one-byte-archive-corruption",
+          "rejected": "package archive differs from the receipt: callables-1.0.0.tgz"
+        },
+        {
+          "id": "unsupported-receipt-schema",
+          "rejected": "component package receipt version or kind is unsupported"
+        }
+      ],
+      "positive": {
+        "ordinary-source": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+        "reviewed-ir": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984"
+      },
+      "run": 47994394749,
+      "zip": "a634fd9f93bf9b12a6e49f159e84726acbc8576cfbd3ef6a082b519c7660df91"
+    },
+    "nuget": {
+      "artifact": 16145936459,
+      "base": "edbe8c1ce32faf6c65e45fc1dda6454ea0fba672fc4f9cce2d44a243adbe7c03",
+      "checker": "be49a8327e40161fea94d14f3962858b098c9285",
+      "mutations": [
+        {
+          "id": "other-authoring-route",
+          "rejected": "package-set-artifact-mismatch"
+        },
+        {
+          "id": "one-byte-archive-corruption",
+          "rejected": "package-set-artifact-mismatch"
+        },
+        {
+          "id": "package-profile-runtime-disagreement",
+          "rejected": "package-set-runtime-mismatch"
+        },
+        {
+          "id": "stale-detached-checksum",
+          "rejected": "package-set-sidecar-mismatch"
+        }
+      ],
+      "positive": {
+        "ordinary-source": "e6b1eb930898b481f2da5a885a2219ceb41ababdced8c09ae278a5810c4c24f5",
+        "reviewed-ir": "9fa3d740132f28057517b7cccfd15629457e805c906584b5f23a2312243a32e7"
+      },
+      "run": 48009053988,
+      "zip": "bbfa5f38dcc83afd59b981c1aa5f6183a3fe486717277c0d6c0684786a6db271"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "candidate-handoff-integrity-controls-no-type-positions"
+}

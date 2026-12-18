@@ -1,0 +1,4297 @@
+{
+  "checked": {
+    "calls": {
+      "ordinary-source": {
+        "original": "9a6b9e471d7346a6d29846ff32b17d84db64d15365b5677e6711ad7c6b366221",
+        "profiles": {
+          "browser-javascript": {
+            "browser": {
+              "deployments": [
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 8779,
+                      "path": "assets/index-CyKc0quP.js",
+                      "sha256": "dd2410faa25dc592ef48f5d06eeb215a7f370b07844d4fa3aaf8628e560a7802"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 2199,
+                      "path": "assets/preload-helper-CZj_vqJa.js",
+                      "sha256": "946b424c03f3f20989004f90ee0afc60fb0dec4071f964ff71718f4258f9a501"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3745924,
+                      "path": "assets/recursive-BABdZpkQ.js",
+                      "sha256": "42acbd6a5c2c7403cdaacdaa660e22e76c99f026fb7db8d34991a761d480be38"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 396,
+                      "path": "index.html",
+                      "sha256": "65c89630a50c14e5b258f43b9d8fad25199eebcd5f4c31c6e5506463d728f74a"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs"
+                  ],
+                  "sha256": "fba6ebaca4e24c65eb0f66f4641219840e114bbc2bb657cfff97d892981ab3d6",
+                  "variant": "production",
+                  "viteVersion": "8.2.1"
+                }
+              ],
+              "executions": [
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "rerun": true
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-javascript",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "rerun": true
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-javascript",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "rerun": true
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-javascript",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                }
+              ],
+              "externalNetworkBlocked": true,
+              "framework": [],
+              "installedAssets": [
+                {
+                  "bytes": 97429,
+                  "path": "node_modules/recursive/internal/wasm/recursive-715ae96a00c066a4.so.wasm",
+                  "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                },
+                {
+                  "bytes": 6488093,
+                  "path": "node_modules/@lean-bridge/runtime/internal/main.wasm",
+                  "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                }
+              ],
+              "installedSourcesRemoved": true,
+              "requestedEngines": [
+                "chromium",
+                "firefox",
+                "webkit"
+              ]
+            },
+            "phases": [
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              }
+            ],
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "ea8f4a8730863da1a42db615dfffb4a256e1e2c476962cf2ce7d44b8bfd1fe47",
+                  "integrity": "sha512-Buzb+gK957Lw+s5818llmE0uRfX+ITp7L2QUvSViHIMJJ2K9+tpdPVoc4IzGXSSKAYMx1DuiaevCw2UNvtw+eQ==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "browser-react": {
+            "browser": {
+              "deployments": [
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 495097,
+                      "path": "assets/index-BezT-6cu.js",
+                      "sha256": "f690b8872d991ce69c7298ea10df3d1e3898ca13e12484a00e1bd3ca5b001adf"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 2199,
+                      "path": "assets/preload-helper-CZj_vqJa.js",
+                      "sha256": "946b424c03f3f20989004f90ee0afc60fb0dec4071f964ff71718f4258f9a501"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3745924,
+                      "path": "assets/recursive-BABdZpkQ.js",
+                      "sha256": "42acbd6a5c2c7403cdaacdaa660e22e76c99f026fb7db8d34991a761d480be38"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 493,
+                      "path": "index.html",
+                      "sha256": "482097e624b54dfb4cb25f9af7e0e106b532b5a3c5f977f14b6824f20adf2211"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/react-dom/cjs/react-dom-client.production.js",
+                    "node_modules/react-dom/cjs/react-dom.production.js",
+                    "node_modules/react-dom/client.js",
+                    "node_modules/react-dom/index.js",
+                    "node_modules/react/cjs/react.production.js",
+                    "node_modules/react/index.js",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs",
+                    "node_modules/scheduler/cjs/scheduler.production.js",
+                    "node_modules/scheduler/index.js"
+                  ],
+                  "sha256": "c1c7c50a472cabf5538179b3c83fca44f650b9fd637da9b8bd729e77b2c2e3b1",
+                  "variant": "production",
+                  "viteVersion": "8.2.1"
+                },
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 882747,
+                      "path": "assets/index-wTJse8Hv.js",
+                      "sha256": "e1f8d3a118637d9e1e9b30d7df8bfdbd760d80150f1a21deb289b9965bd1a96a"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 2199,
+                      "path": "assets/preload-helper-CZj_vqJa.js",
+                      "sha256": "946b424c03f3f20989004f90ee0afc60fb0dec4071f964ff71718f4258f9a501"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3745924,
+                      "path": "assets/recursive-BABdZpkQ.js",
+                      "sha256": "42acbd6a5c2c7403cdaacdaa660e22e76c99f026fb7db8d34991a761d480be38"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 493,
+                      "path": "index.html",
+                      "sha256": "e9c78cefa5c3cda02902db2f7e4e185ffc8ec684a85e7a357fed26b625afbd37"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/react-dom/cjs/react-dom-client.development.js",
+                    "node_modules/react-dom/cjs/react-dom.development.js",
+                    "node_modules/react-dom/client.js",
+                    "node_modules/react-dom/index.js",
+                    "node_modules/react/cjs/react.development.js",
+                    "node_modules/react/index.js",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs",
+                    "node_modules/scheduler/cjs/scheduler.development.js",
+                    "node_modules/scheduler/index.js"
+                  ],
+                  "sha256": "e40a0a1771db15be1ff1e79351d6e45094027aaa17354e658b52766b06395876",
+                  "variant": "strict",
+                  "viteVersion": "8.2.1"
+                }
+              ],
+              "executions": [
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 2,
+                    "commits": 3,
+                    "effects": 3,
+                    "ignored": 0
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 5,
+                    "commits": 3,
+                    "effects": 6,
+                    "ignored": 3
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "strict"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 2,
+                    "commits": 3,
+                    "effects": 3,
+                    "ignored": 0
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 5,
+                    "commits": 3,
+                    "effects": 6,
+                    "ignored": 3
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "strict"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 2,
+                    "commits": 3,
+                    "effects": 3,
+                    "ignored": 0
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 5,
+                    "commits": 3,
+                    "effects": 6,
+                    "ignored": 3
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "strict"
+                }
+              ],
+              "externalNetworkBlocked": true,
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "installedAssets": [
+                {
+                  "bytes": 97429,
+                  "path": "node_modules/recursive/internal/wasm/recursive-715ae96a00c066a4.so.wasm",
+                  "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                },
+                {
+                  "bytes": 6488093,
+                  "path": "node_modules/@lean-bridge/runtime/internal/main.wasm",
+                  "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                }
+              ],
+              "installedSourcesRemoved": true,
+              "requestedEngines": [
+                "chromium",
+                "firefox",
+                "webkit"
+              ]
+            },
+            "phases": [
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "strict"
+              }
+            ],
+            "resolved": {
+              "direct": {
+                "react": "19.2.8",
+                "react-dom": "19.2.8",
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "react": {
+                  "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "dependencies": {},
+                  "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                  "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                  "version": "19.2.8"
+                },
+                "react-dom": {
+                  "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "dependencies": {
+                    "scheduler": "^0.27.0"
+                  },
+                  "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                  "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                  "version": "19.2.8"
+                },
+                "recursive": {
+                  "archive": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "ea8f4a8730863da1a42db615dfffb4a256e1e2c476962cf2ce7d44b8bfd1fe47",
+                  "integrity": "sha512-Buzb+gK957Lw+s5818llmE0uRfX+ITp7L2QUvSViHIMJJ2K9+tpdPVoc4IzGXSSKAYMx1DuiaevCw2UNvtw+eQ==",
+                  "version": "1.0.0"
+                },
+                "scheduler": {
+                  "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "dependencies": {},
+                  "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                  "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                  "version": "0.27.0"
+                }
+              }
+            }
+          },
+          "browser-worker": {
+            "browser": {
+              "deployments": [
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 2513,
+                      "path": "assets/index-DsaMyEvD.js",
+                      "sha256": "ac35f8f6663dbb64c8b8067c8d6c873a3fb3618f2ba9d44c08b591446d38463d"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3746269,
+                      "path": "assets/recursive-tJiPFviG.js",
+                      "sha256": "a4ba4aa427beecfb60a6adfbe2347ec9cdc811ae12b97b96ee9b45319314a2a5"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 7091,
+                      "path": "assets/worker-BFvKC4Ie.js",
+                      "sha256": "a62b4730866888fad6315cb212d73617302594be772269a7b51f948a82439775"
+                    },
+                    {
+                      "bytes": 301,
+                      "path": "index.html",
+                      "sha256": "579edff39166a69ce3a476b281f0a5a95188eb228a1a361f5ca8422eba4b9db2"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs"
+                  ],
+                  "sha256": "5f225c3665c40be20759d5c00b0a406ea762c87c98ad852405f91fb02d503875",
+                  "variant": "production",
+                  "viteVersion": "8.2.1"
+                }
+              ],
+              "executions": [
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "created": 2,
+                    "live": 0,
+                    "terminated": 2
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-worker",
+                    "realm": "dedicated-worker",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "created": 2,
+                    "live": 0,
+                    "terminated": 2
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-worker",
+                    "realm": "dedicated-worker",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "created": 2,
+                    "live": 0,
+                    "terminated": 2
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-worker",
+                    "realm": "dedicated-worker",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                }
+              ],
+              "externalNetworkBlocked": true,
+              "framework": [],
+              "installedAssets": [
+                {
+                  "bytes": 97429,
+                  "path": "node_modules/recursive/internal/wasm/recursive-715ae96a00c066a4.so.wasm",
+                  "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                },
+                {
+                  "bytes": 6488093,
+                  "path": "node_modules/@lean-bridge/runtime/internal/main.wasm",
+                  "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                }
+              ],
+              "installedSourcesRemoved": true,
+              "requestedEngines": [
+                "chromium",
+                "firefox",
+                "webkit"
+              ]
+            },
+            "phases": [
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "worker-restart",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "worker-restart",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "worker-restart",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              }
+            ],
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "ea8f4a8730863da1a42db615dfffb4a256e1e2c476962cf2ce7d44b8bfd1fe47",
+                  "integrity": "sha512-Buzb+gK957Lw+s5818llmE0uRfX+ITp7L2QUvSViHIMJJ2K9+tpdPVoc4IzGXSSKAYMx1DuiaevCw2UNvtw+eQ==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "node-javascript": {
+            "node": "v22.23.5",
+            "observation": {
+              "checks": 199675,
+              "primitives": 19,
+              "rejections": 46
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "ea8f4a8730863da1a42db615dfffb4a256e1e2c476962cf2ce7d44b8bfd1fe47",
+                  "integrity": "sha512-Buzb+gK957Lw+s5818llmE0uRfX+ITp7L2QUvSViHIMJJ2K9+tpdPVoc4IzGXSSKAYMx1DuiaevCw2UNvtw+eQ==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "runner": "3833c6f8cc90d9874cbd2aeae916d17121af75045a31e83cb03ce6768cc4c06c"
+          },
+          "node-typescript": {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+            "declarationsSha256": "81b0bf27b25841dae8bc647361c60ba89a89e2caaec2c5e5d164aae0cc6f7558",
+            "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+            "emittedSha256": "ee46bda77046d6ccb52bc3b91c908d1c207b1215f4ea774baea508211954d665",
+            "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+            "node": "v22.23.5",
+            "receiptSha256": "32cd421734d79967b41ae7b767cd394f3104744f97c7872900d4aa0f7f65c83c",
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "ea8f4a8730863da1a42db615dfffb4a256e1e2c476962cf2ce7d44b8bfd1fe47",
+                  "integrity": "sha512-Buzb+gK957Lw+s5818llmE0uRfX+ITp7L2QUvSViHIMJJ2K9+tpdPVoc4IzGXSSKAYMx1DuiaevCw2UNvtw+eQ==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "result": [
+              {
+                "field": "tree",
+                "method": "envelope",
+                "recovered": true,
+                "rejected": true,
+                "shape": "recursive",
+                "valid": 2
+              }
+            ],
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "da0986d4954f4f29db35e6b376ec611cb59853e1af4d32735b63d66038bff5d8",
+            "tsc": "Version 5.9.3"
+          }
+        },
+        "source": "364a9424622bcdbe04e57b569bdc084abf51e3da6030a27f5f6a2bb6e78b58e9"
+      },
+      "reviewed-ir": {
+        "original": "9a6b9e471d7346a6d29846ff32b17d84db64d15365b5677e6711ad7c6b366221",
+        "profiles": {
+          "browser-javascript": {
+            "browser": {
+              "deployments": [
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 8775,
+                      "path": "assets/index-DgXPtwfp.js",
+                      "sha256": "f39ec8df086d461583da3aa7d007c45cc8643c49a4b0a3dd974e704a744445ae"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 2199,
+                      "path": "assets/preload-helper-CZj_vqJa.js",
+                      "sha256": "946b424c03f3f20989004f90ee0afc60fb0dec4071f964ff71718f4258f9a501"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3746815,
+                      "path": "assets/recursive-CXcXDWAt.js",
+                      "sha256": "61f45cd5596228da6035a6374426afe5f4c5d0698f0a75cde7ea0b9abbe5adb1"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 396,
+                      "path": "index.html",
+                      "sha256": "f43354c37e2ca9e8945fa2da3fe2e7b5991dbd54c3923024662bd0b672f158b9"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs"
+                  ],
+                  "sha256": "853937fdeec62d0110e06485e5018bc8d4d38c77609f6e68060b8b1eb66777e9",
+                  "variant": "production",
+                  "viteVersion": "8.2.1"
+                }
+              ],
+              "executions": [
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "rerun": true
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-javascript",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "rerun": true
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-javascript",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "rerun": true
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-javascript",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                }
+              ],
+              "externalNetworkBlocked": true,
+              "framework": [],
+              "installedAssets": [
+                {
+                  "bytes": 97429,
+                  "path": "node_modules/recursive/internal/wasm/recursive-715ae96a00c066a4.so.wasm",
+                  "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                },
+                {
+                  "bytes": 6488093,
+                  "path": "node_modules/@lean-bridge/runtime/internal/main.wasm",
+                  "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                }
+              ],
+              "installedSourcesRemoved": true,
+              "requestedEngines": [
+                "chromium",
+                "firefox",
+                "webkit"
+              ]
+            },
+            "phases": [
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-javascript",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              }
+            ],
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "a956497d01ac1b14c55cf0b147949e523bcb31e9c64fd57c53a37134c714c7aa",
+                  "integrity": "sha512-RYdrxD1fRfuUnktIAVp4ivEK8X3pDe9EFRJQhDl1CmA4M62/8qVhukSCQmdlQnFoKTD6nEUSpOKBBrN3eaArsQ==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "browser-react": {
+            "browser": {
+              "deployments": [
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 495093,
+                      "path": "assets/index-FuEB0RV7.js",
+                      "sha256": "c53dadaea00b3bd39c72a2ca4014006b06e51b1a7cbc25f9467354ccc8a6c9e5"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 2199,
+                      "path": "assets/preload-helper-CZj_vqJa.js",
+                      "sha256": "946b424c03f3f20989004f90ee0afc60fb0dec4071f964ff71718f4258f9a501"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3746815,
+                      "path": "assets/recursive-CXcXDWAt.js",
+                      "sha256": "61f45cd5596228da6035a6374426afe5f4c5d0698f0a75cde7ea0b9abbe5adb1"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 493,
+                      "path": "index.html",
+                      "sha256": "af043b5541e2911aebdca9257146042155d7cd363983b4bafe96be15547dbf9f"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/react-dom/cjs/react-dom-client.production.js",
+                    "node_modules/react-dom/cjs/react-dom.production.js",
+                    "node_modules/react-dom/client.js",
+                    "node_modules/react-dom/index.js",
+                    "node_modules/react/cjs/react.production.js",
+                    "node_modules/react/index.js",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs",
+                    "node_modules/scheduler/cjs/scheduler.production.js",
+                    "node_modules/scheduler/index.js"
+                  ],
+                  "sha256": "745e1d411ad7bdddd582043d10f84f85bca738c4717ee77f76e43d936d0fad4e",
+                  "variant": "production",
+                  "viteVersion": "8.2.1"
+                },
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 882743,
+                      "path": "assets/index-ZC4vUhv4.js",
+                      "sha256": "88783d6cd72bbfb8ee18838d0a452ce3ac666181ed3e88cf2a838941211a3152"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 2199,
+                      "path": "assets/preload-helper-CZj_vqJa.js",
+                      "sha256": "946b424c03f3f20989004f90ee0afc60fb0dec4071f964ff71718f4258f9a501"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3746815,
+                      "path": "assets/recursive-CXcXDWAt.js",
+                      "sha256": "61f45cd5596228da6035a6374426afe5f4c5d0698f0a75cde7ea0b9abbe5adb1"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 493,
+                      "path": "index.html",
+                      "sha256": "92324fc5b6f00bace4b29731046b9cc3d91c9b84b026b861c33ab9ac5daf6501"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/react-dom/cjs/react-dom-client.development.js",
+                    "node_modules/react-dom/cjs/react-dom.development.js",
+                    "node_modules/react-dom/client.js",
+                    "node_modules/react-dom/index.js",
+                    "node_modules/react/cjs/react.development.js",
+                    "node_modules/react/index.js",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs",
+                    "node_modules/scheduler/cjs/scheduler.development.js",
+                    "node_modules/scheduler/index.js"
+                  ],
+                  "sha256": "4f64675998c21f6a9663e5a7977996fb27dae3173c0a48d349fe385d90220a81",
+                  "variant": "strict",
+                  "viteVersion": "8.2.1"
+                }
+              ],
+              "executions": [
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 2,
+                    "commits": 3,
+                    "effects": 3,
+                    "ignored": 0
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 5,
+                    "commits": 3,
+                    "effects": 6,
+                    "ignored": 3
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "strict"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 2,
+                    "commits": 3,
+                    "effects": 3,
+                    "ignored": 0
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 5,
+                    "commits": 3,
+                    "effects": 6,
+                    "ignored": 3
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "strict"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 2,
+                    "commits": 3,
+                    "effects": 3,
+                    "ignored": 0
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "cleanups": 5,
+                    "commits": 3,
+                    "effects": 6,
+                    "ignored": 3
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-react",
+                    "realm": "window",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "pendingUnmount": true,
+                  "variant": "strict"
+                }
+              ],
+              "externalNetworkBlocked": true,
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "installedAssets": [
+                {
+                  "bytes": 97429,
+                  "path": "node_modules/recursive/internal/wasm/recursive-715ae96a00c066a4.so.wasm",
+                  "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                },
+                {
+                  "bytes": 6488093,
+                  "path": "node_modules/@lean-bridge/runtime/internal/main.wasm",
+                  "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                }
+              ],
+              "installedSourcesRemoved": true,
+              "requestedEngines": [
+                "chromium",
+                "firefox",
+                "webkit"
+              ]
+            },
+            "phases": [
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "strict"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "strict"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-1",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "remount-2",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "strict"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-react",
+                  "realm": "window",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "pending-unmount",
+                "variant": "strict"
+              }
+            ],
+            "resolved": {
+              "direct": {
+                "react": "19.2.8",
+                "react-dom": "19.2.8",
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "react": {
+                  "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "dependencies": {},
+                  "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                  "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                  "version": "19.2.8"
+                },
+                "react-dom": {
+                  "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "dependencies": {
+                    "scheduler": "^0.27.0"
+                  },
+                  "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                  "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                  "version": "19.2.8"
+                },
+                "recursive": {
+                  "archive": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "a956497d01ac1b14c55cf0b147949e523bcb31e9c64fd57c53a37134c714c7aa",
+                  "integrity": "sha512-RYdrxD1fRfuUnktIAVp4ivEK8X3pDe9EFRJQhDl1CmA4M62/8qVhukSCQmdlQnFoKTD6nEUSpOKBBrN3eaArsQ==",
+                  "version": "1.0.0"
+                },
+                "scheduler": {
+                  "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "dependencies": {},
+                  "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                  "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                  "version": "0.27.0"
+                }
+              }
+            }
+          },
+          "browser-worker": {
+            "browser": {
+              "deployments": [
+                {
+                  "files": [
+                    {
+                      "bytes": 285,
+                      "path": "assets/__vite-browser-external-D513FCGW.js",
+                      "sha256": "6be8662bb6edfac30fc9d7aab4022a2da16dc516e5443fd68f77f860337e2fff"
+                    },
+                    {
+                      "bytes": 2509,
+                      "path": "assets/index-Cq853xdP.js",
+                      "sha256": "160c0b50366748d80e69ede49066afc5ae60b008522ed0eb0409f8bc7e2537bf"
+                    },
+                    {
+                      "bytes": 6488093,
+                      "path": "assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                    },
+                    {
+                      "bytes": 97429,
+                      "path": "assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                    },
+                    {
+                      "bytes": 3747160,
+                      "path": "assets/recursive-BKLjFnGX.js",
+                      "sha256": "56e1a2c4bd710a3d11b0d095b10a4732df6238236443d6a3aced8a7f1d1e7934"
+                    },
+                    {
+                      "bytes": 1180,
+                      "path": "assets/rolldown-runtime-BPOCksWG.js",
+                      "sha256": "5d847676e890d2d0e8664006e0d0bdaf390ffc81b2edb71c17956c311b30c5c4"
+                    },
+                    {
+                      "bytes": 7091,
+                      "path": "assets/worker-BGtjRLcU.js",
+                      "sha256": "422dd30e1ded06fab368204c00264de9a3993c4cec1f99c9a3c597d0518c5103"
+                    },
+                    {
+                      "bytes": 301,
+                      "path": "index.html",
+                      "sha256": "0298dac3ab09c14ba1eb2da43a9b5c3ffb858eba8516dd800118f7266758ab43"
+                    }
+                  ],
+                  "modulePaths": [
+                    "node_modules/@lean-bridge/runtime/index.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/canonical.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/contract.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/default-value.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/binding-ir/sha256.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-copied.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-host-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-immediate-cursors.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-owned-wasm.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-abi.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive-ownership.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-recursive.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalar-codec.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callable-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-structured-callables.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-sync-io.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/component-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-member-names.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/main.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-bindings.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-borrow-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-callbacks.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-calls.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-component-runtime.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-control.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-registry.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-scalars.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/owned-wasm-values.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/refinements.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/static-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-domain.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-exports.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-factories.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-functions.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-loader.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-members.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-records.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-host-wire.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/wasm-word-codecs.mjs",
+                    "node_modules/@lean-bridge/runtime/internal/zend-host-members.mjs",
+                    "node_modules/recursive/index.mjs",
+                    "node_modules/recursive/internal/descriptor.mjs",
+                    "node_modules/recursive/internal/runtime.mjs",
+                    "node_modules/recursive/internal/validators.mjs"
+                  ],
+                  "sha256": "724480e69c346d3d44cf1325a6bcc23e317cc1934549034b8752c40318ce2f2e",
+                  "variant": "production",
+                  "viteVersion": "8.2.1"
+                }
+              ],
+              "executions": [
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "chromium",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "created": 2,
+                    "live": 0,
+                    "terminated": 2
+                  },
+                  "observation": {
+                    "hostVersion": "151.0.7922.34",
+                    "module": "recursive",
+                    "profile": "browser-worker",
+                    "realm": "dedicated-worker",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "firefox",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "created": 2,
+                    "live": 0,
+                    "terminated": 2
+                  },
+                  "observation": {
+                    "hostVersion": "153.0",
+                    "module": "recursive",
+                    "profile": "browser-worker",
+                    "realm": "dedicated-worker",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                },
+                {
+                  "assets": [
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 6488093,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/main-B_R9J0JP.wasm",
+                      "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                      "status": 200
+                    },
+                    {
+                      "bytes": 97429,
+                      "mime": "application/wasm",
+                      "path": "/corpus/nested/assets/recursive-715ae96a00c066a4.so-BtML6lbC.wasm",
+                      "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d",
+                      "status": 200
+                    }
+                  ],
+                  "engine": "webkit",
+                  "failedAssetRecovery": true,
+                  "lifecycle": {
+                    "created": 2,
+                    "live": 0,
+                    "terminated": 2
+                  },
+                  "observation": {
+                    "hostVersion": "26.5",
+                    "module": "recursive",
+                    "profile": "browser-worker",
+                    "realm": "dedicated-worker",
+                    "results": {
+                      "checks": 199675,
+                      "primitives": 19,
+                      "rejections": 46
+                    },
+                    "schemaVersion": 1
+                  },
+                  "variant": "production"
+                }
+              ],
+              "externalNetworkBlocked": true,
+              "framework": [],
+              "installedAssets": [
+                {
+                  "bytes": 97429,
+                  "path": "node_modules/recursive/internal/wasm/recursive-715ae96a00c066a4.so.wasm",
+                  "sha256": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+                },
+                {
+                  "bytes": 6488093,
+                  "path": "node_modules/@lean-bridge/runtime/internal/main.wasm",
+                  "sha256": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+                }
+              ],
+              "installedSourcesRemoved": true,
+              "requestedEngines": [
+                "chromium",
+                "firefox",
+                "webkit"
+              ]
+            },
+            "phases": [
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "worker-restart",
+                "variant": "production"
+              },
+              {
+                "engine": "chromium",
+                "observation": {
+                  "hostVersion": "151.0.7922.34",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "worker-restart",
+                "variant": "production"
+              },
+              {
+                "engine": "firefox",
+                "observation": {
+                  "hostVersion": "153.0",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "first",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "rerun",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "worker-restart",
+                "variant": "production"
+              },
+              {
+                "engine": "webkit",
+                "observation": {
+                  "hostVersion": "26.5",
+                  "module": "recursive",
+                  "profile": "browser-worker",
+                  "realm": "dedicated-worker",
+                  "results": {
+                    "checks": 199675,
+                    "primitives": 19,
+                    "rejections": 46
+                  },
+                  "schemaVersion": 1
+                },
+                "phase": "failure-recovery",
+                "variant": "production"
+              }
+            ],
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "a956497d01ac1b14c55cf0b147949e523bcb31e9c64fd57c53a37134c714c7aa",
+                  "integrity": "sha512-RYdrxD1fRfuUnktIAVp4ivEK8X3pDe9EFRJQhDl1CmA4M62/8qVhukSCQmdlQnFoKTD6nEUSpOKBBrN3eaArsQ==",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          },
+          "node-javascript": {
+            "node": "v22.23.5",
+            "observation": {
+              "checks": 199675,
+              "primitives": 19,
+              "rejections": 46
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "a956497d01ac1b14c55cf0b147949e523bcb31e9c64fd57c53a37134c714c7aa",
+                  "integrity": "sha512-RYdrxD1fRfuUnktIAVp4ivEK8X3pDe9EFRJQhDl1CmA4M62/8qVhukSCQmdlQnFoKTD6nEUSpOKBBrN3eaArsQ==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "runner": "47d9b052b35d3e68e2996cd39d10d33d563846bece8319d25dc0489e442eeb2d"
+          },
+          "node-typescript": {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+            "declarationsSha256": "fc90115e1a7361c361826a08c50ce4b9286cc0ddf2c94a8571ea980a2c0b2e52",
+            "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+            "emittedSha256": "ee46bda77046d6ccb52bc3b91c908d1c207b1215f4ea774baea508211954d665",
+            "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+            "node": "v22.23.5",
+            "receiptSha256": "a1cbb91b5c75acac2f4ca6889b8cb59c56f22888d2adc325fa5825d2849c6175",
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "recursive": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "recursive": {
+                  "archive": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "a956497d01ac1b14c55cf0b147949e523bcb31e9c64fd57c53a37134c714c7aa",
+                  "integrity": "sha512-RYdrxD1fRfuUnktIAVp4ivEK8X3pDe9EFRJQhDl1CmA4M62/8qVhukSCQmdlQnFoKTD6nEUSpOKBBrN3eaArsQ==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "result": [
+              {
+                "field": "tree",
+                "method": "envelope",
+                "recovered": true,
+                "rejected": true,
+                "shape": "recursive",
+                "valid": 2
+              }
+            ],
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "da0986d4954f4f29db35e6b376ec611cb59853e1af4d32735b63d66038bff5d8",
+            "tsc": "Version 5.9.3"
+          }
+        },
+        "source": "364a9424622bcdbe04e57b569bdc084abf51e3da6030a27f5f6a2bb6e78b58e9"
+      }
+    },
+    "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+    "comparison": "1085f3a073b6dfa7320db42dca085d26b78fa005ac1eb87e56da534c3a4096ae",
+    "originals": {
+      "first": {
+        "report": "fccb1c568e997045db99a9529ff6d5b22ce3e19525cdc154c011433dc472c94b",
+        "tap": "bfed3b7d7a6a1699ada0b74588262f376981752a59194c0ba73c155adc149003"
+      },
+      "second": {
+        "report": "fccb1c568e997045db99a9529ff6d5b22ce3e19525cdc154c011433dc472c94b",
+        "tap": "9a82503bd7379005a35b4871e93e1925aba5b7d3906fa5333d2060f59e4c9c19"
+      }
+    },
+    "pkg": "recursive",
+    "positions": [
+      "browser-javascript/recursive/ordinary-source/field",
+      "browser-javascript/recursive/reviewed-ir/field",
+      "browser-react/recursive/ordinary-source/field",
+      "browser-react/recursive/reviewed-ir/field",
+      "browser-worker/recursive/ordinary-source/field",
+      "browser-worker/recursive/reviewed-ir/field",
+      "node-javascript/recursive/ordinary-source/field",
+      "node-javascript/recursive/reviewed-ir/field",
+      "node-typescript/recursive/ordinary-source/field",
+      "node-typescript/recursive/reviewed-ir/field"
+    ],
+    "rows": [
+      {
+        "facts": {
+          "binding": "225a014313259a32defea822251d9df12bbb96c98d7208e520052e55ec9ab237",
+          "component": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+          "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "declarations": "81b0bf27b25841dae8bc647361c60ba89a89e2caaec2c5e5d164aae0cc6f7558",
+          "ir": "c5ca739d76316e603618d4f7bbe61f6833b3e2f56e75724b7a8e172645495142",
+          "positions": [
+            {
+              "field": "tree",
+              "method": "envelope",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive",
+              "type": {
+                "id": "lean:Recursive.TreeAlias",
+                "kind": "named"
+              }
+            }
+          ],
+          "receipt": "32cd421734d79967b41ae7b767cd394f3104744f97c7872900d4aa0f7f65c83c",
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "sourceTree": "85f49114af4fac243e939fd8e67c25b6588be4aaf42aadbbf40fee6034ffb6e8",
+          "wasm": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+        },
+        "path": "ordinary-source",
+        "result": {
+          "checks": 199675,
+          "primitives": 19,
+          "rejections": 46
+        }
+      },
+      {
+        "facts": {
+          "binding": "eaef00854749e64ddcf33b407d330df5e61193b67bd2ad2ebdff049775b16816",
+          "component": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+          "core": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "declarations": "fc90115e1a7361c361826a08c50ce4b9286cc0ddf2c94a8571ea980a2c0b2e52",
+          "ir": "0487344219e93c87f102a21fdffab0131d5dd74d985a4b3b5a3e9afb11320a79",
+          "positions": [
+            {
+              "field": "tree",
+              "method": "envelope",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive",
+              "type": {
+                "id": "lean:Recursive.TreeAlias",
+                "kind": "named"
+              }
+            }
+          ],
+          "receipt": "a1cbb91b5c75acac2f4ca6889b8cb59c56f22888d2adc325fa5825d2849c6175",
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "sourceTree": "b2d18ce9c6fb9fb79bebbea69910479779726964461876832727cb7ef93222e8",
+          "wasm": "f1b1381ed9c995b7c5d88e61b9d3db6c0f4e4150ebf27f918b0c305b1b27076d"
+        },
+        "path": "reviewed-ir",
+        "result": {
+          "checks": 199675,
+          "primitives": 19,
+          "rejections": 46
+        }
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "component-only-installed-npm-fields",
+    "sources": {
+      "author": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+      "caller": "9a6b9e471d7346a6d29846ff32b17d84db64d15365b5677e6711ad7c6b366221",
+      "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+      "typed": "da0986d4954f4f29db35e6b376ec611cb59853e1af4d32735b63d66038bff5d8"
+    },
+    "verifier": "9d27a6ceaabae7b2ec1141e9471c803d46f2a2d5"
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 6832705,
+    "conclusion": "success",
+    "digest": "sha256:574f926d7477146e80fa8606c0c4eb9009d0828b0eec8b38f29876188d883429",
+    "job": 150546354585,
+    "run": 48947402605,
+    "suiteConclusion": "success",
+    "upload": 16607731001
+  },
+  "log": "8c51d46166a0e957f280bc0c580120e22f80a61ac1229c2ac0640bc731a77007",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "replayed-successor-installed-npm-fields",
+  "suite": "recursive",
+  "verifier": "9d27a6ceaabae7b2ec1141e9471c803d46f2a2d5"
+}

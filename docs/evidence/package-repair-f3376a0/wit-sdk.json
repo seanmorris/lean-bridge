@@ -1,0 +1,1489 @@
+{
+  "positions": [
+    "wit-wasi/alias/ordinary-source/parameter",
+    "wit-wasi/alias/ordinary-source/result",
+    "wit-wasi/alias/reviewed-ir/parameter",
+    "wit-wasi/alias/reviewed-ir/result",
+    "wit-wasi/array/ordinary-source/callback-parameter",
+    "wit-wasi/array/ordinary-source/callback-result",
+    "wit-wasi/array/ordinary-source/field",
+    "wit-wasi/array/ordinary-source/parameter",
+    "wit-wasi/array/ordinary-source/result",
+    "wit-wasi/array/reviewed-ir/callback-parameter",
+    "wit-wasi/array/reviewed-ir/callback-result",
+    "wit-wasi/array/reviewed-ir/field",
+    "wit-wasi/array/reviewed-ir/parameter",
+    "wit-wasi/array/reviewed-ir/result",
+    "wit-wasi/bool/ordinary-source/callback-parameter",
+    "wit-wasi/bool/ordinary-source/callback-result",
+    "wit-wasi/bool/ordinary-source/field",
+    "wit-wasi/bool/ordinary-source/parameter",
+    "wit-wasi/bool/ordinary-source/result",
+    "wit-wasi/bool/reviewed-ir/callback-parameter",
+    "wit-wasi/bool/reviewed-ir/callback-result",
+    "wit-wasi/bool/reviewed-ir/field",
+    "wit-wasi/bool/reviewed-ir/parameter",
+    "wit-wasi/bool/reviewed-ir/result",
+    "wit-wasi/bytes/ordinary-source/callback-parameter",
+    "wit-wasi/bytes/ordinary-source/callback-result",
+    "wit-wasi/bytes/ordinary-source/field",
+    "wit-wasi/bytes/ordinary-source/parameter",
+    "wit-wasi/bytes/ordinary-source/result",
+    "wit-wasi/bytes/reviewed-ir/callback-parameter",
+    "wit-wasi/bytes/reviewed-ir/callback-result",
+    "wit-wasi/bytes/reviewed-ir/field",
+    "wit-wasi/bytes/reviewed-ir/parameter",
+    "wit-wasi/bytes/reviewed-ir/result",
+    "wit-wasi/callback/ordinary-source/parameter",
+    "wit-wasi/callback/reviewed-ir/parameter",
+    "wit-wasi/char/ordinary-source/callback-parameter",
+    "wit-wasi/char/ordinary-source/callback-result",
+    "wit-wasi/char/ordinary-source/field",
+    "wit-wasi/char/ordinary-source/parameter",
+    "wit-wasi/char/ordinary-source/result",
+    "wit-wasi/char/reviewed-ir/callback-parameter",
+    "wit-wasi/char/reviewed-ir/callback-result",
+    "wit-wasi/char/reviewed-ir/field",
+    "wit-wasi/char/reviewed-ir/parameter",
+    "wit-wasi/char/reviewed-ir/result",
+    "wit-wasi/closure/ordinary-source/result",
+    "wit-wasi/closure/reviewed-ir/result",
+    "wit-wasi/float32/ordinary-source/callback-parameter",
+    "wit-wasi/float32/ordinary-source/callback-result",
+    "wit-wasi/float32/ordinary-source/field",
+    "wit-wasi/float32/ordinary-source/parameter",
+    "wit-wasi/float32/ordinary-source/result",
+    "wit-wasi/float32/reviewed-ir/callback-parameter",
+    "wit-wasi/float32/reviewed-ir/callback-result",
+    "wit-wasi/float32/reviewed-ir/field",
+    "wit-wasi/float32/reviewed-ir/parameter",
+    "wit-wasi/float32/reviewed-ir/result",
+    "wit-wasi/float64/ordinary-source/callback-parameter",
+    "wit-wasi/float64/ordinary-source/callback-result",
+    "wit-wasi/float64/ordinary-source/field",
+    "wit-wasi/float64/ordinary-source/parameter",
+    "wit-wasi/float64/ordinary-source/result",
+    "wit-wasi/float64/reviewed-ir/callback-parameter",
+    "wit-wasi/float64/reviewed-ir/callback-result",
+    "wit-wasi/float64/reviewed-ir/field",
+    "wit-wasi/float64/reviewed-ir/parameter",
+    "wit-wasi/float64/reviewed-ir/result",
+    "wit-wasi/int/ordinary-source/callback-parameter",
+    "wit-wasi/int/ordinary-source/callback-result",
+    "wit-wasi/int/ordinary-source/field",
+    "wit-wasi/int/ordinary-source/parameter",
+    "wit-wasi/int/ordinary-source/result",
+    "wit-wasi/int/reviewed-ir/callback-parameter",
+    "wit-wasi/int/reviewed-ir/callback-result",
+    "wit-wasi/int/reviewed-ir/field",
+    "wit-wasi/int/reviewed-ir/parameter",
+    "wit-wasi/int/reviewed-ir/result",
+    "wit-wasi/int16/ordinary-source/callback-parameter",
+    "wit-wasi/int16/ordinary-source/callback-result",
+    "wit-wasi/int16/ordinary-source/field",
+    "wit-wasi/int16/ordinary-source/parameter",
+    "wit-wasi/int16/ordinary-source/result",
+    "wit-wasi/int16/reviewed-ir/callback-parameter",
+    "wit-wasi/int16/reviewed-ir/callback-result",
+    "wit-wasi/int16/reviewed-ir/field",
+    "wit-wasi/int16/reviewed-ir/parameter",
+    "wit-wasi/int16/reviewed-ir/result",
+    "wit-wasi/int32/ordinary-source/callback-parameter",
+    "wit-wasi/int32/ordinary-source/callback-result",
+    "wit-wasi/int32/ordinary-source/field",
+    "wit-wasi/int32/ordinary-source/parameter",
+    "wit-wasi/int32/ordinary-source/result",
+    "wit-wasi/int32/reviewed-ir/callback-parameter",
+    "wit-wasi/int32/reviewed-ir/callback-result",
+    "wit-wasi/int32/reviewed-ir/field",
+    "wit-wasi/int32/reviewed-ir/parameter",
+    "wit-wasi/int32/reviewed-ir/result",
+    "wit-wasi/int64/ordinary-source/callback-parameter",
+    "wit-wasi/int64/ordinary-source/callback-result",
+    "wit-wasi/int64/ordinary-source/field",
+    "wit-wasi/int64/ordinary-source/parameter",
+    "wit-wasi/int64/ordinary-source/result",
+    "wit-wasi/int64/reviewed-ir/callback-parameter",
+    "wit-wasi/int64/reviewed-ir/callback-result",
+    "wit-wasi/int64/reviewed-ir/field",
+    "wit-wasi/int64/reviewed-ir/parameter",
+    "wit-wasi/int64/reviewed-ir/result",
+    "wit-wasi/int8/ordinary-source/callback-parameter",
+    "wit-wasi/int8/ordinary-source/callback-result",
+    "wit-wasi/int8/ordinary-source/field",
+    "wit-wasi/int8/ordinary-source/parameter",
+    "wit-wasi/int8/ordinary-source/result",
+    "wit-wasi/int8/reviewed-ir/callback-parameter",
+    "wit-wasi/int8/reviewed-ir/callback-result",
+    "wit-wasi/int8/reviewed-ir/field",
+    "wit-wasi/int8/reviewed-ir/parameter",
+    "wit-wasi/int8/reviewed-ir/result",
+    "wit-wasi/isize/ordinary-source/callback-parameter",
+    "wit-wasi/isize/ordinary-source/callback-result",
+    "wit-wasi/isize/ordinary-source/field",
+    "wit-wasi/isize/ordinary-source/parameter",
+    "wit-wasi/isize/ordinary-source/result",
+    "wit-wasi/isize/reviewed-ir/callback-parameter",
+    "wit-wasi/isize/reviewed-ir/callback-result",
+    "wit-wasi/isize/reviewed-ir/field",
+    "wit-wasi/isize/reviewed-ir/parameter",
+    "wit-wasi/isize/reviewed-ir/result",
+    "wit-wasi/list/ordinary-source/callback-parameter",
+    "wit-wasi/list/ordinary-source/callback-result",
+    "wit-wasi/list/ordinary-source/parameter",
+    "wit-wasi/list/ordinary-source/result",
+    "wit-wasi/list/reviewed-ir/callback-parameter",
+    "wit-wasi/list/reviewed-ir/callback-result",
+    "wit-wasi/list/reviewed-ir/parameter",
+    "wit-wasi/list/reviewed-ir/result",
+    "wit-wasi/nat/ordinary-source/callback-parameter",
+    "wit-wasi/nat/ordinary-source/callback-result",
+    "wit-wasi/nat/ordinary-source/field",
+    "wit-wasi/nat/ordinary-source/parameter",
+    "wit-wasi/nat/ordinary-source/result",
+    "wit-wasi/nat/reviewed-ir/callback-parameter",
+    "wit-wasi/nat/reviewed-ir/callback-result",
+    "wit-wasi/nat/reviewed-ir/field",
+    "wit-wasi/nat/reviewed-ir/parameter",
+    "wit-wasi/nat/reviewed-ir/result",
+    "wit-wasi/option/ordinary-source/callback-parameter",
+    "wit-wasi/option/ordinary-source/callback-result",
+    "wit-wasi/option/ordinary-source/field",
+    "wit-wasi/option/ordinary-source/parameter",
+    "wit-wasi/option/ordinary-source/result",
+    "wit-wasi/option/reviewed-ir/callback-parameter",
+    "wit-wasi/option/reviewed-ir/callback-result",
+    "wit-wasi/option/reviewed-ir/field",
+    "wit-wasi/option/reviewed-ir/parameter",
+    "wit-wasi/option/reviewed-ir/result",
+    "wit-wasi/record/ordinary-source/callback-parameter",
+    "wit-wasi/record/ordinary-source/callback-result",
+    "wit-wasi/record/ordinary-source/field",
+    "wit-wasi/record/ordinary-source/parameter",
+    "wit-wasi/record/ordinary-source/result",
+    "wit-wasi/record/reviewed-ir/callback-parameter",
+    "wit-wasi/record/reviewed-ir/callback-result",
+    "wit-wasi/record/reviewed-ir/field",
+    "wit-wasi/record/reviewed-ir/parameter",
+    "wit-wasi/record/reviewed-ir/result",
+    "wit-wasi/result/ordinary-source/callback-parameter",
+    "wit-wasi/result/ordinary-source/callback-result",
+    "wit-wasi/result/ordinary-source/field",
+    "wit-wasi/result/ordinary-source/parameter",
+    "wit-wasi/result/ordinary-source/result",
+    "wit-wasi/result/reviewed-ir/callback-parameter",
+    "wit-wasi/result/reviewed-ir/callback-result",
+    "wit-wasi/result/reviewed-ir/field",
+    "wit-wasi/result/reviewed-ir/parameter",
+    "wit-wasi/result/reviewed-ir/result",
+    "wit-wasi/string/ordinary-source/callback-parameter",
+    "wit-wasi/string/ordinary-source/callback-result",
+    "wit-wasi/string/ordinary-source/field",
+    "wit-wasi/string/ordinary-source/parameter",
+    "wit-wasi/string/ordinary-source/result",
+    "wit-wasi/string/reviewed-ir/callback-parameter",
+    "wit-wasi/string/reviewed-ir/callback-result",
+    "wit-wasi/string/reviewed-ir/field",
+    "wit-wasi/string/reviewed-ir/parameter",
+    "wit-wasi/string/reviewed-ir/result",
+    "wit-wasi/tuple/ordinary-source/callback-parameter",
+    "wit-wasi/tuple/ordinary-source/callback-result",
+    "wit-wasi/tuple/ordinary-source/field",
+    "wit-wasi/tuple/ordinary-source/parameter",
+    "wit-wasi/tuple/ordinary-source/result",
+    "wit-wasi/tuple/reviewed-ir/callback-parameter",
+    "wit-wasi/tuple/reviewed-ir/callback-result",
+    "wit-wasi/tuple/reviewed-ir/field",
+    "wit-wasi/tuple/reviewed-ir/parameter",
+    "wit-wasi/tuple/reviewed-ir/result",
+    "wit-wasi/uint16/ordinary-source/callback-parameter",
+    "wit-wasi/uint16/ordinary-source/callback-result",
+    "wit-wasi/uint16/ordinary-source/field",
+    "wit-wasi/uint16/ordinary-source/parameter",
+    "wit-wasi/uint16/ordinary-source/result",
+    "wit-wasi/uint16/reviewed-ir/callback-parameter",
+    "wit-wasi/uint16/reviewed-ir/callback-result",
+    "wit-wasi/uint16/reviewed-ir/field",
+    "wit-wasi/uint16/reviewed-ir/parameter",
+    "wit-wasi/uint16/reviewed-ir/result",
+    "wit-wasi/uint32/ordinary-source/callback-parameter",
+    "wit-wasi/uint32/ordinary-source/callback-result",
+    "wit-wasi/uint32/ordinary-source/field",
+    "wit-wasi/uint32/ordinary-source/parameter",
+    "wit-wasi/uint32/ordinary-source/result",
+    "wit-wasi/uint32/reviewed-ir/callback-parameter",
+    "wit-wasi/uint32/reviewed-ir/callback-result",
+    "wit-wasi/uint32/reviewed-ir/field",
+    "wit-wasi/uint32/reviewed-ir/parameter",
+    "wit-wasi/uint32/reviewed-ir/result",
+    "wit-wasi/uint64/ordinary-source/callback-parameter",
+    "wit-wasi/uint64/ordinary-source/callback-result",
+    "wit-wasi/uint64/ordinary-source/field",
+    "wit-wasi/uint64/ordinary-source/parameter",
+    "wit-wasi/uint64/ordinary-source/result",
+    "wit-wasi/uint64/reviewed-ir/callback-parameter",
+    "wit-wasi/uint64/reviewed-ir/callback-result",
+    "wit-wasi/uint64/reviewed-ir/field",
+    "wit-wasi/uint64/reviewed-ir/parameter",
+    "wit-wasi/uint64/reviewed-ir/result",
+    "wit-wasi/uint8/ordinary-source/callback-parameter",
+    "wit-wasi/uint8/ordinary-source/callback-result",
+    "wit-wasi/uint8/ordinary-source/field",
+    "wit-wasi/uint8/ordinary-source/parameter",
+    "wit-wasi/uint8/ordinary-source/result",
+    "wit-wasi/uint8/reviewed-ir/callback-parameter",
+    "wit-wasi/uint8/reviewed-ir/callback-result",
+    "wit-wasi/uint8/reviewed-ir/field",
+    "wit-wasi/uint8/reviewed-ir/parameter",
+    "wit-wasi/uint8/reviewed-ir/result",
+    "wit-wasi/unit/ordinary-source/callback-parameter",
+    "wit-wasi/unit/ordinary-source/callback-result",
+    "wit-wasi/unit/ordinary-source/field",
+    "wit-wasi/unit/ordinary-source/parameter",
+    "wit-wasi/unit/ordinary-source/result",
+    "wit-wasi/unit/reviewed-ir/callback-parameter",
+    "wit-wasi/unit/reviewed-ir/callback-result",
+    "wit-wasi/unit/reviewed-ir/field",
+    "wit-wasi/unit/reviewed-ir/parameter",
+    "wit-wasi/unit/reviewed-ir/result",
+    "wit-wasi/usize/ordinary-source/callback-parameter",
+    "wit-wasi/usize/ordinary-source/callback-result",
+    "wit-wasi/usize/ordinary-source/field",
+    "wit-wasi/usize/ordinary-source/parameter",
+    "wit-wasi/usize/ordinary-source/result",
+    "wit-wasi/usize/reviewed-ir/callback-parameter",
+    "wit-wasi/usize/reviewed-ir/callback-result",
+    "wit-wasi/usize/reviewed-ir/field",
+    "wit-wasi/usize/reviewed-ir/parameter",
+    "wit-wasi/usize/reviewed-ir/result",
+    "wit-wasi/variant/ordinary-source/callback-parameter",
+    "wit-wasi/variant/ordinary-source/callback-result",
+    "wit-wasi/variant/ordinary-source/parameter",
+    "wit-wasi/variant/ordinary-source/result",
+    "wit-wasi/variant/reviewed-ir/callback-parameter",
+    "wit-wasi/variant/reviewed-ir/callback-result",
+    "wit-wasi/variant/reviewed-ir/parameter",
+    "wit-wasi/variant/reviewed-ir/result"
+  ],
+  "scope": "four-suite-repaired-wit-sdk",
+  "suites": {
+    "wit-callables": {
+      "comparison": "3b1c589d2d78deca5cbc7ce8a33b00372787612978319622733f710fbad3dbe7",
+      "deliveries": [
+        {
+          "changed": [],
+          "earlier": "21abdd958028de05e8ecfde0ee288af55458b13d8b42ecb629d8d6d283c62726",
+          "repaired": "21abdd958028de05e8ecfde0ee288af55458b13d8b42ecb629d8d6d283c62726",
+          "route": "ordinary-source"
+        },
+        {
+          "changed": [],
+          "earlier": "7d87b730d3c2be5946a20a704dbcb530dc6a494f7f605a2514d97e7c5c0d092c",
+          "repaired": "7d87b730d3c2be5946a20a704dbcb530dc6a494f7f605a2514d97e7c5c0d092c",
+          "route": "reviewed-ir"
+        }
+      ],
+      "deployment": "49b341384a3d7fba0596d793abd3c8a69efa67174601c791fa52e467b774b44c",
+      "fresh": {
+        "host": {
+          "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "libc": "glibc 2.39",
+          "pkgConfig": "1.8.1"
+        },
+        "rows": [
+          {
+            "archive": "21abdd958028de05e8ecfde0ee288af55458b13d8b42ecb629d8d6d283c62726",
+            "binary": "9fff0ec7ac521a332e0b31e52239553b1cc8efade21c23254b70b2b8ba9ce6c5",
+            "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+            "decoy": "7d87b730d3c2be5946a20a704dbcb530dc6a494f7f605a2514d97e7c5c0d092c",
+            "route": "ordinary-source",
+            "stages": [
+              {
+                "observed": {
+                  "checks": 4905
+                },
+                "selected": {
+                  "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+                  "lib/libcallables_wasmtime.so": "f606a349c39979f40f27648b889aa4b56886720e150562199ba89266de71aef0",
+                  "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "checks": 4905
+                },
+                "selected": {
+                  "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+                  "lib/libcallables_wasmtime.so": "f606a349c39979f40f27648b889aa4b56886720e150562199ba89266de71aef0",
+                  "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "checks": 4905
+                },
+                "selected": {
+                  "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+                  "lib/libcallables_wasmtime.so": "f606a349c39979f40f27648b889aa4b56886720e150562199ba89266de71aef0",
+                  "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          },
+          {
+            "archive": "7d87b730d3c2be5946a20a704dbcb530dc6a494f7f605a2514d97e7c5c0d092c",
+            "binary": "4905e13634b3cbdba85c5f0a97f1377f17add0a39fdeae9fb9ceec686e4b0879",
+            "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+            "decoy": "21abdd958028de05e8ecfde0ee288af55458b13d8b42ecb629d8d6d283c62726",
+            "route": "reviewed-ir",
+            "stages": [
+              {
+                "observed": {
+                  "checks": 4905
+                },
+                "selected": {
+                  "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+                  "lib/libcallables_wasmtime.so": "203908c87f590924903d6bb5bccaaa874808afddc2462f2b0c7e89ee2ce69418",
+                  "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "checks": 4905
+                },
+                "selected": {
+                  "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+                  "lib/libcallables_wasmtime.so": "203908c87f590924903d6bb5bccaaa874808afddc2462f2b0c7e89ee2ce69418",
+                  "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "checks": 4905
+                },
+                "selected": {
+                  "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+                  "lib/libcallables_wasmtime.so": "203908c87f590924903d6bb5bccaaa874808afddc2462f2b0c7e89ee2ce69418",
+                  "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          }
+        ],
+        "suite": "wit-callables"
+      },
+      "hosted": {
+        "attempt": 1,
+        "bytes": 121412478,
+        "digest": "sha256:4bee153eb4b95fe5d573839a9beb6269dcf267c4855b13be66a3f557ac6b520a",
+        "job": 150665454063,
+        "run": 48984723247,
+        "upload": 16620962888
+      },
+      "inputs": "666f8df796a7f307e83618c0cb5551723a8446ac16593bfff84ad9b7c1e03ce3",
+      "log": "8cd8598ef4aaa75ad46bf7f00d2062030439ff608b294357bf8e755ee6e56848",
+      "observedPositions": [
+        "wit-wasi/bool/ordinary-source/callback-parameter",
+        "wit-wasi/bool/ordinary-source/callback-result",
+        "wit-wasi/bool/ordinary-source/parameter",
+        "wit-wasi/bool/ordinary-source/result",
+        "wit-wasi/bool/reviewed-ir/callback-parameter",
+        "wit-wasi/bool/reviewed-ir/callback-result",
+        "wit-wasi/bool/reviewed-ir/parameter",
+        "wit-wasi/bool/reviewed-ir/result",
+        "wit-wasi/bytes/ordinary-source/callback-parameter",
+        "wit-wasi/bytes/ordinary-source/callback-result",
+        "wit-wasi/bytes/ordinary-source/parameter",
+        "wit-wasi/bytes/ordinary-source/result",
+        "wit-wasi/bytes/reviewed-ir/callback-parameter",
+        "wit-wasi/bytes/reviewed-ir/callback-result",
+        "wit-wasi/bytes/reviewed-ir/parameter",
+        "wit-wasi/bytes/reviewed-ir/result",
+        "wit-wasi/callback/ordinary-source/parameter",
+        "wit-wasi/callback/reviewed-ir/parameter",
+        "wit-wasi/char/ordinary-source/callback-parameter",
+        "wit-wasi/char/ordinary-source/callback-result",
+        "wit-wasi/char/ordinary-source/parameter",
+        "wit-wasi/char/ordinary-source/result",
+        "wit-wasi/char/reviewed-ir/callback-parameter",
+        "wit-wasi/char/reviewed-ir/callback-result",
+        "wit-wasi/char/reviewed-ir/parameter",
+        "wit-wasi/char/reviewed-ir/result",
+        "wit-wasi/closure/ordinary-source/result",
+        "wit-wasi/closure/reviewed-ir/result",
+        "wit-wasi/float32/ordinary-source/callback-parameter",
+        "wit-wasi/float32/ordinary-source/callback-result",
+        "wit-wasi/float32/ordinary-source/parameter",
+        "wit-wasi/float32/ordinary-source/result",
+        "wit-wasi/float32/reviewed-ir/callback-parameter",
+        "wit-wasi/float32/reviewed-ir/callback-result",
+        "wit-wasi/float32/reviewed-ir/parameter",
+        "wit-wasi/float32/reviewed-ir/result",
+        "wit-wasi/float64/ordinary-source/callback-parameter",
+        "wit-wasi/float64/ordinary-source/callback-result",
+        "wit-wasi/float64/ordinary-source/parameter",
+        "wit-wasi/float64/ordinary-source/result",
+        "wit-wasi/float64/reviewed-ir/callback-parameter",
+        "wit-wasi/float64/reviewed-ir/callback-result",
+        "wit-wasi/float64/reviewed-ir/parameter",
+        "wit-wasi/float64/reviewed-ir/result",
+        "wit-wasi/int/ordinary-source/callback-parameter",
+        "wit-wasi/int/ordinary-source/callback-result",
+        "wit-wasi/int/ordinary-source/parameter",
+        "wit-wasi/int/ordinary-source/result",
+        "wit-wasi/int/reviewed-ir/callback-parameter",
+        "wit-wasi/int/reviewed-ir/callback-result",
+        "wit-wasi/int/reviewed-ir/parameter",
+        "wit-wasi/int/reviewed-ir/result",
+        "wit-wasi/int16/ordinary-source/callback-parameter",
+        "wit-wasi/int16/ordinary-source/callback-result",
+        "wit-wasi/int16/ordinary-source/parameter",
+        "wit-wasi/int16/ordinary-source/result",
+        "wit-wasi/int16/reviewed-ir/callback-parameter",
+        "wit-wasi/int16/reviewed-ir/callback-result",
+        "wit-wasi/int16/reviewed-ir/parameter",
+        "wit-wasi/int16/reviewed-ir/result",
+        "wit-wasi/int32/ordinary-source/callback-parameter",
+        "wit-wasi/int32/ordinary-source/callback-result",
+        "wit-wasi/int32/ordinary-source/parameter",
+        "wit-wasi/int32/ordinary-source/result",
+        "wit-wasi/int32/reviewed-ir/callback-parameter",
+        "wit-wasi/int32/reviewed-ir/callback-result",
+        "wit-wasi/int32/reviewed-ir/parameter",
+        "wit-wasi/int32/reviewed-ir/result",
+        "wit-wasi/int64/ordinary-source/callback-parameter",
+        "wit-wasi/int64/ordinary-source/callback-result",
+        "wit-wasi/int64/ordinary-source/parameter",
+        "wit-wasi/int64/ordinary-source/result",
+        "wit-wasi/int64/reviewed-ir/callback-parameter",
+        "wit-wasi/int64/reviewed-ir/callback-result",
+        "wit-wasi/int64/reviewed-ir/parameter",
+        "wit-wasi/int64/reviewed-ir/result",
+        "wit-wasi/int8/ordinary-source/callback-parameter",
+        "wit-wasi/int8/ordinary-source/callback-result",
+        "wit-wasi/int8/ordinary-source/parameter",
+        "wit-wasi/int8/ordinary-source/result",
+        "wit-wasi/int8/reviewed-ir/callback-parameter",
+        "wit-wasi/int8/reviewed-ir/callback-result",
+        "wit-wasi/int8/reviewed-ir/parameter",
+        "wit-wasi/int8/reviewed-ir/result",
+        "wit-wasi/isize/ordinary-source/callback-parameter",
+        "wit-wasi/isize/ordinary-source/callback-result",
+        "wit-wasi/isize/ordinary-source/parameter",
+        "wit-wasi/isize/ordinary-source/result",
+        "wit-wasi/isize/reviewed-ir/callback-parameter",
+        "wit-wasi/isize/reviewed-ir/callback-result",
+        "wit-wasi/isize/reviewed-ir/parameter",
+        "wit-wasi/isize/reviewed-ir/result",
+        "wit-wasi/nat/ordinary-source/callback-parameter",
+        "wit-wasi/nat/ordinary-source/callback-result",
+        "wit-wasi/nat/ordinary-source/parameter",
+        "wit-wasi/nat/ordinary-source/result",
+        "wit-wasi/nat/reviewed-ir/callback-parameter",
+        "wit-wasi/nat/reviewed-ir/callback-result",
+        "wit-wasi/nat/reviewed-ir/parameter",
+        "wit-wasi/nat/reviewed-ir/result",
+        "wit-wasi/string/ordinary-source/callback-parameter",
+        "wit-wasi/string/ordinary-source/callback-result",
+        "wit-wasi/string/ordinary-source/parameter",
+        "wit-wasi/string/ordinary-source/result",
+        "wit-wasi/string/reviewed-ir/callback-parameter",
+        "wit-wasi/string/reviewed-ir/callback-result",
+        "wit-wasi/string/reviewed-ir/parameter",
+        "wit-wasi/string/reviewed-ir/result",
+        "wit-wasi/uint16/ordinary-source/callback-parameter",
+        "wit-wasi/uint16/ordinary-source/callback-result",
+        "wit-wasi/uint16/ordinary-source/parameter",
+        "wit-wasi/uint16/ordinary-source/result",
+        "wit-wasi/uint16/reviewed-ir/callback-parameter",
+        "wit-wasi/uint16/reviewed-ir/callback-result",
+        "wit-wasi/uint16/reviewed-ir/parameter",
+        "wit-wasi/uint16/reviewed-ir/result",
+        "wit-wasi/uint32/ordinary-source/callback-parameter",
+        "wit-wasi/uint32/ordinary-source/callback-result",
+        "wit-wasi/uint32/ordinary-source/parameter",
+        "wit-wasi/uint32/ordinary-source/result",
+        "wit-wasi/uint32/reviewed-ir/callback-parameter",
+        "wit-wasi/uint32/reviewed-ir/callback-result",
+        "wit-wasi/uint32/reviewed-ir/parameter",
+        "wit-wasi/uint32/reviewed-ir/result",
+        "wit-wasi/uint64/ordinary-source/callback-parameter",
+        "wit-wasi/uint64/ordinary-source/callback-result",
+        "wit-wasi/uint64/ordinary-source/parameter",
+        "wit-wasi/uint64/ordinary-source/result",
+        "wit-wasi/uint64/reviewed-ir/callback-parameter",
+        "wit-wasi/uint64/reviewed-ir/callback-result",
+        "wit-wasi/uint64/reviewed-ir/parameter",
+        "wit-wasi/uint64/reviewed-ir/result",
+        "wit-wasi/uint8/ordinary-source/callback-parameter",
+        "wit-wasi/uint8/ordinary-source/callback-result",
+        "wit-wasi/uint8/ordinary-source/parameter",
+        "wit-wasi/uint8/ordinary-source/result",
+        "wit-wasi/uint8/reviewed-ir/callback-parameter",
+        "wit-wasi/uint8/reviewed-ir/callback-result",
+        "wit-wasi/uint8/reviewed-ir/parameter",
+        "wit-wasi/uint8/reviewed-ir/result",
+        "wit-wasi/unit/ordinary-source/callback-parameter",
+        "wit-wasi/unit/ordinary-source/callback-result",
+        "wit-wasi/unit/ordinary-source/parameter",
+        "wit-wasi/unit/ordinary-source/result",
+        "wit-wasi/unit/reviewed-ir/callback-parameter",
+        "wit-wasi/unit/reviewed-ir/callback-result",
+        "wit-wasi/unit/reviewed-ir/parameter",
+        "wit-wasi/unit/reviewed-ir/result",
+        "wit-wasi/usize/ordinary-source/callback-parameter",
+        "wit-wasi/usize/ordinary-source/callback-result",
+        "wit-wasi/usize/ordinary-source/parameter",
+        "wit-wasi/usize/ordinary-source/result",
+        "wit-wasi/usize/reviewed-ir/callback-parameter",
+        "wit-wasi/usize/reviewed-ir/callback-result",
+        "wit-wasi/usize/reviewed-ir/parameter",
+        "wit-wasi/usize/reviewed-ir/result"
+      ],
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "routes": {
+        "ordinary-source": {
+          "archive": {
+            "bytes": 59482842,
+            "path": "archives/callables-1.0.0-wit-wasi.tar.gz",
+            "sha256": "21abdd958028de05e8ecfde0ee288af55458b13d8b42ecb629d8d6d283c62726"
+          },
+          "binaries": {
+            "first": "3f7126f618789320d63dda80afb569178d59a787b9471f3347e6b027cf3bf2f8",
+            "second": "3f7126f618789320d63dda80afb569178d59a787b9471f3347e6b027cf3bf2f8"
+          },
+          "binding": "7f08b811329a7f93cb3b521eac77bcf54d4a8331a4018b66a4448156364db6fb",
+          "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+          "checks": 4905,
+          "libraries": {
+            "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+            "lib/libcallables_wasmtime.so": "f606a349c39979f40f27648b889aa4b56886720e150562199ba89266de71aef0",
+            "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "0f6860c6d8b4e76b14eff84ae84d0470f993314a8288795f70e359ac8f9a9a1d",
+          "observation": "3da582c62953e54deea7fbc45854dbae63d2dc68982f01d2d6a51867b53f7dcb",
+          "receipt": "6444fa5136f2338a744d8c9228eab7cdd7d88119c7b4eac8ee7a14731a285fdb",
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "7118d79fb88b73d146c051cbd7ba5e5af18b4335a4a208e1afdc0ce1c4a95092"
+        },
+        "reviewed-ir": {
+          "archive": {
+            "bytes": 59499250,
+            "path": "archives/callables-1.0.0-wit-wasi.tar.gz",
+            "sha256": "7d87b730d3c2be5946a20a704dbcb530dc6a494f7f605a2514d97e7c5c0d092c"
+          },
+          "binaries": {
+            "first": "3f7126f618789320d63dda80afb569178d59a787b9471f3347e6b027cf3bf2f8",
+            "second": "3f7126f618789320d63dda80afb569178d59a787b9471f3347e6b027cf3bf2f8"
+          },
+          "binding": "2a429547fe0caed271b3329e0e924223bbdabe4b415743b0494445490ce92227",
+          "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+          "checks": 4905,
+          "libraries": {
+            "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+            "lib/libcallables_wasmtime.so": "203908c87f590924903d6bb5bccaaa874808afddc2462f2b0c7e89ee2ce69418",
+            "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "0cdeb01ebba10b7b381d869ac6418e6f266a7e9f4e07701a2ca662f97432eb41",
+          "observation": "3da582c62953e54deea7fbc45854dbae63d2dc68982f01d2d6a51867b53f7dcb",
+          "receipt": "9ec590b2b9476443e57a5860d1ad042f7a7ba43930cc35b336e79acf158c9409",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "5f0f15d4049c6de4062741ddc0a3555f65f794fff5d5d9e7b2e0ad7caf8e568b"
+        }
+      },
+      "scope": "reinstalled-wit-sdk",
+      "suite": "wit-callables",
+      "taps": {
+        "first": "8585ea9b9322ed0e8166c7b7a92565d0a02ad893edfb634792e743aabba04398",
+        "second": "ecd49f18d1c654286b4f7f4bb30f1d24369a544b16685d1a94d2eb81a8950621"
+      },
+      "verifier": "996426c606102fde976c7c60c580e777c9ce58d0"
+    },
+    "wit-collections": {
+      "comparison": "82c30ca501e0dca0b741b6b0266dbf203fdbcfb71c08f840027c7fa6760686e2",
+      "deliveries": [
+        {
+          "changed": [],
+          "earlier": "82b3053dff31f412c8c1fac47e5c852ebbab828b3a8febd7164c729aab2fb9df",
+          "repaired": "82b3053dff31f412c8c1fac47e5c852ebbab828b3a8febd7164c729aab2fb9df",
+          "route": "ordinary-source"
+        },
+        {
+          "changed": [],
+          "earlier": "ca909235a092ae98aec58d222c9d759a59168255abff015ed4e27f7d8cbeb064",
+          "repaired": "ca909235a092ae98aec58d222c9d759a59168255abff015ed4e27f7d8cbeb064",
+          "route": "reviewed-ir"
+        }
+      ],
+      "deployment": "2a0f7b282e133585362a70f179f9b818bae8fdedc104a00a3c542518c0c1d99e",
+      "fresh": {
+        "host": {
+          "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "libc": "glibc 2.39",
+          "pkgConfig": "1.8.1"
+        },
+        "rows": [
+          {
+            "archive": "82b3053dff31f412c8c1fac47e5c852ebbab828b3a8febd7164c729aab2fb9df",
+            "binary": "436b589d4216e29e2095a3f6344a307a435c7bbcaf4def5019b3a1bfc66eb29b",
+            "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+            "decoy": "ca909235a092ae98aec58d222c9d759a59168255abff015ed4e27f7d8cbeb064",
+            "route": "ordinary-source",
+            "stages": [
+              {
+                "observed": {
+                  "calls": 2836,
+                  "checks": 800719,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "records": 7,
+                  "rejections": 75,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+                  "lib/libcollections_wasmtime.so": "345f773c277228da83ac80c49b2f5da9d16b235b596fc0102feb94b77a51acdb",
+                  "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "calls": 2836,
+                  "checks": 800719,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "records": 7,
+                  "rejections": 75,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+                  "lib/libcollections_wasmtime.so": "345f773c277228da83ac80c49b2f5da9d16b235b596fc0102feb94b77a51acdb",
+                  "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "calls": 2836,
+                  "checks": 800719,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "records": 7,
+                  "rejections": 75,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+                  "lib/libcollections_wasmtime.so": "345f773c277228da83ac80c49b2f5da9d16b235b596fc0102feb94b77a51acdb",
+                  "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          },
+          {
+            "archive": "ca909235a092ae98aec58d222c9d759a59168255abff015ed4e27f7d8cbeb064",
+            "binary": "0348f95488ec8674cfaf606a5318d68ecbb5c1c3f7ba384ecd2b54e9b65be1ca",
+            "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+            "decoy": "82b3053dff31f412c8c1fac47e5c852ebbab828b3a8febd7164c729aab2fb9df",
+            "route": "reviewed-ir",
+            "stages": [
+              {
+                "observed": {
+                  "calls": 2836,
+                  "checks": 800719,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "records": 7,
+                  "rejections": 75,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+                  "lib/libcollections_wasmtime.so": "7a152d11b6484af62ec810c29ccab1198c2782f605ebaf695c76f88c287e6969",
+                  "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "calls": 2836,
+                  "checks": 800719,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "records": 7,
+                  "rejections": 75,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+                  "lib/libcollections_wasmtime.so": "7a152d11b6484af62ec810c29ccab1198c2782f605ebaf695c76f88c287e6969",
+                  "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "calls": 2836,
+                  "checks": 800719,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "records": 7,
+                  "rejections": 75,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+                  "lib/libcollections_wasmtime.so": "7a152d11b6484af62ec810c29ccab1198c2782f605ebaf695c76f88c287e6969",
+                  "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          }
+        ],
+        "suite": "wit-collections"
+      },
+      "hosted": {
+        "attempt": 1,
+        "bytes": 123183038,
+        "digest": "sha256:f9deae9e6e1d466cb0fe619e1505dfbe335493bcb29c4dbc05fba40517e8c52a",
+        "job": 150665454370,
+        "run": 48984723247,
+        "upload": 16622380393
+      },
+      "inputs": "6f62d43e5dcea57cc9fc1a8cbe32cf9e1e10f4b7e9498848febf744a0ebd5fb7",
+      "log": "03446b853b75236957ada1ead7fb3bcd7ebc3c43f2226cb5206406075dc19da5",
+      "observedPositions": [
+        "wit-wasi/array/ordinary-source/field",
+        "wit-wasi/array/reviewed-ir/field",
+        "wit-wasi/bool/ordinary-source/field",
+        "wit-wasi/bool/reviewed-ir/field",
+        "wit-wasi/bytes/ordinary-source/field",
+        "wit-wasi/bytes/reviewed-ir/field",
+        "wit-wasi/char/ordinary-source/field",
+        "wit-wasi/char/reviewed-ir/field",
+        "wit-wasi/float32/ordinary-source/field",
+        "wit-wasi/float32/reviewed-ir/field",
+        "wit-wasi/float64/ordinary-source/field",
+        "wit-wasi/float64/reviewed-ir/field",
+        "wit-wasi/int/ordinary-source/field",
+        "wit-wasi/int/reviewed-ir/field",
+        "wit-wasi/int16/ordinary-source/field",
+        "wit-wasi/int16/reviewed-ir/field",
+        "wit-wasi/int32/ordinary-source/field",
+        "wit-wasi/int32/reviewed-ir/field",
+        "wit-wasi/int64/ordinary-source/field",
+        "wit-wasi/int64/reviewed-ir/field",
+        "wit-wasi/int8/ordinary-source/field",
+        "wit-wasi/int8/reviewed-ir/field",
+        "wit-wasi/isize/ordinary-source/field",
+        "wit-wasi/isize/reviewed-ir/field",
+        "wit-wasi/nat/ordinary-source/field",
+        "wit-wasi/nat/reviewed-ir/field",
+        "wit-wasi/record/ordinary-source/field",
+        "wit-wasi/record/reviewed-ir/field",
+        "wit-wasi/string/ordinary-source/field",
+        "wit-wasi/string/reviewed-ir/field",
+        "wit-wasi/uint16/ordinary-source/field",
+        "wit-wasi/uint16/reviewed-ir/field",
+        "wit-wasi/uint32/ordinary-source/field",
+        "wit-wasi/uint32/reviewed-ir/field",
+        "wit-wasi/uint64/ordinary-source/field",
+        "wit-wasi/uint64/reviewed-ir/field",
+        "wit-wasi/uint8/ordinary-source/field",
+        "wit-wasi/uint8/reviewed-ir/field",
+        "wit-wasi/unit/ordinary-source/field",
+        "wit-wasi/unit/reviewed-ir/field",
+        "wit-wasi/usize/ordinary-source/field",
+        "wit-wasi/usize/reviewed-ir/field"
+      ],
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "routes": {
+        "ordinary-source": {
+          "archive": {
+            "bytes": 59411184,
+            "path": "archives/collections-1.0.0-wit-wasi.tar.gz",
+            "sha256": "82b3053dff31f412c8c1fac47e5c852ebbab828b3a8febd7164c729aab2fb9df"
+          },
+          "binaries": {
+            "first": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498",
+            "second": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498"
+          },
+          "binding": "97a781c51cdcc4e7195b2558f4b118e6e0e2ee8cdc42a75508b6d86438f31c40",
+          "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+          "checks": 800719,
+          "libraries": {
+            "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+            "lib/libcollections_wasmtime.so": "345f773c277228da83ac80c49b2f5da9d16b235b596fc0102feb94b77a51acdb",
+            "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "a15f7b525cdca7b13c5a809ccc7f40b0d5ba043b2f413d4bb92ce95cef49139b",
+          "observation": "28d273a8c08e7d0ae7fb15a4188e9207934abe30e9cb52537f8b163fd83deeca",
+          "receipt": "7eeb986db47eb61fa2383e9d7eb44b42a878be0d36d5fec164ec2d040c717cef",
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "cd5d34353c773f872ac7f38c77caee6fcb1234928db572c3085ba8153bcfac95"
+        },
+        "reviewed-ir": {
+          "archive": {
+            "bytes": 59420546,
+            "path": "archives/collections-1.0.0-wit-wasi.tar.gz",
+            "sha256": "ca909235a092ae98aec58d222c9d759a59168255abff015ed4e27f7d8cbeb064"
+          },
+          "binaries": {
+            "first": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498",
+            "second": "49db7b7dc402d56c9c17b488649d265b50b67e1f6b447e6403e376538f928498"
+          },
+          "binding": "566e9567b5b118f8fc69228d3ee1629af2aab258da8d2581679a39f5c0b95b1f",
+          "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+          "checks": 800719,
+          "libraries": {
+            "lib/libcollections.so": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219",
+            "lib/libcollections_wasmtime.so": "7a152d11b6484af62ec810c29ccab1198c2782f605ebaf695c76f88c287e6969",
+            "lib/libcomponent_4b14a94f6762b3de9a61.so": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "ef628eed874643b28fa169bd5ff2ab2f70256ec190aab73a289b8c2f8c6a3adf",
+          "observation": "28d273a8c08e7d0ae7fb15a4188e9207934abe30e9cb52537f8b163fd83deeca",
+          "receipt": "49398a07bd3cbf06d0759c22ec85bb06676641b94d813e800e38556136f80c10",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "3f2e60abbf8d1453186ae999b13a634898b2190e2ce9ac9ea510eebcfb1e6883"
+        }
+      },
+      "scope": "reinstalled-wit-sdk",
+      "suite": "wit-collections",
+      "taps": {
+        "first": "2ee253ea04b1c32fefe208753371e23f9edcee59ba1674bd86fa837e4c194054",
+        "second": "4c7d910264db42599888c90262b30ee768b115cf21e423dcb41ee02c16ae9b9e"
+      },
+      "verifier": "996426c606102fde976c7c60c580e777c9ce58d0"
+    },
+    "wit-compounds": {
+      "comparison": "0136d8b733b3f77390f16dbddac3df4cff035a23ff3c636fe69a8912522a9767",
+      "deliveries": [
+        {
+          "changed": [],
+          "earlier": "537066674931c0a4d4487e337309909849774955ce38ad02704407b093e5ca4e",
+          "repaired": "537066674931c0a4d4487e337309909849774955ce38ad02704407b093e5ca4e",
+          "route": "ordinary-source"
+        },
+        {
+          "changed": [],
+          "earlier": "81987098e67a46864fbf78a3e2bc6ac59ce30bc05d8e4da37907146773e04062",
+          "repaired": "81987098e67a46864fbf78a3e2bc6ac59ce30bc05d8e4da37907146773e04062",
+          "route": "reviewed-ir"
+        }
+      ],
+      "deployment": "e452a364c6b3efbec6f60e7594be45d0288748abf786f0658bbe155ab708eb56",
+      "fresh": {
+        "host": {
+          "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "libc": "glibc 2.39",
+          "pkgConfig": "1.8.1"
+        },
+        "rows": [
+          {
+            "archive": "537066674931c0a4d4487e337309909849774955ce38ad02704407b093e5ca4e",
+            "binary": "5590be46d82253121a2f47e3ce5d665dcdee38adab94e8e1c54cb3e01a191b5a",
+            "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+            "decoy": "81987098e67a46864fbf78a3e2bc6ac59ce30bc05d8e4da37907146773e04062",
+            "route": "ordinary-source",
+            "stages": [
+              {
+                "observed": {
+                  "calls": 4826,
+                  "checks": 390113,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "rejections": 86,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                  "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                  "lib/libcompounds_wasmtime.so": "d52a8768866edb91149229dcb8f9588bebd83cb8bf17bd969ecd1d7f81b2f22e",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "calls": 4826,
+                  "checks": 390113,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "rejections": 86,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                  "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                  "lib/libcompounds_wasmtime.so": "d52a8768866edb91149229dcb8f9588bebd83cb8bf17bd969ecd1d7f81b2f22e",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "calls": 4826,
+                  "checks": 390113,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "rejections": 86,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                  "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                  "lib/libcompounds_wasmtime.so": "d52a8768866edb91149229dcb8f9588bebd83cb8bf17bd969ecd1d7f81b2f22e",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          },
+          {
+            "archive": "81987098e67a46864fbf78a3e2bc6ac59ce30bc05d8e4da37907146773e04062",
+            "binary": "849e00a96e3303e3ac18010b64a45cfd1b6e19a0aa5ebb265485cbe93bb11ec9",
+            "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+            "decoy": "537066674931c0a4d4487e337309909849774955ce38ad02704407b093e5ca4e",
+            "route": "reviewed-ir",
+            "stages": [
+              {
+                "observed": {
+                  "calls": 4826,
+                  "checks": 390113,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "rejections": 86,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                  "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                  "lib/libcompounds_wasmtime.so": "66df6921c5f8b431ff293b88c551955479b5a823a473783eab57833733fd294b",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "calls": 4826,
+                  "checks": 390113,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "rejections": 86,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                  "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                  "lib/libcompounds_wasmtime.so": "66df6921c5f8b431ff293b88c551955479b5a823a473783eab57833733fd294b",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "calls": 4826,
+                  "checks": 390113,
+                  "copiesSurviveSessionClose": true,
+                  "hostVersion": "42.0.1",
+                  "primitives": 19,
+                  "rejections": 86,
+                  "results": []
+                },
+                "selected": {
+                  "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+                  "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+                  "lib/libcompounds_wasmtime.so": "66df6921c5f8b431ff293b88c551955479b5a823a473783eab57833733fd294b",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          }
+        ],
+        "suite": "wit-compounds"
+      },
+      "hosted": {
+        "attempt": 1,
+        "bytes": 124140466,
+        "digest": "sha256:66a937b6dc9b1318cb5a262e3e128d5ebaa27e79d2200eb5083bc38645585670",
+        "job": 150665454330,
+        "run": 48984723247,
+        "upload": 16621029706
+      },
+      "inputs": "1df31852ed313424b0e4d17931ca460f361776667a4a6cd126b52cade0f2b8f5",
+      "log": "fce0825683e657bbdc7dbda9ce879a3f16b70113c1e39b3eebf09247cc048ef6",
+      "observedPositions": [
+        "wit-wasi/array/ordinary-source/field",
+        "wit-wasi/array/reviewed-ir/field",
+        "wit-wasi/option/ordinary-source/field",
+        "wit-wasi/option/ordinary-source/parameter",
+        "wit-wasi/option/ordinary-source/result",
+        "wit-wasi/option/reviewed-ir/field",
+        "wit-wasi/option/reviewed-ir/parameter",
+        "wit-wasi/option/reviewed-ir/result",
+        "wit-wasi/result/ordinary-source/field",
+        "wit-wasi/result/ordinary-source/parameter",
+        "wit-wasi/result/ordinary-source/result",
+        "wit-wasi/result/reviewed-ir/field",
+        "wit-wasi/result/reviewed-ir/parameter",
+        "wit-wasi/result/reviewed-ir/result",
+        "wit-wasi/tuple/ordinary-source/field",
+        "wit-wasi/tuple/ordinary-source/parameter",
+        "wit-wasi/tuple/ordinary-source/result",
+        "wit-wasi/tuple/reviewed-ir/field",
+        "wit-wasi/tuple/reviewed-ir/parameter",
+        "wit-wasi/tuple/reviewed-ir/result"
+      ],
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "routes": {
+        "ordinary-source": {
+          "archive": {
+            "bytes": 59481097,
+            "path": "archives/compounds-1.0.0-wit-wasi.tar.gz",
+            "sha256": "537066674931c0a4d4487e337309909849774955ce38ad02704407b093e5ca4e"
+          },
+          "binaries": {
+            "first": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e",
+            "second": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e"
+          },
+          "binding": "bd44f2b7b7dcadc991f40a27349a84b549cefadd126e80250ed5b51e66731ac4",
+          "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+          "checks": 390113,
+          "libraries": {
+            "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+            "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+            "lib/libcompounds_wasmtime.so": "d52a8768866edb91149229dcb8f9588bebd83cb8bf17bd969ecd1d7f81b2f22e",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "3902854993484f1d42d43e014d18b715897466c6fb9f35689373de0a882dd0f5",
+          "observation": "7bab7c8ee7ad522f7e916820c918cdd4e9892aa902f4d1b42d8c05e6faf93c0d",
+          "receipt": "256c6da958704ce9265bddf55cef01f635df1a4d2c6845cecb630cb64f32a265",
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "64cb602e506f9485bba68a682c9b5a4e710aabe3fb32f77509418e62544e6edc"
+        },
+        "reviewed-ir": {
+          "archive": {
+            "bytes": 59491087,
+            "path": "archives/compounds-1.0.0-wit-wasi.tar.gz",
+            "sha256": "81987098e67a46864fbf78a3e2bc6ac59ce30bc05d8e4da37907146773e04062"
+          },
+          "binaries": {
+            "first": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e",
+            "second": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e"
+          },
+          "binding": "14fe0a15e045731a28e88135805815b8d46a13d52a273848541c9ae65b8670f8",
+          "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+          "checks": 390113,
+          "libraries": {
+            "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+            "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+            "lib/libcompounds_wasmtime.so": "66df6921c5f8b431ff293b88c551955479b5a823a473783eab57833733fd294b",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "5206207ec7d216b3654c7af311effb156c42a37ab48176ddc2759f4c54ea5546",
+          "observation": "7bab7c8ee7ad522f7e916820c918cdd4e9892aa902f4d1b42d8c05e6faf93c0d",
+          "receipt": "0983ef5b30c94d2dc5c8e2f7ad3d79a0cb94d5852baea4b1385bbecb562b27f2",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "35e6d78a7ca6840a06186992f255e70cce19837a05904cbd84995311efee029c"
+        }
+      },
+      "scope": "reinstalled-wit-sdk",
+      "suite": "wit-compounds",
+      "taps": {
+        "first": "4a4da6b10690f4dd12fc4c24877dc916bf7a9c1153eb73984141d4d21004bef4",
+        "second": "55b5eb9a35cf93a87c64d8511117a6f073e93f6778527799fdb102ecdb7e1f65"
+      },
+      "verifier": "996426c606102fde976c7c60c580e777c9ce58d0"
+    },
+    "wit-structured-callables": {
+      "comparison": "40590d3dc2ae947803b0ccb9890dab7bc9a8b546e396aa3de4c2f822720482a4",
+      "deliveries": [
+        {
+          "changed": [],
+          "earlier": "2eeb8ec768d4791fba9059b7aa0a4fc729cbd44f783b18952b76feb73b7e739f",
+          "repaired": "2eeb8ec768d4791fba9059b7aa0a4fc729cbd44f783b18952b76feb73b7e739f",
+          "route": "ordinary-source"
+        },
+        {
+          "changed": [],
+          "earlier": "a8caba585bff3a4db1415dd4b227f92a5abc5954c1237113dd29f344b932f81e",
+          "repaired": "a8caba585bff3a4db1415dd4b227f92a5abc5954c1237113dd29f344b932f81e",
+          "route": "reviewed-ir"
+        }
+      ],
+      "deployment": "4bf1588230b2ca6e1ff1e1361c66b74254c6dfdc39496a019dfd6ca040616107",
+      "fresh": {
+        "host": {
+          "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "libc": "glibc 2.39",
+          "pkgConfig": "1.8.1"
+        },
+        "rows": [
+          {
+            "archive": "2eeb8ec768d4791fba9059b7aa0a4fc729cbd44f783b18952b76feb73b7e739f",
+            "binary": "674da5023acd7e4f98f142bddb54aae28d0f18d691fd88270a56afd880ce09c0",
+            "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+            "decoy": "a8caba585bff3a4db1415dd4b227f92a5abc5954c1237113dd29f344b932f81e",
+            "route": "ordinary-source",
+            "stages": [
+              {
+                "observed": {
+                  "callbacks": 3493,
+                  "calls": 3911,
+                  "checks": 470573,
+                  "finalized": 401,
+                  "rejected": 52,
+                  "shapes": 8
+                },
+                "selected": {
+                  "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+                  "lib/libstructured_wasmtime.so": "d03ab00f41583002ccd0ac06218a1574d91ac27924f9edf51667ea9271c71bf4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "callbacks": 3493,
+                  "calls": 3911,
+                  "checks": 470573,
+                  "finalized": 401,
+                  "rejected": 52,
+                  "shapes": 8
+                },
+                "selected": {
+                  "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+                  "lib/libstructured_wasmtime.so": "d03ab00f41583002ccd0ac06218a1574d91ac27924f9edf51667ea9271c71bf4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "callbacks": 3493,
+                  "calls": 3911,
+                  "checks": 470573,
+                  "finalized": 401,
+                  "rejected": 52,
+                  "shapes": 8
+                },
+                "selected": {
+                  "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+                  "lib/libstructured_wasmtime.so": "d03ab00f41583002ccd0ac06218a1574d91ac27924f9edf51667ea9271c71bf4",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          },
+          {
+            "archive": "a8caba585bff3a4db1415dd4b227f92a5abc5954c1237113dd29f344b932f81e",
+            "binary": "230eeec9add7c3405fcc4e22084f2bd390f5f0344f98a02a5321dae14bd66965",
+            "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+            "decoy": "2eeb8ec768d4791fba9059b7aa0a4fc729cbd44f783b18952b76feb73b7e739f",
+            "route": "reviewed-ir",
+            "stages": [
+              {
+                "observed": {
+                  "callbacks": 3493,
+                  "calls": 3911,
+                  "checks": 470573,
+                  "finalized": 401,
+                  "rejected": 52,
+                  "shapes": 8
+                },
+                "selected": {
+                  "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+                  "lib/libstructured_wasmtime.so": "d8e14f44cd61a108bdf1421833c38997517d31a8ffc0437ba66154c92bd05a52",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "installed"
+              },
+              {
+                "observed": {
+                  "callbacks": 3493,
+                  "calls": 3911,
+                  "checks": 470573,
+                  "finalized": 401,
+                  "rejected": 52,
+                  "shapes": 8
+                },
+                "selected": {
+                  "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+                  "lib/libstructured_wasmtime.so": "d8e14f44cd61a108bdf1421833c38997517d31a8ffc0437ba66154c92bd05a52",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "relocated"
+              },
+              {
+                "observed": {
+                  "callbacks": 3493,
+                  "calls": 3911,
+                  "checks": 470573,
+                  "finalized": 401,
+                  "rejected": 52,
+                  "shapes": 8
+                },
+                "selected": {
+                  "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+                  "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                  "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+                  "lib/libstructured_wasmtime.so": "d8e14f44cd61a108bdf1421833c38997517d31a8ffc0437ba66154c92bd05a52",
+                  "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                },
+                "stage": "reoccupied"
+              }
+            ]
+          }
+        ],
+        "suite": "wit-structured-callables"
+      },
+      "hosted": {
+        "attempt": 1,
+        "bytes": 122360856,
+        "digest": "sha256:f9a7c089f83c1190a1e1e02c711afe16eff6258fd4cc41617de8a8f76ba547d2",
+        "job": 150665454345,
+        "run": 48984723247,
+        "upload": 16621406865
+      },
+      "inputs": "c4b10b94c2c7989c4e4231bf9553151d816ab97c243709ae17ea50e087d7092e",
+      "log": "2d21e4dc52f124040ab8a123fa268a4a57021d4e54788fa774b9e7006842831f",
+      "observedPositions": [
+        "wit-wasi/alias/ordinary-source/parameter",
+        "wit-wasi/alias/ordinary-source/result",
+        "wit-wasi/alias/reviewed-ir/parameter",
+        "wit-wasi/alias/reviewed-ir/result",
+        "wit-wasi/array/ordinary-source/callback-parameter",
+        "wit-wasi/array/ordinary-source/callback-result",
+        "wit-wasi/array/ordinary-source/parameter",
+        "wit-wasi/array/ordinary-source/result",
+        "wit-wasi/array/reviewed-ir/callback-parameter",
+        "wit-wasi/array/reviewed-ir/callback-result",
+        "wit-wasi/array/reviewed-ir/parameter",
+        "wit-wasi/array/reviewed-ir/result",
+        "wit-wasi/list/ordinary-source/callback-parameter",
+        "wit-wasi/list/ordinary-source/callback-result",
+        "wit-wasi/list/ordinary-source/parameter",
+        "wit-wasi/list/ordinary-source/result",
+        "wit-wasi/list/reviewed-ir/callback-parameter",
+        "wit-wasi/list/reviewed-ir/callback-result",
+        "wit-wasi/list/reviewed-ir/parameter",
+        "wit-wasi/list/reviewed-ir/result",
+        "wit-wasi/option/ordinary-source/callback-parameter",
+        "wit-wasi/option/ordinary-source/callback-result",
+        "wit-wasi/option/ordinary-source/parameter",
+        "wit-wasi/option/ordinary-source/result",
+        "wit-wasi/option/reviewed-ir/callback-parameter",
+        "wit-wasi/option/reviewed-ir/callback-result",
+        "wit-wasi/option/reviewed-ir/parameter",
+        "wit-wasi/option/reviewed-ir/result",
+        "wit-wasi/record/ordinary-source/callback-parameter",
+        "wit-wasi/record/ordinary-source/callback-result",
+        "wit-wasi/record/ordinary-source/parameter",
+        "wit-wasi/record/ordinary-source/result",
+        "wit-wasi/record/reviewed-ir/callback-parameter",
+        "wit-wasi/record/reviewed-ir/callback-result",
+        "wit-wasi/record/reviewed-ir/parameter",
+        "wit-wasi/record/reviewed-ir/result",
+        "wit-wasi/result/ordinary-source/callback-parameter",
+        "wit-wasi/result/ordinary-source/callback-result",
+        "wit-wasi/result/ordinary-source/parameter",
+        "wit-wasi/result/ordinary-source/result",
+        "wit-wasi/result/reviewed-ir/callback-parameter",
+        "wit-wasi/result/reviewed-ir/callback-result",
+        "wit-wasi/result/reviewed-ir/parameter",
+        "wit-wasi/result/reviewed-ir/result",
+        "wit-wasi/tuple/ordinary-source/callback-parameter",
+        "wit-wasi/tuple/ordinary-source/callback-result",
+        "wit-wasi/tuple/ordinary-source/parameter",
+        "wit-wasi/tuple/ordinary-source/result",
+        "wit-wasi/tuple/reviewed-ir/callback-parameter",
+        "wit-wasi/tuple/reviewed-ir/callback-result",
+        "wit-wasi/tuple/reviewed-ir/parameter",
+        "wit-wasi/tuple/reviewed-ir/result",
+        "wit-wasi/variant/ordinary-source/callback-parameter",
+        "wit-wasi/variant/ordinary-source/callback-result",
+        "wit-wasi/variant/ordinary-source/parameter",
+        "wit-wasi/variant/ordinary-source/result",
+        "wit-wasi/variant/reviewed-ir/callback-parameter",
+        "wit-wasi/variant/reviewed-ir/callback-result",
+        "wit-wasi/variant/reviewed-ir/parameter",
+        "wit-wasi/variant/reviewed-ir/result"
+      ],
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "routes": {
+        "ordinary-source": {
+          "archive": {
+            "bytes": 59399318,
+            "path": "archives/structured-1.0.0-wit-wasi.tar.gz",
+            "sha256": "2eeb8ec768d4791fba9059b7aa0a4fc729cbd44f783b18952b76feb73b7e739f"
+          },
+          "binaries": {
+            "first": "3e45280d96204c4a1fb80fc7bc8e438dd0f9110ba3b1cb69e4e36c93ea10384b",
+            "second": "3e45280d96204c4a1fb80fc7bc8e438dd0f9110ba3b1cb69e4e36c93ea10384b"
+          },
+          "binding": "4171bc8b8108a020dbda993129f87f387f429e6d47890ade07ad30a981144cde",
+          "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+          "checks": 470573,
+          "libraries": {
+            "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+            "lib/libstructured_wasmtime.so": "d03ab00f41583002ccd0ac06218a1574d91ac27924f9edf51667ea9271c71bf4",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "954330e8d36ea06bde7432db292d090659e21de065c16c66239b49484fe7c444",
+          "observation": "416252a7e520a4f31ac55157913ef6b0dc4149d1b0a31798e80bfffcb9a62e89",
+          "receipt": "98470728ff387ac66562ec8af595582e67d1d35bd01b9a43c35a5877e1ec4fb6",
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "73b26cbf7de8fccf22e2087b11854581087739c076d9391f09d4078b49708f5a"
+        },
+        "reviewed-ir": {
+          "archive": {
+            "bytes": 59408890,
+            "path": "archives/structured-1.0.0-wit-wasi.tar.gz",
+            "sha256": "a8caba585bff3a4db1415dd4b227f92a5abc5954c1237113dd29f344b932f81e"
+          },
+          "binaries": {
+            "first": "3e45280d96204c4a1fb80fc7bc8e438dd0f9110ba3b1cb69e4e36c93ea10384b",
+            "second": "3e45280d96204c4a1fb80fc7bc8e438dd0f9110ba3b1cb69e4e36c93ea10384b"
+          },
+          "binding": "44f4fbe300c834cdc23339262b79090567af04e7ae2bc9b964921e448557e840",
+          "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+          "checks": 470573,
+          "libraries": {
+            "lib/libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+            "lib/libstructured_wasmtime.so": "d8e14f44cd61a108bdf1421833c38997517d31a8ffc0437ba66154c92bd05a52",
+            "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "model": "ba35bdf0ed4b1939a8dcf107895a96ea25f88f9012a3ba182d39115bc62e7200",
+          "observation": "416252a7e520a4f31ac55157913ef6b0dc4149d1b0a31798e80bfffcb9a62e89",
+          "receipt": "0c72e966885a6bbacc42a68c46a2d3ef7e327a3c44fcd0ec2e0872137495c447",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "ced8dd6cb1171c11d155dd5e42fe95bd4ff2aef12e2aec6ad59b2e0dcf1191e6"
+        }
+      },
+      "scope": "reinstalled-wit-sdk",
+      "suite": "wit-structured-callables",
+      "taps": {
+        "first": "33a55b5fad4b2638854ea9a98082d059e59f2f606a1ba84f505c99ffa362f836",
+        "second": "7d2ff6233d3f080c650dbc385af8f2229d31f13582ccffa8d21c8992efc05afa"
+      },
+      "verifier": "996426c606102fde976c7c60c580e777c9ce58d0"
+    }
+  }
+}

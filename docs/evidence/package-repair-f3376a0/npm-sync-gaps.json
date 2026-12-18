@@ -1,0 +1,3271 @@
+{
+  "positions": [
+    "browser-javascript/host-object/ordinary-source/field",
+    "browser-javascript/host-object/reviewed-ir/field",
+    "browser-javascript/iterator/ordinary-source/signature",
+    "browser-javascript/iterator/reviewed-ir/signature",
+    "browser-react/host-object/ordinary-source/field",
+    "browser-react/host-object/reviewed-ir/field",
+    "browser-react/iterator/ordinary-source/signature",
+    "browser-react/iterator/reviewed-ir/signature",
+    "browser-worker/host-object/ordinary-source/field",
+    "browser-worker/host-object/reviewed-ir/field",
+    "browser-worker/iterator/ordinary-source/signature",
+    "browser-worker/iterator/reviewed-ir/signature",
+    "node-javascript/host-object/ordinary-source/field",
+    "node-javascript/host-object/reviewed-ir/field",
+    "node-javascript/iterator/ordinary-source/signature",
+    "node-javascript/iterator/reviewed-ir/signature",
+    "node-typescript/host-object/ordinary-source/field",
+    "node-typescript/host-object/reviewed-ir/field",
+    "node-typescript/iterator/ordinary-source/signature",
+    "node-typescript/iterator/reviewed-ir/signature"
+  ],
+  "scope": "reinstalled-sync-iterator-and-host-object-field",
+  "suites": {
+    "Gauge": {
+      "builds": {
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "rows": [
+          {
+            "binding": "c5d4018b02b23e62161455eb2962ca546ab8142ed46333a2e37e0c2c6b74d93a",
+            "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "component": {
+              "bytes": 12363,
+              "path": "@example-record-peer-1.0.0.tgz",
+              "sha256": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2"
+            },
+            "declarations": "4325b169daaea24722b255d97603317749ae6e89d46354cf21cf5acbf8efc25d",
+            "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+            "ir": "e58cf5c48f25b8304b9012014f07d2d21153a70363dd55558c3ef0c5403713a0",
+            "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+            "module": "Inspector",
+            "receipt": "5e1bc215b299c30d7560eb68efc4ac85adc6b805a25dba8d5aad121034d1a789",
+            "review": null,
+            "route": "ordinary",
+            "runtime": {
+              "bytes": 1676845,
+              "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+            "side": "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+            "tree": "7e057389f4908cdcc205b7281693974096e963eab0f1df41adc327521b871d95"
+          },
+          {
+            "binding": "946bff67308b0fc025219a0e42d178f2f31675aa550b09178cbc2445fd47f928",
+            "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "component": {
+              "bytes": 18878,
+              "path": "@example-gauge-records-1.0.0.tgz",
+              "sha256": "60597b95d4cc19f9b7dcf2e9f54f94d2babd052bd298176f6407c0cb2d87a7bd"
+            },
+            "declarations": "b610a1342ac60be513ad6b72242b64e0d2b0d4a1e32532b96ccf87ad9bf17fbc",
+            "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+            "ir": "6ec6a51549f1666d6b2e1d4ace2c109489a53f371244aa37a6f01b1e021d584e",
+            "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+            "module": "Gauge",
+            "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+            "review": null,
+            "route": "ordinary",
+            "runtime": {
+              "bytes": 1676845,
+              "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+            "side": "f02d96198bf83720466ce18c5935a65c3a630154cdccbb641aab19ca58f5f5fc",
+            "tree": "fbd3f2e44dd11fa2958968f59b8b8d2893c3b35cb86168fc73c086f4272fe2b6"
+          },
+          {
+            "binding": "5be03ac5328529af50658c3f370ebf3e44e0e9bd0bcb7a4bab248ed08629c5ca",
+            "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "component": {
+              "bytes": 20566,
+              "path": "@example-gauge-records-1.0.0.tgz",
+              "sha256": "e94f15f60693fe1520aeda65764559806c0bc8efe9b0bec40ae742b32be3b23c"
+            },
+            "declarations": "b610a1342ac60be513ad6b72242b64e0d2b0d4a1e32532b96ccf87ad9bf17fbc",
+            "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+            "ir": "893001a7bc05a28b0c751e6866ff1ab96eec9a70544251562abb5c80cfd70fac",
+            "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+            "module": "Gauge",
+            "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+            "review": "893001a7bc05a28b0c751e6866ff1ab96eec9a70544251562abb5c80cfd70fac",
+            "route": "reviewed",
+            "runtime": {
+              "bytes": 1676845,
+              "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+            "side": "fb327ffd565ff58058c6a9e794eb60ea0ca9cfa15af4644cbfba39539ef1f22f",
+            "tree": "2fc47ec1e5dd343966f75f45cc4388c6e887b8825dcac09f32eef5f9401c1e64"
+          }
+        ],
+        "schemaVersion": 1,
+        "scope": "twice-built-npm-Gauge",
+        "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+      },
+      "hosted": {
+        "builds": "63b227dcee4b3aa160b42ec8bfe2bf7cff69ea6f4e7f74e76cf0b80a13e42720",
+        "groups": {
+          "browser": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "60597b95d4cc19f9b7dcf2e9f54f94d2babd052bd298176f6407c0cb2d87a7bd",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "4a4d9fb1438b61dd4260a22b50e81da0ce1f8342007516de77d7a5dc65182663",
+                    "integrity": "sha512-mkG6QiyAOY954Nq4w0bBMHUndy+PtBtZXDa+e2AuvahjW+dJd5s/ONtWQofc0dbCf3EN3KRlj/sSSI4Kdk5yHQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+                "f02d96198bf83720466ce18c5935a65c3a630154cdccbb641aab19ca58f5f5fc"
+              ]
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "e94f15f60693fe1520aeda65764559806c0bc8efe9b0bec40ae742b32be3b23c",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "999c8299ffd9f14bc44f909d0eb16ac56321688d53d9b0657ba8c137bd574171",
+                    "integrity": "sha512-dwk8GQWgc1SEc3t5VlmZuAJnHbckl00033x78c+fOBKI+9e6dJRTqizGldsTcfzcLBjIM+mX0pr5D06V1to+eQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+                "fb327ffd565ff58058c6a9e794eb60ea0ca9cfa15af4644cbfba39539ef1f22f"
+              ]
+            }
+          ],
+          "node": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "60597b95d4cc19f9b7dcf2e9f54f94d2babd052bd298176f6407c0cb2d87a7bd",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "4a4d9fb1438b61dd4260a22b50e81da0ce1f8342007516de77d7a5dc65182663",
+                    "integrity": "sha512-mkG6QiyAOY954Nq4w0bBMHUndy+PtBtZXDa+e2AuvahjW+dJd5s/ONtWQofc0dbCf3EN3KRlj/sSSI4Kdk5yHQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "e94f15f60693fe1520aeda65764559806c0bc8efe9b0bec40ae742b32be3b23c",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "999c8299ffd9f14bc44f909d0eb16ac56321688d53d9b0657ba8c137bd574171",
+                    "integrity": "sha512-dwk8GQWgc1SEc3t5VlmZuAJnHbckl00033x78c+fOBKI+9e6dJRTqizGldsTcfzcLBjIM+mX0pr5D06V1to+eQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            }
+          ]
+        },
+        "module": "Gauge",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "scope": "repaired-named-sync-clients",
+        "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+      },
+      "independent": {
+        "builds": "63b227dcee4b3aa160b42ec8bfe2bf7cff69ea6f4e7f74e76cf0b80a13e42720",
+        "groups": {
+          "browser": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "60597b95d4cc19f9b7dcf2e9f54f94d2babd052bd298176f6407c0cb2d87a7bd",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "4a4d9fb1438b61dd4260a22b50e81da0ce1f8342007516de77d7a5dc65182663",
+                    "integrity": "sha512-mkG6QiyAOY954Nq4w0bBMHUndy+PtBtZXDa+e2AuvahjW+dJd5s/ONtWQofc0dbCf3EN3KRlj/sSSI4Kdk5yHQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+                "f02d96198bf83720466ce18c5935a65c3a630154cdccbb641aab19ca58f5f5fc"
+              ]
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": false,
+                        "peerLevel": 24
+                      },
+                      "recovered": 6,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "copy": true,
+                        "originalError": true,
+                        "partialResultRejected": true,
+                        "peerFirst": true,
+                        "peerLevel": 24
+                      },
+                      "recovered": 18,
+                      "rejected": [
+                        "lookalike",
+                        "wrong-class"
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "e94f15f60693fe1520aeda65764559806c0bc8efe9b0bec40ae742b32be3b23c",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "999c8299ffd9f14bc44f909d0eb16ac56321688d53d9b0657ba8c137bd574171",
+                    "integrity": "sha512-dwk8GQWgc1SEc3t5VlmZuAJnHbckl00033x78c+fOBKI+9e6dJRTqizGldsTcfzcLBjIM+mX0pr5D06V1to+eQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+                "fb327ffd565ff58058c6a9e794eb60ea0ca9cfa15af4644cbfba39539ef1f22f"
+              ]
+            }
+          ],
+          "node": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "60597b95d4cc19f9b7dcf2e9f54f94d2babd052bd298176f6407c0cb2d87a7bd",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "4a4d9fb1438b61dd4260a22b50e81da0ce1f8342007516de77d7a5dc65182663",
+                    "integrity": "sha512-mkG6QiyAOY954Nq4w0bBMHUndy+PtBtZXDa+e2AuvahjW+dJd5s/ONtWQofc0dbCf3EN3KRlj/sSSI4Kdk5yHQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "copy": true,
+                    "originalError": true,
+                    "partialResultRejected": true,
+                    "peerFirst": false,
+                    "peerLevel": 24
+                  },
+                  "recovered": 6,
+                  "rejected": [
+                    "lookalike",
+                    "wrong-class"
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "copy": true,
+                      "originalError": true,
+                      "partialResultRejected": true,
+                      "peerFirst": false,
+                      "peerLevel": 24
+                    },
+                    "recovered": 6,
+                    "rejected": [
+                      "lookalike",
+                      "wrong-class"
+                    ]
+                  },
+                  "typedLevel": 11
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+              "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+              "resolved": {
+                "direct": {
+                  "@example/gauge-records": "1.0.0",
+                  "@example/record-peer": "1.0.0"
+                },
+                "packages": {
+                  "@example/gauge-records": {
+                    "archive": "e94f15f60693fe1520aeda65764559806c0bc8efe9b0bec40ae742b32be3b23c",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "999c8299ffd9f14bc44f909d0eb16ac56321688d53d9b0657ba8c137bd574171",
+                    "integrity": "sha512-dwk8GQWgc1SEc3t5VlmZuAJnHbckl00033x78c+fOBKI+9e6dJRTqizGldsTcfzcLBjIM+mX0pr5D06V1to+eQ==",
+                    "version": "1.0.0"
+                  },
+                  "@example/record-peer": {
+                    "archive": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "28495999d89223497ef05f5321d580482be983d188d5004a57ee55f892b27f94",
+                    "integrity": "sha512-xQy9DQBXMivJr3tvTtCeCzJ+rur2k8uShkiYT3gOtjVpKmNyEPuXp6JZxvNvhk5xRXtCz5kQj/0w5Z0Bc6dGAQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+                "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+                "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            }
+          ]
+        },
+        "module": "Gauge",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "scope": "repaired-named-sync-clients",
+        "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+      },
+      "module": "Gauge",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "provenance": {
+        "attempt": 1,
+        "bytes": 10131011,
+        "digest": "sha256:36ba3856c81d668fa3180dc378950080676b408377d1c9f12998ecad4e6cec72",
+        "job": 150692326387,
+        "log": "b2a592110a8683bc39a361d3d197b35648577c60b3d8e105fc4b9670495a9ce9",
+        "run": 48993220268,
+        "upload": 16624458904
+      },
+      "scope": "replayed-repaired-named-sync-gap",
+      "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+    },
+    "Pulls": {
+      "builds": {
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "rows": [
+          {
+            "binding": "22cadbff7f2bf3d4dae2f10fd2c47e56d9103fb9bd74ca17314b95b40c6bf63c",
+            "broker": null,
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "component": {
+              "bytes": 15257,
+              "path": "@example-pulls-1.0.0.tgz",
+              "sha256": "290d077c22d7580f6ffc141501c1885ef01e3340301161e6d0a27642e67a6ea5"
+            },
+            "declarations": "1c36f61178326700eb178740482f6c82b4db797b854010b80cd78d8701ee8058",
+            "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+            "ir": "223e658dfaf206801f398c25ef1dcec9d932216287f28e11822881d3ede7b908",
+            "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+            "module": "Pulls",
+            "receipt": "6bf62b57beaec14a1c3377c75d396449706fbf723ebad88f8096205095e3bb3f",
+            "review": null,
+            "route": "ordinary",
+            "runtime": {
+              "bytes": 1676845,
+              "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+            "side": "4397214e7e0bb4f3bb7a257c3d33a9071d5955df791023253f345c5250927184",
+            "tree": "2bc2123df73d0041ed1abaf18d7506de69a76535763c7eecd1d007e2de36eba5"
+          },
+          {
+            "binding": "12195e29c09248da519c7be4e4f9ad1e29c37bc3a50089fe3ebd2da44b8332f2",
+            "broker": null,
+            "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "component": {
+              "bytes": 15484,
+              "path": "@example-pulls-1.0.0.tgz",
+              "sha256": "3355878f38a3287c384eb5b83a47f602aabfdaf455d776b80a0e1affd152587e"
+            },
+            "declarations": "1488bd2c65e5ee821422799e4c7c6268273d28deba61b996615b0dd930f8cb8a",
+            "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+            "ir": "62fc1424546cb147a85d2cb96b9a24754c69b74d7bda0e66233f8a600860082b",
+            "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+            "module": "Pulls",
+            "receipt": "4e74b43b8077c0f8a4b00cbbe53a3715297ecc8375a5e86e58562931edef2b10",
+            "review": "62fc1424546cb147a85d2cb96b9a24754c69b74d7bda0e66233f8a600860082b",
+            "route": "reviewed",
+            "runtime": {
+              "bytes": 1676845,
+              "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+            "side": "844eef8a46cae4d2c87153ba69f685555ec39fcf8b399cf0badc2402171e0360",
+            "tree": "fc5c1b2b004402fb586ce615cefb5d590dea7f26305c11b32fdfffb5e0cd5d94"
+          }
+        ],
+        "schemaVersion": 1,
+        "scope": "twice-built-npm-Pulls",
+        "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+      },
+      "hosted": {
+        "builds": "f448470a9304f181b897102c17b2eefd925674e73f2abbb983305d2bd4498e15",
+        "groups": {
+          "browser": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "6bf62b57beaec14a1c3377c75d396449706fbf723ebad88f8096205095e3bb3f",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "290d077c22d7580f6ffc141501c1885ef01e3340301161e6d0a27642e67a6ea5",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "6054bb08ad11e33a7a0dfda88a9448cc290ae586660745cb988029324f051537",
+                    "integrity": "sha512-P5F5e9gFPcwS2/pMnxJ7J3Iuz931HhOhIyIPlHSxHSL1iepYzXSAKtUtHDDH57ai/O+Sr+Rnm+mX8qg4Rrfp4g==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "4397214e7e0bb4f3bb7a257c3d33a9071d5955df791023253f345c5250927184",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ]
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "4e74b43b8077c0f8a4b00cbbe53a3715297ecc8375a5e86e58562931edef2b10",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "3355878f38a3287c384eb5b83a47f602aabfdaf455d776b80a0e1affd152587e",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "3f9f338b79df56cb8bc83ca8f29761cfdc224c9b91c8010e23f5ede8052c948e",
+                    "integrity": "sha512-gaZodwjyr0nHKZFbBmzm9TnDwXaziwSEqzmxwx9ouurHM5TJFeaAGYIIClRhf1BzQrpoue3KCI40nh58hzVViQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "844eef8a46cae4d2c87153ba69f685555ec39fcf8b399cf0badc2402171e0360",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ]
+            }
+          ],
+          "node": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "receipt": "6bf62b57beaec14a1c3377c75d396449706fbf723ebad88f8096205095e3bb3f",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "290d077c22d7580f6ffc141501c1885ef01e3340301161e6d0a27642e67a6ea5",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "6054bb08ad11e33a7a0dfda88a9448cc290ae586660745cb988029324f051537",
+                    "integrity": "sha512-P5F5e9gFPcwS2/pMnxJ7J3Iuz931HhOhIyIPlHSxHSL1iepYzXSAKtUtHDDH57ai/O+Sr+Rnm+mX8qg4Rrfp4g==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "receipt": "4e74b43b8077c0f8a4b00cbbe53a3715297ecc8375a5e86e58562931edef2b10",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "3355878f38a3287c384eb5b83a47f602aabfdaf455d776b80a0e1affd152587e",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "3f9f338b79df56cb8bc83ca8f29761cfdc224c9b91c8010e23f5ede8052c948e",
+                    "integrity": "sha512-gaZodwjyr0nHKZFbBmzm9TnDwXaziwSEqzmxwx9ouurHM5TJFeaAGYIIClRhf1BzQrpoue3KCI40nh58hzVViQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            }
+          ]
+        },
+        "module": "Pulls",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "scope": "repaired-named-sync-clients",
+        "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+      },
+      "independent": {
+        "builds": "f448470a9304f181b897102c17b2eefd925674e73f2abbb983305d2bd4498e15",
+        "groups": {
+          "browser": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "6bf62b57beaec14a1c3377c75d396449706fbf723ebad88f8096205095e3bb3f",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "290d077c22d7580f6ffc141501c1885ef01e3340301161e6d0a27642e67a6ea5",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "6054bb08ad11e33a7a0dfda88a9448cc290ae586660745cb988029324f051537",
+                    "integrity": "sha512-P5F5e9gFPcwS2/pMnxJ7J3Iuz931HhOhIyIPlHSxHSL1iepYzXSAKtUtHDDH57ai/O+Sr+Rnm+mX8qg4Rrfp4g==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "4397214e7e0bb4f3bb7a257c3d33a9071d5955df791023253f345c5250927184",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ]
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "engines": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 202,
+                      "items": [
+                        0
+                      ]
+                    },
+                    "react": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    },
+                    "worker": {
+                      "baseline": {
+                        "closes": 7,
+                        "pulls": 13
+                      },
+                      "cost": 302,
+                      "items": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "receipt": "4e74b43b8077c0f8a4b00cbbe53a3715297ecc8375a5e86e58562931edef2b10",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "3355878f38a3287c384eb5b83a47f602aabfdaf455d776b80a0e1affd152587e",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "3f9f338b79df56cb8bc83ca8f29761cfdc224c9b91c8010e23f5ede8052c948e",
+                    "integrity": "sha512-gaZodwjyr0nHKZFbBmzm9TnDwXaziwSEqzmxwx9ouurHM5TJFeaAGYIIClRhf1BzQrpoue3KCI40nh58hzVViQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3",
+              "wasm": [
+                "844eef8a46cae4d2c87153ba69f685555ec39fcf8b399cf0badc2402171e0360",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ]
+            }
+          ],
+          "node": [
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "receipt": "6bf62b57beaec14a1c3377c75d396449706fbf723ebad88f8096205095e3bb3f",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "290d077c22d7580f6ffc141501c1885ef01e3340301161e6d0a27642e67a6ea5",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "6054bb08ad11e33a7a0dfda88a9448cc290ae586660745cb988029324f051537",
+                    "integrity": "sha512-P5F5e9gFPcwS2/pMnxJ7J3Iuz931HhOhIyIPlHSxHSL1iepYzXSAKtUtHDDH57ai/O+Sr+Rnm+mX8qg4Rrfp4g==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "ordinary",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            },
+            {
+              "after": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "before": {
+                "js": {
+                  "baseline": {
+                    "closes": 7,
+                    "pulls": 13
+                  },
+                  "cost": 202,
+                  "items": [
+                    0
+                  ]
+                },
+                "typed": {
+                  "observed": {
+                    "baseline": {
+                      "closes": 7,
+                      "pulls": 13
+                    },
+                    "cost": 202,
+                    "items": [
+                      0
+                    ]
+                  },
+                  "phases": [
+                    "open",
+                    "pull λ"
+                  ],
+                  "seen": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+              "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+              "emitted": "5a4eb720d9d6d06c0367e6faf637ab3ec4f3d770a7b92e961243f4a00ef59b91",
+              "receipt": "4e74b43b8077c0f8a4b00cbbe53a3715297ecc8375a5e86e58562931edef2b10",
+              "resolved": {
+                "direct": {
+                  "@example/pulls": "1.0.0"
+                },
+                "packages": {
+                  "@example/pulls": {
+                    "archive": "3355878f38a3287c384eb5b83a47f602aabfdaf455d776b80a0e1affd152587e",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "3f9f338b79df56cb8bc83ca8f29761cfdc224c9b91c8010e23f5ede8052c948e",
+                    "integrity": "sha512-gaZodwjyr0nHKZFbBmzm9TnDwXaziwSEqzmxwx9ouurHM5TJFeaAGYIIClRhf1BzQrpoue3KCI40nh58hzVViQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              },
+              "route": "reviewed",
+              "sources": {
+                "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+                "calls.mjs": "f5394151aa08db834ae8936e6e212e1dfe7440bba1a8c0fd5c557b015cee9af5",
+                "original.mjs": "d9f54fcd48d74f05328b8c4462c4c9faed386c9876c991306813fbc883351937",
+                "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+                "typed.mts": "bdb762cb5a2b939c330ff9d8f4526eefda2bb67f314dec28019f468624e74921",
+                "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+              },
+              "tsc": "5.9.3"
+            }
+          ]
+        },
+        "module": "Pulls",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "scope": "repaired-named-sync-clients",
+        "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+      },
+      "module": "Pulls",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "provenance": {
+        "attempt": 1,
+        "bytes": 6747124,
+        "digest": "sha256:6a15caf85a4fd0fe355c5d7be3611041ba0591225e34c2d0d303e6823baf9e21",
+        "job": 150692326387,
+        "log": "b2a592110a8683bc39a361d3d197b35648577c60b3d8e105fc4b9670495a9ce9",
+        "run": 48993220268,
+        "upload": 16624907363
+      },
+      "scope": "replayed-repaired-named-sync-gap",
+      "verifier": "2656eaf93a38a30d7679aeef1153984e64489edb"
+    }
+  }
+}

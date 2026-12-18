@@ -1,0 +1,440 @@
+{
+  "builds": {
+    "history": "32b2d447c0bfc247a3ac884e38d050cba31fce6a35008810b2a9065b509f9b4c",
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "rows": [
+      {
+        "builds": [
+          {
+            "archives": {
+              "php-native": [
+                {
+                  "bytes": 51354643,
+                  "path": "archives/example-specialized-1.0.0-linux-x86_64.zip",
+                  "sha256": "5eebd837be816497e390371122d0056c752a7a938e3fdef3b5e85605b4e40916"
+                }
+              ]
+            },
+            "author": "06380e8bb1d2c3821d9087a77091d78230e65b352f91ed8aac5c8a8e34912aca",
+            "binding": "c168b456aa22f6122b77e1a1a775cc30abdaca40ee7bc49d6800772259095016",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "f13c448c2e2da2c7a2672da3402ed5f656c331378e61ace77c82faea759ec55f",
+            "model": "90caa50b68fbcd957dc4afa0b35ca99f790b78a9f902484316e2aada5f073484",
+            "output": "0dc501570626a3c1d58e4ced34f44323a35a314aeb81ad1c56d37d3334b5c8cf",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "37a383ab98b5e5cc6cac62119327f515afd0fce0035a9d8bd7cf9efb9cf936c2",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "php-native"
+            ],
+            "tree": "29efc1ec8bbca2cab0ec16f7cbbaa445da78a519a5d6c643189ce48a0e70685f"
+          },
+          {
+            "archives": {
+              "php-native": [
+                {
+                  "bytes": 51354643,
+                  "path": "archives/example-specialized-1.0.0-linux-x86_64.zip",
+                  "sha256": "5eebd837be816497e390371122d0056c752a7a938e3fdef3b5e85605b4e40916"
+                }
+              ]
+            },
+            "author": "11c9c79c373550afad3bc97b876aeb3d0a0ae8d3ef95dfc1e70921c8f2491779",
+            "binding": "c168b456aa22f6122b77e1a1a775cc30abdaca40ee7bc49d6800772259095016",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "f13c448c2e2da2c7a2672da3402ed5f656c331378e61ace77c82faea759ec55f",
+            "model": "90caa50b68fbcd957dc4afa0b35ca99f790b78a9f902484316e2aada5f073484",
+            "output": "0a8ee87848f5c89f6876b42eaeeb37364665a61b95b1458bceb900484092ddf0",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "37a383ab98b5e5cc6cac62119327f515afd0fce0035a9d8bd7cf9efb9cf936c2",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "php-native"
+            ],
+            "tree": "29efc1ec8bbca2cab0ec16f7cbbaa445da78a519a5d6c643189ce48a0e70685f"
+          }
+        ],
+        "group": "54d22f064dd8d0329efaca9d01f94057701ef4b5764b0e79a2746e887d852efd",
+        "observed": {
+          "archive": "5eebd837be816497e390371122d0056c752a7a938e3fdef3b5e85605b4e40916",
+          "outputs": [
+            [
+              {
+                "strict": "specialization-ok:2020\n",
+                "weak": "specialization-ok:2020\n"
+              },
+              {
+                "strict": "specialization-ok:2020\n",
+                "weak": "specialization-ok:2020\n"
+              }
+            ],
+            [
+              {
+                "strict": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n",
+                "weak": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+              },
+              {
+                "strict": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n",
+                "weak": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+              }
+            ]
+          ]
+        },
+        "route": "ordinary-source",
+        "trials": [
+          {
+            "original": "7c4eb1c5c5043504d2de5b29be3b8b94c279898afba8feb2acb47d7b27a6394c",
+            "semantic": "a124d6bcfac910c98af859a3ec65add10137448003c33fe9895dbea0909bd37c"
+          },
+          {
+            "original": "34b62550c5347195bc722c04400cba52ccbd957326fba8eb0b1a141d2bb36a22",
+            "semantic": "a124d6bcfac910c98af859a3ec65add10137448003c33fe9895dbea0909bd37c"
+          }
+        ]
+      },
+      {
+        "builds": [
+          {
+            "archives": {
+              "php-native": [
+                {
+                  "bytes": 51357817,
+                  "path": "archives/example-specialized-1.0.0-linux-x86_64.zip",
+                  "sha256": "172225cedb22eae6418b1aacd4de21879e3f3ffe04fe69d3108a45312ee38440"
+                }
+              ]
+            },
+            "author": "2242c887daafbcaae09577cd08414f7cfe209c80e25baa68a6e0aa95f2b37864",
+            "binding": "00ce7b6b4f06d31d3702c53c2a36dd6a740241d045288ad2d52cad204f6bbdea",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "6afb6323de89710d9e37d08ca5e8b46eac719f56381a37477930ffff1a8f9f3b",
+            "model": "078a0dd68c1e50b81ac2df5d81dfa38431fdc0d73e7a571b8e4f9322bfdc86cc",
+            "output": "14d5b11324b9e976f419aa81cf24cf2b52f4c8fea5143bbc5cd5404cfa143288",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "24d60a453cc9c8ca7018fe135749e2f4bb7ca31b377261282261ceeed54f7d2a",
+            "review": "9eeaf66d36179833abfec6748f5bf666760af36d29a7fcbe3577e99ab956d97e",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "php-native"
+            ],
+            "tree": "87b984ac12240f6d386f5444856587e4763592487c5122304137fc30a199c4ba"
+          },
+          {
+            "archives": {
+              "php-native": [
+                {
+                  "bytes": 51357817,
+                  "path": "archives/example-specialized-1.0.0-linux-x86_64.zip",
+                  "sha256": "172225cedb22eae6418b1aacd4de21879e3f3ffe04fe69d3108a45312ee38440"
+                }
+              ]
+            },
+            "author": "0cad90c8be1555f65558e7e75456227987006f40b804937e77b3321c884978cc",
+            "binding": "00ce7b6b4f06d31d3702c53c2a36dd6a740241d045288ad2d52cad204f6bbdea",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "6afb6323de89710d9e37d08ca5e8b46eac719f56381a37477930ffff1a8f9f3b",
+            "model": "078a0dd68c1e50b81ac2df5d81dfa38431fdc0d73e7a571b8e4f9322bfdc86cc",
+            "output": "7a3a7bda3dafcb43ba371cc367a41bfdd8ef20a480f96e52e77d3f942964b857",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "24d60a453cc9c8ca7018fe135749e2f4bb7ca31b377261282261ceeed54f7d2a",
+            "review": "9eeaf66d36179833abfec6748f5bf666760af36d29a7fcbe3577e99ab956d97e",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "php-native"
+            ],
+            "tree": "87b984ac12240f6d386f5444856587e4763592487c5122304137fc30a199c4ba"
+          }
+        ],
+        "group": "b5263d2ca82b7b313f50741b0042073cc0a7b63a6fa9c2f29a806dac4fceb10f",
+        "observed": {
+          "archive": "172225cedb22eae6418b1aacd4de21879e3f3ffe04fe69d3108a45312ee38440",
+          "outputs": [
+            [
+              {
+                "strict": "specialization-ok:2020\n",
+                "weak": "specialization-ok:2020\n"
+              },
+              {
+                "strict": "specialization-ok:2020\n",
+                "weak": "specialization-ok:2020\n"
+              }
+            ],
+            [
+              {
+                "strict": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n",
+                "weak": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+              },
+              {
+                "strict": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n",
+                "weak": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+              }
+            ]
+          ]
+        },
+        "route": "reviewed-ir",
+        "trials": [
+          {
+            "original": "22afa5353a41a8918d1fb6614537994b069220967ac588038a80a5fe5e53f0c7",
+            "semantic": "c4e558ccd43513971c1a2268df612a7953e9493e2e5601a2c2d772e4ef3f2233"
+          },
+          {
+            "original": "ddb9f6f9b09dd5a493f1cff265659c675514577b76026bd60157d8d0806968fb",
+            "semantic": "c4e558ccd43513971c1a2268df612a7953e9493e2e5601a2c2d772e4ef3f2233"
+          }
+        ]
+      }
+    ],
+    "suite": "specializations",
+    "verifier": "37bdebfb4c3f11dd52f69acb0d5c135cbe599ee2"
+  },
+  "comparison": "bd865cc96041acccc48e78f5597ffe667e4a07de17cd600b3ed0f09764215af3",
+  "groups": "d649d907a582a2533deca0cba584ca03951712c24e69cb6780837f42cae0200a",
+  "hosted": {
+    "attempt": 1,
+    "job": 150943307393,
+    "log": "6667f17d950b937c188d9aa5314757f29b8337b7115cca5f9e50e661b77a195d",
+    "run": 49070690801,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 51504374,
+        "digest": "sha256:2e9c3757ccf8ac24a745cd114f2044146d6b5ba58ce68309ff09534c5b38da7c",
+        "upload": 16658272539
+      },
+      "reviewed-ir": {
+        "bytes": 51584496,
+        "digest": "sha256:24c4287b850b8d65aec9ac7a0dafa8a98adab20a5a5c5c5fcc6c413f2a6395d4",
+        "upload": 16657474822
+      }
+    }
+  },
+  "installs": [
+    {
+      "archive": {
+        "bytes": 51354643,
+        "path": "archives/example-specialized-1.0.0-linux-x86_64.zip",
+        "sha256": "5eebd837be816497e390371122d0056c752a7a938e3fdef3b5e85605b4e40916"
+      },
+      "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+      "observations": [
+        {
+          "caller": "original",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/specialized": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/specialized": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "6e9aa1f349f2f1f0b6c882b78cfec32bcd1951d04c3ca47b0c856425bc741bf3",
+            "weak": "576f2343ef6f1d74fd36af79627124739d33094b30c15cc112eface72cc7212b"
+          }
+        },
+        {
+          "caller": "boundary",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/specialized": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/specialized": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "e7775cb1d8849c1f190c280211e81240d37207768c39115ee013bec655782b64",
+            "weak": "31a114fc61fae8ec91745dd8fb403bd9b92f47e7f878239c5f67a1c7155abfbe"
+          }
+        }
+      ],
+      "receipt": "37a383ab98b5e5cc6cac62119327f515afd0fce0035a9d8bd7cf9efb9cf936c2",
+      "route": "ordinary-source"
+    },
+    {
+      "archive": {
+        "bytes": 51357817,
+        "path": "archives/example-specialized-1.0.0-linux-x86_64.zip",
+        "sha256": "172225cedb22eae6418b1aacd4de21879e3f3ffe04fe69d3108a45312ee38440"
+      },
+      "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+      "observations": [
+        {
+          "caller": "original",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/specialized": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "specialization-ok:2020\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/specialized": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "6e9aa1f349f2f1f0b6c882b78cfec32bcd1951d04c3ca47b0c856425bc741bf3",
+            "weak": "576f2343ef6f1d74fd36af79627124739d33094b30c15cc112eface72cc7212b"
+          }
+        },
+        {
+          "caller": "boundary",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/specialized": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                },
+                "weak": {
+                  "api": "2f82eeee978f276a0e0d7c192fc550859f9dc5f012eecd0cd3b3c36611aa920a",
+                  "component": "77c9ac4fb58c91af4d203f758c7e7423cb43a0b3a25b1871739311cb8f5142fd",
+                  "stdout": "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/specialized": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "e7775cb1d8849c1f190c280211e81240d37207768c39115ee013bec655782b64",
+            "weak": "31a114fc61fae8ec91745dd8fb403bd9b92f47e7f878239c5f67a1c7155abfbe"
+          }
+        }
+      ],
+      "receipt": "24d60a453cc9c8ca7018fe135749e2f4bb7ca31b377261282261ceeed54f7d2a",
+      "route": "reviewed-ir"
+    }
+  ],
+  "scope": "stock-repaired-composer-signatures",
+  "suite": "specializations"
+}

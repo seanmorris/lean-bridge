@@ -1,0 +1,141 @@
+{
+  "author": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "historicalReview": {
+      "archive": "04ed46cb02350693cea7c43a136b745d9222c5dc8dfece6ae9f892d6b6d2d508",
+      "sha256": "eda8afb87802fbd334660827ebadef9065e48cb9bc651b0663946abbe014cf0e"
+    },
+    "profile": "native-wit-object-io-v1",
+    "rows": {
+      "ordinary": {
+        "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+        "configuration": "90d972ab70ebb49b3cd3fcc86ef87070444e17a96a592e738246ede83d960ae1",
+        "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153",
+        "tree": "f46016acb063eca960aa0101075167e1d3ec212f0c24bf451654f9b46204384d"
+      },
+      "peer": {
+        "archive": "dacad921550de43c131862a1e462d4935d06092c39e421d0c4de7e9e51209817",
+        "configuration": "665a4d42ac29a521bc89c1885d24a9d6b99edc520e8ee0dbe829c31995b74309",
+        "receipt": "22ba521600d96c61b4ea098ce7569c265fe81e926d181c021a90f4f8dc825635",
+        "tree": "00027cde857017c605c239c52509f7cbab78118336303b80da2e567003236002"
+      },
+      "reviewed": {
+        "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+        "configuration": "97ca8e6942dd8f634b58a792602737d6f847b1b97b33855100d6f9a4b051975a",
+        "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96",
+        "tree": "2841215a525c1095e89ac737eac82a6b3f4d33b9b089aed3ae63c19b1ec2de66"
+      }
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "client": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "cases": {
+      "ordinary": {
+        "peerFirst": 42,
+        "standalone": 42,
+        "workshopFirst": 42
+      },
+      "reviewed": {
+        "peerFirst": 42,
+        "standalone": 42,
+        "workshopFirst": 42
+      }
+    },
+    "client": "ed258c0ef696faceee6293d9fc9b2abdf81291fd094570d79b74af92c788b788",
+    "guests": {
+      "objects": "49fe780511feffabd9df54099354ea9e14053e61af5c93620c36f91f090f47a8",
+      "peers": "5117ae15eca1104ee3a7935cf2ce1609e0518825f8a9c7d01790c84db6d20942",
+      "solo": "cd65d6c5258b651328b5c9c7b52a05dfb1c685c61cca79ce7b7fc48bf74b89e2"
+    },
+    "packages": {
+      "ordinary": {
+        "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+        "command": "bin/workshop-run",
+        "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+        "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153",
+        "runpath": "$ORIGIN/../lib"
+      },
+      "peer": {
+        "archive": "dacad921550de43c131862a1e462d4935d06092c39e421d0c4de7e9e51209817",
+        "command": "bin/gauge-run",
+        "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+        "receipt": "22ba521600d96c61b4ea098ce7569c265fe81e926d181c021a90f4f8dc825635",
+        "runpath": "$ORIGIN/../lib"
+      },
+      "reviewed": {
+        "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+        "command": "bin/workshop-run",
+        "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+        "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96",
+        "runpath": "$ORIGIN/../lib"
+      }
+    },
+    "profile": "native-wit-object-io-v1"
+  },
+  "independent": {
+    "installedExecutions": 6,
+    "report": "a086cdf0fb1dd0ddedbdd3f913d07eff7122d2eb6f9096e7592fd3f92b7390a2",
+    "reprojectedArchives": 3
+  },
+  "origin": {
+    "attempt": 1,
+    "bytes": 183012741,
+    "digest": "sha256:13b56f39d4ec9dfdff2726f1aac660a03818b8bb538cdb14db113b2a5f2da7ec",
+    "job": 148927493693,
+    "log": "323009500189421293a922231f59fb7652818ea5886c4bad8dd70e18d90a88ba",
+    "run": 48480763100,
+    "upload": 16370162525
+  },
+  "profile": "native-wit-object-io-v1",
+  "routes": {
+    "ordinary": {
+      "api": "7c486c96620d9ebdb3641c20b554ebe9281802b8dfdfd818cf8639ca294dded6",
+      "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+      "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+      "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+      "inner": "5c05f58794baf0952d89dd7d5ed00ab60197adf201f76aaee69ddcf27c6be31a",
+      "members": 23,
+      "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "f46016acb063eca960aa0101075167e1d3ec212f0c24bf451654f9b46204384d"
+    },
+    "peer": {
+      "api": "249bd1bb9383af5ee75139fbe264b638cc872adcc99dcef3dc7d25c3515f50a4",
+      "archive": "dacad921550de43c131862a1e462d4935d06092c39e421d0c4de7e9e51209817",
+      "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+      "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+      "inner": "7c5c024b0f870ee5aa205a215801964cd86b7cf9efcd6e3aa4b372da545427ff",
+      "members": 23,
+      "receipt": "22ba521600d96c61b4ea098ce7569c265fe81e926d181c021a90f4f8dc825635",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "00027cde857017c605c239c52509f7cbab78118336303b80da2e567003236002"
+    },
+    "reviewed": {
+      "api": "178ead1969c71436a534ea545fc5b135b73b8897825eb5cb8b24ed544fe6e964",
+      "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+      "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+      "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+      "inner": "fddc7236d21b00ee6eadec38851dc519ce997caefa1fe4acd3aae17620d18a72",
+      "members": 24,
+      "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "2841215a525c1095e89ac737eac82a6b3f4d33b9b089aed3ae63c19b1ec2de66"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "hosted-wit-guest-owned-record-fields",
+  "tools": {
+    "attempt": "1",
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "cc": "13.3.0",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "libc": "glibc 2.39",
+    "node": "v22.23.5",
+    "run": "48480763100",
+    "sdk": "515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3",
+    "verifier": "a6b4e28f72a7a3d9de8ab187473dcf74bf158bae",
+    "wasmTools": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)"
+  },
+  "verifier": "a6b4e28f72a7a3d9de8ab187473dcf74bf158bae"
+}

@@ -12,6 +12,7 @@ import { nativeArtifactPaths } from "../build/native-artifacts.mjs";
 import { readVerifiedOwnedWitHost } from "../build/owned-wit-artifacts.mjs";
 import { readVerifiedSourceNotices } from "./source-notices.mjs";
 import { createDeterministicTarGzFromFiles } from "./deterministic-archive.mjs";
+import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "./linux-sdk-layout.mjs";
 
 /**
  * Package the generated public API, native dependencies and complete notices.
@@ -50,6 +51,7 @@ export const packageOwnedWasi = async options => {
 	await save("package-metadata.json", canonicalJson(compiledPackageMetadata(model.sourceIdentity)));
 	const cmakePackage = `LeanBridge${p.split("_").map(part => part[0].toUpperCase() + part.slice(1)).join("")}`;
 	const cmakeTarget = `LeanBridge::${p}`;
+	await save(sdkLayoutFile, sdkLayoutContents);
 	await save(`lib/pkgconfig/${name}-wit.pc`, `prefix=\${pcfiledir}/../..
 includedir=\${prefix}/include
 libdir=\${prefix}/lib
@@ -57,13 +59,14 @@ libdir=\${prefix}/lib
 Name: ${name}-wit
 Description: Compiled Lean ownership-aware WIT API and Wasmtime host
 Version: ${version}
-Libs: -L\${libdir} -Wl,-rpath,\${libdir} -l${p} -l:libgmp.so.10
+Libs: -L\${libdir} ${sdkPkgConfigOption} -l${p} -l:libgmp.so.10
 Cflags: -I\${includedir}
 `);
 	await save(`lib/cmake/${cmakePackage}/${cmakePackage}Config.cmake`, `get_filename_component(_LB_PREFIX "\${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 if(NOT TARGET ${cmakeTarget})
   add_library(${cmakeTarget} SHARED IMPORTED)
   set_target_properties(${cmakeTarget} PROPERTIES
+    ${sdkCmakeLinkProperty("${_LB_PREFIX}")}
     IMPORTED_LOCATION "\${_LB_PREFIX}/lib/${compiled.library}"
     INTERFACE_INCLUDE_DIRECTORIES "\${_LB_PREFIX}/include"
     INTERFACE_COMPILE_FEATURES "c_std_11"

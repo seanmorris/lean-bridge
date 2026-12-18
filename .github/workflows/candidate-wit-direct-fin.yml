@@ -1,0 +1,109 @@
+name: Exact installed WIT Fin releases via Wasmtime
+on: create
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-wit-direct-fin/{0}', github.sha) }}
+    name: Install both direct Fin component packages and exercise their Wasmtime hosts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check immutable WIT inputs and install pinned Lean and wasm-tools
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-wit-direct-fin.mjs "$PWD" --preflight
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+      - name: Build the pinned Wasmtime C API
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            set -euo pipefail
+            test "$(uname -sm)" = 'Linux x86_64'
+            mkdir -p build
+            test ! -e build/wasmtime-c-api && test ! -L build/wasmtime-c-api
+            WASMTIME_CAPI_STAGING=$(mktemp -d build/wasmtime-c-api.XXXXXX)
+            trap 'rm -rf -- "$WASMTIME_CAPI_STAGING"' EXIT
+            bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$WASMTIME_CAPI_STAGING/wasmtime.tar.xz"
+            mkdir "$WASMTIME_CAPI_STAGING/unpacked"
+            tar -xJf "$WASMTIME_CAPI_STAGING/wasmtime.tar.xz" --strip-components=1 -C "$WASMTIME_CAPI_STAGING/unpacked"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/include/wasmtime.h"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/include/wasm.h"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.so"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.a"
+            mv -T "$WASMTIME_CAPI_STAGING/unpacked" build/wasmtime-c-api
+          )
+      - name: Run both clean builds and original and relocated Wasmtime clients
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38 LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools" LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-wit-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/wit-direct-fin"
+      - name: Retain ordinary-source WIT packages and both original installations
+        uses: actions/upload-artifact@v7
+        with:
+          name: wit-direct-fin-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: wit-direct-fin/ordinary-source/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain reviewed-ir WIT packages and both original installations
+        uses: actions/upload-artifact@v7
+        with:
+          name: wit-direct-fin-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: wit-direct-fin/reviewed-ir/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

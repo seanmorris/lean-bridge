@@ -1,0 +1,1420 @@
+{
+  "audit": "032fef3f208a863a0d6594cdec6334dc2f4b7b57f6f03484d62746d89c0a0873",
+  "bytesRead": 235012364,
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "objectsHashed": 2943,
+  "outcomes": {
+    "divergent-or-mixed-history": 19,
+    "exact-at-declared-revision": 28,
+    "only-later-first-parent-witnesses": 1272
+  },
+  "rows": [
+    {
+      "candidate": "405b8dd3832ead50d0de24704300193af67530bf5be5a7cd0616c26403b6eb0f",
+      "expected": "7870d2f344dc44d8b79562f9b00b98bec84264f11b1416b4268d593f6356dd99",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 89
+      },
+      "path": ".github/workflows/consumer-matrix.yml",
+      "witnesses": [
+        {
+          "commit": "ef4189c29dbb88ef033f08cb6f858c5dc789103d",
+          "oid": "671094bbade405a21db8a3333b00ea0bcb98543e"
+        }
+      ]
+    },
+    {
+      "candidate": "f82b3ddc5f383a836700cbf8054f0667908ddc8e7ba2f3fb77ba68a6cb3d61f4",
+      "expected": "bf209445a99582425f5df222dc202a967ffc0452ddbfa3e4c3156e3b3041b048",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 13
+      },
+      "path": ".github/workflows/perl-consumer.yml",
+      "witnesses": [
+        {
+          "commit": "3e478ac826c9e532cc7de01cc279d914159f116b",
+          "oid": "34ae12b2d1a9ae1a5198416e8769cb6b76b3ea0f"
+        }
+      ]
+    },
+    {
+      "candidate": "131ab91dd9a9b6ab71c0dbfc003b5b0b3d099169606d4ddf414bcbf3dc96069a",
+      "expected": "84825ad742c09575b44aa7018045558feeb049745ebda7fe26852c7d71979fce",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 18
+      },
+      "path": "config/checked-javascript.json",
+      "witnesses": [
+        {
+          "commit": "fa53424418e59add18d92a2bd8a46af9abd64015",
+          "oid": "0f4d7112bf9d2ffbf5e9e53f03d87b5699744477"
+        }
+      ]
+    },
+    {
+      "candidate": "b09add4dc15c917a44d1d9c7e72bcefcc3733db09d9500d29aaa6860986f32e7",
+      "expected": "d5d0e8ed9d42902f440b4caa9e72a7a2f997939dc3100308a35cc746ed1517ff",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 20
+      },
+      "path": "config/cli-package.v1.json",
+      "witnesses": [
+        {
+          "commit": "fa53424418e59add18d92a2bd8a46af9abd64015",
+          "oid": "f2bec834a1d3b7593e8401a4b06313c5c9efd3ea"
+        }
+      ]
+    },
+    {
+      "candidate": "880a891f89a1db94e8fe7227f33c30bcb2508ae0cebea50ec893abc3da70a1f2",
+      "expected": "ea96dfa8be5ae4742b8c747e9a3d544f3ed4a9d5a7b97917808b9dca6c52dad9",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/architecture/binding-ir.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "9cf6cc467f86720ce24fa3375806a4f0d7c214b1"
+        }
+      ]
+    },
+    {
+      "candidate": "fa565df813c380f26f2d88ad4cb9d846b868bae2c4a18b07d8eecbeaf4b37120",
+      "expected": "38399db8c5eeb448eb0e8b41852f42cdfae9527a35143fb5993fa68d6b538604",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 10
+      },
+      "path": "docs/architecture/cross-language-authoring.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "a2d1ae1cd8b59c6743f2c09ea9e4c66bf8485270"
+        }
+      ]
+    },
+    {
+      "candidate": "8a064a93eab4138275140c3afb5037626f36bf6ee746e4e7b257a81e0a295649",
+      "expected": "2b58f78e5e45ca5a9450510b163e8f7de1f2b24635e859bf68066de9be46fa90",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/consume/c.md",
+      "witnesses": [
+        {
+          "commit": "66d043bdab69a7c5e9636ef0d4e9fa1f1f91c732",
+          "oid": "59d3daf36daf7ac899c638b285191a11e142efbb"
+        }
+      ]
+    },
+    {
+      "candidate": "cdad3531d4b666253767d5998d88e90bcdfc43e805f66faf16d34d63bcf0ae7a",
+      "expected": "5372760db108888f2bedc0897fb095dcd0291d697a72d1f59eb33d34d59dc175",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/consume/cpp.md",
+      "witnesses": [
+        {
+          "commit": "c507f7fa875a996a5294354aa423def244360ea6",
+          "oid": "9b7aa6d61b57f1500e1da6fba8bfc25661d9aff5"
+        }
+      ]
+    },
+    {
+      "candidate": "126db2e440519d79aa4eee278a7a919b816401e4a8b0c5bbd8b289317afbfed4",
+      "expected": "859df6c5ce7fed62e0d3681fc5d56e5f840dc394e4f188ba84160ad8089c9624",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 5
+      },
+      "path": "docs/consume/dotnet.md",
+      "witnesses": [
+        {
+          "commit": "c507f7fa875a996a5294354aa423def244360ea6",
+          "oid": "58cea21a04e925e9368d319f85208bf938cb949d"
+        }
+      ]
+    },
+    {
+      "candidate": "9f7bf94ea744fbea4ef42214af96fce56720b67ea02c81662620d67f7f8691f1",
+      "expected": "3ee24d29032083193ff7d10175e3ab4717ec2d5843531a7e5c1c2fdcd71d1455",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 5
+      },
+      "path": "docs/consume/java.md",
+      "witnesses": [
+        {
+          "commit": "c507f7fa875a996a5294354aa423def244360ea6",
+          "oid": "1a7f954c543c6de7d2b24cf6981cdaba8a22b7b0"
+        }
+      ]
+    },
+    {
+      "candidate": "5ef8cac4a319723ede0a75fa6480de05058663efb21814580659c2548f28f590",
+      "expected": "ee43ef63a1bce5d72e79dcd166f04f3bcf81a324305a043d474c91faca1561e1",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 6
+      },
+      "path": "docs/consume/kotlin.md",
+      "witnesses": [
+        {
+          "commit": "c507f7fa875a996a5294354aa423def244360ea6",
+          "oid": "048b1369584ddc2169d2528377d9ba2f653a9a31"
+        }
+      ]
+    },
+    {
+      "candidate": "e6de09adabc3c5425d3f89a8f82651dab0cfe0702386de34bf695521b0eb5d1b",
+      "expected": "d81ed49d3723032d82c231e2005e8da91734d67c97fcf24e83ce19840b17bf62",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/consume/perl.md",
+      "witnesses": [
+        {
+          "commit": "66d043bdab69a7c5e9636ef0d4e9fa1f1f91c732",
+          "oid": "a8358fd2b021c969d3d48a3a1cdbbb5dbd9b02fa"
+        }
+      ]
+    },
+    {
+      "candidate": "a1ff8c2eae0076f424894dd79333da49e1ab4f05791330448caf256c196a810c",
+      "expected": "420aaa0b591457235d18ea654be531bf8f1ae401d4d6ae8c0dabfb53ae5fd447",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/consume/python.md",
+      "witnesses": [
+        {
+          "commit": "66d043bdab69a7c5e9636ef0d4e9fa1f1f91c732",
+          "oid": "c1d4b0c5b3b1cc0772f8b9870c35cb4d804cf09b"
+        }
+      ]
+    },
+    {
+      "candidate": "a3ad682c255ef0ef887608e0923717e887c1ce884bae07dc35f53c2f92119386",
+      "expected": "799a2d535a88c4ff1ae30719a5d649f44bac2ec304a182f9033a6feb696a30ea",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/consume/ruby.md",
+      "witnesses": [
+        {
+          "commit": "66d043bdab69a7c5e9636ef0d4e9fa1f1f91c732",
+          "oid": "37e829529d602dc0fc4dc66b2e1ad59a893bfc5f"
+        }
+      ]
+    },
+    {
+      "candidate": "d1d68a3a73f376924f3d55d83a255fc13b4e8ad7624abbf60b76078d8e802bc4",
+      "expected": "c4a26b96c67331d59133508cbcf711c44c976cb108bb3c75110c25764dbca702",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/consume/rust.md",
+      "witnesses": [
+        {
+          "commit": "c507f7fa875a996a5294354aa423def244360ea6",
+          "oid": "5d6eebbbf29f113a46a787655bd136ef0bbcd4a2"
+        }
+      ]
+    },
+    {
+      "candidate": "0e678f963558921d99bb0af77a870aee2c3ba83b83ac13b677dcb3bff5d82f8d",
+      "expected": "466268a1b48bf8fe52d4c3c86525eea4a04be22e05ff12a0805fab4ba3cefae8",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 2
+      },
+      "path": "docs/consume/wit-wasi.md",
+      "witnesses": [
+        {
+          "commit": "c507f7fa875a996a5294354aa423def244360ea6",
+          "oid": "01889d420a1afbba0813b3dceac940d69073f2e9"
+        }
+      ]
+    },
+    {
+      "candidate": "7f72544ad590ad2f10008b2c1d33f248bb0502f41a4650e7af5a0a838bcbeabb",
+      "expected": "1530571f2c11e74a373611c8acba76b4d4c1ec09efbc40d3495327f686087f7a",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 11
+      },
+      "path": "docs/contributing/testing.md",
+      "witnesses": [
+        {
+          "commit": "47e91bbe8334729de6b4734f9ad8679633af03a4",
+          "oid": "5e373572a680efe0f3fce0be2df82574b349e9ba"
+        }
+      ]
+    },
+    {
+      "candidate": "ecb43b3940e0a8b589ec1d00502ff83573bfd29779b5c6805627c2d6cd7715ec",
+      "expected": "083c655c7325bc16f6b71af4a404671ce7e32bd3abe3ed35f37abaeb496793ba",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 18
+      },
+      "path": "docs/lean/existing-package.md",
+      "witnesses": [
+        {
+          "commit": "66d043bdab69a7c5e9636ef0d4e9fa1f1f91c732",
+          "oid": "8bd15bb5be137d3825c45f9908538a482b721126"
+        }
+      ]
+    },
+    {
+      "candidate": "7e23945d7ac7f509d7c5e12dabf1aa44f052be266ce8be13a3647fb7cbb5b435",
+      "expected": "da9605dadd429f37c5eac3e6ad714364b73fbb2d77d21dab195cc5a5d4cd17f5",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 22
+      },
+      "path": "docs/lean/export-decisions.md",
+      "witnesses": [
+        {
+          "commit": "66d043bdab69a7c5e9636ef0d4e9fa1f1f91c732",
+          "oid": "58d680486bbfa63b972b1f150dbee2e08ab773b5"
+        }
+      ]
+    },
+    {
+      "candidate": "728d8cd7901ff44359e84480e1ca6e5323f86ea0db9b8a8a815e9675350d1d0d",
+      "expected": "72012a90110121834e457c51a4ddcf1ab2aa400eaaf1f1b63b30dbd11e5b3c06",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 6
+      },
+      "path": "docs/php.md",
+      "witnesses": [
+        {
+          "commit": "66d043bdab69a7c5e9636ef0d4e9fa1f1f91c732",
+          "oid": "28067f579efe16c67dc23d9237283b3f6de26d15"
+        }
+      ]
+    },
+    {
+      "candidate": "350ce4aa63d69710f56d328eb45a054e8e882a540ebcf897a31dda3e561a8454",
+      "expected": "17eb3a74694e6abe27437f1eb269328e86e53b3f53e13cd9e045a898130cd7e8",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 8
+      },
+      "path": "docs/publish/c.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "a83deef5c3d365b0ec67ab6005c779d67cecf515"
+        }
+      ]
+    },
+    {
+      "candidate": "814a0674c8b5efb3708fbfa4da27c824ba9bfe5a7b1ea2d5b9749a99c5474655",
+      "expected": "047e33c507605f67f398fdd3c54ba977f048e3ceb31268ed91da8bb79049df08",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 3
+      },
+      "path": "docs/publish/cargo.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "6e37833754f26ee16e897baf7cc49e98904a809d"
+        }
+      ]
+    },
+    {
+      "candidate": "9ea38af6c6cea656dc90392310e8c7117698fcf9b03f3b60e1fe8fd24b0f6288",
+      "expected": "510ac5839ba9e73fd595f39f8933fd20b4ca9e17dae2c41ece15b52d9656ad32",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 3
+      },
+      "path": "docs/publish/cpan.md",
+      "witnesses": [
+        {
+          "commit": "a031522d08d2130cb0d54ae33c39d0525bf1ee0c",
+          "oid": "718f75f9d24774ebdf552da5665dea16191a139a"
+        }
+      ]
+    },
+    {
+      "candidate": "bde3cc696b2f2b3a2d5643dbe62f2acc31bf61d85aab8f3c06aa638d655b4627",
+      "expected": "9f29633ee8e7da8383513015d96d0f6645e312d5e885882d08870a44ba7cdca6",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 8
+      },
+      "path": "docs/publish/cpp.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "90271eaf9d1e3e6b6a71f860f9ea6659ead516a5"
+        }
+      ]
+    },
+    {
+      "candidate": "90b669abfc642285b4f95d6ab99348520a1b51d1ade4a292d0449f49f76b2ff3",
+      "expected": "4a0502fd567ed0fdd841b1f66e108cb67fc3cc7d64350df132aafd7e8dfd0fa0",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 3
+      },
+      "path": "docs/publish/maven.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "ece64d69241a4e6f969cdb90fc332d34d55ea7a6"
+        }
+      ]
+    },
+    {
+      "candidate": "119e204f0f499f8b022ea871e37513fa750a5032993d7154e6db866085869aad",
+      "expected": "74a314917352d2ab5ade6762b03159f9385abed4fd74d9882ccd8298e2a3643c",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "docs/publish/npm.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "164866c0f030c4c570adf9f7c8e68ecfc7a7becd"
+        }
+      ]
+    },
+    {
+      "candidate": "78e6bd05bc6c496260de3fcff581927c62918a792f961be6153d7c39da339e94",
+      "expected": "cf2126fadc312a10a37393f91767f529f7f85fdfceaab1340e4b8e8d60ed0dab",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 3
+      },
+      "path": "docs/publish/nuget.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "59ebebc523ef01a60703738a533d4d5ec1fb4efd"
+        }
+      ]
+    },
+    {
+      "candidate": "7a1cfa32ae091a12e6e1a79cf739ae683cd306552b3abf52db81096ab04e9377",
+      "expected": "58db6f137ccde6e003af2c2d08323f97af043622cc640a932a4389dbbbeba353",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 5
+      },
+      "path": "docs/publish/php.md",
+      "witnesses": [
+        {
+          "commit": "07af61489bf126c0867d5317884e0c99c788cbd6",
+          "oid": "13fcd8075a5d0b56b489afbc1fae15305f74bfc7"
+        }
+      ]
+    },
+    {
+      "candidate": "6506696a9fd11e5ff2815cf206e589bfbc5fa169834a24cd805190da9dd00595",
+      "expected": "f7a7a56f13ed8dedc4fe808db6236a0c77557d97649c9dab0738ce900e402437",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 3
+      },
+      "path": "docs/publish/pypi.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "cc84e1391f8230dbaf7bef76c69911dbe8dc0f0e"
+        }
+      ]
+    },
+    {
+      "candidate": "142a4db4160ed3b245e3010fa3da044a438cb978c1d1bee91ea39a709e72995c",
+      "expected": "b4f14d843b011a2d42e441c034bb841d496e112298232d0548498be1daeb5e64",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 3
+      },
+      "path": "docs/publish/rubygems.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "3072e4050dbcf80628292cd585560690a50b7d3b"
+        }
+      ]
+    },
+    {
+      "candidate": "ee2ca793d3fbde5c66eb641d827529790a2a6426c8f3ef5b367715233959899f",
+      "expected": "51a7d62011d59c3770bc043ffca9146d32fd9e9ce6202d8538a2ae0feb426f77",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 2
+      },
+      "path": "docs/publish/wit-wasi.md",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "96a08b84e33a038c573ac73cd17ed1e89645cee7"
+        }
+      ]
+    },
+    {
+      "candidate": "b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c",
+      "expected": "c0d7109e0e5e595b171f20a9e5495ea0339e6b118d9f443b1ad65f16b4b57f81",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 5
+      },
+      "path": "nix/component-engine-source-boundary.json",
+      "witnesses": [
+        {
+          "commit": "fa53424418e59add18d92a2bd8a46af9abd64015",
+          "oid": "f631a077fb9f5967ebed579d3df1079eee446d0b"
+        }
+      ]
+    },
+    {
+      "candidate": "ff0655e1e99be30a830338b25d2d980338e7e81c0f7ccbfe1d9a65e6efedfa71",
+      "expected": "8173accb045950a32f5bcf1d9ed7c0dabefc8d6d16ed492e6cc2f8a1aa4a481e",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "nix/core-source-boundary.json",
+      "witnesses": [
+        {
+          "commit": "860c04ecde630e6d7485d1b54043ae30ad7adf6c",
+          "oid": "3a558dcebc15c51a8e1094073ef2ded97eea5bdc"
+        }
+      ]
+    },
+    {
+      "candidate": "306dd01c7ec0d8dc171c126dbebddf93ced968db7ccc282e1f464e9804adf9ba",
+      "expected": "feb6437a1ac07d5ad1e1e03220218c8e30d77323b9de998d5de333e077dc2874",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 18
+      },
+      "path": "nix/perl-engine-source-boundary.json",
+      "witnesses": [
+        {
+          "commit": "05cc74823170285e65cb75ad053bd623189f1a6d",
+          "oid": "1224dcd9c6a357772a1934d7b21db80abf3427eb"
+        }
+      ]
+    },
+    {
+      "candidate": "09ddb66efa23814c460c2c90da1aef210ba9638c54ea46927a58fe823895978a",
+      "expected": "f357cd1cd0c04e9c8384f5adf6c7835f2c50386af3fa3a3d2a0b633e5107260c",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 21
+      },
+      "path": "package.json",
+      "witnesses": [
+        {
+          "commit": "938725363f63bab25be28b65de10aa1d243e9eae",
+          "oid": "ec3121d8eebaa5a7fc6d91a275e7fb84622c80e3"
+        }
+      ]
+    },
+    {
+      "candidate": "c9bc206c372bd288279ab259dae957ba8644cad1df8b9aaee6774fb571c74b40",
+      "expected": "8d3ae2485b797c66ae68a84a21c091c3f157cc88150a9fd5b71ef3d0720a54f6",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 3
+      },
+      "path": "schema/binding-ir.schema.json",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "174cb996da445e759ea5ce8d79cf9228cd65d088"
+        }
+      ]
+    },
+    {
+      "candidate": "42ef30d1c027f6d25e22dc89dc17285d5b92001f588e11388470025821f8e311",
+      "expected": "53b219c3a024d0f4ead277cbcaeaca3dfed8bc9752e11418fb2c0dcadea3d3d1",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "schema/lean-export-configuration.schema.json",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "fe87fce08aa6df507cf265107938513fb349e2a9"
+        }
+      ]
+    },
+    {
+      "candidate": "dce47a9f994a41193e466db5fff58f9f9e2c630b35b04d27d0002ada1285facf",
+      "expected": "de0c348afb438486adf47a1857ec0c9ea615d792b0f0801bb0082f72edb359b3",
+      "outcomes": {
+        "divergent-or-mixed-history": 3,
+        "only-later-first-parent-witnesses": 50
+      },
+      "path": "scripts/generate-type-docs.mjs",
+      "witnesses": [
+        {
+          "commit": "c507f7fa875a996a5294354aa423def244360ea6",
+          "oid": "5f61ac44776117f8373c2aa008dd407c35c09a46"
+        }
+      ]
+    },
+    {
+      "candidate": "28bd169b19dce14aea95defe485def3a9b5d9e09a0bd1420a2a6765172f6f2b5",
+      "expected": "17a37581bbe251d254615fdcbf6f901e330408f42fa341452639b6b979090bb0",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "scripts/lean-runtime-config.sh",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "d253a1636e0b81093712706ffb0f43774d764315"
+        }
+      ]
+    },
+    {
+      "candidate": "70a56d781edad0e39797a321f274e2a646d848ceeaaba488cb5179fdbae2b668",
+      "expected": "4b1d8c7687ee6b3d376ba188538fcbb1a12ee35c1f768330f5c05ed4b5788454",
+      "outcomes": {
+        "exact-at-declared-revision": 1
+      },
+      "path": "site/serve.mjs",
+      "witnesses": [
+        {
+          "commit": "649d24234e1c957d958664d71c985a41e9c84286",
+          "oid": "f2c67ae2f190f880841f67e90ddd38bc1417ece1"
+        }
+      ]
+    },
+    {
+      "candidate": "d776536b3ca68e03ce751cc6ccb33c491da05d3cdbbe3a25b49dd5872030a96d",
+      "expected": "16f052dbe8d1b6491205621bc5062d67e1bdb64694672e703840c53bd8171954",
+      "outcomes": {
+        "divergent-or-mixed-history": 4,
+        "only-later-first-parent-witnesses": 97
+      },
+      "path": "src/analyze/NativeExports.lean",
+      "witnesses": [
+        {
+          "commit": "84efdae258458db3a3a4cd3632e8b8ca99a5d116",
+          "oid": "45796443c9ead2df2884cb97c90b060f00d4d0c5"
+        }
+      ]
+    },
+    {
+      "candidate": "e51d6c9e833fae54fa01404a79592c2bbe7904ae1f9175d137194708ac437a91",
+      "expected": "0d14da4f2642036e29c2adf3e19daceb630a9fdab4eef9e2ee9edf17f1ba20f2",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 6
+      },
+      "path": "src/analyze/export-configuration.mjs",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "0e00b83ea764c07c308709f8e638c2d227c0fe75"
+        }
+      ]
+    },
+    {
+      "candidate": "2b16695a51fa902ffa98e7b693470aded4ad497cc403828ec9bfd5b4e8ff32d1",
+      "expected": "fa6d7db5656d91686cd91400c1bcfe584e29707bc23a19bf15131af05017c0ac",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 6
+      },
+      "path": "src/analyze/lean-project.mjs",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "f7deda339ec551ebd7ec80168697871a63f95f2d"
+        }
+      ]
+    },
+    {
+      "candidate": "67dd2376f9308e994f122e07b8de9cdcfde84fe863042e00fd72ee812802b2ed",
+      "expected": "157fd29c6be0f2a9309b3a94466e113b5031c42e3dd25551a56c302963414e73",
+      "outcomes": {
+        "divergent-or-mixed-history": 1,
+        "only-later-first-parent-witnesses": 67
+      },
+      "path": "src/analyze/native-types.mjs",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "e0980383fdaf144b42a976eee432f89100f4750e"
+        }
+      ]
+    },
+    {
+      "candidate": "698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751",
+      "expected": "eebee5ef7b959c87a21c82ffc0545df1d2a1e623107a4fef66a41e9808eb85bb",
+      "outcomes": {
+        "divergent-or-mixed-history": 3,
+        "only-later-first-parent-witnesses": 73
+      },
+      "path": "src/analyze/reviewed-source.mjs",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "e7c9fa61b3ee79eb7e6f01aec7b8b899ed8af885"
+        }
+      ]
+    },
+    {
+      "candidate": "32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383",
+      "expected": "ec34398b92cee01768ec14128a042e94d289c20ebcc314c15ee11cead0acbb7b",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 48
+      },
+      "path": "src/analyze/semantic-model.mjs",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "39409e54a8d4cc0a6be510b12fb96b9faf90c45e"
+        }
+      ]
+    },
+    {
+      "candidate": "dc1a83c9085c5bd71e55c9cce34cbf6ec404d37f9e0a7856dcc0b821c8134e8c",
+      "expected": "a5a832b0ca6b465bf985ccf0a892a46ec16881832bdf0499c0600378b5262159",
+      "outcomes": {
+        "exact-at-declared-revision": 1
+      },
+      "path": "src/backends/c/owned-callbacks.mjs",
+      "witnesses": [
+        {
+          "commit": "d19542e89ab9b26db57ea3fdcd88ce135fecb30b",
+          "oid": "d4676854ed35ea233e950f8b618131f9e8fcc340"
+        }
+      ]
+    },
+    {
+      "candidate": "1e392cf96ca375e22de541b45305acdf1f79c76d60fff077fbf2225b19746400",
+      "expected": "3706bba9855175339bf60677517dafc6dccd155431c08e5cb279fd35bf33dafd",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 10
+      },
+      "path": "src/backends/dotnet/copied-conversions.mjs",
+      "witnesses": [
+        {
+          "commit": "ac3773f08f54bc9d98635c21a648916bddd4ca07",
+          "oid": "354c7e129499e1575461f0329af3ebf3b2777c04"
+        }
+      ]
+    },
+    {
+      "candidate": "060836d9be44507a54b4923501fe6c0cce49f3dae481b2b93e52b09378fc5fe3",
+      "expected": "5843f3d7a1759225cd960f4f33ec0576a1e9024feb659eb2ce18da1dedb45c71",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 12
+      },
+      "path": "src/backends/dotnet/copied-model.mjs",
+      "witnesses": [
+        {
+          "commit": "ac3773f08f54bc9d98635c21a648916bddd4ca07",
+          "oid": "61e4954e9497241b97eec4c6a20369f13ac0d761"
+        }
+      ]
+    },
+    {
+      "candidate": "9376fbf910de85f6a0228361ad51b94d826ca2fcd237806b0fd665ac7bf76ef7",
+      "expected": "d48798b2b41221061a69dac6db2fbd4e971f4ef0450e663409567b3325fed5c9",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 4
+      },
+      "path": "src/backends/javascript/coverage.mjs",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "86ef2235ac570f55f56bc6ba402117dfc2b5fbe8"
+        }
+      ]
+    },
+    {
+      "candidate": "3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a",
+      "expected": "7abd102035818ca30d9997f1487594f10721598c1a1b0799e452968060d3001d",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 16
+      },
+      "path": "src/backends/javascript/generate.mjs",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "83e4f23005c5eed395d69a3483fe2b90d94c3f26"
+        }
+      ]
+    },
+    {
+      "candidate": "525e333c8ff66196c96e24b2ae710ae1c5e6cf5b33e144bdcbef635936714db0",
+      "expected": "1c9f030f998af5fb4d4641efad9ccb51822443fed7ad5b37635b98aac89287ed",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 11
+      },
+      "path": "src/backends/native/runtime-broker.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "285fa2a33dda9cdecab3700fe12235810bda6d31"
+        }
+      ]
+    },
+    {
+      "candidate": "df7172057218690ce3b3a52b39c910443a8077a1f03c326c2087369ddc096829",
+      "expected": "81d13b2e342bd0eb6c5ecfe1643156b761c4fc25315a913686b7a02ae118f0f1",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 8
+      },
+      "path": "src/backends/perl/Runtime.xs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "4c5b0feb883a884482a4b4c7798975489fa536ff"
+        }
+      ]
+    },
+    {
+      "candidate": "95ba43351250ae58b527ee805f1f6e97496ae5eb796bc65b8814420833b0c9c8",
+      "expected": "58f8046ef4c6aa19133f8a96a92f3c8a057faed25b834639523b43979b5e68a1",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 15
+      },
+      "path": "src/backends/perl/generate.mjs",
+      "witnesses": [
+        {
+          "commit": "b4c6a498d2338d91b9fe9b616ccd017c08fc168e",
+          "oid": "41379a2649c0bd05400d8a60225cdd857fa5e624"
+        }
+      ]
+    },
+    {
+      "candidate": "7007860da8f2886d1eb668002ad8379f4884190a92eeee81b6f8da53e45dc120",
+      "expected": "bf0d34b2885bd90e6de50c73e1f13a250bc872e3cc965b9c2e8a330cf7ab0679",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 8
+      },
+      "path": "src/backends/perl/runtime.h",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "b70db5de2025168af7296b1aece868b9e7082a71"
+        }
+      ]
+    },
+    {
+      "candidate": "af281bbce49ecb92751c80675f0072c7dfd3d2eee6a1ce16167f98c61502a936",
+      "expected": "45d17acd5d6fec8177e7e4ee0b0a06599fb74c5a7911fe19e835b561a471d150",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 2
+      },
+      "path": "src/backends/php/copied-graph-zend-runtime.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "1c3fdee2d3dc5995ac0025a83b0d0f202d7621fe"
+        }
+      ]
+    },
+    {
+      "candidate": "3838caeae94c3c0db36293473e3bc7b5bbdd14e15310fd3b101f464753a2b1e3",
+      "expected": "11e71b391dd00a4e4acdd85239eed44bf46870973bcbb295573ab3bac193fc74",
+      "outcomes": {
+        "exact-at-declared-revision": 1,
+        "only-later-first-parent-witnesses": 7
+      },
+      "path": "src/backends/php/copied-support.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "c5a54effa70ea5c11a3e7a14936fb4dd42b1c2fd"
+        }
+      ]
+    },
+    {
+      "candidate": "7f10bf72cd4307578121fc0077731ec3af57b16437d5e1b574c8967bc695c33d",
+      "expected": "162c8e7f220e21cadffe13984d03dcda2830ef073a7a944ffb935a7ac6db7c9a",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "src/backends/php/owned-zend-borrows.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "7c346bc2be652413d3f42c7e8d69f047ca3bde41"
+        }
+      ]
+    },
+    {
+      "candidate": "f13416dbac575228f72a810c801929b146ca2082bf790ed010ba8358e90ce5f6",
+      "expected": "9ad2e82a6d1e20dc4f569c11850b9f180223958393951e1316e83da8b4520e6f",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 5
+      },
+      "path": "src/backends/php/php-wasm-copied-host.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "822c8048efce7b4d5dc7571c66779b040c930093"
+        }
+      ]
+    },
+    {
+      "candidate": "73bcecf56df13e5c2a74722810bcc36c47930005986c4a8a63cd04ce234b7d70",
+      "expected": "67cbbffdc6c8f91ea6dba158e3871add0947d5f6acfda065f2786ffd4b8ef86b",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 5
+      },
+      "path": "src/backends/ruby/copied-graph-values.mjs",
+      "witnesses": [
+        {
+          "commit": "e7c61ba2d9e8e025dac1acf1d2f8d5999adc321f",
+          "oid": "2e94545ee87b268975dd9086d449d8e309bede36"
+        }
+      ]
+    },
+    {
+      "candidate": "f0d1cd363071cfe96b71a09977f3ad4a5aae2b8c1c3d4d792edd6a98852759db",
+      "expected": "73d3141836a5522f1906ece6d934a5fbbcba3fa53c00e106967e150bb48476f7",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 12
+      },
+      "path": "src/backends/ruby/copied-model.mjs",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "8d8220faf94217a0e3906ee03a7275aba6805dc8"
+        }
+      ]
+    },
+    {
+      "candidate": "1111d4ce1f5a4847a294783a952b8f82d9daaf243aaa87ad47eb30f4a0c8f2b6",
+      "expected": "03d4d432a1d4e0bfdd444908d527ea9095a6791ef32a10974c35e16a8859be9f",
+      "outcomes": {
+        "exact-at-declared-revision": 13,
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "src/backends/rust/copied-assets.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "97d40c2ceaca987fecf36971c839c41ac5372c70"
+        }
+      ]
+    },
+    {
+      "candidate": "70b6c50bfdd9e56a5a9395a2e493f913bfdab5492b1d781356705cc52fdad6f2",
+      "expected": "14f6940dc2a2fbb1c56ead281ca3c08f135bc794dc8b7660f065809584708453",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 10
+      },
+      "path": "src/backends/wit/copied-component.mjs",
+      "witnesses": [
+        {
+          "commit": "d524741ae435266c10679aaa1eb9309f881916ef",
+          "oid": "c319ed951ceb9c18a6fd09d0d07044eb20c617e2"
+        }
+      ]
+    },
+    {
+      "candidate": "30b55829007016b4783845b6eaeddbfa089ad1dcfe99145a7408e7723df8ae33",
+      "expected": "122c54ffd441911fbc9977971a7034c6b3b656dadfaabf7bb04e60bde3af2e19",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 8
+      },
+      "path": "src/backends/wit/copied-host.mjs",
+      "witnesses": [
+        {
+          "commit": "8a56eb33c03e494cd626bf63f2f8e6946ed420cc",
+          "oid": "28e3f4b65580d0d8659cdf5bfe136be4723c91c5"
+        }
+      ]
+    },
+    {
+      "candidate": "29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718",
+      "expected": "ee86c8c3cf4418806565b2f74ff6d5ac69482cf70cb50df444a40e3a64e7bbba",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 12
+      },
+      "path": "src/backends/wit/copied-model.mjs",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "abe31ae48602248eeee0805ebcbea1d4d874a392"
+        }
+      ]
+    },
+    {
+      "candidate": "de4051b9e8adf2fb15900533c52aa7566be1cfc0a79f0943469e2e6850d1157e",
+      "expected": "e4dce7cbfd87d35bd2b19db37c45de9793ae3c682aec96f356d2418cf3706df8",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 4
+      },
+      "path": "src/binding-ir/contract.mjs",
+      "witnesses": [
+        {
+          "commit": "a30d28953643fef04073e3fb9ccab53b74d720d7",
+          "oid": "d15f0505dfc1bfd1d06d9d0ef397d15cb276be61"
+        }
+      ]
+    },
+    {
+      "candidate": "c23e1f9f6e422bd6b257be32aec9fa7c97b39efe823ff755aa12df28bc3d6ff7",
+      "expected": "52e9367229eeabb2625d1e573f051eecd8d15dd250bd2fc50ba30255cfe9b306",
+      "outcomes": {
+        "exact-at-declared-revision": 1,
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "src/build/ResolveLakeWorkspace.lean",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "172a56ecc21720efd78da0abd1b2a7817f5c88ee"
+        }
+      ]
+    },
+    {
+      "candidate": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+      "expected": "aaf5182db69b9ad1704f2d1f11b9619d3f27f3a67ae8701d0cb27f69246aefaf",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 16
+      },
+      "path": "src/build/canonical-build.mjs",
+      "witnesses": [
+        {
+          "commit": "b5dfc84dfa3e0ba08ccf62cc47a94d5069edf3c9",
+          "oid": "90ae7340efc3ca3c47f02d9af50e36882c7efcc6"
+        }
+      ]
+    },
+    {
+      "candidate": "b844ed4423c375cf98bf69c65c98c7473bc4385dc494adae6e26fe344f9492e5",
+      "expected": "46bd3f9240c302814c20299155252eab6e486977150f6013b446f29a04ad16a3",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 18
+      },
+      "path": "src/build/compile-jvm-sources.mjs",
+      "witnesses": [
+        {
+          "commit": "bb66a166b28db246276a0c535d7f69b7286725af",
+          "oid": "da1071f31a6b7bd0dc909d45729be4068a680617"
+        }
+      ]
+    },
+    {
+      "candidate": "d501629fc527df50d3e05436807fa8d2439b2b8558425ad03f04cd2238ddd932",
+      "expected": "04ea1433b30fbe02618bef171ecf0e2a63ab7422a194bcb1c8ce467a001aeb7e",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 5
+      },
+      "path": "src/build/cpan-projection.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "36613fbf92c086b8bf1670fa4016ec9a74110207"
+        }
+      ]
+    },
+    {
+      "candidate": "b2a11faa8fc5bb76fc285cf23fa32878a3a16c061ad33a8a0bc0ac1d2ec1e678",
+      "expected": "64bed487bda6b246907dd79f803dbd8aa6b741508f3f990527af743e738571f7",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 6
+      },
+      "path": "src/build/elaborated-component.mjs",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "c2f0356cb8440b8fbd7a9f4b99649d06db593e75"
+        }
+      ]
+    },
+    {
+      "candidate": "3ff0925c9a2897006ed2cb7283ce40b084551be943bbd431089e6c66c6dc99eb",
+      "expected": "74d9fb9fe0a66fabdf0fcfc51aff42df61d73b0747657e341bc140b0fa0a23f5",
+      "outcomes": {
+        "exact-at-declared-revision": 1,
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "src/build/lake-workspace.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "628732ad55f0f9f8711ebf5b7bcfb2ed311d362c"
+        }
+      ]
+    },
+    {
+      "candidate": "bc396e4e0bd1e3e8805553e807d86f41e551e0adba6c372de415902acac30012",
+      "expected": "e41520bbdafae5c90f4ff1db727aaf2d3866f19bb6bf0772f646f59abb8851b5",
+      "outcomes": {
+        "divergent-or-mixed-history": 1,
+        "only-later-first-parent-witnesses": 35
+      },
+      "path": "src/build/native-component.mjs",
+      "witnesses": [
+        {
+          "commit": "54426ddd2279def91639a32c8ad74826ba6fbf94",
+          "oid": "938b3e4e3355cc57eba7bed2e03272a0c3f6de59"
+        }
+      ]
+    },
+    {
+      "candidate": "14540c0251c5b89c25d504cbc9be0afecfcaacf2425b51ead960a7353e669bc5",
+      "expected": "b193f3b7fa86bcf8c7ad976922fcdac84528b30872a8c0ba827d1c60d88f1597",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 8
+      },
+      "path": "src/build/native-dotnet-projection.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "f8d4d998e6f73f9929f0dff1e1b7ce4733c360b7"
+        }
+      ]
+    },
+    {
+      "candidate": "a3872210950d334122d62d13076dc33a2744e3d88b3299a04daec2accf59beb8",
+      "expected": "39b75db0997b9579409617c26cf9c5981d090b93f36943ecd5953fb9e21826a1",
+      "outcomes": {
+        "divergent-or-mixed-history": 3,
+        "only-later-first-parent-witnesses": 92
+      },
+      "path": "src/build/native-model.mjs",
+      "witnesses": [
+        {
+          "commit": "860c04ecde630e6d7485d1b54043ae30ad7adf6c",
+          "oid": "16e94681e927afccb76f59cb811bfbab05e720d0"
+        }
+      ]
+    },
+    {
+      "candidate": "a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15",
+      "expected": "abed14a1548ef313df1dbbdb6ae9a63c1fd3a6e4782e4677e6dbce321af99e1f",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 78
+      },
+      "path": "src/build/native-project.mjs",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "abb28b492fee0cc048f3168fa52493b5374ab9d2"
+        }
+      ]
+    },
+    {
+      "candidate": "ca365aea50011858598dfb419cca9ce8e1e090825fc4d0949ab0ecfcbe73a6e8",
+      "expected": "3ee79018362d3b99ae5fa351351f3d2160dc12ff35edb82707e5092be6cb8836",
+      "outcomes": {
+        "exact-at-declared-revision": 3,
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "src/build/perl-xs.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "c66cbbcd16e2ae74f005facf765311aeda216756"
+        }
+      ]
+    },
+    {
+      "candidate": "cbb5f73c3f649047d2e30889b3128f14c68a077aa4047cf3efbe8263738f7d72",
+      "expected": "c6d31833738b791ac43e9ec970cbbd75830658b040cd8ef2cd3467c4a04ba3fe",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 7
+      },
+      "path": "src/build/php-wasm-copied-artifacts.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "a57a09081af7650ef0c10e18e8f17331807483b1"
+        }
+      ]
+    },
+    {
+      "candidate": "b4ac0bc2c09be1759f447802ec14a65b6897abf11a7a9e13c9be7402d4abead2",
+      "expected": "8924059e964ccbe47766d5e45a0c72f7729b504cfa8688796f27a1cdd224982d",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 12
+      },
+      "path": "src/build/php-wasm-copied-component.mjs",
+      "witnesses": [
+        {
+          "commit": "8f152fad3e40fa59c891eb5467f6c9ea8417edd7",
+          "oid": "77e5c2be9c27158fc607dc03d829ebe7e77c52b6"
+        }
+      ]
+    },
+    {
+      "candidate": "a6a58b47522903cb9850dfe52f8ec98d77850a50ece7b81e1a8f539e4b2ae5ec",
+      "expected": "d00a6e850eca7d79176c7e9662ff44adb80d290cb246d23cee27bd5ab2fcc16b",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 7
+      },
+      "path": "src/build/php-wasm-project.mjs",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "fcb934f7853c0241f42b8b1fe97ea429583fb7f3"
+        }
+      ]
+    },
+    {
+      "candidate": "160413db436d7ca1ea8cb93f3da346679e96f809b9b3a93568720d8f5a710ce3",
+      "expected": "373f21629a6298157229aec4b212e981b006924f44c7d7d32f9fa02e511d827f",
+      "outcomes": {
+        "divergent-or-mixed-history": 1,
+        "only-later-first-parent-witnesses": 13
+      },
+      "path": "src/release/component-npm-package.mjs",
+      "witnesses": [
+        {
+          "commit": "5f7a6cb86c843dbe077a65fdd2e10fce03ed5de2",
+          "oid": "ade180145beabde788e2cfe4d1b58859a96c54f1"
+        },
+        {
+          "commit": "6679d41ae685f936e627658886e9aee490e21455",
+          "oid": "ade180145beabde788e2cfe4d1b58859a96c54f1"
+        }
+      ]
+    },
+    {
+      "candidate": "27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9",
+      "expected": "34e71aed9cbcfa16d4a6641eb310ba03917207435ae4a4ddb9a834f0c05b67ad",
+      "outcomes": {
+        "exact-at-declared-revision": 2,
+        "only-later-first-parent-witnesses": 10
+      },
+      "path": "src/release/component-runtime.mjs",
+      "witnesses": [
+        {
+          "commit": "c812a3aa4e894ee48f5a5a13323c979b86beddfc",
+          "oid": "c504ba2d4f40beb609f8118abed67da13ac09488"
+        }
+      ]
+    },
+    {
+      "candidate": "fde480b22969a835deb350cac60bf5d461947b23ce2df4364cbc15de80539c31",
+      "expected": "745c8cff85c2183de86503993b322449c93e229574c52d2de1d8179215f1086a",
+      "outcomes": {
+        "exact-at-declared-revision": 1,
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "src/release/component-scalar-codec.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "06f213d64e52f24b8daedee6a6ecc2adb4b56ee0"
+        }
+      ]
+    },
+    {
+      "candidate": "739eaa88212b02b6607601158c3a379c609e4f8e5d82abf50a837ece40e6634e",
+      "expected": "97f350aba5f9d4e67702cba6d8a98af834477799799f68eb1f38e2435b888d47",
+      "outcomes": {
+        "exact-at-declared-revision": 1
+      },
+      "path": "src/release/cpan-install-trace.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "ba5e7142bbbf5404c7884cf5c19726032799d0ea"
+        }
+      ]
+    },
+    {
+      "candidate": "1303ff514f6f00976e6805f10cb593b56d97f615043525a13e13dafbb0a7df77",
+      "expected": "c112e85897ea6a0d90a2a879127c2177645a42858b88d5609eef46bd5cde2821",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 10
+      },
+      "path": "src/release/cpan-package.mjs",
+      "witnesses": [
+        {
+          "commit": "eba488862e5989f565afbf6c641e0f255756888c",
+          "oid": "3a35db5e65577651edc525385db4a09cc69cc36e"
+        }
+      ]
+    },
+    {
+      "candidate": "fbf46ca6b358d457cabadd5c443cfe1616c5e05ade56b5a2ab2666de1215adbb",
+      "expected": "da154e0b96bcbff3d813a58b722c1f92019082a224ff8ba96a1ddd5fdd5fd861",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 9
+      },
+      "path": "src/release/native-nuget.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "397197a70fb5c78d525d315bbfcede77a66fc1ee"
+        }
+      ]
+    },
+    {
+      "candidate": "66728a6b01f313efd8b84d7a6bcf3bfe9d7141c572093f0014b87243b6ff5763",
+      "expected": "a6f886888185d80e2efee5a0cb8550dcbdced1ee00ba3554252ee7788f829e80",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 12
+      },
+      "path": "src/release/native-rubygems.mjs",
+      "witnesses": [
+        {
+          "commit": "822d4bd934dde4da55805e1fa7961c419c550303",
+          "oid": "ca9b402c6cf95eccddc4c47e1d7088eb138768b6"
+        }
+      ]
+    },
+    {
+      "candidate": "135b1d1cfc2bf13b0de345eddcef130a34b54055b2b9da0b89bc5f01a9ddce6f",
+      "expected": "a4b6c8375b0962c2c4e071c0d38ef30348ad672e1256feeb47b2c16829f71b9c",
+      "outcomes": {
+        "exact-at-declared-revision": 1
+      },
+      "path": "src/release/package-set-assembly.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "fd8edeff85693d0706df700d1bfe95110e059a6d"
+        }
+      ]
+    },
+    {
+      "candidate": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+      "expected": "d0b945554b03e9d0f93149b12ddf808c33243cbb0ff5495a7a8a68e683fc71ed",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 10
+      },
+      "path": "src/release/package-set-receipt.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "5831b32f00f98428ea69e6193339525e76d25db3"
+        }
+      ]
+    },
+    {
+      "candidate": "63528d77f27b4909c9d6a6add3d0c3e630a816bef0511dec9d3b985a694a9a9e",
+      "expected": "a86354b231326fd16b105bae5b20e81224d760a8ebca4e5e3421e6835e0f78d2",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 12
+      },
+      "path": "src/release/php-wasm-copied-package.mjs",
+      "witnesses": [
+        {
+          "commit": "0e9daa4da49a80cd4ef8c7b6473231d9124468b2",
+          "oid": "104c57b70379d8472caf43ba67be2cadd20d30fa"
+        }
+      ]
+    },
+    {
+      "candidate": "d88fe6c84b2bab221a715207f594aa93003575eef43d8f0150676aadaddb9865",
+      "expected": "fb82696c87f44f3a8bb3b0ae6bad068297b8a9b4db325c0f277190878e51baed",
+      "outcomes": {
+        "exact-at-declared-revision": 1
+      },
+      "path": "src/release/pypi-package.mjs",
+      "witnesses": [
+        {
+          "commit": "a88039a80c1662435a83e0308d14b9fc42e9c19f",
+          "oid": "6836a47db5124d99438d7b2e3a2232a57ac5df20"
+        }
+      ]
+    },
+    {
+      "candidate": "23f326da815ea91930b957acd89b0d0e9b241d46240fb507a1a62044fd35b9fa",
+      "expected": "b012462eaaf8095e2b4e79601b14279cc17f51fb54f9db1fad6c74d086baaa65",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "tests/cli-npm-package.test.mjs",
+      "witnesses": [
+        {
+          "commit": "fa53424418e59add18d92a2bd8a46af9abd64015",
+          "oid": "f459bff3b1416cf6d60d9e44862fe50b0cdfb33e"
+        }
+      ]
+    },
+    {
+      "candidate": "9d07a6c531b8612a72dff4efc4696a0f2b56f5a39e39ec62a0025bc60e9c438c",
+      "expected": "84e54112dda4b225cdf7d49b161f5cab8b67fb7e5e4eedbdd2f4a73c08029c5e",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "tests/export-configuration.test.mjs",
+      "witnesses": [
+        {
+          "commit": "2bc4d5b43a600eeea36bc921540d7170e8de9dd6",
+          "oid": "395136cb661a1ac56c7cedff3307f07dba652226"
+        }
+      ]
+    },
+    {
+      "candidate": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+      "expected": "3fac037b375dc3a06aed7647fc4bf9e6c81bf4419e09c0a65fab2be225db48ef",
+      "outcomes": {
+        "divergent-or-mixed-history": 3,
+        "only-later-first-parent-witnesses": 75
+      },
+      "path": "tests/helpers/copied-fixture-install.mjs",
+      "witnesses": [
+        {
+          "commit": "edee8e14ecdc7f0e2febab98b740d523940f28d7",
+          "oid": "6da1034fead511de6d47b612dae44d370c143da4"
+        }
+      ]
+    },
+    {
+      "candidate": "8e06d1b69492bc8809e9b4c2b9e7b0ac103988979b88f968806f4ea1293952ea",
+      "expected": "13352398aae559bccdbd57608a3eb4eda720b98eeaeb4019ed32c91e114acfc3",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "tests/helpers/php-wasm-graph-packages.mjs",
+      "witnesses": [
+        {
+          "commit": "601f4168c6f6a920e64b2ab64d271e5654a1b0da",
+          "oid": "a0ea91985873bab0c21c44bb453464d760fb2c05"
+        }
+      ]
+    },
+    {
+      "candidate": "8e11b117afe07c806348ba274aba23117eb06bac0577ba67dfeaae535bd35255",
+      "expected": "4c645d77cf6f540168e36d77e97a0b9f1a13ff465a46afca514299eab51c4e71",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "tests/lake-workspace.test.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "74719e8fffd17482f5630b244be525351e73a9f4"
+        }
+      ]
+    },
+    {
+      "candidate": "ff7704dc70f6a304f41183b8c8b22878d590ed5a6820849c2f7eb11b3ba3ebd3",
+      "expected": "08d347ad3bdf7f2a76a306e9c57c9e6abe0801fef4209cdedc30427410592b43",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 2
+      },
+      "path": "tests/perl-native.test.mjs",
+      "witnesses": [
+        {
+          "commit": "d534d66bd7bc351dd7bb17fd6e9dfe2c04c83164",
+          "oid": "f336614d8f6521ef540cbe0494f1c7c08d650a73"
+        }
+      ]
+    },
+    {
+      "candidate": "805e176f3e829fe3b2889f58ae9fe0c9bec784e9b9cea9866006422ce233ea36",
+      "expected": "361971400d292e22c476c2d18377b6e5b3b7e4c0f6db8b25e602dc33c251c032",
+      "outcomes": {
+        "only-later-first-parent-witnesses": 1
+      },
+      "path": "tests/php-wasm-copied-package.test.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "d89f468154917aeb6fb8e473ee829e71e71252bb"
+        }
+      ]
+    },
+    {
+      "candidate": "fa47928819f002203c8f49cd63a89ddfdfee7d13039aa53cf8252f6ea9a72146",
+      "expected": "4dda7b227bcca22c4b297c105f16d73e266ebee0838418b6f22810ee07bea288",
+      "outcomes": {
+        "exact-at-declared-revision": 1,
+        "only-later-first-parent-witnesses": 4
+      },
+      "path": "tests/php-wasm-ordinary.test.mjs",
+      "witnesses": [
+        {
+          "commit": "4529b73261990a3c23220c663a4d3b2b4b5fe8c1",
+          "oid": "a205641444461272ed7a74ea8a8e3cb9df0789c1"
+        }
+      ]
+    }
+  ],
+  "scope": "historical-source-locations-no-installed-cells"
+}

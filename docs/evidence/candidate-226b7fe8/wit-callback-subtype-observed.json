@@ -1,0 +1,586 @@
+{
+  "authors": {
+    "ordinary": {
+      "configuration": "d12a5619674b1254e5fc95dc6d6b2350874f07d874911c20d60f018675996374",
+      "review": null,
+      "source": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+      "tree": "16d3854978a1406d9b40b51228b42e2f35198fbda6531d461508d50841426a0f"
+    },
+    "reviewed": {
+      "configuration": "1f1d0441bab4a073015a00dcc004c0307fbe7673803fda76ad3d42acd5d0c0c0",
+      "review": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+      "source": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+      "tree": "6db24c1e97ef896e84681889a93c47d88708e75aacec2451437b382ed3d71f6e"
+    }
+  },
+  "callers": {
+    "wit-wasi": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "3c5c17b2d42c1b6fcf5257f13a9eaf7d70681a21f8bdcdf9873dc6767e0e49f1",
+  "contract": {
+    "callback": {
+      "constructor": "CallbackSubtypes.checkedPositive",
+      "payload": [
+        "nat"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result"
+      ],
+      "shape": "subtype"
+    },
+    "exportResult": {
+      "carrier": {
+        "kind": "primitive",
+        "name": "nat"
+      },
+      "declaration": "lean:CallbackSubtypes.callHost",
+      "position": "result",
+      "refinement": {
+        "constructor": null,
+        "kind": "subtype"
+      }
+    }
+  },
+  "deployment": {
+    "defaultRelocation": "not-qualified",
+    "reason": "consumer-link-flags-rewritten"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148144389554,
+    "run": 48257993567,
+    "uploads": {
+      "control": {
+        "bytes": 7696,
+        "digest": "sha256:328c2f166b8f39a2082826d1886d46eff9447b508a0db72b1f9e5dea4213feb5",
+        "upload": 16261423552
+      },
+      "first-ordinary": {
+        "bytes": 59314735,
+        "digest": "sha256:f654545b26bb07ff9efd1b605344401234545012ade066bee63b38406c13195c",
+        "upload": 16261748750
+      },
+      "first-reviewed": {
+        "bytes": 59319112,
+        "digest": "sha256:681900f0c2c35f85f0c7205e16f26248c9a08a89165383f52227cca8198be413",
+        "upload": 16261378557
+      },
+      "second-ordinary": {
+        "bytes": 59314735,
+        "digest": "sha256:857a74344548bfe2afdeb237ce27e191f92289913d91aac5e09e2dd57dfcecfa",
+        "upload": 16261589451
+      },
+      "second-reviewed": {
+        "bytes": 59319112,
+        "digest": "sha256:fb0469033d607e70027d21af237fd0eefa09f3fad1d7d19044459d1e1091eb51",
+        "upload": 16261288752
+      }
+    }
+  },
+  "inputs": {
+    "docs/evidence/php-wasm-entry-hosted-20261025/artifacts/0014/output/php-wasm-callback-entry-ci/callback-subtype/reviewed/api.binding-ir.json": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+    "tests/callback-subtype-remaining-installed.test.mjs": "ddf88c7f6db55fbf4549b63c420f094416a98a12c5c9c4f4d4828af2611e576d",
+    "tests/fixtures/callback-subtype-consumers/wit-wasi.c": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+    "tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+    "tests/fixtures/onboarding/callback-subtypes/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "tests/fixtures/onboarding/callback-subtypes/lakefile.toml": "01dcb994e647cefcb33b8dda43b2f6888ba720334c9ab97518f3058417a2ca4e",
+    "tests/fixtures/onboarding/callback-subtypes/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/callback-subtypes/package.json": "626454d19c597b2bd3f5e9916e4925431c4bfde6c5094c60a0604bd5309c8e0f",
+    "tests/helpers/callback-subtype-fixture.mjs": "d779631c9c668f88870e0e172e2eba6ecbd0cb5f67b2e215244797f20e62c420",
+    "tests/helpers/callback-subtype-native-ci.mjs": "e821ab7988f29fdd7ff1bf1fda095a96630ba66101e950a9a3a4ca4a35253fe4",
+    "tests/helpers/callback-subtype-remaining-ci.mjs": "ea2d2c68a402fff11250a1c964c335a7a4cc47a44176cc6689d4ab6e21dce888",
+    "tests/helpers/callback-subtype-retained-packages.mjs": "76f88e9be5673055d657adf539047ce287a14d83f0f9844701fd16c02621a821",
+    "tests/helpers/callback-subtype-wit-install.mjs": "b9b211fe3fdc6bbba0ff437878a561fd9baabab7ac573e0310bfe736929d3e66",
+    "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5"
+  },
+  "log": "ac7fc3eb88ba301ef7aad754863d885f19d1d2733939bf1eef4a9d5af9eb9840",
+  "observations": {
+    "first": {
+      "report": {
+        "reports": [
+          {
+            "bindingIrSha256": "61a31261335978382de90b8a40da02a1278e793344c13b5811d8503fef0813d7",
+            "checks": 26,
+            "compilerFreePath": true,
+            "consumerSha256": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+            "handoffRemovedBeforeReplay": true,
+            "libraryClosureSha256": "92da86cd4c9de4c8ec45502193805151c05356f6c504fa3950568682dc4ed361",
+            "offlineInstall": true,
+            "packageFileSetSha256": "a43d33248673fd6c4dd1ad48ad43c066ede466eaf3165da9810d4f36610ff583",
+            "profile": "wit-wasi",
+            "receiptSha256": "9b598b46de43f8dc30e6fdea2eb6b43ea99089b2022184ce4273fdaecd44dbf0",
+            "relocatedReplay": true,
+            "repeatExecution": true,
+            "route": "ordinary",
+            "runtimeOnly": true,
+            "sourceFreeExecution": true,
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "658d71ff77126a99c6f19f49efb09d4f8a5713500df9347db2e4d4b6225728a1",
+            "checks": 26,
+            "compilerFreePath": true,
+            "consumerSha256": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+            "handoffRemovedBeforeReplay": true,
+            "libraryClosureSha256": "92da86cd4c9de4c8ec45502193805151c05356f6c504fa3950568682dc4ed361",
+            "offlineInstall": true,
+            "packageFileSetSha256": "8d9cef047c37119f54ccd08d932693bceff237d32517c3582ef610b7d70596a1",
+            "profile": "wit-wasi",
+            "receiptSha256": "82bbc2423a24029eb0fc854efdc26197a5cb40bfd5e98800eb8921a1b3fa860e",
+            "relocatedReplay": true,
+            "repeatExecution": true,
+            "route": "reviewed",
+            "runtimeOnly": true,
+            "sourceFreeExecution": true,
+            "sourceRemovedBeforeInstallation": true
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "retained": {
+        "routes": [
+          {
+            "archiveBytes": 59312997,
+            "archives": 1,
+            "files": [
+              "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/ordinary/handoff",
+            "receiptSha256": "9b598b46de43f8dc30e6fdea2eb6b43ea99089b2022184ce4273fdaecd44dbf0",
+            "route": "ordinary"
+          },
+          {
+            "archiveBytes": 59317374,
+            "archives": 1,
+            "files": [
+              "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/reviewed/handoff",
+            "receiptSha256": "82bbc2423a24029eb0fc854efdc26197a5cb40bfd5e98800eb8921a1b3fa860e",
+            "route": "reviewed"
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "traces": {
+        "ordinary": {
+          "route": "ordinary",
+          "runs": [
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "b24b173ac35962e36e5c7fbc330eedec683a7a1743ca0e7e7e87533193d9b06e",
+              "moved": false
+            },
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "b24b173ac35962e36e5c7fbc330eedec683a7a1743ca0e7e7e87533193d9b06e",
+              "moved": true
+            }
+          ]
+        },
+        "reviewed": {
+          "route": "reviewed",
+          "runs": [
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "18fa5c793d8ea9679ca35eea546da99752dc6d0997bdf8b332a385faa0d3a814",
+              "moved": false
+            },
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "18fa5c793d8ea9679ca35eea546da99752dc6d0997bdf8b332a385faa0d3a814",
+              "moved": true
+            }
+          ]
+        }
+      }
+    },
+    "second": {
+      "report": {
+        "reports": [
+          {
+            "bindingIrSha256": "61a31261335978382de90b8a40da02a1278e793344c13b5811d8503fef0813d7",
+            "checks": 26,
+            "compilerFreePath": true,
+            "consumerSha256": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+            "handoffRemovedBeforeReplay": true,
+            "libraryClosureSha256": "92da86cd4c9de4c8ec45502193805151c05356f6c504fa3950568682dc4ed361",
+            "offlineInstall": true,
+            "packageFileSetSha256": "a43d33248673fd6c4dd1ad48ad43c066ede466eaf3165da9810d4f36610ff583",
+            "profile": "wit-wasi",
+            "receiptSha256": "9b598b46de43f8dc30e6fdea2eb6b43ea99089b2022184ce4273fdaecd44dbf0",
+            "relocatedReplay": true,
+            "repeatExecution": true,
+            "route": "ordinary",
+            "runtimeOnly": true,
+            "sourceFreeExecution": true,
+            "sourceRemovedBeforeInstallation": true
+          },
+          {
+            "bindingIrSha256": "658d71ff77126a99c6f19f49efb09d4f8a5713500df9347db2e4d4b6225728a1",
+            "checks": 26,
+            "compilerFreePath": true,
+            "consumerSha256": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+            "handoffRemovedBeforeReplay": true,
+            "libraryClosureSha256": "92da86cd4c9de4c8ec45502193805151c05356f6c504fa3950568682dc4ed361",
+            "offlineInstall": true,
+            "packageFileSetSha256": "8d9cef047c37119f54ccd08d932693bceff237d32517c3582ef610b7d70596a1",
+            "profile": "wit-wasi",
+            "receiptSha256": "82bbc2423a24029eb0fc854efdc26197a5cb40bfd5e98800eb8921a1b3fa860e",
+            "relocatedReplay": true,
+            "repeatExecution": true,
+            "route": "reviewed",
+            "runtimeOnly": true,
+            "sourceFreeExecution": true,
+            "sourceRemovedBeforeInstallation": true
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "retained": {
+        "routes": [
+          {
+            "archiveBytes": 59312997,
+            "archives": 1,
+            "files": [
+              "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/ordinary/handoff",
+            "receiptSha256": "9b598b46de43f8dc30e6fdea2eb6b43ea99089b2022184ce4273fdaecd44dbf0",
+            "route": "ordinary"
+          },
+          {
+            "archiveBytes": 59317374,
+            "archives": 1,
+            "files": [
+              "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+              "package-set-receipt.json",
+              "package-set-receipt.json.sha256"
+            ],
+            "path": "evidence/reviewed/handoff",
+            "receiptSha256": "82bbc2423a24029eb0fc854efdc26197a5cb40bfd5e98800eb8921a1b3fa860e",
+            "route": "reviewed"
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "traces": {
+        "ordinary": {
+          "route": "ordinary",
+          "runs": [
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "b24b173ac35962e36e5c7fbc330eedec683a7a1743ca0e7e7e87533193d9b06e",
+              "moved": false
+            },
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "b24b173ac35962e36e5c7fbc330eedec683a7a1743ca0e7e7e87533193d9b06e",
+              "moved": true
+            }
+          ]
+        },
+        "reviewed": {
+          "route": "reviewed",
+          "runs": [
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "18fa5c793d8ea9679ca35eea546da99752dc6d0997bdf8b332a385faa0d3a814",
+              "moved": false
+            },
+            {
+              "binary": "36128547d1a61b7f6cd1624523d78a0b5f0898a3d642865a13090a032fe97530",
+              "checks": 26,
+              "libraries": [
+                "lib/libcallbacksubtypes.so",
+                "lib/libcallbacksubtypes_wasmtime.so",
+                "lib/libcomponent_730462696d8af341b48a.so",
+                "lib/liblean_bridge_native.so",
+                "lib/libleanshared.so",
+                "lib/libwasmtime.so"
+              ],
+              "manifest": "18fa5c793d8ea9679ca35eea546da99752dc6d0997bdf8b332a385faa0d3a814",
+              "moved": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-wit-callback-subtype-observations",
+  "trials": [
+    {
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 59312997,
+            "path": "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+            "sha256": "13e064c72ae3c6c2e9c48bf991aa8173b616bb85016fbf10c0ca49affa71668c"
+          },
+          "binding": "61a31261335978382de90b8a40da02a1278e793344c13b5811d8503fef0813d7",
+          "caller": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+          "checks": 26,
+          "component": "8f1740c92e4b1c22d3891374c80d37276abce6bc8119d40f699714ab028319b6",
+          "libraries": {
+            "lib/libcallbacksubtypes.so": {
+              "bytes": 51936,
+              "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+            },
+            "lib/libcallbacksubtypes_wasmtime.so": {
+              "bytes": 116624,
+              "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+            },
+            "lib/libcomponent_730462696d8af341b48a.so": {
+              "bytes": 109616,
+              "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libwasmtime.so": {
+              "bytes": 22277728,
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "manifest": "b24b173ac35962e36e5c7fbc330eedec683a7a1743ca0e7e7e87533193d9b06e",
+          "model": "72a05dc016b8ae2305be9bf21a12ec46c1d92c9db0e842170fa2f300c9cc38ad",
+          "receipt": "9b598b46de43f8dc30e6fdea2eb6b43ea99089b2022184ce4273fdaecd44dbf0",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "16d3854978a1406d9b40b51228b42e2f35198fbda6531d461508d50841426a0f",
+          "wit": "b9e6ec74636f3057011e4b529cd8ba7952a306956ee43106a655a87e1382e3e2"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 59317374,
+            "path": "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+            "sha256": "4f44064cac1237f228b4692f28c624112d274227c2dd1136c6c96b73f58592c5"
+          },
+          "binding": "658d71ff77126a99c6f19f49efb09d4f8a5713500df9347db2e4d4b6225728a1",
+          "caller": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+          "checks": 26,
+          "component": "8f1740c92e4b1c22d3891374c80d37276abce6bc8119d40f699714ab028319b6",
+          "libraries": {
+            "lib/libcallbacksubtypes.so": {
+              "bytes": 51936,
+              "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+            },
+            "lib/libcallbacksubtypes_wasmtime.so": {
+              "bytes": 116624,
+              "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+            },
+            "lib/libcomponent_730462696d8af341b48a.so": {
+              "bytes": 109616,
+              "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libwasmtime.so": {
+              "bytes": 22277728,
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "manifest": "18fa5c793d8ea9679ca35eea546da99752dc6d0997bdf8b332a385faa0d3a814",
+          "model": "4027b69f7a5ab4fd576725adfdd29da058cb72b207106371a681ae63a49de7ac",
+          "receipt": "82bbc2423a24029eb0fc854efdc26197a5cb40bfd5e98800eb8921a1b3fa860e",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "6db24c1e97ef896e84681889a93c47d88708e75aacec2451437b382ed3d71f6e",
+          "wit": "b9e6ec74636f3057011e4b529cd8ba7952a306956ee43106a655a87e1382e3e2"
+        }
+      },
+      "pass": "first",
+      "report": "993d7c51d37bb19f746489bbbbd5600923e655db16e72966c1f91c74ba2fecdc",
+      "retained": "9c754dd8f06088c103e8c5aaeb1a92c0c055e22e6715745ce40508c5d230c1d4",
+      "tap": "d216f79e0b7b18b0d49a8269adde23a28c5fbad0eb31785a0ce77704319f8add",
+      "traces": {
+        "ordinary": "77d5baa0d73803d2824a3db493c1ec43f2c685a451f9a70dbc38e7caa5ed9fb1",
+        "reviewed": "5713d9aebe6f4e9e2acbd3ba37f212f6883b430182d3d0b1be16f915332f3d01"
+      }
+    },
+    {
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 59312997,
+            "path": "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+            "sha256": "13e064c72ae3c6c2e9c48bf991aa8173b616bb85016fbf10c0ca49affa71668c"
+          },
+          "binding": "61a31261335978382de90b8a40da02a1278e793344c13b5811d8503fef0813d7",
+          "caller": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+          "checks": 26,
+          "component": "8f1740c92e4b1c22d3891374c80d37276abce6bc8119d40f699714ab028319b6",
+          "libraries": {
+            "lib/libcallbacksubtypes.so": {
+              "bytes": 51936,
+              "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+            },
+            "lib/libcallbacksubtypes_wasmtime.so": {
+              "bytes": 116624,
+              "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+            },
+            "lib/libcomponent_730462696d8af341b48a.so": {
+              "bytes": 109616,
+              "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libwasmtime.so": {
+              "bytes": 22277728,
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "manifest": "b24b173ac35962e36e5c7fbc330eedec683a7a1743ca0e7e7e87533193d9b06e",
+          "model": "72a05dc016b8ae2305be9bf21a12ec46c1d92c9db0e842170fa2f300c9cc38ad",
+          "receipt": "9b598b46de43f8dc30e6fdea2eb6b43ea99089b2022184ce4273fdaecd44dbf0",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "16d3854978a1406d9b40b51228b42e2f35198fbda6531d461508d50841426a0f",
+          "wit": "b9e6ec74636f3057011e4b529cd8ba7952a306956ee43106a655a87e1382e3e2"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 59317374,
+            "path": "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+            "sha256": "4f44064cac1237f228b4692f28c624112d274227c2dd1136c6c96b73f58592c5"
+          },
+          "binding": "658d71ff77126a99c6f19f49efb09d4f8a5713500df9347db2e4d4b6225728a1",
+          "caller": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+          "checks": 26,
+          "component": "8f1740c92e4b1c22d3891374c80d37276abce6bc8119d40f699714ab028319b6",
+          "libraries": {
+            "lib/libcallbacksubtypes.so": {
+              "bytes": 51936,
+              "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+            },
+            "lib/libcallbacksubtypes_wasmtime.so": {
+              "bytes": 116624,
+              "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+            },
+            "lib/libcomponent_730462696d8af341b48a.so": {
+              "bytes": 109616,
+              "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+            },
+            "lib/liblean_bridge_native.so": {
+              "bytes": 22112,
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "lib/libleanshared.so": {
+              "bytes": 158401256,
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "lib/libwasmtime.so": {
+              "bytes": 22277728,
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "manifest": "18fa5c793d8ea9679ca35eea546da99752dc6d0997bdf8b332a385faa0d3a814",
+          "model": "4027b69f7a5ab4fd576725adfdd29da058cb72b207106371a681ae63a49de7ac",
+          "receipt": "82bbc2423a24029eb0fc854efdc26197a5cb40bfd5e98800eb8921a1b3fa860e",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "6db24c1e97ef896e84681889a93c47d88708e75aacec2451437b382ed3d71f6e",
+          "wit": "b9e6ec74636f3057011e4b529cd8ba7952a306956ee43106a655a87e1382e3e2"
+        }
+      },
+      "pass": "second",
+      "report": "993d7c51d37bb19f746489bbbbd5600923e655db16e72966c1f91c74ba2fecdc",
+      "retained": "9c754dd8f06088c103e8c5aaeb1a92c0c055e22e6715745ce40508c5d230c1d4",
+      "tap": "0d6e258ddc6f96b4f0238adc4209bfd838f5649722c35e24c73e7b3048471867",
+      "traces": {
+        "ordinary": "77d5baa0d73803d2824a3db493c1ec43f2c685a451f9a70dbc38e7caa5ed9fb1",
+        "reviewed": "5713d9aebe6f4e9e2acbd3ba37f212f6883b430182d3d0b1be16f915332f3d01"
+      }
+    }
+  ],
+  "verifier": "b3c05cf5545b26ee751c2a72d8db82f151192bdf"
+}

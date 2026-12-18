@@ -1,0 +1,112 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "1dac0980ef37d6d57a041fecdd7fb5729a23b18881672c2bcd7d9d7e92022ae2",
+      "artifactId": 16033159547,
+      "attempt": 1,
+      "jobId": 146422552799,
+      "runId": 47757008040,
+      "runner": "GitHub Actions 1000085144",
+      "zipSha256": "6eca824b3b9735eca96b5996e7ee159aee9e4a71c12d7f5ef5cfa5718d3a7d8e"
+    },
+    {
+      "acceptanceSha256": "7d21f20bcbabb0b9c17ba4aed855c8448fff55be44ebc402e3bf2af95dd3e2cc",
+      "artifactId": 16035683079,
+      "attempt": 1,
+      "jobId": 146438326558,
+      "runId": 47761980377,
+      "runner": "GitHub Actions 1000085192",
+      "zipSha256": "9e3f9912396fe9bd9ab281b2da9be6b416d816f2af4205d53f5b47e676f09421"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 53925151,
+          "path": "archives/owned-checked-records-1.0.0-c.tar.gz",
+          "sha256": "4b5dcf73dd581fa975e518a7e1d4f8332e7fc5ed5d2e473b24b60dd10e2cda92"
+        },
+        {
+          "bytes": 54346460,
+          "path": "archives/owned-checked-records-1.0.0-cpp.tar.gz",
+          "sha256": "80b1418aea990425c877a213e7ec2fefd80cba3791cbfc1d0ace2cd05dceb568"
+        }
+      ],
+      "checks": {
+        "c": 928,
+        "cpp": 197
+      },
+      "differences": [],
+      "receiptSha256": "09edfbd331859b084c859801aadb318913f90e334b7453031f1de08a65541c6b",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53851313,
+          "path": "archives/owned-checked-records-result-only-1.0.0-c.tar.gz",
+          "sha256": "1f945169d6efdda2b9064df0dc88d637d16c337760e5b41f4f7201ab24c4429a"
+        },
+        {
+          "bytes": 54269494,
+          "path": "archives/owned-checked-records-result-only-1.0.0-cpp.tar.gz",
+          "sha256": "e2abd1b202570b59c3929d3696ff54ed7cbbed41f55c5f9e00c05c3dc86a6461"
+        }
+      ],
+      "checks": {
+        "c": 14,
+        "cpp": 3
+      },
+      "differences": [],
+      "receiptSha256": "ec69691a17ed776b540485444b0ed53e55ef0a20921e828350745169ccb86429",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53927102,
+          "path": "archives/owned-checked-records-1.0.0-c.tar.gz",
+          "sha256": "7dd6c27384edbedc790632b981bcbf4f5f9f409cacb80be8bdd20179124bfcfb"
+        },
+        {
+          "bytes": 54349211,
+          "path": "archives/owned-checked-records-1.0.0-cpp.tar.gz",
+          "sha256": "8e37e2508273c9edfa1298003c6205366610ddfec82abb6695adb51cd1c9ed79"
+        }
+      ],
+      "checks": {
+        "c": 928,
+        "cpp": 197
+      },
+      "differences": [],
+      "receiptSha256": "ef387a19af8e10d1a9960db40dc10869a1ac7f360e9237d5eb4e1d9a9e9dd85f",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53852184,
+          "path": "archives/owned-checked-records-result-only-1.0.0-c.tar.gz",
+          "sha256": "29954013910c34fd6f014c70116bb61177dd1f69a08fa9b1edd015b195c18f3a"
+        },
+        {
+          "bytes": 54270586,
+          "path": "archives/owned-checked-records-result-only-1.0.0-cpp.tar.gz",
+          "sha256": "86ddbb90e80c624ad03ffe9a24751ad40fd6b002bbf0c741b9a7092cfc593297"
+        }
+      ],
+      "checks": {
+        "c": 14,
+        "cpp": 3
+      },
+      "differences": [],
+      "receiptSha256": "2bda65c603b29ca30e5f4b56b609a8c76a2517aeb8f5b9d4c00f62aba93954e1",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "native-owned-checked-records-clean-builds",
+  "status": "identical"
+}

@@ -1,0 +1,162 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "group": "wit",
+  "parent": "3004e935ef21f302a1489e7727164f19d321aec9561e6b798317ba370ce38f41",
+  "reports": [
+    "2f55ca9a5c97bdaaaef645357e3e2248b021e600bdad2f12d9ccb4a68f011575"
+  ],
+  "rows": [
+    {
+      "api": {
+        "interface": "937b279f97fd0a3e42c41459829ae297313f0c2b380b0df070e1fa66f88cdb03",
+        "layout": "b7720df517224ee4a9c42534dfd8626a69dc8ff07aa51bdd549beea8d6da343c"
+      },
+      "archive": "e18d23ab76ae15866b1ffa63cf75f1ab7603f7f2c6aafb84434225cee899392a",
+      "archiveBytes": 61871724,
+      "binding": "f5020a66772fdae0d754c6f380906266545e4124c035a9cf5ed1bfeec50624a1",
+      "caller": {
+        "installed": "96dc47fa1082bd4a9962019f9bee9748c382b564df9e832ebcab425fc558c196",
+        "source": "078331d85c63142a5ef5bd465ee868b997a343e22609261d805c5963797f91f7"
+      },
+      "checks": 928,
+      "contract": {
+        "callback": {
+          "argument": "proved Claim",
+          "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+          "export": "lean:OwnedCheckedRecords.withClaimCallback",
+          "reply": "OwnedCheckedRecords.mkClaim"
+        },
+        "constructor": "OwnedCheckedRecords.mkClaim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "record": "lean:OwnedCheckedRecords.Claim"
+      },
+      "model": "bfa2e4e8faee8a2ff80069cfb117c2fee26d08935855bfe1b3a1c48519e084b0",
+      "receipt": "e549960bef3e99abe905465a2bcbfc0bd09fdc0ccec2f5e8e2fd28a18fa452a3",
+      "route": "ordinary-full",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sites": {
+        "parameter": "serial/0",
+        "resourceField": "Claim.holder",
+        "result": "newTicket/result",
+        "subtypeField": "Grant.weight"
+      },
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "c087e3014511c32496c22919c27324c231df43b5b978d1c942283eafab3af911"
+    },
+    {
+      "api": {
+        "interface": "179f9ed78072055edcb322c62d826aab05122c3a1d445127d98c9d173725946b",
+        "layout": "b7720df517224ee4a9c42534dfd8626a69dc8ff07aa51bdd549beea8d6da343c"
+      },
+      "archive": "64769b5fb907296bd3320418dd889f0238568e112648d07fc57461463e70c017",
+      "archiveBytes": 61753817,
+      "binding": "2366a93b6a921d432289d61c20edba4054b2ed678b774b4bcd3e7ddec48df334",
+      "caller": {
+        "installed": "04357184d94362f7ce86e52a33c4fdf2b6617b07fdc6959e1f5b642af54377e6",
+        "source": "d63e0f4fc99b804abcdf53582f29bd66cbbc81a737d57896b370bc78d1b9340f"
+      },
+      "checks": 14,
+      "contract": {
+        "callback": null,
+        "constructor": null,
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "record": "lean:OwnedCheckedRecords.Claim"
+      },
+      "model": "23988c428d2aeef545ffc731274cc5e4c1c7303dcb2f85d75b8547b6fde8e445",
+      "receipt": "4f5e65a14b5fb5c82458ee3b5a16ca3c00cfc0011efbac09077f603a1bd954d0",
+      "route": "ordinary-result-only",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sites": {
+        "parameter": "serial/0",
+        "result": "newTicket/result"
+      },
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "20e255052eef8b7ddc33b62b08f1031f05dc5908824a156695905f7b386e0a3c"
+    },
+    {
+      "api": {
+        "interface": "937b279f97fd0a3e42c41459829ae297313f0c2b380b0df070e1fa66f88cdb03",
+        "layout": "b7720df517224ee4a9c42534dfd8626a69dc8ff07aa51bdd549beea8d6da343c"
+      },
+      "archive": "b5beaa2a52a3ae51e26c5a6fcb8b0270a6f9a05e6042c689eb8dff95de80c766",
+      "archiveBytes": 61873745,
+      "binding": "a3d98bdb324d87378ab0f039a8fed32247b12a0ac70ddab89bf62386505bc969",
+      "caller": {
+        "installed": "96dc47fa1082bd4a9962019f9bee9748c382b564df9e832ebcab425fc558c196",
+        "source": "078331d85c63142a5ef5bd465ee868b997a343e22609261d805c5963797f91f7"
+      },
+      "checks": 928,
+      "contract": {
+        "callback": {
+          "argument": "proved Claim",
+          "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+          "export": "lean:OwnedCheckedRecords.withClaimCallback",
+          "reply": "OwnedCheckedRecords.mkClaim"
+        },
+        "constructor": "OwnedCheckedRecords.mkClaim",
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "record": "lean:OwnedCheckedRecords.Claim"
+      },
+      "model": "f4efa3c0c6e98a5a57237f24f0fb34e2bdae86d86d5f8c2e38e2bf43ec73df34",
+      "receipt": "e47d3ade45ef28871b89642020132974833b21088fe98b5dd653bf0a3b70b266",
+      "route": "reviewed-full",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sites": {
+        "parameter": "serial/0",
+        "resourceField": "Claim.holder",
+        "result": "newTicket/result",
+        "subtypeField": "Grant.weight"
+      },
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "4fae007be63a839156b721f6c236accc6e5bdeba9066f2c93c3ce7c20dee9c27"
+    },
+    {
+      "api": {
+        "interface": "179f9ed78072055edcb322c62d826aab05122c3a1d445127d98c9d173725946b",
+        "layout": "b7720df517224ee4a9c42534dfd8626a69dc8ff07aa51bdd549beea8d6da343c"
+      },
+      "archive": "2981dedb7a71b4f6011fd6163c992afc6f21afe00ecc42be8912e0491ce0e3ad",
+      "archiveBytes": 61754861,
+      "binding": "3f594027646f3914af6ca8e05e21f0a993950e2217ecad665914c00094fd9e3c",
+      "caller": {
+        "installed": "04357184d94362f7ce86e52a33c4fdf2b6617b07fdc6959e1f5b642af54377e6",
+        "source": "d63e0f4fc99b804abcdf53582f29bd66cbbc81a737d57896b370bc78d1b9340f"
+      },
+      "checks": 14,
+      "contract": {
+        "callback": null,
+        "constructor": null,
+        "erased": "bounded",
+        "fields": [
+          "holder",
+          "quota"
+        ],
+        "record": "lean:OwnedCheckedRecords.Claim"
+      },
+      "model": "36f9f75bb7dd0be456ac074150c7f8160c77739d16a7770ae8e689abbcd507ae",
+      "receipt": "178afe95c907bb6eb41713e96b413e8c3aa3dcb6c2214c218b39e75f276d763f",
+      "route": "reviewed-result-only",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sites": {
+        "parameter": "serial/0",
+        "result": "newTicket/result"
+      },
+      "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+      "tree": "e0072436d2b7276106b93255aae6207ae5e11e761945d13a3f60c56391b835dd"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "owned-installed-sites"
+}

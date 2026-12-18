@@ -1,0 +1,3930 @@
+{
+  "comparison": "955f1ca13e2aa4a820fa2b81bc7b61ac314e600490bf4621dc2a5161f1d7a5f9",
+  "earlierDeliveries": {
+    "earlierProduct": "c601940973e36c37c08b118f29538180f435b2ae",
+    "earlierUpload": 16595554250,
+    "repairedUpload": 16613555098,
+    "rows": [
+      {
+        "changed": [],
+        "earlierJar": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8",
+        "earlierPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "fixture": "callables",
+        "identicalPackageBytes": true,
+        "repairedJar": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8",
+        "repairedPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "route": "ordinary-source"
+      },
+      {
+        "changed": [],
+        "earlierJar": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8",
+        "earlierPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "fixture": "callables",
+        "identicalPackageBytes": true,
+        "repairedJar": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8",
+        "repairedPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "route": "reviewed-ir"
+      },
+      {
+        "changed": [],
+        "earlierJar": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842",
+        "earlierPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+        "fixture": "structured-callables",
+        "identicalPackageBytes": true,
+        "repairedJar": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842",
+        "repairedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+        "route": "ordinary-source"
+      },
+      {
+        "changed": [],
+        "earlierJar": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb",
+        "earlierPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+        "fixture": "structured-callables",
+        "identicalPackageBytes": true,
+        "repairedJar": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb",
+        "repairedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+        "route": "reviewed-ir"
+      },
+      {
+        "changed": [],
+        "earlierJar": "0ee728f6a80e20b9697d3147228f5369f5e9b5165851973cc8fd1509628ca9e8",
+        "earlierPom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+        "fixture": "compounds",
+        "identicalPackageBytes": true,
+        "repairedJar": "0ee728f6a80e20b9697d3147228f5369f5e9b5165851973cc8fd1509628ca9e8",
+        "repairedPom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+        "route": "ordinary-source"
+      },
+      {
+        "changed": [],
+        "earlierJar": "eb44f4e8647343e3eb237995d885835ce7a19616b340596b4a4d3673b3fa92d8",
+        "earlierPom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+        "fixture": "compounds",
+        "identicalPackageBytes": true,
+        "repairedJar": "eb44f4e8647343e3eb237995d885835ce7a19616b340596b4a4d3673b3fa92d8",
+        "repairedPom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+        "route": "reviewed-ir"
+      }
+    ]
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 322962531,
+    "digest": "sha256:fc8f87f4a10e2daf5b7910601bb29d6c74d8a92d20a53cb8560db4666f274fc0",
+    "job": 150595584305,
+    "log": "7639651cfa1235d4fa6f345a1e7fa5d95f9922d3c2f8217a0f0e8fc827b68a2c",
+    "run": 48962778811,
+    "upload": 16613555098
+  },
+  "installs": {
+    "callables": {
+      "ordinary-source": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8"
+        },
+        "consumerPom": "df0b919b92e5d2b01d206db558dc15baa8f4c5ca701df6e74a65cd94ff2864ef",
+        "direct": [
+          "org.leanbridge:callables:1.0.0"
+        ],
+        "installedPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "paths": [
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      },
+      "reviewed-ir": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8"
+        },
+        "consumerPom": "df0b919b92e5d2b01d206db558dc15baa8f4c5ca701df6e74a65cd94ff2864ef",
+        "direct": [
+          "org.leanbridge:callables:1.0.0"
+        ],
+        "installedPom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+        "paths": [
+          "org/leanbridge/callables/1.0.0/callables-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      }
+    },
+    "compounds": {
+      "ordinary-source": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/compounds/1.0.0/compounds-1.0.0.jar": "0ee728f6a80e20b9697d3147228f5369f5e9b5165851973cc8fd1509628ca9e8"
+        },
+        "consumerPom": "65c929b543a37b4861b8478fd2a70ec048ae9b1a1ed0b83cf924b6d111519997",
+        "direct": [
+          "org.leanbridge:compounds:1.0.0"
+        ],
+        "installedPom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+        "paths": [
+          "org/leanbridge/compounds/1.0.0/compounds-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      },
+      "reviewed-ir": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/compounds/1.0.0/compounds-1.0.0.jar": "eb44f4e8647343e3eb237995d885835ce7a19616b340596b4a4d3673b3fa92d8"
+        },
+        "consumerPom": "65c929b543a37b4861b8478fd2a70ec048ae9b1a1ed0b83cf924b6d111519997",
+        "direct": [
+          "org.leanbridge:compounds:1.0.0"
+        ],
+        "installedPom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+        "paths": [
+          "org/leanbridge/compounds/1.0.0/compounds-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      }
+    },
+    "structured-callables": {
+      "ordinary-source": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/structured/1.0.0/structured-1.0.0.jar": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842"
+        },
+        "consumerPom": "5ecc691ed32744dde6ecafeaf780d60c017a01d6912a75d1d3f065a00bfbc7e5",
+        "direct": [
+          "org.leanbridge:structured:1.0.0"
+        ],
+        "installedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+        "paths": [
+          "org/leanbridge/structured/1.0.0/structured-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      },
+      "reviewed-ir": {
+        "closure": {
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+          "org/leanbridge/structured/1.0.0/structured-1.0.0.jar": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb"
+        },
+        "consumerPom": "5ecc691ed32744dde6ecafeaf780d60c017a01d6912a75d1d3f065a00bfbc7e5",
+        "direct": [
+          "org.leanbridge:structured:1.0.0"
+        ],
+        "installedPom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+        "paths": [
+          "org/leanbridge/structured/1.0.0/structured-1.0.0.jar",
+          "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+          "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+        ],
+        "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+        "seedFiles": 460
+      }
+    }
+  },
+  "passes": {
+    "callables": {
+      "first": {
+        "facts": {
+          "ordinary-source": {
+            "java": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ]
+          },
+          "reviewed-ir": {
+            "java": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ]
+          }
+        },
+        "packages": {
+          "ordinary-source": {
+            "binding": "6e3c034686143c3f782ada98cc19b71de21a15e9b37ae0245315283a2f6db4e9",
+            "jar": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8",
+            "model": "a6c6848491777c96a5f2c4e479e0ea0caec0c653e80ce1c42aae4e90d36d2d05",
+            "pom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+            "receipt": "f815ed60c6448ca0507e0398d128ce90e338ad58ac3989f13833e72759f4daef",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "reviewed-ir": {
+            "binding": "4144eea1f6d1460587184d06ffb93f351432cb3f8c754d88e95b9dd1c6437630",
+            "jar": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8",
+            "model": "6ef0cbb97c9dd3e46cf52988c39d8efb088d60a7d1bf75dd53b3c1179d68f657",
+            "pom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+            "receipt": "5234c3cf6351e3676cf4a34928d62c68d0d2dd32c5b024f1556b842087e5093b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "report": "56717d41c06e8a42b40534dad5164ba419345eef94e982bef63dc4f50babe5a1",
+        "tap": "7d005f902983895989aaa39eae9ae8b94cfe9ceec72684fd72f555de4a6ddfd1",
+        "test": "2aadf86c7a67b14f717b9958ee7f5266da0f2f4618feaeb20aa251415a45ddc4"
+      },
+      "second": {
+        "facts": {
+          "ordinary-source": {
+            "java": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ]
+          },
+          "reviewed-ir": {
+            "java": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Callables.callUnit",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-result"
+                ],
+                "shape": "unit"
+              },
+              {
+                "export": "lean:Callables.callBool",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bool"
+              },
+              {
+                "export": "lean:Callables.callUInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint8"
+              },
+              {
+                "export": "lean:Callables.callUInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint16"
+              },
+              {
+                "export": "lean:Callables.callUInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint32"
+              },
+              {
+                "export": "lean:Callables.callUInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "uint64"
+              },
+              {
+                "export": "lean:Callables.callInt8",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int8"
+              },
+              {
+                "export": "lean:Callables.callInt16",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int16"
+              },
+              {
+                "export": "lean:Callables.callInt32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int32"
+              },
+              {
+                "export": "lean:Callables.callInt64",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int64"
+              },
+              {
+                "export": "lean:Callables.callNat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "nat"
+              },
+              {
+                "export": "lean:Callables.callInt",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "int"
+              },
+              {
+                "export": "lean:Callables.callFloat32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float32"
+              },
+              {
+                "export": "lean:Callables.callFloat",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "float64"
+              },
+              {
+                "export": "lean:Callables.callString",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "string"
+              },
+              {
+                "export": "lean:Callables.callBytes",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "bytes"
+              },
+              {
+                "export": "lean:Callables.callChar",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "char"
+              },
+              {
+                "export": "lean:Callables.callUSize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "usize"
+              },
+              {
+                "export": "lean:Callables.callISize",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "isize"
+              }
+            ]
+          }
+        },
+        "packages": {
+          "ordinary-source": {
+            "binding": "6e3c034686143c3f782ada98cc19b71de21a15e9b37ae0245315283a2f6db4e9",
+            "jar": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8",
+            "model": "a6c6848491777c96a5f2c4e479e0ea0caec0c653e80ce1c42aae4e90d36d2d05",
+            "pom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+            "receipt": "f815ed60c6448ca0507e0398d128ce90e338ad58ac3989f13833e72759f4daef",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "reviewed-ir": {
+            "binding": "4144eea1f6d1460587184d06ffb93f351432cb3f8c754d88e95b9dd1c6437630",
+            "jar": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8",
+            "model": "6ef0cbb97c9dd3e46cf52988c39d8efb088d60a7d1bf75dd53b3c1179d68f657",
+            "pom": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6",
+            "receipt": "5234c3cf6351e3676cf4a34928d62c68d0d2dd32c5b024f1556b842087e5093b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "report": "1c8f2f356a7d0bae47e3dc8662f91de94a87344a2cff7a9d8ab9466dfefb8af5",
+        "tap": "515abc2ff22e0a12c7959e0c119dbc3f2d5cf6e085e62a62d5eeeef0c57b638c",
+        "test": "2aadf86c7a67b14f717b9958ee7f5266da0f2f4618feaeb20aa251415a45ddc4"
+      }
+    },
+    "compounds": {
+      "first": {
+        "facts": {
+          "ordinary-source": {
+            "java": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ]
+          },
+          "reviewed-ir": {
+            "java": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ]
+          }
+        },
+        "packages": {
+          "ordinary-source": {
+            "binding": "627831a2fa6823b4de755b307d32e07a384528f64432cd90ea07da74d6fadc4b",
+            "jar": "0ee728f6a80e20b9697d3147228f5369f5e9b5165851973cc8fd1509628ca9e8",
+            "model": "4f17d657858f13a881bdc702d70967f77ac154e4b37b8aeb5e20ea4543335bf6",
+            "pom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+            "receipt": "7a1b6977ef6b374a65d5c6225033b87a8a87f61fa573d5b54bb30bde5d762d39",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "reviewed-ir": {
+            "binding": "c1b944cfdb273a80082c84e0151f2476ff37227fbe20c6f5da4427f5b27079e3",
+            "jar": "eb44f4e8647343e3eb237995d885835ce7a19616b340596b4a4d3673b3fa92d8",
+            "model": "c0d7f9b7c15418e71b30171385d24973da0b82938fe1c95b26fd0c4a6291f42d",
+            "pom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+            "receipt": "3e76618aa583f3ae41d41823808f38cfee304e644bdaa102f9e7511b9b500abe",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "report": "4dd3cb2e43dbebcdb0e7277b929cb37da571e5a8434beaa25e35aecf0c2f4a90",
+        "tap": "0392e9a91a6c39d4ad13a2d430ed33b97dbe9e0a41a110cf71dea1644562633f",
+        "test": "584526b7da7adc99181936532777c4764bdac70d47a6f8470c8341328edb6942"
+      },
+      "second": {
+        "facts": {
+          "ordinary-source": {
+            "java": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ]
+          },
+          "reviewed-ir": {
+            "java": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ],
+            "kotlin": [
+              {
+                "export": "lean:Compounds.option_uint32",
+                "field": "choice",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "option"
+              },
+              {
+                "export": "lean:Compounds.result_uint32",
+                "field": "nested",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "result"
+              },
+              {
+                "export": "lean:Compounds.tuple_uint32",
+                "field": "products",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field"
+                ],
+                "record": "lean:Compounds.Packet",
+                "shape": "tuple"
+              }
+            ]
+          }
+        },
+        "packages": {
+          "ordinary-source": {
+            "binding": "627831a2fa6823b4de755b307d32e07a384528f64432cd90ea07da74d6fadc4b",
+            "jar": "0ee728f6a80e20b9697d3147228f5369f5e9b5165851973cc8fd1509628ca9e8",
+            "model": "4f17d657858f13a881bdc702d70967f77ac154e4b37b8aeb5e20ea4543335bf6",
+            "pom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+            "receipt": "7a1b6977ef6b374a65d5c6225033b87a8a87f61fa573d5b54bb30bde5d762d39",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "reviewed-ir": {
+            "binding": "c1b944cfdb273a80082c84e0151f2476ff37227fbe20c6f5da4427f5b27079e3",
+            "jar": "eb44f4e8647343e3eb237995d885835ce7a19616b340596b4a4d3673b3fa92d8",
+            "model": "c0d7f9b7c15418e71b30171385d24973da0b82938fe1c95b26fd0c4a6291f42d",
+            "pom": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f",
+            "receipt": "3e76618aa583f3ae41d41823808f38cfee304e644bdaa102f9e7511b9b500abe",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "report": "5bc24c499b9191ba810c9288d1750ddab8867977ee9631dea5347feab0db439a",
+        "tap": "64dcf5198c7f4aeb378a05163ddfb71f22c284a70c933b9d85a0f2d7484d3796",
+        "test": "584526b7da7adc99181936532777c4764bdac70d47a6f8470c8341328edb6942"
+      }
+    },
+    "structured-callables": {
+      "first": {
+        "facts": {
+          "ordinary-source": {
+            "java": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ],
+            "kotlin": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ]
+          },
+          "reviewed-ir": {
+            "java": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ],
+            "kotlin": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ]
+          }
+        },
+        "packages": {
+          "ordinary-source": {
+            "binding": "c928a9cf281076831fb8843699133fe2d7034687f4ba2da1686a4caad55378b1",
+            "jar": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842",
+            "model": "be72adf57912e2fcf47b96ff7a886827b4c4fc421dac443f1be9b4a3eb25ff67",
+            "pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "receipt": "2ab468e71147b9693795ffdb67a834f52a0830a5141ec8ad9c90304c6c943830",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "reviewed-ir": {
+            "binding": "fe978ed50efa5f360a9172b48e0f3e8af5315dc007f6c77777800d47abd32604",
+            "jar": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb",
+            "model": "b508740279488535e98a18fd3d95c7003af8eb3891db0af9017a6db82a23db4e",
+            "pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "receipt": "1f5bca38270009be1677d7d2b077547b574673de26ef7512c90b5c7027989c2f",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "report": "f5abfb0136a9c17c06788f0e955631d94be63ec076a0702cbee8b22e475bfad5",
+        "tap": "149c21c6b9899f8022407f392b4b51f07595e5455ffa3157c6568e89fe5e6fa7",
+        "test": "f2b6294ffeccc4276ec56a2e4ae1af6182396c2867091553bc34c855e4e76e1b"
+      },
+      "second": {
+        "facts": {
+          "ordinary-source": {
+            "java": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ],
+            "kotlin": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ]
+          },
+          "reviewed-ir": {
+            "java": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ],
+            "kotlin": [
+              {
+                "callback": "bridge:Callback0d5702fb527140b985f2",
+                "export": "lean:Structured.callArray",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "array"
+              },
+              {
+                "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+                "export": "lean:Structured.callList",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "list"
+              },
+              {
+                "callback": "bridge:Callback66003fa3e74b7a3e871d",
+                "export": "lean:Structured.callOption",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "option"
+              },
+              {
+                "callback": "bridge:Callbackac730f95379041fc59fe",
+                "export": "lean:Structured.callResult",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "result"
+              },
+              {
+                "callback": "bridge:Callback408e3ae09cf3321a10a0",
+                "export": "lean:Structured.callTuple",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "tuple"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callRecord",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "record"
+              },
+              {
+                "callback": "bridge:Callbackc09a6857b525111d0a7d",
+                "export": "lean:Structured.callVariant",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "shape": "variant"
+              },
+              {
+                "callback": "bridge:Callback496663587973650f6f39",
+                "export": "lean:Structured.callAlias",
+                "positions": [
+                  "parameter",
+                  "result"
+                ],
+                "shape": "alias"
+              }
+            ]
+          }
+        },
+        "packages": {
+          "ordinary-source": {
+            "binding": "c928a9cf281076831fb8843699133fe2d7034687f4ba2da1686a4caad55378b1",
+            "jar": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842",
+            "model": "be72adf57912e2fcf47b96ff7a886827b4c4fc421dac443f1be9b4a3eb25ff67",
+            "pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "receipt": "2ab468e71147b9693795ffdb67a834f52a0830a5141ec8ad9c90304c6c943830",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "reviewed-ir": {
+            "binding": "fe978ed50efa5f360a9172b48e0f3e8af5315dc007f6c77777800d47abd32604",
+            "jar": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb",
+            "model": "b508740279488535e98a18fd3d95c7003af8eb3891db0af9017a6db82a23db4e",
+            "pom": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e",
+            "receipt": "1f5bca38270009be1677d7d2b077547b574673de26ef7512c90b5c7027989c2f",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "report": "65892b05715beedf5078d76007645ea5a84178ba22d5efb726de87a9a2bd6760",
+        "tap": "abf405a44841c2626d6a0c06827fe3646de6384becbcb41f67c510d48b960903",
+        "test": "f2b6294ffeccc4276ec56a2e4ae1af6182396c2867091553bc34c855e4e76e1b"
+      }
+    }
+  },
+  "positions": [
+    "java/alias/ordinary-source/parameter",
+    "java/alias/ordinary-source/result",
+    "java/alias/reviewed-ir/parameter",
+    "java/alias/reviewed-ir/result",
+    "java/array/ordinary-source/callback-parameter",
+    "java/array/ordinary-source/callback-result",
+    "java/array/ordinary-source/parameter",
+    "java/array/ordinary-source/result",
+    "java/array/reviewed-ir/callback-parameter",
+    "java/array/reviewed-ir/callback-result",
+    "java/array/reviewed-ir/parameter",
+    "java/array/reviewed-ir/result",
+    "java/bool/ordinary-source/callback-parameter",
+    "java/bool/ordinary-source/callback-result",
+    "java/bool/ordinary-source/parameter",
+    "java/bool/ordinary-source/result",
+    "java/bool/reviewed-ir/callback-parameter",
+    "java/bool/reviewed-ir/callback-result",
+    "java/bool/reviewed-ir/parameter",
+    "java/bool/reviewed-ir/result",
+    "java/bytes/ordinary-source/callback-parameter",
+    "java/bytes/ordinary-source/callback-result",
+    "java/bytes/ordinary-source/parameter",
+    "java/bytes/ordinary-source/result",
+    "java/bytes/reviewed-ir/callback-parameter",
+    "java/bytes/reviewed-ir/callback-result",
+    "java/bytes/reviewed-ir/parameter",
+    "java/bytes/reviewed-ir/result",
+    "java/char/ordinary-source/callback-parameter",
+    "java/char/ordinary-source/callback-result",
+    "java/char/ordinary-source/parameter",
+    "java/char/ordinary-source/result",
+    "java/char/reviewed-ir/callback-parameter",
+    "java/char/reviewed-ir/callback-result",
+    "java/char/reviewed-ir/parameter",
+    "java/char/reviewed-ir/result",
+    "java/float32/ordinary-source/callback-parameter",
+    "java/float32/ordinary-source/callback-result",
+    "java/float32/ordinary-source/parameter",
+    "java/float32/ordinary-source/result",
+    "java/float32/reviewed-ir/callback-parameter",
+    "java/float32/reviewed-ir/callback-result",
+    "java/float32/reviewed-ir/parameter",
+    "java/float32/reviewed-ir/result",
+    "java/float64/ordinary-source/callback-parameter",
+    "java/float64/ordinary-source/callback-result",
+    "java/float64/ordinary-source/parameter",
+    "java/float64/ordinary-source/result",
+    "java/float64/reviewed-ir/callback-parameter",
+    "java/float64/reviewed-ir/callback-result",
+    "java/float64/reviewed-ir/parameter",
+    "java/float64/reviewed-ir/result",
+    "java/int/ordinary-source/callback-parameter",
+    "java/int/ordinary-source/callback-result",
+    "java/int/ordinary-source/parameter",
+    "java/int/ordinary-source/result",
+    "java/int/reviewed-ir/callback-parameter",
+    "java/int/reviewed-ir/callback-result",
+    "java/int/reviewed-ir/parameter",
+    "java/int/reviewed-ir/result",
+    "java/int16/ordinary-source/callback-parameter",
+    "java/int16/ordinary-source/callback-result",
+    "java/int16/ordinary-source/parameter",
+    "java/int16/ordinary-source/result",
+    "java/int16/reviewed-ir/callback-parameter",
+    "java/int16/reviewed-ir/callback-result",
+    "java/int16/reviewed-ir/parameter",
+    "java/int16/reviewed-ir/result",
+    "java/int32/ordinary-source/callback-parameter",
+    "java/int32/ordinary-source/callback-result",
+    "java/int32/ordinary-source/parameter",
+    "java/int32/ordinary-source/result",
+    "java/int32/reviewed-ir/callback-parameter",
+    "java/int32/reviewed-ir/callback-result",
+    "java/int32/reviewed-ir/parameter",
+    "java/int32/reviewed-ir/result",
+    "java/int64/ordinary-source/callback-parameter",
+    "java/int64/ordinary-source/callback-result",
+    "java/int64/ordinary-source/parameter",
+    "java/int64/ordinary-source/result",
+    "java/int64/reviewed-ir/callback-parameter",
+    "java/int64/reviewed-ir/callback-result",
+    "java/int64/reviewed-ir/parameter",
+    "java/int64/reviewed-ir/result",
+    "java/int8/ordinary-source/callback-parameter",
+    "java/int8/ordinary-source/callback-result",
+    "java/int8/ordinary-source/parameter",
+    "java/int8/ordinary-source/result",
+    "java/int8/reviewed-ir/callback-parameter",
+    "java/int8/reviewed-ir/callback-result",
+    "java/int8/reviewed-ir/parameter",
+    "java/int8/reviewed-ir/result",
+    "java/isize/ordinary-source/callback-parameter",
+    "java/isize/ordinary-source/callback-result",
+    "java/isize/ordinary-source/parameter",
+    "java/isize/ordinary-source/result",
+    "java/isize/reviewed-ir/callback-parameter",
+    "java/isize/reviewed-ir/callback-result",
+    "java/isize/reviewed-ir/parameter",
+    "java/isize/reviewed-ir/result",
+    "java/list/ordinary-source/callback-parameter",
+    "java/list/ordinary-source/callback-result",
+    "java/list/ordinary-source/parameter",
+    "java/list/ordinary-source/result",
+    "java/list/reviewed-ir/callback-parameter",
+    "java/list/reviewed-ir/callback-result",
+    "java/list/reviewed-ir/parameter",
+    "java/list/reviewed-ir/result",
+    "java/nat/ordinary-source/callback-parameter",
+    "java/nat/ordinary-source/callback-result",
+    "java/nat/ordinary-source/parameter",
+    "java/nat/ordinary-source/result",
+    "java/nat/reviewed-ir/callback-parameter",
+    "java/nat/reviewed-ir/callback-result",
+    "java/nat/reviewed-ir/parameter",
+    "java/nat/reviewed-ir/result",
+    "java/option/ordinary-source/callback-parameter",
+    "java/option/ordinary-source/callback-result",
+    "java/option/ordinary-source/field",
+    "java/option/ordinary-source/parameter",
+    "java/option/ordinary-source/result",
+    "java/option/reviewed-ir/callback-parameter",
+    "java/option/reviewed-ir/callback-result",
+    "java/option/reviewed-ir/field",
+    "java/option/reviewed-ir/parameter",
+    "java/option/reviewed-ir/result",
+    "java/record/ordinary-source/callback-parameter",
+    "java/record/ordinary-source/callback-result",
+    "java/record/ordinary-source/parameter",
+    "java/record/ordinary-source/result",
+    "java/record/reviewed-ir/callback-parameter",
+    "java/record/reviewed-ir/callback-result",
+    "java/record/reviewed-ir/parameter",
+    "java/record/reviewed-ir/result",
+    "java/result/ordinary-source/callback-parameter",
+    "java/result/ordinary-source/callback-result",
+    "java/result/ordinary-source/field",
+    "java/result/ordinary-source/parameter",
+    "java/result/ordinary-source/result",
+    "java/result/reviewed-ir/callback-parameter",
+    "java/result/reviewed-ir/callback-result",
+    "java/result/reviewed-ir/field",
+    "java/result/reviewed-ir/parameter",
+    "java/result/reviewed-ir/result",
+    "java/string/ordinary-source/callback-parameter",
+    "java/string/ordinary-source/callback-result",
+    "java/string/ordinary-source/parameter",
+    "java/string/ordinary-source/result",
+    "java/string/reviewed-ir/callback-parameter",
+    "java/string/reviewed-ir/callback-result",
+    "java/string/reviewed-ir/parameter",
+    "java/string/reviewed-ir/result",
+    "java/tuple/ordinary-source/callback-parameter",
+    "java/tuple/ordinary-source/callback-result",
+    "java/tuple/ordinary-source/field",
+    "java/tuple/ordinary-source/parameter",
+    "java/tuple/ordinary-source/result",
+    "java/tuple/reviewed-ir/callback-parameter",
+    "java/tuple/reviewed-ir/callback-result",
+    "java/tuple/reviewed-ir/field",
+    "java/tuple/reviewed-ir/parameter",
+    "java/tuple/reviewed-ir/result",
+    "java/uint16/ordinary-source/callback-parameter",
+    "java/uint16/ordinary-source/callback-result",
+    "java/uint16/ordinary-source/parameter",
+    "java/uint16/ordinary-source/result",
+    "java/uint16/reviewed-ir/callback-parameter",
+    "java/uint16/reviewed-ir/callback-result",
+    "java/uint16/reviewed-ir/parameter",
+    "java/uint16/reviewed-ir/result",
+    "java/uint32/ordinary-source/callback-parameter",
+    "java/uint32/ordinary-source/callback-result",
+    "java/uint32/ordinary-source/parameter",
+    "java/uint32/ordinary-source/result",
+    "java/uint32/reviewed-ir/callback-parameter",
+    "java/uint32/reviewed-ir/callback-result",
+    "java/uint32/reviewed-ir/parameter",
+    "java/uint32/reviewed-ir/result",
+    "java/uint64/ordinary-source/callback-parameter",
+    "java/uint64/ordinary-source/callback-result",
+    "java/uint64/ordinary-source/parameter",
+    "java/uint64/ordinary-source/result",
+    "java/uint64/reviewed-ir/callback-parameter",
+    "java/uint64/reviewed-ir/callback-result",
+    "java/uint64/reviewed-ir/parameter",
+    "java/uint64/reviewed-ir/result",
+    "java/uint8/ordinary-source/callback-parameter",
+    "java/uint8/ordinary-source/callback-result",
+    "java/uint8/ordinary-source/parameter",
+    "java/uint8/ordinary-source/result",
+    "java/uint8/reviewed-ir/callback-parameter",
+    "java/uint8/reviewed-ir/callback-result",
+    "java/uint8/reviewed-ir/parameter",
+    "java/uint8/reviewed-ir/result",
+    "java/unit/ordinary-source/callback-result",
+    "java/unit/ordinary-source/parameter",
+    "java/unit/ordinary-source/result",
+    "java/unit/reviewed-ir/callback-result",
+    "java/unit/reviewed-ir/parameter",
+    "java/unit/reviewed-ir/result",
+    "java/usize/ordinary-source/callback-parameter",
+    "java/usize/ordinary-source/callback-result",
+    "java/usize/ordinary-source/parameter",
+    "java/usize/ordinary-source/result",
+    "java/usize/reviewed-ir/callback-parameter",
+    "java/usize/reviewed-ir/callback-result",
+    "java/usize/reviewed-ir/parameter",
+    "java/usize/reviewed-ir/result",
+    "java/variant/ordinary-source/callback-parameter",
+    "java/variant/ordinary-source/callback-result",
+    "java/variant/ordinary-source/parameter",
+    "java/variant/ordinary-source/result",
+    "java/variant/reviewed-ir/callback-parameter",
+    "java/variant/reviewed-ir/callback-result",
+    "java/variant/reviewed-ir/parameter",
+    "java/variant/reviewed-ir/result",
+    "kotlin/alias/ordinary-source/parameter",
+    "kotlin/alias/ordinary-source/result",
+    "kotlin/alias/reviewed-ir/parameter",
+    "kotlin/alias/reviewed-ir/result",
+    "kotlin/array/ordinary-source/callback-parameter",
+    "kotlin/array/ordinary-source/callback-result",
+    "kotlin/array/ordinary-source/parameter",
+    "kotlin/array/ordinary-source/result",
+    "kotlin/array/reviewed-ir/callback-parameter",
+    "kotlin/array/reviewed-ir/callback-result",
+    "kotlin/array/reviewed-ir/parameter",
+    "kotlin/array/reviewed-ir/result",
+    "kotlin/bool/ordinary-source/callback-parameter",
+    "kotlin/bool/ordinary-source/callback-result",
+    "kotlin/bool/ordinary-source/parameter",
+    "kotlin/bool/ordinary-source/result",
+    "kotlin/bool/reviewed-ir/callback-parameter",
+    "kotlin/bool/reviewed-ir/callback-result",
+    "kotlin/bool/reviewed-ir/parameter",
+    "kotlin/bool/reviewed-ir/result",
+    "kotlin/bytes/ordinary-source/callback-parameter",
+    "kotlin/bytes/ordinary-source/callback-result",
+    "kotlin/bytes/ordinary-source/parameter",
+    "kotlin/bytes/ordinary-source/result",
+    "kotlin/bytes/reviewed-ir/callback-parameter",
+    "kotlin/bytes/reviewed-ir/callback-result",
+    "kotlin/bytes/reviewed-ir/parameter",
+    "kotlin/bytes/reviewed-ir/result",
+    "kotlin/char/ordinary-source/callback-parameter",
+    "kotlin/char/ordinary-source/callback-result",
+    "kotlin/char/ordinary-source/parameter",
+    "kotlin/char/ordinary-source/result",
+    "kotlin/char/reviewed-ir/callback-parameter",
+    "kotlin/char/reviewed-ir/callback-result",
+    "kotlin/char/reviewed-ir/parameter",
+    "kotlin/char/reviewed-ir/result",
+    "kotlin/float32/ordinary-source/callback-parameter",
+    "kotlin/float32/ordinary-source/callback-result",
+    "kotlin/float32/ordinary-source/parameter",
+    "kotlin/float32/ordinary-source/result",
+    "kotlin/float32/reviewed-ir/callback-parameter",
+    "kotlin/float32/reviewed-ir/callback-result",
+    "kotlin/float32/reviewed-ir/parameter",
+    "kotlin/float32/reviewed-ir/result",
+    "kotlin/float64/ordinary-source/callback-parameter",
+    "kotlin/float64/ordinary-source/callback-result",
+    "kotlin/float64/ordinary-source/parameter",
+    "kotlin/float64/ordinary-source/result",
+    "kotlin/float64/reviewed-ir/callback-parameter",
+    "kotlin/float64/reviewed-ir/callback-result",
+    "kotlin/float64/reviewed-ir/parameter",
+    "kotlin/float64/reviewed-ir/result",
+    "kotlin/int/ordinary-source/callback-parameter",
+    "kotlin/int/ordinary-source/callback-result",
+    "kotlin/int/ordinary-source/parameter",
+    "kotlin/int/ordinary-source/result",
+    "kotlin/int/reviewed-ir/callback-parameter",
+    "kotlin/int/reviewed-ir/callback-result",
+    "kotlin/int/reviewed-ir/parameter",
+    "kotlin/int/reviewed-ir/result",
+    "kotlin/int16/ordinary-source/callback-parameter",
+    "kotlin/int16/ordinary-source/callback-result",
+    "kotlin/int16/ordinary-source/parameter",
+    "kotlin/int16/ordinary-source/result",
+    "kotlin/int16/reviewed-ir/callback-parameter",
+    "kotlin/int16/reviewed-ir/callback-result",
+    "kotlin/int16/reviewed-ir/parameter",
+    "kotlin/int16/reviewed-ir/result",
+    "kotlin/int32/ordinary-source/callback-parameter",
+    "kotlin/int32/ordinary-source/callback-result",
+    "kotlin/int32/ordinary-source/parameter",
+    "kotlin/int32/ordinary-source/result",
+    "kotlin/int32/reviewed-ir/callback-parameter",
+    "kotlin/int32/reviewed-ir/callback-result",
+    "kotlin/int32/reviewed-ir/parameter",
+    "kotlin/int32/reviewed-ir/result",
+    "kotlin/int64/ordinary-source/callback-parameter",
+    "kotlin/int64/ordinary-source/callback-result",
+    "kotlin/int64/ordinary-source/parameter",
+    "kotlin/int64/ordinary-source/result",
+    "kotlin/int64/reviewed-ir/callback-parameter",
+    "kotlin/int64/reviewed-ir/callback-result",
+    "kotlin/int64/reviewed-ir/parameter",
+    "kotlin/int64/reviewed-ir/result",
+    "kotlin/int8/ordinary-source/callback-parameter",
+    "kotlin/int8/ordinary-source/callback-result",
+    "kotlin/int8/ordinary-source/parameter",
+    "kotlin/int8/ordinary-source/result",
+    "kotlin/int8/reviewed-ir/callback-parameter",
+    "kotlin/int8/reviewed-ir/callback-result",
+    "kotlin/int8/reviewed-ir/parameter",
+    "kotlin/int8/reviewed-ir/result",
+    "kotlin/isize/ordinary-source/callback-parameter",
+    "kotlin/isize/ordinary-source/callback-result",
+    "kotlin/isize/ordinary-source/parameter",
+    "kotlin/isize/ordinary-source/result",
+    "kotlin/isize/reviewed-ir/callback-parameter",
+    "kotlin/isize/reviewed-ir/callback-result",
+    "kotlin/isize/reviewed-ir/parameter",
+    "kotlin/isize/reviewed-ir/result",
+    "kotlin/list/ordinary-source/callback-parameter",
+    "kotlin/list/ordinary-source/callback-result",
+    "kotlin/list/ordinary-source/parameter",
+    "kotlin/list/ordinary-source/result",
+    "kotlin/list/reviewed-ir/callback-parameter",
+    "kotlin/list/reviewed-ir/callback-result",
+    "kotlin/list/reviewed-ir/parameter",
+    "kotlin/list/reviewed-ir/result",
+    "kotlin/nat/ordinary-source/callback-parameter",
+    "kotlin/nat/ordinary-source/callback-result",
+    "kotlin/nat/ordinary-source/parameter",
+    "kotlin/nat/ordinary-source/result",
+    "kotlin/nat/reviewed-ir/callback-parameter",
+    "kotlin/nat/reviewed-ir/callback-result",
+    "kotlin/nat/reviewed-ir/parameter",
+    "kotlin/nat/reviewed-ir/result",
+    "kotlin/option/ordinary-source/callback-parameter",
+    "kotlin/option/ordinary-source/callback-result",
+    "kotlin/option/ordinary-source/field",
+    "kotlin/option/ordinary-source/parameter",
+    "kotlin/option/ordinary-source/result",
+    "kotlin/option/reviewed-ir/callback-parameter",
+    "kotlin/option/reviewed-ir/callback-result",
+    "kotlin/option/reviewed-ir/field",
+    "kotlin/option/reviewed-ir/parameter",
+    "kotlin/option/reviewed-ir/result",
+    "kotlin/record/ordinary-source/callback-parameter",
+    "kotlin/record/ordinary-source/callback-result",
+    "kotlin/record/ordinary-source/parameter",
+    "kotlin/record/ordinary-source/result",
+    "kotlin/record/reviewed-ir/callback-parameter",
+    "kotlin/record/reviewed-ir/callback-result",
+    "kotlin/record/reviewed-ir/parameter",
+    "kotlin/record/reviewed-ir/result",
+    "kotlin/result/ordinary-source/callback-parameter",
+    "kotlin/result/ordinary-source/callback-result",
+    "kotlin/result/ordinary-source/field",
+    "kotlin/result/ordinary-source/parameter",
+    "kotlin/result/ordinary-source/result",
+    "kotlin/result/reviewed-ir/callback-parameter",
+    "kotlin/result/reviewed-ir/callback-result",
+    "kotlin/result/reviewed-ir/field",
+    "kotlin/result/reviewed-ir/parameter",
+    "kotlin/result/reviewed-ir/result",
+    "kotlin/string/ordinary-source/callback-parameter",
+    "kotlin/string/ordinary-source/callback-result",
+    "kotlin/string/ordinary-source/parameter",
+    "kotlin/string/ordinary-source/result",
+    "kotlin/string/reviewed-ir/callback-parameter",
+    "kotlin/string/reviewed-ir/callback-result",
+    "kotlin/string/reviewed-ir/parameter",
+    "kotlin/string/reviewed-ir/result",
+    "kotlin/tuple/ordinary-source/callback-parameter",
+    "kotlin/tuple/ordinary-source/callback-result",
+    "kotlin/tuple/ordinary-source/field",
+    "kotlin/tuple/ordinary-source/parameter",
+    "kotlin/tuple/ordinary-source/result",
+    "kotlin/tuple/reviewed-ir/callback-parameter",
+    "kotlin/tuple/reviewed-ir/callback-result",
+    "kotlin/tuple/reviewed-ir/field",
+    "kotlin/tuple/reviewed-ir/parameter",
+    "kotlin/tuple/reviewed-ir/result",
+    "kotlin/uint16/ordinary-source/callback-parameter",
+    "kotlin/uint16/ordinary-source/callback-result",
+    "kotlin/uint16/ordinary-source/parameter",
+    "kotlin/uint16/ordinary-source/result",
+    "kotlin/uint16/reviewed-ir/callback-parameter",
+    "kotlin/uint16/reviewed-ir/callback-result",
+    "kotlin/uint16/reviewed-ir/parameter",
+    "kotlin/uint16/reviewed-ir/result",
+    "kotlin/uint32/ordinary-source/callback-parameter",
+    "kotlin/uint32/ordinary-source/callback-result",
+    "kotlin/uint32/ordinary-source/parameter",
+    "kotlin/uint32/ordinary-source/result",
+    "kotlin/uint32/reviewed-ir/callback-parameter",
+    "kotlin/uint32/reviewed-ir/callback-result",
+    "kotlin/uint32/reviewed-ir/parameter",
+    "kotlin/uint32/reviewed-ir/result",
+    "kotlin/uint64/ordinary-source/callback-parameter",
+    "kotlin/uint64/ordinary-source/callback-result",
+    "kotlin/uint64/ordinary-source/parameter",
+    "kotlin/uint64/ordinary-source/result",
+    "kotlin/uint64/reviewed-ir/callback-parameter",
+    "kotlin/uint64/reviewed-ir/callback-result",
+    "kotlin/uint64/reviewed-ir/parameter",
+    "kotlin/uint64/reviewed-ir/result",
+    "kotlin/uint8/ordinary-source/callback-parameter",
+    "kotlin/uint8/ordinary-source/callback-result",
+    "kotlin/uint8/ordinary-source/parameter",
+    "kotlin/uint8/ordinary-source/result",
+    "kotlin/uint8/reviewed-ir/callback-parameter",
+    "kotlin/uint8/reviewed-ir/callback-result",
+    "kotlin/uint8/reviewed-ir/parameter",
+    "kotlin/uint8/reviewed-ir/result",
+    "kotlin/unit/ordinary-source/callback-result",
+    "kotlin/unit/ordinary-source/parameter",
+    "kotlin/unit/ordinary-source/result",
+    "kotlin/unit/reviewed-ir/callback-result",
+    "kotlin/unit/reviewed-ir/parameter",
+    "kotlin/unit/reviewed-ir/result",
+    "kotlin/usize/ordinary-source/callback-parameter",
+    "kotlin/usize/ordinary-source/callback-result",
+    "kotlin/usize/ordinary-source/parameter",
+    "kotlin/usize/ordinary-source/result",
+    "kotlin/usize/reviewed-ir/callback-parameter",
+    "kotlin/usize/reviewed-ir/callback-result",
+    "kotlin/usize/reviewed-ir/parameter",
+    "kotlin/usize/reviewed-ir/result",
+    "kotlin/variant/ordinary-source/callback-parameter",
+    "kotlin/variant/ordinary-source/callback-result",
+    "kotlin/variant/ordinary-source/parameter",
+    "kotlin/variant/ordinary-source/result",
+    "kotlin/variant/reviewed-ir/callback-parameter",
+    "kotlin/variant/reviewed-ir/callback-result",
+    "kotlin/variant/reviewed-ir/parameter",
+    "kotlin/variant/reviewed-ir/result"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "results": {
+    "callables": [
+      {
+        "artifacts": [
+          {
+            "bytes": 51758386,
+            "path": "archives/callables-1.0.0.jar",
+            "sha256": "b507e66398046354680eee336351d0c1d6f1c959228c1d591e0c02491e6d3fd8"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/callables-1.0.0.pom",
+            "sha256": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6"
+          }
+        ],
+        "bindingIr": "6e3c034686143c3f782ada98cc19b71de21a15e9b37ae0245315283a2f6db4e9",
+        "callers": [
+          {
+            "checks": 66683,
+            "declarations": "f9177a7d9cdc24651eda7b205a9aada50c4ebd613e707dfbc0c7e746bbfe2f3b",
+            "outcomes": [
+              [
+                "callables/assertions",
+                {
+                  "integer": "66683"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "baeeb2c07a8c84361a13247c6b74a7bab0af32450ed057d6add8358784296160",
+            "rejections": [
+              "callables/callback-result",
+              "callables/callback-parameter",
+              "callables/async-result",
+              "callables/closure-result",
+              "callables/closure-argument",
+              "callables/closure-constructor"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "9075af799632e77061a3e9173ad852056ba174c659804decfbdb7085a26ae8d2",
+            "source": "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381"
+          },
+          {
+            "checks": 66655,
+            "declarations": "f9177a7d9cdc24651eda7b205a9aada50c4ebd613e707dfbc0c7e746bbfe2f3b",
+            "outcomes": [
+              [
+                "kotlin-metadata/assertions",
+                {
+                  "integer": "118"
+                }
+              ],
+              [
+                "callables/assertions",
+                {
+                  "integer": "66655"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "baeeb2c07a8c84361a13247c6b74a7bab0af32450ed057d6add8358784296160",
+            "rejections": [
+              "callables/callback-result",
+              "callables/callback-parameter",
+              "callables/async-result",
+              "callables/closure-result",
+              "callables/closure-argument",
+              "callables/closure-constructor"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "9779ea52cf00147752fb497100116a41a28925245a0e67732cec972b7270e941",
+            "source": "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+          }
+        ],
+        "model": "a6c6848491777c96a5f2c4e479e0ea0caec0c653e80ce1c42aae4e90d36d2d05",
+        "path": "ordinary-source",
+        "receipt": "f815ed60c6448ca0507e0398d128ce90e338ad58ac3989f13833e72759f4daef",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "7f0c36b15cf4467c0047c860eee53bf1dac51d317a662044f8832c6e892e120b"
+      },
+      {
+        "artifacts": [
+          {
+            "bytes": 51772857,
+            "path": "archives/callables-1.0.0.jar",
+            "sha256": "8bb0ab98e6bbf62a703609ee952f9ba3ab2476fd58a0688a59622a8e66258cb8"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/callables-1.0.0.pom",
+            "sha256": "6688f1057e78a50a892b78ee28b6aacd44a133373c9c92a7d3c8e36976b593a6"
+          }
+        ],
+        "bindingIr": "4144eea1f6d1460587184d06ffb93f351432cb3f8c754d88e95b9dd1c6437630",
+        "callers": [
+          {
+            "checks": 66683,
+            "declarations": "f9177a7d9cdc24651eda7b205a9aada50c4ebd613e707dfbc0c7e746bbfe2f3b",
+            "outcomes": [
+              [
+                "callables/assertions",
+                {
+                  "integer": "66683"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "8b6c6f34b9ab8a07a0b04aa435657f3a688b0fc2a7c22220d06d8a9d661c06b7",
+            "rejections": [
+              "callables/callback-result",
+              "callables/callback-parameter",
+              "callables/async-result",
+              "callables/closure-result",
+              "callables/closure-argument",
+              "callables/closure-constructor"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "9075af799632e77061a3e9173ad852056ba174c659804decfbdb7085a26ae8d2",
+            "source": "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381"
+          },
+          {
+            "checks": 66655,
+            "declarations": "f9177a7d9cdc24651eda7b205a9aada50c4ebd613e707dfbc0c7e746bbfe2f3b",
+            "outcomes": [
+              [
+                "kotlin-metadata/assertions",
+                {
+                  "integer": "118"
+                }
+              ],
+              [
+                "callables/assertions",
+                {
+                  "integer": "66655"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "8b6c6f34b9ab8a07a0b04aa435657f3a688b0fc2a7c22220d06d8a9d661c06b7",
+            "rejections": [
+              "callables/callback-result",
+              "callables/callback-parameter",
+              "callables/async-result",
+              "callables/closure-result",
+              "callables/closure-argument",
+              "callables/closure-constructor"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "9779ea52cf00147752fb497100116a41a28925245a0e67732cec972b7270e941",
+            "source": "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+          }
+        ],
+        "model": "6ef0cbb97c9dd3e46cf52988c39d8efb088d60a7d1bf75dd53b3c1179d68f657",
+        "path": "reviewed-ir",
+        "receipt": "5234c3cf6351e3676cf4a34928d62c68d0d2dd32c5b024f1556b842087e5093b",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "ccebcb214909e611863ff6abb250e50d7f101e76d16ede8c20c08c77faa55cce"
+      }
+    ],
+    "compounds": [
+      {
+        "artifacts": [
+          {
+            "bytes": 51647521,
+            "path": "archives/compounds-1.0.0.jar",
+            "sha256": "0ee728f6a80e20b9697d3147228f5369f5e9b5165851973cc8fd1509628ca9e8"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/compounds-1.0.0.pom",
+            "sha256": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f"
+          }
+        ],
+        "bindingIr": "627831a2fa6823b4de755b307d32e07a384528f64432cd90ea07da74d6fadc4b",
+        "callers": [
+          {
+            "checks": 36877,
+            "declarations": "95de326f48d70b79ed06c28a915cfa5a948f554345c1f315f53a1c234ee59020",
+            "outcomes": [
+              [
+                "compounds/assertions",
+                {
+                  "integer": "36877"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "91021ab6681f185330c61f994dddcb2b0041843ee360908752359911bb82ed81",
+            "rejections": [
+              "compounds/option-payload",
+              "compounds/result-payload",
+              "compounds/bare-option",
+              "compounds/bare-result",
+              "compounds/product-type",
+              "compounds/product-array",
+              "compounds/product-arity",
+              "compounds/nested-option",
+              "compounds/boxed-width",
+              "compounds/fixed-width"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "802322ec2f7296bd528bdd8bc03664c27996209b0a2cccae12fffe9f3bd91a0a",
+            "source": "97ff928ee4c5ccd490323f975ffd1668cc970d979c91e0a51307614c2e9de036"
+          },
+          {
+            "checks": 36877,
+            "declarations": "95de326f48d70b79ed06c28a915cfa5a948f554345c1f315f53a1c234ee59020",
+            "outcomes": [
+              [
+                "kotlin-metadata/assertions",
+                {
+                  "integer": "1588"
+                }
+              ],
+              [
+                "compounds/assertions",
+                {
+                  "integer": "36877"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "91021ab6681f185330c61f994dddcb2b0041843ee360908752359911bb82ed81",
+            "rejections": [
+              "compounds/option-payload",
+              "compounds/result-payload",
+              "compounds/bare-option",
+              "compounds/bare-result",
+              "compounds/product-type",
+              "compounds/product-array",
+              "compounds/product-arity",
+              "compounds/nested-option",
+              "compounds/boxed-width",
+              "compounds/fixed-width",
+              "compounds/kotlin-pair"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "868c1ed9a82ecdbd296cd94b7a32a587788200abd457d6922ea2e1ed2aed8545",
+            "source": "e8bbbd726d3052ca88831d158509573b730434f3df5d46e321971154b71a88e4"
+          }
+        ],
+        "model": "4f17d657858f13a881bdc702d70967f77ac154e4b37b8aeb5e20ea4543335bf6",
+        "path": "ordinary-source",
+        "receipt": "7a1b6977ef6b374a65d5c6225033b87a8a87f61fa573d5b54bb30bde5d762d39",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "2f978fa78ed0f585d5e60a4ffd0ecd958f1c1a22591483612c6883f3dc1afc77"
+      },
+      {
+        "artifacts": [
+          {
+            "bytes": 51658001,
+            "path": "archives/compounds-1.0.0.jar",
+            "sha256": "eb44f4e8647343e3eb237995d885835ce7a19616b340596b4a4d3673b3fa92d8"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/compounds-1.0.0.pom",
+            "sha256": "9014fccea95900af94601ba991a8415dd58c1a79395af8b32124573f367eed9f"
+          }
+        ],
+        "bindingIr": "c1b944cfdb273a80082c84e0151f2476ff37227fbe20c6f5da4427f5b27079e3",
+        "callers": [
+          {
+            "checks": 36877,
+            "declarations": "95de326f48d70b79ed06c28a915cfa5a948f554345c1f315f53a1c234ee59020",
+            "outcomes": [
+              [
+                "compounds/assertions",
+                {
+                  "integer": "36877"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "a9f7a1a5b1f5b94b6a995bf71924fb5e66a7f8629549c9b9cd1682c8eef5ccff",
+            "rejections": [
+              "compounds/option-payload",
+              "compounds/result-payload",
+              "compounds/bare-option",
+              "compounds/bare-result",
+              "compounds/product-type",
+              "compounds/product-array",
+              "compounds/product-arity",
+              "compounds/nested-option",
+              "compounds/boxed-width",
+              "compounds/fixed-width"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "802322ec2f7296bd528bdd8bc03664c27996209b0a2cccae12fffe9f3bd91a0a",
+            "source": "97ff928ee4c5ccd490323f975ffd1668cc970d979c91e0a51307614c2e9de036"
+          },
+          {
+            "checks": 36877,
+            "declarations": "95de326f48d70b79ed06c28a915cfa5a948f554345c1f315f53a1c234ee59020",
+            "outcomes": [
+              [
+                "kotlin-metadata/assertions",
+                {
+                  "integer": "1588"
+                }
+              ],
+              [
+                "compounds/assertions",
+                {
+                  "integer": "36877"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "a9f7a1a5b1f5b94b6a995bf71924fb5e66a7f8629549c9b9cd1682c8eef5ccff",
+            "rejections": [
+              "compounds/option-payload",
+              "compounds/result-payload",
+              "compounds/bare-option",
+              "compounds/bare-result",
+              "compounds/product-type",
+              "compounds/product-array",
+              "compounds/product-arity",
+              "compounds/nested-option",
+              "compounds/boxed-width",
+              "compounds/fixed-width",
+              "compounds/kotlin-pair"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "868c1ed9a82ecdbd296cd94b7a32a587788200abd457d6922ea2e1ed2aed8545",
+            "source": "e8bbbd726d3052ca88831d158509573b730434f3df5d46e321971154b71a88e4"
+          }
+        ],
+        "model": "c0d7f9b7c15418e71b30171385d24973da0b82938fe1c95b26fd0c4a6291f42d",
+        "path": "reviewed-ir",
+        "receipt": "3e76618aa583f3ae41d41823808f38cfee304e644bdaa102f9e7511b9b500abe",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "80ef391aa23682f0a3a33264f8611f18ea739d02db8c0f2fc49c326a3d1b90ce"
+      }
+    ],
+    "structured-callables": [
+      {
+        "artifacts": [
+          {
+            "bytes": 51693382,
+            "path": "archives/structured-1.0.0.jar",
+            "sha256": "ef4c30fa5a494170d1ac896c902fdcb22cfb8548c8d33dd4b5df1bb31f32f842"
+          },
+          {
+            "bytes": 620,
+            "path": "archives/structured-1.0.0.pom",
+            "sha256": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          }
+        ],
+        "bindingIr": "c928a9cf281076831fb8843699133fe2d7034687f4ba2da1686a4caad55378b1",
+        "callers": [
+          {
+            "checks": 257978,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "257978"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "807"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "ef32fe2785fb90b6b0dceca9f6df100893e7e6b066f06d66b0d4ecfdec8bead1",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/async-result",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/kotlin-record"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+          },
+          {
+            "checks": 177270,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "177270"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "789"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "ef32fe2785fb90b6b0dceca9f6df100893e7e6b066f06d66b0d4ecfdec8bead1",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/null-record",
+              "structured/null-callback",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/java-record",
+              "structured/async-result"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9",
+            "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+          }
+        ],
+        "model": "be72adf57912e2fcf47b96ff7a886827b4c4fc421dac443f1be9b4a3eb25ff67",
+        "path": "ordinary-source",
+        "receipt": "2ab468e71147b9693795ffdb67a834f52a0830a5141ec8ad9c90304c6c943830",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "e4bf29cab808f4f8a4247c7d29f75d9e4e6399fd82096045d9d19c51f8881edf"
+      },
+      {
+        "artifacts": [
+          {
+            "bytes": 51704376,
+            "path": "archives/structured-1.0.0.jar",
+            "sha256": "3cc5200949d576c000df5ed3d2bf6e411d654edcdcdf0c2f1b86e415837b57bb"
+          },
+          {
+            "bytes": 620,
+            "path": "archives/structured-1.0.0.pom",
+            "sha256": "f6e93e4633e8896bfa2cb81a1020c37de3072867ac1b3bd1e8c4f003443f418e"
+          }
+        ],
+        "bindingIr": "fe978ed50efa5f360a9172b48e0f3e8af5315dc007f6c77777800d47abd32604",
+        "callers": [
+          {
+            "checks": 257978,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "257978"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "807"
+                }
+              ]
+            ],
+            "profile": "java",
+            "projection": "c6760b2db2f8fdb648e46cb8688d270de6d8c0030476f3463adf52c329673c75",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/async-result",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/kotlin-record"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f",
+            "source": "48e05408bc24e4aed0ff1d54ed070d3f2ab6f2a2f76c18d69a42b4d5d926967f"
+          },
+          {
+            "checks": 177270,
+            "declarations": "da886eaba3797652a801c58448025d904ef5e7ab658d8610128f7cec185c060e",
+            "outcomes": [
+              [
+                "structured/assertions",
+                {
+                  "integer": "177270"
+                }
+              ],
+              [
+                "structured/calls",
+                {
+                  "integer": "3072"
+                }
+              ],
+              [
+                "structured/rejections",
+                {
+                  "integer": "789"
+                }
+              ]
+            ],
+            "profile": "kotlin",
+            "projection": "c6760b2db2f8fdb648e46cb8688d270de6d8c0030476f3463adf52c329673c75",
+            "rejections": [
+              "structured/array-element",
+              "structured/callback-result",
+              "structured/list-container",
+              "structured/nested-option",
+              "structured/result-order",
+              "structured/product-nesting",
+              "structured/record-identity",
+              "structured/variant-payload",
+              "structured/alias-wrapper",
+              "structured/null-record",
+              "structured/null-callback",
+              "structured/closure-input",
+              "structured/closure-result",
+              "structured/java-record",
+              "structured/async-result"
+            ],
+            "runtimeModules": [
+              "java.base@22.0.2"
+            ],
+            "signatures": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9",
+            "source": "541fd1bc951ccb11c489702658726e5535460f8a3ec5c93036b6fc056442afa9"
+          }
+        ],
+        "model": "b508740279488535e98a18fd3d95c7003af8eb3891db0af9017a6db82a23db4e",
+        "path": "reviewed-ir",
+        "receipt": "1f5bca38270009be1677d7d2b077547b574673de26ef7512c90b5c7027989c2f",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "source": "954dc1bc404fa555d89a55df2040dbea18cddf61e1857272b6c18f593f99bd56"
+      }
+    ]
+  },
+  "scope": "repaired-jvm-installed-corpus",
+  "sharedArchives": {
+    "callables": "87c38b6ce2e386ccea492d890a6caeff3465b94b977781495069a24b73701a0e",
+    "compounds": "ba8b9abc418de95c55b6b34ca47b928123d21e9d2c8644fe18a3109d35cedf40",
+    "structured-callables": "0e2147ab15862e215349f6b6603d48462c6b110b50a5393c672df9ce9c9eae28"
+  },
+  "verifier": "89e613a0b2f9d55323281c8d43744f662f599244",
+  "versions": {
+    "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39",
+    "java": "openjdk version \"22.0.2\" 2024-07-16",
+    "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "maven": "Apache Maven 3.8.7"
+  }
+}

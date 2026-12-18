@@ -1,0 +1,248 @@
+{
+  "binaries": {
+    "first/ordinary-source/c": {
+      "config": "a2f73b81ad5616ef6b4a2d2b73e91640010ef2ef042bbf7f149c1cbf8fa523ed",
+      "pkg": "0e974f867891f09b622e9ab75b9cd5aae0f06abba509ef291a3b2b679772ba23"
+    },
+    "first/ordinary-source/cpp": {
+      "config": "1c8f541f093ae9ecff90fbae6979ba27d6b36c3c7dbd8a77de73252d41bbea74",
+      "pkg": "8218df9b8525fa0850a62c8d0eb205155fb75d7f3f3a13c7bf2c1bb2cb7a008b"
+    },
+    "first/reviewed-ir/c": {
+      "config": "c94dd45f2dfa8e5379da49bbb1945bcdd2b97e907ed41792e9336ebb5086f28e",
+      "pkg": "0e974f867891f09b622e9ab75b9cd5aae0f06abba509ef291a3b2b679772ba23"
+    },
+    "first/reviewed-ir/cpp": {
+      "config": "e020554cbfd4f590034d2ada1fb255b598f0fff5c36a28a6d10e88e9a458adeb",
+      "pkg": "f4f25822a5532ba0f0b779e2091a8196f4bfba4454e55c59b54d0c3b405ef020"
+    },
+    "second/ordinary-source/c": {
+      "config": "d841f1c775f31a457e6b74c7a4985f5f2953a37056efe169fe934c2ef4d46f0b",
+      "pkg": "0e974f867891f09b622e9ab75b9cd5aae0f06abba509ef291a3b2b679772ba23"
+    },
+    "second/ordinary-source/cpp": {
+      "config": "3010b1acbd0a2ce87443ac0a5273d158354d66003cae49f316d789a87eebdacf",
+      "pkg": "e002101e9257c0167d906a400355e4b58d6832f62087496080ec725002fbc56a"
+    },
+    "second/reviewed-ir/c": {
+      "config": "a26d09715ccd3a8ee069ecff91bbaaad6885daf34a8009c5c9b823d2769fe383",
+      "pkg": "0e974f867891f09b622e9ab75b9cd5aae0f06abba509ef291a3b2b679772ba23"
+    },
+    "second/reviewed-ir/cpp": {
+      "config": "618e5083068210f43bbe0eee9e43585a1f9b64e4f6d23997009dbc9f16cf320b",
+      "pkg": "2da1106e788758591cc172dfbd2132f3d1fc3a03b688c40e392722bf49632b42"
+    }
+  },
+  "comparison": "cb87204924d41c435887ee83a1a08dc8d6950462f262e5241f4ebb28cd1c5d33",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 215226650,
+    "digest": "sha256:605a5d48de9751759180bdef7a66896cb9a3056097edff639b70435bd6523970",
+    "job": 150299252188,
+    "run": 48874426941,
+    "upload": 16568444597
+  },
+  "observedPositions": [
+    "c/array/ordinary-source/field",
+    "c/array/reviewed-ir/field",
+    "c/option/ordinary-source/field",
+    "c/option/ordinary-source/parameter",
+    "c/option/ordinary-source/result",
+    "c/option/reviewed-ir/field",
+    "c/option/reviewed-ir/parameter",
+    "c/option/reviewed-ir/result",
+    "c/result/ordinary-source/field",
+    "c/result/ordinary-source/parameter",
+    "c/result/ordinary-source/result",
+    "c/result/reviewed-ir/field",
+    "c/result/reviewed-ir/parameter",
+    "c/result/reviewed-ir/result",
+    "c/tuple/ordinary-source/field",
+    "c/tuple/ordinary-source/parameter",
+    "c/tuple/ordinary-source/result",
+    "c/tuple/reviewed-ir/field",
+    "c/tuple/reviewed-ir/parameter",
+    "c/tuple/reviewed-ir/result",
+    "cpp/array/ordinary-source/field",
+    "cpp/array/reviewed-ir/field",
+    "cpp/option/ordinary-source/field",
+    "cpp/option/ordinary-source/parameter",
+    "cpp/option/ordinary-source/result",
+    "cpp/option/reviewed-ir/field",
+    "cpp/option/reviewed-ir/parameter",
+    "cpp/option/reviewed-ir/result",
+    "cpp/result/ordinary-source/field",
+    "cpp/result/ordinary-source/parameter",
+    "cpp/result/ordinary-source/result",
+    "cpp/result/reviewed-ir/field",
+    "cpp/result/reviewed-ir/parameter",
+    "cpp/result/reviewed-ir/result",
+    "cpp/tuple/ordinary-source/field",
+    "cpp/tuple/ordinary-source/parameter",
+    "cpp/tuple/ordinary-source/result",
+    "cpp/tuple/reviewed-ir/field",
+    "cpp/tuple/reviewed-ir/parameter",
+    "cpp/tuple/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "rows": [
+    {
+      "archive": {
+        "bytes": 54046666,
+        "path": "archives/compounds-1.0.0-c.tar.gz",
+        "sha256": "e6c6d6959d71868f22fee816bf4c2c8c407a612b14d87ed49c834d35b65b466b"
+      },
+      "binding": "728a971dc0007ba487e701e6bdc3545aea51c83b03069361f27735b96be39efd",
+      "caller": "e42de799ab1e93c7105f6e122dc99887baa4000e7064f6cc837609178dfd763d",
+      "checks": 1549,
+      "header": "566a19a920eacac2b471e16d66417a3ef6ca45e7ad0bfcb94c6e61e1879c6f19",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "libcompounds_gmp.so",
+        "libgmp.so.10",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "ae180cf8a1e73d69fa2577b03bdf7f95836e1152e03096d167ecd811bdf89252",
+      "model": "9f96ee1e2a1eea43fbf19c1fa6c11b4a876dcdb1b3f78d14a572cf7b4d2501a6",
+      "path": "ordinary-source",
+      "positions": [
+        "c/array/ordinary-source/field",
+        "c/option/ordinary-source/field",
+        "c/option/ordinary-source/parameter",
+        "c/option/ordinary-source/result",
+        "c/result/ordinary-source/field",
+        "c/result/ordinary-source/parameter",
+        "c/result/ordinary-source/result",
+        "c/tuple/ordinary-source/field",
+        "c/tuple/ordinary-source/parameter",
+        "c/tuple/ordinary-source/result"
+      ],
+      "profile": "c",
+      "receipt": "b6cab73cade610db369dfcd571bf937c7615be0e35a8146aa3e2e89de8963c77",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "dcf15c2d874d35e3207d358df0424cce62afe25504e9ce95824832b048a02432",
+      "stdout": "b2d2de7dd889b1d025b246644643d2347349b32b9bf623b1584f540603c69900"
+    },
+    {
+      "archive": {
+        "bytes": 51947673,
+        "path": "archives/compounds-1.0.0-cpp.tar.gz",
+        "sha256": "6a4ecf8517b3c514f141d53868c2ee8aa75a5d628ea4cb025928aee6b9c182bc"
+      },
+      "binding": "728a971dc0007ba487e701e6bdc3545aea51c83b03069361f27735b96be39efd",
+      "caller": "9d451b6b58729faba1272112245c76f2bd10beaae8f8e254e58dbf9cd1ed8103",
+      "checks": 1008,
+      "header": "afb1d87ab8b3c7cddfc38e7d5987e60278b69e572c0d2535c7f78ee0ae6c695d",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "1e4d6336a1c8d8eb528dacc7a6ddaf8b3ae5850c172c08938a57d47203d77da6",
+      "model": "9f96ee1e2a1eea43fbf19c1fa6c11b4a876dcdb1b3f78d14a572cf7b4d2501a6",
+      "path": "ordinary-source",
+      "positions": [
+        "cpp/array/ordinary-source/field",
+        "cpp/option/ordinary-source/field",
+        "cpp/option/ordinary-source/parameter",
+        "cpp/option/ordinary-source/result",
+        "cpp/result/ordinary-source/field",
+        "cpp/result/ordinary-source/parameter",
+        "cpp/result/ordinary-source/result",
+        "cpp/tuple/ordinary-source/field",
+        "cpp/tuple/ordinary-source/parameter",
+        "cpp/tuple/ordinary-source/result"
+      ],
+      "profile": "cpp",
+      "receipt": "b6cab73cade610db369dfcd571bf937c7615be0e35a8146aa3e2e89de8963c77",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "dcf15c2d874d35e3207d358df0424cce62afe25504e9ce95824832b048a02432",
+      "stdout": "d10cbff3cdb60829f0910aab4a3a5f9f5d61c2c12a59255b3f0dc5cb6420507c"
+    },
+    {
+      "archive": {
+        "bytes": 54052699,
+        "path": "archives/compounds-1.0.0-c.tar.gz",
+        "sha256": "dfa35274e8dfd1a3d4eaddb6df09013a0cc0a76a3338d4d3b5fa50463e957744"
+      },
+      "binding": "9636da88b0cff042eedf7804d4dee087d8822c0b4b22cc6ff79817aaa43e8770",
+      "caller": "e42de799ab1e93c7105f6e122dc99887baa4000e7064f6cc837609178dfd763d",
+      "checks": 1549,
+      "header": "566a19a920eacac2b471e16d66417a3ef6ca45e7ad0bfcb94c6e61e1879c6f19",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "libcompounds_gmp.so",
+        "libgmp.so.10",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "bcb66a2b81926220b271c586361b4a0300a43b602fbc0d0c3919206babad13f1",
+      "model": "d5c3446f93e7c632873b3975411f09e31dae5126e8c298b9df573d3536814710",
+      "path": "reviewed-ir",
+      "positions": [
+        "c/array/reviewed-ir/field",
+        "c/option/reviewed-ir/field",
+        "c/option/reviewed-ir/parameter",
+        "c/option/reviewed-ir/result",
+        "c/result/reviewed-ir/field",
+        "c/result/reviewed-ir/parameter",
+        "c/result/reviewed-ir/result",
+        "c/tuple/reviewed-ir/field",
+        "c/tuple/reviewed-ir/parameter",
+        "c/tuple/reviewed-ir/result"
+      ],
+      "profile": "c",
+      "receipt": "f7efba6a0ce8c9904ff888b379cf676caae9ec0cdb54c1310a3a432ba4f98b98",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "01e2fcfe43430ac7451508e746da596f5a66e7b22a01fd589d304fdb5015e8ef",
+      "stdout": "b2d2de7dd889b1d025b246644643d2347349b32b9bf623b1584f540603c69900"
+    },
+    {
+      "archive": {
+        "bytes": 51954580,
+        "path": "archives/compounds-1.0.0-cpp.tar.gz",
+        "sha256": "d951b89e77d90831085c1564d57e53a296d9eb12ab1dbd2e52157ad3a46e0e44"
+      },
+      "binding": "9636da88b0cff042eedf7804d4dee087d8822c0b4b22cc6ff79817aaa43e8770",
+      "caller": "9d451b6b58729faba1272112245c76f2bd10beaae8f8e254e58dbf9cd1ed8103",
+      "checks": 1008,
+      "header": "5d8df0c88e1993ec051fda90a68c4bbaf4d7fb3d61bcdf9b7187546bae055ba6",
+      "libraries": [
+        "libcomponent_b98e04e5612654a9d0b5.so",
+        "libcompounds.so",
+        "liblean_bridge_native.so",
+        "libleanshared.so"
+      ],
+      "manifest": "4ccdad2780b79ffc5a70172cc972c1c1d52f65c87f05b3b96544f0dcb12924d6",
+      "model": "d5c3446f93e7c632873b3975411f09e31dae5126e8c298b9df573d3536814710",
+      "path": "reviewed-ir",
+      "positions": [
+        "cpp/array/reviewed-ir/field",
+        "cpp/option/reviewed-ir/field",
+        "cpp/option/reviewed-ir/parameter",
+        "cpp/option/reviewed-ir/result",
+        "cpp/result/reviewed-ir/field",
+        "cpp/result/reviewed-ir/parameter",
+        "cpp/result/reviewed-ir/result",
+        "cpp/tuple/reviewed-ir/field",
+        "cpp/tuple/reviewed-ir/parameter",
+        "cpp/tuple/reviewed-ir/result"
+      ],
+      "profile": "cpp",
+      "receipt": "f7efba6a0ce8c9904ff888b379cf676caae9ec0cdb54c1310a3a432ba4f98b98",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "01e2fcfe43430ac7451508e746da596f5a66e7b22a01fd589d304fdb5015e8ef",
+      "stdout": "d10cbff3cdb60829f0910aab4a3a5f9f5d61c2c12a59255b3f0dc5cb6420507c"
+    }
+  ],
+  "suite": "compounds",
+  "taps": {
+    "first": "e4e535212bce6afc72494ea3fe89c89897cae25b35a08c511021c124507a928e",
+    "second": "2873e042904ca73f4e9919711c44c07b87a9bd1fab7196cd76e157ddfcb99173"
+  },
+  "verifier": "b1d4094c311b229a27bd3c75ed7a060b9152308f"
+}

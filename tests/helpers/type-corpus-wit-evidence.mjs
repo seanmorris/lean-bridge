@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
 import { resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { wasmtimeCapiIdentity } from "../../src/build/native-wit-artifacts.mjs";
@@ -32,7 +33,7 @@ const fileMap = files => {
  * @param library - Independent catalog library.
  * @param fixture - Optional independent source, signature and observation checks.
  */
-export const validateWitEvidence = (run, library, fixture = null) => {
+export const validateWitInstallation = (run, library, fixture = null) => {
 	const evidence = run.wit, p = library.cModule, receipt = evidence.packageReceipt;
 	for(const flag of witIsolationFlags) assert.equal(evidence[flag], true, flag);
 	assert.equal(evidence.repeatExecutions, 2);
@@ -105,7 +106,6 @@ export const validateWitEvidence = (run, library, fixture = null) => {
 	const paths = Object.keys(libraries).map(path => evidence.deploymentRoot + "/" + path).sort();
 	assert.deepEqual(run.observation.loadedLibraries.filter(path => path.startsWith(evidence.deploymentRoot + "/")).sort(), paths);
 	for(const path of paths) assert.equal(run.observation.loadedLibraries.filter(value => value.split("/").at(-1) === path.split("/").at(-1)).length, 1);
-	assert.equal(run.observation.copiesSurviveSessionClose, true);
 	assert.match(evidence.pkgConfig.version, /^\d+\.\d+(?:\.\d+)?$/);
 	assert.equal(evidence.pkgConfig.manifestSha256, files[`lib/pkgconfig/${receipt.name}-wit.pc`].sha256);
 	const flags = evidence.pkgConfig.flags;
@@ -114,7 +114,19 @@ export const validateWitEvidence = (run, library, fixture = null) => {
 	const installed = resolve(evidence.deploymentRoot, "../project/package", receipt.name + "-" + receipt.version + "-wit-wasi");
 	assert.equal(resolve(flags[0].slice(2)), installed + "/include");
 	assert.equal(resolve(flags[1].slice(2)), installed + "/lib");
-	assert.deepEqual(flags.slice(2), ["-Wl,-rpath," + flags[1].slice(2), `-l${p}_wasmtime`, "-lwasmtime"]);
+	assert.deepEqual(flags.slice(2), [sdkFixtureOption(files,flags[1].slice(2)), `-l${p}_wasmtime`, "-lwasmtime"]);
+};
+
+/**
+ * Check that copied values survive session closure and match the expected WIT observations.
+ *
+ * @param run - Recorded installation and application results.
+ * @param library - Independent catalog library for the installed component.
+ * @param fixture - Optional fixture with its own observation checks.
+ */
+export const validateWitEvidence = (run, library, fixture = null) => {
+	validateWitInstallation(run,library,fixture);
+	assert.equal(run.observation.copiesSurviveSessionClose, true);
 	if(fixture)
 	{
 		fixture.validateObservation(run.observation); return;

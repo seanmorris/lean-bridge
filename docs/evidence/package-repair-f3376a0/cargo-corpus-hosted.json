@@ -1,0 +1,2700 @@
+{
+  "comparison": "1604ee1cd6da837a101c113b3d17503ce29e94488fa80758a604ca216e11c7d9",
+  "earlierDeliveries": {
+    "earlierProduct": "c601940973e36c37c08b118f29538180f435b2ae",
+    "earlierUpload": 16596854171,
+    "repairedUpload": 16615186361,
+    "rows": [
+      {
+        "changed": [],
+        "earlierArchive": "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b",
+        "fixture": "callables",
+        "repairedArchive": "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b",
+        "route": "ordinary-source"
+      },
+      {
+        "changed": [],
+        "earlierArchive": "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804",
+        "fixture": "callables",
+        "repairedArchive": "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804",
+        "route": "reviewed-ir"
+      },
+      {
+        "changed": [],
+        "earlierArchive": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94",
+        "fixture": "structured-callables",
+        "repairedArchive": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94",
+        "route": "ordinary-source"
+      },
+      {
+        "changed": [],
+        "earlierArchive": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43",
+        "fixture": "structured-callables",
+        "repairedArchive": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43",
+        "route": "reviewed-ir"
+      },
+      {
+        "changed": [],
+        "earlierArchive": "2e543a7dba5319f05dbe4a4dbf531c8bedbe97161e56fc7d40818b782e61df73",
+        "fixture": "compounds",
+        "repairedArchive": "2e543a7dba5319f05dbe4a4dbf531c8bedbe97161e56fc7d40818b782e61df73",
+        "route": "ordinary-source"
+      },
+      {
+        "changed": [],
+        "earlierArchive": "e55a60add47eee3200006dfedba014ccea0603007cd7fcc64274a6f393e1712b",
+        "fixture": "compounds",
+        "repairedArchive": "e55a60add47eee3200006dfedba014ccea0603007cd7fcc64274a6f393e1712b",
+        "route": "reviewed-ir"
+      }
+    ]
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 333017781,
+    "digest": "sha256:da91fe2d6f5b775f8e1809ad096b144e797c5c4f605d63f6b1a9d85c93c62dfb",
+    "id": 16615186361,
+    "job": 150613361850,
+    "log": "47fa716a25f9ec83947ea93475444b5b2bc2fabdc35ba6590ae63ed075598977",
+    "run": 48968399790
+  },
+  "inputs": {
+    "callables": {
+      "caller": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269",
+      "fault": "65cd1b3290b11c566dcf484ea7bca68bf5ba9d748598abb2ccdf0aff7fd66d2e",
+      "test": "4e3f4d7bc3c95a9ffa861a4b6b74108eadb20e67473629f509b8100368bea6d8"
+    },
+    "compounds": {
+      "caller": "89ee696a144c05f5ae529f46d83f50d7626f409a895fd79be30559bbede197e0",
+      "fault": "6140e9d7036b7ec8306f106956c34ef0481600e887df0fa9ae65e5ad8f7dec13",
+      "test": "0d884951523f08f789fb5e153a0305ffb1d8380367ff06ecb1cfe85a0c4979f2"
+    },
+    "structured-callables": {
+      "caller": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572",
+      "example": "2ce6d1f79e2e3f492557632e51e573fd3dee3f21bcbeb64a95ac0f94e05e1865",
+      "fault": "cc95ad0afbe707d5dcb192b47b8e9550986769015a2d77d03cf22122d178dff4",
+      "test": "9c28c2783a2b8ed0cbb46c25cefe6525197b9ff284994dd522e17058a5e35ec9"
+    }
+  },
+  "installs": {
+    "callables": {
+      "ordinary-source": {
+        "archive": "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b",
+        "bounds": "d252d305ef6ac475bd01022712a11d28aeed0b4a3e3e762d5d421a4fe0473d84",
+        "executables": {
+          "bounds": "475ea8d7ef2322da9ac592ea838e091f3ed367867b96997822b42a41e55f70a2",
+          "consumer": "c1ce523a6f44a8c64d2ba104fd7123ba1507038ae195ef688baec137aca7d748"
+        },
+        "inner": "31aa86853649dea6ebc80831b029eff0fc43ac120c0d354d3764af5db2c1dc2b",
+        "lock": "751eb4741d7ef1b824d9b2f9874a6074cf6cf1170eb58ccdbbb08ef73ee4e659",
+        "manifest": "4d1b897d3c96a9db4b941b2a00b1fbfb3572d20b8694d94bd03b89eaa33049d9",
+        "observations": [
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "0c8c1b5d2294f624a5f29967b2fda7f400be21c857bf6db89c8ddb91c63ab31e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result",
+            "sourceSha256": "8790b9b53fdd4bb6d4594ee028449e8244d69d647bff62a33e7282f34a56bb4a"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "borrowed-callback-input",
+            "sourceSha256": "3ffcea4cd5eee1448c12dc0ea18725406de56bca95ab5e9fbc1abbbdd50ee9ce"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "2f65cc10e99edbd6255a5012cf616d178c83e0208a4250d1bedb31db55c11ce9"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "3f84f43df30643e60dec4b8f17f3915e92aa89b5810828792f38cad0c2b51999"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "f2455340213932d2d0748cc5217ce787251f3afefe9ca9a61607479d28a38d79"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "36b35b4cdabce7202ad5239a4292ded63749d56633f69d3b64b7c197596f98d5"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "e5ce05895ebf1d1b2989e829ea99dd40bd1c42c266001c63f07f7ad72ebf3aa3"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "callables-api-1.0.0": "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269",
+        "sourceRemoved": true
+      },
+      "reviewed-ir": {
+        "archive": "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804",
+        "bounds": "d252d305ef6ac475bd01022712a11d28aeed0b4a3e3e762d5d421a4fe0473d84",
+        "executables": {
+          "bounds": "2d622d042d13500c145ac193084bf9a2ddfa1fa647ddd660a6dbc993956280c4",
+          "consumer": "7d879cadf5b4c32f53884564fd23096ffb20150c262d044e7ca15f1b9f27bb74"
+        },
+        "inner": "a83b11ffe8ebff8cf36bf93a841a9082c10c131c2444015b90e72bfb348c2894",
+        "lock": "c7885f0d649f10d51ab0b3dd60718f1bc086e9c124c47d3c91fed2a5babaa887",
+        "manifest": "4d1b897d3c96a9db4b941b2a00b1fbfb3572d20b8694d94bd03b89eaa33049d9",
+        "observations": [
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "0c8c1b5d2294f624a5f29967b2fda7f400be21c857bf6db89c8ddb91c63ab31e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result",
+            "sourceSha256": "8790b9b53fdd4bb6d4594ee028449e8244d69d647bff62a33e7282f34a56bb4a"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "borrowed-callback-input",
+            "sourceSha256": "3ffcea4cd5eee1448c12dc0ea18725406de56bca95ab5e9fbc1abbbdd50ee9ce"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "2f65cc10e99edbd6255a5012cf616d178c83e0208a4250d1bedb31db55c11ce9"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "3f84f43df30643e60dec4b8f17f3915e92aa89b5810828792f38cad0c2b51999"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "f2455340213932d2d0748cc5217ce787251f3afefe9ca9a61607479d28a38d79"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "36b35b4cdabce7202ad5239a4292ded63749d56633f69d3b64b7c197596f98d5"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "e5ce05895ebf1d1b2989e829ea99dd40bd1c42c266001c63f07f7ad72ebf3aa3"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "callables-api-1.0.0": "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269",
+        "sourceRemoved": true
+      }
+    },
+    "compounds": {
+      "ordinary-source": {
+        "archive": "2e543a7dba5319f05dbe4a4dbf531c8bedbe97161e56fc7d40818b782e61df73",
+        "bounds": "7202ca19ebaff4fdf02dce146d132ad08bdb6c9e44c8bac0723761f20b2cb6a5",
+        "executables": {
+          "bounds": "109dcc22040c5eb5c54d12b44f61acd1c6ecd44f9694a61e32ed03a12c6a049a",
+          "consumer": "040b4d16f6d97940906a8a58f48c22719d7b546bc16e0ad6cdc4f5bf34cca864"
+        },
+        "inner": "c7de6dcf74abb9df34a33615c23c7dc063a4fc46b7f58ac2413b7a65c38260b3",
+        "lock": "ddf8dbaed1e6cbf9a8c189170a652b24e9c00390af8c47e2544c381d262eaf0e",
+        "manifest": "faa494dfc11f039e80e22666d6d46d45b80e5ebd40386710edb7174b9274e36f",
+        "observations": [
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-payload",
+            "sourceSha256": "e1e9ab12c0938c651cd5e25d2707ae29543fe532a11b5e44572cde4da03844c6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-unit",
+            "sourceSha256": "35a6196490d51a6ba818f191fb8af17d5039d3f99fab8dede4400379640f7725"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result-payload",
+            "sourceSha256": "a00db03c82d1f9119eb998fc804ccb4d2c62358cb31195aac6651b271aaa9a9a"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "bare-payload",
+            "sourceSha256": "977e30c75ba0ad68c206c580c8b0173b7db8ed96bbd64794b2d50ee30f31d91e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "missing-borrow",
+            "sourceSha256": "d19505d02456e754d04d59a0b3c9722012102bd567e8652b06dd3a6bedcb5b5e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-arity",
+            "sourceSha256": "87a7bab8d02cd4ca7fcdc9c7d5d194d744c818511ffbfd6ad2fb8bf763798db8"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-array",
+            "sourceSha256": "6d88b4366e12c25c84162ed94fb31255fefcbf0dd300ee64a84bc8fca4ccd963"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "475aa3afbc68bc4751f81c2cd501e5f4655a68200df31facdd7b1799e448af73"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "negative-nat",
+            "sourceSha256": "2d001f9763d6df38f39b30137584db6ce938351abf5f0f4ec154dcf88bec3211"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "domain-versus-boundary",
+            "sourceSha256": "a172e87efb21739b7592a4bbe3e9dce6d18b939972e373dc7f4344ae5cd4f3ed"
+          },
+          {
+            "code": "overflowing_literals",
+            "diagnostics": 1,
+            "name": "fixed-overflow",
+            "sourceSha256": "d9eb952eb75145afc0a06aa3d53e3080cd4eade1557aa0288e2f28a8796f6fe0"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "compounds-api-1.0.0": "2e543a7dba5319f05dbe4a4dbf531c8bedbe97161e56fc7d40818b782e61df73",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "89ee696a144c05f5ae529f46d83f50d7626f409a895fd79be30559bbede197e0",
+        "sourceRemoved": true
+      },
+      "reviewed-ir": {
+        "archive": "e55a60add47eee3200006dfedba014ccea0603007cd7fcc64274a6f393e1712b",
+        "bounds": "7202ca19ebaff4fdf02dce146d132ad08bdb6c9e44c8bac0723761f20b2cb6a5",
+        "executables": {
+          "bounds": "1fa8c3d36a0a3dad5d5f7b0752a90217e25abb2a49eb9033bb293a5864c52d2f",
+          "consumer": "7a024159f9781ce1678ac70abaa04fa99ab94274304d111d2b2fc1999e03efba"
+        },
+        "inner": "e082b02c5192c479a4afb447aa86ac7921de02545d4e56c31c9207e397426106",
+        "lock": "cd2f696d0faeb7a72f6da2c2be494b727496446b767c30c5ce619e50e0a996ad",
+        "manifest": "faa494dfc11f039e80e22666d6d46d45b80e5ebd40386710edb7174b9274e36f",
+        "observations": [
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-payload",
+            "sourceSha256": "e1e9ab12c0938c651cd5e25d2707ae29543fe532a11b5e44572cde4da03844c6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-unit",
+            "sourceSha256": "35a6196490d51a6ba818f191fb8af17d5039d3f99fab8dede4400379640f7725"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result-payload",
+            "sourceSha256": "a00db03c82d1f9119eb998fc804ccb4d2c62358cb31195aac6651b271aaa9a9a"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "bare-payload",
+            "sourceSha256": "977e30c75ba0ad68c206c580c8b0173b7db8ed96bbd64794b2d50ee30f31d91e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "missing-borrow",
+            "sourceSha256": "d19505d02456e754d04d59a0b3c9722012102bd567e8652b06dd3a6bedcb5b5e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-arity",
+            "sourceSha256": "87a7bab8d02cd4ca7fcdc9c7d5d194d744c818511ffbfd6ad2fb8bf763798db8"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-array",
+            "sourceSha256": "6d88b4366e12c25c84162ed94fb31255fefcbf0dd300ee64a84bc8fca4ccd963"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "475aa3afbc68bc4751f81c2cd501e5f4655a68200df31facdd7b1799e448af73"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "negative-nat",
+            "sourceSha256": "2d001f9763d6df38f39b30137584db6ce938351abf5f0f4ec154dcf88bec3211"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "domain-versus-boundary",
+            "sourceSha256": "a172e87efb21739b7592a4bbe3e9dce6d18b939972e373dc7f4344ae5cd4f3ed"
+          },
+          {
+            "code": "overflowing_literals",
+            "diagnostics": 1,
+            "name": "fixed-overflow",
+            "sourceSha256": "d9eb952eb75145afc0a06aa3d53e3080cd4eade1557aa0288e2f28a8796f6fe0"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "compounds-api-1.0.0": "e55a60add47eee3200006dfedba014ccea0603007cd7fcc64274a6f393e1712b",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "89ee696a144c05f5ae529f46d83f50d7626f409a895fd79be30559bbede197e0",
+        "sourceRemoved": true
+      }
+    },
+    "structured-callables": {
+      "ordinary-source": {
+        "archive": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94",
+        "bounds": "2ce6d1f79e2e3f492557632e51e573fd3dee3f21bcbeb64a95ac0f94e05e1865",
+        "executables": {
+          "bounds": "c43263f2e4b0bcf4bd7ea19a3d4afc4ea7127f95bcabf431abef5a668bb644f1",
+          "consumer": "05e7fedc56be6d689e066ccc814cb12810ea07d93e9de45dbe08c1beb11f3cb1"
+        },
+        "inner": "b4e8755423eb70db3b27db56bc8c920c680426191f5ece2a0b74280ed8d36d09",
+        "lock": "96b9f9804386f7f06cd08e519ab2266023b1eed0b5798e65379af566a7df6ef9",
+        "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+        "observations": [
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "8615eda1af3ddb665f74e2171d11a97f3403c3f933467aaec94e5ab2ab023331"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "callback-argument",
+            "sourceSha256": "b19ae7923dc347299ec5a3b8771d5dd61cf05d0e5af764fcc08e67e5f337e44b"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "callback-result",
+            "sourceSha256": "0ac4e7ad60b64f76c5e939d181b2ea871a307d02b52e8c8944739e0599768dcf"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "borrowed-result",
+            "sourceSha256": "95a19239b718b9c50e01419191d3169199d305de49ed9fb68ff1a9b66493ad2e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "f9d5799ac9ae8a11a4b522171791faf3f8547722dae2b5caf7b940e368024d22"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "f2582a2ee0a6cbb681534446594f6e64c38660ff05d7b4b6484c522921e0c73f"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "ad7e89be9528cba7e8d1631b93f8516fbe2d74e7076a3b092efac51bb0857d48"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "6100649f0148789916a50a24e93b7b4fad324d966e6d040d5fbb1820ad510b0b"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "9397cb7c86e61388dc92387c16eefbd3c15fee33edcac66aa7f9df402baa0bd6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "fbebf7e88a148075f48748ff52c88a3d4f793451a41d2b888c6b681ffaa06cc9"
+          },
+          {
+            "code": "E0382",
+            "diagnostics": 1,
+            "name": "moved",
+            "sourceSha256": "7603c9e102fd06e1c64f91c83205d5742afa77b1c002d82f8a7719f6446edd98"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "structured-api-1.0.0": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572",
+        "sourceRemoved": true
+      },
+      "reviewed-ir": {
+        "archive": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43",
+        "bounds": "2ce6d1f79e2e3f492557632e51e573fd3dee3f21bcbeb64a95ac0f94e05e1865",
+        "executables": {
+          "bounds": "4d2e773fe6b12df981a32c63e55d83625193ede2d89af28575827fbeb46c965a",
+          "consumer": "dd7ba0b3877b6ab622a9c86093778b862d0f9d0d85b37db7e429812f9147c304"
+        },
+        "inner": "2389e472d40577f826bd239daad2c8a9b93ba390bc1301c6040f7d9f5a9dce7b",
+        "lock": "74ca37f368aa510893cc4a6a35d3b7f6f8b95316e0ab62723f3eb12cebcf9ea4",
+        "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+        "observations": [
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "8615eda1af3ddb665f74e2171d11a97f3403c3f933467aaec94e5ab2ab023331"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "callback-argument",
+            "sourceSha256": "b19ae7923dc347299ec5a3b8771d5dd61cf05d0e5af764fcc08e67e5f337e44b"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "callback-result",
+            "sourceSha256": "0ac4e7ad60b64f76c5e939d181b2ea871a307d02b52e8c8944739e0599768dcf"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "borrowed-result",
+            "sourceSha256": "95a19239b718b9c50e01419191d3169199d305de49ed9fb68ff1a9b66493ad2e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "f9d5799ac9ae8a11a4b522171791faf3f8547722dae2b5caf7b940e368024d22"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "f2582a2ee0a6cbb681534446594f6e64c38660ff05d7b4b6484c522921e0c73f"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "ad7e89be9528cba7e8d1631b93f8516fbe2d74e7076a3b092efac51bb0857d48"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "6100649f0148789916a50a24e93b7b4fad324d966e6d040d5fbb1820ad510b0b"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "9397cb7c86e61388dc92387c16eefbd3c15fee33edcac66aa7f9df402baa0bd6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "fbebf7e88a148075f48748ff52c88a3d4f793451a41d2b888c6b681ffaa06cc9"
+          },
+          {
+            "code": "E0382",
+            "diagnostics": 1,
+            "name": "moved",
+            "sourceSha256": "7603c9e102fd06e1c64f91c83205d5742afa77b1c002d82f8a7719f6446edd98"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "structured-api-1.0.0": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572",
+        "sourceRemoved": true
+      }
+    }
+  },
+  "named": {
+    "callables": {
+      "ordinary-source": {
+        "archive": "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b",
+        "bounds": "d252d305ef6ac475bd01022712a11d28aeed0b4a3e3e762d5d421a4fe0473d84",
+        "executables": {
+          "bounds": "71718325e92d01a3098bee661409f9ed6b7f79e766c5dd46d617d52dadc7b560",
+          "consumer": "f41386af72be1582be5eab829a1438fd4f9f518f0a2f742d4c3e103745c72fa7"
+        },
+        "inner": "31aa86853649dea6ebc80831b029eff0fc43ac120c0d354d3764af5db2c1dc2b",
+        "lock": "751eb4741d7ef1b824d9b2f9874a6074cf6cf1170eb58ccdbbb08ef73ee4e659",
+        "manifest": "4d1b897d3c96a9db4b941b2a00b1fbfb3572d20b8694d94bd03b89eaa33049d9",
+        "observations": [
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "0c8c1b5d2294f624a5f29967b2fda7f400be21c857bf6db89c8ddb91c63ab31e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result",
+            "sourceSha256": "8790b9b53fdd4bb6d4594ee028449e8244d69d647bff62a33e7282f34a56bb4a"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "borrowed-callback-input",
+            "sourceSha256": "3ffcea4cd5eee1448c12dc0ea18725406de56bca95ab5e9fbc1abbbdd50ee9ce"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "2f65cc10e99edbd6255a5012cf616d178c83e0208a4250d1bedb31db55c11ce9"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "3f84f43df30643e60dec4b8f17f3915e92aa89b5810828792f38cad0c2b51999"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "f2455340213932d2d0748cc5217ce787251f3afefe9ca9a61607479d28a38d79"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "36b35b4cdabce7202ad5239a4292ded63749d56633f69d3b64b7c197596f98d5"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "e5ce05895ebf1d1b2989e829ea99dd40bd1c42c266001c63f07f7ad72ebf3aa3"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "callables-api-1.0.0": "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269",
+        "sourceRemoved": true
+      },
+      "reviewed-ir": {
+        "archive": "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804",
+        "bounds": "d252d305ef6ac475bd01022712a11d28aeed0b4a3e3e762d5d421a4fe0473d84",
+        "executables": {
+          "bounds": "af7bcdef8033a7481d0d98800eb70e8122fe51da412767b3e363dc7fc5105f81",
+          "consumer": "14c0ee054d9dd008c09f6060accaa8a12ff5f46e79bbffcd7cac7faedc4dcb03"
+        },
+        "inner": "a83b11ffe8ebff8cf36bf93a841a9082c10c131c2444015b90e72bfb348c2894",
+        "lock": "c7885f0d649f10d51ab0b3dd60718f1bc086e9c124c47d3c91fed2a5babaa887",
+        "manifest": "4d1b897d3c96a9db4b941b2a00b1fbfb3572d20b8694d94bd03b89eaa33049d9",
+        "observations": [
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "callable-rust-ok:35890\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "0c8c1b5d2294f624a5f29967b2fda7f400be21c857bf6db89c8ddb91c63ab31e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result",
+            "sourceSha256": "8790b9b53fdd4bb6d4594ee028449e8244d69d647bff62a33e7282f34a56bb4a"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "borrowed-callback-input",
+            "sourceSha256": "3ffcea4cd5eee1448c12dc0ea18725406de56bca95ab5e9fbc1abbbdd50ee9ce"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "2f65cc10e99edbd6255a5012cf616d178c83e0208a4250d1bedb31db55c11ce9"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "3f84f43df30643e60dec4b8f17f3915e92aa89b5810828792f38cad0c2b51999"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "f2455340213932d2d0748cc5217ce787251f3afefe9ca9a61607479d28a38d79"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "36b35b4cdabce7202ad5239a4292ded63749d56633f69d3b64b7c197596f98d5"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "e5ce05895ebf1d1b2989e829ea99dd40bd1c42c266001c63f07f7ad72ebf3aa3"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "callables-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "callables-api-1.0.0": "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269",
+        "sourceRemoved": true
+      }
+    },
+    "compounds": {
+      "ordinary-source": {
+        "archive": "2e543a7dba5319f05dbe4a4dbf531c8bedbe97161e56fc7d40818b782e61df73",
+        "bounds": "7202ca19ebaff4fdf02dce146d132ad08bdb6c9e44c8bac0723761f20b2cb6a5",
+        "executables": {
+          "bounds": "ae3e75f091b5454ae26a3f456bba6887d8fc53d50df7c50c43674bcd7ea28276",
+          "consumer": "a64fe194259f1b682aa4c35ca6e0c1f9a1bcde6092c461f85539b7b6b8342b19"
+        },
+        "inner": "c7de6dcf74abb9df34a33615c23c7dc063a4fc46b7f58ac2413b7a65c38260b3",
+        "lock": "ddf8dbaed1e6cbf9a8c189170a652b24e9c00390af8c47e2544c381d262eaf0e",
+        "manifest": "faa494dfc11f039e80e22666d6d46d45b80e5ebd40386710edb7174b9274e36f",
+        "observations": [
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-payload",
+            "sourceSha256": "e1e9ab12c0938c651cd5e25d2707ae29543fe532a11b5e44572cde4da03844c6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-unit",
+            "sourceSha256": "35a6196490d51a6ba818f191fb8af17d5039d3f99fab8dede4400379640f7725"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result-payload",
+            "sourceSha256": "a00db03c82d1f9119eb998fc804ccb4d2c62358cb31195aac6651b271aaa9a9a"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "bare-payload",
+            "sourceSha256": "977e30c75ba0ad68c206c580c8b0173b7db8ed96bbd64794b2d50ee30f31d91e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "missing-borrow",
+            "sourceSha256": "d19505d02456e754d04d59a0b3c9722012102bd567e8652b06dd3a6bedcb5b5e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-arity",
+            "sourceSha256": "87a7bab8d02cd4ca7fcdc9c7d5d194d744c818511ffbfd6ad2fb8bf763798db8"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-array",
+            "sourceSha256": "6d88b4366e12c25c84162ed94fb31255fefcbf0dd300ee64a84bc8fca4ccd963"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "475aa3afbc68bc4751f81c2cd501e5f4655a68200df31facdd7b1799e448af73"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "negative-nat",
+            "sourceSha256": "2d001f9763d6df38f39b30137584db6ce938351abf5f0f4ec154dcf88bec3211"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "domain-versus-boundary",
+            "sourceSha256": "a172e87efb21739b7592a4bbe3e9dce6d18b939972e373dc7f4344ae5cd4f3ed"
+          },
+          {
+            "code": "overflowing_literals",
+            "diagnostics": 1,
+            "name": "fixed-overflow",
+            "sourceSha256": "d9eb952eb75145afc0a06aa3d53e3080cd4eade1557aa0288e2f28a8796f6fe0"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "compounds-api-1.0.0": "2e543a7dba5319f05dbe4a4dbf531c8bedbe97161e56fc7d40818b782e61df73",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "89ee696a144c05f5ae529f46d83f50d7626f409a895fd79be30559bbede197e0",
+        "sourceRemoved": true
+      },
+      "reviewed-ir": {
+        "archive": "e55a60add47eee3200006dfedba014ccea0603007cd7fcc64274a6f393e1712b",
+        "bounds": "7202ca19ebaff4fdf02dce146d132ad08bdb6c9e44c8bac0723761f20b2cb6a5",
+        "executables": {
+          "bounds": "598369866620e564e3fa8de45ae8c741f13bdf5b3f686ade632aefff6ffdbf8e",
+          "consumer": "96168df1f25f53bf58a712a12939833a9b58db8cc8d3748d3ad0677ebbcaa7fd"
+        },
+        "inner": "e082b02c5192c479a4afb447aa86ac7921de02545d4e56c31c9207e397426106",
+        "lock": "cd2f696d0faeb7a72f6da2c2be494b727496446b767c30c5ce619e50e0a996ad",
+        "manifest": "faa494dfc11f039e80e22666d6d46d45b80e5ebd40386710edb7174b9274e36f",
+        "observations": [
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "compound-rust-ok:5311\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-payload",
+            "sourceSha256": "e1e9ab12c0938c651cd5e25d2707ae29543fe532a11b5e44572cde4da03844c6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "option-unit",
+            "sourceSha256": "35a6196490d51a6ba818f191fb8af17d5039d3f99fab8dede4400379640f7725"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "result-payload",
+            "sourceSha256": "a00db03c82d1f9119eb998fc804ccb4d2c62358cb31195aac6651b271aaa9a9a"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "bare-payload",
+            "sourceSha256": "977e30c75ba0ad68c206c580c8b0173b7db8ed96bbd64794b2d50ee30f31d91e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "missing-borrow",
+            "sourceSha256": "d19505d02456e754d04d59a0b3c9722012102bd567e8652b06dd3a6bedcb5b5e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-arity",
+            "sourceSha256": "87a7bab8d02cd4ca7fcdc9c7d5d194d744c818511ffbfd6ad2fb8bf763798db8"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "product-array",
+            "sourceSha256": "6d88b4366e12c25c84162ed94fb31255fefcbf0dd300ee64a84bc8fca4ccd963"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "475aa3afbc68bc4751f81c2cd501e5f4655a68200df31facdd7b1799e448af73"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "negative-nat",
+            "sourceSha256": "2d001f9763d6df38f39b30137584db6ce938351abf5f0f4ec154dcf88bec3211"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "domain-versus-boundary",
+            "sourceSha256": "a172e87efb21739b7592a4bbe3e9dce6d18b939972e373dc7f4344ae5cd4f3ed"
+          },
+          {
+            "code": "overflowing_literals",
+            "diagnostics": 1,
+            "name": "fixed-overflow",
+            "sourceSha256": "d9eb952eb75145afc0a06aa3d53e3080cd4eade1557aa0288e2f28a8796f6fe0"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "compounds-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "compounds-api-1.0.0": "e55a60add47eee3200006dfedba014ccea0603007cd7fcc64274a6f393e1712b",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "89ee696a144c05f5ae529f46d83f50d7626f409a895fd79be30559bbede197e0",
+        "sourceRemoved": true
+      }
+    },
+    "structured-callables": {
+      "ordinary-source": {
+        "archive": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94",
+        "bounds": "2ce6d1f79e2e3f492557632e51e573fd3dee3f21bcbeb64a95ac0f94e05e1865",
+        "executables": {
+          "bounds": "ab26fede5c09ea5c582ea444d1005fe8995b4ffecad81f84f4bb2e545a74ea17",
+          "consumer": "9eafd46b6667b7b59f491330c900b476d00301bb09551936de3640ac906dca68"
+        },
+        "inner": "b4e8755423eb70db3b27db56bc8c920c680426191f5ece2a0b74280ed8d36d09",
+        "lock": "96b9f9804386f7f06cd08e519ab2266023b1eed0b5798e65379af566a7df6ef9",
+        "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+        "observations": [
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "8615eda1af3ddb665f74e2171d11a97f3403c3f933467aaec94e5ab2ab023331"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "callback-argument",
+            "sourceSha256": "b19ae7923dc347299ec5a3b8771d5dd61cf05d0e5af764fcc08e67e5f337e44b"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "callback-result",
+            "sourceSha256": "0ac4e7ad60b64f76c5e939d181b2ea871a307d02b52e8c8944739e0599768dcf"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "borrowed-result",
+            "sourceSha256": "95a19239b718b9c50e01419191d3169199d305de49ed9fb68ff1a9b66493ad2e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "f9d5799ac9ae8a11a4b522171791faf3f8547722dae2b5caf7b940e368024d22"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "f2582a2ee0a6cbb681534446594f6e64c38660ff05d7b4b6484c522921e0c73f"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "ad7e89be9528cba7e8d1631b93f8516fbe2d74e7076a3b092efac51bb0857d48"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "6100649f0148789916a50a24e93b7b4fad324d966e6d040d5fbb1820ad510b0b"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "9397cb7c86e61388dc92387c16eefbd3c15fee33edcac66aa7f9df402baa0bd6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "fbebf7e88a148075f48748ff52c88a3d4f793451a41d2b888c6b681ffaa06cc9"
+          },
+          {
+            "code": "E0382",
+            "diagnostics": 1,
+            "name": "moved",
+            "sourceSha256": "7603c9e102fd06e1c64f91c83205d5742afa77b1c002d82f8a7719f6446edd98"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "structured-api-1.0.0": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572",
+        "sourceRemoved": true
+      },
+      "reviewed-ir": {
+        "archive": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43",
+        "bounds": "2ce6d1f79e2e3f492557632e51e573fd3dee3f21bcbeb64a95ac0f94e05e1865",
+        "executables": {
+          "bounds": "5cfa53c45e7518a6130e7b2e4dbe678e7876b30aad29d9fee12cf05bce8f35a7",
+          "consumer": "722d3ee14b43e91c6dfdee8d5aa7c63c50ee19a9c0c683194b0cd3a7f8f6e6d7"
+        },
+        "inner": "2389e472d40577f826bd239daad2c8a9b93ba390bc1301c6040f7d9f5a9dce7b",
+        "lock": "74ca37f368aa510893cc4a6a35d3b7f6f8b95316e0ab62723f3eb12cebcf9ea4",
+        "manifest": "9ad457b07f608af47b3a900613a0ce57f723e2b4fc9a74f8c6e6b8e816bd942d",
+        "observations": [
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": false
+          },
+          {
+            "outputs": [
+              "structured-rust-ok:1970\n",
+              ""
+            ],
+            "relocated": true
+          }
+        ],
+        "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "rejected": [
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "8615eda1af3ddb665f74e2171d11a97f3403c3f933467aaec94e5ab2ab023331"
+          },
+          {
+            "code": "E0631",
+            "diagnostics": 1,
+            "name": "callback-argument",
+            "sourceSha256": "b19ae7923dc347299ec5a3b8771d5dd61cf05d0e5af764fcc08e67e5f337e44b"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "callback-result",
+            "sourceSha256": "0ac4e7ad60b64f76c5e939d181b2ea871a307d02b52e8c8944739e0599768dcf"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "borrowed-result",
+            "sourceSha256": "95a19239b718b9c50e01419191d3169199d305de49ed9fb68ff1a9b66493ad2e"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "nested-option",
+            "sourceSha256": "f9d5799ac9ae8a11a4b522171791faf3f8547722dae2b5caf7b940e368024d22"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "f2582a2ee0a6cbb681534446594f6e64c38660ff05d7b4b6484c522921e0c73f"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 3,
+            "name": "send",
+            "sourceSha256": "ad7e89be9528cba7e8d1631b93f8516fbe2d74e7076a3b092efac51bb0857d48"
+          },
+          {
+            "code": "E0277",
+            "diagnostics": 5,
+            "name": "sync",
+            "sourceSha256": "6100649f0148789916a50a24e93b7b4fad324d966e6d040d5fbb1820ad510b0b"
+          },
+          {
+            "code": "E0599",
+            "diagnostics": 1,
+            "name": "clone",
+            "sourceSha256": "9397cb7c86e61388dc92387c16eefbd3c15fee33edcac66aa7f9df402baa0bd6"
+          },
+          {
+            "code": "E0308",
+            "diagnostics": 1,
+            "name": "async",
+            "sourceSha256": "fbebf7e88a148075f48748ff52c88a3d4f793451a41d2b888c6b681ffaa06cc9"
+          },
+          {
+            "code": "E0382",
+            "diagnostics": 1,
+            "name": "moved",
+            "sourceSha256": "7603c9e102fd06e1c64f91c83205d5742afa77b1c002d82f8a7719f6446edd98"
+          }
+        ],
+        "resolution": {
+          "requested": [
+            "structured-api=1.0.0"
+          ],
+          "selected": {
+            "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+            "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+            "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+            "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+            "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+            "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+            "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+            "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+            "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+            "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+            "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+            "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+            "structured-api-1.0.0": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43",
+            "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+          },
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "source": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572",
+        "sourceRemoved": true
+      }
+    }
+  },
+  "namedDigests": {
+    "callables": "299155dd8f89aec398f7591647d05580b1040fea6497f2f5933637018e7a1ded",
+    "compounds": "0fc4124f6f3613873e044df99f71ca62ffee26a241bbf0cae732cb01d53b3925",
+    "structured-callables": "2215f24011d5e4da2ff7c7765ed66712357c3f36fc418a122e7abefedb6ac889"
+  },
+  "originals": {
+    "callables": {
+      "first": {
+        "report": "c927936ebfdb14cbc087cd1624c92fa243ab8e3988c521e788c265d4c319dfc5",
+        "tap": "30fdf2280d11fd333a1c67ab0c4b9685ee629f3c53480cd9076a709e688d3096",
+        "test": "4e3f4d7bc3c95a9ffa861a4b6b74108eadb20e67473629f509b8100368bea6d8"
+      },
+      "second": {
+        "report": "2d3854ec2d82fc668b642a1f97c1e5b00a503bff77c9127f405a2bc0db4110a7",
+        "tap": "037c15aacb0426a5d49126b6e5ad3b659a638883580f8a2cc920f263381dc476",
+        "test": "4e3f4d7bc3c95a9ffa861a4b6b74108eadb20e67473629f509b8100368bea6d8"
+      }
+    },
+    "compounds": {
+      "first": {
+        "report": "8ebdbe6f4654fc41a9a28f282a8479faee6dbe253e040b2fc339c6e57c2d0606",
+        "tap": "03a009dfb8e9baa8ca5e05da6775343d6bef1bd952924eaef7cdcd7f1e18f83b",
+        "test": "0d884951523f08f789fb5e153a0305ffb1d8380367ff06ecb1cfe85a0c4979f2"
+      },
+      "second": {
+        "report": "86598062594ad2e4e4f80acf743d2466dc3c970047b41f5646b2f5fc5fb86911",
+        "tap": "738c16c65842eaa61d7a6b4f45ca5939a2e34bed6522021ee0f84119881591a0",
+        "test": "0d884951523f08f789fb5e153a0305ffb1d8380367ff06ecb1cfe85a0c4979f2"
+      }
+    },
+    "structured-callables": {
+      "first": {
+        "report": "253768596f61c3ec7e776951b66bec0a0dba052e3192e2d220818b889acca64a",
+        "tap": "9bb8f2b72237735d56f98308fc7effd105b8c1997de7f7f9726c0a5fe5abf9ea",
+        "test": "9c28c2783a2b8ed0cbb46c25cefe6525197b9ff284994dd522e17058a5e35ec9"
+      },
+      "second": {
+        "report": "5364935567722483c20aae1e0eef373a1d754ce72c2eb7f3f1d68180d1e9a2bb",
+        "tap": "eccfdd8952334ef2d57c21eab16b14b1dfb34a0e8c1846394991ede45a5cca34",
+        "test": "9c28c2783a2b8ed0cbb46c25cefe6525197b9ff284994dd522e17058a5e35ec9"
+      }
+    }
+  },
+  "positions": [
+    "rust/alias/ordinary-source/parameter",
+    "rust/alias/ordinary-source/result",
+    "rust/alias/reviewed-ir/parameter",
+    "rust/alias/reviewed-ir/result",
+    "rust/array/ordinary-source/callback-parameter",
+    "rust/array/ordinary-source/callback-result",
+    "rust/array/ordinary-source/field",
+    "rust/array/ordinary-source/parameter",
+    "rust/array/ordinary-source/result",
+    "rust/array/reviewed-ir/callback-parameter",
+    "rust/array/reviewed-ir/callback-result",
+    "rust/array/reviewed-ir/field",
+    "rust/array/reviewed-ir/parameter",
+    "rust/array/reviewed-ir/result",
+    "rust/bool/ordinary-source/callback-parameter",
+    "rust/bool/ordinary-source/callback-result",
+    "rust/bool/ordinary-source/parameter",
+    "rust/bool/ordinary-source/result",
+    "rust/bool/reviewed-ir/callback-parameter",
+    "rust/bool/reviewed-ir/callback-result",
+    "rust/bool/reviewed-ir/parameter",
+    "rust/bool/reviewed-ir/result",
+    "rust/bytes/ordinary-source/callback-parameter",
+    "rust/bytes/ordinary-source/callback-result",
+    "rust/bytes/ordinary-source/parameter",
+    "rust/bytes/ordinary-source/result",
+    "rust/bytes/reviewed-ir/callback-parameter",
+    "rust/bytes/reviewed-ir/callback-result",
+    "rust/bytes/reviewed-ir/parameter",
+    "rust/bytes/reviewed-ir/result",
+    "rust/char/ordinary-source/callback-parameter",
+    "rust/char/ordinary-source/callback-result",
+    "rust/char/ordinary-source/parameter",
+    "rust/char/ordinary-source/result",
+    "rust/char/reviewed-ir/callback-parameter",
+    "rust/char/reviewed-ir/callback-result",
+    "rust/char/reviewed-ir/parameter",
+    "rust/char/reviewed-ir/result",
+    "rust/float32/ordinary-source/callback-parameter",
+    "rust/float32/ordinary-source/callback-result",
+    "rust/float32/ordinary-source/parameter",
+    "rust/float32/ordinary-source/result",
+    "rust/float32/reviewed-ir/callback-parameter",
+    "rust/float32/reviewed-ir/callback-result",
+    "rust/float32/reviewed-ir/parameter",
+    "rust/float32/reviewed-ir/result",
+    "rust/float64/ordinary-source/callback-parameter",
+    "rust/float64/ordinary-source/callback-result",
+    "rust/float64/ordinary-source/parameter",
+    "rust/float64/ordinary-source/result",
+    "rust/float64/reviewed-ir/callback-parameter",
+    "rust/float64/reviewed-ir/callback-result",
+    "rust/float64/reviewed-ir/parameter",
+    "rust/float64/reviewed-ir/result",
+    "rust/int/ordinary-source/callback-parameter",
+    "rust/int/ordinary-source/callback-result",
+    "rust/int/ordinary-source/parameter",
+    "rust/int/ordinary-source/result",
+    "rust/int/reviewed-ir/callback-parameter",
+    "rust/int/reviewed-ir/callback-result",
+    "rust/int/reviewed-ir/parameter",
+    "rust/int/reviewed-ir/result",
+    "rust/int16/ordinary-source/callback-parameter",
+    "rust/int16/ordinary-source/callback-result",
+    "rust/int16/ordinary-source/parameter",
+    "rust/int16/ordinary-source/result",
+    "rust/int16/reviewed-ir/callback-parameter",
+    "rust/int16/reviewed-ir/callback-result",
+    "rust/int16/reviewed-ir/parameter",
+    "rust/int16/reviewed-ir/result",
+    "rust/int32/ordinary-source/callback-parameter",
+    "rust/int32/ordinary-source/callback-result",
+    "rust/int32/ordinary-source/parameter",
+    "rust/int32/ordinary-source/result",
+    "rust/int32/reviewed-ir/callback-parameter",
+    "rust/int32/reviewed-ir/callback-result",
+    "rust/int32/reviewed-ir/parameter",
+    "rust/int32/reviewed-ir/result",
+    "rust/int64/ordinary-source/callback-parameter",
+    "rust/int64/ordinary-source/callback-result",
+    "rust/int64/ordinary-source/parameter",
+    "rust/int64/ordinary-source/result",
+    "rust/int64/reviewed-ir/callback-parameter",
+    "rust/int64/reviewed-ir/callback-result",
+    "rust/int64/reviewed-ir/parameter",
+    "rust/int64/reviewed-ir/result",
+    "rust/int8/ordinary-source/callback-parameter",
+    "rust/int8/ordinary-source/callback-result",
+    "rust/int8/ordinary-source/parameter",
+    "rust/int8/ordinary-source/result",
+    "rust/int8/reviewed-ir/callback-parameter",
+    "rust/int8/reviewed-ir/callback-result",
+    "rust/int8/reviewed-ir/parameter",
+    "rust/int8/reviewed-ir/result",
+    "rust/isize/ordinary-source/callback-parameter",
+    "rust/isize/ordinary-source/callback-result",
+    "rust/isize/ordinary-source/parameter",
+    "rust/isize/ordinary-source/result",
+    "rust/isize/reviewed-ir/callback-parameter",
+    "rust/isize/reviewed-ir/callback-result",
+    "rust/isize/reviewed-ir/parameter",
+    "rust/isize/reviewed-ir/result",
+    "rust/list/ordinary-source/callback-parameter",
+    "rust/list/ordinary-source/callback-result",
+    "rust/list/ordinary-source/parameter",
+    "rust/list/ordinary-source/result",
+    "rust/list/reviewed-ir/callback-parameter",
+    "rust/list/reviewed-ir/callback-result",
+    "rust/list/reviewed-ir/parameter",
+    "rust/list/reviewed-ir/result",
+    "rust/nat/ordinary-source/callback-parameter",
+    "rust/nat/ordinary-source/callback-result",
+    "rust/nat/ordinary-source/parameter",
+    "rust/nat/ordinary-source/result",
+    "rust/nat/reviewed-ir/callback-parameter",
+    "rust/nat/reviewed-ir/callback-result",
+    "rust/nat/reviewed-ir/parameter",
+    "rust/nat/reviewed-ir/result",
+    "rust/option/ordinary-source/callback-parameter",
+    "rust/option/ordinary-source/callback-result",
+    "rust/option/ordinary-source/field",
+    "rust/option/ordinary-source/parameter",
+    "rust/option/ordinary-source/result",
+    "rust/option/reviewed-ir/callback-parameter",
+    "rust/option/reviewed-ir/callback-result",
+    "rust/option/reviewed-ir/field",
+    "rust/option/reviewed-ir/parameter",
+    "rust/option/reviewed-ir/result",
+    "rust/record/ordinary-source/callback-parameter",
+    "rust/record/ordinary-source/callback-result",
+    "rust/record/ordinary-source/parameter",
+    "rust/record/ordinary-source/result",
+    "rust/record/reviewed-ir/callback-parameter",
+    "rust/record/reviewed-ir/callback-result",
+    "rust/record/reviewed-ir/parameter",
+    "rust/record/reviewed-ir/result",
+    "rust/result/ordinary-source/callback-parameter",
+    "rust/result/ordinary-source/callback-result",
+    "rust/result/ordinary-source/field",
+    "rust/result/ordinary-source/parameter",
+    "rust/result/ordinary-source/result",
+    "rust/result/reviewed-ir/callback-parameter",
+    "rust/result/reviewed-ir/callback-result",
+    "rust/result/reviewed-ir/field",
+    "rust/result/reviewed-ir/parameter",
+    "rust/result/reviewed-ir/result",
+    "rust/string/ordinary-source/callback-parameter",
+    "rust/string/ordinary-source/callback-result",
+    "rust/string/ordinary-source/parameter",
+    "rust/string/ordinary-source/result",
+    "rust/string/reviewed-ir/callback-parameter",
+    "rust/string/reviewed-ir/callback-result",
+    "rust/string/reviewed-ir/parameter",
+    "rust/string/reviewed-ir/result",
+    "rust/tuple/ordinary-source/callback-parameter",
+    "rust/tuple/ordinary-source/callback-result",
+    "rust/tuple/ordinary-source/field",
+    "rust/tuple/ordinary-source/parameter",
+    "rust/tuple/ordinary-source/result",
+    "rust/tuple/reviewed-ir/callback-parameter",
+    "rust/tuple/reviewed-ir/callback-result",
+    "rust/tuple/reviewed-ir/field",
+    "rust/tuple/reviewed-ir/parameter",
+    "rust/tuple/reviewed-ir/result",
+    "rust/uint16/ordinary-source/callback-parameter",
+    "rust/uint16/ordinary-source/callback-result",
+    "rust/uint16/ordinary-source/parameter",
+    "rust/uint16/ordinary-source/result",
+    "rust/uint16/reviewed-ir/callback-parameter",
+    "rust/uint16/reviewed-ir/callback-result",
+    "rust/uint16/reviewed-ir/parameter",
+    "rust/uint16/reviewed-ir/result",
+    "rust/uint32/ordinary-source/callback-parameter",
+    "rust/uint32/ordinary-source/callback-result",
+    "rust/uint32/ordinary-source/parameter",
+    "rust/uint32/ordinary-source/result",
+    "rust/uint32/reviewed-ir/callback-parameter",
+    "rust/uint32/reviewed-ir/callback-result",
+    "rust/uint32/reviewed-ir/parameter",
+    "rust/uint32/reviewed-ir/result",
+    "rust/uint64/ordinary-source/callback-parameter",
+    "rust/uint64/ordinary-source/callback-result",
+    "rust/uint64/ordinary-source/parameter",
+    "rust/uint64/ordinary-source/result",
+    "rust/uint64/reviewed-ir/callback-parameter",
+    "rust/uint64/reviewed-ir/callback-result",
+    "rust/uint64/reviewed-ir/parameter",
+    "rust/uint64/reviewed-ir/result",
+    "rust/uint8/ordinary-source/callback-parameter",
+    "rust/uint8/ordinary-source/callback-result",
+    "rust/uint8/ordinary-source/parameter",
+    "rust/uint8/ordinary-source/result",
+    "rust/uint8/reviewed-ir/callback-parameter",
+    "rust/uint8/reviewed-ir/callback-result",
+    "rust/uint8/reviewed-ir/parameter",
+    "rust/uint8/reviewed-ir/result",
+    "rust/unit/ordinary-source/callback-parameter",
+    "rust/unit/ordinary-source/callback-result",
+    "rust/unit/ordinary-source/parameter",
+    "rust/unit/ordinary-source/result",
+    "rust/unit/reviewed-ir/callback-parameter",
+    "rust/unit/reviewed-ir/callback-result",
+    "rust/unit/reviewed-ir/parameter",
+    "rust/unit/reviewed-ir/result",
+    "rust/usize/ordinary-source/callback-parameter",
+    "rust/usize/ordinary-source/callback-result",
+    "rust/usize/ordinary-source/parameter",
+    "rust/usize/ordinary-source/result",
+    "rust/usize/reviewed-ir/callback-parameter",
+    "rust/usize/reviewed-ir/callback-result",
+    "rust/usize/reviewed-ir/parameter",
+    "rust/usize/reviewed-ir/result",
+    "rust/variant/ordinary-source/callback-parameter",
+    "rust/variant/ordinary-source/callback-result",
+    "rust/variant/ordinary-source/parameter",
+    "rust/variant/ordinary-source/result",
+    "rust/variant/reviewed-ir/callback-parameter",
+    "rust/variant/reviewed-ir/callback-result",
+    "rust/variant/reviewed-ir/parameter",
+    "rust/variant/reviewed-ir/result"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "profile": "rust",
+  "results": {
+    "callables": [
+      {
+        "archive": {
+          "bytes": 51486005,
+          "path": "archives/callables-api-1.0.0.crate",
+          "sha256": "64f0b7367a03770ecd051e47f0c38e5868fa1be4e6f73affcf78fd2478584e0b"
+        },
+        "bindingIr": "a0cb29a40186b1f1532a259de1ee7a203e078ccda64101296e3989ca10da1a33",
+        "facts": {
+          "caller": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269",
+          "checks": 35890,
+          "faultSourceSha256": "65cd1b3290b11c566dcf484ea7bca68bf5ba9d748598abb2ccdf0aff7fd66d2e",
+          "faultTests": 1,
+          "rejected": [
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "argument",
+              "sourceSha256": "0c8c1b5d2294f624a5f29967b2fda7f400be21c857bf6db89c8ddb91c63ab31e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "result",
+              "sourceSha256": "8790b9b53fdd4bb6d4594ee028449e8244d69d647bff62a33e7282f34a56bb4a"
+            },
+            {
+              "code": "E0631",
+              "diagnostics": 1,
+              "name": "borrowed-callback-input",
+              "sourceSha256": "3ffcea4cd5eee1448c12dc0ea18725406de56bca95ab5e9fbc1abbbdd50ee9ce"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "closure-argument",
+              "sourceSha256": "2f65cc10e99edbd6255a5012cf616d178c83e0208a4250d1bedb31db55c11ce9"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 3,
+              "name": "send",
+              "sourceSha256": "3f84f43df30643e60dec4b8f17f3915e92aa89b5810828792f38cad0c2b51999"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 5,
+              "name": "sync",
+              "sourceSha256": "f2455340213932d2d0748cc5217ce787251f3afefe9ca9a61607479d28a38d79"
+            },
+            {
+              "code": "E0599",
+              "diagnostics": 1,
+              "name": "clone",
+              "sourceSha256": "36b35b4cdabce7202ad5239a4292ded63749d56633f69d3b64b7c197596f98d5"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "async",
+              "sourceSha256": "e5ce05895ebf1d1b2989e829ea99dd40bd1c42c266001c63f07f7ad72ebf3aa3"
+            }
+          ],
+          "sourceFreeChecks": 35890
+        },
+        "inner": "31aa86853649dea6ebc80831b029eff0fc43ac120c0d354d3764af5db2c1dc2b",
+        "lock": "53c3682bd71618dee226f60bffaefdf4c123669bc4b3fec95d774e322e4b77a3",
+        "model": "229d6f5388e3a5f9c8c789543df9a1fec7aee6cdb609c6c0d7c7e9c094190171",
+        "path": "ordinary-source",
+        "receipt": "35ef10dd6621def6d08aac18a0e4d4489efb7a07719bdf3db301a810b352a983",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "7dbe16c8b1bd3084f6521410521d3679194bc7150e16f6d0c496efe8bffa59e1",
+        "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+      },
+      {
+        "archive": {
+          "bytes": 51502033,
+          "path": "archives/callables-api-1.0.0.crate",
+          "sha256": "02c51d73882aa487d04696db0974ee2f61af1af42108781f4050f9836dcf7804"
+        },
+        "bindingIr": "e2c620192998e0295295b6ffb8cbd639dfe7a8526f9e8a6d3dfe2b924810c11e",
+        "facts": {
+          "caller": "d2ac7f3b1428dd33fd101fb75a0e68b5f053daf39df2697715448e03bf6c2269",
+          "checks": 35890,
+          "faultSourceSha256": "65cd1b3290b11c566dcf484ea7bca68bf5ba9d748598abb2ccdf0aff7fd66d2e",
+          "faultTests": 1,
+          "rejected": [
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "argument",
+              "sourceSha256": "0c8c1b5d2294f624a5f29967b2fda7f400be21c857bf6db89c8ddb91c63ab31e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "result",
+              "sourceSha256": "8790b9b53fdd4bb6d4594ee028449e8244d69d647bff62a33e7282f34a56bb4a"
+            },
+            {
+              "code": "E0631",
+              "diagnostics": 1,
+              "name": "borrowed-callback-input",
+              "sourceSha256": "3ffcea4cd5eee1448c12dc0ea18725406de56bca95ab5e9fbc1abbbdd50ee9ce"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "closure-argument",
+              "sourceSha256": "2f65cc10e99edbd6255a5012cf616d178c83e0208a4250d1bedb31db55c11ce9"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 3,
+              "name": "send",
+              "sourceSha256": "3f84f43df30643e60dec4b8f17f3915e92aa89b5810828792f38cad0c2b51999"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 5,
+              "name": "sync",
+              "sourceSha256": "f2455340213932d2d0748cc5217ce787251f3afefe9ca9a61607479d28a38d79"
+            },
+            {
+              "code": "E0599",
+              "diagnostics": 1,
+              "name": "clone",
+              "sourceSha256": "36b35b4cdabce7202ad5239a4292ded63749d56633f69d3b64b7c197596f98d5"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "async",
+              "sourceSha256": "e5ce05895ebf1d1b2989e829ea99dd40bd1c42c266001c63f07f7ad72ebf3aa3"
+            }
+          ],
+          "sourceFreeChecks": 35890
+        },
+        "inner": "a83b11ffe8ebff8cf36bf93a841a9082c10c131c2444015b90e72bfb348c2894",
+        "lock": "53c3682bd71618dee226f60bffaefdf4c123669bc4b3fec95d774e322e4b77a3",
+        "model": "5f65592f7affe9a40453812f6f0cde3c01f2b35f3fa4137ac382ff1f676c98a6",
+        "path": "reviewed-ir",
+        "receipt": "49eed0284d6b0bae22833d1e101b5b1dc1e781d58f10a447f6138af9d75bf79d",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "84d353f10bb7416bad63a362c0fe87f085e2acf5372ec7edc50369f5c906b86c",
+        "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+      }
+    ],
+    "compounds": [
+      {
+        "archive": {
+          "bytes": 51532106,
+          "path": "archives/compounds-api-1.0.0.crate",
+          "sha256": "2e543a7dba5319f05dbe4a4dbf531c8bedbe97161e56fc7d40818b782e61df73"
+        },
+        "bindingIr": "ab01fbf82b373986d26daaa5a7b3360c670bb7db8e325768e3f2da8194febdb8",
+        "facts": {
+          "caller": "89ee696a144c05f5ae529f46d83f50d7626f409a895fd79be30559bbede197e0",
+          "checks": 5311,
+          "faultChecks": 126,
+          "faultSourceSha256": "6140e9d7036b7ec8306f106956c34ef0481600e887df0fa9ae65e5ad8f7dec13",
+          "faultTests": 2,
+          "malformedSourceSha256": "8b46d546d306a3b85ca48e17c70aac3db693e738426fe4cdd93dfe94314e825e",
+          "rejected": [
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "option-payload",
+              "sourceSha256": "e1e9ab12c0938c651cd5e25d2707ae29543fe532a11b5e44572cde4da03844c6"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "option-unit",
+              "sourceSha256": "35a6196490d51a6ba818f191fb8af17d5039d3f99fab8dede4400379640f7725"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "result-payload",
+              "sourceSha256": "a00db03c82d1f9119eb998fc804ccb4d2c62358cb31195aac6651b271aaa9a9a"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "bare-payload",
+              "sourceSha256": "977e30c75ba0ad68c206c580c8b0173b7db8ed96bbd64794b2d50ee30f31d91e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "missing-borrow",
+              "sourceSha256": "d19505d02456e754d04d59a0b3c9722012102bd567e8652b06dd3a6bedcb5b5e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "product-arity",
+              "sourceSha256": "87a7bab8d02cd4ca7fcdc9c7d5d194d744c818511ffbfd6ad2fb8bf763798db8"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "product-array",
+              "sourceSha256": "6d88b4366e12c25c84162ed94fb31255fefcbf0dd300ee64a84bc8fca4ccd963"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "nested-option",
+              "sourceSha256": "475aa3afbc68bc4751f81c2cd501e5f4655a68200df31facdd7b1799e448af73"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "negative-nat",
+              "sourceSha256": "2d001f9763d6df38f39b30137584db6ce938351abf5f0f4ec154dcf88bec3211"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "domain-versus-boundary",
+              "sourceSha256": "a172e87efb21739b7592a4bbe3e9dce6d18b939972e373dc7f4344ae5cd4f3ed"
+            },
+            {
+              "code": "overflowing_literals",
+              "diagnostics": 1,
+              "name": "fixed-overflow",
+              "sourceSha256": "d9eb952eb75145afc0a06aa3d53e3080cd4eade1557aa0288e2f28a8796f6fe0"
+            }
+          ],
+          "sourceFreeChecks": 5311
+        },
+        "inner": "c7de6dcf74abb9df34a33615c23c7dc063a4fc46b7f58ac2413b7a65c38260b3",
+        "lock": "2be4318387580c7c6437a1bcac9dcb87c7f3a2504e761a17c420c1faf8322e5a",
+        "model": "76d48018f06a3a984dd0904663cc56943fa5ffff6b595e99f5d014fc4a9d7f19",
+        "path": "ordinary-source",
+        "receipt": "c47075bae6212cf167a35b083c2e8a323af22b2bc34f3a8cb86869f4b9ea09bf",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "3217ce8ee09a745ff97ab8a48b14da37aa33d49f984b04c73b7d18a63ca91221",
+        "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+      },
+      {
+        "archive": {
+          "bytes": 51541848,
+          "path": "archives/compounds-api-1.0.0.crate",
+          "sha256": "e55a60add47eee3200006dfedba014ccea0603007cd7fcc64274a6f393e1712b"
+        },
+        "bindingIr": "fe661a4ce1105feff6beac7337072ed99f8b61ff674eb08f8f73dc12cd7c2010",
+        "facts": {
+          "caller": "89ee696a144c05f5ae529f46d83f50d7626f409a895fd79be30559bbede197e0",
+          "checks": 5311,
+          "faultChecks": 126,
+          "faultSourceSha256": "6140e9d7036b7ec8306f106956c34ef0481600e887df0fa9ae65e5ad8f7dec13",
+          "faultTests": 2,
+          "malformedSourceSha256": "8b46d546d306a3b85ca48e17c70aac3db693e738426fe4cdd93dfe94314e825e",
+          "rejected": [
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "option-payload",
+              "sourceSha256": "e1e9ab12c0938c651cd5e25d2707ae29543fe532a11b5e44572cde4da03844c6"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "option-unit",
+              "sourceSha256": "35a6196490d51a6ba818f191fb8af17d5039d3f99fab8dede4400379640f7725"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "result-payload",
+              "sourceSha256": "a00db03c82d1f9119eb998fc804ccb4d2c62358cb31195aac6651b271aaa9a9a"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "bare-payload",
+              "sourceSha256": "977e30c75ba0ad68c206c580c8b0173b7db8ed96bbd64794b2d50ee30f31d91e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "missing-borrow",
+              "sourceSha256": "d19505d02456e754d04d59a0b3c9722012102bd567e8652b06dd3a6bedcb5b5e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "product-arity",
+              "sourceSha256": "87a7bab8d02cd4ca7fcdc9c7d5d194d744c818511ffbfd6ad2fb8bf763798db8"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "product-array",
+              "sourceSha256": "6d88b4366e12c25c84162ed94fb31255fefcbf0dd300ee64a84bc8fca4ccd963"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "nested-option",
+              "sourceSha256": "475aa3afbc68bc4751f81c2cd501e5f4655a68200df31facdd7b1799e448af73"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "negative-nat",
+              "sourceSha256": "2d001f9763d6df38f39b30137584db6ce938351abf5f0f4ec154dcf88bec3211"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "domain-versus-boundary",
+              "sourceSha256": "a172e87efb21739b7592a4bbe3e9dce6d18b939972e373dc7f4344ae5cd4f3ed"
+            },
+            {
+              "code": "overflowing_literals",
+              "diagnostics": 1,
+              "name": "fixed-overflow",
+              "sourceSha256": "d9eb952eb75145afc0a06aa3d53e3080cd4eade1557aa0288e2f28a8796f6fe0"
+            }
+          ],
+          "sourceFreeChecks": 5311
+        },
+        "inner": "e082b02c5192c479a4afb447aa86ac7921de02545d4e56c31c9207e397426106",
+        "lock": "2be4318387580c7c6437a1bcac9dcb87c7f3a2504e761a17c420c1faf8322e5a",
+        "model": "8c1879294a0c7458f286057ad57c0989c360df694af272e63ba1204335bfde5a",
+        "path": "reviewed-ir",
+        "receipt": "fe36bbb0d8e81055916019d35b0e1a6b352826ab9cee163ffc6dd68a29b02278",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "2bc16b2238d746d72dad57a4b80fc765abd580f9bed8b22bd896b978a51a8a9e",
+        "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+      }
+    ],
+    "structured-callables": [
+      {
+        "archive": {
+          "bytes": 51459401,
+          "path": "archives/structured-api-1.0.0.crate",
+          "sha256": "cc86a1ee33df14cc5feecfbe83782a1913f56932ca36e2199aca39a14fa0cc94"
+        },
+        "bindingIr": "853baefef6b7f41f0c70b6648be25ee8c4bf08e7c2b9a9878161675b50d142d8",
+        "facts": {
+          "caller": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572",
+          "checks": 1970,
+          "documentedExampleExecuted": true,
+          "documentedSourceSha256": "2ce6d1f79e2e3f492557632e51e573fd3dee3f21bcbeb64a95ac0f94e05e1865",
+          "faultSourceSha256": "cc95ad0afbe707d5dcb192b47b8e9550986769015a2d77d03cf22122d178dff4",
+          "faultTests": 1,
+          "faults": [
+            {
+              "cases": 5,
+              "failures": 162,
+              "shape": "array"
+            },
+            {
+              "cases": 5,
+              "failures": 172,
+              "shape": "list"
+            },
+            {
+              "cases": 5,
+              "failures": 42,
+              "shape": "option"
+            },
+            {
+              "cases": 5,
+              "failures": 122,
+              "shape": "result"
+            },
+            {
+              "cases": 5,
+              "failures": 150,
+              "shape": "tuple"
+            },
+            {
+              "cases": 5,
+              "failures": 302,
+              "shape": "record"
+            },
+            {
+              "cases": 5,
+              "failures": 196,
+              "shape": "variant"
+            },
+            {
+              "cases": 5,
+              "failures": 302,
+              "shape": "alias"
+            }
+          ],
+          "rejected": [
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "argument",
+              "sourceSha256": "8615eda1af3ddb665f74e2171d11a97f3403c3f933467aaec94e5ab2ab023331"
+            },
+            {
+              "code": "E0631",
+              "diagnostics": 1,
+              "name": "callback-argument",
+              "sourceSha256": "b19ae7923dc347299ec5a3b8771d5dd61cf05d0e5af764fcc08e67e5f337e44b"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "callback-result",
+              "sourceSha256": "0ac4e7ad60b64f76c5e939d181b2ea871a307d02b52e8c8944739e0599768dcf"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "borrowed-result",
+              "sourceSha256": "95a19239b718b9c50e01419191d3169199d305de49ed9fb68ff1a9b66493ad2e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "nested-option",
+              "sourceSha256": "f9d5799ac9ae8a11a4b522171791faf3f8547722dae2b5caf7b940e368024d22"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "closure-argument",
+              "sourceSha256": "f2582a2ee0a6cbb681534446594f6e64c38660ff05d7b4b6484c522921e0c73f"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 3,
+              "name": "send",
+              "sourceSha256": "ad7e89be9528cba7e8d1631b93f8516fbe2d74e7076a3b092efac51bb0857d48"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 5,
+              "name": "sync",
+              "sourceSha256": "6100649f0148789916a50a24e93b7b4fad324d966e6d040d5fbb1820ad510b0b"
+            },
+            {
+              "code": "E0599",
+              "diagnostics": 1,
+              "name": "clone",
+              "sourceSha256": "9397cb7c86e61388dc92387c16eefbd3c15fee33edcac66aa7f9df402baa0bd6"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "async",
+              "sourceSha256": "fbebf7e88a148075f48748ff52c88a3d4f793451a41d2b888c6b681ffaa06cc9"
+            },
+            {
+              "code": "E0382",
+              "diagnostics": 1,
+              "name": "moved",
+              "sourceSha256": "7603c9e102fd06e1c64f91c83205d5742afa77b1c002d82f8a7719f6446edd98"
+            }
+          ],
+          "sourceFreeChecks": 1970,
+          "sourcesAndArchivesRemovedBeforeExecution": true
+        },
+        "inner": "b4e8755423eb70db3b27db56bc8c920c680426191f5ece2a0b74280ed8d36d09",
+        "lock": "849a329c7e95fe6359bd200fc0eafe604684b179799969f925adbbb3f8d1df9d",
+        "model": "1d5801627924e966135265712285454d0411e9d3ee9c13f4e0482a85b470fdf6",
+        "path": "ordinary-source",
+        "receipt": "397ae71642f5cb16c5aff00984b241c94cfda7331a94e14c63099357d8c1c6f3",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "8ced1cca2bbb223c7f369b57f62f4968da4269e10064b5054f02e6297c079cf1",
+        "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+      },
+      {
+        "archive": {
+          "bytes": 51470912,
+          "path": "archives/structured-api-1.0.0.crate",
+          "sha256": "affd63904cff12535aa53848dbe9c820be1d9ea3eb0ea65cba62c1d43884de43"
+        },
+        "bindingIr": "f983e0a48585afb92062b974b83615ccf24bd7281d8f17f033988e63c1dc6a46",
+        "facts": {
+          "caller": "7dd98ef749b2db06cd1be7496a31c762d014e491733f0bbbd47f0f0654758572",
+          "checks": 1970,
+          "documentedExampleExecuted": true,
+          "documentedSourceSha256": "2ce6d1f79e2e3f492557632e51e573fd3dee3f21bcbeb64a95ac0f94e05e1865",
+          "faultSourceSha256": "cc95ad0afbe707d5dcb192b47b8e9550986769015a2d77d03cf22122d178dff4",
+          "faultTests": 1,
+          "faults": [
+            {
+              "cases": 5,
+              "failures": 162,
+              "shape": "array"
+            },
+            {
+              "cases": 5,
+              "failures": 172,
+              "shape": "list"
+            },
+            {
+              "cases": 5,
+              "failures": 42,
+              "shape": "option"
+            },
+            {
+              "cases": 5,
+              "failures": 122,
+              "shape": "result"
+            },
+            {
+              "cases": 5,
+              "failures": 150,
+              "shape": "tuple"
+            },
+            {
+              "cases": 5,
+              "failures": 302,
+              "shape": "record"
+            },
+            {
+              "cases": 5,
+              "failures": 196,
+              "shape": "variant"
+            },
+            {
+              "cases": 5,
+              "failures": 302,
+              "shape": "alias"
+            }
+          ],
+          "rejected": [
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "argument",
+              "sourceSha256": "8615eda1af3ddb665f74e2171d11a97f3403c3f933467aaec94e5ab2ab023331"
+            },
+            {
+              "code": "E0631",
+              "diagnostics": 1,
+              "name": "callback-argument",
+              "sourceSha256": "b19ae7923dc347299ec5a3b8771d5dd61cf05d0e5af764fcc08e67e5f337e44b"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "callback-result",
+              "sourceSha256": "0ac4e7ad60b64f76c5e939d181b2ea871a307d02b52e8c8944739e0599768dcf"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "borrowed-result",
+              "sourceSha256": "95a19239b718b9c50e01419191d3169199d305de49ed9fb68ff1a9b66493ad2e"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "nested-option",
+              "sourceSha256": "f9d5799ac9ae8a11a4b522171791faf3f8547722dae2b5caf7b940e368024d22"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "closure-argument",
+              "sourceSha256": "f2582a2ee0a6cbb681534446594f6e64c38660ff05d7b4b6484c522921e0c73f"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 3,
+              "name": "send",
+              "sourceSha256": "ad7e89be9528cba7e8d1631b93f8516fbe2d74e7076a3b092efac51bb0857d48"
+            },
+            {
+              "code": "E0277",
+              "diagnostics": 5,
+              "name": "sync",
+              "sourceSha256": "6100649f0148789916a50a24e93b7b4fad324d966e6d040d5fbb1820ad510b0b"
+            },
+            {
+              "code": "E0599",
+              "diagnostics": 1,
+              "name": "clone",
+              "sourceSha256": "9397cb7c86e61388dc92387c16eefbd3c15fee33edcac66aa7f9df402baa0bd6"
+            },
+            {
+              "code": "E0308",
+              "diagnostics": 1,
+              "name": "async",
+              "sourceSha256": "fbebf7e88a148075f48748ff52c88a3d4f793451a41d2b888c6b681ffaa06cc9"
+            },
+            {
+              "code": "E0382",
+              "diagnostics": 1,
+              "name": "moved",
+              "sourceSha256": "7603c9e102fd06e1c64f91c83205d5742afa77b1c002d82f8a7719f6446edd98"
+            }
+          ],
+          "sourceFreeChecks": 1970,
+          "sourcesAndArchivesRemovedBeforeExecution": true
+        },
+        "inner": "2389e472d40577f826bd239daad2c8a9b93ba390bc1301c6040f7d9f5a9dce7b",
+        "lock": "849a329c7e95fe6359bd200fc0eafe604684b179799969f925adbbb3f8d1df9d",
+        "model": "a7ec629cff70ed873652b434b4b21627635767d4fca946dc14894d3c3a498e3b",
+        "path": "reviewed-ir",
+        "receipt": "e291defc8e6159dcf6a4e15efd4a3c7b5e51cc513bb9c54a35051187a82b4511",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "af097bc38adbc2bdfa09575b6007d968b87765f9075e2fd4dfb9aef162ded10c",
+        "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+      }
+    ]
+  },
+  "scope": "repaired-installed-cargo-corpus",
+  "scopes": {
+    "callables": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ],
+    "compounds": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ],
+    "structured-callables": [
+      {
+        "callback": "bridge:Callback0d5702fb527140b985f2",
+        "export": "lean:Structured.callArray",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "array"
+      },
+      {
+        "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+        "export": "lean:Structured.callList",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "list"
+      },
+      {
+        "callback": "bridge:Callback66003fa3e74b7a3e871d",
+        "export": "lean:Structured.callOption",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "option"
+      },
+      {
+        "callback": "bridge:Callbackac730f95379041fc59fe",
+        "export": "lean:Structured.callResult",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "result"
+      },
+      {
+        "callback": "bridge:Callback408e3ae09cf3321a10a0",
+        "export": "lean:Structured.callTuple",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "tuple"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callRecord",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "record"
+      },
+      {
+        "callback": "bridge:Callbackc09a6857b525111d0a7d",
+        "export": "lean:Structured.callVariant",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "variant"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callAlias",
+        "positions": [
+          "parameter",
+          "result"
+        ],
+        "shape": "alias"
+      }
+    ]
+  },
+  "verifier": "eab60cc4622034662d240e7476030c020f847322"
+}

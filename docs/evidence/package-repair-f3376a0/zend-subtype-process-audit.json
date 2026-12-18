@@ -1,0 +1,15 @@
+{
+  "positions": [
+    "php-wasm/subtype/ordinary-source/parameter",
+    "php-wasm/subtype/ordinary-source/result",
+    "php-wasm/subtype/reviewed-ir/parameter",
+    "php-wasm/subtype/reviewed-ir/result"
+  ],
+  "reports": {
+    "subtype-ordinary-source-control.json": "b3031cf2aefd424882cb5c3cdae6c5a1e747708f794d0fbbd053961b8bc1b62f",
+    "subtype-ordinary-source-repair.json": "52f35fe2229b9abf18b7bd50c41124bc34362af0b15ccbc72f86acd59abc5c19",
+    "subtype-reviewed-ir-control.json": "f1b1fe04948d9470f83796226b0a8a0ff59552274c0dc0349a80825ec43e1e68",
+    "subtype-reviewed-ir-repair.json": "74a8517dd7f2a396fa072ed5068aa608cebacb6d3eb1b25e7160181e0e5a41a8"
+  },
+  "suite": "subtype"
+}

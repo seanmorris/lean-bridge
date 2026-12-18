@@ -7,12 +7,22 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
-import { generateOwnedAggregateCarriers } from "../src/build/owned-aggregate-carriers.mjs";
-import { generateOwnedDotnetCalls } from "../src/backends/dotnet/owned-calls.mjs";
-import { generateOwnedDotnetConversions } from "../src/backends/dotnet/owned-conversions.mjs";
-import { compileOwnedDotnetLayout } from "../src/backends/dotnet/owned-layout.mjs";
-import { ownedDotnetRuntime } from "../src/backends/dotnet/owned-runtime.mjs";
 import { ownedDotnetHistoricalBytes } from "./helpers/owned-dotnet-source-history.mjs";
+import { moduleAtProducerWithSourceReads } from "./helpers/producer-module.mjs";
+
+// Calls and resource values in this receipt predate the native identity ABI.
+const producer = "daf74ca705c3d29dedd738e058d3df1d40d65921";
+const [
+	{ generateOwnedAggregateCarriers }, { generateOwnedDotnetCalls }
+	, { generateOwnedDotnetConversions }
+	, { compileOwnedDotnetLayout }, { ownedDotnetRuntime }
+] = await Promise.all([
+	"src/build/owned-aggregate-carriers.mjs"
+	, "src/backends/dotnet/owned-calls.mjs"
+	, "src/backends/dotnet/owned-conversions.mjs"
+	, "src/backends/dotnet/owned-layout.mjs"
+	, "src/backends/dotnet/owned-runtime.mjs"
+].map(path => moduleAtProducerWithSourceReads(producer, path)));
 
 const callbackObservation = [
 	{ mode: "callbacks", checks: 504, managedFailures: 96, nativeFailures: 95

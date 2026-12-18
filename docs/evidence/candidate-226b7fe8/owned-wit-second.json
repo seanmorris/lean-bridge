@@ -1,0 +1,118 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:643d60d9e4bf666f3930cce95f01fd5b439c7f770f873e57e3f9b21965f7a408",
+      "bytes": 246804590,
+      "createdAt": "2026-12-09T01:39:23Z",
+      "expiresAt": "2027-01-08T01:39:14Z",
+      "id": 16237912742,
+      "name": "owned-checked-record-managed-wit-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "643d60d9e4bf666f3930cce95f01fd5b439c7f770f873e57e3f9b21965f7a408"
+    },
+    "createdAt": "2026-12-09T01:05:39Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-09T01:39:26Z",
+      "id": 147955784482,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Owned checked records in wit packages",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085762",
+      "startedAt": "2026-12-09T01:05:43Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48201821241,
+    "updatedAt": "2026-12-09T01:39:26Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48201821241",
+    "workflow": ".github/workflows/owned-checked-record-managed.yml"
+  },
+  "producer": {
+    "acceptanceLogSha256": "fe310a885c68226dd6eac026dc2f1b12bba6621c471dddb2971c019eb78d9bf5",
+    "kind": "owned-checked-record-hosted-replay",
+    "lane": "wit",
+    "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "reportSha256": "2f55ca9a5c97bdaaaef645357e3e2248b021e600bdad2f12d9ccb4a68f011575",
+    "routes": [
+      {
+        "archiveBytes": 61871724,
+        "archives": 1,
+        "checks": {
+          "wit-wasi": 928
+        },
+        "packages": [
+          {
+            "ecosystem": "wit-wasi",
+            "name": "owned-checked-records",
+            "target": "wit-wasi",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/wit/ordinary-full/handoff",
+        "receiptSha256": "e549960bef3e99abe905465a2bcbfc0bd09fdc0ccec2f5e8e2fd28a18fa452a3",
+        "route": "ordinary-full"
+      },
+      {
+        "archiveBytes": 61753817,
+        "archives": 1,
+        "checks": {
+          "wit-wasi": 14
+        },
+        "packages": [
+          {
+            "ecosystem": "wit-wasi",
+            "name": "owned-checked-records-result-only",
+            "target": "wit-wasi",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/wit/ordinary-result-only/handoff",
+        "receiptSha256": "4f5e65a14b5fb5c82458ee3b5a16ca3c00cfc0011efbac09077f603a1bd954d0",
+        "route": "ordinary-result-only"
+      },
+      {
+        "archiveBytes": 61873745,
+        "archives": 1,
+        "checks": {
+          "wit-wasi": 928
+        },
+        "packages": [
+          {
+            "ecosystem": "wit-wasi",
+            "name": "owned-checked-records",
+            "target": "wit-wasi",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/wit/reviewed-full/handoff",
+        "receiptSha256": "e47d3ade45ef28871b89642020132974833b21088fe98b5dd653bf0a3b70b266",
+        "route": "reviewed-full"
+      },
+      {
+        "archiveBytes": 61754861,
+        "archives": 1,
+        "checks": {
+          "wit-wasi": 14
+        },
+        "packages": [
+          {
+            "ecosystem": "wit-wasi",
+            "name": "owned-checked-records-result-only",
+            "target": "wit-wasi",
+            "version": "1.0.0"
+          }
+        ],
+        "path": "evidence/wit/reviewed-result-only/handoff",
+        "receiptSha256": "178afe95c907bb6eb41713e96b413e8c3aa3dcb6c2214c218b39e75f276d763f",
+        "route": "reviewed-result-only"
+      }
+    ],
+    "schemaVersion": 1,
+    "tests": 6
+  },
+  "schemaVersion": 1,
+  "scope": "wit-owned-checked-records"
+}

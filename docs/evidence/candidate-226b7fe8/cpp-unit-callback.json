@@ -1,0 +1,135 @@
+{
+  "caller": "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "compiler": {
+    "sha256": "dd91977c184e327710578363ad93ebb175c3a457b6236b874fd3911b7c055c65",
+    "version": "12.2.0"
+  },
+  "distribution": "ubuntu@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c",
+  "image": "sha256:febc1a2eec1fdaad5db7e542ce1fefaee9656b6e3a177f0c703d616e77b86a62",
+  "parent": "9b0138ec97074df710fc4ffb1f06c6b0cb7ee61e1024a1ff6b32873b6e628997",
+  "profile": "cpp",
+  "routes": [
+    {
+      "archive": "e82f301700691c8258731faff0e54a0757e3cb42eaa3b23f031fac8a094933f8",
+      "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "executable": "9ba8758b21edc21de1bb08844d5432ac50099fd059bbe2a9db5b13350e30b391",
+      "header": "6b2bd52e6254fce008002e6a2f32c37743fc7aa4ec0229e26a0fb2cebe005252",
+      "libs": {
+        "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+        "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "manifest": "2da418d136578ced04db7439025daf1abd90ce478f73d9a0a400d6d60396bc9c",
+      "model": "12cdffe9e140835199cbbc34139de92091f0a0826c4242ff6830389e70ec948e",
+      "observation": {
+        "architecture": "x86_64",
+        "libc": "glibc 2.43",
+        "log": "glibc 2.43\nx86_64\nfirst\n9ba8758b21edc21de1bb08844d5432ac50099fd059bbe2a9db5b13350e30b391  caller\n81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563  lib/libcallables.so\nf99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75  lib/libcomponent_70529187269721ee540b.so\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables.so => /tmp/first/lib/libcallables.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (address)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/first/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/first/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/first/lib/libleanshared.so (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\ncpp: std::monostate x5; same exception; recovered\nmoved\n9ba8758b21edc21de1bb08844d5432ac50099fd059bbe2a9db5b13350e30b391  caller\n81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563  lib/libcallables.so\nf99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75  lib/libcomponent_70529187269721ee540b.so\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables.so => /tmp/moved/lib/libcallables.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (address)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/moved/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/moved/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/moved/lib/libleanshared.so (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\ncpp: std::monostate x5; same exception; recovered",
+        "stages": [
+          {
+            "loaded": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "cpp: std::monostate x5; same exception; recovered",
+            "recovered": true,
+            "stage": "first"
+          },
+          {
+            "loaded": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "cpp: std::monostate x5; same exception; recovered",
+            "recovered": true,
+            "stage": "moved"
+          }
+        ],
+        "trace": "70b8c9c1e7b16244232ac3fce788e6e6f9c391c625dc7ac39f9c4c4f1accd16b"
+      },
+      "receipt": "012766b3b434f734d7d6ce39df40db0ca554885dcfd39b22ca9b14f482695f06",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+    },
+    {
+      "archive": "b7188b4b9a774dab215fc7d0459f51dec763dd8979fa0fdee1dd943572a57e4d",
+      "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "executable": "9ba8758b21edc21de1bb08844d5432ac50099fd059bbe2a9db5b13350e30b391",
+      "header": "b05b8f64f27d4f149ce732f55ae93c58e02921960dbde59c0be6933364d15781",
+      "libs": {
+        "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+        "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "manifest": "295c379a755b29c38243e9aff49f370adabcf8a9ef73042d61722c5748f5f774",
+      "model": "d6ec9f53da0ee1b1bdc813d4fceb7cbf01559059da5eb285aa16d2b88dbd73ee",
+      "observation": {
+        "architecture": "x86_64",
+        "libc": "glibc 2.43",
+        "log": "glibc 2.43\nx86_64\nfirst\n9ba8758b21edc21de1bb08844d5432ac50099fd059bbe2a9db5b13350e30b391  caller\n81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563  lib/libcallables.so\nf99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75  lib/libcomponent_70529187269721ee540b.so\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables.so => /tmp/first/lib/libcallables.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (address)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/first/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/first/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/first/lib/libleanshared.so (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\ncpp: std::monostate x5; same exception; recovered\nmoved\n9ba8758b21edc21de1bb08844d5432ac50099fd059bbe2a9db5b13350e30b391  caller\n81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563  lib/libcallables.so\nf99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75  lib/libcomponent_70529187269721ee540b.so\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables.so => /tmp/moved/lib/libcallables.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (address)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/moved/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/moved/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/moved/lib/libleanshared.so (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\ncpp: std::monostate x5; same exception; recovered",
+        "stages": [
+          {
+            "loaded": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "cpp: std::monostate x5; same exception; recovered",
+            "recovered": true,
+            "stage": "first"
+          },
+          {
+            "loaded": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "cpp: std::monostate x5; same exception; recovered",
+            "recovered": true,
+            "stage": "moved"
+          }
+        ],
+        "trace": "70b8c9c1e7b16244232ac3fce788e6e6f9c391c625dc7ac39f9c4c4f1accd16b"
+      },
+      "receipt": "10e2d9ef7ecb30a7b0413947fd58abc202036623b9c87f2df53e3bf8b749afea",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-cpp-unit-callback-parameter",
+  "script": "fb5d1721cb180dad4068d94329b7d751540ac4f22640289ed674814e788f9b4f",
+  "upload": 16158659511,
+  "zip": "sha256:b389b2508a96c1aa07ea21725361982c0676ed69121685be03ab7a98510c5986"
+}

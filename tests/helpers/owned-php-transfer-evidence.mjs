@@ -7,10 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { ownedBorrowHistoricalBytes } from "./owned-borrow-history.mjs";
-import { createCompiledNativeModel } from "../../src/build/native-graph-model.mjs";
-import { generateOwnedPhpCalls } from "../../src/backends/php/owned-calls.mjs";
-import { generateOwnedPhpPackage } from "../../src/backends/php/owned-package.mjs";
-import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
+import { moduleAtProducerWithSourceReads } from "./producer-module.mjs";
 import { ownedRustTransferSource } from "./owned-rust-transfer-fixture.mjs";
 import { validateBrickMathInstall } from "./brick-math.mjs";
 import { assertOwnedPhpCi } from "./owned-php-ci.mjs";
@@ -45,6 +42,12 @@ const block = (text, heading, language) => {
  * @param record - Frozen execution reports from the enabled eight-test gate.
  */
 export const assertOwnedPhpTransferExecution = async record => {
+	const producer = "7a05e2fa3186112a364df8451d16f5dfa34348c6";
+	const load = path => moduleAtProducerWithSourceReads(producer, path);
+	const { createCompiledNativeModel } = await load("src/build/native-graph-model.mjs");
+	const { generateOwnedPhpCalls } = await load("src/backends/php/owned-calls.mjs");
+	const { generateOwnedPhpPackage } = await load("src/backends/php/owned-package.mjs");
+	const { validatePackageSetReceipt } = await load("src/release/package-set-receipt.mjs");
 	assert.equal(record.acceptance, "passed"); assert.deepEqual(record.scope, ownedPhpTransferScope);
 	assert.equal(record.run.command, ownedPhpTransferCommand); assert.equal(record.run.exitCode, 0);
 	assert.equal(record.run.sha256, sha256(record.run.text));

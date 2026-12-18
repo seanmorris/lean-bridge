@@ -1,0 +1,135 @@
+{
+  "builds": 4,
+  "caller": "9b5ecb40adb0016ac3652e3fc9737cf49ef96346d15f5af06b9ae71f1c3e0b03",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "driver": "390d510636a76de70b6483b1cdcd1fd4623a8285ea36b8fa05fe4d74ed3afa02",
+  "executions": 64,
+  "routes": {
+    "ordinary-source": {
+      "archives": {
+        "api": "ea1414749910dd56dd8cee165a8178150d4b245d4894b65fcf557dfe172b63af",
+        "component": "b11d37e7d9c83013cde92b0b074cfedb58dee470597190cebc334ee1adb9d8df",
+        "runtime": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b"
+      },
+      "composer": {
+        "direct": {
+          "lean-bridge-test/recursive-php-wasm": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "lean-bridge-test/recursive-php-wasm": {
+            "shasum": "dc34567b437af5f3fab9f0186da058fb29110c8d",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "executionCount": 32,
+      "npm": {
+        "direct": {
+          "@lean-bridge-test/recursive-php-wasm": "1.0.0"
+        },
+        "packages": {
+          "@lean-bridge-test/recursive-php-wasm": {
+            "archive": "b11d37e7d9c83013cde92b0b074cfedb58dee470597190cebc334ee1adb9d8df",
+            "dependencies": {
+              "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.944dc1e6fa2af18616b52267d72194dfd2775665f361baf0a4a29f4acbd0fd64"
+            },
+            "files": "a11125305265dfe7966d9fd8d451a3fcdea3623d10c0c56a91aaacf6d61e4a27",
+            "integrity": "sha512-tziehAmXrEzpZ9bS7prcvZdMMjwQ6QGFFMFRSz11S8ukUF9GA9FdHhDyuy3wLKBxy5Y2eElcJSFVyhaMZoc04Q==",
+            "version": "1.0.0"
+          },
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "archive": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b",
+            "dependencies": {},
+            "files": "b6180695ee503977e81e6b02b8e677d2949d5f8abd8b29e5af927d5dfb955317",
+            "integrity": "sha512-nhdCN2/Z0L5RQWAVbjrCI+vgj4o640Hol2yw4NU1jcyYzierVVLBkim6TL6VhmogAZ3OeY2Baj7PSfx/mf2L/w==",
+            "version": "0.0.0-copied1.944dc1e6fa2af18616b52267d72194dfd2775665f361baf0a4a29f4acbd0fd64"
+          },
+          "php-wasm": {
+            "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "dependencies": {},
+            "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "perBuildReport": "da4e802e34b6bc60fdbf7eca889ae0c37632c4e5e6d7304676b26be3b2bfad4e",
+      "receipt": "40dad5dd60ace609fa4564524a7ce8c11e459eb4233b496a0da8a0cbf9bd38c2",
+      "review": null,
+      "source": "69402eaba7ec7eddd53767782327f8aeaafb429ee160208a74e9fea5201a9c11",
+      "tree": "52970157fe7d07da3d9de123af8eef376a93606acb156c10c3135063a338925a"
+    },
+    "reviewed-ir": {
+      "archives": {
+        "api": "0711369eb45eb52ba42266ff4a1dc48f2869f3f899c6462ebee59060e020e735",
+        "component": "0a02bc1cb7479f38cb38a58b3bf5296929776b023fdd329d7b8801302a4ad48b",
+        "runtime": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b"
+      },
+      "composer": {
+        "direct": {
+          "lean-bridge-test/recursive-php-wasm": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "lean-bridge-test/recursive-php-wasm": {
+            "shasum": "d4d4bfcd81dbdc511293c5a26e93b47b18e7f5f9",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "executionCount": 32,
+      "npm": {
+        "direct": {
+          "@lean-bridge-test/recursive-php-wasm": "1.0.0"
+        },
+        "packages": {
+          "@lean-bridge-test/recursive-php-wasm": {
+            "archive": "0a02bc1cb7479f38cb38a58b3bf5296929776b023fdd329d7b8801302a4ad48b",
+            "dependencies": {
+              "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.944dc1e6fa2af18616b52267d72194dfd2775665f361baf0a4a29f4acbd0fd64"
+            },
+            "files": "7f69ee99d906b68b9556ca332e46f04ba7728143df2b643914bbf130bef75603",
+            "integrity": "sha512-QMT8eL6ioW75XfyROJmdAZwQ4hCHyPbkM8kqg6uDkMTeY+d7vlmHRf2h+uQ423SODbqqWL3iuQ4qm/VDjtn3ug==",
+            "version": "1.0.0"
+          },
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "archive": "72321f9a848238fb13908072aea393e867cb37c97a00706d1b5515c522fb173b",
+            "dependencies": {},
+            "files": "b6180695ee503977e81e6b02b8e677d2949d5f8abd8b29e5af927d5dfb955317",
+            "integrity": "sha512-nhdCN2/Z0L5RQWAVbjrCI+vgj4o640Hol2yw4NU1jcyYzierVVLBkim6TL6VhmogAZ3OeY2Baj7PSfx/mf2L/w==",
+            "version": "0.0.0-copied1.944dc1e6fa2af18616b52267d72194dfd2775665f361baf0a4a29f4acbd0fd64"
+          },
+          "php-wasm": {
+            "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "dependencies": {},
+            "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "perBuildReport": "d13fe8e4dea960c3ab7412c5c998bbb7549b53025c7d913b4434aed135123a5d",
+      "receipt": "fd1d379487a2bdf64f47f4bef793d934237518c486764e62d29c4bd834bb6183",
+      "review": "4a8ffb84aedf7343141afa6ad07ca7e2e7aa004611e49b205c88d1e35eb63511",
+      "source": "69402eaba7ec7eddd53767782327f8aeaafb429ee160208a74e9fea5201a9c11",
+      "tree": "2a53ec648028721af90e87514368c3792f85c0ed2ea258ce262bb6cf3f78bad8"
+    }
+  },
+  "scope": "recursive-field",
+  "sites": [
+    {
+      "declaration": "lean:Recursive.envelope",
+      "member": "tree",
+      "position": "field",
+      "record": "lean:Recursive.Envelope",
+      "shape": "recursive"
+    }
+  ]
+}

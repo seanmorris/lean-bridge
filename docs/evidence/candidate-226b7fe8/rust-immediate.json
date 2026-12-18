@@ -1,0 +1,1313 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "6e1beaaec06fa4d4027d5bc11b3705564dcf6e809a45790ada8959695e5c0354",
+  "hosted": {
+    "attempt": 1,
+    "job": 148515165194,
+    "run": 48363231608,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 102777753,
+        "digest": "sha256:63a9e1603d08ba24cdb594854dc68330a41af1647aca035b8cfd0f93f9d4e4a6",
+        "id": 16313903863
+      },
+      "reviewed-ir": {
+        "bytes": 102794761,
+        "digest": "sha256:f247b5ef86697312f6e96dc3f0a56256d0eeff4e73bc1170a3cb070cd85f82f1",
+        "id": 16313297602
+      }
+    }
+  },
+  "log": "ec0126f7a1b8f779aa007eaa3084f013ed3d019d13c62ebaa6f7d1074ba1c646",
+  "reinstalled": {
+    "ordinary-source": {
+      "graph": {
+        "componentDependencies": [
+          "lean-bridge-task-runtime",
+          "num-bigint",
+          "sha2"
+        ],
+        "direct": [
+          "dials"
+        ],
+        "provider": {
+          "dependencies": [],
+          "features": [],
+          "name": "lean-bridge-task-runtime",
+          "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        }
+      },
+      "inner": {
+        "component": "dde2c53d673adc8404867621e87473695349048b97ce87d62acf29f16c3cf21b",
+        "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+      },
+      "lock": "8c059a88ea75ca31a6ce13d8b53165b58f1382b9bf1f8c082c62ffc0dd38fefb",
+      "manifest": "ef2fd77c8cb50951affbcf542e61b39de05bdec779ad74f33695156567acdd37",
+      "publicApi": "4502cdd89a15d3d76630928cc8f3e5f50c7667260b0ce706696f69edbdbb4049",
+      "resolved": [
+        {
+          "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "name": "autocfg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.5.1"
+        },
+        {
+          "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+          "name": "block-buffer",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.4"
+        },
+        {
+          "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+          "name": "cfg-if",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.0.5"
+        },
+        {
+          "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+          "name": "cpufeatures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.2.17"
+        },
+        {
+          "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+          "name": "crypto-common",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.7"
+        },
+        {
+          "checksum": "7f471999bd2113668b561d91b71b3e4a691b507998aef7173024cd68780e4432",
+          "name": "dials",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.0.0"
+        },
+        {
+          "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "name": "digest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.7"
+        },
+        {
+          "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+          "name": "generic-array",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.14.7"
+        },
+        {
+          "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+          "name": "lean-bridge-task-runtime",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        },
+        {
+          "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+          "name": "libc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.2.191"
+        },
+        {
+          "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+          "name": "num-bigint",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.4.6"
+        },
+        {
+          "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+          "name": "num-integer",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.47"
+        },
+        {
+          "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "name": "num-traits",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.2.19"
+        },
+        {
+          "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+          "name": "sha2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.9"
+        },
+        {
+          "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "name": "typenum",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.20.1"
+        },
+        {
+          "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+          "name": "version_check",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.9.5"
+        }
+      ],
+      "runs": {
+        "boundary": {
+          "client": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709",
+          "state": "closed",
+          "stdout": "counts:0,10000,10101,10101; first:0; factory:Dials.checked=factory; step:Dials.checkedNext=step; units:2; recovered:[0, 1]\n"
+        },
+        "original": {
+          "client": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+          "state": "closed",
+          "stdout": ""
+        }
+      },
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "tool": "cargo 1.90.0 (840b83a10 2025-07-30)"
+    },
+    "reviewed-ir": {
+      "graph": {
+        "componentDependencies": [
+          "lean-bridge-task-runtime",
+          "num-bigint",
+          "sha2"
+        ],
+        "direct": [
+          "dials"
+        ],
+        "provider": {
+          "dependencies": [],
+          "features": [],
+          "name": "lean-bridge-task-runtime",
+          "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        }
+      },
+      "inner": {
+        "component": "7ea855e2d33124624a875d5afd0a0b241d53d0e4c02ad484f19dc96c99fa3ae6",
+        "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+      },
+      "lock": "683eda79c0a8e0decd89139c3f0c64219dea204a5119d86a6d92fbbd288076a3",
+      "manifest": "ef2fd77c8cb50951affbcf542e61b39de05bdec779ad74f33695156567acdd37",
+      "publicApi": "4502cdd89a15d3d76630928cc8f3e5f50c7667260b0ce706696f69edbdbb4049",
+      "resolved": [
+        {
+          "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "name": "autocfg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.5.1"
+        },
+        {
+          "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+          "name": "block-buffer",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.4"
+        },
+        {
+          "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+          "name": "cfg-if",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.0.5"
+        },
+        {
+          "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+          "name": "cpufeatures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.2.17"
+        },
+        {
+          "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+          "name": "crypto-common",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.7"
+        },
+        {
+          "checksum": "89b533ff3632202b19829c943c07a0a923ac45885f614dd1a0b79e03863a7188",
+          "name": "dials",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.0.0"
+        },
+        {
+          "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "name": "digest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.7"
+        },
+        {
+          "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+          "name": "generic-array",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.14.7"
+        },
+        {
+          "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+          "name": "lean-bridge-task-runtime",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        },
+        {
+          "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+          "name": "libc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.2.191"
+        },
+        {
+          "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+          "name": "num-bigint",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.4.6"
+        },
+        {
+          "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+          "name": "num-integer",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.47"
+        },
+        {
+          "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "name": "num-traits",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.2.19"
+        },
+        {
+          "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+          "name": "sha2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.9"
+        },
+        {
+          "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "name": "typenum",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.20.1"
+        },
+        {
+          "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+          "name": "version_check",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.9.5"
+        }
+      ],
+      "runs": {
+        "boundary": {
+          "client": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709",
+          "state": "closed",
+          "stdout": "counts:0,10000,10101,10101; first:0; factory:Dials.checked=factory; step:Dials.checkedNext=step; units:2; recovered:[0, 1]\n"
+        },
+        "original": {
+          "client": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+          "state": "closed",
+          "stdout": ""
+        }
+      },
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "tool": "cargo 1.90.0 (840b83a10 2025-07-30)"
+    }
+  },
+  "routes": {
+    "ordinary-source": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "src/release/rust-task-package.mjs": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/consumer.rs": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+          "verifier:observations.rs": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709"
+        },
+        "trials": [
+          {
+            "original": "c293247d0c144ec13de654b0a8d53166fa25b24207b99d75455885e3631da360",
+            "semantic": "29daa44a889eb25c4e2e1c3dfada3fa2a8eef8bc732d786585c71c162efbb091"
+          },
+          {
+            "original": "0771a17b27ab97042cfd85d6d651c796971d48fb3107028d72e0fbd7b0c35c48",
+            "semantic": "29daa44a889eb25c4e2e1c3dfada3fa2a8eef8bc732d786585c71c162efbb091"
+          }
+        ],
+        "verifier": "f0d0b951fe614ce3d3e247328c83b5d7830670ff"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "118e53194035725481e96b09d9f6fa81d9e67fe6c28c7925f2ff6b0ad0727ad2",
+            "install": {
+              "graph": {
+                "componentDependencies": [
+                  "lean-bridge-task-runtime",
+                  "num-bigint",
+                  "sha2"
+                ],
+                "direct": [
+                  "dials"
+                ],
+                "provider": {
+                  "dependencies": [],
+                  "features": [],
+                  "name": "lean-bridge-task-runtime",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                }
+              },
+              "inner": {
+                "component": "dde2c53d673adc8404867621e87473695349048b97ce87d62acf29f16c3cf21b",
+                "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+              },
+              "lock": "8c059a88ea75ca31a6ce13d8b53165b58f1382b9bf1f8c082c62ffc0dd38fefb",
+              "manifest": "ef2fd77c8cb50951affbcf542e61b39de05bdec779ad74f33695156567acdd37",
+              "publicApi": "4502cdd89a15d3d76630928cc8f3e5f50c7667260b0ce706696f69edbdbb4049",
+              "resolved": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "name": "autocfg",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.5.1"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "name": "block-buffer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.4"
+                },
+                {
+                  "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+                  "name": "cfg-if",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.5"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "name": "cpufeatures",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.17"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "name": "crypto-common",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.7"
+                },
+                {
+                  "checksum": "7f471999bd2113668b561d91b71b3e4a691b507998aef7173024cd68780e4432",
+                  "name": "dials",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "name": "digest",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.7"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "name": "generic-array",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.14.7"
+                },
+                {
+                  "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+                  "name": "lean-bridge-task-runtime",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                },
+                {
+                  "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+                  "name": "libc",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.191"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "name": "num-bigint",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.4.6"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "name": "num-integer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.47"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "name": "num-traits",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.19"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "name": "sha2",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.9"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "name": "typenum",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.20.1"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "name": "version_check",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.9.5"
+                }
+              ],
+              "runs": {
+                "boundary": {
+                  "client": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709",
+                  "state": "closed",
+                  "stdout": "counts:0,10000,10101,10101; first:0; factory:Dials.checked=factory; step:Dials.checkedNext=step; units:2; recovered:[0, 1]\n"
+                },
+                "original": {
+                  "client": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+              "tool": "cargo 1.90.0 (840b83a10 2025-07-30)"
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "packages": {
+              "component": {
+                "artifacts": [
+                  {
+                    "bytes": 27476,
+                    "path": "archives/dials-1.0.0.crate",
+                    "sha256": "7f471999bd2113668b561d91b71b3e4a691b507998aef7173024cd68780e4432"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "dials",
+                "profile": "native-rust-io-v1",
+                "requires": [
+                  {
+                    "ecosystem": "cargo",
+                    "name": "lean-bridge-task-runtime",
+                    "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                  }
+                ],
+                "role": "component",
+                "runtimeDelivery": "dependency",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0"
+              },
+              "provider": {
+                "artifacts": [
+                  {
+                    "bytes": 51323666,
+                    "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                    "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "lean-bridge-task-runtime",
+                "profile": "native-rust-io-v1",
+                "requires": [],
+                "role": "runtime",
+                "runtimeDelivery": "provided",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              }
+            },
+            "receipt": "943511efb7486c5ac3a9409d458a390f31cea54826d65824fbf56b7c3c49c52f",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "be6b801961072ed9be7a62e884f04c2f684173de6fd529ca4f68397e8011ad9e"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/rust-task-package.mjs": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rs": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+            "verifier:observations.rs": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709"
+          },
+          "verifier": "f0d0b951fe614ce3d3e247328c83b5d7830670ff"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "118e53194035725481e96b09d9f6fa81d9e67fe6c28c7925f2ff6b0ad0727ad2",
+            "install": {
+              "graph": {
+                "componentDependencies": [
+                  "lean-bridge-task-runtime",
+                  "num-bigint",
+                  "sha2"
+                ],
+                "direct": [
+                  "dials"
+                ],
+                "provider": {
+                  "dependencies": [],
+                  "features": [],
+                  "name": "lean-bridge-task-runtime",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                }
+              },
+              "inner": {
+                "component": "dde2c53d673adc8404867621e87473695349048b97ce87d62acf29f16c3cf21b",
+                "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+              },
+              "lock": "8c059a88ea75ca31a6ce13d8b53165b58f1382b9bf1f8c082c62ffc0dd38fefb",
+              "manifest": "ef2fd77c8cb50951affbcf542e61b39de05bdec779ad74f33695156567acdd37",
+              "publicApi": "4502cdd89a15d3d76630928cc8f3e5f50c7667260b0ce706696f69edbdbb4049",
+              "resolved": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "name": "autocfg",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.5.1"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "name": "block-buffer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.4"
+                },
+                {
+                  "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+                  "name": "cfg-if",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.5"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "name": "cpufeatures",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.17"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "name": "crypto-common",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.7"
+                },
+                {
+                  "checksum": "7f471999bd2113668b561d91b71b3e4a691b507998aef7173024cd68780e4432",
+                  "name": "dials",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "name": "digest",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.7"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "name": "generic-array",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.14.7"
+                },
+                {
+                  "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+                  "name": "lean-bridge-task-runtime",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                },
+                {
+                  "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+                  "name": "libc",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.191"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "name": "num-bigint",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.4.6"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "name": "num-integer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.47"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "name": "num-traits",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.19"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "name": "sha2",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.9"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "name": "typenum",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.20.1"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "name": "version_check",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.9.5"
+                }
+              ],
+              "runs": {
+                "boundary": {
+                  "client": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709",
+                  "state": "closed",
+                  "stdout": "counts:0,10000,10101,10101; first:0; factory:Dials.checked=factory; step:Dials.checkedNext=step; units:2; recovered:[0, 1]\n"
+                },
+                "original": {
+                  "client": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+              "tool": "cargo 1.90.0 (840b83a10 2025-07-30)"
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "packages": {
+              "component": {
+                "artifacts": [
+                  {
+                    "bytes": 27476,
+                    "path": "archives/dials-1.0.0.crate",
+                    "sha256": "7f471999bd2113668b561d91b71b3e4a691b507998aef7173024cd68780e4432"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "dials",
+                "profile": "native-rust-io-v1",
+                "requires": [
+                  {
+                    "ecosystem": "cargo",
+                    "name": "lean-bridge-task-runtime",
+                    "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                  }
+                ],
+                "role": "component",
+                "runtimeDelivery": "dependency",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0"
+              },
+              "provider": {
+                "artifacts": [
+                  {
+                    "bytes": 51323666,
+                    "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                    "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "lean-bridge-task-runtime",
+                "profile": "native-rust-io-v1",
+                "requires": [],
+                "role": "runtime",
+                "runtimeDelivery": "provided",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              }
+            },
+            "receipt": "943511efb7486c5ac3a9409d458a390f31cea54826d65824fbf56b7c3c49c52f",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "be6b801961072ed9be7a62e884f04c2f684173de6fd529ca4f68397e8011ad9e"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/rust-task-package.mjs": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rs": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+            "verifier:observations.rs": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709"
+          },
+          "verifier": "f0d0b951fe614ce3d3e247328c83b5d7830670ff"
+        }
+      ]
+    },
+    "reviewed-ir": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "src/release/rust-task-package.mjs": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/consumer.rs": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+          "verifier:observations.rs": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709"
+        },
+        "trials": [
+          {
+            "original": "c0a5a134ccdea24a4c9157f6d5c835f8f05e50326178fb39df38ddfea5ee269e",
+            "semantic": "fa16f1b611ce6f21cdaaa8cab812103533764c641001dac361e8a779819e9302"
+          },
+          {
+            "original": "6f5e75aeec02976396682a5793c03fedf4a9b6ad620fee6abc35fd2ae42d3138",
+            "semantic": "fa16f1b611ce6f21cdaaa8cab812103533764c641001dac361e8a779819e9302"
+          }
+        ],
+        "verifier": "f0d0b951fe614ce3d3e247328c83b5d7830670ff"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "7db57d9964585869b9e78c9be215cb9b9118bd499da9cf48f86fe49b08a9ee25",
+            "install": {
+              "graph": {
+                "componentDependencies": [
+                  "lean-bridge-task-runtime",
+                  "num-bigint",
+                  "sha2"
+                ],
+                "direct": [
+                  "dials"
+                ],
+                "provider": {
+                  "dependencies": [],
+                  "features": [],
+                  "name": "lean-bridge-task-runtime",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                }
+              },
+              "inner": {
+                "component": "7ea855e2d33124624a875d5afd0a0b241d53d0e4c02ad484f19dc96c99fa3ae6",
+                "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+              },
+              "lock": "683eda79c0a8e0decd89139c3f0c64219dea204a5119d86a6d92fbbd288076a3",
+              "manifest": "ef2fd77c8cb50951affbcf542e61b39de05bdec779ad74f33695156567acdd37",
+              "publicApi": "4502cdd89a15d3d76630928cc8f3e5f50c7667260b0ce706696f69edbdbb4049",
+              "resolved": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "name": "autocfg",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.5.1"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "name": "block-buffer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.4"
+                },
+                {
+                  "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+                  "name": "cfg-if",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.5"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "name": "cpufeatures",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.17"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "name": "crypto-common",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.7"
+                },
+                {
+                  "checksum": "89b533ff3632202b19829c943c07a0a923ac45885f614dd1a0b79e03863a7188",
+                  "name": "dials",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "name": "digest",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.7"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "name": "generic-array",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.14.7"
+                },
+                {
+                  "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+                  "name": "lean-bridge-task-runtime",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                },
+                {
+                  "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+                  "name": "libc",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.191"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "name": "num-bigint",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.4.6"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "name": "num-integer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.47"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "name": "num-traits",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.19"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "name": "sha2",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.9"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "name": "typenum",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.20.1"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "name": "version_check",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.9.5"
+                }
+              ],
+              "runs": {
+                "boundary": {
+                  "client": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709",
+                  "state": "closed",
+                  "stdout": "counts:0,10000,10101,10101; first:0; factory:Dials.checked=factory; step:Dials.checkedNext=step; units:2; recovered:[0, 1]\n"
+                },
+                "original": {
+                  "client": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+              "tool": "cargo 1.90.0 (840b83a10 2025-07-30)"
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "packages": {
+              "component": {
+                "artifacts": [
+                  {
+                    "bytes": 27484,
+                    "path": "archives/dials-1.0.0.crate",
+                    "sha256": "89b533ff3632202b19829c943c07a0a923ac45885f614dd1a0b79e03863a7188"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "dials",
+                "profile": "native-rust-io-v1",
+                "requires": [
+                  {
+                    "ecosystem": "cargo",
+                    "name": "lean-bridge-task-runtime",
+                    "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                  }
+                ],
+                "role": "component",
+                "runtimeDelivery": "dependency",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0"
+              },
+              "provider": {
+                "artifacts": [
+                  {
+                    "bytes": 51323666,
+                    "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                    "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "lean-bridge-task-runtime",
+                "profile": "native-rust-io-v1",
+                "requires": [],
+                "role": "runtime",
+                "runtimeDelivery": "provided",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              }
+            },
+            "receipt": "93400f4d284abccbb4c8154fb1e316dbfd7fe00b7da0b8ed32631e1bded79da9",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "0b9d8dceb6ee6aebc96a68ba38391bdcabeff2d108ed80caf5352b316af8f0f7"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/rust-task-package.mjs": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rs": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+            "verifier:observations.rs": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709"
+          },
+          "verifier": "f0d0b951fe614ce3d3e247328c83b5d7830670ff"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "7db57d9964585869b9e78c9be215cb9b9118bd499da9cf48f86fe49b08a9ee25",
+            "install": {
+              "graph": {
+                "componentDependencies": [
+                  "lean-bridge-task-runtime",
+                  "num-bigint",
+                  "sha2"
+                ],
+                "direct": [
+                  "dials"
+                ],
+                "provider": {
+                  "dependencies": [],
+                  "features": [],
+                  "name": "lean-bridge-task-runtime",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                }
+              },
+              "inner": {
+                "component": "7ea855e2d33124624a875d5afd0a0b241d53d0e4c02ad484f19dc96c99fa3ae6",
+                "runtime": "42ffa01c485de7887a8d952151d68973c3cd09fba452fa0ddc45c84c63cb9e6b"
+              },
+              "lock": "683eda79c0a8e0decd89139c3f0c64219dea204a5119d86a6d92fbbd288076a3",
+              "manifest": "ef2fd77c8cb50951affbcf542e61b39de05bdec779ad74f33695156567acdd37",
+              "publicApi": "4502cdd89a15d3d76630928cc8f3e5f50c7667260b0ce706696f69edbdbb4049",
+              "resolved": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "name": "autocfg",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.5.1"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "name": "block-buffer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.4"
+                },
+                {
+                  "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+                  "name": "cfg-if",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.5"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "name": "cpufeatures",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.17"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "name": "crypto-common",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.7"
+                },
+                {
+                  "checksum": "89b533ff3632202b19829c943c07a0a923ac45885f614dd1a0b79e03863a7188",
+                  "name": "dials",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "name": "digest",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.7"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "name": "generic-array",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.14.7"
+                },
+                {
+                  "checksum": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+                  "name": "lean-bridge-task-runtime",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                },
+                {
+                  "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+                  "name": "libc",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.191"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "name": "num-bigint",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.4.6"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "name": "num-integer",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.1.47"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "name": "num-traits",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.2.19"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "name": "sha2",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.10.9"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "name": "typenum",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "1.20.1"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "name": "version_check",
+                  "source": "registry+https://github.com/rust-lang/crates.io-index",
+                  "version": "0.9.5"
+                }
+              ],
+              "runs": {
+                "boundary": {
+                  "client": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709",
+                  "state": "closed",
+                  "stdout": "counts:0,10000,10101,10101; first:0; factory:Dials.checked=factory; step:Dials.checkedNext=step; units:2; recovered:[0, 1]\n"
+                },
+                "original": {
+                  "client": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+                  "state": "closed",
+                  "stdout": ""
+                }
+              },
+              "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+              "tool": "cargo 1.90.0 (840b83a10 2025-07-30)"
+            },
+            "ir": "b26cf57c3b128a499fc8fa091faa4f62a968110882f133f861ad06e1609ca40e",
+            "packages": {
+              "component": {
+                "artifacts": [
+                  {
+                    "bytes": 27484,
+                    "path": "archives/dials-1.0.0.crate",
+                    "sha256": "89b533ff3632202b19829c943c07a0a923ac45885f614dd1a0b79e03863a7188"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "dials",
+                "profile": "native-rust-io-v1",
+                "requires": [
+                  {
+                    "ecosystem": "cargo",
+                    "name": "lean-bridge-task-runtime",
+                    "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+                  }
+                ],
+                "role": "component",
+                "runtimeDelivery": "dependency",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0"
+              },
+              "provider": {
+                "artifacts": [
+                  {
+                    "bytes": 51323666,
+                    "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+                    "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+                  }
+                ],
+                "ecosystem": "cargo",
+                "name": "lean-bridge-task-runtime",
+                "profile": "native-rust-io-v1",
+                "requires": [],
+                "role": "runtime",
+                "runtimeDelivery": "provided",
+                "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "target": "cargo",
+                "version": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+              }
+            },
+            "receipt": "93400f4d284abccbb4c8154fb1e316dbfd7fe00b7da0b8ed32631e1bded79da9",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              }
+            ],
+            "tree": "0b9d8dceb6ee6aebc96a68ba38391bdcabeff2d108ed80caf5352b316af8f0f7"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "src/release/rust-task-package.mjs": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/consumer.rs": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+            "verifier:observations.rs": "9300f949b04b00ac93c49c3afae07feb40337ac30555a48f744305834c3f9709"
+          },
+          "verifier": "f0d0b951fe614ce3d3e247328c83b5d7830670ff"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-rust-synchronous-iterator",
+  "verifier": "f0d0b951fe614ce3d3e247328c83b5d7830670ff"
+}

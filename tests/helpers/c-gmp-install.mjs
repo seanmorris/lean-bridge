@@ -42,14 +42,15 @@ export const checkGmpInstallation = async ({ consumer, packages, command }) => {
 		assert.ok(diagnostics.length && diagnostics.every(item => item.locations.some(location => location.caret.file === `${name}.c`)), failure.stderr);
 		rejected.push({ name, sourceSha256: sha256(source), diagnostics: diagnostics.length });
 		}
-	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "consumer.c", ...flags.filter(flag => !flag.startsWith("-Wl,-rpath,")), "-Wl,-rpath,$ORIGIN/lib", "-o", command], root, env);
-	const deployment = join(consumer, "relocated"), executable = join(deployment, "consumer");
+	const deployment = join(consumer, "relocated"), executable = join(deployment, "bin/consumer");
 	await cp(join(installed, "lib"), join(deployment, "lib"), { recursive: true });
 	await cp(command, executable);
 	await rm(root, { recursive: true, force: true });
 	await rm(join(consumer, "handoff"), { recursive: true, force: true });
 	const links = (await runCopied("/usr/bin/ldd", [executable], deployment, { PATH: "/usr/bin:/bin" })).stdout;
-	assert.ok(links.includes(join(deployment, "lib/libgmp.so.10")), links);
+	const loaded = /^\s*libgmp\.so\.10 => (.+?) \(0x[0-9a-f]+\)/mu.exec(links);
+	assert.ok(loaded, links);
+	assert.equal(join(loaded[1]), join(deployment, "lib/libgmp.so.10"));
 	const executed = await runCopied(executable, [], deployment);
 	assert.equal(executed.stderr, ""); assert.match(executed.stdout, /^callable-c-ok:\d+\n$/);
 	return { rejected, dependency, localGmp: true, sourceFree: true

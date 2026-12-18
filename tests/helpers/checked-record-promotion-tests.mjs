@@ -5,8 +5,9 @@
  */
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurface } from "../../src/adoption/type-surface.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { historicalTypeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { checkedRecordPromotionReferences } from "./checked-record-promotion-references.mjs";
 import { beforeCheckedRecordPromotionSource, checkedRecordPromotionHistoryPath } from "./checked-record-promotion-source-history.mjs";
@@ -24,9 +25,11 @@ const previousSurface = async () => JSON.parse(beforeCheckedRecordPromotionSourc
 ));
 
 const readPromotedSurface = async () => {
-	const result = await readTypeSurface();
-	result.document = JSON.parse(await promotionSurfaceSource());
-	return result;
+	const history = JSON.parse(await readFile(checkedRecordPromotionHistoryPath, "utf8"));
+	return {
+		document: JSON.parse(await promotionSurfaceSource())
+		, ...typeSurfaceContractsAtProducer(history.predecessorCommit)
+	};
 };
 
 /**

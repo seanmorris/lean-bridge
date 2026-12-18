@@ -12,6 +12,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { canonicalJson } from "../../src/capsule/node.mjs";
+import { beforeInstalledReleaseSource, installedReleaseNormalizationPaths } from "./installed-release-source-history.mjs";
 import {
 	beforeVo1220PhpWasmFailureMetadataContractSource
 	, vo1220PhpWasmFailureMetadataContractNormalizationPaths
@@ -1290,7 +1291,7 @@ import { beforeRustGraphDiagnosticSource, rustGraphDiagnosticChangedPaths } from
 import { beforeNominalPrimitiveSubtypeRustPromotionSource, nominalPrimitiveSubtypeRustPromotionChangedPaths } from "./nominal-primitive-subtype-rust-promotion-history.mjs";
 import { beforeNestedCheckedRecordSource, nestedCheckedRecordChangedPaths } from "./nested-checked-record-source-history.mjs";
 import { beforeNestedCheckedRecordBrowserPromotionSource, nestedCheckedRecordBrowserPromotionChangedPaths } from "./nested-checked-record-browser-promotion-history.mjs";
-import { sha256 } from "./source-history-digest.mjs";
+import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 import { beforeSubtypeRefinementSource, subtypeRefinementChangedPaths } from "./subtype-refinement-source-history.mjs";
 import { subtypeHeapChangedPaths } from "./subtype-heap-source-history.mjs";
 import { reviewedPerlDiagnosticChangedPaths } from "./reviewed-perl-diagnostic-history.mjs";
@@ -2874,7 +2875,7 @@ const normalizeExactTypeSurfaceHistory = (source, expected) => {
 	return source;
 };
 
-export const finRefinementNormalizationPaths = Object.freeze([...new Set([
+const finPaths = new Set([
 	...vo1220PhpWasmFailureMetadataContractNormalizationPaths
 	, ...vo1220ComponentCloneSourceMetadataRepairNormalizationPaths
 	, ...vo1220DemoJobScopeRepairNormalizationPaths
@@ -4152,7 +4153,10 @@ export const finRefinementNormalizationPaths = Object.freeze([...new Set([
 	, ...rubyGraphKeywordFieldChangedPaths
 	, ...rubyMemberEscapeChangedPaths
 	, ...rustGraphDiagnosticChangedPaths
-])].sort());
+]);
+export const finRefinementNormalizationPaths = Object.freeze(
+	[...new Set([...finPaths, ...installedReleaseNormalizationPaths])].sort()
+);
 
 /**
  * Preserve the original buffer when no authenticated transition changes its bytes.
@@ -4161,12 +4165,22 @@ export const finRefinementNormalizationPaths = Object.freeze([...new Set([
  * @param source - Complete source text or bytes.
  * @param expected - Optional exact stopping SHA-256.
  */
-export const beforeFinRefinementSource = (path, source, expected) => {
-	if(!finRefinementNormalizationPaths.includes(path)) return source;
+export const beforeFinRefinementSource = (path, source, expected) => path === typeSurfacePath
+	? withInventoryDigest(() => restoreSource(path, source, expected))
+	: restoreSource(path, source, expected);
+
+const restoreSource = (path, source, expected) => {
+	// Older readers may need an intermediate release predecessor before
+	// reversing their own edits, even for paths never touched by Fin.
+	if(!finPaths.has(path))
+		return beforeInstalledReleaseSource(path, source, expected);
 	let text = source.toString();
 	const input = text;
 	if(expected !== undefined && sha256(text) === expected) return source;
-	let stage = beforeVo1220PhpWasmFailureMetadataContractSource(
+	let stage = beforeInstalledReleaseSource(path, text, expected);
+	if(expected !== undefined && sha256(stage) === expected) return stage;
+	text = stage;
+	stage = beforeVo1220PhpWasmFailureMetadataContractSource(
 		path, text, expected);
 	if(expected !== undefined && sha256(stage) === expected)
 		return stage;

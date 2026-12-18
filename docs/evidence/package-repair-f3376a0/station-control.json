@@ -1,0 +1,1192 @@
+{
+  "inputs": {
+    "php": {
+      "clients": {
+        "php-native": {
+          "path": "tests/fixtures/php-host-record/consumer.php",
+          "sha256": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad"
+        }
+      },
+      "history": {
+        "default": {
+          "ordinary": {
+            "execution": "cd8e78ff54fefbfb6eeed3f00f9e3d2b7b0bbe8e9528da1cc8e676bf2c1a2f3e",
+            "receipt": "8d328837e9fe6635e8814ff7f0f52d228a374517990194bef540f2bdef74c478",
+            "tree": "0f2fb56702c99138fbda9a37a2cd59e910ff444e6d6ca0b2c9c33328570b4ec3"
+          },
+          "reviewed": {
+            "execution": "83c2bb3d921d95ce298e45f927320f118a0b0fc6062b2f7563a76502bec27b49",
+            "receipt": "8107a6ab6322dcbd13fc5ed0ae155ddf38719373ec2a697c7bf98b3b72ef0e94",
+            "tree": "9ccac3032706ca0839e2fee2e5d38b9da52aec74e108ec9af33c4e4dd8420952"
+          }
+        }
+      },
+      "reviewedInput": "e8930750d3e415047a8a217c338cd05ef4559b09aeaa730f3ddafab374e863da",
+      "sources": {
+        "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/php-host-record/Workshop.lean": "5197ad253602ad0d54e6fcadfd23bf0c64ce6b60411da11264c5bdce18f5c62a",
+        "tests/fixtures/php-host-record/consumer.php": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+        "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+        "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+        "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+        "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+        "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+        "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+        "tests/helpers/offline-author-cli.mjs": "c7c4779378b64c832878dc83dc7188fc5a19c753746a88c370f052bdac37b1b7",
+        "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+        "tests/helpers/php-host-record-installed.mjs": "307292cafe420baefacc2ccb54325168f656ce52a88c1ee60bbfe06659cde13a",
+        "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0"
+      },
+      "target": "php-native",
+      "test": "tests/helpers/php-host-record-installed.mjs",
+      "testSha": "307292cafe420baefacc2ccb54325168f656ce52a88c1ee60bbfe06659cde13a"
+    },
+    "ruby": {
+      "clients": {
+        "ruby": {
+          "path": "tests/fixtures/ruby-host-record/consumer.rb",
+          "sha256": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76"
+        }
+      },
+      "history": {
+        "default": {
+          "ordinary": {
+            "execution": "bb216132031d70ebe0add467fb9ae9c83aff5da3263d896696f2b08dbcb08d68",
+            "receipt": "d464b8283d59125d52ce27e47ce6fcf33afc648d7179f32be2411684a7ff4c19",
+            "tree": "26d9ad6cba65f826950f451c429be2283156b69f460f80ab1e1dda9e09ca2fd8"
+          },
+          "reviewed": {
+            "execution": "2273d2d40d4a1f19180eff341d73c726cdf9cdc75f26b8ec8a860cc3a70bb68e",
+            "receipt": "47013dcea11a3386d5ec904b2d75489ac44b17bcdb63f03e8be3856c558ff4fa",
+            "tree": "f95ba4e4dbe61983ba8a71cab1baad92af0c921e7e718496b74777dd29746f1a"
+          }
+        }
+      },
+      "reviewedInput": "872ec72f3e5ef42550c8addbd31c858d7a92f6fa451531a23fab191205673333",
+      "sources": {
+        "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+        "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+        "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+        "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/ruby-host-record/Workshop.lean": "c2f3bbb69f016e1def80f404057327049c955dd1dec2019d44104d543a05ad83",
+        "tests/fixtures/ruby-host-record/consumer.rb": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+        "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+        "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+        "tests/helpers/offline-author-cli.mjs": "c7c4779378b64c832878dc83dc7188fc5a19c753746a88c370f052bdac37b1b7",
+        "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+        "tests/helpers/ruby-host-record-installed.mjs": "76077fb881f3429b3a09ab8912389f1ba4e78b19dbe6a6760fde0247e8548d6d"
+      },
+      "target": "rubygems",
+      "test": "tests/helpers/ruby-host-record-installed.mjs",
+      "testSha": "76077fb881f3429b3a09ab8912389f1ba4e78b19dbe6a6760fde0247e8548d6d"
+    }
+  },
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "provenance": {
+    "acceptance": "9f5ffc353aab2309560def1ee0f76b455ba69f3b04bf3c0cd91476ac63a6eea6",
+    "comparison": {
+      "php": "400d2ede4b936561723b3a78fa70f3f20c82134abe704789d385706ca5cce97f",
+      "ruby": "796425cc723be064cf8571554140eb64c25a080d57071e07ef0021457287dce5"
+    },
+    "hosted": {
+      "attempt": 1,
+      "job": 148668442481,
+      "run": 48406038811
+    },
+    "kind": "authenticated-historical-control",
+    "log": "d6033f86e9de590f25ffaa12bf814ea21208835a48f452642e505e42a0be2d73",
+    "uploads": {
+      "php": {
+        "bytes": 205658813,
+        "digest": "sha256:f8407e3c97a7b8e8c40a6af36c7201eb2a6381b08bb27b01b995284969664139",
+        "id": 16336755101
+      },
+      "ruby": {
+        "bytes": 200468547,
+        "digest": "sha256:91f268897cd60f1e51e445761640bd29f128650567adca862b38ba16755428d2",
+        "id": 16334119820
+      }
+    }
+  },
+  "records": {
+    "php": {
+      "original": {
+        "comparison": "400d2ede4b936561723b3a78fa70f3f20c82134abe704789d385706ca5cce97f",
+        "facts": {
+          "ordinary": {
+            "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+            "archive": {
+              "bytes": 51362851,
+              "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+              "sha256": "8b34fd6783c046afc0811280ef8938cf614499d431edbe0ed645cfb7698bb9eb"
+            },
+            "binding": "81da6a7400a28c43edda3d79ad4b27c7bf43f9a2b96175103ada0b31215047e4",
+            "elaboration": "91e6bb0c6cc7c50b76b56b327f1ea27df97c991c881034b7066de70091355cf1",
+            "files": "1c4ab85f7cffbd310201edab72b31defc9664284f835dffdc4779e3ef27e3bcf",
+            "gemSpec": null,
+            "ir": "6276ba83242cce0edb46e260269f8879dc07e99194df01c6edd2650d3496528c",
+            "libs": {
+              "native/linux-x64/liblb_php_host_12b7a6e942b4e2381b420453109330292d9e97c7e04ae3376cfd2e2d167da9a0.so": {
+                "bytes": 51024,
+                "sha256": "167d6c0d5ad0d7878073c1a4e985b776d1a779896e91d61dec5ab678138ac798"
+              },
+              "native/linux-x64/liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": {
+                "bytes": 17344,
+                "sha256": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "2066813c022a91603951d2cd37b66e24c6d818006f0b2cb8bf8eed951319ee58",
+            "receipt": "07611bb9dc6849ad81a9ff9a19beb7fc2fe08b13a6cdd6190979e754f254f630",
+            "review": null,
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sites": {
+              "declaration": "lean:Station.swap",
+              "members": [
+                "primary_meter",
+                "backup_meter"
+              ],
+              "position": "field",
+              "record": "lean:Station.Panel",
+              "type": "host:meter.Box"
+            },
+            "tree": "0f2fb56702c99138fbda9a37a2cd59e910ff444e6d6ca0b2c9c33328570b4ec3"
+          },
+          "reviewed": {
+            "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+            "archive": {
+              "bytes": 51362907,
+              "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+              "sha256": "a9f6f9cd8ed19c8885fb7af05e1bbc37f023504835ad65db88f393a694407f48"
+            },
+            "binding": "dedee736d181d4a9446809cd3f47b89f57b18ea7bca89729c55229fe89e93acc",
+            "elaboration": "741973d0c4ba2ed61819414b8861441aede9119823b4991aa77e999ebdd82a80",
+            "files": "61bc34ed9e1221242ebb956728b318d0b96e0a5134ece1d7e12359cac4d246b2",
+            "gemSpec": null,
+            "ir": "e8930750d3e415047a8a217c338cd05ef4559b09aeaa730f3ddafab374e863da",
+            "libs": {
+              "native/linux-x64/liblb_php_host_564d041f1fe90cd4a61356c40571146110c4b7538c85dd17fa0b6bf602229277.so": {
+                "bytes": 51024,
+                "sha256": "93d21ea0c94c7585259ffed24845d24ae646f9dbab01d7199d423049854e24df"
+              },
+              "native/linux-x64/liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": {
+                "bytes": 17344,
+                "sha256": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "781650f1158bbaf97b1bccde51b1fb28afa2d9fbe14f64b57597e22318a3ce48",
+            "receipt": "ad99063098677b0e7e38a4bfeb36f58da4299626050cade67b269ef24679edb8",
+            "review": "e8930750d3e415047a8a217c338cd05ef4559b09aeaa730f3ddafab374e863da",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sites": {
+              "declaration": "lean:Station.swap",
+              "members": [
+                "primary_meter",
+                "backup_meter"
+              ],
+              "position": "field",
+              "record": "lean:Station.Panel",
+              "type": "host:meter.Box"
+            },
+            "tree": "9ccac3032706ca0839e2fee2e5d38b9da52aec74e108ec9af33c4e4dd8420952"
+          }
+        },
+        "fresh": {
+          "ordinary": {
+            "archive": "8b34fd6783c046afc0811280ef8938cf614499d431edbe0ed645cfb7698bb9eb",
+            "client": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+            "cold": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release",
+            "installedFiles": "1c4ab85f7cffbd310201edab72b31defc9664284f835dffdc4779e3ef27e3bcf",
+            "interpreter": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "moved": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release",
+            "receipt": "07611bb9dc6849ad81a9ff9a19beb7fc2fe08b13a6cdd6190979e754f254f630"
+          },
+          "reviewed": {
+            "archive": "a9f6f9cd8ed19c8885fb7af05e1bbc37f023504835ad65db88f393a694407f48",
+            "client": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+            "cold": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release",
+            "installedFiles": "61bc34ed9e1221242ebb956728b318d0b96e0a5134ece1d7e12359cac4d246b2",
+            "interpreter": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "moved": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release",
+            "receipt": "ad99063098677b0e7e38a4bfeb36f58da4299626050cade67b269ef24679edb8"
+          }
+        },
+        "originals": [
+          {
+            "pass": "first",
+            "routes": {
+              "ordinary": {
+                "archive": "8b34fd6783c046afc0811280ef8938cf614499d431edbe0ed645cfb7698bb9eb",
+                "install": "205d3cf8ca82938274fa7d7a8971a306ceb9167c018a0594b14b53a6485129c9",
+                "receipt": "07611bb9dc6849ad81a9ff9a19beb7fc2fe08b13a6cdd6190979e754f254f630",
+                "report": "57c2649e2af5fd4882f8a6d6c3c829def7dfccca7c629b6c17c610652d86c24a"
+              },
+              "reviewed": {
+                "archive": "a9f6f9cd8ed19c8885fb7af05e1bbc37f023504835ad65db88f393a694407f48",
+                "install": "3c2845c4bf77121c944337d5082331a11935463c9fc5e22d74d16c8e8a8feef1",
+                "receipt": "ad99063098677b0e7e38a4bfeb36f58da4299626050cade67b269ef24679edb8",
+                "report": "ba9b1154a8de5a80b83a4a6ffc75a8d10dad2bfbe365ded14c828878e11a05e9"
+              }
+            },
+            "tap": "1209462cc548f85bde125ff88608d5a1d0ed678f102185feee72df4d8f66999a"
+          },
+          {
+            "pass": "second",
+            "routes": {
+              "ordinary": {
+                "archive": "8b34fd6783c046afc0811280ef8938cf614499d431edbe0ed645cfb7698bb9eb",
+                "install": "205d3cf8ca82938274fa7d7a8971a306ceb9167c018a0594b14b53a6485129c9",
+                "receipt": "07611bb9dc6849ad81a9ff9a19beb7fc2fe08b13a6cdd6190979e754f254f630",
+                "report": "57c2649e2af5fd4882f8a6d6c3c829def7dfccca7c629b6c17c610652d86c24a"
+              },
+              "reviewed": {
+                "archive": "a9f6f9cd8ed19c8885fb7af05e1bbc37f023504835ad65db88f393a694407f48",
+                "install": "3c2845c4bf77121c944337d5082331a11935463c9fc5e22d74d16c8e8a8feef1",
+                "receipt": "ad99063098677b0e7e38a4bfeb36f58da4299626050cade67b269ef24679edb8",
+                "report": "ba9b1154a8de5a80b83a4a6ffc75a8d10dad2bfbe365ded14c828878e11a05e9"
+              }
+            },
+            "tap": "3d9351c2f9ca752cf985fd667b8e7564991e2430c6bf896c6adb663fc4cf49d0"
+          }
+        ],
+        "upload": {
+          "bytes": 205658813,
+          "digest": "sha256:f8407e3c97a7b8e8c40a6af36c7201eb2a6381b08bb27b01b995284969664139",
+          "id": 16336755101
+        }
+      },
+      "routes": {
+        "ordinary": {
+          "opened": {
+            "facts": {
+              "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+              "archive": {
+                "bytes": 51362851,
+                "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+                "sha256": "8b34fd6783c046afc0811280ef8938cf614499d431edbe0ed645cfb7698bb9eb"
+              },
+              "binding": "81da6a7400a28c43edda3d79ad4b27c7bf43f9a2b96175103ada0b31215047e4",
+              "elaboration": "91e6bb0c6cc7c50b76b56b327f1ea27df97c991c881034b7066de70091355cf1",
+              "files": "1c4ab85f7cffbd310201edab72b31defc9664284f835dffdc4779e3ef27e3bcf",
+              "gemSpec": null,
+              "ir": "6276ba83242cce0edb46e260269f8879dc07e99194df01c6edd2650d3496528c",
+              "libs": {
+                "native/linux-x64/liblb_php_host_12b7a6e942b4e2381b420453109330292d9e97c7e04ae3376cfd2e2d167da9a0.so": {
+                  "bytes": 51024,
+                  "sha256": "167d6c0d5ad0d7878073c1a4e985b776d1a779896e91d61dec5ab678138ac798"
+                },
+                "native/linux-x64/liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": {
+                  "bytes": 17344,
+                  "sha256": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9"
+                },
+                "native/linux-x64/liblean_bridge_native.so": {
+                  "bytes": 22112,
+                  "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                },
+                "native/linux-x64/libleanshared.so": {
+                  "bytes": 158401256,
+                  "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "manifest": "2066813c022a91603951d2cd37b66e24c6d818006f0b2cb8bf8eed951319ee58",
+              "receipt": "07611bb9dc6849ad81a9ff9a19beb7fc2fe08b13a6cdd6190979e754f254f630",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "sites": {
+                "declaration": "lean:Station.swap",
+                "members": [
+                  "primary_meter",
+                  "backup_meter"
+                ],
+                "position": "field",
+                "record": "lean:Station.Panel",
+                "type": "host:meter.Box"
+              },
+              "tree": "0f2fb56702c99138fbda9a37a2cd59e910ff444e6d6ca0b2c9c33328570b4ec3"
+            },
+            "files": {
+              "README.md": {
+                "bytes": 680,
+                "sha256": "25327563535143c69181cb63ac8f995f8cc9e60ce723d6300d86a4c88b43e8bb"
+              },
+              "composer.json": {
+                "bytes": 495,
+                "sha256": "9064ca6ab6b489b136873f26750397ab496fa78000a403b7a9d7d3c531356b66"
+              },
+              "lean-bridge/BridgePhpExports.lean": {
+                "bytes": 2518,
+                "sha256": "1320a80b1b4e533e9016d47dc2ac6dfd9c22e017d3e24097b29ab7b9621c8f81"
+              },
+              "lean-bridge/binding-ir.json": {
+                "bytes": 17024,
+                "sha256": "6276ba83242cce0edb46e260269f8879dc07e99194df01c6edd2650d3496528c"
+              },
+              "lean-bridge/elaboration.json": {
+                "bytes": 17374,
+                "sha256": "91e6bb0c6cc7c50b76b56b327f1ea27df97c991c881034b7066de70091355cf1"
+              },
+              "lean-bridge/entry-abi.h": {
+                "bytes": 1013,
+                "sha256": "f89ce0e000a2f473cf9a0ce8804aab0cbb9203e234362400ae528d095a3d12e2"
+              },
+              "lean-bridge/host-imports.json": {
+                "bytes": 8184,
+                "sha256": "face2898f84421bc14e4db7fe6e5096a22b65785fe4003947d1571bf46ae3103"
+              },
+              "lean-bridge/host-provider.c": {
+                "bytes": 21249,
+                "sha256": "80e8d3fee80e0f5c711064ce85df3d5154df113c4eb38a4aa3c7e8f9e76f54ae"
+              },
+              "lean-bridge/package-receipt.json": {
+                "bytes": 5199,
+                "sha256": "2066813c022a91603951d2cd37b66e24c6d818006f0b2cb8bf8eed951319ee58"
+              },
+              "lean-bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "licenses/source/0/LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "native/linux-x64/liblb_php_host_12b7a6e942b4e2381b420453109330292d9e97c7e04ae3376cfd2e2d167da9a0.so": {
+                "bytes": 51024,
+                "sha256": "167d6c0d5ad0d7878073c1a4e985b776d1a779896e91d61dec5ab678138ac798"
+              },
+              "native/linux-x64/liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": {
+                "bytes": 17344,
+                "sha256": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "src/Api.php": {
+                "bytes": 12773,
+                "sha256": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747"
+              },
+              "src/Internal/HostFrame.php": {
+                "bytes": 7898,
+                "sha256": "b157923f1dd5d002cf76bcd8408f78a83197533e34cacf64db4debb60fcf874a"
+              },
+              "src/Internal/HostFunctionCell.php": {
+                "bytes": 2721,
+                "sha256": "94ad73abbadbaf7f746474fcb573f097258cd97a431ca0e51eca3307105034f2"
+              },
+              "src/Internal/HostMembers.php": {
+                "bytes": 6619,
+                "sha256": "e58b1847d64e69748cc45656f371578dd800e56f9499cb1daf72ef914f5e2fac"
+              },
+              "src/Internal/HostWords.php": {
+                "bytes": 2576,
+                "sha256": "31d401fc038474dfcc7404b76b3978abe7cd33c3bca9ccaad1d6f6b5e385a4b4"
+              },
+              "src/Internal/Loader.php": {
+                "bytes": 4336,
+                "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+              },
+              "src/Internal/Native.php": {
+                "bytes": 12758,
+                "sha256": "42ddc0fef3f6e0dd8de561cab1e8e530de6d97c23d966053ebdb181fb9ceda96"
+              },
+              "src/Internal/References.php": {
+                "bytes": 3266,
+                "sha256": "9cf2f85972402b663d903acea24ec7243f1123d8297875b92dc4b55c4135405e"
+              },
+              "src/Internal/WireValues.php": {
+                "bytes": 5824,
+                "sha256": "60dcd56f8b1873529a3b9ec8f921d7d5a1c828f7078b0a0577c1a7ef3481c8ad"
+              }
+            }
+          },
+          "stock": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/workshop": "1.0.0"
+            },
+            "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+            "observations": {
+              "installed": {
+                "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+                "caller": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+                "libraries": {
+                  "liblb_php_host_12b7a6e942b4e2381b420453109330292d9e97c7e04ae3376cfd2e2d167da9a0.so": "167d6c0d5ad0d7878073c1a4e985b776d1a779896e91d61dec5ab678138ac798",
+                  "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+                  "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                },
+                "receipt": "2066813c022a91603951d2cd37b66e24c6d818006f0b2cb8bf8eed951319ee58",
+                "stdout": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release\n"
+              },
+              "relocated": {
+                "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+                "caller": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+                "libraries": {
+                  "liblb_php_host_12b7a6e942b4e2381b420453109330292d9e97c7e04ae3376cfd2e2d167da9a0.so": "167d6c0d5ad0d7878073c1a4e985b776d1a779896e91d61dec5ab678138ac798",
+                  "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+                  "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                },
+                "receipt": "2066813c022a91603951d2cd37b66e24c6d818006f0b2cb8bf8eed951319ee58",
+                "stdout": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release\n"
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/workshop": "1.0.0"
+            }
+          }
+        },
+        "reviewed": {
+          "opened": {
+            "facts": {
+              "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+              "archive": {
+                "bytes": 51362907,
+                "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+                "sha256": "a9f6f9cd8ed19c8885fb7af05e1bbc37f023504835ad65db88f393a694407f48"
+              },
+              "binding": "dedee736d181d4a9446809cd3f47b89f57b18ea7bca89729c55229fe89e93acc",
+              "elaboration": "741973d0c4ba2ed61819414b8861441aede9119823b4991aa77e999ebdd82a80",
+              "files": "61bc34ed9e1221242ebb956728b318d0b96e0a5134ece1d7e12359cac4d246b2",
+              "gemSpec": null,
+              "ir": "e8930750d3e415047a8a217c338cd05ef4559b09aeaa730f3ddafab374e863da",
+              "libs": {
+                "native/linux-x64/liblb_php_host_564d041f1fe90cd4a61356c40571146110c4b7538c85dd17fa0b6bf602229277.so": {
+                  "bytes": 51024,
+                  "sha256": "93d21ea0c94c7585259ffed24845d24ae646f9dbab01d7199d423049854e24df"
+                },
+                "native/linux-x64/liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": {
+                  "bytes": 17344,
+                  "sha256": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9"
+                },
+                "native/linux-x64/liblean_bridge_native.so": {
+                  "bytes": 22112,
+                  "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                },
+                "native/linux-x64/libleanshared.so": {
+                  "bytes": 158401256,
+                  "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "manifest": "781650f1158bbaf97b1bccde51b1fb28afa2d9fbe14f64b57597e22318a3ce48",
+              "receipt": "ad99063098677b0e7e38a4bfeb36f58da4299626050cade67b269ef24679edb8",
+              "review": "e8930750d3e415047a8a217c338cd05ef4559b09aeaa730f3ddafab374e863da",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "sites": {
+                "declaration": "lean:Station.swap",
+                "members": [
+                  "primary_meter",
+                  "backup_meter"
+                ],
+                "position": "field",
+                "record": "lean:Station.Panel",
+                "type": "host:meter.Box"
+              },
+              "tree": "9ccac3032706ca0839e2fee2e5d38b9da52aec74e108ec9af33c4e4dd8420952"
+            },
+            "files": {
+              "README.md": {
+                "bytes": 680,
+                "sha256": "25327563535143c69181cb63ac8f995f8cc9e60ce723d6300d86a4c88b43e8bb"
+              },
+              "composer.json": {
+                "bytes": 495,
+                "sha256": "9064ca6ab6b489b136873f26750397ab496fa78000a403b7a9d7d3c531356b66"
+              },
+              "lean-bridge/BridgePhpExports.lean": {
+                "bytes": 2518,
+                "sha256": "1320a80b1b4e533e9016d47dc2ac6dfd9c22e017d3e24097b29ab7b9621c8f81"
+              },
+              "lean-bridge/binding-ir.json": {
+                "bytes": 17033,
+                "sha256": "e8930750d3e415047a8a217c338cd05ef4559b09aeaa730f3ddafab374e863da"
+              },
+              "lean-bridge/elaboration.json": {
+                "bytes": 17436,
+                "sha256": "741973d0c4ba2ed61819414b8861441aede9119823b4991aa77e999ebdd82a80"
+              },
+              "lean-bridge/entry-abi.h": {
+                "bytes": 1013,
+                "sha256": "f89ce0e000a2f473cf9a0ce8804aab0cbb9203e234362400ae528d095a3d12e2"
+              },
+              "lean-bridge/host-imports.json": {
+                "bytes": 8184,
+                "sha256": "face2898f84421bc14e4db7fe6e5096a22b65785fe4003947d1571bf46ae3103"
+              },
+              "lean-bridge/host-provider.c": {
+                "bytes": 21249,
+                "sha256": "6f8f5d783a1534d80abb1c402a1df8b2d594b96e4a759c143601c841ecbdd8a0"
+              },
+              "lean-bridge/package-receipt.json": {
+                "bytes": 5199,
+                "sha256": "781650f1158bbaf97b1bccde51b1fb28afa2d9fbe14f64b57597e22318a3ce48"
+              },
+              "lean-bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "licenses/source/0/LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "native/linux-x64/liblb_php_host_564d041f1fe90cd4a61356c40571146110c4b7538c85dd17fa0b6bf602229277.so": {
+                "bytes": 51024,
+                "sha256": "93d21ea0c94c7585259ffed24845d24ae646f9dbab01d7199d423049854e24df"
+              },
+              "native/linux-x64/liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": {
+                "bytes": 17344,
+                "sha256": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9"
+              },
+              "native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "src/Api.php": {
+                "bytes": 12773,
+                "sha256": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747"
+              },
+              "src/Internal/HostFrame.php": {
+                "bytes": 7898,
+                "sha256": "b157923f1dd5d002cf76bcd8408f78a83197533e34cacf64db4debb60fcf874a"
+              },
+              "src/Internal/HostFunctionCell.php": {
+                "bytes": 2721,
+                "sha256": "94ad73abbadbaf7f746474fcb573f097258cd97a431ca0e51eca3307105034f2"
+              },
+              "src/Internal/HostMembers.php": {
+                "bytes": 6619,
+                "sha256": "e58b1847d64e69748cc45656f371578dd800e56f9499cb1daf72ef914f5e2fac"
+              },
+              "src/Internal/HostWords.php": {
+                "bytes": 2576,
+                "sha256": "31d401fc038474dfcc7404b76b3978abe7cd33c3bca9ccaad1d6f6b5e385a4b4"
+              },
+              "src/Internal/Loader.php": {
+                "bytes": 4336,
+                "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+              },
+              "src/Internal/Native.php": {
+                "bytes": 12758,
+                "sha256": "0545cd7f7db87007a759cbc7fdb50ef0de4845b5311a6d5de20383ab857ffbc7"
+              },
+              "src/Internal/References.php": {
+                "bytes": 3266,
+                "sha256": "9cf2f85972402b663d903acea24ec7243f1123d8297875b92dc4b55c4135405e"
+              },
+              "src/Internal/WireValues.php": {
+                "bytes": 5824,
+                "sha256": "60dcd56f8b1873529a3b9ec8f921d7d5a1c828f7078b0a0577c1a7ef3481c8ad"
+              }
+            }
+          },
+          "stock": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/workshop": "1.0.0"
+            },
+            "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+            "observations": {
+              "installed": {
+                "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+                "caller": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+                "libraries": {
+                  "liblb_php_host_564d041f1fe90cd4a61356c40571146110c4b7538c85dd17fa0b6bf602229277.so": "93d21ea0c94c7585259ffed24845d24ae646f9dbab01d7199d423049854e24df",
+                  "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+                  "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                },
+                "receipt": "781650f1158bbaf97b1bccde51b1fb28afa2d9fbe14f64b57597e22318a3ce48",
+                "stdout": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release\n"
+              },
+              "relocated": {
+                "api": "bd9ea92779fc939edb6fb5b35294b194b01851c12ee2f97a12124df9b70cc747",
+                "caller": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+                "libraries": {
+                  "liblb_php_host_564d041f1fe90cd4a61356c40571146110c4b7538c85dd17fa0b6bf602229277.so": "93d21ea0c94c7585259ffed24845d24ae646f9dbab01d7199d423049854e24df",
+                  "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+                  "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                  "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                },
+                "receipt": "781650f1158bbaf97b1bccde51b1fb28afa2d9fbe14f64b57597e22318a3ce48",
+                "stdout": "PHP panel: object identity, strings and large Nat, two-record prevalidation, partial-output cleanup, original exception, independent clone, captured fields and last release\n"
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/workshop": "1.0.0"
+            }
+          }
+        }
+      }
+    },
+    "ruby": {
+      "original": {
+        "comparison": "796425cc723be064cf8571554140eb64c25a080d57071e07ef0021457287dce5",
+        "facts": {
+          "ordinary": {
+            "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+            "archive": {
+              "bytes": 50079744,
+              "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+              "sha256": "1fa9e649708ba2605b1e3ad7cfb9cfdc661087f70ef13391cf03391d0ba6a307"
+            },
+            "binding": "035ae3b71dbcfa8b49ab5751d1ac52d473fcd2431c9f9a6f106174278fa9b6e6",
+            "elaboration": "6de53fb891d7e41aa2b4d14f50f982f4c22cad52e9cbc16ba768e872423768b6",
+            "files": "b1d4dde16fad4ac721ac64b42541e5326cdfe94a88cc10ba9415d962263b67d3",
+            "gemSpec": "d7b91dfe42a73fe9ac0c12187e67783e063c85e978f74aec0164c6f3298f8cf8",
+            "ir": "7c0b44dbd1aedaf034f4a4b49d7fd403bad43fe0c1292859bb357868d3b637f3",
+            "libs": {
+              "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                "bytes": 50520,
+                "sha256": "6d1b353445c2914c38df48b1df2786cfcb431121b565763400e96daaff4bdaa5"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                "bytes": 26408,
+                "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "0762341bb5853d6b9bdef7f1764d0fd8d735d606c3286d145fe47a60d3137a9f",
+            "receipt": "ac107e559ca13b45795daefbdfb707b362bc72b233151039ee1d442ebf801d28",
+            "review": null,
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sites": {
+              "declaration": "lean:Station.switchMeters",
+              "members": [
+                "active_meter",
+                "spare_meter"
+              ],
+              "position": "field",
+              "record": "lean:Station.Panel",
+              "type": "host:meter.Box"
+            },
+            "tree": "26d9ad6cba65f826950f451c429be2283156b69f460f80ab1e1dda9e09ca2fd8"
+          },
+          "reviewed": {
+            "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+            "archive": {
+              "bytes": 50079744,
+              "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+              "sha256": "dcf8ee8946320c09642bcd77d5a09eece447d4e7b111d1bfdee7713a17a18fc6"
+            },
+            "binding": "e1bdb6d840b20c8175c905ae3852e3b720955b5ed5d35afc74ad140dc2132876",
+            "elaboration": "fd08acfdc69b3156f3c0ce233d9c4641eb853d1aa2b422c39fe06e5bbf52583e",
+            "files": "d2e401a2efd6dcb4a136251ecd333753726500d605bbafebb891b76110f9b9c8",
+            "gemSpec": "fb24ee6e59770b6c9ad1e7279e4b489a8cf9b522a33d8e01968de80b8c5a8a49",
+            "ir": "872ec72f3e5ef42550c8addbd31c858d7a92f6fa451531a23fab191205673333",
+            "libs": {
+              "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                "bytes": 50520,
+                "sha256": "6c13c60e5dd5d8e0d34199eaa1da5e754276e954d630de0f530afde20d529239"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                "bytes": 26408,
+                "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "manifest": "b267aab7e48366748048333df1b98015051e1bb0617673381eeee75ffb0c2e1f",
+            "receipt": "3ce7d8aa36f2ae8c233fd8e898e35a91ae1089f25ec6be8a5cb68ec906b257fc",
+            "review": "872ec72f3e5ef42550c8addbd31c858d7a92f6fa451531a23fab191205673333",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "sites": {
+              "declaration": "lean:Station.switchMeters",
+              "members": [
+                "active_meter",
+                "spare_meter"
+              ],
+              "position": "field",
+              "record": "lean:Station.Panel",
+              "type": "host:meter.Box"
+            },
+            "tree": "f95ba4e4dbe61983ba8a71cab1baad92af0c921e7e718496b74777dd29746f1a"
+          }
+        },
+        "fresh": {
+          "ordinary": {
+            "archive": "1fa9e649708ba2605b1e3ad7cfb9cfdc661087f70ef13391cf03391d0ba6a307",
+            "client": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+            "cold": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime",
+            "installedFiles": "b1d4dde16fad4ac721ac64b42541e5326cdfe94a88cc10ba9415d962263b67d3",
+            "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "moved": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime",
+            "receipt": "ac107e559ca13b45795daefbdfb707b362bc72b233151039ee1d442ebf801d28"
+          },
+          "reviewed": {
+            "archive": "dcf8ee8946320c09642bcd77d5a09eece447d4e7b111d1bfdee7713a17a18fc6",
+            "client": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+            "cold": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime",
+            "installedFiles": "d2e401a2efd6dcb4a136251ecd333753726500d605bbafebb891b76110f9b9c8",
+            "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "moved": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime",
+            "receipt": "3ce7d8aa36f2ae8c233fd8e898e35a91ae1089f25ec6be8a5cb68ec906b257fc"
+          }
+        },
+        "originals": [
+          {
+            "pass": "first",
+            "routes": {
+              "ordinary": {
+                "archive": "1fa9e649708ba2605b1e3ad7cfb9cfdc661087f70ef13391cf03391d0ba6a307",
+                "install": "ba3473ec48de05147a802d4f6fc475dde84509791db16070f7f6da45eca48c61",
+                "receipt": "ac107e559ca13b45795daefbdfb707b362bc72b233151039ee1d442ebf801d28",
+                "report": "61b9564e20ea2812099c826ad4f8a4e5aee5d07b27621a9171abc6d763b3c2c2"
+              },
+              "reviewed": {
+                "archive": "dcf8ee8946320c09642bcd77d5a09eece447d4e7b111d1bfdee7713a17a18fc6",
+                "install": "919529d3ab87a28a2d966729b3ea9c86dcad17a2c8f468018f2fc66674c4a076",
+                "receipt": "3ce7d8aa36f2ae8c233fd8e898e35a91ae1089f25ec6be8a5cb68ec906b257fc",
+                "report": "f4e32b497b1d1192a4e37d06e650e393c3ae24d8d22c60d8d930a2185cdc3800"
+              }
+            },
+            "tap": "018a7d3922351266c9eb48dc4e84001fdc3b97c32ad4690a37e201ebf2265cad"
+          },
+          {
+            "pass": "second",
+            "routes": {
+              "ordinary": {
+                "archive": "1fa9e649708ba2605b1e3ad7cfb9cfdc661087f70ef13391cf03391d0ba6a307",
+                "install": "ba3473ec48de05147a802d4f6fc475dde84509791db16070f7f6da45eca48c61",
+                "receipt": "ac107e559ca13b45795daefbdfb707b362bc72b233151039ee1d442ebf801d28",
+                "report": "61b9564e20ea2812099c826ad4f8a4e5aee5d07b27621a9171abc6d763b3c2c2"
+              },
+              "reviewed": {
+                "archive": "dcf8ee8946320c09642bcd77d5a09eece447d4e7b111d1bfdee7713a17a18fc6",
+                "install": "919529d3ab87a28a2d966729b3ea9c86dcad17a2c8f468018f2fc66674c4a076",
+                "receipt": "3ce7d8aa36f2ae8c233fd8e898e35a91ae1089f25ec6be8a5cb68ec906b257fc",
+                "report": "f4e32b497b1d1192a4e37d06e650e393c3ae24d8d22c60d8d930a2185cdc3800"
+              }
+            },
+            "tap": "294a0beec7fb51b107dd7c3643686a3b2cdd76708031ae48e67f4693bc7805d2"
+          }
+        ],
+        "upload": {
+          "bytes": 200468547,
+          "digest": "sha256:91f268897cd60f1e51e445761640bd29f128650567adca862b38ba16755428d2",
+          "id": 16334119820
+        }
+      },
+      "routes": {
+        "ordinary": {
+          "opened": {
+            "facts": {
+              "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+              "archive": {
+                "bytes": 50079744,
+                "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+                "sha256": "1fa9e649708ba2605b1e3ad7cfb9cfdc661087f70ef13391cf03391d0ba6a307"
+              },
+              "binding": "035ae3b71dbcfa8b49ab5751d1ac52d473fcd2431c9f9a6f106174278fa9b6e6",
+              "elaboration": "6de53fb891d7e41aa2b4d14f50f982f4c22cad52e9cbc16ba768e872423768b6",
+              "files": "b1d4dde16fad4ac721ac64b42541e5326cdfe94a88cc10ba9415d962263b67d3",
+              "gemSpec": "d7b91dfe42a73fe9ac0c12187e67783e063c85e978f74aec0164c6f3298f8cf8",
+              "ir": "7c0b44dbd1aedaf034f4a4b49d7fd403bad43fe0c1292859bb357868d3b637f3",
+              "libs": {
+                "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                  "bytes": 50520,
+                  "sha256": "6d1b353445c2914c38df48b1df2786cfcb431121b565763400e96daaff4bdaa5"
+                },
+                "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                  "bytes": 22112,
+                  "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                },
+                "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                  "bytes": 26408,
+                  "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+                },
+                "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                  "bytes": 158401256,
+                  "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "manifest": "0762341bb5853d6b9bdef7f1764d0fd8d735d606c3286d145fe47a60d3137a9f",
+              "receipt": "ac107e559ca13b45795daefbdfb707b362bc72b233151039ee1d442ebf801d28",
+              "review": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "sites": {
+                "declaration": "lean:Station.switchMeters",
+                "members": [
+                  "active_meter",
+                  "spare_meter"
+                ],
+                "position": "field",
+                "record": "lean:Station.Panel",
+                "type": "host:meter.Box"
+              },
+              "tree": "26d9ad6cba65f826950f451c429be2283156b69f460f80ab1e1dda9e09ca2fd8"
+            },
+            "files": {
+              "README.md": {
+                "bytes": 647,
+                "sha256": "86aed0c5a2eaf6320458a3fd816bd49cb45f2b02685aedad6e087092a314844d"
+              },
+              "lean-bridge/binding-ir.json": {
+                "bytes": 10933,
+                "sha256": "7c0b44dbd1aedaf034f4a4b49d7fd403bad43fe0c1292859bb357868d3b637f3"
+              },
+              "lean-bridge/elaboration.json": {
+                "bytes": 12328,
+                "sha256": "6de53fb891d7e41aa2b4d14f50f982f4c22cad52e9cbc16ba768e872423768b6"
+              },
+              "lean-bridge/licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "lean-bridge/licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "lean-bridge/licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "lean-bridge/licenses/source/0/LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "lean-bridge/package-receipt.json": {
+                "bytes": 3202,
+                "sha256": "0762341bb5853d6b9bdef7f1764d0fd8d735d606c3286d145fe47a60d3137a9f"
+              },
+              "lean-bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "lib/lean_bridge/native_copied_runtime_v1.rb": {
+                "bytes": 483,
+                "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+              },
+              "lib/lean_bridge/workshop.rb": {
+                "bytes": 2092,
+                "sha256": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45"
+              },
+              "lib/lean_bridge/workshop/host_loader.rb": {
+                "bytes": 4956,
+                "sha256": "bbc5d22f6f248addcb4421b3206edf10cefe9118ed8e8e65b44d69e8baf944ae"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                "bytes": 50520,
+                "sha256": "6d1b353445c2914c38df48b1df2786cfcb431121b565763400e96daaff4bdaa5"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                "bytes": 26408,
+                "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "stock": {
+            "archive": "1fa9e649708ba2605b1e3ad7cfb9cfdc661087f70ef13391cf03391d0ba6a307",
+            "gem": "9c806012c01ecb49eea4d7f36cba857809d61677563537dc2961cdc8c697a187",
+            "gemSpec": "d7b91dfe42a73fe9ac0c12187e67783e063c85e978f74aec0164c6f3298f8cf8",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "observations": {
+              "installed": {
+                "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+                "caller": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+                "libraries": {
+                  "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                    "bytes": 50520,
+                    "sha256": "6d1b353445c2914c38df48b1df2786cfcb431121b565763400e96daaff4bdaa5"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                    "bytes": 26408,
+                    "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "receipt": "0762341bb5853d6b9bdef7f1764d0fd8d735d606c3286d145fe47a60d3137a9f",
+                "stdout": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime\n"
+              },
+              "relocated": {
+                "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+                "caller": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+                "libraries": {
+                  "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                    "bytes": 50520,
+                    "sha256": "6d1b353445c2914c38df48b1df2786cfcb431121b565763400e96daaff4bdaa5"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                    "bytes": 26408,
+                    "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "receipt": "0762341bb5853d6b9bdef7f1764d0fd8d735d606c3286d145fe47a60d3137a9f",
+                "stdout": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime\n"
+              }
+            },
+            "ruby": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+            "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+          }
+        },
+        "reviewed": {
+          "opened": {
+            "facts": {
+              "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+              "archive": {
+                "bytes": 50079744,
+                "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+                "sha256": "dcf8ee8946320c09642bcd77d5a09eece447d4e7b111d1bfdee7713a17a18fc6"
+              },
+              "binding": "e1bdb6d840b20c8175c905ae3852e3b720955b5ed5d35afc74ad140dc2132876",
+              "elaboration": "fd08acfdc69b3156f3c0ce233d9c4641eb853d1aa2b422c39fe06e5bbf52583e",
+              "files": "d2e401a2efd6dcb4a136251ecd333753726500d605bbafebb891b76110f9b9c8",
+              "gemSpec": "fb24ee6e59770b6c9ad1e7279e4b489a8cf9b522a33d8e01968de80b8c5a8a49",
+              "ir": "872ec72f3e5ef42550c8addbd31c858d7a92f6fa451531a23fab191205673333",
+              "libs": {
+                "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                  "bytes": 50520,
+                  "sha256": "6c13c60e5dd5d8e0d34199eaa1da5e754276e954d630de0f530afde20d529239"
+                },
+                "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                  "bytes": 22112,
+                  "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                },
+                "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                  "bytes": 26408,
+                  "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+                },
+                "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                  "bytes": 158401256,
+                  "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                }
+              },
+              "manifest": "b267aab7e48366748048333df1b98015051e1bb0617673381eeee75ffb0c2e1f",
+              "receipt": "3ce7d8aa36f2ae8c233fd8e898e35a91ae1089f25ec6be8a5cb68ec906b257fc",
+              "review": "872ec72f3e5ef42550c8addbd31c858d7a92f6fa451531a23fab191205673333",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "sites": {
+                "declaration": "lean:Station.switchMeters",
+                "members": [
+                  "active_meter",
+                  "spare_meter"
+                ],
+                "position": "field",
+                "record": "lean:Station.Panel",
+                "type": "host:meter.Box"
+              },
+              "tree": "f95ba4e4dbe61983ba8a71cab1baad92af0c921e7e718496b74777dd29746f1a"
+            },
+            "files": {
+              "README.md": {
+                "bytes": 647,
+                "sha256": "86aed0c5a2eaf6320458a3fd816bd49cb45f2b02685aedad6e087092a314844d"
+              },
+              "lean-bridge/binding-ir.json": {
+                "bytes": 10935,
+                "sha256": "872ec72f3e5ef42550c8addbd31c858d7a92f6fa451531a23fab191205673333"
+              },
+              "lean-bridge/elaboration.json": {
+                "bytes": 12390,
+                "sha256": "fd08acfdc69b3156f3c0ce233d9c4641eb853d1aa2b422c39fe06e5bbf52583e"
+              },
+              "lean-bridge/licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "lean-bridge/licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "lean-bridge/licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "lean-bridge/licenses/source/0/LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "lean-bridge/package-receipt.json": {
+                "bytes": 3202,
+                "sha256": "b267aab7e48366748048333df1b98015051e1bb0617673381eeee75ffb0c2e1f"
+              },
+              "lean-bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "lib/lean_bridge/native_copied_runtime_v1.rb": {
+                "bytes": 483,
+                "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+              },
+              "lib/lean_bridge/workshop.rb": {
+                "bytes": 2092,
+                "sha256": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45"
+              },
+              "lib/lean_bridge/workshop/host_loader.rb": {
+                "bytes": 4956,
+                "sha256": "6ae3541910db7619ce4a81c4ab00a35ea728fe701becb2bb5236afd2ff3a2db0"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                "bytes": 50520,
+                "sha256": "6c13c60e5dd5d8e0d34199eaa1da5e754276e954d630de0f530afde20d529239"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                "bytes": 26408,
+                "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+              },
+              "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "stock": {
+            "archive": "dcf8ee8946320c09642bcd77d5a09eece447d4e7b111d1bfdee7713a17a18fc6",
+            "gem": "9c806012c01ecb49eea4d7f36cba857809d61677563537dc2961cdc8c697a187",
+            "gemSpec": "fb24ee6e59770b6c9ad1e7279e4b489a8cf9b522a33d8e01968de80b8c5a8a49",
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "observations": {
+              "installed": {
+                "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+                "caller": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+                "libraries": {
+                  "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                    "bytes": 50520,
+                    "sha256": "6c13c60e5dd5d8e0d34199eaa1da5e754276e954d630de0f530afde20d529239"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                    "bytes": 26408,
+                    "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "receipt": "b267aab7e48366748048333df1b98015051e1bb0617673381eeee75ffb0c2e1f",
+                "stdout": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime\n"
+              },
+              "relocated": {
+                "api": "57c057e0c7f0900bc046dcb65a521369449084f8fd9ab4ba8e309033922f6b45",
+                "caller": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+                "libraries": {
+                  "lib/lean_bridge/workshop/native/linux-x64/liblb_rh_workshop.so": {
+                    "bytes": 50520,
+                    "sha256": "6c13c60e5dd5d8e0d34199eaa1da5e754276e954d630de0f530afde20d529239"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/liblean_bridge_ruby_host_v1.so": {
+                    "bytes": 26408,
+                    "sha256": "31b3214ce83af1cb40ba4e5f3f6b48b4e1db22154e2ea56cea6969569024284a"
+                  },
+                  "lib/lean_bridge/workshop/native/linux-x64/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "receipt": "b267aab7e48366748048333df1b98015051e1bb0617673381eeee75ffb0c2e1f",
+                "stdout": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime\n"
+              }
+            },
+            "ruby": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+            "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+          }
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "independent-installed-station-host-fields",
+  "verifier": "76892e19adde38efb3648bbd0b743d9dbb683470"
+}

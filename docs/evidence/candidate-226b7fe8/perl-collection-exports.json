@@ -1,0 +1,68 @@
+{
+  "builds": [
+    {
+      "pass": "first",
+      "routes": [
+        {
+          "binding": "54c26eff691fbe472fcb68175edce85e00fb17ad4bc7a7774c4fd653dc233e46",
+          "model": "8e950e17daecf46a21587455690e1789d128ed129deb9ac93953d8080d28c4dc",
+          "path": "ordinary-source",
+          "receipt": "71b69ea8106834cbb966af2947bdae12869bb498cd993c43b3930659561a39b4",
+          "signatures": {
+            "array": "lean:Collections.arrayReverseUInt32",
+            "record": "lean:Collections.recordSingle"
+          }
+        },
+        {
+          "binding": "3dda1ea9967684a5c5d67a628736f73e1f9b561e4ebe353253c64bd1eb868586",
+          "model": "109f8b3cd93c1d7cfd67a40bf314abcff1c9278e768d74ca39d7b4f60e7a0340",
+          "path": "reviewed-ir",
+          "receipt": "5a435a5d9a63bbbdcbaeef99e31100dfa066280df80f416aa1bafac058819c7f",
+          "signatures": {
+            "array": "lean:Collections.arrayReverseUInt32",
+            "record": "lean:Collections.recordSingle"
+          }
+        }
+      ]
+    },
+    {
+      "pass": "second",
+      "routes": [
+        {
+          "binding": "54c26eff691fbe472fcb68175edce85e00fb17ad4bc7a7774c4fd653dc233e46",
+          "model": "8e950e17daecf46a21587455690e1789d128ed129deb9ac93953d8080d28c4dc",
+          "path": "ordinary-source",
+          "receipt": "71b69ea8106834cbb966af2947bdae12869bb498cd993c43b3930659561a39b4",
+          "signatures": {
+            "array": "lean:Collections.arrayReverseUInt32",
+            "record": "lean:Collections.recordSingle"
+          }
+        },
+        {
+          "binding": "3dda1ea9967684a5c5d67a628736f73e1f9b561e4ebe353253c64bd1eb868586",
+          "model": "109f8b3cd93c1d7cfd67a40bf314abcff1c9278e768d74ca39d7b4f60e7a0340",
+          "path": "reviewed-ir",
+          "receipt": "5a435a5d9a63bbbdcbaeef99e31100dfa066280df80f416aa1bafac058819c7f",
+          "signatures": {
+            "array": "lean:Collections.arrayReverseUInt32",
+            "record": "lean:Collections.recordSingle"
+          }
+        }
+      ]
+    }
+  ],
+  "caller": "8e413d1dbb177e7785b0da020c7890ed9393e80af91307cef63dff2aa6cb5e89",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 210812336,
+    "conclusion": "success",
+    "digest": "sha256:c19e8b9009d79d11423f57ba52368939a5b2ef829d6b4599d374534e478b1279",
+    "job": 147549203917,
+    "run": 48086751041,
+    "upload": 16183217494
+  },
+  "parent": "065723fb9c3d6acec408e865ec14cacca971b0631694e8c6c197d2c84601f15d",
+  "schemaVersion": 1,
+  "scope": "perl-collection-exports"
+}

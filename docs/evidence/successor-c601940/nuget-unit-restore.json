@@ -1,0 +1,116 @@
+{
+  "caller": {
+    "UnitCaller.cs": "aea30ce02cafe639990f27f486b47591940f680e7ae14ec1c6f494b04639eadb",
+    "UnitCaller.csproj": "46330fa4335c985e1e2b025c749c86d0b1bac98546da57c27233aeae88f18991",
+    "run-dotnet.sh": "6e81e8613831783653c5fe0635ecab7331f58509e8348cdb928e3f77e3f5ee12"
+  },
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "distribution": "ubuntu@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c",
+  "image": "sha256:febc1a2eec1fdaad5db7e542ce1fefaee9656b6e3a177f0c703d616e77b86a62",
+  "parent": "c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5",
+  "routes": [
+    {
+      "archive": "4ee9a6dc0698ee6bbb82d6b62b2a2e6f74b3070f7a260a2f8345f1be0133cf09",
+      "assembly": "7a326953ae8f6dabbfe4974db53ac1c04c7a449afd0005181a65838c8f872b60",
+      "binding": "4625a548b9c211ee419e1ba84526152b1c04ba032b802360b7c17d5dde72957d",
+      "compiled": "7900f4fe2b8f14dff2637519b99d9f76cd8d705b54f0a33ca51966ffbfe74df3",
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "files": {
+        "runtimes/linux-x64/native/libcallables.so": "4e70ac1c5cf240dce21fe4a427f7f16ae1a1e4136b53f64f8e1187f3f3c5e5b5",
+        "runtimes/linux-x64/native/libcomponent_70529187269721ee540b.so": "903862921415cfdb9926216c9fa02e9c99439b52d0b494b2bf44c72283fc15ed",
+        "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "inner": "317d9e79378ec2ce8f59263f440479d7e8b327d06f71377a49148c8bab95755c",
+      "model": "98c7741a1c0932c5d61cbb1287328fd1f0fa086a86698729a50400a68a2089dd",
+      "observation": {
+        "architecture": "x86_64",
+        "libc": "glibc 2.43",
+        "runs": [
+          {
+            "nullRejected": true,
+            "observed": 5,
+            "recovered": true,
+            "sameException": true,
+            "stage": "first"
+          },
+          {
+            "nullRejected": true,
+            "observed": 5,
+            "recovered": true,
+            "sameException": true,
+            "stage": "moved"
+          }
+        ]
+      },
+      "receipt": "e6b1eb930898b481f2da5a885a2219ceb41ababdced8c09ae278a5810c4c24f5",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "stdout": "ca187e5d2fa4199d55d42151256bab11832e820ae0a36c3ec2ed44734ef7593b"
+    },
+    {
+      "archive": "5e26b27585f089dcf3ca6a9b8dfb2f91b66143c7e4aae82ec7ae49a99657f4f4",
+      "assembly": "8979e7b79e7620fb277e227a76baa7485227567cb3c391ff45bc04aa2b6e5870",
+      "binding": "87823312d73d2d765e30be8e7ec3f6175e6dd8b3ca52f9376ce112ee19c389a1",
+      "compiled": "7900f4fe2b8f14dff2637519b99d9f76cd8d705b54f0a33ca51966ffbfe74df3",
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "files": {
+        "runtimes/linux-x64/native/libcallables.so": "4e70ac1c5cf240dce21fe4a427f7f16ae1a1e4136b53f64f8e1187f3f3c5e5b5",
+        "runtimes/linux-x64/native/libcomponent_70529187269721ee540b.so": "903862921415cfdb9926216c9fa02e9c99439b52d0b494b2bf44c72283fc15ed",
+        "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "inner": "f3ea8eaa5adb3692eca898a5d6de98c7cf13634e69b6541456f6de052310086d",
+      "model": "8344eb5df68ed7bf667e011ff382364f4711a4be9ccb61b247a8debec67cea37",
+      "observation": {
+        "architecture": "x86_64",
+        "libc": "glibc 2.43",
+        "runs": [
+          {
+            "nullRejected": true,
+            "observed": 5,
+            "recovered": true,
+            "sameException": true,
+            "stage": "first"
+          },
+          {
+            "nullRejected": true,
+            "observed": 5,
+            "recovered": true,
+            "sameException": true,
+            "stage": "moved"
+          }
+        ]
+      },
+      "receipt": "9fa3d740132f28057517b7cccfd15629457e805c906584b5f23a2312243a32e7",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "stdout": "ca187e5d2fa4199d55d42151256bab11832e820ae0a36c3ec2ed44734ef7593b"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "successor-dotnet-unit-callback-parameter",
+  "tools": {
+    "fxr": "8.0.30",
+    "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+    "sdk": "8.0.424"
+  },
+  "upload": 16596824770,
+  "zip": "0db809991a54a7bbf9fe9dd641d3e952192656ae3f5d0a47fd725d98ac0ea4b9"
+}

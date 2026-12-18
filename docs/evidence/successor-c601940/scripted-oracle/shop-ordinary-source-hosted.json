@@ -1,0 +1,454 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "bytes": 207529032,
+    "digest": "sha256:7887b819142dae88e3009e0c84b211e74c50d81c46e339cad71ea630b5013f67",
+    "job": 150281148388,
+    "run": 48869299929,
+    "upload": 16565998626
+  },
+  "installs": {
+    "python": {
+      "archive": {
+        "bytes": 51397498,
+        "path": "archives/shop_corpus-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "78ed058cc0f147366e3f020762ffe20af7fe0a0a7cd268837dd72f8f18d3309b"
+      },
+      "caller": "0f01743b89670a19a37ad7c4c12de3e1498c7a80d2eaed3c0cede8f8eb020f5a",
+      "cases": 62,
+      "errors": [
+        "shop/negative-nat",
+        "shop/overflow-u32",
+        "shop/bool-as-number",
+        "shop/bad-nested",
+        "shop/bad-record",
+        "shop/wrong-bytes",
+        "shop/wrong-boolean",
+        "shop/overflow-u64",
+        "shop/uint8-below",
+        "shop/uint8-above",
+        "shop/uint16-below",
+        "shop/uint16-above",
+        "shop/int8-below",
+        "shop/int8-above",
+        "shop/int16-below",
+        "shop/int16-above",
+        "shop/int32-below",
+        "shop/int32-above",
+        "shop/float32-wrong-type",
+        "shop/float64-wrong-type"
+      ],
+      "host": "python",
+      "installer": "a186fdabc9fdf87b077e37615a649b0fb7e71ae0de9c3f384ad20eaec57e97e4",
+      "ir": "cd73120942eae7762c4b8ab70666ffa2104a8fb18363903a9c58c51860071b37",
+      "model": "4d4f06626b26322ae91af29bd7ba62e7ec7ebc396c3a56503e0eb38564c58392",
+      "module": "lean_shop",
+      "observation": "c57c862a83c86db095e7dc91c4a636e83c62dca1f8159d1cb3058e8e69a1c569",
+      "positives": {
+        "python/array/ordinary-source/field": [
+          "shop/record"
+        ],
+        "python/array/ordinary-source/parameter": [
+          "shop/array",
+          "shop/empty-array",
+          "shop/nested-array"
+        ],
+        "python/array/ordinary-source/result": [
+          "shop/array",
+          "shop/empty-array",
+          "shop/nested-array"
+        ],
+        "python/bool/ordinary-source/field": [
+          "shop/record"
+        ],
+        "python/bool/ordinary-source/parameter": [
+          "shop/bool"
+        ],
+        "python/bool/ordinary-source/result": [
+          "shop/bool"
+        ],
+        "python/bytes/ordinary-source/parameter": [
+          "shop/bytes",
+          "shop/empty-bytes"
+        ],
+        "python/bytes/ordinary-source/result": [
+          "shop/bytes",
+          "shop/empty-bytes"
+        ],
+        "python/float32/ordinary-source/parameter": [
+          "shop/float32-finite",
+          "shop/float32-zero",
+          "shop/float32-negative-zero",
+          "shop/float32-subnormal",
+          "shop/float32-largest",
+          "shop/float32-positive-infinity",
+          "shop/float32-negative-infinity",
+          "shop/float32-nan"
+        ],
+        "python/float32/ordinary-source/result": [
+          "shop/float32-finite",
+          "shop/float32-zero",
+          "shop/float32-negative-zero",
+          "shop/float32-subnormal",
+          "shop/float32-largest",
+          "shop/float32-positive-infinity",
+          "shop/float32-negative-infinity",
+          "shop/float32-nan"
+        ],
+        "python/float64/ordinary-source/parameter": [
+          "shop/float64-finite",
+          "shop/float64-zero",
+          "shop/float64-negative-zero",
+          "shop/float64-subnormal",
+          "shop/float64-largest",
+          "shop/float64-positive-infinity",
+          "shop/float64-negative-infinity",
+          "shop/float64-nan"
+        ],
+        "python/float64/ordinary-source/result": [
+          "shop/float64-finite",
+          "shop/float64-zero",
+          "shop/float64-negative-zero",
+          "shop/float64-subnormal",
+          "shop/float64-largest",
+          "shop/float64-positive-infinity",
+          "shop/float64-negative-infinity",
+          "shop/float64-nan"
+        ],
+        "python/int/ordinary-source/field": [
+          "shop/record"
+        ],
+        "python/int/ordinary-source/parameter": [
+          "shop/signed-large"
+        ],
+        "python/int/ordinary-source/result": [
+          "shop/signed-large"
+        ],
+        "python/int16/ordinary-source/parameter": [
+          "shop/int16-wrap",
+          "shop/int16-zero"
+        ],
+        "python/int16/ordinary-source/result": [
+          "shop/int16-wrap",
+          "shop/int16-zero"
+        ],
+        "python/int32/ordinary-source/parameter": [
+          "shop/int32-wrap",
+          "shop/int32-zero"
+        ],
+        "python/int32/ordinary-source/result": [
+          "shop/int32-wrap",
+          "shop/int32-zero"
+        ],
+        "python/int64/ordinary-source/parameter": [
+          "shop/i64-wrap"
+        ],
+        "python/int64/ordinary-source/result": [
+          "shop/i64-wrap"
+        ],
+        "python/int8/ordinary-source/parameter": [
+          "shop/int8-wrap",
+          "shop/int8-zero"
+        ],
+        "python/int8/ordinary-source/result": [
+          "shop/int8-wrap",
+          "shop/int8-zero"
+        ],
+        "python/nat/ordinary-source/field": [
+          "shop/record"
+        ],
+        "python/nat/ordinary-source/parameter": [
+          "shop/exact-large",
+          "shop/zero"
+        ],
+        "python/nat/ordinary-source/result": [
+          "shop/exact-large",
+          "shop/zero"
+        ],
+        "python/record/ordinary-source/parameter": [
+          "shop/record"
+        ],
+        "python/record/ordinary-source/result": [
+          "shop/record"
+        ],
+        "python/string/ordinary-source/field": [
+          "shop/record"
+        ],
+        "python/string/ordinary-source/parameter": [
+          "shop/text",
+          "shop/empty-text"
+        ],
+        "python/string/ordinary-source/result": [
+          "shop/text",
+          "shop/empty-text"
+        ],
+        "python/uint16/ordinary-source/parameter": [
+          "shop/uint16-wrap",
+          "shop/uint16-zero"
+        ],
+        "python/uint16/ordinary-source/result": [
+          "shop/uint16-wrap",
+          "shop/uint16-zero"
+        ],
+        "python/uint32/ordinary-source/parameter": [
+          "shop/dependency",
+          "shop/exact-large",
+          "shop/zero",
+          "shop/array"
+        ],
+        "python/uint32/ordinary-source/result": [
+          "shop/dependency"
+        ],
+        "python/uint64/ordinary-source/parameter": [
+          "shop/u64-wrap"
+        ],
+        "python/uint64/ordinary-source/result": [
+          "shop/u64-wrap"
+        ],
+        "python/uint8/ordinary-source/parameter": [
+          "shop/uint8-wrap",
+          "shop/uint8-zero"
+        ],
+        "python/uint8/ordinary-source/result": [
+          "shop/uint8-wrap",
+          "shop/uint8-zero"
+        ],
+        "python/unit/ordinary-source/parameter": [
+          "shop/unit"
+        ],
+        "python/unit/ordinary-source/result": [
+          "shop/unit"
+        ]
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "version": "3.11.18"
+    },
+    "ruby": {
+      "archive": {
+        "bytes": 50127872,
+        "path": "archives/shop-corpus-1.0.0-x86_64-linux.gem",
+        "sha256": "95f353e940ead55a105b6acc3b502d38ab07c71b85dd2803333432e9eabf5c84"
+      },
+      "caller": "c623b3337409f9adc40e077f7ef0d02fb33ac813f50a9e9d35855a18f3c088ec",
+      "cases": 62,
+      "errors": [
+        "shop/negative-nat",
+        "shop/overflow-u32",
+        "shop/bool-as-number",
+        "shop/bad-nested",
+        "shop/bad-record",
+        "shop/wrong-bytes",
+        "shop/wrong-boolean",
+        "shop/overflow-u64",
+        "shop/uint8-below",
+        "shop/uint8-above",
+        "shop/uint16-below",
+        "shop/uint16-above",
+        "shop/int8-below",
+        "shop/int8-above",
+        "shop/int16-below",
+        "shop/int16-above",
+        "shop/int32-below",
+        "shop/int32-above",
+        "shop/float32-wrong-type",
+        "shop/float64-wrong-type"
+      ],
+      "host": "ruby",
+      "installer": "a186fdabc9fdf87b077e37615a649b0fb7e71ae0de9c3f384ad20eaec57e97e4",
+      "ir": "cd73120942eae7762c4b8ab70666ffa2104a8fb18363903a9c58c51860071b37",
+      "model": "4d4f06626b26322ae91af29bd7ba62e7ec7ebc396c3a56503e0eb38564c58392",
+      "module": "LeanBridge::Shop",
+      "observation": "f0e00411dc0e4f05016e99d3a780f24859b34ef81a6667ae6bc39ef363c63028",
+      "positives": {
+        "ruby/array/ordinary-source/field": [
+          "shop/record"
+        ],
+        "ruby/array/ordinary-source/parameter": [
+          "shop/array",
+          "shop/empty-array",
+          "shop/nested-array"
+        ],
+        "ruby/array/ordinary-source/result": [
+          "shop/array",
+          "shop/empty-array",
+          "shop/nested-array"
+        ],
+        "ruby/bool/ordinary-source/field": [
+          "shop/record"
+        ],
+        "ruby/bool/ordinary-source/parameter": [
+          "shop/bool"
+        ],
+        "ruby/bool/ordinary-source/result": [
+          "shop/bool"
+        ],
+        "ruby/bytes/ordinary-source/parameter": [
+          "shop/bytes",
+          "shop/empty-bytes"
+        ],
+        "ruby/bytes/ordinary-source/result": [
+          "shop/bytes",
+          "shop/empty-bytes"
+        ],
+        "ruby/float32/ordinary-source/parameter": [
+          "shop/float32-finite",
+          "shop/float32-zero",
+          "shop/float32-negative-zero",
+          "shop/float32-subnormal",
+          "shop/float32-largest",
+          "shop/float32-positive-infinity",
+          "shop/float32-negative-infinity",
+          "shop/float32-nan"
+        ],
+        "ruby/float32/ordinary-source/result": [
+          "shop/float32-finite",
+          "shop/float32-zero",
+          "shop/float32-negative-zero",
+          "shop/float32-subnormal",
+          "shop/float32-largest",
+          "shop/float32-positive-infinity",
+          "shop/float32-negative-infinity",
+          "shop/float32-nan"
+        ],
+        "ruby/float64/ordinary-source/parameter": [
+          "shop/float64-finite",
+          "shop/float64-zero",
+          "shop/float64-negative-zero",
+          "shop/float64-subnormal",
+          "shop/float64-largest",
+          "shop/float64-positive-infinity",
+          "shop/float64-negative-infinity",
+          "shop/float64-nan"
+        ],
+        "ruby/float64/ordinary-source/result": [
+          "shop/float64-finite",
+          "shop/float64-zero",
+          "shop/float64-negative-zero",
+          "shop/float64-subnormal",
+          "shop/float64-largest",
+          "shop/float64-positive-infinity",
+          "shop/float64-negative-infinity",
+          "shop/float64-nan"
+        ],
+        "ruby/int/ordinary-source/field": [
+          "shop/record"
+        ],
+        "ruby/int/ordinary-source/parameter": [
+          "shop/signed-large"
+        ],
+        "ruby/int/ordinary-source/result": [
+          "shop/signed-large"
+        ],
+        "ruby/int16/ordinary-source/parameter": [
+          "shop/int16-wrap",
+          "shop/int16-zero"
+        ],
+        "ruby/int16/ordinary-source/result": [
+          "shop/int16-wrap",
+          "shop/int16-zero"
+        ],
+        "ruby/int32/ordinary-source/parameter": [
+          "shop/int32-wrap",
+          "shop/int32-zero"
+        ],
+        "ruby/int32/ordinary-source/result": [
+          "shop/int32-wrap",
+          "shop/int32-zero"
+        ],
+        "ruby/int64/ordinary-source/parameter": [
+          "shop/i64-wrap"
+        ],
+        "ruby/int64/ordinary-source/result": [
+          "shop/i64-wrap"
+        ],
+        "ruby/int8/ordinary-source/parameter": [
+          "shop/int8-wrap",
+          "shop/int8-zero"
+        ],
+        "ruby/int8/ordinary-source/result": [
+          "shop/int8-wrap",
+          "shop/int8-zero"
+        ],
+        "ruby/nat/ordinary-source/field": [
+          "shop/record"
+        ],
+        "ruby/nat/ordinary-source/parameter": [
+          "shop/exact-large",
+          "shop/zero"
+        ],
+        "ruby/nat/ordinary-source/result": [
+          "shop/exact-large",
+          "shop/zero"
+        ],
+        "ruby/record/ordinary-source/parameter": [
+          "shop/record"
+        ],
+        "ruby/record/ordinary-source/result": [
+          "shop/record"
+        ],
+        "ruby/string/ordinary-source/field": [
+          "shop/record"
+        ],
+        "ruby/string/ordinary-source/parameter": [
+          "shop/text",
+          "shop/empty-text"
+        ],
+        "ruby/string/ordinary-source/result": [
+          "shop/text",
+          "shop/empty-text"
+        ],
+        "ruby/uint16/ordinary-source/parameter": [
+          "shop/uint16-wrap",
+          "shop/uint16-zero"
+        ],
+        "ruby/uint16/ordinary-source/result": [
+          "shop/uint16-wrap",
+          "shop/uint16-zero"
+        ],
+        "ruby/uint32/ordinary-source/parameter": [
+          "shop/dependency",
+          "shop/exact-large",
+          "shop/zero",
+          "shop/array"
+        ],
+        "ruby/uint32/ordinary-source/result": [
+          "shop/dependency"
+        ],
+        "ruby/uint64/ordinary-source/parameter": [
+          "shop/u64-wrap"
+        ],
+        "ruby/uint64/ordinary-source/result": [
+          "shop/u64-wrap"
+        ],
+        "ruby/uint8/ordinary-source/parameter": [
+          "shop/uint8-wrap",
+          "shop/uint8-zero"
+        ],
+        "ruby/uint8/ordinary-source/result": [
+          "shop/uint8-wrap",
+          "shop/uint8-zero"
+        ],
+        "ruby/unit/ordinary-source/parameter": [
+          "shop/unit"
+        ],
+        "ruby/unit/ordinary-source/result": [
+          "shop/unit"
+        ]
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "version": "3.3.12"
+    }
+  },
+  "library": "shop",
+  "log": "a28ba2d9ce1258bcbea4fde6df6072f3c413fb60c60b75b4779032a1457bbf9c",
+  "model": "4d4f06626b26322ae91af29bd7ba62e7ec7ebc396c3a56503e0eb38564c58392",
+  "oracle": "33312a158f315152c2d11b10d114224f79ead443b83830b9e22c630d56d7e38e",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "python312": "not-observed",
+  "receipt": "61cdca8ca06e7ee1f976c571efba0b79dcae8defc5f9e1c173003aa5c7173171",
+  "route": "ordinary-source",
+  "runs": "20e9f8901790a927e4c46c8be182c1f438f27da9c9d62033421374bd4b59dd75",
+  "scope": "successor-scripted-oracle-primary-installations",
+  "source": "58be5caeaa6dbf9f6a66d9e9a1dc41ccc1d57e6bbcf2bb6687a6345693347581",
+  "verifier": "5aacc062c03e49ce9e27353113e48e0623754a48"
+}

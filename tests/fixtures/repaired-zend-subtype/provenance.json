@@ -1,0 +1,113 @@
+{
+  "control": {
+    "independent": {
+      "builds": {},
+      "comparison": {
+        "subtype": "cb002de04f4d3196b81bae2e87049c7f4ebea99dd26300507e3a6b94d3b447b0"
+      },
+      "hosted": {
+        "attempt": 1,
+        "job": 148489919433,
+        "run": 48356179360,
+        "verifier": "35b5eba1cebacd8287d898b83d60b38860a6dce5"
+      },
+      "log": "9eb35f198790d0f26785511db8325c488c6d9218f02183d6b4d9613c44935431",
+      "uploads": {
+        "receipt": {
+          "bytes": 7360,
+          "digest": "sha256:e39adfbaed0c0cbc700363963af71f6f47dc824e65355b347b05938804349f8c",
+          "id": 16310248873
+        }
+      }
+    },
+    "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "provenance": {
+      "builds": {
+        "subtype": {
+          "ordinary-source": [
+            "76d804910be599b4cf35c70ff0a5f7322ffeb632affb5b129d810230f9c4d68c",
+            "76d804910be599b4cf35c70ff0a5f7322ffeb632affb5b129d810230f9c4d68c"
+          ],
+          "reviewed-ir": [
+            "473758501d74f76a15d984a8db6d8963d301caa26ef9bcf2f359e6e561abc6ea",
+            "473758501d74f76a15d984a8db6d8963d301caa26ef9bcf2f359e6e561abc6ea"
+          ]
+        }
+      },
+      "comparison": {
+        "subtype": "0061e0f8d769f1df45a5ec5ed48d10fcaf3883fcc8d53c94857578dc375ce7ae"
+      },
+      "hosted": {
+        "attempt": 1,
+        "job": 148479162847,
+        "run": 48353212357,
+        "verifier": "ba4c3772c6fed8b2a5f92095c31a7befdef16c20"
+      },
+      "log": "bef044d29a371d713c30d6bd34147cdc012ea492ba3dd437f8b2506a8b36e394",
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 4898184,
+          "digest": "sha256:3dee05bfe2e30875629ae6165c450da96303cf80d4bf8c7e5ac9cb55a66461bf",
+          "id": 16310253526
+        },
+        "reviewed-ir": {
+          "bytes": 5034364,
+          "digest": "sha256:a4bae1df526484520a50a1127b1f2ed5e49170eff235c1792d05fcdd6521057d",
+          "id": 16311070804
+        }
+      }
+    },
+    "records": {
+      "ordinary-source": "4e498a3833d2e45ed731349e8ed2fa8c737e729f5e2317bca8670ba046323163",
+      "reviewed-ir": "4573b40c60d9f63aa40f1cd8d4637423b32b7e79de282c76b74887e99e3eda10"
+    },
+    "reference": "cb002de04f4d3196b81bae2e87049c7f4ebea99dd26300507e3a6b94d3b447b0",
+    "stage": "ea433d8ff2cab65aed2e913d5230bce25505dc476c9dd2617be96a73f27d33de"
+  },
+  "repair": {
+    "independent": null,
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "provenance": {
+      "builds": {
+        "direct-subtype": {
+          "ordinary-source": [
+            "04bc92ba98c95d0e2fdd98070ff7fea993e87f76baaaa5664b6571da2a4faf32",
+            "04bc92ba98c95d0e2fdd98070ff7fea993e87f76baaaa5664b6571da2a4faf32"
+          ],
+          "reviewed-ir": [
+            "9771548e91415967fbf4af4f00f0515b30bfdba72b9ff9e3a97b1155ad2f9095",
+            "9771548e91415967fbf4af4f00f0515b30bfdba72b9ff9e3a97b1155ad2f9095"
+          ]
+        }
+      },
+      "comparison": {
+        "direct-subtype": "fe05ab038b6dac432e403c0e3123603081d2c3e5a6ebc84e784fc62c898d3c2d"
+      },
+      "hosted": {
+        "attempt": 1,
+        "job": 152125220559,
+        "run": 49422190222,
+        "verifier": "b5ec2c3bd55b2570270bc1e96c5c745d0b27a3ff"
+      },
+      "log": "fc6de9c09b6b84d075107a644d4aa33e3a00f7306044e471a3240b49b969b86c",
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 4146548,
+          "digest": "sha256:c59f35165270aebf7fdb7e188ea92d5f5c08cc08fdae82942638594690a7f906",
+          "id": 16825238809
+        },
+        "reviewed-ir": {
+          "bytes": 4209366,
+          "digest": "sha256:06e4845776ca1eea844704fb93058c859fcc3ebf313a12c82e6e028715d3325e",
+          "id": 16825178992
+        }
+      }
+    },
+    "records": {
+      "ordinary-source": "9893903ec3ad63096318e281eb60a3f49e108e545985bca3c15039bb184a699b",
+      "reviewed-ir": "3bb604e45ad049909299da5228b4eb6077778fc15f7127d09202e3e9a63240dc"
+    },
+    "reference": "cb002de04f4d3196b81bae2e87049c7f4ebea99dd26300507e3a6b94d3b447b0",
+    "stage": "51b3dcf99c9211c6e68dd9481d395ac99b0a15480c00d7941f02768faa8a09fd"
+  }
+}

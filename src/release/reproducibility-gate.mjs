@@ -21,10 +21,9 @@ import {
 import { arch, platform } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
-import { buildCanonicalProject, processBuildRunner } from "../build/canonical-build.mjs";
+import { buildCanonicalProject, inspectUniversalFixture, processBuildRunner } from "../build/canonical-build.mjs";
 import { canonicalJson } from "../capsule/node.mjs";
 import { publicRepositoryIdentity } from "./source-identity.mjs";
-import { analyzeLeanProject } from "../analyze/lean-project.mjs";
 import { readVerifiedCanonicalBundle } from "./canonical-bundle-input.mjs";
 import { ReleaseCandidateState } from "./release-candidate-state.mjs";
 import { parsePublicationIndex } from "./release-rehearsal.mjs";
@@ -545,7 +544,7 @@ export const runReproducibilityGate = async ({
 	, environment = process.env
 	, runner = processBuildRunner
 	, build = buildCanonicalProject
-	, analyze = analyzeLeanProject
+	, analyze = async (root, options) => (await inspectUniversalFixture(root, options.signal)).analysis
 	, sourcePreparer = prepareCleanGitSources
 	, now = () => Date.now()
 	, targets = []

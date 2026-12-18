@@ -1,0 +1,1582 @@
+{
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "provenance": {
+    "comparison": "a1f7d4f8296ba8f27c37cd539efe8cc316db5029c31a6125d2cc31cb3b5562ce",
+    "hosted": {
+      "attempt": 1,
+      "job": 151589993392,
+      "run": 49271309068
+    },
+    "kind": "authenticated-repaired-producer",
+    "log": "b22eaa914811a3d3a522349290d85622541b48f586afb1b454f7830187cdda48",
+    "uploads": {
+      "ordinary": {
+        "bytes": 55400193,
+        "digest": "sha256:6c30435e5bf7a0a2ecd8f494b82e08bdcdef2d3926093223438c12df8c6d032d",
+        "id": 16742963624
+      },
+      "reviewed": {
+        "bytes": 56187144,
+        "digest": "sha256:7ca3c739ad0560bcfa7beca7db52304421c0388ab81237baec3bedc443866108",
+        "id": 16742963639
+      }
+    }
+  },
+  "records": {
+    "ordinary": {
+      "captures": [
+        {
+          "archive": {
+            "bytes": 51607078,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "a1fa49ebc428a75ad47b95dec95e7a8fed28f290cf7a10c33ed0ed783da83e8f"
+          },
+          "author": "3255ccbb482462e5791afec9275812a73fae46df7fd4431b09dfe39f04b09058",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "component": "031f03ecef537552193fefcf8556ad8320298f817fb384bcbdb8e462d3a512ed",
+          "config": "f0142ff1bb3fc16f9824ec539cb2aa8bde7ecc29e6a2d40578d15fbc4df3a19c",
+          "lakeMode": "original-lock-absent",
+          "manifest": "d56caec15585be00368ec0d9cb1b6605d59384fb19211e83e531bc0cf12a9165",
+          "model": "39393b152760855770f0a6a130a795a4d924146b457fe7f01541a752a31090f9",
+          "output": "604addaed73de0d75907314dc7be3dd88ae9979d22cfd31a410cbc92f412d0f0",
+          "pass": "first",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "f8f6b203d7f04bb98d6f5dc7b0e7dadf6771d7e2cc46c7c40b308d097d4b54e3",
+          "review": null,
+          "route": "ordinary",
+          "targets": [
+            "pypi"
+          ],
+          "tree": "734266d6a0fa561f12f10b3e35b492ab2764f37bcd868a8909c4dd138f16f6bc"
+        },
+        {
+          "archive": {
+            "bytes": 51607078,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "a1fa49ebc428a75ad47b95dec95e7a8fed28f290cf7a10c33ed0ed783da83e8f"
+          },
+          "author": "60b58f3d5e09865d018940423abe6b6317191e957aa5ae589b7db085d9cf1f0f",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "component": "031f03ecef537552193fefcf8556ad8320298f817fb384bcbdb8e462d3a512ed",
+          "config": "f0142ff1bb3fc16f9824ec539cb2aa8bde7ecc29e6a2d40578d15fbc4df3a19c",
+          "lakeMode": "original-lock-absent",
+          "manifest": "d56caec15585be00368ec0d9cb1b6605d59384fb19211e83e531bc0cf12a9165",
+          "model": "39393b152760855770f0a6a130a795a4d924146b457fe7f01541a752a31090f9",
+          "output": "ef630776bdaa566007e1331aeccd9e5cce034c0e9b1091abb75835ff6b41d12a",
+          "pass": "second",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "f8f6b203d7f04bb98d6f5dc7b0e7dadf6771d7e2cc46c7c40b308d097d4b54e3",
+          "review": null,
+          "route": "ordinary",
+          "targets": [
+            "pypi"
+          ],
+          "tree": "734266d6a0fa561f12f10b3e35b492ab2764f37bcd868a8909c4dd138f16f6bc"
+        }
+      ],
+      "data": "9f5ea887d7638b1027236d0cd6678ca61301c8be8b77d7e1665136750dbe12a1",
+      "group": {
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "route": "ordinary",
+        "sources": {
+          "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "review": "c681efea6ec29bdc9eaadbfe573c120560313b0fc6f5ba6a5d2e688bcadd6ece",
+          "tree": "57981109999718d220200334642febf45455ed6fc0359524ffb2f07124d7ce31"
+        },
+        "trials": [
+          {
+            "capture": "ecc1687993346a7af4c3ff9a51ee0d7a6de707dd6e5da211c0658ece61933f7e",
+            "opened": "8d3685e456d9bc0c4753e7ac556308b8a9ab4d40d158084a9ec3e99fafa90792",
+            "semantic": "9f5ea887d7638b1027236d0cd6678ca61301c8be8b77d7e1665136750dbe12a1"
+          },
+          {
+            "capture": "a5d39827a71205c7f51e8b70f8fa5ab41cf710813c711ffd7307b8d00e58acd5",
+            "opened": "8d3685e456d9bc0c4753e7ac556308b8a9ab4d40d158084a9ec3e99fafa90792",
+            "semantic": "9f5ea887d7638b1027236d0cd6678ca61301c8be8b77d7e1665136750dbe12a1"
+          }
+        ],
+        "verifier": "eecc0ed551e0f09cc8677c405b796111172cf8b0"
+      },
+      "opened": {
+        "facts": {
+          "archive": {
+            "bytes": 51607078,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "a1fa49ebc428a75ad47b95dec95e7a8fed28f290cf7a10c33ed0ed783da83e8f"
+          },
+          "binding": "e57eb5e477f6301ef18d2f092b4ed409e9330c2bdda10704d9649fae133e1c80",
+          "component": "031f03ecef537552193fefcf8556ad8320298f817fb384bcbdb8e462d3a512ed",
+          "inner": "b181873ffa2a41591dde1b0136e53543eb4fd8e45b2d9d4905a153c51632f4c6",
+          "libraries": {
+            "libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+          },
+          "model": "39393b152760855770f0a6a130a795a4d924146b457fe7f01541a752a31090f9",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "734266d6a0fa561f12f10b3e35b492ab2764f37bcd868a8909c4dd138f16f6bc"
+        },
+        "files": {
+          "lean_nominalprimitivesubtypes/__init__.py": {
+            "bytes": 53688,
+            "sha256": "fc7248154f5014bc65f5cbc67b74a9f154a7bd8dca0c2f4d3ec0abd8e7ca7b0d"
+          },
+          "lean_nominalprimitivesubtypes/__init__.pyi": {
+            "bytes": 53267,
+            "sha256": "30e2b70cbb17affad83acfcc6d39e69cced45cec5ef08b6521a5fbb198e0ac54"
+          },
+          "lean_nominalprimitivesubtypes/_native.py": {
+            "bytes": 32324,
+            "sha256": "f8c81d80cfe388b8737d5f46faeb9409cba8d0d17b5f01914ccaa12c7ebc2250"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/README.md": {
+            "bytes": 57030,
+            "sha256": "670046d261fdbeb68c12adfc9e29c8fe3fe2ee39a1a717c5904601c30aabac5c"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/binding-manifest.json": {
+            "bytes": 1552,
+            "sha256": "0e003bf739f10fcc53448f69064f4ec54939e7d97c9be6be4fe9d1f018c1498f"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/allocation-guard.h": {
+            "bytes": 1309,
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/artifacts.json": {
+            "bytes": 1542,
+            "sha256": "6b258bd7383a78270461c8c56a3e46fad403de87be9f319ae2115ee567940338"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/binding-ir.json": {
+            "bytes": 398585,
+            "sha256": "f643c751688c224c38ae7c2be254ff0e486638ec16b7fe78f147ee18402bdfca"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/component.h": {
+            "bytes": 26954,
+            "sha256": "6429bc779591f9808f4daaf387df12f8f0706ee1bbd6be4a1be60228faf89029"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/generated.lean": {
+            "bytes": 106146,
+            "sha256": "2ffaa9aa9877dcf5c5f96c555cbeda97f90a6cc25a5f1a019c2dcee6502c04b1"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/metadata.json": {
+            "bytes": 1295811,
+            "sha256": "209eea6b2e0ab28dede57d02dca9d462f22d2a2123ad86f62479d10b4457a210"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/model.json": {
+            "bytes": 1541423,
+            "sha256": "39393b152760855770f0a6a130a795a4d924146b457fe7f01541a752a31090f9"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/native-component.json": {
+            "bytes": 183793,
+            "sha256": "031f03ecef537552193fefcf8556ad8320298f817fb384bcbdb8e462d3a512ed"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/include/nominalprimitivesubtypes.h": {
+            "bytes": 14076,
+            "sha256": "1a913947553ea198ed09143819b782bad9932e0f53007dcff7c6b16319d4b1e9"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/native-c-adapter.json": {
+            "bytes": 1432,
+            "sha256": "7160cebd27c7770d7a626b6ca568f771717816b6d56e7e526aef1b2c408076ee"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/package-receipt.json": {
+            "bytes": 187116,
+            "sha256": "b181873ffa2a41591dde1b0136e53543eb4fd8e45b2d9d4905a153c51632f4c6"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/runtime.json": {
+            "bytes": 1466,
+            "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": {
+            "bytes": 399760,
+            "sha256": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": {
+            "bytes": 196712,
+            "sha256": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+          },
+          "lean_nominalprimitivesubtypes/py.typed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/METADATA": {
+            "bytes": 57457,
+            "sha256": "c442220a66085c0fd2f9b14de5ef36e698eff10a3b4f4a5835e0d108dc7ffa59"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/RECORD": {
+            "bytes": 3687,
+            "sha256": "a87eecee6cb28aedd1ce454104c1fafc992bbf9d03a3a8c0f22815e2db414d20"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/WHEEL": {
+            "bytes": 117,
+            "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSE": {
+            "bytes": 9160,
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSES": {
+            "bytes": 81854,
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE": {
+            "bytes": 1093,
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices.json": {
+            "bytes": 90010,
+            "sha256": "9690ffb029ffcfb8c23d60148457efda956eede3098a4979f2e7a9a608922de3"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt": {
+            "bytes": 1093,
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/top_level.txt": {
+            "bytes": 30,
+            "sha256": "5df65ca4b23386dab94aac0e6b6af95c0709df679e2c30483eedf75eb82a3f49"
+          }
+        }
+      },
+      "stock": {
+        "archives": [
+          {
+            "file": "nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "name": "nominalprimitivesubtypes",
+            "requested": true,
+            "sha256": "a1fa49ebc428a75ad47b95dec95e7a8fed28f290cf7a10c33ed0ed783da83e8f",
+            "version": "1.0.0"
+          }
+        ],
+        "callers": {
+          "boundary": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+          "consumer": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+          "observe": "91671dfdda956c1a41ea748763d10397591f38f3f15a695267a9c83800e5370b"
+        },
+        "floors": [
+          {
+            "abi": "311",
+            "files": {
+              "lean_nominalprimitivesubtypes/__init__.py": {
+                "bytes": 53688,
+                "sha256": "fc7248154f5014bc65f5cbc67b74a9f154a7bd8dca0c2f4d3ec0abd8e7ca7b0d"
+              },
+              "lean_nominalprimitivesubtypes/__init__.pyi": {
+                "bytes": 53267,
+                "sha256": "30e2b70cbb17affad83acfcc6d39e69cced45cec5ef08b6521a5fbb198e0ac54"
+              },
+              "lean_nominalprimitivesubtypes/_native.py": {
+                "bytes": 32324,
+                "sha256": "f8c81d80cfe388b8737d5f46faeb9409cba8d0d17b5f01914ccaa12c7ebc2250"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/README.md": {
+                "bytes": 57030,
+                "sha256": "670046d261fdbeb68c12adfc9e29c8fe3fe2ee39a1a717c5904601c30aabac5c"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/binding-manifest.json": {
+                "bytes": 1552,
+                "sha256": "0e003bf739f10fcc53448f69064f4ec54939e7d97c9be6be4fe9d1f018c1498f"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/allocation-guard.h": {
+                "bytes": 1309,
+                "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/artifacts.json": {
+                "bytes": 1542,
+                "sha256": "6b258bd7383a78270461c8c56a3e46fad403de87be9f319ae2115ee567940338"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/binding-ir.json": {
+                "bytes": 398585,
+                "sha256": "f643c751688c224c38ae7c2be254ff0e486638ec16b7fe78f147ee18402bdfca"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/component.h": {
+                "bytes": 26954,
+                "sha256": "6429bc779591f9808f4daaf387df12f8f0706ee1bbd6be4a1be60228faf89029"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/generated.lean": {
+                "bytes": 106146,
+                "sha256": "2ffaa9aa9877dcf5c5f96c555cbeda97f90a6cc25a5f1a019c2dcee6502c04b1"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/metadata.json": {
+                "bytes": 1295811,
+                "sha256": "209eea6b2e0ab28dede57d02dca9d462f22d2a2123ad86f62479d10b4457a210"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/model.json": {
+                "bytes": 1541423,
+                "sha256": "39393b152760855770f0a6a130a795a4d924146b457fe7f01541a752a31090f9"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/native-component.json": {
+                "bytes": 183793,
+                "sha256": "031f03ecef537552193fefcf8556ad8320298f817fb384bcbdb8e462d3a512ed"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/include/nominalprimitivesubtypes.h": {
+                "bytes": 14076,
+                "sha256": "1a913947553ea198ed09143819b782bad9932e0f53007dcff7c6b16319d4b1e9"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/native-c-adapter.json": {
+                "bytes": 1432,
+                "sha256": "7160cebd27c7770d7a626b6ca568f771717816b6d56e7e526aef1b2c408076ee"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/package-receipt.json": {
+                "bytes": 187116,
+                "sha256": "b181873ffa2a41591dde1b0136e53543eb4fd8e45b2d9d4905a153c51632f4c6"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": {
+                "bytes": 399760,
+                "sha256": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": {
+                "bytes": 196712,
+                "sha256": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+              },
+              "lean_nominalprimitivesubtypes/py.typed": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/INSTALLER": {
+                "bytes": 4,
+                "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/METADATA": {
+                "bytes": 57457,
+                "sha256": "c442220a66085c0fd2f9b14de5ef36e698eff10a3b4f4a5835e0d108dc7ffa59"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/RECORD": {
+                "bytes": 3928,
+                "sha256": "361840248d7f15b1d5a7705501af9ccf93a611c228e064b9324aa16b1b590f37"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/REQUESTED": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/WHEEL": {
+                "bytes": 117,
+                "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices.json": {
+                "bytes": 90010,
+                "sha256": "9690ffb029ffcfb8c23d60148457efda956eede3098a4979f2e7a9a608922de3"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/top_level.txt": {
+                "bytes": 30,
+                "sha256": "5df65ca4b23386dab94aac0e6b6af95c0709df679e2c30483eedf75eb82a3f49"
+              }
+            },
+            "observations": {
+              "installed": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              },
+              "relocated": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              }
+            },
+            "pip": "26.3.1",
+            "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "pythonLibrary": "995eccc4f42fe3ef70490298bfbe4f04151049a9368f80423bd3db5b9eadc581",
+            "requested": [
+              "nominalprimitivesubtypes==1.0.0"
+            ],
+            "selected": [
+              {
+                "file": "nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "name": "nominalprimitivesubtypes",
+                "requested": true,
+                "sha256": "a1fa49ebc428a75ad47b95dec95e7a8fed28f290cf7a10c33ed0ed783da83e8f",
+                "version": "1.0.0"
+              }
+            ],
+            "sourceRemoved": true,
+            "version": "Python 3.11.18"
+          },
+          {
+            "abi": "312",
+            "files": {
+              "lean_nominalprimitivesubtypes/__init__.py": {
+                "bytes": 53688,
+                "sha256": "fc7248154f5014bc65f5cbc67b74a9f154a7bd8dca0c2f4d3ec0abd8e7ca7b0d"
+              },
+              "lean_nominalprimitivesubtypes/__init__.pyi": {
+                "bytes": 53267,
+                "sha256": "30e2b70cbb17affad83acfcc6d39e69cced45cec5ef08b6521a5fbb198e0ac54"
+              },
+              "lean_nominalprimitivesubtypes/_native.py": {
+                "bytes": 32324,
+                "sha256": "f8c81d80cfe388b8737d5f46faeb9409cba8d0d17b5f01914ccaa12c7ebc2250"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/README.md": {
+                "bytes": 57030,
+                "sha256": "670046d261fdbeb68c12adfc9e29c8fe3fe2ee39a1a717c5904601c30aabac5c"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/binding-manifest.json": {
+                "bytes": 1552,
+                "sha256": "0e003bf739f10fcc53448f69064f4ec54939e7d97c9be6be4fe9d1f018c1498f"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/allocation-guard.h": {
+                "bytes": 1309,
+                "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/artifacts.json": {
+                "bytes": 1542,
+                "sha256": "6b258bd7383a78270461c8c56a3e46fad403de87be9f319ae2115ee567940338"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/binding-ir.json": {
+                "bytes": 398585,
+                "sha256": "f643c751688c224c38ae7c2be254ff0e486638ec16b7fe78f147ee18402bdfca"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/component.h": {
+                "bytes": 26954,
+                "sha256": "6429bc779591f9808f4daaf387df12f8f0706ee1bbd6be4a1be60228faf89029"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/generated.lean": {
+                "bytes": 106146,
+                "sha256": "2ffaa9aa9877dcf5c5f96c555cbeda97f90a6cc25a5f1a019c2dcee6502c04b1"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/metadata.json": {
+                "bytes": 1295811,
+                "sha256": "209eea6b2e0ab28dede57d02dca9d462f22d2a2123ad86f62479d10b4457a210"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/model.json": {
+                "bytes": 1541423,
+                "sha256": "39393b152760855770f0a6a130a795a4d924146b457fe7f01541a752a31090f9"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/native-component.json": {
+                "bytes": 183793,
+                "sha256": "031f03ecef537552193fefcf8556ad8320298f817fb384bcbdb8e462d3a512ed"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/include/nominalprimitivesubtypes.h": {
+                "bytes": 14076,
+                "sha256": "1a913947553ea198ed09143819b782bad9932e0f53007dcff7c6b16319d4b1e9"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/native-c-adapter.json": {
+                "bytes": 1432,
+                "sha256": "7160cebd27c7770d7a626b6ca568f771717816b6d56e7e526aef1b2c408076ee"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/package-receipt.json": {
+                "bytes": 187116,
+                "sha256": "b181873ffa2a41591dde1b0136e53543eb4fd8e45b2d9d4905a153c51632f4c6"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": {
+                "bytes": 399760,
+                "sha256": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": {
+                "bytes": 196712,
+                "sha256": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+              },
+              "lean_nominalprimitivesubtypes/py.typed": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/INSTALLER": {
+                "bytes": 4,
+                "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/METADATA": {
+                "bytes": 57457,
+                "sha256": "c442220a66085c0fd2f9b14de5ef36e698eff10a3b4f4a5835e0d108dc7ffa59"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/RECORD": {
+                "bytes": 3928,
+                "sha256": "361840248d7f15b1d5a7705501af9ccf93a611c228e064b9324aa16b1b590f37"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/REQUESTED": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/WHEEL": {
+                "bytes": 117,
+                "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices.json": {
+                "bytes": 90010,
+                "sha256": "9690ffb029ffcfb8c23d60148457efda956eede3098a4979f2e7a9a608922de3"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/top_level.txt": {
+                "bytes": 30,
+                "sha256": "5df65ca4b23386dab94aac0e6b6af95c0709df679e2c30483eedf75eb82a3f49"
+              }
+            },
+            "observations": {
+              "installed": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              },
+              "relocated": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "c3dd8dda958e3cb502abb78ca7f11b8566344698595433352a980693948a282b"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              }
+            },
+            "pip": "26.3.1",
+            "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "pythonLibrary": "6b550ef114fe0c5ee457943b834a5bbb5d7c91917985d147b8e41be8ac8d297e",
+            "requested": [
+              "nominalprimitivesubtypes==1.0.0"
+            ],
+            "selected": [
+              {
+                "file": "nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "name": "nominalprimitivesubtypes",
+                "requested": true,
+                "sha256": "a1fa49ebc428a75ad47b95dec95e7a8fed28f290cf7a10c33ed0ed783da83e8f",
+                "version": "1.0.0"
+              }
+            ],
+            "sourceRemoved": true,
+            "version": "Python 3.12.16"
+          }
+        ],
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "route": "ordinary"
+      }
+    },
+    "reviewed": {
+      "captures": [
+        {
+          "archive": {
+            "bytes": 51623983,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "ddfbbf9f584ef1817d68ed900a93d43960bd22ed813fc82796233d88f90d4fef"
+          },
+          "author": "352dae4d7a29f0eed38298783431187916f5fb8de871ef51033163b3b33f133c",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "component": "3a0681367ccd8e1ca807d14c4656573cde4d3286b274420de36c391488e92257",
+          "config": "e4cea64b12ef1a6a0538dc68834d2fefcad8630aee3caec1c0875ef7bd8bf0e4",
+          "lakeMode": "original-lock-absent",
+          "manifest": "caa11c80ea8e5f56a797f3964ffd1d0dea76e3e997eb4dd3c3b5f65f363e9d6b",
+          "model": "ed5376436139084e30edf8f6d5aa75391dda6635a032aedcd36c0af5ca492947",
+          "output": "b4b2538a79708c3d4a54cf7383955f0ac6584082237ec67df704498c62d28b5e",
+          "pass": "first",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "a33b2c967493f21bcaba49b1a911c393f421669fc2aeeabc849c6a27a03c43f6",
+          "review": "c681efea6ec29bdc9eaadbfe573c120560313b0fc6f5ba6a5d2e688bcadd6ece",
+          "route": "reviewed",
+          "targets": [
+            "pypi"
+          ],
+          "tree": "5fbdeeb350a76579879e3e84187dcd06aba570d1a85fbcbc5e3bfdfcbbff4cb6"
+        },
+        {
+          "archive": {
+            "bytes": 51623983,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "ddfbbf9f584ef1817d68ed900a93d43960bd22ed813fc82796233d88f90d4fef"
+          },
+          "author": "a52f48504380c2413d6f42994a1c6cd277c97843ff7d683ed5477f1559600e1d",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "component": "3a0681367ccd8e1ca807d14c4656573cde4d3286b274420de36c391488e92257",
+          "config": "e4cea64b12ef1a6a0538dc68834d2fefcad8630aee3caec1c0875ef7bd8bf0e4",
+          "lakeMode": "original-lock-absent",
+          "manifest": "caa11c80ea8e5f56a797f3964ffd1d0dea76e3e997eb4dd3c3b5f65f363e9d6b",
+          "model": "ed5376436139084e30edf8f6d5aa75391dda6635a032aedcd36c0af5ca492947",
+          "output": "3b1acf33ba6cfcbbaefb843251876600d512c87153361a5b8820a7a33dbc532e",
+          "pass": "second",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "a33b2c967493f21bcaba49b1a911c393f421669fc2aeeabc849c6a27a03c43f6",
+          "review": "c681efea6ec29bdc9eaadbfe573c120560313b0fc6f5ba6a5d2e688bcadd6ece",
+          "route": "reviewed",
+          "targets": [
+            "pypi"
+          ],
+          "tree": "5fbdeeb350a76579879e3e84187dcd06aba570d1a85fbcbc5e3bfdfcbbff4cb6"
+        }
+      ],
+      "data": "a760c92ec15bb09ac2d97ea87b0d2b58789483346ba5b54fbffc699a7ecf11d9",
+      "group": {
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "route": "reviewed",
+        "sources": {
+          "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "review": "c681efea6ec29bdc9eaadbfe573c120560313b0fc6f5ba6a5d2e688bcadd6ece",
+          "tree": "57981109999718d220200334642febf45455ed6fc0359524ffb2f07124d7ce31"
+        },
+        "trials": [
+          {
+            "capture": "0d8eb77361764bae57baf89fc41017e14e7fedfe35b2fe738502f706d4006dc7",
+            "opened": "381d587a591ef02d300bb744f1dcdd9e7f736b6918b80c5bafaa845e03b9de7d",
+            "semantic": "a760c92ec15bb09ac2d97ea87b0d2b58789483346ba5b54fbffc699a7ecf11d9"
+          },
+          {
+            "capture": "b6453027e3a30f762434558a853a5604de78b4692aaa443a10fcb1f0c43e61c7",
+            "opened": "381d587a591ef02d300bb744f1dcdd9e7f736b6918b80c5bafaa845e03b9de7d",
+            "semantic": "a760c92ec15bb09ac2d97ea87b0d2b58789483346ba5b54fbffc699a7ecf11d9"
+          }
+        ],
+        "verifier": "eecc0ed551e0f09cc8677c405b796111172cf8b0"
+      },
+      "opened": {
+        "facts": {
+          "archive": {
+            "bytes": 51623983,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "ddfbbf9f584ef1817d68ed900a93d43960bd22ed813fc82796233d88f90d4fef"
+          },
+          "binding": "57f4f68694b5fde616da68c56901071ce2dc80bf53f95f1e826a66f2520199f8",
+          "component": "3a0681367ccd8e1ca807d14c4656573cde4d3286b274420de36c391488e92257",
+          "inner": "b574c61e4e16b3f17bb272317c6dfab0769a275f9036afc06054175be6719bba",
+          "libraries": {
+            "libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+          },
+          "model": "ed5376436139084e30edf8f6d5aa75391dda6635a032aedcd36c0af5ca492947",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "5fbdeeb350a76579879e3e84187dcd06aba570d1a85fbcbc5e3bfdfcbbff4cb6"
+        },
+        "files": {
+          "lean_nominalprimitivesubtypes/__init__.py": {
+            "bytes": 54348,
+            "sha256": "f78868af3302b971ad42212eec5bf888b39d6d08fc54faff165dae9a63b7331c"
+          },
+          "lean_nominalprimitivesubtypes/__init__.pyi": {
+            "bytes": 53897,
+            "sha256": "8e9c004dfd65ce2c80c34417ab4c3f0eeb8707e65c085f8ea6fbffb3e13b6463"
+          },
+          "lean_nominalprimitivesubtypes/_native.py": {
+            "bytes": 32324,
+            "sha256": "be1bb070987064a2488f16399f68a9c3850a2ad177634ac5aca787750cd56334"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/README.md": {
+            "bytes": 57630,
+            "sha256": "36eb9b163c81d1dc96f45266583f0842301f700ce0077d7b5d13b5c0cf39f5fc"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/binding-manifest.json": {
+            "bytes": 1552,
+            "sha256": "5963d0d55be5c36ecb6af1eb1314a44dd349d27236165230dab46a14dbba9816"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/allocation-guard.h": {
+            "bytes": 1309,
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/artifacts.json": {
+            "bytes": 1541,
+            "sha256": "59242147fa8164989b2c32967f37391ff78523fd2955d7fba3a0fab002c8a2c8"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/binding-ir.json": {
+            "bytes": 399112,
+            "sha256": "49be183069eae308c4c65254ddaa743e8d0c6333e6c76e8489d6e4f71ec3df65"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/component.h": {
+            "bytes": 26954,
+            "sha256": "6429bc779591f9808f4daaf387df12f8f0706ee1bbd6be4a1be60228faf89029"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/generated.lean": {
+            "bytes": 106146,
+            "sha256": "2ffaa9aa9877dcf5c5f96c555cbeda97f90a6cc25a5f1a019c2dcee6502c04b1"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/metadata.json": {
+            "bytes": 1295811,
+            "sha256": "4b9f7b75d3e4f933de3d5a7209bcba396e592f898be4637c8813db2c0da9f70d"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/model.json": {
+            "bytes": 1777453,
+            "sha256": "ed5376436139084e30edf8f6d5aa75391dda6635a032aedcd36c0af5ca492947"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/component/native-component.json": {
+            "bytes": 419296,
+            "sha256": "3a0681367ccd8e1ca807d14c4656573cde4d3286b274420de36c391488e92257"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/include/nominalprimitivesubtypes.h": {
+            "bytes": 14106,
+            "sha256": "0bb033b9dded3b008fbe87f73b4c27e4b8c03dc891ef9e08d3f4378130aa3120"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/native-c-adapter.json": {
+            "bytes": 1432,
+            "sha256": "41d4aea98658f8e181fb954f7049670f4cb5f898874126776efdf15dc952a400"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/package-receipt.json": {
+            "bytes": 422618,
+            "sha256": "b574c61e4e16b3f17bb272317c6dfab0769a275f9036afc06054175be6719bba"
+          },
+          "lean_nominalprimitivesubtypes/lean_bridge/runtime.json": {
+            "bytes": 1466,
+            "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": {
+            "bytes": 399760,
+            "sha256": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": {
+            "bytes": 196712,
+            "sha256": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+          },
+          "lean_nominalprimitivesubtypes/py.typed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/METADATA": {
+            "bytes": 58057,
+            "sha256": "14e512011bb0955cbdb3872b041c12131f1158fafe176e41890c9a551bcd521d"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/RECORD": {
+            "bytes": 3686,
+            "sha256": "f50423d306a17e34e3a42f61dc85e038d1186b039e7e091d6c5a5cd368453c59"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/WHEEL": {
+            "bytes": 117,
+            "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSE": {
+            "bytes": 9160,
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSES": {
+            "bytes": 81854,
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE": {
+            "bytes": 1093,
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices.json": {
+            "bytes": 2127,
+            "sha256": "d2f3f767fde7373831412e8b926bb6ddf5614312c2b2c897ea67a6d1e80e57fb"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt": {
+            "bytes": 1093,
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          "nominalprimitivesubtypes-1.0.0.dist-info/top_level.txt": {
+            "bytes": 30,
+            "sha256": "5df65ca4b23386dab94aac0e6b6af95c0709df679e2c30483eedf75eb82a3f49"
+          }
+        }
+      },
+      "stock": {
+        "archives": [
+          {
+            "file": "nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "name": "nominalprimitivesubtypes",
+            "requested": true,
+            "sha256": "ddfbbf9f584ef1817d68ed900a93d43960bd22ed813fc82796233d88f90d4fef",
+            "version": "1.0.0"
+          }
+        ],
+        "callers": {
+          "boundary": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+          "consumer": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+          "observe": "91671dfdda956c1a41ea748763d10397591f38f3f15a695267a9c83800e5370b"
+        },
+        "floors": [
+          {
+            "abi": "311",
+            "files": {
+              "lean_nominalprimitivesubtypes/__init__.py": {
+                "bytes": 54348,
+                "sha256": "f78868af3302b971ad42212eec5bf888b39d6d08fc54faff165dae9a63b7331c"
+              },
+              "lean_nominalprimitivesubtypes/__init__.pyi": {
+                "bytes": 53897,
+                "sha256": "8e9c004dfd65ce2c80c34417ab4c3f0eeb8707e65c085f8ea6fbffb3e13b6463"
+              },
+              "lean_nominalprimitivesubtypes/_native.py": {
+                "bytes": 32324,
+                "sha256": "be1bb070987064a2488f16399f68a9c3850a2ad177634ac5aca787750cd56334"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/README.md": {
+                "bytes": 57630,
+                "sha256": "36eb9b163c81d1dc96f45266583f0842301f700ce0077d7b5d13b5c0cf39f5fc"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/binding-manifest.json": {
+                "bytes": 1552,
+                "sha256": "5963d0d55be5c36ecb6af1eb1314a44dd349d27236165230dab46a14dbba9816"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/allocation-guard.h": {
+                "bytes": 1309,
+                "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/artifacts.json": {
+                "bytes": 1541,
+                "sha256": "59242147fa8164989b2c32967f37391ff78523fd2955d7fba3a0fab002c8a2c8"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/binding-ir.json": {
+                "bytes": 399112,
+                "sha256": "49be183069eae308c4c65254ddaa743e8d0c6333e6c76e8489d6e4f71ec3df65"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/component.h": {
+                "bytes": 26954,
+                "sha256": "6429bc779591f9808f4daaf387df12f8f0706ee1bbd6be4a1be60228faf89029"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/generated.lean": {
+                "bytes": 106146,
+                "sha256": "2ffaa9aa9877dcf5c5f96c555cbeda97f90a6cc25a5f1a019c2dcee6502c04b1"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/metadata.json": {
+                "bytes": 1295811,
+                "sha256": "4b9f7b75d3e4f933de3d5a7209bcba396e592f898be4637c8813db2c0da9f70d"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/model.json": {
+                "bytes": 1777453,
+                "sha256": "ed5376436139084e30edf8f6d5aa75391dda6635a032aedcd36c0af5ca492947"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/native-component.json": {
+                "bytes": 419296,
+                "sha256": "3a0681367ccd8e1ca807d14c4656573cde4d3286b274420de36c391488e92257"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/include/nominalprimitivesubtypes.h": {
+                "bytes": 14106,
+                "sha256": "0bb033b9dded3b008fbe87f73b4c27e4b8c03dc891ef9e08d3f4378130aa3120"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/native-c-adapter.json": {
+                "bytes": 1432,
+                "sha256": "41d4aea98658f8e181fb954f7049670f4cb5f898874126776efdf15dc952a400"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/package-receipt.json": {
+                "bytes": 422618,
+                "sha256": "b574c61e4e16b3f17bb272317c6dfab0769a275f9036afc06054175be6719bba"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": {
+                "bytes": 399760,
+                "sha256": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": {
+                "bytes": 196712,
+                "sha256": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+              },
+              "lean_nominalprimitivesubtypes/py.typed": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/INSTALLER": {
+                "bytes": 4,
+                "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/METADATA": {
+                "bytes": 58057,
+                "sha256": "14e512011bb0955cbdb3872b041c12131f1158fafe176e41890c9a551bcd521d"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/RECORD": {
+                "bytes": 3927,
+                "sha256": "6c07bca2caa3f26481c98ad4f50115eca99083a2fee2a32f5a61b54c88b1c46c"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/REQUESTED": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/WHEEL": {
+                "bytes": 117,
+                "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices.json": {
+                "bytes": 2127,
+                "sha256": "d2f3f767fde7373831412e8b926bb6ddf5614312c2b2c897ea67a6d1e80e57fb"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/top_level.txt": {
+                "bytes": 30,
+                "sha256": "5df65ca4b23386dab94aac0e6b6af95c0709df679e2c30483eedf75eb82a3f49"
+              }
+            },
+            "observations": {
+              "installed": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              },
+              "relocated": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              }
+            },
+            "pip": "26.3.1",
+            "python": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "pythonLibrary": "995eccc4f42fe3ef70490298bfbe4f04151049a9368f80423bd3db5b9eadc581",
+            "requested": [
+              "nominalprimitivesubtypes==1.0.0"
+            ],
+            "selected": [
+              {
+                "file": "nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "name": "nominalprimitivesubtypes",
+                "requested": true,
+                "sha256": "ddfbbf9f584ef1817d68ed900a93d43960bd22ed813fc82796233d88f90d4fef",
+                "version": "1.0.0"
+              }
+            ],
+            "sourceRemoved": true,
+            "version": "Python 3.11.18"
+          },
+          {
+            "abi": "312",
+            "files": {
+              "lean_nominalprimitivesubtypes/__init__.py": {
+                "bytes": 54348,
+                "sha256": "f78868af3302b971ad42212eec5bf888b39d6d08fc54faff165dae9a63b7331c"
+              },
+              "lean_nominalprimitivesubtypes/__init__.pyi": {
+                "bytes": 53897,
+                "sha256": "8e9c004dfd65ce2c80c34417ab4c3f0eeb8707e65c085f8ea6fbffb3e13b6463"
+              },
+              "lean_nominalprimitivesubtypes/_native.py": {
+                "bytes": 32324,
+                "sha256": "be1bb070987064a2488f16399f68a9c3850a2ad177634ac5aca787750cd56334"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/README.md": {
+                "bytes": 57630,
+                "sha256": "36eb9b163c81d1dc96f45266583f0842301f700ce0077d7b5d13b5c0cf39f5fc"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/binding-manifest.json": {
+                "bytes": 1552,
+                "sha256": "5963d0d55be5c36ecb6af1eb1314a44dd349d27236165230dab46a14dbba9816"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/allocation-guard.h": {
+                "bytes": 1309,
+                "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/artifacts.json": {
+                "bytes": 1541,
+                "sha256": "59242147fa8164989b2c32967f37391ff78523fd2955d7fba3a0fab002c8a2c8"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/binding-ir.json": {
+                "bytes": 399112,
+                "sha256": "49be183069eae308c4c65254ddaa743e8d0c6333e6c76e8489d6e4f71ec3df65"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/component.h": {
+                "bytes": 26954,
+                "sha256": "6429bc779591f9808f4daaf387df12f8f0706ee1bbd6be4a1be60228faf89029"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/generated.lean": {
+                "bytes": 106146,
+                "sha256": "2ffaa9aa9877dcf5c5f96c555cbeda97f90a6cc25a5f1a019c2dcee6502c04b1"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/metadata.json": {
+                "bytes": 1295811,
+                "sha256": "4b9f7b75d3e4f933de3d5a7209bcba396e592f898be4637c8813db2c0da9f70d"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/model.json": {
+                "bytes": 1777453,
+                "sha256": "ed5376436139084e30edf8f6d5aa75391dda6635a032aedcd36c0af5ca492947"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/component/native-component.json": {
+                "bytes": 419296,
+                "sha256": "3a0681367ccd8e1ca807d14c4656573cde4d3286b274420de36c391488e92257"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/include/nominalprimitivesubtypes.h": {
+                "bytes": 14106,
+                "sha256": "0bb033b9dded3b008fbe87f73b4c27e4b8c03dc891ef9e08d3f4378130aa3120"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/native-c-adapter.json": {
+                "bytes": 1432,
+                "sha256": "41d4aea98658f8e181fb954f7049670f4cb5f898874126776efdf15dc952a400"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/package-receipt.json": {
+                "bytes": 422618,
+                "sha256": "b574c61e4e16b3f17bb272317c6dfab0769a275f9036afc06054175be6719bba"
+              },
+              "lean_nominalprimitivesubtypes/lean_bridge/runtime.json": {
+                "bytes": 1466,
+                "sha256": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": {
+                "bytes": 399760,
+                "sha256": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": {
+                "bytes": 22112,
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": {
+                "bytes": 158401256,
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": {
+                "bytes": 196712,
+                "sha256": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+              },
+              "lean_nominalprimitivesubtypes/py.typed": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/INSTALLER": {
+                "bytes": 4,
+                "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/METADATA": {
+                "bytes": 58057,
+                "sha256": "14e512011bb0955cbdb3872b041c12131f1158fafe176e41890c9a551bcd521d"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/RECORD": {
+                "bytes": 3927,
+                "sha256": "6c07bca2caa3f26481c98ad4f50115eca99083a2fee2a32f5a61b54c88b1c46c"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/REQUESTED": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/WHEEL": {
+                "bytes": 117,
+                "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSE": {
+                "bytes": 9160,
+                "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/Lean-LICENSES": {
+                "bytes": 81854,
+                "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices.json": {
+                "bytes": 2127,
+                "sha256": "d2f3f767fde7373831412e8b926bb6ddf5614312c2b2c897ea67a6d1e80e57fb"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt": {
+                "bytes": 1093,
+                "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+              },
+              "nominalprimitivesubtypes-1.0.0.dist-info/top_level.txt": {
+                "bytes": 30,
+                "sha256": "5df65ca4b23386dab94aac0e6b6af95c0709df679e2c30483eedf75eb82a3f49"
+              }
+            },
+            "observations": {
+              "installed": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              },
+              "relocated": {
+                "boundary": {
+                  "caller": "19856ce915db1db1c99c5d48601f736ee931277a741354dd315b9050581544de",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "aliased_inputs_unchanged": true,
+                      "big_nat_bits": 131,
+                      "budget_refusals": 1,
+                      "constructor_refusals": 2,
+                      "copied": true,
+                      "frozen": true,
+                      "recoveries": 23,
+                      "typed_refusals": 20
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"aliased_inputs_unchanged\": true, \"big_nat_bits\": 131, \"budget_refusals\": 1, \"constructor_refusals\": 2, \"copied\": true, \"frozen\": true, \"recoveries\": 23, \"typed_refusals\": 20}\n"
+                },
+                "consumer": {
+                  "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+                  "observed": {
+                    "api": "lean_nominalprimitivesubtypes/__init__.py",
+                    "checks": {
+                      "checks": 1225,
+                      "rejections": 283,
+                      "rounds": 256,
+                      "snapshotControls": 9,
+                      "wordBits": 64
+                    },
+                    "libraries": {
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libcomponent_19ad06f04a0c2d39db76.so": "77b54f38a22acdbcffb20d0c8425478938ec006722d1af6122f55ba0479e0c58",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                      "lean_nominalprimitivesubtypes/native/linux-x64/libnominalprimitivesubtypes.so": "5671eef3adb2cb2e2123342a6b11392667e37dd94d78526fd32b843a1e839196"
+                    },
+                    "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+                    "pythonLibrary": null,
+                    "pythonLinkage": "static-executable",
+                    "runtime": "embedded"
+                  },
+                  "stdout": "{\"checks\": 1225, \"rejections\": 283, \"rounds\": 256, \"snapshotControls\": 9, \"wordBits\": 64}\n"
+                }
+              }
+            },
+            "pip": "26.3.1",
+            "python": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "pythonLibrary": "6b550ef114fe0c5ee457943b834a5bbb5d7c91917985d147b8e41be8ac8d297e",
+            "requested": [
+              "nominalprimitivesubtypes==1.0.0"
+            ],
+            "selected": [
+              {
+                "file": "nominalprimitivesubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "name": "nominalprimitivesubtypes",
+                "requested": true,
+                "sha256": "ddfbbf9f584ef1817d68ed900a93d43960bd22ed813fc82796233d88f90d4fef",
+                "version": "1.0.0"
+              }
+            ],
+            "sourceRemoved": true,
+            "version": "Python 3.12.16"
+          }
+        ],
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "route": "reviewed"
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "independent-installed-python-nominal-parameters",
+  "sources": {
+    "caller": "70549c817badd62a4945676c0cc042112d63c5c2eb4f0c719e749e0515ff204b",
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "review": "c681efea6ec29bdc9eaadbfe573c120560313b0fc6f5ba6a5d2e688bcadd6ece",
+    "tree": "57981109999718d220200334642febf45455ed6fc0359524ffb2f07124d7ce31"
+  },
+  "verifier": "eecc0ed551e0f09cc8677c405b796111172cf8b0"
+}

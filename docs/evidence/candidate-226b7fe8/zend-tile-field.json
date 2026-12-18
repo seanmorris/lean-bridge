@@ -1,0 +1,141 @@
+{
+  "builds": [
+    {
+      "binding": "e84be56a63dff25fb21f26a352b73f71d5e49a936c4dbb86e6200b5d909df39b",
+      "model": "4c4b00ad6325ae0483fe062f3cca3c4e21200cc364823add6b3a7fa2d89fb778",
+      "pass": "first",
+      "receipt": "ae884cf947a3caa21199d3d5d3472d51ee9e7b6172308d3a9fe894c79098f5a2",
+      "records": [
+        {
+          "client": "original",
+          "fresh": "450171c0c0a4529ef54a1faec051ee393aff7d712dcf97de7660c924f318a549",
+          "original": "280dfe88b3ff5b2246db453b5943bc8b2ae6deab60a295269061db4c66e15532",
+          "source": "8d00407af17709821582911d5235112d7ee009390e0a232502b4877967fa0a98"
+        },
+        {
+          "client": "boundary",
+          "fresh": "0e710cdb01f7d8a4023ddc374d4f9a4e4bc833e46b23a0cc9ec9af1c37b72a13",
+          "original": "2e7de58a54d9973241b7308388efef18c5c96a6bc5d1bd9a083d315960b37872",
+          "source": "df6167577368387fe08893c8ea11c4cbbccd286595baab9b5983d550c3c963c4"
+        }
+      ],
+      "route": "ordinary-source",
+      "upload": 16342339996
+    },
+    {
+      "binding": "e84be56a63dff25fb21f26a352b73f71d5e49a936c4dbb86e6200b5d909df39b",
+      "model": "4c4b00ad6325ae0483fe062f3cca3c4e21200cc364823add6b3a7fa2d89fb778",
+      "pass": "second",
+      "receipt": "ae884cf947a3caa21199d3d5d3472d51ee9e7b6172308d3a9fe894c79098f5a2",
+      "records": [
+        {
+          "client": "original",
+          "fresh": "f20f8ef1083afdbb360e24bdaca84823f7eeb37b68164b9b50a023e3dc67db35",
+          "original": "769d7bffbc02921b1de9b7a2a1a9398c890fbf8f928de675c987ba64d2eefdd0",
+          "source": "8d00407af17709821582911d5235112d7ee009390e0a232502b4877967fa0a98"
+        },
+        {
+          "client": "boundary",
+          "fresh": "c25f184acb3bcb80b32754932b7fc6b437efa02bc2a633ca9f62b870044f328d",
+          "original": "db623b795544c15441ad64c0554427991b6b9e9658cff74d78e41b542eb52fed",
+          "source": "df6167577368387fe08893c8ea11c4cbbccd286595baab9b5983d550c3c963c4"
+        }
+      ],
+      "route": "ordinary-source",
+      "upload": 16342339996
+    },
+    {
+      "binding": "099f77050ab87b1adc3494b3a2eb8996748512248a6af1d7aa9b3ab39452adfb",
+      "model": "07fc057852af05a451ce22930583b9fc38a5916c8437841295901ca3456d1bc1",
+      "pass": "first",
+      "receipt": "bc6d306d8c5fdffdd73cc49582a6d1882958008489d3676a94065817acc05d30",
+      "records": [
+        {
+          "client": "original",
+          "fresh": "ed57eaf3afca85d10030ffb46a1d3a2946f1d26beb6b4b265e6280b986d5d215",
+          "original": "a00d94125ab0443c7ae352143b28de9ecbdf482de0d2ac12421b68b7d89b75e3",
+          "source": "8d00407af17709821582911d5235112d7ee009390e0a232502b4877967fa0a98"
+        },
+        {
+          "client": "boundary",
+          "fresh": "1fdb5c6088f504089aa58ef5b9453b5ab343b2fd34b834612638e26ac6787da3",
+          "original": "91e7f198dfcecaa378f7243d3ed98bb0c1328304f61cadc69a0d457fac97c01a",
+          "source": "df6167577368387fe08893c8ea11c4cbbccd286595baab9b5983d550c3c963c4"
+        }
+      ],
+      "route": "reviewed-ir",
+      "upload": 16344905955
+    },
+    {
+      "binding": "099f77050ab87b1adc3494b3a2eb8996748512248a6af1d7aa9b3ab39452adfb",
+      "model": "07fc057852af05a451ce22930583b9fc38a5916c8437841295901ca3456d1bc1",
+      "pass": "second",
+      "receipt": "bc6d306d8c5fdffdd73cc49582a6d1882958008489d3676a94065817acc05d30",
+      "records": [
+        {
+          "client": "original",
+          "fresh": "ffcf6289e2ffe8e1a989b84bfbfb5a39ad5a238f8720efcd8b19fd1c1499dd66",
+          "original": "91b35286eb7b5cea7525458005c831ca1c519c44d223706648a276ddf5e06c2c",
+          "source": "8d00407af17709821582911d5235112d7ee009390e0a232502b4877967fa0a98"
+        },
+        {
+          "client": "boundary",
+          "fresh": "41242b1b397741842c1f875646e630fba1c55f8d714be4c18906bbf52a0eb7ad",
+          "original": "364cbdb8e94d851b057bb08f93ad880284ac1de8b74c3139cf4bc448b243d71e",
+          "source": "df6167577368387fe08893c8ea11c4cbbccd286595baab9b5983d550c3c963c4"
+        }
+      ],
+      "route": "reviewed-ir",
+      "upload": 16344905955
+    }
+  ],
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "contract": {
+    "bound": "5",
+    "field": "digit",
+    "input": "lean:ReviewedCallbacks.tiles",
+    "output": "lean:ReviewedCallbacks.tileMaker",
+    "record": "lean:ReviewedCallbacks.Tile",
+    "sibling": "count"
+  },
+  "controls": [
+    {
+      "control": "mixed-closure-input",
+      "outcome": "accepted"
+    },
+    {
+      "control": "mixed-closure-input-refusal",
+      "outcome": "refused"
+    },
+    {
+      "control": "mixed-closure-input-recovery",
+      "outcome": "accepted"
+    },
+    {
+      "control": "mixed-closure-result",
+      "outcome": "accepted"
+    }
+  ],
+  "executions": [
+    "chromium/bundled/lazy/strict",
+    "chromium/bundled/lazy/weak",
+    "chromium/bundled/startup/strict",
+    "chromium/bundled/startup/weak",
+    "node/composer/lazy/strict",
+    "node/composer/lazy/weak",
+    "node/composer/startup/strict",
+    "node/composer/startup/weak",
+    "node/embedded/lazy/strict",
+    "node/embedded/lazy/weak",
+    "node/embedded/startup/strict",
+    "node/embedded/startup/weak"
+  ],
+  "parent": "c793c1dc596995eba1222054da5690a09431cc669276be6cacd22edc73e47506",
+  "scope": "independently-installed-php-wasm-fin-field",
+  "verification": {
+    "artifact": 16347665233,
+    "digest": "sha256:f71663f12e19713efdaa9065f4ccfb1b9c291ed03f4879b571822796449ebbcf",
+    "job": 148748524074,
+    "run": 48428519319
+  }
+}

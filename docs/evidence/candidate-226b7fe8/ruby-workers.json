@@ -1,0 +1,565 @@
+{
+  "builds": [
+    "37ca008fef5accdc9e317cb34331254fdee1eb907d86fecd0183a3e3304e49d4",
+    "37ca008fef5accdc9e317cb34331254fdee1eb907d86fecd0183a3e3304e49d4"
+  ],
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "7bf9cfdf4e93a28f39361c51b9deba46c064684972a079c71ce91e543478e15d",
+  "evidence": {
+    "inputs": {
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "tests/fixtures/ruby-host-meter/Workshop.lean": "056ba7985a91f1d1ddb62f886fb9f217fa6131df939c7bc400886cb8db51b17e",
+      "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+      "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+      "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+      "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "tests/fixtures/ruby-host-workers/Workers.lean": "1faa8f0d629e9c0fa80612771508dfbd08b9b5c501a0acbcea1705efcd5d7b2d",
+      "tests/fixtures/ruby-host-workers/consumer.rb": "f9659ee7a56a818ec8f4f3c352305cf00d683506b9c570143b76f60ccbb690d0",
+      "tests/fixtures/ruby-host-workers/error-policy.rb": "baeffdb759e3bf701ffaf0d30b60b9cd4fcd1c7b60d1e0dd0efb1507003edf31",
+      "tests/fixtures/ruby-host-workers/identity-positions.rb": "97097225dadeedecd06328df3ffce333ab3bd35a96a8f7233b5c7fc59bfaa7e2",
+      "tests/fixtures/ruby-host-workers/private-tokens.rb": "50a369bdd37c2bc3c905837fc24ce367e70f2cd25a75d3626a45b0d07f59ab55",
+      "tests/helpers/installed-ruby-worker-gems.mjs": "7b3e1b292737238d0cbb84e3b25fb507f4c4089f97e43938f9af293b8be752c7",
+      "tests/helpers/ruby-host-object-positions.mjs": "2429a6276b656f4b813f8aa600701948cfbce9ca1920d4aae503585caf54d94d",
+      "tests/helpers/ruby-host-workers.mjs": "4e348f502bb09909484336315e058432f7ad4a653b5a217bde7acf0d3a985f60"
+    },
+    "observations": {
+      "ordinary": {
+        "errors": {
+          "clientSha256": "baeffdb759e3bf701ffaf0d30b60b9cd4fcd1c7b60d1e0dd0efb1507003edf31",
+          "policy": [
+            "Ruby worker: forward catch, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0",
+            "Ruby worker: forward propagate, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0",
+            "Ruby worker: reverse catch, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0",
+            "Ruby worker: reverse propagate, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0"
+          ],
+          "releases": [
+            {
+              "archive": "57d6f1df6aaa87642194b04a33be835eb19fd9d9627d9c3114d3afae4cb1733f",
+              "bindingIr": "0675052369dba49cf6913dbe46e1da9f523f0ed83351e0dd7d0f39e707f6faaa",
+              "name": "workshop",
+              "receipt": "2f0946315489ec088facc587479c10b747e40da2654c819eaa7d6dac24d93046",
+              "reviewed": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "source": "17e7dc515b0c3d999c188ea2aa0c6667d92a012ef93dc47e795156f3b905a31e"
+            },
+            {
+              "archive": "3290d2df64c7f61c172466e944ce7f57045b9ce30df43479889f05d2220622d0",
+              "bindingIr": "be71b59db9443e17c314cecfde4e2eeff73b02ba830fceafc804127e482464ec",
+              "name": "workshop-peer",
+              "receipt": "a994732d4f71ff160ab9e559f659dbadb6b529196bda7b2d8070566e0fabb517",
+              "reviewed": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "source": "d82767dae9b7e29b70058824f3fbd4c9569c56ab321e5e55938a2ce39bf1dcbc"
+            }
+          ],
+          "route": "ordinary"
+        },
+        "positions": {
+          "fixtureSha256": "97097225dadeedecd06328df3ffce333ab3bd35a96a8f7233b5c7fc59bfaa7e2",
+          "observations": [
+            "Ruby worker: export argument/result, callback argument/distinct result, peer mutation, invalid reply, zero host roots"
+          ],
+          "peer": {
+            "archive": {
+              "bytes": 50118656,
+              "path": "archives/workshop-peer-1.0.0-x86_64-linux.gem",
+              "sha256": "3290d2df64c7f61c172466e944ce7f57045b9ce30df43479889f05d2220622d0"
+            },
+            "bindingIr": "be71b59db9443e17c314cecfde4e2eeff73b02ba830fceafc804127e482464ec",
+            "name": "workshop-peer",
+            "publicIr": "e97cf8a8af2e8ec57ce603bc95ef153cb977799ff7c9bc5fdb2d6649ccf6b71d",
+            "receiptSha256": "a994732d4f71ff160ab9e559f659dbadb6b529196bda7b2d8070566e0fabb517",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "d82767dae9b7e29b70058824f3fbd4c9569c56ab321e5e55938a2ce39bf1dcbc",
+            "version": "1.0.0"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "primary": {
+            "archive": {
+              "bytes": 50118656,
+              "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+              "sha256": "57d6f1df6aaa87642194b04a33be835eb19fd9d9627d9c3114d3afae4cb1733f"
+            },
+            "bindingIr": "0675052369dba49cf6913dbe46e1da9f523f0ed83351e0dd7d0f39e707f6faaa",
+            "name": "workshop",
+            "publicIr": "e0484120bb78c8385ac6358f9a6bbe3136e93ed5a1a9789c60325ccce75abe13",
+            "receiptSha256": "2f0946315489ec088facc587479c10b747e40da2654c819eaa7d6dac24d93046",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "17e7dc515b0c3d999c188ea2aa0c6667d92a012ef93dc47e795156f3b905a31e",
+            "version": "1.0.0"
+          },
+          "route": "ordinary"
+        }
+      },
+      "reviewed": {
+        "errors": {
+          "clientSha256": "baeffdb759e3bf701ffaf0d30b60b9cd4fcd1c7b60d1e0dd0efb1507003edf31",
+          "policy": [
+            "Ruby worker: forward catch, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0",
+            "Ruby worker: forward propagate, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0",
+            "Ruby worker: reverse catch, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0",
+            "Ruby worker: reverse propagate, sole owner 23->42 then collected, nested fatal, dispatch 1/1, live=0"
+          ],
+          "releases": [
+            {
+              "archive": "f50bb1237f48c28f365406b93a506a28d11b69cad2f7d75cf5c42a7581251ef2",
+              "bindingIr": "0675052369dba49cf6913dbe46e1da9f523f0ed83351e0dd7d0f39e707f6faaa",
+              "name": "workshop",
+              "receipt": "0637d0bcbf3eaf8a58e5cf174d23be178ab1b6f2e003f2940a404a2ab7dd7406",
+              "reviewed": "e0484120bb78c8385ac6358f9a6bbe3136e93ed5a1a9789c60325ccce75abe13",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "source": "df72f912d3730191338256e60f9e0cd181432260295016004ca0a40af29972f9"
+            },
+            {
+              "archive": "3290d2df64c7f61c172466e944ce7f57045b9ce30df43479889f05d2220622d0",
+              "bindingIr": "be71b59db9443e17c314cecfde4e2eeff73b02ba830fceafc804127e482464ec",
+              "name": "workshop-peer",
+              "receipt": "a994732d4f71ff160ab9e559f659dbadb6b529196bda7b2d8070566e0fabb517",
+              "reviewed": null,
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "source": "d82767dae9b7e29b70058824f3fbd4c9569c56ab321e5e55938a2ce39bf1dcbc"
+            }
+          ],
+          "route": "reviewed"
+        },
+        "positions": {
+          "fixtureSha256": "97097225dadeedecd06328df3ffce333ab3bd35a96a8f7233b5c7fc59bfaa7e2",
+          "observations": [
+            "Ruby worker: export argument/result, callback argument/distinct result, peer mutation, invalid reply, zero host roots"
+          ],
+          "peer": {
+            "archive": {
+              "bytes": 50118656,
+              "path": "archives/workshop-peer-1.0.0-x86_64-linux.gem",
+              "sha256": "3290d2df64c7f61c172466e944ce7f57045b9ce30df43479889f05d2220622d0"
+            },
+            "bindingIr": "be71b59db9443e17c314cecfde4e2eeff73b02ba830fceafc804127e482464ec",
+            "name": "workshop-peer",
+            "publicIr": "e97cf8a8af2e8ec57ce603bc95ef153cb977799ff7c9bc5fdb2d6649ccf6b71d",
+            "receiptSha256": "a994732d4f71ff160ab9e559f659dbadb6b529196bda7b2d8070566e0fabb517",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "d82767dae9b7e29b70058824f3fbd4c9569c56ab321e5e55938a2ce39bf1dcbc",
+            "version": "1.0.0"
+          },
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "primary": {
+            "archive": {
+              "bytes": 50118656,
+              "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+              "sha256": "f50bb1237f48c28f365406b93a506a28d11b69cad2f7d75cf5c42a7581251ef2"
+            },
+            "bindingIr": "0675052369dba49cf6913dbe46e1da9f523f0ed83351e0dd7d0f39e707f6faaa",
+            "name": "workshop",
+            "publicIr": "e0484120bb78c8385ac6358f9a6bbe3136e93ed5a1a9789c60325ccce75abe13",
+            "receiptSha256": "0637d0bcbf3eaf8a58e5cf174d23be178ab1b6f2e003f2940a404a2ab7dd7406",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "source": "df72f912d3730191338256e60f9e0cd181432260295016004ca0a40af29972f9",
+            "version": "1.0.0"
+          },
+          "route": "reviewed"
+        }
+      }
+    },
+    "passes": [
+      {
+        "buildTap": "98939e1dbc269affdcddbc7e65c350d84453a8d08a5a644efd6ab7a1e0a1d023",
+        "positionsTap": "c17ce9b13edb7cf2c377592023bf915acdcfd48742908f84f0d469ed47984f76",
+        "trial": "37ca008fef5accdc9e317cb34331254fdee1eb907d86fecd0183a3e3304e49d4"
+      },
+      {
+        "buildTap": "3991f11c9982666e135578f6df233571be87e5c9db9db9f87581ad2edf1db238",
+        "positionsTap": "4cb55873ce837f755f24fd3ff613f660afa701ff00ee563a4025ba8dbea3a729",
+        "trial": "37ca008fef5accdc9e317cb34331254fdee1eb907d86fecd0183a3e3304e49d4"
+      }
+    ]
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 147983697436,
+    "run": 48210061491,
+    "uploads": {
+      "observations": {
+        "bytes": 16389,
+        "digest": "sha256:3e6dbaeda1d4f865a99008bd8929ef8e69ea8b97e83b64dbf9c49906a0920d5a",
+        "id": 16241680074
+      },
+      "ordinary": {
+        "bytes": 50181296,
+        "digest": "sha256:c9cae794e217540fd430c000c8fd65b33ec97adf6fe98f8207896b90d1ead0da",
+        "id": 16241570136
+      },
+      "peer": {
+        "bytes": 50181368,
+        "digest": "sha256:bb64aab901b6f1aa97f3e73b5552edb7221f3fc625348c4e28906794d9f4849c",
+        "id": 16239874466
+      },
+      "reviewed": {
+        "bytes": 50181358,
+        "digest": "sha256:9c6ffb1245c8b9142b6eb1d5473a3d0bcc77ae0882e6d4d186d96a0107634d25",
+        "id": 16239814634
+      }
+    }
+  },
+  "log": "c071d454de0dfdb99daf6b49c781b584c4c396f016cbef32a38ab9e0b4f8e527",
+  "publicCalls": {
+    "ordinary": {
+      "archives": [
+        "57d6f1df6aaa87642194b04a33be835eb19fd9d9627d9c3114d3afae4cb1733f",
+        "3290d2df64c7f61c172466e944ce7f57045b9ce30df43479889f05d2220622d0"
+      ],
+      "client": "7dd9bec58067fffd76a21951ca5f3914c1e5bed7bc7a2b3faa33b46f08da2245",
+      "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+      "result": {
+        "callback_calls": 1,
+        "cancel": [
+          true,
+          false
+        ],
+        "error": [
+          "Workshop.mapped",
+          "host read failed"
+        ],
+        "mapped": [
+          0,
+          4294967295
+        ],
+        "peer": 17,
+        "scalar": [
+          1,
+          0
+        ]
+      },
+      "stdout": "8993108a92ef20b4d97458fc5ebbcdb23d1dc353ef2559f820d6f9684b5e2861",
+      "tool": "ruby 3.3.12"
+    },
+    "reviewed": {
+      "archives": [
+        "f50bb1237f48c28f365406b93a506a28d11b69cad2f7d75cf5c42a7581251ef2",
+        "3290d2df64c7f61c172466e944ce7f57045b9ce30df43479889f05d2220622d0"
+      ],
+      "client": "7dd9bec58067fffd76a21951ca5f3914c1e5bed7bc7a2b3faa33b46f08da2245",
+      "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+      "result": {
+        "callback_calls": 1,
+        "cancel": [
+          true,
+          false
+        ],
+        "error": [
+          "Workshop.mapped",
+          "host read failed"
+        ],
+        "mapped": [
+          0,
+          4294967295
+        ],
+        "peer": 17,
+        "scalar": [
+          1,
+          0
+        ]
+      },
+      "stdout": "8993108a92ef20b4d97458fc5ebbcdb23d1dc353ef2559f820d6f9684b5e2861",
+      "tool": "ruby 3.3.12"
+    }
+  },
+  "releases": {
+    "ordinary": {
+      "archive": {
+        "bytes": 50118656,
+        "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+        "sha256": "57d6f1df6aaa87642194b04a33be835eb19fd9d9627d9c3114d3afae4cb1733f"
+      },
+      "bindingIr": "0675052369dba49cf6913dbe46e1da9f523f0ed83351e0dd7d0f39e707f6faaa",
+      "name": "workshop",
+      "publicIr": "e0484120bb78c8385ac6358f9a6bbe3136e93ed5a1a9789c60325ccce75abe13",
+      "receiptSha256": "2f0946315489ec088facc587479c10b747e40da2654c819eaa7d6dac24d93046",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "17e7dc515b0c3d999c188ea2aa0c6667d92a012ef93dc47e795156f3b905a31e",
+      "version": "1.0.0"
+    },
+    "peer": {
+      "archive": {
+        "bytes": 50118656,
+        "path": "archives/workshop-peer-1.0.0-x86_64-linux.gem",
+        "sha256": "3290d2df64c7f61c172466e944ce7f57045b9ce30df43479889f05d2220622d0"
+      },
+      "bindingIr": "be71b59db9443e17c314cecfde4e2eeff73b02ba830fceafc804127e482464ec",
+      "name": "workshop-peer",
+      "publicIr": "e97cf8a8af2e8ec57ce603bc95ef153cb977799ff7c9bc5fdb2d6649ccf6b71d",
+      "receiptSha256": "a994732d4f71ff160ab9e559f659dbadb6b529196bda7b2d8070566e0fabb517",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "d82767dae9b7e29b70058824f3fbd4c9569c56ab321e5e55938a2ce39bf1dcbc",
+      "version": "1.0.0"
+    },
+    "reviewed": {
+      "archive": {
+        "bytes": 50118656,
+        "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+        "sha256": "f50bb1237f48c28f365406b93a506a28d11b69cad2f7d75cf5c42a7581251ef2"
+      },
+      "bindingIr": "0675052369dba49cf6913dbe46e1da9f523f0ed83351e0dd7d0f39e707f6faaa",
+      "name": "workshop",
+      "publicIr": "e0484120bb78c8385ac6358f9a6bbe3136e93ed5a1a9789c60325ccce75abe13",
+      "receiptSha256": "0637d0bcbf3eaf8a58e5cf174d23be178ab1b6f2e003f2940a404a2ab7dd7406",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "df72f912d3730191338256e60f9e0cd181432260295016004ca0a40af29972f9",
+      "version": "1.0.0"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-ruby-worker-trials",
+  "verifier": "eef591948e23cc6220d6d6db7c3907326b746806",
+  "witness": {
+    "ordinary": {
+      "callback": "bridge:Retained_host3_Box_to_host3_Box",
+      "objectSlots": [
+        "host:meter.Box",
+        "host:meter.Box",
+        "host:meter.Box",
+        "host:meter.Box"
+      ],
+      "protocols": [
+        {
+          "close": "Workers.close",
+          "next": "Workers.pull",
+          "open": "Workers.openCursor"
+        },
+        {
+          "close": "Workers.closeIO",
+          "next": "Workers.pullIO",
+          "open": "Workers.openErrorCursor"
+        }
+      ],
+      "signatures": [
+        [
+          "Workers.plain",
+          "plain",
+          "pure",
+          "value",
+          null,
+          []
+        ],
+        [
+          "Workshop.read",
+          "read",
+          "IO",
+          "value",
+          null,
+          [
+            "error:IO.Error",
+            "error:RubyHostException"
+          ]
+        ],
+        [
+          "Workers.readLeaf",
+          "read_leaf",
+          "IO",
+          "value",
+          null,
+          [
+            "error:IO.Error",
+            "error:RubyHostException"
+          ]
+        ],
+        [
+          "Workshop.mapped",
+          "mapped",
+          "EIO",
+          "value",
+          null,
+          [
+            "error:EIO.Workshop.mapped"
+          ]
+        ],
+        [
+          "Workers.reject",
+          "reject",
+          "EIO",
+          "promise",
+          "Task",
+          [
+            "error:EIO.Workers.reject"
+          ]
+        ],
+        [
+          "Workers.outcome",
+          "outcome",
+          "pure",
+          "promise",
+          "Task",
+          []
+        ],
+        [
+          "Workers.scalar",
+          "scalar",
+          "pure",
+          "promise",
+          "Task",
+          []
+        ],
+        [
+          "Workers.relay",
+          "relay",
+          "BaseIO",
+          "promise",
+          "Task",
+          [
+            "error:TaskIO.Error",
+            "error:RubyCallbackException"
+          ]
+        ],
+        [
+          "Workers.openCursor",
+          "open_cursor",
+          "BaseIO",
+          "async-iterator",
+          null,
+          [
+            "error:AsyncStep.Workers.openCursor"
+          ]
+        ],
+        [
+          "Workers.openErrorCursor",
+          "open_error_cursor",
+          "BaseIO",
+          "async-iterator",
+          null,
+          [
+            "error:AsyncStep.Workers.openErrorCursor"
+          ]
+        ]
+      ]
+    },
+    "reviewed": {
+      "callback": "bridge:Retained_host3_Box_to_host3_Box",
+      "objectSlots": [
+        "host:meter.Box",
+        "host:meter.Box",
+        "host:meter.Box",
+        "host:meter.Box"
+      ],
+      "protocols": [
+        {
+          "close": "Workers.close",
+          "next": "Workers.pull",
+          "open": "Workers.openCursor"
+        },
+        {
+          "close": "Workers.closeIO",
+          "next": "Workers.pullIO",
+          "open": "Workers.openErrorCursor"
+        }
+      ],
+      "signatures": [
+        [
+          "Workers.plain",
+          "plain",
+          "pure",
+          "value",
+          null,
+          []
+        ],
+        [
+          "Workshop.read",
+          "read",
+          "IO",
+          "value",
+          null,
+          [
+            "error:IO.Error",
+            "error:RubyHostException"
+          ]
+        ],
+        [
+          "Workers.readLeaf",
+          "read_leaf",
+          "IO",
+          "value",
+          null,
+          [
+            "error:IO.Error",
+            "error:RubyHostException"
+          ]
+        ],
+        [
+          "Workshop.mapped",
+          "mapped",
+          "EIO",
+          "value",
+          null,
+          [
+            "error:EIO.Workshop.mapped"
+          ]
+        ],
+        [
+          "Workers.reject",
+          "reject",
+          "EIO",
+          "promise",
+          "Task",
+          [
+            "error:EIO.Workers.reject"
+          ]
+        ],
+        [
+          "Workers.outcome",
+          "outcome",
+          "pure",
+          "promise",
+          "Task",
+          []
+        ],
+        [
+          "Workers.scalar",
+          "scalar",
+          "pure",
+          "promise",
+          "Task",
+          []
+        ],
+        [
+          "Workers.relay",
+          "relay",
+          "BaseIO",
+          "promise",
+          "Task",
+          [
+            "error:TaskIO.Error",
+            "error:RubyCallbackException"
+          ]
+        ],
+        [
+          "Workers.openCursor",
+          "open_cursor",
+          "BaseIO",
+          "async-iterator",
+          null,
+          [
+            "error:AsyncStep.Workers.openCursor"
+          ]
+        ],
+        [
+          "Workers.openErrorCursor",
+          "open_error_cursor",
+          "BaseIO",
+          "async-iterator",
+          null,
+          [
+            "error:AsyncStep.Workers.openErrorCursor"
+          ]
+        ]
+      ]
+    }
+  }
+}

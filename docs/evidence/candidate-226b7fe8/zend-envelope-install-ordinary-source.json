@@ -1,0 +1,184 @@
+{
+  "archives": {
+    "api": "313c61eeec14a8d0dd0f7b24ca590c58cb558067f9be0a4d2da3d8eec6d603d9",
+    "component": "9cf9f493b4ea7b9af86fce1cc5cc395e3caf4709c5769adac32b96891945c53f",
+    "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+  },
+  "caller": "9b5ecb40adb0016ac3652e3fc9737cf49ef96346d15f5af06b9ae71f1c3e0b03",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "composer": {
+    "direct": {
+      "lean-bridge-test/recursive-php-wasm": "1.0.0"
+    },
+    "packages": {
+      "brick/math": {
+        "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+        "version": "1.0.0"
+      },
+      "lean-bridge-test/recursive-php-wasm": {
+        "shasum": "6496d0049512a6de1904f9c950a77b4d522e7c81",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "driver": "390d510636a76de70b6483b1cdcd1fd4623a8285ea36b8fa05fe4d74ed3afa02",
+  "npm": {
+    "direct": {
+      "@lean-bridge-test/recursive-php-wasm": "1.0.0"
+    },
+    "packages": {
+      "@lean-bridge-test/recursive-php-wasm": {
+        "archive": "9cf9f493b4ea7b9af86fce1cc5cc395e3caf4709c5769adac32b96891945c53f",
+        "dependencies": {
+          "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+        },
+        "files": "56ab83807821f3b92c064615a122285c3cc751fba4622036cdd16eea7307b180",
+        "integrity": "sha512-OrNrenRQkGF2pW9maYyV4sbk12gZFYmiJ3GueMxCNIsrWawNepi5Z5UDFIuwf1QGu6VbvKeFjJhPFj3bF4bS5Q==",
+        "version": "1.0.0"
+      },
+      "@lean-bridge/php-wasm-copied-runtime": {
+        "archive": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+        "dependencies": {},
+        "files": "6f3af5052e6f975dc27d2ea8ba321cb104c769f4095738a461c372a2093da996",
+        "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+        "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+      },
+      "php-wasm": {
+        "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+        "dependencies": {},
+        "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+        "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "receipt": "617106bb2b50a005a5d6429c15c894bb0f3c7c99a19779df596b88f570844abd",
+  "review": null,
+  "route": "ordinary-source",
+  "runs": [
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": true
+    },
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "embedded",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    },
+    {
+      "host": "Node",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "startup",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    },
+    {
+      "host": "Node",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    },
+    {
+      "host": "Chromium",
+      "loading": "lazy",
+      "mode": "composer",
+      "observed": "Envelope.tree: empty, depth 12, wrong field type rejected, recovery passed",
+      "strict": false
+    }
+  ],
+  "scope": "php-wasm-recursive-field-named-install",
+  "sites": [
+    {
+      "declaration": "lean:Recursive.envelope",
+      "member": "tree",
+      "position": "field",
+      "record": "lean:Recursive.Envelope",
+      "shape": "recursive"
+    }
+  ],
+  "source": "69402eaba7ec7eddd53767782327f8aeaafb429ee160208a74e9fea5201a9c11",
+  "tree": "52970157fe7d07da3d9de123af8eef376a93606acb156c10c3135063a338925a"
+}

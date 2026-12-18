@@ -1,0 +1,97 @@
+{
+  "artifact": {
+    "bytes": 204952612,
+    "digest": "sha256:7e49964540c0e9d280e3ea95885fa80cd49d3e1bc543e0c4e4c8d758741da04f",
+    "id": 16147014815,
+    "name": "direct-proof-erasure-native-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:00:26Z",
+    "job": 147299313032,
+    "name": "Native and Perl producers / Ordinary and reviewed generic Subtypes in C and C++",
+    "run": 48010228804,
+    "started": "2026-12-08T07:51:28Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "42fc926970801f102e6e0e9a44a2e27d896b0ba16887b32d724b35c25581bb11",
+  "key": "native",
+  "logSha256": "cf166c65f06b31918c654a6593ae1f035b91e8aeb34b331dfef63512844324eb",
+  "profiles": [
+    "c",
+    "cpp"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-c.tar.gz": "349e0d97625e636075b122f210b5beeda70d74d9a58e45c5ffd10a8d535367a4",
+          "archives/directprooferasure-1.0.0-cpp.tar.gz": "5bea456d97f312c667688616c76dc5a921095f4b5949a291f433dde41eaf2931"
+        },
+        "artifactsSha256": "29870c58a21b3e451c7a9b1177203c878cd984db40139115df32f2b6bc74015f",
+        "bindingIrFileSha256": "dbc07185149e68b3e8606dca2ee268f43f644f9b9dd52926471569f353d4785e",
+        "bindingIrSha256": "8e4f1d5058ce048a7973381a643e182d1e5dbcefbcda46b285e31c2e62cde157",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "6cd7bf81420748a015e7856295175c53711e6dabcc8be74ef39f803a9e5040e4",
+        "nativeComponentReceiptSha256": "15b937ce7425032fad8f9bb5b7cbd9ebdc25f671ad803042ebabf0669544ffb1",
+        "packageSetReceiptSha256": "dae5262d602e56ae4e8ae57964c9b7d697b173f2e8fb9a8a4cf0cb0ed71e949b",
+        "runtimeParameters": 1
+      },
+      "checker": "6e66c59702a9b70067fdd4370e825e5948147a8bc3ea355731b9e62ef94aaadb",
+      "receipt": "dae5262d602e56ae4e8ae57964c9b7d697b173f2e8fb9a8a4cf0cb0ed71e949b",
+      "report": "a82d40bee619367918177b2092b069070e5288abe3879d5cab6565568c17db38",
+      "route": "ordinary",
+      "tap": "db267d1a9099c839761a1084b28e37064dd3f312aca593d05cf0ff1886064fe7",
+      "verified": {
+        "checks": 2010,
+        "executions": 4,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "c",
+          "cpp"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-c.tar.gz": "6b8ea93dd4a92bd0b4653a64c57622eec9a0a3062c83db6830b01908ddb83e0e",
+          "archives/directprooferasure-1.0.0-cpp.tar.gz": "5e150fbf4ffdf6d4624040e73bc70fde4950893a831bac3ec7fbd762215b7e23"
+        },
+        "artifactsSha256": "07106dd2cd102f2d94c07e2f1cb1298953298075915078716eb21ebf6a55212d",
+        "bindingIrFileSha256": "3f9f5014f8cc4007a521873dcf663917014ad06fa2158f88e911813b3051aeac",
+        "bindingIrSha256": "b796e46d3e02e1af4cb97f6372eb521bd99f5836156318021f99cc5178c4be8f",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "c8b205355452e715410475b3341ab63512226291bf1c4812c6699164e5e46722",
+        "nativeComponentReceiptSha256": "e08a8f0aceb55e171f4838b6de5f50efe830790c07de41c635ffe41fceab7aa1",
+        "packageSetReceiptSha256": "210b00812fe78cb8f860348b6b5d2be25d9cbd9cfb0bfcf4aebfe1d964aeca31",
+        "runtimeParameters": 1
+      },
+      "checker": "6e66c59702a9b70067fdd4370e825e5948147a8bc3ea355731b9e62ef94aaadb",
+      "receipt": "210b00812fe78cb8f860348b6b5d2be25d9cbd9cfb0bfcf4aebfe1d964aeca31",
+      "report": "c51c33ffff2b1bbd5ac635f5e00056312f599118b9043d20be09a6833de0dff0",
+      "route": "reviewed",
+      "tap": "6513ce32521c9e62828dde26eb095ea2d551e9e5b6fb4ede1d22cd734bb157a9",
+      "verified": {
+        "checks": 2010,
+        "executions": 4,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "c",
+          "cpp"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature"
+}

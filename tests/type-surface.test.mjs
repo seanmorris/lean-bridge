@@ -20,6 +20,7 @@ import { assertJsonSchema } from "./helpers/json-schema.mjs";
 import { sha256 } from "../src/capsule/node.mjs";
 import { readTypeSurface, typeSurfaceCells, typeSurfaceGapReport, validateTypeSurface } from "../src/adoption/type-surface.mjs";
 import { historicalTypeSurfaceCells } from "./helpers/historical-type-surface-cells.mjs";
+import { typeSurfaceContractsAtProducer } from "./helpers/producer-source.mjs";
 import { beforeCheckedRecordPromotionSource, checkedRecordPromotionHistoryPath } from "./helpers/checked-record-promotion-source-history.mjs";
 import { beforeCallbackFinPromotionSource, callbackFinPromotionHistoryPath } from "./helpers/callback-fin-promotion-source-history.mjs";
 import { sourceAtHistoryMilestone } from "./helpers/source-history-test-source.mjs";
@@ -135,8 +136,13 @@ const observationFixture = () => {
 	return candidate;
 };
 
-test("historical shape comparisons preserve old cells without weakening the live classifier", () => {
+test("historical shape comparisons preserve old cells without weakening the live classifier", async () => {
 	const file = "docs/type-surface.v1.json";
+	const contractsAt = async historyPath => typeSurfaceContractsAtProducer(
+		JSON.parse(await readFile(historyPath, "utf8")).predecessorCommit
+	);
+	const beforeContracts = await contractsAt(checkedRecordPromotionHistoryPath);
+	const afterContracts = await contractsAt(callbackFinPromotionHistoryPath);
 	const checkedRecordCurrent = sourceAtHistoryMilestone(
 		checkedRecordPromotionHistoryPath, file
 	);
@@ -152,20 +158,21 @@ test("historical shape comparisons preserve old cells without weakening the live
 	));
 	const unchanged = clone(previous);
 	assert.equal(previous.shapes.length, 48);
-	assert.throws(() => typeSurfaceCells(previous, contracts)
+	assert.throws(() => typeSurfaceCells(previous, beforeContracts)
 		, /IR (?:and source shapes|constructor)/u);
-	const historical = historicalTypeSurfaceCells(previous, contracts);
+	const historical = historicalTypeSurfaceCells(previous, beforeContracts);
 	assert.deepEqual(previous, unchanged);
 	assert.deepEqual(historical
-		, historicalTypeSurfaceCells(withCheckedRecords, contracts)
+		, historicalTypeSurfaceCells(withCheckedRecords, afterContracts)
 			.filter(cell => cell.shape !== "checked-record"));
+	assert.throws(() => historicalTypeSurfaceCells(previous, contracts), /IR hostTarget/u);
 	assert.deepEqual(historicalTypeSurfaceCells(document, contracts), typeSurfaceCells(document, contracts));
 	const missing = clone(previous);
 	missing.shapes = missing.shapes.filter(shape => shape.id !== "fin");
-	assert.throws(() => historicalTypeSurfaceCells(missing, contracts), /IR and source shapes/u);
+	assert.throws(() => historicalTypeSurfaceCells(missing, beforeContracts), /IR and source shapes/u);
 	const invented = clone(previous);
 	invented.observations[0].shapes = ["checked-record"];
-	assert.throws(() => historicalTypeSurfaceCells(invented, contracts));
+	assert.throws(() => historicalTypeSurfaceCells(invented, beforeContracts));
 });
 
 test("the versioned inventory classifies every profile, IR alternative and required source shape", async () => {

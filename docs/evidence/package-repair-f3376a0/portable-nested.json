@@ -1,0 +1,2293 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "deliveries": [
+    {
+      "changed": [],
+      "host": "python",
+      "mode": "full",
+      "reference": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+      "repaired": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+      "route": "ordinary"
+    },
+    {
+      "changed": [],
+      "host": "ruby",
+      "mode": "full",
+      "reference": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64",
+      "repaired": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64",
+      "route": "ordinary"
+    },
+    {
+      "changed": [],
+      "host": "rust",
+      "mode": "full",
+      "reference": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+      "repaired": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+      "route": "ordinary"
+    },
+    {
+      "changed": [],
+      "host": "python",
+      "mode": "full",
+      "reference": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+      "repaired": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+      "route": "reviewed"
+    },
+    {
+      "changed": [],
+      "host": "ruby",
+      "mode": "full",
+      "reference": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4",
+      "repaired": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4",
+      "route": "reviewed"
+    },
+    {
+      "changed": [],
+      "host": "rust",
+      "mode": "full",
+      "reference": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+      "repaired": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+      "route": "reviewed"
+    },
+    {
+      "changed": [],
+      "host": "python",
+      "mode": "result-only",
+      "reference": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+      "repaired": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+      "route": "ordinary"
+    },
+    {
+      "changed": [],
+      "host": "ruby",
+      "mode": "result-only",
+      "reference": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf",
+      "repaired": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf",
+      "route": "ordinary"
+    },
+    {
+      "changed": [],
+      "host": "rust",
+      "mode": "result-only",
+      "reference": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+      "repaired": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+      "route": "ordinary"
+    },
+    {
+      "changed": [],
+      "host": "python",
+      "mode": "result-only",
+      "reference": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+      "repaired": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+      "route": "reviewed"
+    },
+    {
+      "changed": [],
+      "host": "ruby",
+      "mode": "result-only",
+      "reference": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd",
+      "repaired": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd",
+      "route": "reviewed"
+    },
+    {
+      "changed": [],
+      "host": "rust",
+      "mode": "result-only",
+      "reference": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+      "repaired": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+      "route": "reviewed"
+    }
+  ],
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 150641903880,
+    "run": 48977392880,
+    "uploads": {
+      "ordinary-full": {
+        "bytes": 155162398,
+        "digest": "sha256:91c0cee43db64339b0d51671504f3826083b41b5b6d2351f33a0bcf6166fa19e",
+        "id": 16618033711
+      },
+      "ordinary-result-only": {
+        "bytes": 154496123,
+        "digest": "sha256:6145dd42d445f612c1e8faa61c61c9ed7335946527cc5e3b513d894f6aefbb64",
+        "id": 16619165517
+      },
+      "reviewed-full": {
+        "bytes": 155300840,
+        "digest": "sha256:cbd2031b31256952e8ec6b255d199f245348598923d14db368998171e663dcbd",
+        "id": 16617454981
+      },
+      "reviewed-result-only": {
+        "bytes": 154532142,
+        "digest": "sha256:6d1df190ae982d20d9042b4509ae165ba86cc078d09ea11650c37398a124a306",
+        "id": 16618941626
+      }
+    }
+  },
+  "log": "35d94e664a2398fdbb3677b03cc8cb99768789a485186bd7f4ff77ba065ddd75",
+  "positions": [
+    "python/checked-record/ordinary-source/field",
+    "python/checked-record/ordinary-source/parameter",
+    "python/checked-record/ordinary-source/result",
+    "python/checked-record/reviewed-ir/field",
+    "python/checked-record/reviewed-ir/parameter",
+    "python/checked-record/reviewed-ir/result",
+    "python/fin/ordinary-source/field",
+    "python/fin/reviewed-ir/field",
+    "python/proof/ordinary-source/field",
+    "python/proof/reviewed-ir/field",
+    "ruby/checked-record/ordinary-source/field",
+    "ruby/checked-record/ordinary-source/parameter",
+    "ruby/checked-record/ordinary-source/result",
+    "ruby/checked-record/reviewed-ir/field",
+    "ruby/checked-record/reviewed-ir/parameter",
+    "ruby/checked-record/reviewed-ir/result",
+    "ruby/fin/ordinary-source/field",
+    "ruby/fin/reviewed-ir/field",
+    "ruby/proof/ordinary-source/field",
+    "ruby/proof/reviewed-ir/field",
+    "rust/checked-record/ordinary-source/field",
+    "rust/checked-record/ordinary-source/parameter",
+    "rust/checked-record/ordinary-source/result",
+    "rust/checked-record/reviewed-ir/field",
+    "rust/checked-record/reviewed-ir/parameter",
+    "rust/checked-record/reviewed-ir/result",
+    "rust/fin/ordinary-source/field",
+    "rust/fin/reviewed-ir/field",
+    "rust/proof/ordinary-source/field",
+    "rust/proof/reviewed-ir/field"
+  ],
+  "qualified": [
+    "python",
+    "ruby",
+    "rust"
+  ],
+  "referenceProduct": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "routes": [
+    {
+      "archives": [
+        [
+          {
+            "bytes": 51402608,
+            "path": "archives/nestedcheckedrecords-1.0.0.crate",
+            "sha256": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c"
+          }
+        ],
+        [
+          {
+            "bytes": 51415895,
+            "path": "archives/nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138"
+          }
+        ],
+        [
+          {
+            "bytes": 50147328,
+            "path": "archives/nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+            "sha256": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64"
+          }
+        ]
+      ],
+      "binding": "28a7f5493e5cd2c73b1b24ca8c5849da2a5eda09d5fec06b4f4f057c6e678d68",
+      "comparison": "c1f4b8a32ccba7494396680bbb5e36c9371e203c93fcdeaca9fe694dcd0ac46d",
+      "contract": {
+        "erased": "linked",
+        "payload": [
+          "digit",
+          "word"
+        ],
+        "positions": [
+          "checked-record/result",
+          "checked-record/parameter",
+          "checked-record/field",
+          "fin/field",
+          "proof/field"
+        ],
+        "record": "lean:NestedCheckedRecords.Packet"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "dbb4368411e1d6b141522e52d9f3a00b241b6256c8cee511a33deb1e4c6ccdf8",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "dbb4368411e1d6b141522e52d9f3a00b241b6256c8cee511a33deb1e4c6ccdf8",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64",
+            "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+            "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "resolution": {
+              "archive": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64",
+              "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+              "manager": "gem",
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": "nestedcheckedrecords",
+              "specs": [
+                "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+              ],
+              "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+              "toolVersion": "3.5.22",
+              "version": "1.0.0"
+            },
+            "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+            "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+            "executables": {
+              "bounds": "630e536a286a142e00acd30284c0686d604d04aea8268be462edaaf30b481aee",
+              "consumer": "6791f547d500e9ad69f68b028c4d612a3a3cf9e3ca3267e9e13e9ed0999ac686"
+            },
+            "inner": "50d111f943e58b62ec23183d7e23f7980dae596b706d89d8ecd7025c94d7bd38",
+            "lock": "d1438d13823278c6aeaa80aed71622dd24c2d2dc4a2faf5519aa59e00ec05070",
+            "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "probes": {
+              "api": {
+                "absent": [],
+                "present": [
+                  "first",
+                  "second",
+                  "pair",
+                  "in_array",
+                  "in_list",
+                  "in_option",
+                  "in_product",
+                  "in_except",
+                  "in_holder",
+                  "in_choice",
+                  "echo_array"
+                ]
+              },
+              "code": 0,
+              "diagnostic": null,
+              "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+            },
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "resolution": {
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": {
+                "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                "nestedcheckedrecords-1.0.0": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+                "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+              },
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            },
+            "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+            "sourceRemoved": true
+          }
+        ]
+      },
+      "mode": "full",
+      "model": "a1c0b8d816f861ceac6381040064f165f9b8ca830799d3a684f46c35219b1df0",
+      "receipt": "37f2b42e726e3dcc51a2a5e0bdc3bb916c5b40e04a4e5ec9d8677d79f6760a34",
+      "review": "b0248d93b1a3285cade075a4abaae2ad94f6b10e4c7a88bfc68f812de13cc3c0",
+      "route": "ordinary",
+      "rows": {
+        "python": {
+          "archive": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+          "inner": "dbb4368411e1d6b141522e52d9f3a00b241b6256c8cee511a33deb1e4c6ccdf8",
+          "inventory": "8566750ad448f6eb34750a73a1e4f2bf2ac697adadd64c1c365bf9de6cb0935e",
+          "runs": [
+            {
+              "archive": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "dbb4368411e1d6b141522e52d9f3a00b241b6256c8cee511a33deb1e4c6ccdf8",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "24.0",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "dbb4368411e1d6b141522e52d9f3a00b241b6256c8cee511a33deb1e4c6ccdf8",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "25.0.1",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "2b37e9c1b359c851d966346b7e84fa84d8b4ea0ecc824bcf66c22cbf37c27138",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "ruby": {
+          "archive": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64",
+          "inner": "22416a586be9e42eb0358a2d961a3a4b6fd2607b081f0290c44bae5910d279f3",
+          "inventory": "db921959e5a138dd38c4ca825276f6d728bb27dd78314a3a47838ba18a7e51d5",
+          "runs": [
+            {
+              "archive": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64",
+              "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "66ce6f4ccc3ae2e42436e30e82ccaf130be807baca40546802e825c6840fcc64",
+                "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "nestedcheckedrecords=1.0.0"
+                ],
+                "selected": "nestedcheckedrecords",
+                "specs": [
+                  "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+            }
+          ]
+        },
+        "rust": {
+          "api": {
+            "absent": [],
+            "present": [
+              "first",
+              "second",
+              "pair",
+              "in_array",
+              "in_list",
+              "in_option",
+              "in_product",
+              "in_except",
+              "in_holder",
+              "in_choice",
+              "echo_array"
+            ]
+          },
+          "archive": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+          "inner": "50d111f943e58b62ec23183d7e23f7980dae596b706d89d8ecd7025c94d7bd38",
+          "inventory": "a2a9b769d4a1744c8366ba3183fced3197ec4db6dba9e9846b065cf21f3d5255",
+          "runs": [
+            {
+              "archive": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+              "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+              "controls": "dc9c6a88b3f2118c8bf5e9b09691b7571ce559b040d00fb7b8e512b2716cb13b",
+              "executables": {
+                "nested-consumer": "38dcf32c1d7b0749d22aa6792f8269e7bb648b58c49a5396afc3ebcf1037073f",
+                "values": "1851af938ec4478916798bef85f1bb30ad7a867568c8d53ac3c1d62d744bcfd2"
+              },
+              "lock": "6ec9342a94cef6140282fc31e43927f8cb85216cf6a000be6c07f52fd40b3442",
+              "named": {
+                "archive": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+                "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+                "executables": {
+                  "bounds": "29a0343140bd606e1981c637a2c09df90d840e41b517872a876ed5c0f9706a32",
+                  "consumer": "d75719facaa7f6f527c43d32434191a01891e9e65352d5fc532a1bf84b730a61"
+                },
+                "inner": "50d111f943e58b62ec23183d7e23f7980dae596b706d89d8ecd7025c94d7bd38",
+                "lock": "d1438d13823278c6aeaa80aed71622dd24c2d2dc4a2faf5519aa59e00ec05070",
+                "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+                "observations": [
+                  {
+                    "outputs": [
+                      "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "api": {
+                    "absent": [],
+                    "present": [
+                      "first",
+                      "second",
+                      "pair",
+                      "in_array",
+                      "in_list",
+                      "in_option",
+                      "in_product",
+                      "in_except",
+                      "in_holder",
+                      "in_choice",
+                      "echo_array"
+                    ]
+                  },
+                  "code": 0,
+                  "diagnostic": null,
+                  "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "nestedcheckedrecords=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "nestedcheckedrecords-1.0.0": "e2ec91f5fd13b8e20fd7670a6851681e43a5c6b27ae0a29620be732391a1a64c",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+                "sourceRemoved": true
+              },
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+              "sourceRemoved": true
+            }
+          ],
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "e75c107cdeaaa81d3476a51a3fc0ccb7aee448754bdc4acdb1690dc980ababd4",
+            "packages": 14
+          }
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "30047af1b6766f4d025058a737265102bcb5fb915c4db3c2019ba0f4329875e8",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "tree": "526d5a50e7b16878068f3ac013df8526cb59735966e68a5557e4de9c5f7cfedb",
+      "unavailable": []
+    },
+    {
+      "archives": [
+        [
+          {
+            "bytes": 51408021,
+            "path": "archives/nestedcheckedrecords-1.0.0.crate",
+            "sha256": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84"
+          }
+        ],
+        [
+          {
+            "bytes": 51419482,
+            "path": "archives/nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169"
+          }
+        ],
+        [
+          {
+            "bytes": 50149376,
+            "path": "archives/nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+            "sha256": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4"
+          }
+        ]
+      ],
+      "binding": "ccd91ea51bafe6fb0f8c087a6a0f73ad2e48ae4c4c12075f988bf5773256541c",
+      "comparison": "70868097b981ae8e2a414969e11c1e93ba6957ae58122608da0d09244bf5f777",
+      "contract": {
+        "erased": "linked",
+        "payload": [
+          "digit",
+          "word"
+        ],
+        "positions": [
+          "checked-record/result",
+          "checked-record/parameter",
+          "checked-record/field",
+          "fin/field",
+          "proof/field"
+        ],
+        "record": "lean:NestedCheckedRecords.Packet"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "e81015114d786127d9928f2688c45a1beeb22fb7f448e60e7ba7f9a35e4a4a37",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "e81015114d786127d9928f2688c45a1beeb22fb7f448e60e7ba7f9a35e4a4a37",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4",
+            "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+            "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "resolution": {
+              "archive": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4",
+              "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+              "manager": "gem",
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": "nestedcheckedrecords",
+              "specs": [
+                "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+              ],
+              "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+              "toolVersion": "3.5.22",
+              "version": "1.0.0"
+            },
+            "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+            "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+            "executables": {
+              "bounds": "7dff7952b8f750ab9afdaa19f597e142a97648009f6eea0bd67b5d3a4dc27e5e",
+              "consumer": "88d68563e2336965727cd81c9c6df5e0549a9e767bb9b52371c7454032ce9dda"
+            },
+            "inner": "2fb8e44483d9399a90b03bd46c8a3064931005509a826171b4b256d3dd41c464",
+            "lock": "5b46931431b70287d6c4becca706d9fa9149808e9774d84d8e9d0efe99f4d51f",
+            "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "probes": {
+              "api": {
+                "absent": [],
+                "present": [
+                  "first",
+                  "second",
+                  "pair",
+                  "in_array",
+                  "in_list",
+                  "in_option",
+                  "in_product",
+                  "in_except",
+                  "in_holder",
+                  "in_choice",
+                  "echo_array"
+                ]
+              },
+              "code": 0,
+              "diagnostic": null,
+              "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+            },
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "resolution": {
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": {
+                "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                "nestedcheckedrecords-1.0.0": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+                "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+              },
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            },
+            "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+            "sourceRemoved": true
+          }
+        ]
+      },
+      "mode": "full",
+      "model": "dd79c7727c90a5fdd46d43ae3d3e24606dc3cafe1205af11c59f2441997d787f",
+      "receipt": "c06697f0fd83ba19d26748fafc4868cafb57e11ecc1cb1efb8f3075a9185b463",
+      "review": "b0248d93b1a3285cade075a4abaae2ad94f6b10e4c7a88bfc68f812de13cc3c0",
+      "route": "reviewed",
+      "rows": {
+        "python": {
+          "archive": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+          "inner": "e81015114d786127d9928f2688c45a1beeb22fb7f448e60e7ba7f9a35e4a4a37",
+          "inventory": "4b4121c754e7f2dbdcf355a2851b9b60593136ac3777160d70cdcbec77093b31",
+          "runs": [
+            {
+              "archive": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "e81015114d786127d9928f2688c45a1beeb22fb7f448e60e7ba7f9a35e4a4a37",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "24.0",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "e81015114d786127d9928f2688c45a1beeb22fb7f448e60e7ba7f9a35e4a4a37",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 3704, \"hostRejections\": 15, \"recoveries\": 256, \"rejections\": 525, \"rounds\": 256, \"snapshotControls\": 11, \"snapshots\": 1840}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "25.0.1",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "c6b589d9a8600f6002a6040dbc4b00bf94c1eeae3ea39b6287266f7fec33a169",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "ruby": {
+          "archive": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4",
+          "inner": "1b2c1acf72ae005feb956bcbda84ea83ceca59f35edd383eec767d9663cb8ee4",
+          "inventory": "19532deb016dd897c7c15cf6c8fd438e3a8817e9cc3757ab703143b19bc9993b",
+          "runs": [
+            {
+              "archive": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4",
+              "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":5002,\"rejections\":525,\"hostRejections\":15,\"recoveries\":256,\"snapshots\":1839,\"snapshotControls\":12,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "9d0aaab8f476303b3cbf490e7257f5118d0ab342c5395baf5393989be66528c4",
+                "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "nestedcheckedrecords=1.0.0"
+                ],
+                "selected": "nestedcheckedrecords",
+                "specs": [
+                  "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+            }
+          ]
+        },
+        "rust": {
+          "api": {
+            "absent": [],
+            "present": [
+              "first",
+              "second",
+              "pair",
+              "in_array",
+              "in_list",
+              "in_option",
+              "in_product",
+              "in_except",
+              "in_holder",
+              "in_choice",
+              "echo_array"
+            ]
+          },
+          "archive": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+          "inner": "2fb8e44483d9399a90b03bd46c8a3064931005509a826171b4b256d3dd41c464",
+          "inventory": "1e8abd7e7b6d5dd3d0d7c7964d170eab66865e5a9ecef6c97365e45a663c8809",
+          "runs": [
+            {
+              "archive": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+              "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+              "controls": "88b9436ef38557cdbec40273ce063e5c6555a1f3130b23b2fa452c23dd8635ab",
+              "executables": {
+                "nested-consumer": "ea06e3643b3527b2ad88de06ff126a3d3f302d482a1a17a344814a7a799ee1aa",
+                "values": "e83d21e26073ff922f8c54f91aa4b32f2cacc372f9cf97c93f82c1ea6e78e9a6"
+              },
+              "lock": "6ec9342a94cef6140282fc31e43927f8cb85216cf6a000be6c07f52fd40b3442",
+              "named": {
+                "archive": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+                "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+                "executables": {
+                  "bounds": "4ef2061e0ba364b0605c315ee0ed496b8323157104a8a0a212b0f209a233755e",
+                  "consumer": "6cd84db3c42065019edc24ea0934421ae76fe0b0143a942f4f6133391d08171e"
+                },
+                "inner": "2fb8e44483d9399a90b03bd46c8a3064931005509a826171b4b256d3dd41c464",
+                "lock": "5b46931431b70287d6c4becca706d9fa9149808e9774d84d8e9d0efe99f4d51f",
+                "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+                "observations": [
+                  {
+                    "outputs": [
+                      "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "api": {
+                    "absent": [],
+                    "present": [
+                      "first",
+                      "second",
+                      "pair",
+                      "in_array",
+                      "in_list",
+                      "in_option",
+                      "in_product",
+                      "in_except",
+                      "in_holder",
+                      "in_choice",
+                      "echo_array"
+                    ]
+                  },
+                  "code": 0,
+                  "diagnostic": null,
+                  "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "nestedcheckedrecords=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "nestedcheckedrecords-1.0.0": "0f01a1d92b97bae75ef42c3984a8820b342e9dca798ccc40bc6a14d95ac88a84",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+                "sourceRemoved": true
+              },
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":3914,\"recoveries\":256,\"rejections\":525,\"rounds\":256,\"snapshotControls\":9,\"snapshots\":1824}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+              "sourceRemoved": true
+            }
+          ],
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "e75c107cdeaaa81d3476a51a3fc0ccb7aee448754bdc4acdb1690dc980ababd4",
+            "packages": 14
+          }
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "30047af1b6766f4d025058a737265102bcb5fb915c4db3c2019ba0f4329875e8",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "tree": "96baf9d299cff6043d48e2a275b1b7b6cee5c3e4d9a492b6fe623eab145a5ba4",
+      "unavailable": []
+    },
+    {
+      "archives": [
+        [
+          {
+            "bytes": 51347058,
+            "path": "archives/nestedcheckedrecords-1.0.0.crate",
+            "sha256": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c"
+          }
+        ],
+        [
+          {
+            "bytes": 51360436,
+            "path": "archives/nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9"
+          }
+        ],
+        [
+          {
+            "bytes": 50089472,
+            "path": "archives/nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+            "sha256": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf"
+          }
+        ]
+      ],
+      "binding": "fb9ececbf68bcb8855094b6264d5ab3f73e6fc2364b9b8450323bf3c90aa5f8b",
+      "comparison": "283a20a48c6eebdb2685874bc54b3a9e0b1fe431c69afaf6775c528ccaf1f797",
+      "contract": {
+        "erased": "linked",
+        "payload": [
+          "digit",
+          "word"
+        ],
+        "positions": [
+          "checked-record/result"
+        ],
+        "record": "lean:NestedCheckedRecords.Packet"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "66c385d556bed582eb915bbc4142894bf001cb7d79d708f8ad99343e86f91826",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "66c385d556bed582eb915bbc4142894bf001cb7d79d708f8ad99343e86f91826",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf",
+            "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+            "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "resolution": {
+              "archive": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf",
+              "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+              "manager": "gem",
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": "nestedcheckedrecords",
+              "specs": [
+                "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+              ],
+              "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+              "toolVersion": "3.5.22",
+              "version": "1.0.0"
+            },
+            "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+            "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+            "executables": {
+              "bounds": "abc12c82815c6de623505bf0f9a93e3ff4d2b0d3efe6904a587bf1048415d749",
+              "consumer": "939013cae230d315d13efd8ea37d20d0eb45f9ed561588dfd27d3772ee833777"
+            },
+            "inner": "b2da5c827ba73f42424e3e62ce2c493bbf14e7f7049eb144c79a59fbc37f4caf",
+            "lock": "9140a67cdcf8b5ae879eaee0c54fa443404e469a2a8d6a84fd367a1bc256e691",
+            "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "probes": {
+              "api": {
+                "absent": [
+                  "first",
+                  "second",
+                  "pair",
+                  "in_array",
+                  "in_list",
+                  "in_option",
+                  "in_product",
+                  "in_except",
+                  "in_holder",
+                  "in_choice",
+                  "echo_array"
+                ],
+                "present": []
+              },
+              "code": 101,
+              "diagnostic": "E0432",
+              "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+            },
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "resolution": {
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": {
+                "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                "nestedcheckedrecords-1.0.0": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+                "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+              },
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            },
+            "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+            "sourceRemoved": true
+          }
+        ]
+      },
+      "mode": "result-only",
+      "model": "b020b7b12298dd6c35f1db19f0c4bcd36f8c5b30aadac097eef9b2c94623a078",
+      "receipt": "142d4e80ff838940b038556b9e578963e50c43c4a8f5bf5a9911b8c3d2191112",
+      "review": "ed9473d92c605f378c8b1af7bb07a6b450d824aadfcf67935f4d65fbf956c9a0",
+      "route": "ordinary",
+      "rows": {
+        "python": {
+          "archive": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+          "inner": "66c385d556bed582eb915bbc4142894bf001cb7d79d708f8ad99343e86f91826",
+          "inventory": "2e7bcfa71699b0041964b1198a3491506aef51f6549d30dbe7f1a625a751275c",
+          "runs": [
+            {
+              "archive": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "66c385d556bed582eb915bbc4142894bf001cb7d79d708f8ad99343e86f91826",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "24.0",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "66c385d556bed582eb915bbc4142894bf001cb7d79d708f8ad99343e86f91826",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "25.0.1",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "877dc1304692fe2a399984c99dfbb0cf4635e4c7a5ef7c3bcb16f91a06bc6ef9",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "ruby": {
+          "archive": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf",
+          "inner": "7839c4bd4d0ba061520f1984b5bf7e2140931561972b1aab4f102b0039409b13",
+          "inventory": "476b581abbd8e67da54be47f3df2256e73ef31cc48a19ea29544619db9e9d4e5",
+          "runs": [
+            {
+              "archive": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf",
+              "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "90efb553a5a0d4ca190bb77e878eee8c809a256b8a20715a507887140a0bc7cf",
+                "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "nestedcheckedrecords=1.0.0"
+                ],
+                "selected": "nestedcheckedrecords",
+                "specs": [
+                  "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+            }
+          ]
+        },
+        "rust": {
+          "api": {
+            "absent": [
+              "first",
+              "second",
+              "pair",
+              "in_array",
+              "in_list",
+              "in_option",
+              "in_product",
+              "in_except",
+              "in_holder",
+              "in_choice",
+              "echo_array"
+            ],
+            "present": []
+          },
+          "archive": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+          "inner": "b2da5c827ba73f42424e3e62ce2c493bbf14e7f7049eb144c79a59fbc37f4caf",
+          "inventory": "ca45e41040bb6b1efca95904c51b2218e1daf7ca2cce434e6807f59ff8859f7a",
+          "runs": [
+            {
+              "archive": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+              "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+              "controls": "e07f90f24f275f5d52fb02b91dec2f46bdd4192d3bf222c14a28b3d5c7e575da",
+              "executables": {
+                "nested-consumer": "0ded59dc336be0dcb57db977be258bb5e170de787710837ae07970c5c977ee13",
+                "values": "57afb1d4c4cf360ad85f919ab672020a8e1b1f9d9243c7c9620de03403e04380"
+              },
+              "lock": "6ec9342a94cef6140282fc31e43927f8cb85216cf6a000be6c07f52fd40b3442",
+              "named": {
+                "archive": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+                "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+                "executables": {
+                  "bounds": "62718c9d58f3f4e5cd70cad978893e5387eb0d6480db3f757cced6f29f55feba",
+                  "consumer": "62914688b6d6ba385f3868815b26e1c3e7302785c76cb2df29eb2901e0b3ea3b"
+                },
+                "inner": "b2da5c827ba73f42424e3e62ce2c493bbf14e7f7049eb144c79a59fbc37f4caf",
+                "lock": "9140a67cdcf8b5ae879eaee0c54fa443404e469a2a8d6a84fd367a1bc256e691",
+                "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+                "observations": [
+                  {
+                    "outputs": [
+                      "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "api": {
+                    "absent": [
+                      "first",
+                      "second",
+                      "pair",
+                      "in_array",
+                      "in_list",
+                      "in_option",
+                      "in_product",
+                      "in_except",
+                      "in_holder",
+                      "in_choice",
+                      "echo_array"
+                    ],
+                    "present": []
+                  },
+                  "code": 101,
+                  "diagnostic": "E0432",
+                  "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "nestedcheckedrecords=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "nestedcheckedrecords-1.0.0": "11bb6876ca505116bf30e47916e031130135512189510258e78a6a380217c18c",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+                "sourceRemoved": true
+              },
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+              "sourceRemoved": true
+            }
+          ],
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "e75c107cdeaaa81d3476a51a3fc0ccb7aee448754bdc4acdb1690dc980ababd4",
+            "packages": 14
+          }
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "30047af1b6766f4d025058a737265102bcb5fb915c4db3c2019ba0f4329875e8",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "tree": "992e3f25ab819f2e398b19364c784c567e2d1801a897981c050a69d240351e13",
+      "unavailable": []
+    },
+    {
+      "archives": [
+        [
+          {
+            "bytes": 51348895,
+            "path": "archives/nestedcheckedrecords-1.0.0.crate",
+            "sha256": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87"
+          }
+        ],
+        [
+          {
+            "bytes": 51362832,
+            "path": "archives/nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79"
+          }
+        ],
+        [
+          {
+            "bytes": 50091008,
+            "path": "archives/nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+            "sha256": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd"
+          }
+        ]
+      ],
+      "binding": "211e2b1acfcec5f55cf1beafcf791969abb2a1d8cb26dc9f03ffb3837ebb6a95",
+      "comparison": "893dfb1f5ed37fd84ae4730ca97bd324816c85c0614ecd47e23e3d03385702ef",
+      "contract": {
+        "erased": "linked",
+        "payload": [
+          "digit",
+          "word"
+        ],
+        "positions": [
+          "checked-record/result"
+        ],
+        "record": "lean:NestedCheckedRecords.Packet"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "19a2149d47f0d66b19fb203b6f03bf106c483632b21b717629c1a250773b6190",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+            "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+            "dependency": null,
+            "inner": "19a2149d47f0d66b19fb203b6f03bf106c483632b21b717629c1a250773b6190",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "nestedcheckedrecords==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "nestedcheckedrecords",
+                  "requested": true,
+                  "sha256": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd",
+            "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+            "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "resolution": {
+              "archive": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd",
+              "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+              "manager": "gem",
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": "nestedcheckedrecords",
+              "specs": [
+                "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+              ],
+              "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+              "toolVersion": "3.5.22",
+              "version": "1.0.0"
+            },
+            "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+            "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+            "executables": {
+              "bounds": "1865f9b04a79f721086fc02eea6155da02829f9cf4c73a9630ea8189ee1bf7d5",
+              "consumer": "2403d88d79ea5a2e22ee6e6fd52d4d6f128d65242ed53a0320e991a57e39e69c"
+            },
+            "inner": "8b5f1d380571633071c3a1634a7400fc004ec8059110751970a8ec22135ec85e",
+            "lock": "73ca27907a63b39ab32a54e49ade864847c122b054bd8c9eb7757030447e5d66",
+            "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+            "observations": [
+              {
+                "outputs": [
+                  "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                  "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "probes": {
+              "api": {
+                "absent": [
+                  "first",
+                  "second",
+                  "pair",
+                  "in_array",
+                  "in_list",
+                  "in_option",
+                  "in_product",
+                  "in_except",
+                  "in_holder",
+                  "in_choice",
+                  "echo_array"
+                ],
+                "present": []
+              },
+              "code": 101,
+              "diagnostic": "E0432",
+              "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+            },
+            "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "resolution": {
+              "requested": [
+                "nestedcheckedrecords=1.0.0"
+              ],
+              "selected": {
+                "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                "nestedcheckedrecords-1.0.0": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+                "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+              },
+              "source": "registry+https://github.com/rust-lang/crates.io-index"
+            },
+            "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+            "sourceRemoved": true
+          }
+        ]
+      },
+      "mode": "result-only",
+      "model": "84608c769999ae64f8a73d1b77f2064c35a3c2478d078db360c03b44772e33d3",
+      "receipt": "38f11cc2e21434d71c4ce1b17fdc5731bb75ad0589094e1f449b051a8453db11",
+      "review": "ed9473d92c605f378c8b1af7bb07a6b450d824aadfcf67935f4d65fbf956c9a0",
+      "route": "reviewed",
+      "rows": {
+        "python": {
+          "archive": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+          "inner": "19a2149d47f0d66b19fb203b6f03bf106c483632b21b717629c1a250773b6190",
+          "inventory": "6bf982fbfaf4bf9b3f3f1e821fd94c9ced06ede9e307f1d812dc46d03aa1a6ba",
+          "runs": [
+            {
+              "archive": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "19a2149d47f0d66b19fb203b6f03bf106c483632b21b717629c1a250773b6190",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "24.0",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+              "bounds": "f68bded0bc5a76140ecea2ed42a830bf8ded59cc75f631a41b5e49252073cd26",
+              "dependency": null,
+              "inner": "19a2149d47f0d66b19fb203b6f03bf106c483632b21b717629c1a250773b6190",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\": 1057, \"hostRejections\": 4, \"recoveries\": 0, \"rejections\": 0, \"rounds\": 256, \"snapshotControls\": 8, \"snapshots\": 518}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolution": {
+                "pip": "25.0.1",
+                "requested": [
+                  "nestedcheckedrecords==1.0.0"
+                ],
+                "selected": [
+                  {
+                    "file": "nestedcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                    "name": "nestedcheckedrecords",
+                    "requested": true,
+                    "sha256": "261e3c72dc2fbf75e912ae35e7b6091814056b111836dafb3efd063a3fbe4b79",
+                    "version": "1.0.0"
+                  }
+                ]
+              },
+              "resolvedOffline": true,
+              "source": "4618114b54eb9d051b6c2652fbef9eadb498c16bd3a2ee60692621e9e6e4eb53",
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "ruby": {
+          "archive": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd",
+          "inner": "1440f40e6eb21bcfe6bd9bfc6195b957ae20790a042054f869013b83f4f0355e",
+          "inventory": "fc49625e6456414a703686e3dd4a3d50047b5b8c87a6bdd7dd8b14fda8b1fd7f",
+          "runs": [
+            {
+              "archive": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd",
+              "bounds": "2fdf5d3df924e041ec1e63a4519918b96bd5c3a10467444ac52db3437fe8ffd9",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":1571,\"rejections\":0,\"hostRejections\":4,\"recoveries\":0,\"snapshots\":518,\"snapshotControls\":8,\"rounds\":256}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "resolution": {
+                "archive": "9dfed1d3080b61abf50b744a561a0ab2e5d631cdd81d9d2e26617625948781bd",
+                "file": "nestedcheckedrecords-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "nestedcheckedrecords=1.0.0"
+                ],
+                "selected": "nestedcheckedrecords",
+                "specs": [
+                  "nestedcheckedrecords-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed nestedcheckedrecords-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "source": "c4e342acf034e0e02457da87f8efe5f85468387113af2fde4321e18f4c6f5f5b"
+            }
+          ]
+        },
+        "rust": {
+          "api": {
+            "absent": [
+              "first",
+              "second",
+              "pair",
+              "in_array",
+              "in_list",
+              "in_option",
+              "in_product",
+              "in_except",
+              "in_holder",
+              "in_choice",
+              "echo_array"
+            ],
+            "present": []
+          },
+          "archive": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+          "inner": "8b5f1d380571633071c3a1634a7400fc004ec8059110751970a8ec22135ec85e",
+          "inventory": "e3f55edf17759b1420277a5905deb3f721327f9807024167a6b68c227417d0f1",
+          "runs": [
+            {
+              "archive": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+              "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+              "controls": "db51de158a0a7d97ec5ffa261bc2e259ab9aae40231ef6ac0ae901e83f25498c",
+              "executables": {
+                "nested-consumer": "40ce788923b4d62296961e0c60440af9e8cf4fbe3fb5fc33ee03ada48b754ada",
+                "values": "ed7be155620c7e9b27db258ce9e9b0acaf70063d001fa5f17510931e7bc86cf5"
+              },
+              "lock": "6ec9342a94cef6140282fc31e43927f8cb85216cf6a000be6c07f52fd40b3442",
+              "named": {
+                "archive": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+                "bounds": "5ed87495e8ed682bd959d2e6510a06961cbb6a4d8eed5153e7c98736332bec06",
+                "executables": {
+                  "bounds": "d4adc849086b82f863b1ba0b86b5c01c8b769392985cfd0e9bd4de74b866ae23",
+                  "consumer": "72cefdebad094c145f6a94d42723295022c354c13921a7eeb69c2ec09ec546ea"
+                },
+                "inner": "8b5f1d380571633071c3a1634a7400fc004ec8059110751970a8ec22135ec85e",
+                "lock": "73ca27907a63b39ab32a54e49ade864847c122b054bd8c9eb7757030447e5d66",
+                "manifest": "8b7c3397e26e70736a8f290c701bee8e133c9e08a82ea995da3d510e9dfb8945",
+                "observations": [
+                  {
+                    "outputs": [
+                      "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                      "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "probes": {
+                  "api": {
+                    "absent": [
+                      "first",
+                      "second",
+                      "pair",
+                      "in_array",
+                      "in_list",
+                      "in_option",
+                      "in_product",
+                      "in_except",
+                      "in_holder",
+                      "in_choice",
+                      "echo_array"
+                    ],
+                    "present": []
+                  },
+                  "code": 101,
+                  "diagnostic": "E0432",
+                  "source": "8c9ef7ad583c204ebeedd33da32b2b0778aa7c94acabaadacb6d815391eb7142"
+                },
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "resolution": {
+                  "requested": [
+                    "nestedcheckedrecords=1.0.0"
+                  ],
+                  "selected": {
+                    "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                    "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                    "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                    "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                    "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                    "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                    "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                    "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                    "nestedcheckedrecords-1.0.0": "fbdce015721a7c4b501863fb7273bf6137a8964b9016df245a5bdfab42573f87",
+                    "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                    "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                    "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                    "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                    "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                    "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                  },
+                  "source": "registry+https://github.com/rust-lang/crates.io-index"
+                },
+                "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+                "sourceRemoved": true
+              },
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":1291,\"recoveries\":0,\"rejections\":0,\"rounds\":256,\"snapshotControls\":7,\"snapshots\":514}\n",
+                    "0,0,1,0,2\n1361129467683753853853498429727072845831,0,1361129467683753853853498429727072845832,0,1361129467683753853853498429727072845833\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "40838ce357908218270ca7c1a42d47257c7fbe397204eac6157d52bb24689c4c",
+              "sourceRemoved": true
+            }
+          ],
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "e75c107cdeaaa81d3476a51a3fc0ccb7aee448754bdc4acdb1690dc980ababd4",
+            "packages": 14
+          }
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "30047af1b6766f4d025058a737265102bcb5fb915c4db3c2019ba0f4329875e8",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "tree": "57796ceea863479e97476a2710df2dbf51014c5f1f8c76c080d6715ea7c4ed39",
+      "unavailable": []
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "reinstalled-named-repaired-portable-nested",
+  "verifier": "06af623b0e2b7da8987187ed5b3643dbd220953b"
+}

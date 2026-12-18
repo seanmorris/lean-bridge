@@ -1,0 +1,485 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 147692853487,
+    "run": 48127071511,
+    "uploads": {
+      "ordinary": {
+        "bytes": 154245677,
+        "digest": "sha256:e7232dadd3381553627718cde857ec0c53145850c60bc613b231bfc22f662ce0",
+        "id": 16198252592
+      },
+      "reviewed": {
+        "bytes": 154313663,
+        "digest": "sha256:452c5b34598009f4c7b10b6ee003158e78ed48bbc3d2dd22eb3d31cefc50b556",
+        "id": 16199255918
+      }
+    }
+  },
+  "log": "d5e2a68746551327b54d31b3221b6d3e63383dcfee17f8f8dcdffd97a5ecfef0",
+  "routes": [
+    {
+      "binding": "e7eb4a21ad2ff927c5db447d2708c9c30f9660fa5efe2f1cc672347a658dec23",
+      "comparison": "d55bdc0d12b6f7e2b8baab91b9fddc2446cbe41eb5de49e7a560f2179f8af672",
+      "contract": {
+        "bounds": {
+          "counter": 10,
+          "scaler": 10,
+          "tileDigit": 5,
+          "visit": 5
+        },
+        "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+        "positions": [
+          "callback-parameter",
+          "callback-result",
+          "field"
+        ],
+        "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+        "tile": "lean:ReviewedCallbacks.Tile",
+        "visit": "bridge:Callback0b35b98375ec45f097a4"
+      },
+      "model": "bb7a2e9841330e0db7982a0bb54d9b24fe3893870e4296bb4fa6687bf9a924d5",
+      "packages": {
+        "python": {
+          "archive": "fa2d3b9486c377e5ed20e7e083f41ae97071224bd71ffe9465cdfa44bc36d6aa",
+          "binding": "e7eb4a21ad2ff927c5db447d2708c9c30f9660fa5efe2f1cc672347a658dec23",
+          "contract": {
+            "bounds": {
+              "counter": 10,
+              "scaler": 10,
+              "tileDigit": 5,
+              "visit": 5
+            },
+            "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+            "positions": [
+              "callback-parameter",
+              "callback-result",
+              "field"
+            ],
+            "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+            "tile": "lean:ReviewedCallbacks.Tile",
+            "visit": "bridge:Callback0b35b98375ec45f097a4"
+          },
+          "files": "186fd07fd57f877d8781d2e9bc1e34a058d44fe61b7d790fdd4d2d6fa7be3a2c",
+          "inner": "d3e6b4d7bd2d5a7bd598b1660c7cbea6ddf008372d1174074994183dd9417a5f",
+          "model": "bb7a2e9841330e0db7982a0bb54d9b24fe3893870e4296bb4fa6687bf9a924d5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "d825e98825844664aa57b252b6e791ceded43e82b803b9329ac8fddc695cf392",
+          "target": "pypi"
+        },
+        "ruby": {
+          "archive": "66e7d2a2e20d571cba8ce3a61ed9e1333075df7c6cfa827db36fbe7a00fc0d43",
+          "binding": "e7eb4a21ad2ff927c5db447d2708c9c30f9660fa5efe2f1cc672347a658dec23",
+          "contract": {
+            "bounds": {
+              "counter": 10,
+              "scaler": 10,
+              "tileDigit": 5,
+              "visit": 5
+            },
+            "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+            "positions": [
+              "callback-parameter",
+              "callback-result",
+              "field"
+            ],
+            "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+            "tile": "lean:ReviewedCallbacks.Tile",
+            "visit": "bridge:Callback0b35b98375ec45f097a4"
+          },
+          "files": "ace47144454795eceb334d7d2c972cc924ae8c3b845639731652629418f839b4",
+          "inner": "b816b2b964f0b2571fffd00a407f90a0c3e6eb1000fbdd40c998e1e7be53cebc",
+          "model": "bb7a2e9841330e0db7982a0bb54d9b24fe3893870e4296bb4fa6687bf9a924d5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "d825e98825844664aa57b252b6e791ceded43e82b803b9329ac8fddc695cf392",
+          "target": "rubygems"
+        },
+        "rust": {
+          "archive": "c039889a2b8e25fd973419475a2b05e8f0000c6c24ff05a290e78bc5d31de4f0",
+          "binding": "e7eb4a21ad2ff927c5db447d2708c9c30f9660fa5efe2f1cc672347a658dec23",
+          "contract": {
+            "bounds": {
+              "counter": 10,
+              "scaler": 10,
+              "tileDigit": 5,
+              "visit": 5
+            },
+            "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+            "positions": [
+              "callback-parameter",
+              "callback-result",
+              "field"
+            ],
+            "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+            "tile": "lean:ReviewedCallbacks.Tile",
+            "visit": "bridge:Callback0b35b98375ec45f097a4"
+          },
+          "files": "4472f08ded15cf650aa1567154dae20fcd648e133fc3bba540f08cc77db8933e",
+          "inner": "e2d0088ec7f4836f2a506cc2acf852f82160299688dd7deeb422528dd462294c",
+          "model": "bb7a2e9841330e0db7982a0bb54d9b24fe3893870e4296bb4fa6687bf9a924d5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "d825e98825844664aa57b252b6e791ceded43e82b803b9329ac8fddc695cf392",
+          "target": "cargo"
+        }
+      },
+      "receipt": "a203edddd794a44cd8de282e876bd2eb6aba01830b955fc58b722453bdc3094d",
+      "route": "ordinary",
+      "runs": {
+        "python": [
+          {
+            "archive": "fa2d3b9486c377e5ed20e7e083f41ae97071224bd71ffe9465cdfa44bc36d6aa",
+            "baseline": "40ef9c628ffc64464a5e0ce0c0f7930618a76a99d39637207493168841d2dd55",
+            "bounds": "16142f12d720e2c41ecc31f55879f22ca3e32151ec5f0c2cb512dd23d8632a66",
+            "inner": "d3e6b4d7bd2d5a7bd598b1660c7cbea6ddf008372d1174074994183dd9417a5f",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "ca19d2daea8a66624dc40552fc804a4d240344790a41caad91838695b4ad0e4b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "fa2d3b9486c377e5ed20e7e083f41ae97071224bd71ffe9465cdfa44bc36d6aa",
+            "baseline": "e364cc3d337947e04cbdc6ea9a14e7590584ccded24677487317675522b60387",
+            "bounds": "16142f12d720e2c41ecc31f55879f22ca3e32151ec5f0c2cb512dd23d8632a66",
+            "inner": "d3e6b4d7bd2d5a7bd598b1660c7cbea6ddf008372d1174074994183dd9417a5f",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "ca19d2daea8a66624dc40552fc804a4d240344790a41caad91838695b4ad0e4b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "66e7d2a2e20d571cba8ce3a61ed9e1333075df7c6cfa827db36fbe7a00fc0d43",
+          "bounds": "6de6d921390a8bb9269bd84e3fedb54f29e490c0e674700da2bdb07e7de3d98c",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "callback-fin-language-ok:19\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-fin-language-ok:19\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "source": "43e7bf3b3d0a960cab0dccbfda2391c5101f8cd7bda31b83ec3679a9c83f0fd8"
+        },
+        "rust": {
+          "archive": "c039889a2b8e25fd973419475a2b05e8f0000c6c24ff05a290e78bc5d31de4f0",
+          "bounds": "e35c5669edaa017cb76e6b1dcb292ffe934b7328d16c4e235cb38319182f699d",
+          "executables": {
+            "bounds": "e3197cdcd94f12cf6391d67c670ebd03e288fb2c7812012068ba6fcf6afd17d5",
+            "consumer": "e34c0395625aaeab6a6e4bd1ed57df3924e0bb6fad54f70803151f40a79b2178"
+          },
+          "lock": "05d0af0bc293fda08147ed3d46cf1fa79a16b6027a0dce0ecb63c48edb09f36c",
+          "observations": [
+            {
+              "outputs": [
+                "callback-fin-language-ok:15\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-fin-language-ok:15\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "source": "1b46f582d4625b991fbe5cad537fe7e9e404e9df1d8c9027a3f5e21707d105bc",
+          "sourceRemoved": true
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "e9506961624599d6335549d4fdf0db88014059ba89a26255fccac2637e24297c",
+      "sourceTree": "d825e98825844664aa57b252b6e791ceded43e82b803b9329ac8fddc695cf392",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "vendor": {
+        "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "files": 685,
+        "lock": "74684df271634a1e65f0f7d3da6f13b9928f45536a2550f21b548e4217ba2605",
+        "packages": 14
+      }
+    },
+    {
+      "binding": "d49061efd7a20805db228f6a283777c3ba54ae84e9a8723ea960db78e293a640",
+      "comparison": "5ac8cccaa56359e77d34bcf75f9924cd4a2e80b3235820d24203d10efc76cefc",
+      "contract": {
+        "bounds": {
+          "counter": 10,
+          "scaler": 10,
+          "tileDigit": 5,
+          "visit": 5
+        },
+        "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+        "positions": [
+          "callback-parameter",
+          "callback-result",
+          "field"
+        ],
+        "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+        "tile": "lean:ReviewedCallbacks.Tile",
+        "visit": "bridge:Callback0b35b98375ec45f097a4"
+      },
+      "model": "ac9bda0eeed4638728c7244f16742b4cd03728c0f4a9578e6e700259606953c6",
+      "packages": {
+        "python": {
+          "archive": "6aed06c2e9eca1f8def481643ecf985e1ef95670e8c4a338f67e60e83151303c",
+          "binding": "d49061efd7a20805db228f6a283777c3ba54ae84e9a8723ea960db78e293a640",
+          "contract": {
+            "bounds": {
+              "counter": 10,
+              "scaler": 10,
+              "tileDigit": 5,
+              "visit": 5
+            },
+            "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+            "positions": [
+              "callback-parameter",
+              "callback-result",
+              "field"
+            ],
+            "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+            "tile": "lean:ReviewedCallbacks.Tile",
+            "visit": "bridge:Callback0b35b98375ec45f097a4"
+          },
+          "files": "37a9b36fe61b1d10423f275efcf74d1db4ccca5762239421cd14ec80add2bb14",
+          "inner": "f89a185744272044e733e3fb4905df248308002a8b451de8dd0a8f5d98cfb5cf",
+          "model": "ac9bda0eeed4638728c7244f16742b4cd03728c0f4a9578e6e700259606953c6",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b4bb84bec167195871f8cc5316ef23254a9f5a4a55ac301df8386c8b1d846674",
+          "target": "pypi"
+        },
+        "ruby": {
+          "archive": "3ca642e9cdecf357136976b53d72fb8e5a85c49b9e396faab0504d606a392f35",
+          "binding": "d49061efd7a20805db228f6a283777c3ba54ae84e9a8723ea960db78e293a640",
+          "contract": {
+            "bounds": {
+              "counter": 10,
+              "scaler": 10,
+              "tileDigit": 5,
+              "visit": 5
+            },
+            "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+            "positions": [
+              "callback-parameter",
+              "callback-result",
+              "field"
+            ],
+            "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+            "tile": "lean:ReviewedCallbacks.Tile",
+            "visit": "bridge:Callback0b35b98375ec45f097a4"
+          },
+          "files": "e3ea346a2f8f66534d2e772812b1e746a8994207354e9a878dabb084e2a523f7",
+          "inner": "dbcfd8f9d6c8dd85a524268f87facadbcb50e775048c83a3174bfa2f2aaddf31",
+          "model": "ac9bda0eeed4638728c7244f16742b4cd03728c0f4a9578e6e700259606953c6",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b4bb84bec167195871f8cc5316ef23254a9f5a4a55ac301df8386c8b1d846674",
+          "target": "rubygems"
+        },
+        "rust": {
+          "archive": "5ec663645782a1ac5ae751af33fb262b0fa62184e87920a4cdbb6afa45874cf4",
+          "binding": "d49061efd7a20805db228f6a283777c3ba54ae84e9a8723ea960db78e293a640",
+          "contract": {
+            "bounds": {
+              "counter": 10,
+              "scaler": 10,
+              "tileDigit": 5,
+              "visit": 5
+            },
+            "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+            "positions": [
+              "callback-parameter",
+              "callback-result",
+              "field"
+            ],
+            "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+            "tile": "lean:ReviewedCallbacks.Tile",
+            "visit": "bridge:Callback0b35b98375ec45f097a4"
+          },
+          "files": "8d5afc07a99092abb68713eaca6418c063cc3aeee981b1e17f4bb8e04d11a215",
+          "inner": "a01aaff1a99776c6195e8224fe403a4bc63130290eb8afb179ec6fd295eaad84",
+          "model": "ac9bda0eeed4638728c7244f16742b4cd03728c0f4a9578e6e700259606953c6",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b4bb84bec167195871f8cc5316ef23254a9f5a4a55ac301df8386c8b1d846674",
+          "target": "cargo"
+        }
+      },
+      "receipt": "f7e3d87de637b5cac723f2fd0d64bb5b9175ec1c12082881432de4be49d1d64c",
+      "route": "reviewed",
+      "runs": {
+        "python": [
+          {
+            "archive": "6aed06c2e9eca1f8def481643ecf985e1ef95670e8c4a338f67e60e83151303c",
+            "baseline": "9a1eef729ffabbd952e5c92551fa2bb0316fa2e8157a363ec48f53bb428a8291",
+            "bounds": "16142f12d720e2c41ecc31f55879f22ca3e32151ec5f0c2cb512dd23d8632a66",
+            "inner": "f89a185744272044e733e3fb4905df248308002a8b451de8dd0a8f5d98cfb5cf",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "ca19d2daea8a66624dc40552fc804a4d240344790a41caad91838695b4ad0e4b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "6aed06c2e9eca1f8def481643ecf985e1ef95670e8c4a338f67e60e83151303c",
+            "baseline": "55326ee84b6581fc5554041d6bd2cf7cfc76a8714dd272329633d551ee5be306",
+            "bounds": "16142f12d720e2c41ecc31f55879f22ca3e32151ec5f0c2cb512dd23d8632a66",
+            "inner": "f89a185744272044e733e3fb4905df248308002a8b451de8dd0a8f5d98cfb5cf",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-fin-language-ok:19\n",
+                  "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "source": "ca19d2daea8a66624dc40552fc804a4d240344790a41caad91838695b4ad0e4b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "3ca642e9cdecf357136976b53d72fb8e5a85c49b9e396faab0504d606a392f35",
+          "bounds": "6de6d921390a8bb9269bd84e3fedb54f29e490c0e674700da2bdb07e7de3d98c",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "callback-fin-language-ok:19\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-fin-language-ok:19\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "source": "43e7bf3b3d0a960cab0dccbfda2391c5101f8cd7bda31b83ec3679a9c83f0fd8"
+        },
+        "rust": {
+          "archive": "5ec663645782a1ac5ae751af33fb262b0fa62184e87920a4cdbb6afa45874cf4",
+          "bounds": "e35c5669edaa017cb76e6b1dcb292ffe934b7328d16c4e235cb38319182f699d",
+          "executables": {
+            "bounds": "7058beeadc7e92b7b49b17ee3e2c78be688628b182c43af32847b7c6779010e7",
+            "consumer": "6dbabdf57bbd4c44bb063cd3c3cfbbbffe10f057fd1d779282dd189a2917f318"
+          },
+          "lock": "05d0af0bc293fda08147ed3d46cf1fa79a16b6027a0dce0ecb63c48edb09f36c",
+          "observations": [
+            {
+              "outputs": [
+                "callback-fin-language-ok:15\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-fin-language-ok:15\n",
+                "fin-bounds:10:2:2:8,9,0,8,4:0,1,2,3,4\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "source": "1b46f582d4625b991fbe5cad537fe7e9e404e9df1d8c9027a3f5e21707d105bc",
+          "sourceRemoved": true
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "e9506961624599d6335549d4fdf0db88014059ba89a26255fccac2637e24297c",
+      "sourceTree": "b4bb84bec167195871f8cc5316ef23254a9f5a4a55ac301df8386c8b1d846674",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "vendor": {
+        "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "files": 685,
+        "lock": "74684df271634a1e65f0f7d3da6f13b9928f45536a2550f21b548e4217ba2605",
+        "packages": 14
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-language-fin",
+  "verifier": "470247d9ec2d89c4466c15c258ad5f78dcdb1cc6"
+}

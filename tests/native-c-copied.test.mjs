@@ -4,9 +4,11 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runSdkApplication } from "./helpers/installed-sdk-application.mjs";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import test from "node:test";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
@@ -247,7 +249,7 @@ int main(void) {
 		, `-l:${receipt.library}`, "-llean_bridge_native", "-lleanshared"
 		, `-Wl,-rpath,${component}`, `-Wl,-rpath,${join(runtime, "lib")}`
 		, "-o", executable], working);
-	await run(executable, [], working, { PATH: "/usr/bin:/bin" });
+	await runSdkApplication(executable, working, { PATH: "/usr/bin:/bin" }, 32 << 20);
 };
 
 test("copied C admission rejects cycles, ambiguous type names and field spellings at the export", () => {
@@ -309,14 +311,14 @@ test("copied native C/C++ packages execute nested records and every primitive ar
 			await saveLakeFile(working, `${p}.${ext}`, target === "cpp" ? cppConsumer(p) : cConsumer(p));
 			const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: join(root, "lib/pkgconfig") };
 			const flags = (await run("pkg-config", ["--cflags", "--libs", receipt.pkgConfig], working, env)).stdout.trim().split(/\s+/);
-			const executable = join(working, `${p}-${target}`);
+			const executable = join(await prepareSdkBin(join(install, "deployment"), root), `${p}-${target}`);
 			await run(target === "cpp" ? "c++" : "cc", [target === "cpp" ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", main, ...flags, "-pthread", "-o", executable], working, env);
-			await run(executable, [], working, env);
+			await runSdkApplication(executable, working, env, 32 << 20);
 			const cmakeRoot = join(working, `cmake-${p}-${target}`);
 			await saveLakeFile(cmakeRoot, "CMakeLists.txt", `cmake_minimum_required(VERSION 3.20)\nproject(installed LANGUAGES ${target === "cpp" ? "CXX" : "C"})\nfind_package(${receipt.cmakePackage} 1.0.0 EXACT CONFIG REQUIRED)\nadd_executable(consumer "${main}")\nfind_package(Threads REQUIRED)\ntarget_link_libraries(consumer PRIVATE ${receipt.cmakeTarget} Threads::Threads)\n`);
 			await run("cmake", ["-S", cmakeRoot, "-B", join(cmakeRoot, "build"), `-DCMAKE_PREFIX_PATH=${root}`], working, env);
 			await run("cmake", ["--build", join(cmakeRoot, "build")], working, env);
-			await run(join(cmakeRoot, "build/consumer"), [], working, env);
+			await runSdkApplication(join(cmakeRoot, "build/consumer"), working, env, 32 << 20);
 		}
 		await allocationFailures(working, builds[0].output, p);
 		const gmpFaults = await checkGmpCopiedFaults(builds[0].output, join(working, `${p}-gmp-faults`), p, environment);

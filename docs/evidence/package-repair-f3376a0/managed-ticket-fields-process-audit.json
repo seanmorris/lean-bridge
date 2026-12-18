@@ -1,0 +1,87 @@
+{
+  "family": "ticket-fields",
+  "positions": [
+    "dotnet/callback/ordinary-source/callback-parameter",
+    "dotnet/callback/ordinary-source/callback-result",
+    "dotnet/callback/ordinary-source/field",
+    "dotnet/callback/ordinary-source/result",
+    "dotnet/callback/reviewed-ir/callback-parameter",
+    "dotnet/callback/reviewed-ir/callback-result",
+    "dotnet/callback/reviewed-ir/field",
+    "dotnet/callback/reviewed-ir/result",
+    "dotnet/closure/ordinary-source/callback-parameter",
+    "dotnet/closure/ordinary-source/callback-result",
+    "dotnet/closure/ordinary-source/field",
+    "dotnet/closure/ordinary-source/parameter",
+    "dotnet/closure/reviewed-ir/callback-parameter",
+    "dotnet/closure/reviewed-ir/callback-result",
+    "dotnet/closure/reviewed-ir/field",
+    "dotnet/closure/reviewed-ir/parameter",
+    "dotnet/resource/ordinary-source/callback-parameter",
+    "dotnet/resource/ordinary-source/callback-result",
+    "dotnet/resource/ordinary-source/parameter",
+    "dotnet/resource/ordinary-source/result",
+    "dotnet/resource/reviewed-ir/callback-parameter",
+    "dotnet/resource/reviewed-ir/callback-result",
+    "dotnet/resource/reviewed-ir/parameter",
+    "dotnet/resource/reviewed-ir/result",
+    "java/callback/ordinary-source/field",
+    "java/callback/reviewed-ir/field",
+    "java/closure/ordinary-source/callback-parameter",
+    "java/closure/ordinary-source/callback-result",
+    "java/closure/ordinary-source/field",
+    "java/closure/ordinary-source/parameter",
+    "java/closure/reviewed-ir/callback-parameter",
+    "java/closure/reviewed-ir/callback-result",
+    "java/closure/reviewed-ir/field",
+    "java/closure/reviewed-ir/parameter",
+    "kotlin/callback/ordinary-source/field",
+    "kotlin/callback/reviewed-ir/field",
+    "kotlin/closure/ordinary-source/callback-parameter",
+    "kotlin/closure/ordinary-source/callback-result",
+    "kotlin/closure/ordinary-source/field",
+    "kotlin/closure/ordinary-source/parameter",
+    "kotlin/closure/reviewed-ir/callback-parameter",
+    "kotlin/closure/reviewed-ir/callback-result",
+    "kotlin/closure/reviewed-ir/field",
+    "kotlin/closure/reviewed-ir/parameter"
+  ],
+  "reports": {
+    "ticket-fields-historical-ordinary": {
+      "binaries": {
+        "dotnet": "49c0fa8f508b05ac39901a70cefcd99bcb33dc45cfae7ed93b7a95d1aef15a39",
+        "exchange": "3b4be058a549f3a93945a57b32741209210daf94750976906ccde4cb76b11067",
+        "java": "fab37bea671c41648a264951ee01468834dcee6518108d301f745226bb133e93",
+        "kotlin": "789b461c7a751977584541b4ebd0e9ed19643b8ddd525c5af9d29858fc1878bf"
+      },
+      "observed": "f6ede6fad3291fdd5c98f6e05d19e8d760500cf1a878a1bd8b93b910c871065e"
+    },
+    "ticket-fields-historical-reviewed": {
+      "binaries": {
+        "dotnet": "8c8e748ca148eb60c778d20bde71d85978cfbf87cacb32700a6ce6ec94551209",
+        "exchange": "a0499a8aeb63fc4e3b61fb0ae5dfc3e66d527fd65a3066918f4709e5a5d10059",
+        "java": "fab37bea671c41648a264951ee01468834dcee6518108d301f745226bb133e93",
+        "kotlin": "789b461c7a751977584541b4ebd0e9ed19643b8ddd525c5af9d29858fc1878bf"
+      },
+      "observed": "b70923a1fe1c0da063237a8e23c93115c6b723c332f7b84ed447b3a803de0d56"
+    },
+    "ticket-fields-repaired-ordinary": {
+      "binaries": {
+        "dotnet": "e03ce15238539157e03d0a6047fe39e4ca17d6da76978bfe0ee11d4bf8136367",
+        "exchange": "8eede009e7f0ea78be574bdbabaa20de08e3ce3340ad405775e4471b088da1ab",
+        "java": "fab37bea671c41648a264951ee01468834dcee6518108d301f745226bb133e93",
+        "kotlin": "789b461c7a751977584541b4ebd0e9ed19643b8ddd525c5af9d29858fc1878bf"
+      },
+      "observed": "44e32ebe8106f01cbeb515cd061b51984bd3510c15ad1d9fa3baf94c6b6d1900"
+    },
+    "ticket-fields-repaired-reviewed": {
+      "binaries": {
+        "dotnet": "4f429e5957a1454abb9c86af29282a8b6df782746851982301084dc2b960edaa",
+        "exchange": "42c901b7b932ff89f3ccf5aff26354efad42a8100b551ce2e4d31ad16c2ab3f1",
+        "java": "fab37bea671c41648a264951ee01468834dcee6518108d301f745226bb133e93",
+        "kotlin": "789b461c7a751977584541b4ebd0e9ed19643b8ddd525c5af9d29858fc1878bf"
+      },
+      "observed": "b002cb39120ee8ef7ef0f91e96f32bca2410e8bdae30ea5f2a72ef1cebf9cc0f"
+    }
+  }
+}

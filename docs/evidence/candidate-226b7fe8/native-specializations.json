@@ -1,0 +1,203 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 147672714496,
+    "run": 48121417082,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 105664268,
+        "digest": "sha256:2430ea8b24ca8ccdf7d9d4aa0be537be459175bb9f57ee66ef90e0183519cbe5",
+        "id": 16195042896
+      },
+      "reviewed-ir": {
+        "bytes": 105705145,
+        "digest": "sha256:0773f36a177d6b622ffcb55191e0edd1be2b6ca1e036e8e06b60fbd6cba2de5f",
+        "id": 16193999676
+      }
+    }
+  },
+  "log": "0ec038599fb17e5db9eaee9675a8bb3fddaab1426aaa4d3a6885dc1b691d0c5f",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 53835234,
+          "path": "archives/specialized-1.0.0-c.tar.gz",
+          "sha256": "4019e9a6d67afcbca562b1c15376c9672c1743a5452cbdf141aa7b30292a1f3c"
+        },
+        {
+          "bytes": 51762273,
+          "path": "archives/specialized-1.0.0-cpp.tar.gz",
+          "sha256": "6c822d00b72062cfd2cb51d672e45c8cf56ecf2ee0e6b86b79290c1df5f995d6"
+        }
+      ],
+      "binding": "f5dbdd0644b8698b2514622494311c55df2760571abb1fe61e498db974f9b7eb",
+      "comparison": "cd6497696124fcb45ffcabe891669c23720646024ee0d714c6b95cb782332de6",
+      "model": "09d5151a2c948f8012e052872d30e6713a2189fc48b3a4b3a84e8cb039082863",
+      "receipt": "f18c92cd7851bbec52a6682856afec76a4e810a1384b1af5c9c005c308f6ee71",
+      "route": "ordinary-source",
+      "rows": [
+        {
+          "archive": "4019e9a6d67afcbca562b1c15376c9672c1743a5452cbdf141aa7b30292a1f3c",
+          "binding": "f5dbdd0644b8698b2514622494311c55df2760571abb1fe61e498db974f9b7eb",
+          "checks": 2016,
+          "compiler": {
+            "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+            "version": "13.3.0"
+          },
+          "executable": "b052a225976e77b4e9eab4690646c299edf866fbccee02889a1e260bb17677c1",
+          "fileSet": "66511ab0037e319bcbe4d72d29fd32e75ebdea0790100bc7d0c8dea91796bc31",
+          "header": "fe968de5c7f9d63bdabd2ffc8d32606117b726433ec1e76059300e7e9bd31bbb",
+          "host": "c",
+          "manifest": "3ad7255cf58ad581a78740aa92f75b775efc627079b6538513402536cfa59488",
+          "probes": {
+            "accepted": "e87b2b750b7e2bbb26a6ba0d2da0a0f8203d0ffeb3c25cc19038ee518d2664e2",
+            "header": "fe968de5c7f9d63bdabd2ffc8d32606117b726433ec1e76059300e7e9bd31bbb",
+            "recovery": true,
+            "refused": {
+              "choose": "40f6bf911923c83d6c7f4c291d7b94f429b38448e3d8eb891b9ce49bded775a2",
+              "duplicate": "7b826bea325b75626ccc6fe16bc12cc1cc39581f6cc3b2382ad369c8d03fbefd",
+              "echo": "8df43ac7190a53d0ccb3b3225d277b6049b827819e59840d189fd1274a7c4e7d",
+              "first": "fb7a17e2529ede2eaaf0825d704bc50114494aaf90744e73747e3c4613b7f690"
+            }
+          },
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "56f675130a9129a4f3c1662c9ca6ba49d3c9558410e715a2f368b20283b96af9",
+          "trace": "5bd35f3c71e4184349f7aa850f2cffb7e6478655683b57bf9c5ef1d18eff6ff6"
+        },
+        {
+          "archive": "6c822d00b72062cfd2cb51d672e45c8cf56ecf2ee0e6b86b79290c1df5f995d6",
+          "binding": "f5dbdd0644b8698b2514622494311c55df2760571abb1fe61e498db974f9b7eb",
+          "checks": 2011,
+          "compiler": {
+            "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+            "version": "13.3.0"
+          },
+          "executable": "2d66b12b170dc2e440f8af988cbe55c306173519b254ee77cb0748eeb4b505a4",
+          "fileSet": "9589e5c798994be952438e9aa3305eb6a13e12e2ec40e169df0aa1b6d32b6116",
+          "header": "4802960a6a48617ef7178ad77e6c26c753d823fca2c608efee162ccbd7e316f0",
+          "host": "cpp",
+          "manifest": "178f0cb565817413b1305dc285060d50fc21c2a71893c39d5c4c71427b90208b",
+          "probes": {
+            "accepted": "0b6bf9fea9e6d6c444f0e12cbc7489ab10bf02a75bef009206ff8cc666920bd2",
+            "header": "4802960a6a48617ef7178ad77e6c26c753d823fca2c608efee162ccbd7e316f0",
+            "recovery": true,
+            "refused": {
+              "choose": "5cd09cad4752d135f780e6347ff4c620c922dabc73b0c99e035d0ebbea06e695",
+              "duplicate": "6731f303e812f14e3c6b3a73da65c47abe764aa9623e49125935ec5a3dc135c2",
+              "echo": "4ece3f8f16ddb6df3f883c36e1ee0754ce27b824d1cf86007ecb6c901c498859",
+              "first": "bc7e1faf79c3c8b957edcbf1065528962b3bfccdd99e45b1fb72a2f56eca1d5a"
+            }
+          },
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "f85ddccdee25e3025930f70a5aea96e04f937f6260d4834a62bf0ac3894e0d8d",
+          "trace": "4a3c9a597c06246e22bf2acd7b5dd66ac1ac8b680fd452d181e68e69007750e3"
+        }
+      ],
+      "sourceTree": "4029538989c07ea9b155c46f10a7d81131f88a6202453291219ab355e70ef5d1",
+      "sources": {
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/c.c": "56f675130a9129a4f3c1662c9ca6ba49d3c9558410e715a2f368b20283b96af9",
+        "tests/fixtures/specialization-consumers/cpp.cpp": "f85ddccdee25e3025930f70a5aea96e04f937f6260d4834a62bf0ac3894e0d8d"
+      }
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53836360,
+          "path": "archives/specialized-1.0.0-c.tar.gz",
+          "sha256": "95370410bd77c5c19d971ba6f925470bcb61e10719ded43105edd6d18a42ee11"
+        },
+        {
+          "bytes": 51763619,
+          "path": "archives/specialized-1.0.0-cpp.tar.gz",
+          "sha256": "81d036f6b641ef31f81394cfacb4320720c4cfbf94c01ced5506dcffb96dda26"
+        }
+      ],
+      "binding": "2ad3ffd9f7497bad9554ae22fe277fc2bab27a02b32221c55f7e91e2bbdecb70",
+      "comparison": "05049876d76eb21ac82e088884c4faf6bd5f12e3281da540d0ba27e26464a502",
+      "model": "2ae3297b8eba90d726884fcf20453029571b10103e2b09ee733e66d7774d68dc",
+      "receipt": "609f3ad5462bca3a70a8ed605dd1c66711ff24e64948ce3988758d4080aebc2d",
+      "route": "reviewed-ir",
+      "rows": [
+        {
+          "archive": "95370410bd77c5c19d971ba6f925470bcb61e10719ded43105edd6d18a42ee11",
+          "binding": "2ad3ffd9f7497bad9554ae22fe277fc2bab27a02b32221c55f7e91e2bbdecb70",
+          "checks": 2016,
+          "compiler": {
+            "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+            "version": "13.3.0"
+          },
+          "executable": "b052a225976e77b4e9eab4690646c299edf866fbccee02889a1e260bb17677c1",
+          "fileSet": "f01b685ad853c4815dcd3e33f87e2c8bb23cd323fd92873ceb5eb89d955f8825",
+          "header": "fe968de5c7f9d63bdabd2ffc8d32606117b726433ec1e76059300e7e9bd31bbb",
+          "host": "c",
+          "manifest": "f402ff18d4493c28d4b5d8cb9673d299c23611dc606fde4da16b6a18d409e296",
+          "probes": {
+            "accepted": "e87b2b750b7e2bbb26a6ba0d2da0a0f8203d0ffeb3c25cc19038ee518d2664e2",
+            "header": "fe968de5c7f9d63bdabd2ffc8d32606117b726433ec1e76059300e7e9bd31bbb",
+            "recovery": true,
+            "refused": {
+              "choose": "40f6bf911923c83d6c7f4c291d7b94f429b38448e3d8eb891b9ce49bded775a2",
+              "duplicate": "7b826bea325b75626ccc6fe16bc12cc1cc39581f6cc3b2382ad369c8d03fbefd",
+              "echo": "8df43ac7190a53d0ccb3b3225d277b6049b827819e59840d189fd1274a7c4e7d",
+              "first": "fb7a17e2529ede2eaaf0825d704bc50114494aaf90744e73747e3c4613b7f690"
+            }
+          },
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "56f675130a9129a4f3c1662c9ca6ba49d3c9558410e715a2f368b20283b96af9",
+          "trace": "2a1f9b580a8d073c2bbe9ca2b2f11e3b5810db6fdd3f7319f0ca34722d308434"
+        },
+        {
+          "archive": "81d036f6b641ef31f81394cfacb4320720c4cfbf94c01ced5506dcffb96dda26",
+          "binding": "2ad3ffd9f7497bad9554ae22fe277fc2bab27a02b32221c55f7e91e2bbdecb70",
+          "checks": 2011,
+          "compiler": {
+            "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+            "version": "13.3.0"
+          },
+          "executable": "198284da8b4efbe00f45ca91d31bbf515df61ce360dfb65c88a22ee9acbeca32",
+          "fileSet": "7422e4a250fc7e02f2f2b5fe5332ae99b4c386e6172e8018c9c91bc977cb8761",
+          "header": "4802960a6a48617ef7178ad77e6c26c753d823fca2c608efee162ccbd7e316f0",
+          "host": "cpp",
+          "manifest": "9c0bfb9a7802988e2b49f038f0108a130e870946ee21a2ed69695c3765fa20ed",
+          "probes": {
+            "accepted": "0b6bf9fea9e6d6c444f0e12cbc7489ab10bf02a75bef009206ff8cc666920bd2",
+            "header": "4802960a6a48617ef7178ad77e6c26c753d823fca2c608efee162ccbd7e316f0",
+            "recovery": true,
+            "refused": {
+              "choose": "5cd09cad4752d135f780e6347ff4c620c922dabc73b0c99e035d0ebbea06e695",
+              "duplicate": "6731f303e812f14e3c6b3a73da65c47abe764aa9623e49125935ec5a3dc135c2",
+              "echo": "4ece3f8f16ddb6df3f883c36e1ee0754ce27b824d1cf86007ecb6c901c498859",
+              "first": "bc7e1faf79c3c8b957edcbf1065528962b3bfccdd99e45b1fb72a2f56eca1d5a"
+            }
+          },
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "f85ddccdee25e3025930f70a5aea96e04f937f6260d4834a62bf0ac3894e0d8d",
+          "trace": "d18fb48ce144414b34b2a916ce506f1e5b74ff7058eaf5f984082f4bdab4b398"
+        }
+      ],
+      "sourceTree": "d7a46721c12c4019eba9af4546cddcb393a37a71972aec667406995dc7ddae01",
+      "sources": {
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/c.c": "56f675130a9129a4f3c1662c9ca6ba49d3c9558410e715a2f368b20283b96af9",
+        "tests/fixtures/specialization-consumers/cpp.cpp": "f85ddccdee25e3025930f70a5aea96e04f937f6260d4834a62bf0ac3894e0d8d"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-specializations",
+  "verifier": "c4e6a803173565b79580cec16e1cbc33c9795755"
+}

@@ -1,0 +1,1030 @@
+{
+  "family": "optional-parameter",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 330376780,
+    "digest": "sha256:91f408f805ab4447610ae7e2fd8cadeb03a03b581fe2c02ec7058526238cd3e4",
+    "job": 150397823618,
+    "log": "317b2e08d04a9a1cdcc8744ac0dafb75a858445d8c8e3c24ea7dce2ec686a6c2",
+    "run": 48902784910,
+    "upload": 16585121196
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "producer": "c23b1de505a7017c6eb13ce702dedbf147c5a1cdaffeaeb023b976f7c14b8f48",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "records": [
+    {
+      "archive": {
+        "bytes": 53824829,
+        "path": "archives/defaults-1.0.0-c.tar.gz",
+        "sha256": "7927e68a47cab94f3b438b89e652f1a3a9c47790772d67bef81103e479fd5f62"
+      },
+      "caller": "5c2f8b7bd70c4f14c7816afd0db93564874711efd06fab9d1326f58a5243fc2a",
+      "profile": "c",
+      "receipt": "f8fc7063e09f1d93584f13547d679f5be1ef5a7571b788ca073db9014139da14",
+      "rejection": null,
+      "route": "ordinary",
+      "stages": {
+        "installed": {
+          "config": {
+            "binary": "845418dbd0e1fe0f9204c78637fec0d2de02f4eca045f347618e116818a57ef1",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "libdefaults_gmp.so": "installed/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "installed/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          },
+          "pkg": {
+            "binary": "a6e5814e7e1272b31655a892c04c9cc648f61f91782ed5329e87803f20780613",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "libdefaults_gmp.so": "installed/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "installed/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          }
+        },
+        "moved": {
+          "config": {
+            "binary": "845418dbd0e1fe0f9204c78637fec0d2de02f4eca045f347618e116818a57ef1",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          },
+          "pkg": {
+            "binary": "a6e5814e7e1272b31655a892c04c9cc648f61f91782ed5329e87803f20780613",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "binary": "845418dbd0e1fe0f9204c78637fec0d2de02f4eca045f347618e116818a57ef1",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          },
+          "pkg": {
+            "binary": "a6e5814e7e1272b31655a892c04c9cc648f61f91782ed5329e87803f20780613",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          }
+        }
+      }
+    },
+    {
+      "archive": {
+        "bytes": 51752378,
+        "path": "archives/defaults-1.0.0-cpp.tar.gz",
+        "sha256": "e1c14a004b5b232612cefa1a8ec5c56a189be94aa67cf9efe5ea4fc3417fdf58"
+      },
+      "caller": "87c3947e37ea89f21cc90add533691b71e882f79305a8cb32cf1a6bedfb40a47",
+      "profile": "cpp",
+      "receipt": "f8fc7063e09f1d93584f13547d679f5be1ef5a7571b788ca073db9014139da14",
+      "rejection": {
+        "diagnostic": "/tmp/negative.cpp: In function 'int main()':\n/tmp/negative.cpp:3:39: error: invalid initialization of reference of type 'const std::optional<unsigned int>&' from expression of type 'std::nullptr_t'\n    3 | int main() { return (int)api::present(nullptr).value_or(0); }\n      |                                       ^~~~~~~\nIn file included from /tmp/negative.cpp:1:\n/tmp/moved/include/defaults.hpp:187:71: note: in passing argument 1 of 'std::optional<unsigned int> lean_bridge::defaults::present(const std::optional<unsigned int>&)'\n  187 | inline std::optional<uint32_t> present(std::optional<uint32_t> const& arg0 = std::optional<uint32_t>{static_cast<uint32_t>(UINT32_C(9))}) {\n      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+        "exit": 1,
+        "kind": "compiler",
+        "source": "69664e02c53ecbbff2d97bdf509c3486551d38fce1136411a74ea76e206e468a"
+      },
+      "route": "ordinary",
+      "stages": {
+        "installed": {
+          "config": {
+            "binary": "e687be944af190dd2d1e123243f9219c40c7e084dc3c4a20a571c79648f7a644",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          },
+          "pkg": {
+            "binary": "c5fef57681c912051606b62d4165f0c739d275480d7206d97c726ca46ab995a9",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          }
+        },
+        "moved": {
+          "config": {
+            "binary": "e687be944af190dd2d1e123243f9219c40c7e084dc3c4a20a571c79648f7a644",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          },
+          "pkg": {
+            "binary": "c5fef57681c912051606b62d4165f0c739d275480d7206d97c726ca46ab995a9",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "binary": "e687be944af190dd2d1e123243f9219c40c7e084dc3c4a20a571c79648f7a644",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          },
+          "pkg": {
+            "binary": "c5fef57681c912051606b62d4165f0c739d275480d7206d97c726ca46ab995a9",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          }
+        }
+      }
+    },
+    {
+      "archive": {
+        "bytes": 53825847,
+        "path": "archives/defaults-1.0.0-c.tar.gz",
+        "sha256": "7bbf87f9bec7d1bc4ca5ccf906ce6af12edd2bb6bcee9dceb2af171413320158"
+      },
+      "caller": "5c2f8b7bd70c4f14c7816afd0db93564874711efd06fab9d1326f58a5243fc2a",
+      "profile": "c",
+      "receipt": "148aaec8a8c1423bdc622fa5bad39c48b50986272abb32045e5f0b75d4e13fad",
+      "rejection": null,
+      "route": "reviewed",
+      "stages": {
+        "installed": {
+          "config": {
+            "binary": "845418dbd0e1fe0f9204c78637fec0d2de02f4eca045f347618e116818a57ef1",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "libdefaults_gmp.so": "installed/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "installed/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          },
+          "pkg": {
+            "binary": "a6e5814e7e1272b31655a892c04c9cc648f61f91782ed5329e87803f20780613",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "libdefaults_gmp.so": "installed/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "installed/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          }
+        },
+        "moved": {
+          "config": {
+            "binary": "845418dbd0e1fe0f9204c78637fec0d2de02f4eca045f347618e116818a57ef1",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          },
+          "pkg": {
+            "binary": "a6e5814e7e1272b31655a892c04c9cc648f61f91782ed5329e87803f20780613",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "binary": "845418dbd0e1fe0f9204c78637fec0d2de02f4eca045f347618e116818a57ef1",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          },
+          "pkg": {
+            "binary": "a6e5814e7e1272b31655a892c04c9cc648f61f91782ed5329e87803f20780613",
+            "checks": 22,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_gmp.so": "moved/lib/libdefaults_gmp.so",
+              "libgmp.so.10": "moved/lib/libgmp.so.10",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_gmp.so": "66c93de50e1af4f89d19de79cadf96796adeb5591bebdd86013a6e2fb1004065",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "c85b799d8674b4375defe9c67c0d0828e8de39a79770a02bc7dedfa881608c35"
+          }
+        }
+      }
+    },
+    {
+      "archive": {
+        "bytes": 51753278,
+        "path": "archives/defaults-1.0.0-cpp.tar.gz",
+        "sha256": "2ddb044c234ffe07d27960ea047381f1adcdb288de8db674315a1a7471b6248e"
+      },
+      "caller": "87c3947e37ea89f21cc90add533691b71e882f79305a8cb32cf1a6bedfb40a47",
+      "profile": "cpp",
+      "receipt": "148aaec8a8c1423bdc622fa5bad39c48b50986272abb32045e5f0b75d4e13fad",
+      "rejection": {
+        "diagnostic": "/tmp/negative.cpp: In function 'int main()':\n/tmp/negative.cpp:3:39: error: invalid initialization of reference of type 'const std::optional<unsigned int>&' from expression of type 'std::nullptr_t'\n    3 | int main() { return (int)api::present(nullptr).value_or(0); }\n      |                                       ^~~~~~~\nIn file included from /tmp/negative.cpp:1:\n/tmp/moved/include/defaults.hpp:187:71: note: in passing argument 1 of 'std::optional<unsigned int> lean_bridge::defaults::present(const std::optional<unsigned int>&)'\n  187 | inline std::optional<uint32_t> present(std::optional<uint32_t> const& value0 = std::optional<uint32_t>{static_cast<uint32_t>(UINT32_C(9))}) {\n      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+        "exit": 1,
+        "kind": "compiler",
+        "source": "69664e02c53ecbbff2d97bdf509c3486551d38fce1136411a74ea76e206e468a"
+      },
+      "route": "reviewed",
+      "stages": {
+        "installed": {
+          "config": {
+            "binary": "e687be944af190dd2d1e123243f9219c40c7e084dc3c4a20a571c79648f7a644",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          },
+          "pkg": {
+            "binary": "c5fef57681c912051606b62d4165f0c739d275480d7206d97c726ca46ab995a9",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          }
+        },
+        "moved": {
+          "config": {
+            "binary": "e687be944af190dd2d1e123243f9219c40c7e084dc3c4a20a571c79648f7a644",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          },
+          "pkg": {
+            "binary": "c5fef57681c912051606b62d4165f0c739d275480d7206d97c726ca46ab995a9",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          }
+        },
+        "reoccupied": {
+          "config": {
+            "binary": "e687be944af190dd2d1e123243f9219c40c7e084dc3c4a20a571c79648f7a644",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          },
+          "pkg": {
+            "binary": "c5fef57681c912051606b62d4165f0c739d275480d7206d97c726ca46ab995a9",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31190b35c70a8c07ada5ace3629b1c880d3522b0e309a8210b7579815d6ec247"
+          }
+        }
+      }
+    },
+    {
+      "archive": {
+        "bytes": 59216021,
+        "path": "archives/optionalparameters-1.0.0-wit-wasi.tar.gz",
+        "sha256": "95bd186197c00cb34c415ff522bdaccbc07bd63106607f46f90c59ee0d654074"
+      },
+      "caller": "89fcd35ca6be22dfcfe8cde5b0218cf350270cf12da92c83dda526f6a8600b17",
+      "profile": "wit-wasi",
+      "receipt": "b70b9f3d37e610e0ce9bed99832db0e9eb2e9d780c92da5f7cdfc89b6ef04563",
+      "rejection": null,
+      "route": "ordinary",
+      "stages": {
+        "installed": {
+          "pkg": {
+            "binary": "c001ee2021ec49a1e80f5d697990eeca61289e3621a523a90e1dfccb057b93fb",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "libdefaults_wasmtime.so": "installed/lib/libdefaults_wasmtime.so",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so",
+              "libwasmtime.so": "installed/lib/libwasmtime.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_wasmtime.so": "a0ae3dcea2c752c5a8bb164d3d1ce9e8345eaa7dc1646b4a214521888a9c17fd",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "status": "passed",
+            "stdout": "d5cb3a401ea82d11adac803d5d777cf5e4b6d62da901bd24640051add497bf2e"
+          }
+        },
+        "moved": {
+          "pkg": {
+            "binary": "c001ee2021ec49a1e80f5d697990eeca61289e3621a523a90e1dfccb057b93fb",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_wasmtime.so": "moved/lib/libdefaults_wasmtime.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so",
+              "libwasmtime.so": "moved/lib/libwasmtime.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_wasmtime.so": "a0ae3dcea2c752c5a8bb164d3d1ce9e8345eaa7dc1646b4a214521888a9c17fd",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "status": "passed",
+            "stdout": "d5cb3a401ea82d11adac803d5d777cf5e4b6d62da901bd24640051add497bf2e"
+          }
+        },
+        "reoccupied": {
+          "pkg": {
+            "binary": "c001ee2021ec49a1e80f5d697990eeca61289e3621a523a90e1dfccb057b93fb",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_wasmtime.so": "moved/lib/libdefaults_wasmtime.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so",
+              "libwasmtime.so": "moved/lib/libwasmtime.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_wasmtime.so": "a0ae3dcea2c752c5a8bb164d3d1ce9e8345eaa7dc1646b4a214521888a9c17fd",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "status": "passed",
+            "stdout": "d5cb3a401ea82d11adac803d5d777cf5e4b6d62da901bd24640051add497bf2e"
+          }
+        }
+      }
+    },
+    {
+      "archive": {
+        "bytes": 59218861,
+        "path": "archives/optionalparameters-1.0.0-wit-wasi.tar.gz",
+        "sha256": "793813229c3cbd97021fa3493e14e950ed113e27bcf5366beb754b68b68f5c46"
+      },
+      "caller": "89fcd35ca6be22dfcfe8cde5b0218cf350270cf12da92c83dda526f6a8600b17",
+      "profile": "wit-wasi",
+      "receipt": "46e4e851b6d778bfb1a6d284e11a0a5953120ccaf2d20d3b0ba38ba208aba76e",
+      "rejection": null,
+      "route": "reviewed",
+      "stages": {
+        "installed": {
+          "pkg": {
+            "binary": "c001ee2021ec49a1e80f5d697990eeca61289e3621a523a90e1dfccb057b93fb",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "installed/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "installed/lib/libdefaults.so",
+              "libdefaults_wasmtime.so": "installed/lib/libdefaults_wasmtime.so",
+              "liblean_bridge_native.so": "installed/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed/lib/libleanshared.so",
+              "libwasmtime.so": "installed/lib/libwasmtime.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_wasmtime.so": "339d80c514749e99becc0e43c853bc20304137e7318fa9c81e9696c8508a360d",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "status": "passed",
+            "stdout": "d5cb3a401ea82d11adac803d5d777cf5e4b6d62da901bd24640051add497bf2e"
+          }
+        },
+        "moved": {
+          "pkg": {
+            "binary": "c001ee2021ec49a1e80f5d697990eeca61289e3621a523a90e1dfccb057b93fb",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_wasmtime.so": "moved/lib/libdefaults_wasmtime.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so",
+              "libwasmtime.so": "moved/lib/libwasmtime.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_wasmtime.so": "339d80c514749e99becc0e43c853bc20304137e7318fa9c81e9696c8508a360d",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "status": "passed",
+            "stdout": "d5cb3a401ea82d11adac803d5d777cf5e4b6d62da901bd24640051add497bf2e"
+          }
+        },
+        "reoccupied": {
+          "pkg": {
+            "binary": "c001ee2021ec49a1e80f5d697990eeca61289e3621a523a90e1dfccb057b93fb",
+            "checks": 21,
+            "exit": 0,
+            "providers": {
+              "libcomponent_3516af00f0b32d438aa6.so": "moved/lib/libcomponent_3516af00f0b32d438aa6.so",
+              "libdefaults.so": "moved/lib/libdefaults.so",
+              "libdefaults_wasmtime.so": "moved/lib/libdefaults_wasmtime.so",
+              "liblean_bridge_native.so": "moved/lib/liblean_bridge_native.so",
+              "libleanshared.so": "moved/lib/libleanshared.so",
+              "libwasmtime.so": "moved/lib/libwasmtime.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib"
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcomponent_3516af00f0b32d438aa6.so": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f",
+              "libdefaults.so": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc",
+              "libdefaults_wasmtime.so": "339d80c514749e99becc0e43c853bc20304137e7318fa9c81e9696c8508a360d",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            },
+            "status": "passed",
+            "stdout": "d5cb3a401ea82d11adac803d5d777cf5e4b6d62da901bd24640051add497bf2e"
+          }
+        }
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

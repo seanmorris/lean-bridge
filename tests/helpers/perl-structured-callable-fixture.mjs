@@ -47,9 +47,11 @@ export const perlStructuredDocumentationExample = source => {
 	const heading = "### Structured callback values\n";
 	assert.equal(source.split(heading).length, 2);
 	const section = source.split(heading)[1].split(/^#{1,3} /m)[0];
-	const blocks = [...section.matchAll(/```perl\n([\s\S]*?)```/g)];
-	assert.equal(blocks.length, 1);
-	const example = blocks[0][1];
+	const parts = section.split(/^save `structured-example\.pl`:$/mu);
+	assert.equal(parts.length, 2, "Missing or ambiguous structured-example.pl");
+	const block = /^\n+```perl\n([\s\S]*?\n)```(?:\n|$)/u.exec(parts[1]);
+	assert.ok(block, "Expected a complete Perl file immediately after its label");
+	const example = block[1];
 	assert.match(example, /use LeanBridge::Structured;/);
 	assert.match(example, /LeanBridge::Structured::call_array/);
 	assert.match(example, /LeanBridge::Structured::make_record/);

@@ -1,0 +1,689 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "hosted": {
+    "attempt": 1,
+    "job": 150523257933,
+    "run": 48940267330,
+    "uploads": {
+      "aliases-control": {
+        "bytes": 3045,
+        "digest": "sha256:9e931452fbc41a8330e54d403beb3ebfced280998e06e3ec3d2e1506b54e8217",
+        "id": 16602334045
+      },
+      "aliases-first": {
+        "bytes": 104295536,
+        "digest": "sha256:ccd8969f445191ae3ff9714cf0a18fd2c0cc808a0af6c5b259200120174e0bf2",
+        "id": 16602169455
+      },
+      "aliases-second": {
+        "bytes": 104295535,
+        "digest": "sha256:6d4024a641be95e821ff390414f655374571ba9480ec6c993f03a011ff7624ba",
+        "id": 16602543636
+      },
+      "collections": {
+        "bytes": 210328754,
+        "digest": "sha256:d971bbd6b4362aa27b7a968b3db1bcc6ff0622f8199a393fa64d60ccda5cc8d0",
+        "id": 16602407820
+      },
+      "variants-control": {
+        "bytes": 3109,
+        "digest": "sha256:24cd76f67d5e1eadaff57cd1cf1986bdbb25f510a8a08ac66592daf26b050447",
+        "id": 16602874813
+      },
+      "variants-first": {
+        "bytes": 104466291,
+        "digest": "sha256:af8350bcdf2a0f903b29b1af91db50d86f39006782262f96c5001050e0778bb3",
+        "id": 16603258259
+      },
+      "variants-second": {
+        "bytes": 104466291,
+        "digest": "sha256:4ab9a7f935908af9f8118926ce5cebf2917a499128a69f8cf8ae52458cc64b67",
+        "id": 16603149049
+      }
+    }
+  },
+  "log": "dbe50aebfee6f806d7542ebb00e394ddb1e3c5878c42f25c6f22be8afc630e95",
+  "schemaVersion": 1,
+  "scope": "successor-installed-jvm-collection-and-packet-fields",
+  "suites": {
+    "aliases": {
+      "build": "b49121da67e11b16b77840784618176421d4dedb35a7ebfa0ae83358ea01ae63",
+      "comparison": "d73582eb4bf7e939ea7ddd9bef8bfec80a3c0d3baf98a65f5204200d5e600f2b",
+      "originals": {
+        "first": {
+          "report": "21a0289994a61b24e5ac63aba4df215d4f87dc3c8b110f8eff1e031f84e35d83",
+          "tap": "0b746b38439f10f03195fd477adef43c01c7109057c59235a4d44f8d9eef4f1c",
+          "test": "52445b60ded00504afa47ed5b87e880dfbba7cdc61fe36f4f95b3ce7dd22f011"
+        },
+        "second": {
+          "report": "43a07596d02b11194fc06db360f54fca5cf9953dd85461c1ea0be446ff474d96",
+          "tap": "e8ad55311669802fe87409a9c927aeeb97b346a9b01f504a17be0239d1c2c57b",
+          "test": "52445b60ded00504afa47ed5b87e880dfbba7cdc61fe36f4f95b3ce7dd22f011"
+        }
+      },
+      "routes": {
+        "ordinary-source": {
+          "archive": "25382298cb4fca89be0000f0dffd18b2d782e8f5ceea3dedbc00d01a6da9bf7f",
+          "binding": "bb9878ad8440c6203b1afffac06e67e7ccf47865fef8d4e6de00afa0ea3ac86a",
+          "callers": {
+            "java": {
+              "calls": null,
+              "checks": 3711,
+              "classes": {
+                "Api": "fafc3bc2b7e127f5928ff7ebfad52d41393dcaddd60a5e572dbdf147291a02e0",
+                "Packet": "6dfcd2cd6e68eb35b4a61ec5d36e2f4e09f22f41f64f72bc6e8f16392858a98c"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Aliases.change_packet",
+                  "member": "count",
+                  "position": "field",
+                  "record": "lean:Aliases.Packet",
+                  "shape": "alias"
+                }
+              ],
+              "launches": 2,
+              "metadata": null,
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 12,
+              "signatures": "ff90f5803166bed329107f3e858a5250792927d24d44b73c993f3396c481ada1",
+              "source": "1a50440fb0dfa5e1f88ea7cd0116b0e0c0e60658aab0d3c2baac2bdb6e97350a"
+            },
+            "kotlin": {
+              "calls": null,
+              "checks": 3711,
+              "classes": {
+                "Api": "8f49dc3191a2fcc34278056f3abc31ad122c3eef6e8093a524bf659d88b38ee0",
+                "Packet": "4038ae11a81e7bb9f78a9cd96fb0f4bdfea3e59a444a33e378e396b91f3c859c"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Aliases.change_packet",
+                  "member": "count",
+                  "position": "field",
+                  "record": "lean:Aliases.Packet",
+                  "shape": "alias"
+                }
+              ],
+              "launches": 2,
+              "metadata": "555a23e9dc9293b4410bb00f6e48b06615abbddabf96fd685f73271f41715d2f",
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 12,
+              "signatures": "0317c728331e2d5c1417be04eb08ca8987fb24af0749e3aaa6c7f642c79024e5",
+              "source": "cdef5024f990f42b5c86ff4a6999e0dcbff24adc41742c89f939f00a0bf0f63a"
+            }
+          },
+          "manifest": "8264c2153a067ae4514364cd9ed1a7ea5dc9bf0c530f7c9404d5786f40ae627e",
+          "model": "9128380e6b362f048cf1588150161720df5731385508bb7128b84f0d3feddfbe",
+          "pom": "451588edd6f23e6944bafce89f1b84139eb5f60e49ad575eff1ccf4e79e04197",
+          "receipt": "9a93e9bb96badc40a1f8cb66c48d64bc438a37c4d8fe2262e9581042675bec81",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "233054d808207c1406b31d61475f2033e01a4070e8998bc8ac4665d0c1e90775"
+        },
+        "reviewed-ir": {
+          "archive": "3c7e90420de7ac23de07a353b1b90042f7a7ac81d97897023e9e13e6c89e7b96",
+          "binding": "417d4e7ff9ceecb0dd29df4468bcb54221e8c0a19af3a9d59c50cd5f0af58854",
+          "callers": {
+            "java": {
+              "calls": null,
+              "checks": 3711,
+              "classes": {
+                "Api": "fafc3bc2b7e127f5928ff7ebfad52d41393dcaddd60a5e572dbdf147291a02e0",
+                "Packet": "6dfcd2cd6e68eb35b4a61ec5d36e2f4e09f22f41f64f72bc6e8f16392858a98c"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Aliases.change_packet",
+                  "member": "count",
+                  "position": "field",
+                  "record": "lean:Aliases.Packet",
+                  "shape": "alias"
+                }
+              ],
+              "launches": 2,
+              "metadata": null,
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 12,
+              "signatures": "ff90f5803166bed329107f3e858a5250792927d24d44b73c993f3396c481ada1",
+              "source": "1a50440fb0dfa5e1f88ea7cd0116b0e0c0e60658aab0d3c2baac2bdb6e97350a"
+            },
+            "kotlin": {
+              "calls": null,
+              "checks": 3711,
+              "classes": {
+                "Api": "8f49dc3191a2fcc34278056f3abc31ad122c3eef6e8093a524bf659d88b38ee0",
+                "Packet": "4038ae11a81e7bb9f78a9cd96fb0f4bdfea3e59a444a33e378e396b91f3c859c"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Aliases.change_packet",
+                  "member": "count",
+                  "position": "field",
+                  "record": "lean:Aliases.Packet",
+                  "shape": "alias"
+                }
+              ],
+              "launches": 2,
+              "metadata": "555a23e9dc9293b4410bb00f6e48b06615abbddabf96fd685f73271f41715d2f",
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 12,
+              "signatures": "0317c728331e2d5c1417be04eb08ca8987fb24af0749e3aaa6c7f642c79024e5",
+              "source": "cdef5024f990f42b5c86ff4a6999e0dcbff24adc41742c89f939f00a0bf0f63a"
+            }
+          },
+          "manifest": "0b9f67a4a24a1e7d061e11f6b128793cd2ff68a72585fc635bfa41a08b8af0b3",
+          "model": "7519d149bad5b04ee389bf488b9974670c218ebe4b49b0853ba7a39917690ab2",
+          "pom": "451588edd6f23e6944bafce89f1b84139eb5f60e49ad575eff1ccf4e79e04197",
+          "receipt": "74b7b994f5ebe3cd975b2ee6dba74ca1af4837f73bad4bca1500db1651bc5985",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "d1231e2a2e586426958f83ee0f5a761cd7d1f054c24bb4df0d6b317ce9af1d4f"
+        }
+      }
+    },
+    "collections": {
+      "comparison": "3a99395af0e6f91523cc5755125babfe931646a7262cb7a5ff11ae333a8ea94d",
+      "originals": {
+        "first": {
+          "report": "cc9d7545700afa54d658e834d00557abb83cf37114e43ee73f833397192ffcff",
+          "tap": "19f5ab2f4719af28a27190b42882cadd384cd8a6369a96bbb1843a9487fcc3ae"
+        },
+        "second": {
+          "report": "904d941f48ddf2bba3bbecd785276a87f96843ff78f1d45310b589ab31cd14d4",
+          "tap": "0b224bfcb0a37b121b8fd16ff4d5e20592c1142442dbe8907fa1ca596e690f38"
+        }
+      },
+      "routes": [
+        {
+          "archive": "a3465843afad75487e931887f5f701fd1222b99cf7c85e77f3fe4d080afb069e",
+          "binding": "4cacd0d785bd58705f6ac6612ff13e76fdc55ed66d5ae6e97309b3977edd5b5b",
+          "callers": {
+            "java": {
+              "calls": 4435,
+              "checkpoints": 679,
+              "checks": 158171,
+              "classes": {
+                "Packet": "0f1b3ebfda65977ba06b70d5b2fb96a786c8f8bfd0ed3f2c0f0a6c1b196a92da",
+                "Primitives": "f6f7ee7371517c5e8d5dca931f5a179007ca57ef83d0c40c682f23ae2aca7eaa",
+                "Single": "6869c1d2f7de794ed55d0ec0125fdb983b1c7b85a49d57e3de867424c9cfdf05"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "compilerRejections": 8,
+              "documentation": "9882af05df6f7633f545a7be607a0b83eacc0fb6c99dc06f5e0c42fef7b6f996",
+              "fields": [
+                "unit",
+                "bool",
+                "uint8",
+                "uint16",
+                "uint32",
+                "uint64",
+                "int8",
+                "int16",
+                "int32",
+                "int64",
+                "nat",
+                "int",
+                "float32",
+                "float64",
+                "string",
+                "bytes",
+                "char",
+                "usize",
+                "isize",
+                "array",
+                "record"
+              ],
+              "rejected": 30,
+              "signatures": "0f793a67aef08abffc1dc50b5d432948d4bca499ad86ae43ef0e33f6c853d1f7",
+              "source": "7282bbd34a8d75dc0d456e17f4ed10431695cc948c797ac40efeff88d293b186"
+            },
+            "kotlin": {
+              "calls": 4435,
+              "checkpoints": 679,
+              "checks": 158334,
+              "classes": {
+                "Packet": "3dbadd997503ea76c72c05100944ef0e02819504a7a223e2e8b975b01c6d14e0",
+                "Primitives": "973a5e5154fb05d001ffa3961d028fc6efec6f0b0449df9be86df7d8be3b319b",
+                "Single": "6b53d0485943c4602252e59a3cca66db2e2d1e2a9a9f8ad6e73ea8e096970d8b"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "compilerRejections": 8,
+              "documentation": "addd64aaf74ddd13b82f3116cb91e477f8f1c44b3a831f5e565658ccbacb88eb",
+              "fields": [
+                "unit",
+                "bool",
+                "uint8",
+                "uint16",
+                "uint32",
+                "uint64",
+                "int8",
+                "int16",
+                "int32",
+                "int64",
+                "nat",
+                "int",
+                "float32",
+                "float64",
+                "string",
+                "bytes",
+                "char",
+                "usize",
+                "isize",
+                "array",
+                "record"
+              ],
+              "rejected": 30,
+              "signatures": "222205224424fe5b56819c0bea566de80f3a66b2fdb11b3f9c02f4e3cf5c430f",
+              "source": "9e5366e788b2c1539018bb541c047a0c18d442793a43d5b124962e84b202a322"
+            }
+          },
+          "manifest": "bfeaa39440a31746f3dd9d60100c192de2c549996d9903c824edbf95e377649f",
+          "model": "408d43052e5ae833eb8c0fc91b68be1f94aa20fb7d0cf2fb0da0d729187bdf73",
+          "path": "ordinary-source",
+          "pom": "b69e385bc6318833b319a68904c890ebb9267e1ac1538e3c05ffbfa590d60d61",
+          "receipt": "e8ebb209f3bcd8d1f9b7888571caf743985d06216bcb1c81d847ed0e871f12de",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "a9cc1fec87ade80a94b5ab71a41a798bdd16b73fa5be0068c26e4762d49d68d1"
+        },
+        {
+          "archive": "0cd17f28ffdc3156d87499d7f984914bdd822f329fe0faf7427e9724ae4339d6",
+          "binding": "12e968da7c4ac91714a1ccc8b3259692336ab5c83b584c28c5f1af63273b3256",
+          "callers": {
+            "java": {
+              "calls": 4435,
+              "checkpoints": 679,
+              "checks": 158171,
+              "classes": {
+                "Packet": "0f1b3ebfda65977ba06b70d5b2fb96a786c8f8bfd0ed3f2c0f0a6c1b196a92da",
+                "Primitives": "f6f7ee7371517c5e8d5dca931f5a179007ca57ef83d0c40c682f23ae2aca7eaa",
+                "Single": "6869c1d2f7de794ed55d0ec0125fdb983b1c7b85a49d57e3de867424c9cfdf05"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "compilerRejections": 8,
+              "documentation": "9882af05df6f7633f545a7be607a0b83eacc0fb6c99dc06f5e0c42fef7b6f996",
+              "fields": [
+                "unit",
+                "bool",
+                "uint8",
+                "uint16",
+                "uint32",
+                "uint64",
+                "int8",
+                "int16",
+                "int32",
+                "int64",
+                "nat",
+                "int",
+                "float32",
+                "float64",
+                "string",
+                "bytes",
+                "char",
+                "usize",
+                "isize",
+                "array",
+                "record"
+              ],
+              "rejected": 30,
+              "signatures": "0f793a67aef08abffc1dc50b5d432948d4bca499ad86ae43ef0e33f6c853d1f7",
+              "source": "7282bbd34a8d75dc0d456e17f4ed10431695cc948c797ac40efeff88d293b186"
+            },
+            "kotlin": {
+              "calls": 4435,
+              "checkpoints": 679,
+              "checks": 158334,
+              "classes": {
+                "Packet": "3dbadd997503ea76c72c05100944ef0e02819504a7a223e2e8b975b01c6d14e0",
+                "Primitives": "973a5e5154fb05d001ffa3961d028fc6efec6f0b0449df9be86df7d8be3b319b",
+                "Single": "6b53d0485943c4602252e59a3cca66db2e2d1e2a9a9f8ad6e73ea8e096970d8b"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "compilerRejections": 8,
+              "documentation": "addd64aaf74ddd13b82f3116cb91e477f8f1c44b3a831f5e565658ccbacb88eb",
+              "fields": [
+                "unit",
+                "bool",
+                "uint8",
+                "uint16",
+                "uint32",
+                "uint64",
+                "int8",
+                "int16",
+                "int32",
+                "int64",
+                "nat",
+                "int",
+                "float32",
+                "float64",
+                "string",
+                "bytes",
+                "char",
+                "usize",
+                "isize",
+                "array",
+                "record"
+              ],
+              "rejected": 30,
+              "signatures": "222205224424fe5b56819c0bea566de80f3a66b2fdb11b3f9c02f4e3cf5c430f",
+              "source": "9e5366e788b2c1539018bb541c047a0c18d442793a43d5b124962e84b202a322"
+            }
+          },
+          "manifest": "c18556c0f7579cd7a06dd576081b197e4be6c792d67e98dddbbeecd5d4b2bc24",
+          "model": "156fa3fff7aed2f8ca1fc9bd4f394fd289526353e1f5f280a5aa6c69091b313e",
+          "path": "reviewed-ir",
+          "pom": "b69e385bc6318833b319a68904c890ebb9267e1ac1538e3c05ffbfa590d60d61",
+          "receipt": "44893eab7a1a36c4603bbc60629229d6d47f3d92d91958b2c9c16673b3b16548",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "53ef5d787ded75028b649fe3396851a65607390f6b82d2fd958a5d43ed49474b"
+        }
+      ],
+      "test": "e1007d554fa57bb87e35ada938e95e24938ecbdb4dcf5b5d2c3dc49e74ca703f"
+    },
+    "variants": {
+      "build": "0307b04daab58278435959769040b3b5cd3a92c29af8642f0390c5adc26c327b",
+      "comparison": "4a74ab313108dde5e4785f79221a9117b4278234b4fd4e2b6a9fac76582db9b7",
+      "originals": {
+        "first": {
+          "report": "073864494a79e4bbdf474afe27c10936c324908856cf20bfb75d9d4efe683c84",
+          "tap": "e04ab2ed63a7f72ae5dc50827a0b48ce6124e50bba339be880ab05cd5aa8e6ec",
+          "test": "cdeb84ffd07c54ee89f2028955e57ec4f707aeec884822da11abf3d00322fce9"
+        },
+        "second": {
+          "report": "cbde624b3287a91cfded617ba0948a3f2caf52c750dd69e43cdc26aa2e27e0e5",
+          "tap": "1c9ba9bbe7cf5f1865bde7d2d9b4c22a30259f8fbae621f9bac03459f87468b8",
+          "test": "cdeb84ffd07c54ee89f2028955e57ec4f707aeec884822da11abf3d00322fce9"
+        }
+      },
+      "routes": {
+        "ordinary-source": {
+          "archive": "522c7aafc601635f8da80853d5d0048955db743d09d784e463771357177f4e35",
+          "binding": "c12f0a2aa0bcc7fbf677a47697ea9c950036f862a95a2f4d6575abcf4eb9fcff",
+          "callers": {
+            "java": {
+              "calls": 4331,
+              "checks": 209998,
+              "classes": {
+                "Api": "c56b0f54963ef827f92eb83012e313fae4376e053a581e0fa44cd2cb476be540",
+                "NestedPacket": "960209adca8ed09fd532312c2293be9c11c17b2fbe0a124a9d2ba41488ac6c57",
+                "Packet": "e1e1741dac75084d2ee1ffb1308f97b41205b5ca3959741da8557bbe17a885d3",
+                "SignalData": "7bdd8334874ff36de5acbe0ec8c741b953cfd0ae9f0a7d94c3988486098bef27",
+                "SignalIdle": "096490c850d82a24ed27d42f794d2d908abd05703649d86eaa484c39d73fae1d"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "current",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "variant"
+                },
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "events",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "list"
+                }
+              ],
+              "launches": 2,
+              "metadata": null,
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 10,
+              "signatures": "31574b4d36ed754eee6837b9b749dab2ee8d1b2cfef83546b4df6489c2870d59",
+              "source": "8da49befbe6a64f4d436a59c0d6ad160067b35b9c3df05c0761662bba9bff4bd"
+            },
+            "kotlin": {
+              "calls": 4331,
+              "checks": 209998,
+              "classes": {
+                "Api": "4052921a003796cd8e5dc4457a8b7f5c90436d5b5711f398f48593c7ae44557e",
+                "NestedPacket": "d690230abc1d3b59f473f6b18f7f190d3c64a1c0305e8bd6602e0ed06c206bac",
+                "Packet": "553cd1f1585ecca1574a2056d6da1141d4ed3de42a877ff923fb6d22173ebdd9",
+                "SignalData": "8ce5f8a8ce2d22b4b3335753078c789e7c91eccca9155ed8037a08714ed661e2",
+                "SignalIdle": "ce6334b4b7b3abcb7b4c32cd64c95ba4a5e05d3a1a46662a36a555681cb6768b"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "current",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "variant"
+                },
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "events",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "list"
+                }
+              ],
+              "launches": 2,
+              "metadata": "b566ab1d2ea6fbc44a6ced0b5baaff33a44e1265955e3b05529d95a781bc5af8",
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 10,
+              "signatures": "c3bfc3dea101060ac54058668793f206179b02b89808ae9e0ce00ae54766b6a4",
+              "source": "f3b87e4deaaff7fb29403f5065735bb96ace2faaab0334b5a5fc055348eea205"
+            }
+          },
+          "manifest": "10dd7ea8001eec2ce5053099e0ec102fb1d006a70189949e5f22a923d60e4cc0",
+          "model": "01f818c9e3daa9dd60eada177216bdca41a230f95119615c258bd7b6b8e5d97c",
+          "pom": "b3dadb023f649dd121c79268585c668cbaa7ee871aafffb40d243d1b5e42e196",
+          "receipt": "1b3550b1983ae7b91283fdf7b2a316993e5a4238a1821459c9c8cd1133440a7c",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "becab512067425f171e34d264e26e3595887974e6617d2b3aa3d0fa222dc0bba"
+        },
+        "reviewed-ir": {
+          "archive": "91b6ec42c8742456cc62c988dd546e30a760b4d07c1ece99eaef8a85c7dbcf48",
+          "binding": "56440e9a2643e36f1f27a2656fdc5c6f5b34d2e2458a9f5c0a33aed908f11159",
+          "callers": {
+            "java": {
+              "calls": 4331,
+              "checks": 209998,
+              "classes": {
+                "Api": "c56b0f54963ef827f92eb83012e313fae4376e053a581e0fa44cd2cb476be540",
+                "NestedPacket": "960209adca8ed09fd532312c2293be9c11c17b2fbe0a124a9d2ba41488ac6c57",
+                "Packet": "e1e1741dac75084d2ee1ffb1308f97b41205b5ca3959741da8557bbe17a885d3",
+                "SignalData": "7bdd8334874ff36de5acbe0ec8c741b953cfd0ae9f0a7d94c3988486098bef27",
+                "SignalIdle": "096490c850d82a24ed27d42f794d2d908abd05703649d86eaa484c39d73fae1d"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "current",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "variant"
+                },
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "events",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "list"
+                }
+              ],
+              "launches": 2,
+              "metadata": null,
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 10,
+              "signatures": "31574b4d36ed754eee6837b9b749dab2ee8d1b2cfef83546b4df6489c2870d59",
+              "source": "8da49befbe6a64f4d436a59c0d6ad160067b35b9c3df05c0761662bba9bff4bd"
+            },
+            "kotlin": {
+              "calls": 4331,
+              "checks": 209998,
+              "classes": {
+                "Api": "4052921a003796cd8e5dc4457a8b7f5c90436d5b5711f398f48593c7ae44557e",
+                "NestedPacket": "d690230abc1d3b59f473f6b18f7f190d3c64a1c0305e8bd6602e0ed06c206bac",
+                "Packet": "553cd1f1585ecca1574a2056d6da1141d4ed3de42a877ff923fb6d22173ebdd9",
+                "SignalData": "8ce5f8a8ce2d22b4b3335753078c789e7c91eccca9155ed8037a08714ed661e2",
+                "SignalIdle": "ce6334b4b7b3abcb7b4c32cd64c95ba4a5e05d3a1a46662a36a555681cb6768b"
+              },
+              "closure": {
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                }
+              },
+              "fields": [
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "current",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "variant"
+                },
+                {
+                  "declaration": "lean:Variants.echo_nested",
+                  "member": "events",
+                  "position": "field",
+                  "record": "lean:Variants.Packet",
+                  "shape": "list"
+                }
+              ],
+              "launches": 2,
+              "metadata": "b566ab1d2ea6fbc44a6ced0b5baaff33a44e1265955e3b05529d95a781bc5af8",
+              "modules": [
+                "java.base@22.0.2"
+              ],
+              "rejections": 10,
+              "signatures": "c3bfc3dea101060ac54058668793f206179b02b89808ae9e0ce00ae54766b6a4",
+              "source": "f3b87e4deaaff7fb29403f5065735bb96ace2faaab0334b5a5fc055348eea205"
+            }
+          },
+          "manifest": "545c9d033ea72d67b79e878e64dfe0ae0aedff427c72f96468fe0b0c694c3cbf",
+          "model": "c812d4484aac51ba30523d6cc30caa5fcd9aa72a53491e1593edc6f94424fce5",
+          "pom": "b3dadb023f649dd121c79268585c668cbaa7ee871aafffb40d243d1b5e42e196",
+          "receipt": "cee3fd2fb6e40314dbb9a7347b8d24e85facc051da0d1e14a340474833b7d21b",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "source": "a1fe135583c99a5cb8e8692c90aed5d592b460eae9733c6a1b631fc247c8814f"
+        }
+      }
+    }
+  },
+  "verifier": "4f90847ae0345b644451f1661c297e76c7b19f3f"
+}

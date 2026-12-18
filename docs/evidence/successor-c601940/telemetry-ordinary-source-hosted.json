@@ -1,0 +1,204 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "bytes": 207540146,
+    "digest": "sha256:2693e65b68751f61860bbcc138b8511c491de50132a823b9246db388f0d075e5",
+    "job": 150281148231,
+    "run": 48869299929,
+    "upload": 16568440118
+  },
+  "library": "telemetry",
+  "model": "58f2832ec99258809147d58c7cc2a1feb296252ad502f2500e018daf276e93bc",
+  "native": {
+    "c": {
+      "archive": "1c3ff05eea5ab0558126a4ab044ebede17a5bd3814a6e8674b083c86408e62a8",
+      "binaries": {
+        "cmake": "661e98a1919199f08a956280d8298630dc430174f452ae934bd90d805353aa47",
+        "pkg-config": "cce0b756ca9d58febbb7b6d8477e4c98bb0e518e8a9ce31460690212a2ae1b1b"
+      },
+      "caller": "3a52159b1c73b93a284bbea5239f99b42daed2df41ccfdab0a7f4ce7e379a590",
+      "errors": 21,
+      "observation": "026fc4cbd6db1d47a7cfb01abaaabfcf99eb879832f17feb134bea9cb2d67975",
+      "refusals": 13,
+      "results": 49,
+      "stock": {
+        "cmake": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "observation": "5e96ade266d6b08f4a1baaee07e39dc1243aa467355a9f1de4ac42628dc8f6a7",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "stdout": "88aa1948a15a7729363697790ef19d519c7c90a8725bb56a8af2f1c842048d67"
+        },
+        "pkg-config": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "observation": "5e96ade266d6b08f4a1baaee07e39dc1243aa467355a9f1de4ac42628dc8f6a7",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "stdout": "88aa1948a15a7729363697790ef19d519c7c90a8725bb56a8af2f1c842048d67"
+        }
+      }
+    },
+    "cpp": {
+      "archive": "b6026e49c6aa0a8208b0079eb72098ffb51bf6018ae400ade422ecd051b79839",
+      "binaries": {
+        "cmake": "dd4eb8d217008cca70c708fcd46fdfad0b9c37eaf22588be2ca8557d38f90724",
+        "pkg-config": "d86883a6b89c65954b4a925d51c9b99c1fda9f9230c36cd0e5fc0dc00e221885"
+      },
+      "caller": "66e19336af1c37b64b4149e1700c7d2234fd9846823a2c8d862ebd5fed8e7d09",
+      "errors": 9,
+      "observation": "8162ead76fef4870efb737af98d8592f0c1b18fa1fd5ca971b5986b4dccfb7c6",
+      "refusals": 14,
+      "results": 48,
+      "stock": {
+        "cmake": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "observation": "89d310ba757b4d928eff4bc70e45a13a7f91826312cf713be5198a1f2f67d722",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "stdout": "2376a2ed3b164601ce0df65714f92ba4a90d67a389d2e33c772f9fbcc4a78c39"
+        },
+        "pkg-config": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "observation": "89d310ba757b4d928eff4bc70e45a13a7f91826312cf713be5198a1f2f67d722",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "stdout": "2376a2ed3b164601ce0df65714f92ba4a90d67a389d2e33c772f9fbcc4a78c39"
+        }
+      }
+    }
+  },
+  "observedPositions": [
+    "c/array/ordinary-source/field",
+    "c/array/ordinary-source/parameter",
+    "c/array/ordinary-source/result",
+    "c/bool/ordinary-source/field",
+    "c/bool/ordinary-source/parameter",
+    "c/bool/ordinary-source/result",
+    "c/bytes/ordinary-source/parameter",
+    "c/bytes/ordinary-source/result",
+    "c/float32/ordinary-source/parameter",
+    "c/float32/ordinary-source/result",
+    "c/float64/ordinary-source/parameter",
+    "c/float64/ordinary-source/result",
+    "c/int/ordinary-source/field",
+    "c/int/ordinary-source/parameter",
+    "c/int/ordinary-source/result",
+    "c/int16/ordinary-source/parameter",
+    "c/int16/ordinary-source/result",
+    "c/int32/ordinary-source/parameter",
+    "c/int32/ordinary-source/result",
+    "c/int64/ordinary-source/parameter",
+    "c/int64/ordinary-source/result",
+    "c/int8/ordinary-source/parameter",
+    "c/int8/ordinary-source/result",
+    "c/nat/ordinary-source/field",
+    "c/nat/ordinary-source/parameter",
+    "c/nat/ordinary-source/result",
+    "c/record/ordinary-source/parameter",
+    "c/record/ordinary-source/result",
+    "c/string/ordinary-source/field",
+    "c/string/ordinary-source/parameter",
+    "c/string/ordinary-source/result",
+    "c/uint16/ordinary-source/parameter",
+    "c/uint16/ordinary-source/result",
+    "c/uint32/ordinary-source/parameter",
+    "c/uint32/ordinary-source/result",
+    "c/uint64/ordinary-source/parameter",
+    "c/uint64/ordinary-source/result",
+    "c/uint8/ordinary-source/parameter",
+    "c/uint8/ordinary-source/result",
+    "c/unit/ordinary-source/parameter",
+    "c/unit/ordinary-source/result",
+    "cpp/array/ordinary-source/field",
+    "cpp/array/ordinary-source/parameter",
+    "cpp/array/ordinary-source/result",
+    "cpp/bool/ordinary-source/field",
+    "cpp/bool/ordinary-source/parameter",
+    "cpp/bool/ordinary-source/result",
+    "cpp/bytes/ordinary-source/parameter",
+    "cpp/bytes/ordinary-source/result",
+    "cpp/float32/ordinary-source/parameter",
+    "cpp/float32/ordinary-source/result",
+    "cpp/float64/ordinary-source/parameter",
+    "cpp/float64/ordinary-source/result",
+    "cpp/int/ordinary-source/field",
+    "cpp/int/ordinary-source/parameter",
+    "cpp/int/ordinary-source/result",
+    "cpp/int16/ordinary-source/parameter",
+    "cpp/int16/ordinary-source/result",
+    "cpp/int32/ordinary-source/parameter",
+    "cpp/int32/ordinary-source/result",
+    "cpp/int64/ordinary-source/parameter",
+    "cpp/int64/ordinary-source/result",
+    "cpp/int8/ordinary-source/parameter",
+    "cpp/int8/ordinary-source/result",
+    "cpp/nat/ordinary-source/field",
+    "cpp/nat/ordinary-source/parameter",
+    "cpp/nat/ordinary-source/result",
+    "cpp/record/ordinary-source/parameter",
+    "cpp/record/ordinary-source/result",
+    "cpp/string/ordinary-source/field",
+    "cpp/string/ordinary-source/parameter",
+    "cpp/string/ordinary-source/result",
+    "cpp/uint16/ordinary-source/parameter",
+    "cpp/uint16/ordinary-source/result",
+    "cpp/uint32/ordinary-source/parameter",
+    "cpp/uint32/ordinary-source/result",
+    "cpp/uint64/ordinary-source/parameter",
+    "cpp/uint64/ordinary-source/result",
+    "cpp/uint8/ordinary-source/parameter",
+    "cpp/uint8/ordinary-source/result",
+    "cpp/unit/ordinary-source/parameter",
+    "cpp/unit/ordinary-source/result"
+  ],
+  "oracle": "57d693058655afd6a8f11f0b29e444fefd567ea7904a138caa05e7a7c3cf4d9f",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "receipt": "f1f83ee8750c76a25e030b670e12f2046dbd328da24181d9c53c43921140730d",
+  "route": "ordinary-source",
+  "source": "de98b839a979eb9018022a8ee37d216b4b09c66f6516c13ea07d55b09ba5b0fb",
+  "verifier": "5aacc062c03e49ce9e27353113e48e0623754a48"
+}

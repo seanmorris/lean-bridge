@@ -1,0 +1,344 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "df9bb037b7d9ddd0ab7dbd63c20641a331887f3fb1a918e78d02eaec0eea20a5",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 128278260,
+    "digest": "sha256:05bcf491d71a8d99599029617c69632629d0cc1e38dc428604573964438f6951",
+    "job": 148109279843,
+    "run": 48247432973,
+    "upload": 16257351783
+  },
+  "inputs": {
+    "docs/consume/wit-wasi.md": "0e678f963558921d99bb0af77a870aee2c3ba83b83ac13b677dcb3bff5d82f8d",
+    "docs/publish/wit-wasi.md": "ee2ca793d3fbde5c66eb641d827529790a2a6426c8f3ef5b367715233959899f",
+    "scripts/download-pinned-release-asset.sh": "f0a65dacb3baf9a394189cb3fb390026a56bfbd04986b4be1178125f4ba9b7ba",
+    "tests/fixtures/onboarding/structured-callables/Structured.lean": "1c51c2ed7683ad33163af74d27ce8a4f1dbdda7e7c3951a49c390e560b9afbc7",
+    "tests/fixtures/structured-callable-consumers/wit-aliases.lean": "51c6527ad88b174427c5c9a667632c7f73fc424b933d431997a5f8edde3976b1",
+    "tests/fixtures/structured-callable-consumers/wit-recursive-typed.c": "567d26e3876f35afbbb923ade5c2e0ca3d4fa2e407981111e4529cffc9a5f7b4",
+    "tests/helpers/native-recursive-callable-fixture.mjs": "2250cd0ea57b4a1263e024eefc97aa2bf1cc09c017247f7124b5a498923b4948",
+    "tests/helpers/wit-recursive-callable-docs.mjs": "6817b310ef056e3b9830acf13811a7d0ecf53f83321b698e93a6b541cd33d4d3",
+    "tests/helpers/wit-recursive-callable-malformed.mjs": "d91f1ddc4897db4b1334ea8da758375844ac947189dce7d0b2ad7c098c1552db",
+    "tests/helpers/wit-recursive-callable-packages.mjs": "f6c011f97ab14674da392ccdec8fd45793d6883f37bd438a948a9c8fa9e8d3f5",
+    "tests/helpers/wit-recursive-callable-values.mjs": "1708a095892d046331dd099a968034d4142411b48106a191a3e46268ec71ca94",
+    "tests/wit-recursive-callable-package.test.mjs": "6a46560adef605484c4733d3e023968f98a530c0d71d13b8c7c6f29fbd3442b8"
+  },
+  "log": "6e3126f7fc79b4a770b057fa187ab0a1d5897a4c6a72d74c53202a4323b75414",
+  "originals": {
+    "first": {
+      "report": "47b41d2a1d82dad6db103334e51b155f2af0dde3d1d8d11ce742f141504f27da",
+      "tap": "bd5a3b23e5bfabec4e8b9eff68b45ea600c07885954e91e7ab6c1b8a5c488814"
+    },
+    "second": {
+      "report": "182dec2e6327c87afe613eeae3af8dc26fdb00ac4eddc41273a288cf82ca4897",
+      "tap": "189723226a056cee6dd413a6c5d3b10f03eeda949eaa5751652ab2400a9b4b31"
+    }
+  },
+  "programs": {
+    "boundary": "8e837b7833b7720e6387806082fc8bfc7984a987b4a678f1ad6d8aa7b92ed176",
+    "consumer": "db7e809ffa11e51ad189412e5051f1f9194017333eb0ebd18c22c341578806f2",
+    "documentation": "e3ae0e6294c17d5ea28f00db9080104c887191f0bf0f75ae180c9c9a01ebd900",
+    "values": "d5a030f9759876df266825e186bf4ad7ad1f0ad95f977592eba42be7050b57d6"
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 59530457,
+        "path": "archives/structured-1.0.0-wit-wasi.tar.gz",
+        "sha256": "60ad6796aaa953a42b328c7552abac323832399a6184cca855470601be9a4f48"
+      },
+      "binding": "63c847eec64e93c109042cc8d3b7781236bf4d0207980d46ce94adb499fdce01",
+      "component": "933a44af75e8f8b2863384a04843eef9875ac039097eb5f365e2be3f25f4b817",
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "documentation": {
+        "stdout": "branch(leaf(42))\n",
+        "verbatim": true
+      },
+      "faults": [
+        {
+          "mode": "kind",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "missing-buffer",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "noncanonical-nat",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "cycle",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "limit-nodes",
+          "outputUnchanged": true,
+          "runtimeRetired": false,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "limit-depth",
+          "outputUnchanged": true,
+          "runtimeRetired": false,
+          "twoSessionsChecked": true
+        }
+      ],
+      "libraries": {
+        "lib/libcomponent_9f41b5a8721b21ce0371.so": {
+          "bytes": 232032,
+          "sha256": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465"
+        },
+        "lib/liblean_bridge_native.so": {
+          "bytes": 22112,
+          "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+        },
+        "lib/libleanshared.so": {
+          "bytes": 158401256,
+          "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "lib/libstructured.so": {
+          "bytes": 165472,
+          "sha256": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0"
+        },
+        "lib/libstructured_wasmtime.so": {
+          "bytes": 371096,
+          "sha256": "9f560b7f8b164e1c14d7caea9e1762e41bf988a0577a8fb3b2de551a8edff688"
+        },
+        "lib/libwasmtime.so": {
+          "bytes": 22277728,
+          "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        }
+      },
+      "manifest": "f5be49a7606e2f7a892a2076ebb3d3b16d3f74921d1288110c5e7768fa441819",
+      "model": "8cd6de346baf3539d5993a20bf83b79cfdabba40916bc8e340ea730aa3b441b6",
+      "path": "ordinary-source",
+      "probes": {
+        "boundary": {
+          "executableSha256": "54fdcc6423a976720544c336d7c4acd4d35cefb2004bcd9c5073bfc4a8c1b505",
+          "sourceSha256": "8e837b7833b7720e6387806082fc8bfc7984a987b4a678f1ad6d8aa7b92ed176"
+        },
+        "boundary.so": {
+          "executableSha256": "cd8335c99f63157454cf0e836dc304297288df886508993283b30c3a36c745ea",
+          "sourceSha256": "8e837b7833b7720e6387806082fc8bfc7984a987b4a678f1ad6d8aa7b92ed176"
+        },
+        "consumer": {
+          "executableSha256": "478fa6efad5ce417df3a10f73e77a47f563ec633a75f8eed7405a259f2ded546",
+          "sourceSha256": "db7e809ffa11e51ad189412e5051f1f9194017333eb0ebd18c22c341578806f2"
+        },
+        "documentation": {
+          "executableSha256": "0f37cb577d6aee05be9f42b21691b578d6285f163da23db1720c9f2cb5e51690",
+          "sourceSha256": "e3ae0e6294c17d5ea28f00db9080104c887191f0bf0f75ae180c9c9a01ebd900"
+        },
+        "values": {
+          "executableSha256": "c9e0233cce5ca05d1ff93980eee8ebeb73dd95b86307e5aac3ae1df7caafbf2a",
+          "sourceSha256": "d5a030f9759876df266825e186bf4ad7ad1f0ad95f977592eba42be7050b57d6"
+        }
+      },
+      "programs": {
+        "boundary": "8e837b7833b7720e6387806082fc8bfc7984a987b4a678f1ad6d8aa7b92ed176",
+        "consumer": "db7e809ffa11e51ad189412e5051f1f9194017333eb0ebd18c22c341578806f2",
+        "documentation": "e3ae0e6294c17d5ea28f00db9080104c887191f0bf0f75ae180c9c9a01ebd900",
+        "values": "d5a030f9759876df266825e186bf4ad7ad1f0ad95f977592eba42be7050b57d6"
+      },
+      "receipt": "5910e0cd47ebc2c8659913ed12e89a678d4dc067f6f73e47b2680868a952a608",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "99de6277409eb87828c4c6339365322c26a502fd8b9b5de454779aa27cfa77f8",
+      "tree": "68aa581e8a2d23c224cd8c51499c6dccfc821f9d9f1a63acd33cc0c4c0940bd3",
+      "typed": {
+        "activeClose": true,
+        "callbacks": 4,
+        "independentResult": true,
+        "owned": true,
+        "releases": 1,
+        "typed": true
+      },
+      "values": {
+        "aliases": 2,
+        "callbacks": 758,
+        "checks": 8546,
+        "nestedCases": 7,
+        "optionCases": 7,
+        "rejections": 540,
+        "releases": 110,
+        "resultCases": 15,
+        "shapes": 9
+      }
+    },
+    {
+      "archive": {
+        "bytes": 59547678,
+        "path": "archives/structured-1.0.0-wit-wasi.tar.gz",
+        "sha256": "082670c54caa0d40d02bae2e79afce88aebbd6b2de3d7c1c87ba9bd9b32f7c92"
+      },
+      "binding": "a66c90c5ee8fc12705e812dd21e51c4802b723e73a27e12cfd2299b2b2881231",
+      "component": "9761edaeb2626e552cea700f4009cf0e2e484db84d2deb4bac5efb7398dbe6b6",
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "documentation": {
+        "stdout": "branch(leaf(42))\n",
+        "verbatim": true
+      },
+      "faults": [
+        {
+          "mode": "kind",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "missing-buffer",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "noncanonical-nat",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "cycle",
+          "outputUnchanged": true,
+          "runtimeRetired": true,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "limit-nodes",
+          "outputUnchanged": true,
+          "runtimeRetired": false,
+          "twoSessionsChecked": true
+        },
+        {
+          "mode": "limit-depth",
+          "outputUnchanged": true,
+          "runtimeRetired": false,
+          "twoSessionsChecked": true
+        }
+      ],
+      "libraries": {
+        "lib/libcomponent_9f41b5a8721b21ce0371.so": {
+          "bytes": 232032,
+          "sha256": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465"
+        },
+        "lib/liblean_bridge_native.so": {
+          "bytes": 22112,
+          "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+        },
+        "lib/libleanshared.so": {
+          "bytes": 158401256,
+          "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "lib/libstructured.so": {
+          "bytes": 165472,
+          "sha256": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0"
+        },
+        "lib/libstructured_wasmtime.so": {
+          "bytes": 371096,
+          "sha256": "ded9c63c5b8effc8a6e737444a8cf5277554a37cc83a46cd6b53259409a8781d"
+        },
+        "lib/libwasmtime.so": {
+          "bytes": 22277728,
+          "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        }
+      },
+      "manifest": "0db5ab78e30cbc3891f86fded501657c9a423d5428710926f2a4230242537297",
+      "model": "467545a44c8eac180cde8d0d58de877c4a7ec6217d29060afc7132c654ae080b",
+      "path": "reviewed-ir",
+      "probes": {
+        "boundary": {
+          "executableSha256": "54fdcc6423a976720544c336d7c4acd4d35cefb2004bcd9c5073bfc4a8c1b505",
+          "sourceSha256": "8e837b7833b7720e6387806082fc8bfc7984a987b4a678f1ad6d8aa7b92ed176"
+        },
+        "boundary.so": {
+          "executableSha256": "cd8335c99f63157454cf0e836dc304297288df886508993283b30c3a36c745ea",
+          "sourceSha256": "8e837b7833b7720e6387806082fc8bfc7984a987b4a678f1ad6d8aa7b92ed176"
+        },
+        "consumer": {
+          "executableSha256": "478fa6efad5ce417df3a10f73e77a47f563ec633a75f8eed7405a259f2ded546",
+          "sourceSha256": "db7e809ffa11e51ad189412e5051f1f9194017333eb0ebd18c22c341578806f2"
+        },
+        "documentation": {
+          "executableSha256": "0f37cb577d6aee05be9f42b21691b578d6285f163da23db1720c9f2cb5e51690",
+          "sourceSha256": "e3ae0e6294c17d5ea28f00db9080104c887191f0bf0f75ae180c9c9a01ebd900"
+        },
+        "values": {
+          "executableSha256": "c9e0233cce5ca05d1ff93980eee8ebeb73dd95b86307e5aac3ae1df7caafbf2a",
+          "sourceSha256": "d5a030f9759876df266825e186bf4ad7ad1f0ad95f977592eba42be7050b57d6"
+        }
+      },
+      "programs": {
+        "boundary": "8e837b7833b7720e6387806082fc8bfc7984a987b4a678f1ad6d8aa7b92ed176",
+        "consumer": "db7e809ffa11e51ad189412e5051f1f9194017333eb0ebd18c22c341578806f2",
+        "documentation": "e3ae0e6294c17d5ea28f00db9080104c887191f0bf0f75ae180c9c9a01ebd900",
+        "values": "d5a030f9759876df266825e186bf4ad7ad1f0ad95f977592eba42be7050b57d6"
+      },
+      "receipt": "3123c0d450cb6de5f76a70ca83ac9b3c87d78b045dfa4d38f39dbffae831d402",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "99de6277409eb87828c4c6339365322c26a502fd8b9b5de454779aa27cfa77f8",
+      "tree": "641bcf2ba873e72de2c679ca4fa739c4ea64c418ce1219110def2b3b3db7a63d",
+      "typed": {
+        "activeClose": true,
+        "callbacks": 4,
+        "independentResult": true,
+        "owned": true,
+        "releases": 1,
+        "typed": true
+      },
+      "values": {
+        "aliases": 2,
+        "callbacks": 758,
+        "checks": 8546,
+        "nestedCases": 7,
+        "optionCases": 7,
+        "rejections": 540,
+        "releases": 110,
+        "resultCases": 15,
+        "shapes": 9
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "relocated-wasmtime-recursive-and-alias",
+  "suite": "wit-recursive-callable-package",
+  "test": "6a46560adef605484c4733d3e023968f98a530c0d71d13b8c7c6f29fbd3442b8",
+  "trees": {
+    "ordinary-source": "68aa581e8a2d23c224cd8c51499c6dccfc821f9d9f1a63acd33cc0c4c0940bd3",
+    "reviewed-ir": "641bcf2ba873e72de2c679ca4fa739c4ea64c418ce1219110def2b3b3db7a63d"
+  },
+  "verifier": "3b11681798269c148e98824cd550933a2b38d45e"
+}

@@ -1,0 +1,99 @@
+{
+  "comparison": "c459bd9dc52e52efeafc5ff3cc1c762a6a8ff6008715ffc71aebe16c87deb8cb",
+  "deployment": "5c519563da20201329a2b1694facac237f32581bfe13520a955079ad7a89d603",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 124140466,
+    "digest": "sha256:af820570bf95b8a327fd1118810d05e1db937c30e4b1bbda33a3cdb1345b6103",
+    "job": 150320933470,
+    "run": 48880632401,
+    "upload": 16572649626
+  },
+  "observedPositions": [
+    "wit-wasi/array/ordinary-source/field",
+    "wit-wasi/array/reviewed-ir/field",
+    "wit-wasi/option/ordinary-source/field",
+    "wit-wasi/option/ordinary-source/parameter",
+    "wit-wasi/option/ordinary-source/result",
+    "wit-wasi/option/reviewed-ir/field",
+    "wit-wasi/option/reviewed-ir/parameter",
+    "wit-wasi/option/reviewed-ir/result",
+    "wit-wasi/result/ordinary-source/field",
+    "wit-wasi/result/ordinary-source/parameter",
+    "wit-wasi/result/ordinary-source/result",
+    "wit-wasi/result/reviewed-ir/field",
+    "wit-wasi/result/reviewed-ir/parameter",
+    "wit-wasi/result/reviewed-ir/result",
+    "wit-wasi/tuple/ordinary-source/field",
+    "wit-wasi/tuple/ordinary-source/parameter",
+    "wit-wasi/tuple/ordinary-source/result",
+    "wit-wasi/tuple/reviewed-ir/field",
+    "wit-wasi/tuple/reviewed-ir/parameter",
+    "wit-wasi/tuple/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": {
+    "ordinary-source": {
+      "archive": {
+        "bytes": 59481097,
+        "path": "archives/compounds-1.0.0-wit-wasi.tar.gz",
+        "sha256": "537066674931c0a4d4487e337309909849774955ce38ad02704407b093e5ca4e"
+      },
+      "binaries": {
+        "first": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e",
+        "second": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e"
+      },
+      "binding": "bd44f2b7b7dcadc991f40a27349a84b549cefadd126e80250ed5b51e66731ac4",
+      "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+      "checks": 390113,
+      "libraries": {
+        "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+        "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+        "lib/libcompounds_wasmtime.so": "d52a8768866edb91149229dcb8f9588bebd83cb8bf17bd969ecd1d7f81b2f22e",
+        "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "model": "3902854993484f1d42d43e014d18b715897466c6fb9f35689373de0a882dd0f5",
+      "observation": "7bab7c8ee7ad522f7e916820c918cdd4e9892aa902f4d1b42d8c05e6faf93c0d",
+      "receipt": "256c6da958704ce9265bddf55cef01f635df1a4d2c6845cecb630cb64f32a265",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "64cb602e506f9485bba68a682c9b5a4e710aabe3fb32f77509418e62544e6edc"
+    },
+    "reviewed-ir": {
+      "archive": {
+        "bytes": 59491087,
+        "path": "archives/compounds-1.0.0-wit-wasi.tar.gz",
+        "sha256": "81987098e67a46864fbf78a3e2bc6ac59ce30bc05d8e4da37907146773e04062"
+      },
+      "binaries": {
+        "first": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e",
+        "second": "20a24ba5b53775ea869de9cd601684711c88180b40ae579e06514c0e5d44a06e"
+      },
+      "binding": "14fe0a15e045731a28e88135805815b8d46a13d52a273848541c9ae65b8670f8",
+      "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+      "checks": 390113,
+      "libraries": {
+        "lib/libcomponent_b98e04e5612654a9d0b5.so": "bdba6e77e95b449ee282cbe2fe05524bbcd1addcf57f09c9796b8d67e7587bcd",
+        "lib/libcompounds.so": "05abf00634282035c164bdc6dee28da33c18495160649577b05f77b2897c747d",
+        "lib/libcompounds_wasmtime.so": "66df6921c5f8b431ff293b88c551955479b5a823a473783eab57833733fd294b",
+        "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "model": "5206207ec7d216b3654c7af311effb156c42a37ab48176ddc2759f4c54ea5546",
+      "observation": "7bab7c8ee7ad522f7e916820c918cdd4e9892aa902f4d1b42d8c05e6faf93c0d",
+      "receipt": "0983ef5b30c94d2dc5c8e2f7ad3d79a0cb94d5852baea4b1385bbecb562b27f2",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "35e6d78a7ca6840a06186992f255e70cce19837a05904cbd84995311efee029c"
+    }
+  },
+  "suite": "wit-compounds",
+  "taps": {
+    "first": "b78fcd13d83262a1705aa6d825a39819f8271ce07bdff5dfde7db4e8c3b6c839",
+    "second": "9a907101dedcc4af9a27c73c410f838686f3578d5ba82578c2b024a69cbd25ce"
+  },
+  "verifier": "f63fbda68ebbd26802276e486e101bcde6b539b7"
+}

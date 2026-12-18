@@ -1,0 +1,1242 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "comparison": "18c99158e84106b1c6fd830981d93c822458f2e82f0d24b43f0f4b605ca9c973",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 7109288,
+    "conclusion": "success",
+    "digest": "sha256:a51af13bc5e41e34a8c4816ec0e22d9696df42b7ee9a8636be95aaa0a0b03f18",
+    "job": 150537061565,
+    "run": 48944508993,
+    "suiteConclusion": "success",
+    "upload": 16604654945
+  },
+  "log": "d7b5e42eeeb6cf56e4a4b44e315af1d9da36a8d416abf23f7e2e5076e2f369cd",
+  "named": {
+    "comparison": "18c99158e84106b1c6fd830981d93c822458f2e82f0d24b43f0f4b605ca9c973",
+    "product": "c601940973e36c37c08b118f29538180f435b2ae",
+    "rows": {
+      "ordinary": {
+        "application-callbacks": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "c6d8dda54acfa248f5f5ae29f97170afef5a366a04e1d0e0b3e34031922a9d1d"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "76b97e2b58aa95bb9ebaf644cf776debd25c88b00a68f2244a05160b945e384a",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "4d269f2484f2c3c38dd52d229b238e7255aea0c533a706c55f1e094c6c361906",
+                    "integrity": "sha512-PaTxv8gwVR9B8e5HmP2JF4CEykqbol1LKI4uJGxYCnPGufhzv04zVBHZ08SL2NUmCWM7Md8fjjZiBUZ3fjFVAg==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+                "c6d8dda54acfa248f5f5ae29f97170afef5a366a04e1d0e0b3e34031922a9d1d"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "76b97e2b58aa95bb9ebaf644cf776debd25c88b00a68f2244a05160b945e384a",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "4d269f2484f2c3c38dd52d229b238e7255aea0c533a706c55f1e094c6c361906",
+                    "integrity": "sha512-PaTxv8gwVR9B8e5HmP2JF4CEykqbol1LKI4uJGxYCnPGufhzv04zVBHZ08SL2NUmCWM7Md8fjjZiBUZ3fjFVAg==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "1f064a376878c3e0cb970e6e216cce59b92a615d6494b01d17872e400469b472",
+            "node": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@example/tariff-quotes": "1.0.0"
+              },
+              "packages": {
+                "@example/tariff-quotes": {
+                  "archive": "76b97e2b58aa95bb9ebaf644cf776debd25c88b00a68f2244a05160b945e384a",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "4d269f2484f2c3c38dd52d229b238e7255aea0c533a706c55f1e094c6c361906",
+                  "integrity": "sha512-PaTxv8gwVR9B8e5HmP2JF4CEykqbol1LKI4uJGxYCnPGufhzv04zVBHZ08SL2NUmCWM7Md8fjjZiBUZ3fjFVAg==",
+                  "version": "1.0.0"
+                },
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "typedValue": 903,
+              "value": 42
+            }
+          },
+          "receipt": "aed22fa87cc4e44a6cd67d4d2ef9836f413dc49f06d74ae6ab96499cf2ec30a0"
+        }
+      },
+      "reviewed": {
+        "application-callbacks": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "069a9833cae2cb339020636e686ad79acc8f4eb48a68797f6968f38a2b20dc36",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "a07f03606b2f893f7cc384455ecd28db3399dc20793655425c26d17b95a902c9",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "f289499a076fe3d88fb1a1d7a6a1434d634877a14a5ff8fbedcfb8fad44ce58e",
+                    "integrity": "sha512-Vg0Zxejv5L1gNymcPHHPftAqRD2mhBSfCAnbUTUpdCmKV9X3/HnuVrJA02RT38Ou6w2JNQPwrJw/L9lxp3MLxQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "069a9833cae2cb339020636e686ad79acc8f4eb48a68797f6968f38a2b20dc36",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 42
+                    },
+                    "react": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    },
+                    "worker": {
+                      "after": 0,
+                      "calls": 3,
+                      "errorPreserved": true,
+                      "staleCalls": 0,
+                      "value": 72
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@example/tariff-quotes": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@example/tariff-quotes": {
+                    "archive": "a07f03606b2f893f7cc384455ecd28db3399dc20793655425c26d17b95a902c9",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "f289499a076fe3d88fb1a1d7a6a1434d634877a14a5ff8fbedcfb8fad44ce58e",
+                    "integrity": "sha512-Vg0Zxejv5L1gNymcPHHPftAqRD2mhBSfCAnbUTUpdCmKV9X3/HnuVrJA02RT38Ou6w2JNQPwrJw/L9lxp3MLxQ==",
+                    "version": "1.0.0"
+                  },
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "1f064a376878c3e0cb970e6e216cce59b92a615d6494b01d17872e400469b472",
+            "node": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@example/tariff-quotes": "1.0.0"
+              },
+              "packages": {
+                "@example/tariff-quotes": {
+                  "archive": "a07f03606b2f893f7cc384455ecd28db3399dc20793655425c26d17b95a902c9",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "f289499a076fe3d88fb1a1d7a6a1434d634877a14a5ff8fbedcfb8fad44ce58e",
+                  "integrity": "sha512-Vg0Zxejv5L1gNymcPHHPftAqRD2mhBSfCAnbUTUpdCmKV9X3/HnuVrJA02RT38Ou6w2JNQPwrJw/L9lxp3MLxQ==",
+                  "version": "1.0.0"
+                },
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "typedValue": 903,
+              "value": 42
+            }
+          },
+          "receipt": "b46e033462192203623088d205dd5e7e69159699b6e9117cda6857236addc339"
+        }
+      }
+    },
+    "scope": "successor-by-name-npm-exchange",
+    "suite": "application-callbacks",
+    "verifier": "79216ba65f1fdeb16904e1f5ef1f320e17bceba8"
+  },
+  "positions": [
+    "browser-javascript/callback/ordinary-source/callback-parameter",
+    "browser-javascript/callback/ordinary-source/callback-result",
+    "browser-javascript/callback/ordinary-source/result",
+    "browser-javascript/callback/reviewed-ir/callback-parameter",
+    "browser-javascript/callback/reviewed-ir/callback-result",
+    "browser-javascript/callback/reviewed-ir/result",
+    "browser-react/callback/ordinary-source/callback-parameter",
+    "browser-react/callback/ordinary-source/callback-result",
+    "browser-react/callback/ordinary-source/result",
+    "browser-react/callback/reviewed-ir/callback-parameter",
+    "browser-react/callback/reviewed-ir/callback-result",
+    "browser-react/callback/reviewed-ir/result",
+    "browser-worker/callback/ordinary-source/callback-parameter",
+    "browser-worker/callback/ordinary-source/callback-result",
+    "browser-worker/callback/ordinary-source/result",
+    "browser-worker/callback/reviewed-ir/callback-parameter",
+    "browser-worker/callback/reviewed-ir/callback-result",
+    "browser-worker/callback/reviewed-ir/result",
+    "node-javascript/callback/ordinary-source/callback-parameter",
+    "node-javascript/callback/ordinary-source/callback-result",
+    "node-javascript/callback/ordinary-source/result",
+    "node-javascript/callback/reviewed-ir/callback-parameter",
+    "node-javascript/callback/reviewed-ir/callback-result",
+    "node-javascript/callback/reviewed-ir/result",
+    "node-typescript/callback/ordinary-source/callback-parameter",
+    "node-typescript/callback/ordinary-source/callback-result",
+    "node-typescript/callback/ordinary-source/result",
+    "node-typescript/callback/reviewed-ir/callback-parameter",
+    "node-typescript/callback/reviewed-ir/callback-result",
+    "node-typescript/callback/reviewed-ir/result"
+  ],
+  "rows": [
+    {
+      "binding": "7ddb91e36c77149a5d311fa5559a3efa5ffda2652b2443ec6ec346a430de0b7a",
+      "browsers": "6bc507443b3b19f39f943cced263f0272ae3f7a700dda93698d733015de28013",
+      "component": "76b97e2b58aa95bb9ebaf644cf776debd25c88b00a68f2244a05160b945e384a",
+      "contract": {
+        "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+        "function": "bridge:Callbackc76efe1884eeff08ff2b",
+        "pass": "lean:Owned.passApplicationQuote",
+        "placements": [
+          "callback/result",
+          "callback/callback-parameter",
+          "callback/callback-result"
+        ],
+        "visit": "lean:Owned.visitApplicationQuote",
+        "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+      },
+      "core": "c6d8dda54acfa248f5f5ae29f97170afef5a366a04e1d0e0b3e34031922a9d1d",
+      "declarations": "4d7595227bdb8a808366642c51ae39560984d82e5a07b606c528658d392768e8",
+      "engines": {
+        "chromium": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "react": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            },
+            "worker": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            }
+          },
+          "version": "151.0.7922.34"
+        },
+        "firefox": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "react": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            },
+            "worker": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            }
+          },
+          "version": "153.0"
+        },
+        "webkit": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "react": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            },
+            "worker": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            }
+          },
+          "version": "26.5"
+        }
+      },
+      "identity": "be88b2bcc3948b709d30e03c5495e989e147579b597d7c82ddb070ac1ae6b268",
+      "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+      "receipt": "aed22fa87cc4e44a6cd67d4d2ef9836f413dc49f06d74ae6ab96499cf2ec30a0",
+      "replay": {
+        "emitted": "1f064a376878c3e0cb970e6e216cce59b92a615d6494b01d17872e400469b472",
+        "node": {
+          "after": 0,
+          "calls": 3,
+          "errorPreserved": true,
+          "staleCalls": 0,
+          "value": 42
+        },
+        "relocated": true,
+        "resolved": {
+          "direct": {
+            "@example/tariff-quotes": "1.0.0"
+          },
+          "packages": {
+            "@example/tariff-quotes": {
+              "archive": "76b97e2b58aa95bb9ebaf644cf776debd25c88b00a68f2244a05160b945e384a",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              },
+              "files": "4d269f2484f2c3c38dd52d229b238e7255aea0c533a706c55f1e094c6c361906",
+              "integrity": "sha512-PaTxv8gwVR9B8e5HmP2JF4CEykqbol1LKI4uJGxYCnPGufhzv04zVBHZ08SL2NUmCWM7Md8fjjZiBUZ3fjFVAg==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+              "dependencies": {},
+              "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+              "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+              "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+            }
+          }
+        },
+        "typed": {
+          "after": 0,
+          "calls": 3,
+          "errorPreserved": true,
+          "staleCalls": 0,
+          "typedValue": 903,
+          "value": 42
+        }
+      },
+      "report": "502e2bfadfc6af6d8c911316278ea3e88c03936b684a150101dd5801130199e3",
+      "reviewed": null,
+      "route": "ordinary",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+      "sourceTree": "2c8fa589a41cac02dd718946de79145d11842df0eb36e319e474870894b2bcb2"
+    },
+    {
+      "binding": "e574befec27f0f05d6fa9cb94e169117f2d49ab42e9e63b99313d031fd017fa9",
+      "browsers": "6bc507443b3b19f39f943cced263f0272ae3f7a700dda93698d733015de28013",
+      "component": "a07f03606b2f893f7cc384455ecd28db3399dc20793655425c26d17b95a902c9",
+      "contract": {
+        "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+        "function": "bridge:Callbackc76efe1884eeff08ff2b",
+        "pass": "lean:Owned.passApplicationQuote",
+        "placements": [
+          "callback/result",
+          "callback/callback-parameter",
+          "callback/callback-result"
+        ],
+        "visit": "lean:Owned.visitApplicationQuote",
+        "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+      },
+      "core": "069a9833cae2cb339020636e686ad79acc8f4eb48a68797f6968f38a2b20dc36",
+      "declarations": "18226a057c53da263280f82ac08ed838a5644ff79fdf73415a092bbedd3f0de0",
+      "engines": {
+        "chromium": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "react": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            },
+            "worker": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            }
+          },
+          "version": "151.0.7922.34"
+        },
+        "firefox": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "react": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            },
+            "worker": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            }
+          },
+          "version": "153.0"
+        },
+        "webkit": {
+          "observations": {
+            "page": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 42
+            },
+            "react": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            },
+            "worker": {
+              "after": 0,
+              "calls": 3,
+              "errorPreserved": true,
+              "staleCalls": 0,
+              "value": 72
+            }
+          },
+          "version": "26.5"
+        }
+      },
+      "identity": "1067961927d4f8ab5d5c8147adc606438e1e144e6b68cc2dfb757020753f9fed",
+      "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+      "receipt": "b46e033462192203623088d205dd5e7e69159699b6e9117cda6857236addc339",
+      "replay": {
+        "emitted": "1f064a376878c3e0cb970e6e216cce59b92a615d6494b01d17872e400469b472",
+        "node": {
+          "after": 0,
+          "calls": 3,
+          "errorPreserved": true,
+          "staleCalls": 0,
+          "value": 42
+        },
+        "relocated": true,
+        "resolved": {
+          "direct": {
+            "@example/tariff-quotes": "1.0.0"
+          },
+          "packages": {
+            "@example/tariff-quotes": {
+              "archive": "a07f03606b2f893f7cc384455ecd28db3399dc20793655425c26d17b95a902c9",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              },
+              "files": "f289499a076fe3d88fb1a1d7a6a1434d634877a14a5ff8fbedcfb8fad44ce58e",
+              "integrity": "sha512-Vg0Zxejv5L1gNymcPHHPftAqRD2mhBSfCAnbUTUpdCmKV9X3/HnuVrJA02RT38Ou6w2JNQPwrJw/L9lxp3MLxQ==",
+              "version": "1.0.0"
+            },
+            "@lean-bridge/runtime": {
+              "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+              "dependencies": {},
+              "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+              "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+              "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+            }
+          }
+        },
+        "typed": {
+          "after": 0,
+          "calls": 3,
+          "errorPreserved": true,
+          "staleCalls": 0,
+          "typedValue": 903,
+          "value": 42
+        }
+      },
+      "report": "355da41e9c19c9141e5f40f83e5b841329451829e568ad5b2b6806130f892b73",
+      "reviewed": "873652ebf5a38e90a70700dede8ea8a4e84f078ef415537b32b47ae81c19b97f",
+      "route": "reviewed",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+      "sourceTree": "6ec9972f2d8c2c5a403b1c88b38b0e5daa56cfe2173a47a1cfee4e7afcb202da"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "successor-installed-by-name-npm-application-callbacks",
+  "sources": {
+    "calls.d.mts": "0d15a6cb9c2d6370820c732bea6a3c65fcd1367dfc241e865dfc93d1e9edfd0a",
+    "calls.mjs": "dfea98e78ab51701331a7dbf2e380eb305f1de14389e79a5cb20e8466d0d67d6",
+    "observer.mjs": "aa0116bad442b8d501c54c68a089e4873381b0b9309f1c2f691e4d6f464f0997",
+    "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+    "typed.mts": "919669f607351ad03e5008446b41220705f60591ee1587da7d8ed5a24c9b9246",
+    "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+  },
+  "suite": "application-callbacks",
+  "toolchain": {
+    "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "node": "v22.23.5",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  },
+  "verifier": "79216ba65f1fdeb16904e1f5ef1f320e17bceba8"
+}

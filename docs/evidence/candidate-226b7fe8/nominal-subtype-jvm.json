@@ -1,0 +1,193 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:8dcc9feb8220f26dd5bfcf6ebf93595d2ae5cc0fe165e732bd6d4bec9c59f7ed",
+      "bytes": 206981034,
+      "createdAt": "2026-12-07T14:42:05Z",
+      "expiresAt": "2027-01-06T14:41:59Z",
+      "id": 16071287817,
+      "name": "nominal-primitive-subtype-jvm-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "8dcc9feb8220f26dd5bfcf6ebf93595d2ae5cc0fe165e732bd6d4bec9c59f7ed"
+    },
+    "createdAt": "2026-12-07T14:30:50Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-07T14:42:09Z",
+      "id": 146710558219,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Four primitive-base nominal selections in Java and Kotlin",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085531",
+      "startedAt": "2026-12-07T14:30:54Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47842789995,
+    "updatedAt": "2026-12-07T14:42:09Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47842789995",
+    "workflow": ".github/workflows/nominal-primitive-subtype-jvm.yml"
+  },
+  "routes": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51703412,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.jar",
+          "sha256": "ae5ea7ae3a56e9173633e7a066fa83112828221f06f71e2bc05171de04d3cedc"
+        },
+        {
+          "bytes": 634,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.pom",
+          "sha256": "86991a6b0a27181ce94646c805ede8d1b73df712a1a5b3ea148aa765ff5b3d90"
+        }
+      ],
+      "checks": 7380,
+      "executions": 6,
+      "floor": "2.38",
+      "hostRejections": 39,
+      "javaVersion": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)\n",
+      "kotlinVersion": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+      "mode": "full",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "java",
+        "kotlin"
+      ],
+      "receiptSha256": "25f247644167243250390328cbfef5e3ea63fb013db93971dcd2452eef9efee7",
+      "rejections": 1698,
+      "reportSha256": "aaf75212a97f6290674dbb5810234c89844366dc76a60b0c7194a9ca080be103",
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "snapshotControls": 54,
+      "tapSha256": "82de4fe997b7a1499da4700127f016a25a319bc18c1e6a050fa4433b03ee7471",
+      "toolsSha256": "dd36fbea96560c885b16ef53b481c5b742f4361b63243a4abc93dcdba0f0988e",
+      "verificationSha256": "cc282b1f2771138c936f1d5411d8b1ee211aa79e0d7ae31a9a27d67302989152"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51544581,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.jar",
+          "sha256": "1947f1306fca4de2e1c395b91970d11e371b484c95ff2df04b39c96d5039b621"
+        },
+        {
+          "bytes": 634,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.pom",
+          "sha256": "86991a6b0a27181ce94646c805ede8d1b73df712a1a5b3ea148aa765ff5b3d90"
+        }
+      ],
+      "checks": 3552,
+      "executions": 6,
+      "floor": "2.38",
+      "hostRejections": 39,
+      "javaVersion": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)\n",
+      "kotlinVersion": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+      "mode": "result-only",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "java",
+        "kotlin"
+      ],
+      "receiptSha256": "c1c685cade8292bb2aaa784526597f05f609fe34f80f889fc59166402f2c913b",
+      "rejections": 0,
+      "reportSha256": "df3e55e2df156c7e8d85a9e1e734bd44539a7a09eb44e573951c0bc72fd2e83f",
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "snapshotControls": 54,
+      "tapSha256": "b515354c78bcaeceec43b213b1e362aa01ab02a4f40f6e547f7bafda249f1417",
+      "toolsSha256": "dd36fbea96560c885b16ef53b481c5b742f4361b63243a4abc93dcdba0f0988e",
+      "verificationSha256": "2b1c7a9a98f2fd195e27e6c07d46b0fa42e574993a209e3b1f4c971557331c30"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51721395,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.jar",
+          "sha256": "9983be2a4bbb103f053e55c8f26ff605a41a19e8720cfcad0fbcb382ddeb86a9"
+        },
+        {
+          "bytes": 634,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.pom",
+          "sha256": "86991a6b0a27181ce94646c805ede8d1b73df712a1a5b3ea148aa765ff5b3d90"
+        }
+      ],
+      "checks": 7380,
+      "executions": 6,
+      "floor": "2.38",
+      "hostRejections": 39,
+      "javaVersion": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)\n",
+      "kotlinVersion": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+      "mode": "full",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "java",
+        "kotlin"
+      ],
+      "receiptSha256": "1315f4218e5fb717ec734edf4c6ae95b97c4156cd2a077e733167fff219cbb89",
+      "rejections": 1698,
+      "reportSha256": "68aa52befe0de84eab99ba8988e869a3bb34bf033049314dd17c6ac339aa36b5",
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "snapshotControls": 54,
+      "tapSha256": "6758c7525cba2adbb7e724e6c3e39d160afb33f045797cf5e4803a6e510817e6",
+      "toolsSha256": "dd36fbea96560c885b16ef53b481c5b742f4361b63243a4abc93dcdba0f0988e",
+      "verificationSha256": "5adf85b2d22d8597ceac9394497d9f479851458a4c7400ef88708b34126ed11b"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51554704,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.jar",
+          "sha256": "ed24c03ee9faa9235c0a1da4d79f6ae35bb587cfdff9136b815cfb3ab1fafda1"
+        },
+        {
+          "bytes": 634,
+          "path": "archives/nominalprimitivesubtypes-1.0.0.pom",
+          "sha256": "86991a6b0a27181ce94646c805ede8d1b73df712a1a5b3ea148aa765ff5b3d90"
+        }
+      ],
+      "checks": 3552,
+      "executions": 6,
+      "floor": "2.38",
+      "hostRejections": 39,
+      "javaVersion": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)\n",
+      "kotlinVersion": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+      "mode": "result-only",
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "java",
+        "kotlin"
+      ],
+      "receiptSha256": "d64497aded4bd86f35dd25e6ad9d8f2f971e912635799293a7a99b9b47e9ed39",
+      "rejections": 0,
+      "reportSha256": "529b023e5007c30b33b4133a75fd6f9713d0434a79ed929e3ca8b6cc80a2e68e",
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "snapshotControls": 54,
+      "tapSha256": "d05f682998b25200c3ba64ae74b50072aedc8105779b94b14801c5623f164748",
+      "toolsSha256": "dd36fbea96560c885b16ef53b481c5b742f4361b63243a4abc93dcdba0f0988e",
+      "verificationSha256": "27ffbf040119b4a4daaaca81767461aed4632449e92f3b5dc6da1b7a86b07cea"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "nominal-primitive-subtype-jvm"
+}

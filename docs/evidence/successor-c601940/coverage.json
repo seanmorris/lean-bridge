@@ -1,0 +1,402 @@
+{
+  "baseline": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "baselineStatus": "blocked",
+  "compilerRefusalsNotCredited": 34,
+  "counts": {
+    "deployment": {
+      "baseline": 954,
+      "verifiedOnSuccessor": 954,
+      "withoutSuccessorMatch": 0
+    },
+    "installed": {
+      "baseline": 176,
+      "verifiedOnSuccessor": 176,
+      "withoutSuccessorMatch": 0
+    }
+  },
+  "distinctPreviouslyOpen": 1130,
+  "pendingInstalledSuites": [],
+  "pendingSdkSuites": [],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "successor-evidence-versus-frozen-open-positions-not-a-release-verdict",
+  "sources": {
+    "component-oracle/coverage.json": {
+      "additional": 56,
+      "category": "deployment",
+      "positions": 56,
+      "run": 48873820878,
+      "sha256": "d95ae4ba7355a3522f785840231da691d5fb72cd870295fb54caa3e955fcffa1"
+    },
+    "native-aliases-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48904070039,
+      "sha256": "d6e41b0b421143a844499c4d432dad705cc15b54e008eeeb70feba3ff7e8b7ed"
+    },
+    "native-callback-subtypes.json": {
+      "additional": 8,
+      "category": "installed",
+      "positions": 8,
+      "run": 48884544379,
+      "sha256": "2d22c8573b61ce6b745e731e0fea77f211251b67589534e0545951d14e890d80"
+    },
+    "native-callbacks/c-callables-hosted.json": {
+      "additional": 90,
+      "category": "deployment",
+      "positions": 90,
+      "run": 48879891829,
+      "sha256": "16685fcc72f47e8494745549c219d02031535020ca59d43f09f55776851f3999"
+    },
+    "native-callbacks/c-structured-callables-hosted.json": {
+      "additional": 40,
+      "category": "deployment",
+      "positions": 40,
+      "run": 48879891829,
+      "sha256": "86bc64a1d89a4c142ead6078b739ecd8b31156bedf168569863a349296009877"
+    },
+    "native-callbacks/cpp-callables-hosted.json": {
+      "additional": 90,
+      "category": "deployment",
+      "positions": 90,
+      "run": 48879891829,
+      "sha256": "811ac357fca88a514add3d66978c8ca156ce3ba4d294ce08e6b5f5a74e025fa1"
+    },
+    "native-callbacks/cpp-structured-callables-hosted.json": {
+      "additional": 40,
+      "category": "deployment",
+      "positions": 40,
+      "run": 48879891829,
+      "sha256": "04cf4aa809609918b0a4998c2e2e4251619092a597c43c834dd5bfafc738c466"
+    },
+    "native-defaults-hosted.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48902784910,
+      "sha256": "c23b1de505a7017c6eb13ce702dedbf147c5a1cdaffeaeb023b976f7c14b8f48"
+    },
+    "native-dependent-hosted.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48906829736,
+      "sha256": "7b0d056e3cbc85b5cdb377cf645d0fe80c109071a36c8e3b171aade5c27d1218"
+    },
+    "native-fin-callback-input-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48919101660,
+      "sha256": "a9f8e3193381bc8c97cfef4c562c03f95d113b37b83ce81d7f35a0db871abdb1"
+    },
+    "native-fin-callback-reply-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48919102108,
+      "sha256": "1cfd8eef0a5183a70c983172d2ff3a01d5a3e1e13dee674b4b6ec0a7d7241471"
+    },
+    "native-fixed-fin-hosted.json": {
+      "additional": 8,
+      "category": "deployment",
+      "positions": 8,
+      "run": 48908482405,
+      "sha256": "22f197ce425b08ce8a00c9de03b497340ad080cd7edf9db4306c82811ff02a69"
+    },
+    "native-functions-hosted.json": {
+      "additional": 30,
+      "category": "installed",
+      "positions": 30,
+      "run": 48897154439,
+      "sha256": "425ec319e1d3f59300a900e24a43df6c85f011deb2f6072bb6d8b12170372924"
+    },
+    "native-host-fields-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48921760126,
+      "sha256": "4a964fa045834748593bc1426bbbe0260637f4fa44c64a3667d179c23885d13e"
+    },
+    "native-host-worker-c-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48922121983,
+      "sha256": "78e1c73a209b6ba209e94e15ed18f654386e5b4537db5566f36dedc6af099a8b"
+    },
+    "native-host-worker-cpp-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48922425846,
+      "sha256": "606b563cb957a7ad0a7c5dec559a6fa25c3772ffbcba2c7ad0fbc742690ee7d1"
+    },
+    "native-journal-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48910513784,
+      "sha256": "c851ea8e0c260aba499c8b9a090343a1e9bade033c95c909dc3047f9fa3071b9"
+    },
+    "native-lists-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48904432102,
+      "sha256": "adc09599ba169159db18e15ed0c436aa47dec4ae7786e38ebf8c8751d125daca"
+    },
+    "native-nested-sdk-hosted.json": {
+      "additional": 20,
+      "category": "deployment",
+      "positions": 20,
+      "run": 48898103608,
+      "sha256": "58ec790833904182ea35b845a6f8810078fc74365e2744dda551047d37ee31bb"
+    },
+    "native-oracle-coverage.json": {
+      "additional": 164,
+      "category": "deployment",
+      "positions": 164,
+      "run": 48869299929,
+      "sha256": "7102811a631e91ee55f029f6194f3a608fb2ec3587a09ca3fea7ee67cce4fbb4"
+    },
+    "native-ownership-hosted.json": {
+      "additional": 28,
+      "category": "deployment",
+      "positions": 28,
+      "run": 48887029649,
+      "sha256": "ff37a49a1109d481aee6ad0942801b38d26913a025aebcf0f4b921343270bff7"
+    },
+    "native-proof-sdk-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48906827227,
+      "sha256": "ad10a2590ddf4103722ba13e33a20e9a52d6abdfeada41184feb46ec1ec74763"
+    },
+    "native-pulse-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48909484080,
+      "sha256": "c1edc6e1062c3201c0a7a2234162b9494d344bb904e0ccb948c54a365eb39fd0"
+    },
+    "native-recursive-field-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48920800551,
+      "sha256": "60e90ec404d87cf6e4c5272242333e2841a2c38efd167d0a424c92427533b389"
+    },
+    "native-recursive-sdk-hosted.json": {
+      "additional": 24,
+      "category": "deployment",
+      "positions": 24,
+      "run": 48889377594,
+      "sha256": "f05c64e19bcbfde5ec790128237cd0c00daf2c4285e91d833abf11b3287d9818"
+    },
+    "native-specializations-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48901556351,
+      "sha256": "91edd6107af1f88ecbd49ed510261f458948348b91e198512ea3977c9ce57363"
+    },
+    "native-subtype-field-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48900235450,
+      "sha256": "0a79d2e94c1f763d3738f1410ad1e1baae012e7dbb11baef9f0a4570f71dfdda"
+    },
+    "native-subtype-scalar-hosted.json": {
+      "additional": 8,
+      "category": "deployment",
+      "positions": 8,
+      "run": 48900230306,
+      "sha256": "478f049ce930b147ebc95d304f1b7969e36ee21a70ac9ffb8f0842a7767a6bd3"
+    },
+    "native-tariff-fields-hosted.json": {
+      "additional": 30,
+      "category": "installed",
+      "positions": 30,
+      "run": 48918286488,
+      "sha256": "b2385fe548c1d56c4020c8dcc420e08ded63d5919fab2958bddfcc6e8554434b"
+    },
+    "native-unit-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48912095097,
+      "sha256": "a667d7b3ad512aedb41ae0056c366ec690cd4fb0950c4dc66d4ca74379a1d4ee"
+    },
+    "native-values/coverage.json": {
+      "additional": 100,
+      "category": "deployment",
+      "positions": 100,
+      "run": 48874426941,
+      "sha256": "431821402c8875c367338de4b50890738c693538df64c671e92ffc547628edad"
+    },
+    "native-variant-fields-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48891130304,
+      "sha256": "c3acde6cb976fcbc50fae59e9d28c748c62719d2f38894dc85660d0d50a20969"
+    },
+    "perl-fin-replies-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48887707813,
+      "sha256": "4230114330eef6e737fba880e62fd68767671848cecfb921d2bfe69754f6bcbd"
+    },
+    "php-wasm-iterator-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48885917102,
+      "sha256": "0f1be7b65ce985ceb93be620d803dec180749b743053d344075e5bbaf6b71921"
+    },
+    "systems-host-null.json": {
+      "additional": 30,
+      "category": "installed",
+      "positions": 30,
+      "run": 48877917885,
+      "sha256": "3684a6cc86bfc6f2ceeea4cf51a71bb5df77a32e3e79140a5414305b80049672"
+    },
+    "systems-iterators.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48879036841,
+      "sha256": "e43445d191f51d87bfb29c6e3add36c6698a1e3797c96bfa985071bc1ecd8151"
+    },
+    "wit-aliases-fields-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48914614341,
+      "sha256": "fb3850a22244f1873f26cd35bde72a89430f7b96bac09d36d67a288f48c28fa5"
+    },
+    "wit-fin-callback-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48916991003,
+      "sha256": "fa8564e1c31ec36bb08b43c446fa0fe78ec20361fc7e3b7673dc2954b5b82c65"
+    },
+    "wit-fin-field-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48916402824,
+      "sha256": "41f9ade53a7650033a078b1a5731402765f6512a4893b88278c194c7bd3e110b"
+    },
+    "wit-fin-reply-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48920138233,
+      "sha256": "6868000e7c0d645d99df0a4971c7ea840081b6a04eae22ab4955a2e8163d9ee0"
+    },
+    "wit-fixed-fin-hosted.json": {
+      "additional": 4,
+      "category": "deployment",
+      "positions": 4,
+      "run": 48911175162,
+      "sha256": "dac69dce8005274d35b080cd64e32aeb0305a569595b103bdb07607d88978d08"
+    },
+    "wit-lists-fields-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48914614089,
+      "sha256": "938061fb4edbfc87e0da719fa38f2a5042d83731bd931c745bdf3149beada2bc"
+    },
+    "wit-ownership-hosted.json": {
+      "additional": 24,
+      "category": "deployment",
+      "positions": 24,
+      "run": 48893306868,
+      "sha256": "543e0415612a16d82b87703277885ca29198b99cd8393b98be1ef90625cc59f0"
+    },
+    "wit-recursive-field-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48920311263,
+      "sha256": "67847b78a95b10128b9946b989c74ccf9336647eaf4f9de104295ae87a513b1d"
+    },
+    "wit-recursive-sdk-hosted.json": {
+      "additional": 12,
+      "category": "deployment",
+      "positions": 12,
+      "run": 48895088338,
+      "sha256": "57402d96bad8d891c76323d4a92ee2af726acc9d19454dcfc8ca1cf5003856e3"
+    },
+    "wit-sdk/wit-callables-hosted.json": {
+      "additional": 88,
+      "category": "deployment",
+      "positions": 88,
+      "run": 48880632401,
+      "sha256": "7597167edfddddb86c32203e52aeb4475df373f66b803de85f8c158a74dc14cd"
+    },
+    "wit-sdk/wit-collections-hosted.json": {
+      "additional": 30,
+      "category": "deployment",
+      "positions": 30,
+      "run": 48880632401,
+      "sha256": "da033d3625f1b8d3df3e36fa06ddcf880c28c75106230ac267a666383a13b4ad"
+    },
+    "wit-sdk/wit-compounds-hosted.json": {
+      "additional": 16,
+      "category": "deployment",
+      "positions": 16,
+      "run": 48880632401,
+      "sha256": "242fb811330e6a6c0888a3b92f8887e19facb341349f6b558557ec5fa015df05"
+    },
+    "wit-sdk/wit-structured-callables-hosted.json": {
+      "additional": 40,
+      "category": "deployment",
+      "positions": 40,
+      "run": 48880632401,
+      "sha256": "5bb56e2d8092e005986eee1ea6280609aceaece4bb9d2d795ed36ae5c58ae981"
+    },
+    "wit-specializations-hosted.json": {
+      "additional": 6,
+      "category": "installed",
+      "positions": 6,
+      "run": 48908016519,
+      "sha256": "8beda0093f870fa5e895e00fa6bbfd98c29f9fe44da4d225b1a85d7b1fbd7643"
+    },
+    "wit-subtype-callback-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48916905833,
+      "sha256": "1eb73020c48a358c1fa4358860e878b70c7e38e23a15aa6adbc40d74bf884cf2"
+    },
+    "wit-subtype-hosted.json": {
+      "additional": 4,
+      "category": "installed",
+      "positions": 4,
+      "run": 48916233096,
+      "sha256": "fdaa2d47b1685fac6fd0dafdacdebe505a1df00204b8fd6016b294489df0a0c1"
+    },
+    "wit-variants-fields-hosted.json": {
+      "additional": 2,
+      "category": "installed",
+      "positions": 2,
+      "run": 48915292110,
+      "sha256": "7c1c7a1267ca76c586477873631ee509311e7047c25a25ef5cbb51bde329a285"
+    },
+    "workshop-moves-hosted.json": {
+      "additional": 8,
+      "category": "deployment",
+      "positions": 8,
+      "run": 48913678947,
+      "sha256": "5e346e40fcc570244767a6dd955383dece088a73c7d0a039d535ff2d21e468cf"
+    }
+  }
+}

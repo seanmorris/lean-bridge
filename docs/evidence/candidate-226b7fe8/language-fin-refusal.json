@@ -1,0 +1,33 @@
+{
+  "callback": "bridge:Callbackab07c65d8a1ba94ea760",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "review": "e918ead3c6867341d18f0face2392cda39b8bfa5da2b9d3ea830d197e061bf07",
+  "rows": [
+    {
+      "refusal": {
+        "code": "native-refinements-unsupported",
+        "declaration": "ReviewedCallbacks.three",
+        "message": "ReviewedCallbacks.three: a host callback result needs a Fin-free failure value: scalar Fin, a Fin in its selected default, Subtype and checked records are refused"
+      },
+      "route": "ordinary",
+      "tree": "55236ffa928c659f465302ef0b9d19c81857866550251116dcf7a7e8f21093ae"
+    },
+    {
+      "refusal": {
+        "code": "native-refinements-unsupported",
+        "declaration": "ReviewedCallbacks.three",
+        "message": "ReviewedCallbacks.three: a host callback result needs a Fin-free failure value: scalar Fin, a Fin in its selected default, Subtype and checked records are refused"
+      },
+      "route": "reviewed",
+      "tree": "e84add0f3b2d3f5e6f6faa4aa1448b955ebd06ede18a9e5764339aee06065895"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "native-bare-application-fin-refusal",
+  "targets": [
+    "pypi",
+    "rubygems",
+    "cargo"
+  ]
+}

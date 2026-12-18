@@ -1,0 +1,1252 @@
+{
+  "comparison": "e2e018e6473605c2ae801b6c05faa6b0c1362e3c27f865f5955b3cb79d538d8d",
+  "harness": "ca279e6c8af2bb1809e2b45d90982f3bf760d60f",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 324082020,
+    "digest": "sha256:c8a29b283f2ad8587debe5ee15653ff9c1f8c5e715a5a8a5222c89ed646834df",
+    "job": 150411802086,
+    "log": "45ee2ed442eeef90aac85e3d9c140df65c26307fbc7b25508a5bff62f4771aee",
+    "run": 48906827227,
+    "upload": 16585754880
+  },
+  "positions": [
+    "c/proof/ordinary-source/parameter",
+    "c/proof/ordinary-source/signature",
+    "c/proof/reviewed-ir/parameter",
+    "c/proof/reviewed-ir/signature",
+    "cpp/proof/ordinary-source/parameter",
+    "cpp/proof/ordinary-source/signature",
+    "cpp/proof/reviewed-ir/parameter",
+    "cpp/proof/reviewed-ir/signature",
+    "wit-wasi/proof/ordinary-source/parameter",
+    "wit-wasi/proof/ordinary-source/signature",
+    "wit-wasi/proof/reviewed-ir/parameter",
+    "wit-wasi/proof/reviewed-ir/signature"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "rows": [
+    {
+      "archive": {
+        "bytes": 51319180,
+        "path": "archives/directprooferasure-1.0.0-c.tar.gz",
+        "sha256": "11a3bdcb8849ac042622d82c79eec90047ad531a17ae99163843648c25ac62c4"
+      },
+      "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+      "binding": "8e4f1d5058ce048a7973381a643e182d1e5dbcefbcda46b285e31c2e62cde157",
+      "caller": "6e241a29da88cc0694e62906c3201002da4d238e1513ed0c8088c270df70599e",
+      "deployment": {
+        "installed": {
+          "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "720c9e86c22a4b400b8da696898f475cf0f42b10148ff9098c45211986640c5b"
+        },
+        "moved": {
+          "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "720c9e86c22a4b400b8da696898f475cf0f42b10148ff9098c45211986640c5b"
+        },
+        "reoccupied": {
+          "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "720c9e86c22a4b400b8da696898f475cf0f42b10148ff9098c45211986640c5b"
+        }
+      },
+      "header": "3610518433d913199a9a4e99891d2df6f63827fb9478cbff3f6db12138e43535",
+      "manifest": "f32f6c9baff8f9c14f10bcedf09d7d3bea3f2f4643cbd2d0ddf7d2cf438828b5",
+      "model": "6cd7bf81420748a015e7856295175c53711e6dabcc8be74ef39f803a9e5040e4",
+      "profile": "c",
+      "proofSlots": 0,
+      "providers": {
+        "libcomponent_dced69e98cfae2a797ed.so": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+        "libdirectprooferasure.so": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "receipt": "f04a085d7e115995a691269b4d3484c43ce84522070782999c535b670da57cc3",
+      "rejection": {
+        "diagnostic": "proof-argument-negative.c: In function 'main':\nproof-argument-negative.c:5:48: error: passing argument 3 of 'directprooferasure_keep' from incompatible pointer type [-Werror=incompatible-pointer-types]\n    5 |   return (int)directprooferasure_keep(true, 0, &output, &error);\n      |                                                ^~~~~~~\n      |                                                |\n      |                                                uint32_t * {aka unsigned int *}\nIn file included from proof-argument-negative.c:1:\n<consumer>/directprooferasure-1.0.0-c/include/directprooferasure.h:37:107: note: expected 'directprooferasure_error *' but argument is of type 'uint32_t *' {aka 'unsigned int *'}\n   37 | directprooferasure_status directprooferasure_keep(uint32_t arg0, uint32_t *out, directprooferasure_error *error);\n      |                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~\nproof-argument-negative.c:5:15: error: too many arguments to function 'directprooferasure_keep'\n    5 |   return (int)directprooferasure_keep(true, 0, &output, &error);\n      |               ^~~~~~~~~~~~~~~~~~~~~~~\n<consumer>/directprooferasure-1.0.0-c/include/directprooferasure.h:37:27: note: declared here\n   37 | directprooferasure_status directprooferasure_keep(uint32_t arg0, uint32_t *out, directprooferasure_error *error);\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+        "rejected": true,
+        "relocated": true
+      },
+      "report": "09fb696b58b4a87ebb6fdc1d45e667570e3b75210b9ba559b7f14b85a35b96b2",
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "runtimeParameters": 1,
+      "stem": "directprooferasure-1.0.0-c",
+      "stock": {
+        "binaries": {
+          "proof-config": "085064e8711245da81daa6e32f38fb0753505cf182d30de712090f31f7947b9c",
+          "proof-pkg": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3"
+        },
+        "stages": {
+          "installed": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "moved": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "reoccupied": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          }
+        }
+      },
+      "summary": {
+        "checks": 2010,
+        "executions": 4,
+        "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profiles": [
+          "c",
+          "cpp"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "ordinary"
+      },
+      "tree": "4c761fd334e42305ef082e889ae8a22dfa192ca1acd9e8bda31824e9625fdbaa"
+    },
+    {
+      "archive": {
+        "bytes": 51320292,
+        "path": "archives/directprooferasure-1.0.0-cpp.tar.gz",
+        "sha256": "ff9a8e83ddabc548a3c18f3fa6efce83eee71e60269e201fe228c24756f5afde"
+      },
+      "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+      "binding": "8e4f1d5058ce048a7973381a643e182d1e5dbcefbcda46b285e31c2e62cde157",
+      "caller": "115c762e717cba43216ba6a481dce21c358ddb1d66a3124141bf7d1a77b45496",
+      "deployment": {
+        "installed": {
+          "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "59d07dc30b165ffa0d3015a31966b4d66b193f7d62d075e141dffceda312f1c7"
+        },
+        "moved": {
+          "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "59d07dc30b165ffa0d3015a31966b4d66b193f7d62d075e141dffceda312f1c7"
+        },
+        "reoccupied": {
+          "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "59d07dc30b165ffa0d3015a31966b4d66b193f7d62d075e141dffceda312f1c7"
+        }
+      },
+      "header": "e843f6e2a88786d822123ba03878212ac6e88de31af380b3a30298b049223495",
+      "manifest": "9ccf0442aac99f2d9156dfe1d597162df9bd3cd0abe73f0b846c085c1050e23a",
+      "model": "6cd7bf81420748a015e7856295175c53711e6dabcc8be74ef39f803a9e5040e4",
+      "profile": "cpp",
+      "proofSlots": 0,
+      "providers": {
+        "libcomponent_dced69e98cfae2a797ed.so": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+        "libdirectprooferasure.so": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "receipt": "f04a085d7e115995a691269b4d3484c43ce84522070782999c535b670da57cc3",
+      "rejection": {
+        "diagnostic": "proof-argument-negative.cpp: In function 'int main()':\nproof-argument-negative.cpp:3:35: error: too many arguments to function 'uint32_t lean_bridge::directprooferasure::keep(uint32_t)'\n    3 | int main() { return (int)api::keep(true, 0); }\n      |                          ~~~~~~~~~^~~~~~~~~\nIn file included from proof-argument-negative.cpp:1:\n<consumer>/directprooferasure-1.0.0-cpp/include/directprooferasure.hpp:63:17: note: declared here\n   63 | inline uint32_t keep(uint32_t arg0) {\n      |                 ^~~~\n",
+        "rejected": true,
+        "relocated": true
+      },
+      "report": "09fb696b58b4a87ebb6fdc1d45e667570e3b75210b9ba559b7f14b85a35b96b2",
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "runtimeParameters": 1,
+      "stem": "directprooferasure-1.0.0-cpp",
+      "stock": {
+        "binaries": {
+          "proof-config": "e62cea974c195170f501351dc8586622adb0c70191afe8542add96b983ebf7f2",
+          "proof-pkg": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09"
+        },
+        "stages": {
+          "installed": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "moved": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "reoccupied": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          }
+        }
+      },
+      "summary": {
+        "checks": 2010,
+        "executions": 4,
+        "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profiles": [
+          "c",
+          "cpp"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "ordinary"
+      },
+      "tree": "4c761fd334e42305ef082e889ae8a22dfa192ca1acd9e8bda31824e9625fdbaa"
+    },
+    {
+      "archive": {
+        "bytes": 51319917,
+        "path": "archives/directprooferasure-1.0.0-c.tar.gz",
+        "sha256": "08bc61ae10bbaba2121b05be3a0594608691a4591ee5bfecb86cf18dd1b4b0e3"
+      },
+      "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+      "binding": "b796e46d3e02e1af4cb97f6372eb521bd99f5836156318021f99cc5178c4be8f",
+      "caller": "6e241a29da88cc0694e62906c3201002da4d238e1513ed0c8088c270df70599e",
+      "deployment": {
+        "installed": {
+          "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "c/directprooferasure-1.0.0-c/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "720c9e86c22a4b400b8da696898f475cf0f42b10148ff9098c45211986640c5b"
+        },
+        "moved": {
+          "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "720c9e86c22a4b400b8da696898f475cf0f42b10148ff9098c45211986640c5b"
+        },
+        "reoccupied": {
+          "binary": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "c-relocated/directprooferasure-1.0.0-c/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "720c9e86c22a4b400b8da696898f475cf0f42b10148ff9098c45211986640c5b"
+        }
+      },
+      "header": "2d1ca4fa79a0d6869241983f656fafa347296e4c70388606bd7fab82fd6e17ee",
+      "manifest": "8bbb08ae1f90347850a256903f599bfc71ee542f0d0455069bf17bbae5d412ab",
+      "model": "c8b205355452e715410475b3341ab63512226291bf1c4812c6699164e5e46722",
+      "profile": "c",
+      "proofSlots": 0,
+      "providers": {
+        "libcomponent_dced69e98cfae2a797ed.so": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+        "libdirectprooferasure.so": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "receipt": "99a8388caca2e5e78482fb7cf1514c70ffaac4b8266cea0f54cef9dc565602bc",
+      "rejection": {
+        "diagnostic": "proof-argument-negative.c: In function 'main':\nproof-argument-negative.c:5:48: error: passing argument 3 of 'directprooferasure_keep' from incompatible pointer type [-Werror=incompatible-pointer-types]\n    5 |   return (int)directprooferasure_keep(true, 0, &output, &error);\n      |                                                ^~~~~~~\n      |                                                |\n      |                                                uint32_t * {aka unsigned int *}\nIn file included from proof-argument-negative.c:1:\n<consumer>/directprooferasure-1.0.0-c/include/directprooferasure.h:37:108: note: expected 'directprooferasure_error *' but argument is of type 'uint32_t *' {aka 'unsigned int *'}\n   37 | directprooferasure_status directprooferasure_keep(uint32_t value, uint32_t *out, directprooferasure_error *error);\n      |                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~\nproof-argument-negative.c:5:15: error: too many arguments to function 'directprooferasure_keep'\n    5 |   return (int)directprooferasure_keep(true, 0, &output, &error);\n      |               ^~~~~~~~~~~~~~~~~~~~~~~\n<consumer>/directprooferasure-1.0.0-c/include/directprooferasure.h:37:27: note: declared here\n   37 | directprooferasure_status directprooferasure_keep(uint32_t value, uint32_t *out, directprooferasure_error *error);\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+        "rejected": true,
+        "relocated": true
+      },
+      "report": "5baafb1f0ac2042c1107b91a0ab54df9dd49cccf5901151deff4189b141237d8",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "runtimeParameters": 1,
+      "stem": "directprooferasure-1.0.0-c",
+      "stock": {
+        "binaries": {
+          "proof-config": "9733b26c73f2178b150f37fc7633f7962c226b51a013ba4f58cb6bef43f93aa3",
+          "proof-pkg": "7b5c6a2c437479969ca112ae3185a836d977d9081939384ad5ccc1053bb8ecd3"
+        },
+        "stages": {
+          "installed": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-c/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-c/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "moved": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "reoccupied": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          }
+        }
+      },
+      "summary": {
+        "checks": 2010,
+        "executions": 4,
+        "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profiles": [
+          "c",
+          "cpp"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "reviewed"
+      },
+      "tree": "233718366408374fce58de2e9ead0c719384c4ddbffee8d16d58cd5c7dc52d81"
+    },
+    {
+      "archive": {
+        "bytes": 51321025,
+        "path": "archives/directprooferasure-1.0.0-cpp.tar.gz",
+        "sha256": "34bd546bcc0eeffca347272115d861ae86a3b1fda2ccb8d6b3a98de325c12672"
+      },
+      "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+      "binding": "b796e46d3e02e1af4cb97f6372eb521bd99f5836156318021f99cc5178c4be8f",
+      "caller": "115c762e717cba43216ba6a481dce21c358ddb1d66a3124141bf7d1a77b45496",
+      "deployment": {
+        "installed": {
+          "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "cpp/directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "59d07dc30b165ffa0d3015a31966b4d66b193f7d62d075e141dffceda312f1c7"
+        },
+        "moved": {
+          "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "59d07dc30b165ffa0d3015a31966b4d66b193f7d62d075e141dffceda312f1c7"
+        },
+        "reoccupied": {
+          "binary": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "liblean_bridge_native.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "cpp-relocated/directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "stdout": "59d07dc30b165ffa0d3015a31966b4d66b193f7d62d075e141dffceda312f1c7"
+        }
+      },
+      "header": "d51e2e76b65322cd7b4ebf5ef9ae4c86aae4829b375075afa235a85729d8291a",
+      "manifest": "8968b7690ab39ae1d1170c3b1b302a4b1d0cd45c8583724a0256dfc091730cc3",
+      "model": "c8b205355452e715410475b3341ab63512226291bf1c4812c6699164e5e46722",
+      "profile": "cpp",
+      "proofSlots": 0,
+      "providers": {
+        "libcomponent_dced69e98cfae2a797ed.so": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+        "libdirectprooferasure.so": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "receipt": "99a8388caca2e5e78482fb7cf1514c70ffaac4b8266cea0f54cef9dc565602bc",
+      "rejection": {
+        "diagnostic": "proof-argument-negative.cpp: In function 'int main()':\nproof-argument-negative.cpp:3:35: error: too many arguments to function 'uint32_t lean_bridge::directprooferasure::keep(uint32_t)'\n    3 | int main() { return (int)api::keep(true, 0); }\n      |                          ~~~~~~~~~^~~~~~~~~\nIn file included from proof-argument-negative.cpp:1:\n<consumer>/directprooferasure-1.0.0-cpp/include/directprooferasure.hpp:63:17: note: declared here\n   63 | inline uint32_t keep(uint32_t value) {\n      |                 ^~~~\n",
+        "rejected": true,
+        "relocated": true
+      },
+      "report": "5baafb1f0ac2042c1107b91a0ab54df9dd49cccf5901151deff4189b141237d8",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "runtimeParameters": 1,
+      "stem": "directprooferasure-1.0.0-cpp",
+      "stock": {
+        "binaries": {
+          "proof-config": "178aa818207318c0f025d89915fada9f73c73c34c138ff6424793849fc61154d",
+          "proof-pkg": "08a35341e8abf2a8eda4f19e61bfdbde7d6c387bf62985a8a76892ce903e6b09"
+        },
+        "stages": {
+          "installed": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "directprooferasure-1.0.0-cpp/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "moved": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          },
+          "reoccupied": {
+            "proof-config": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            },
+            "proof-pkg": {
+              "libcomponent_dced69e98cfae2a797ed.so": {
+                "file": "moved sdk/lib/libcomponent_dced69e98cfae2a797ed.so",
+                "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+              },
+              "libdirectprooferasure.so": {
+                "file": "moved sdk/lib/libdirectprooferasure.so",
+                "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+              },
+              "liblean_bridge_native.so": {
+                "file": "moved sdk/lib/liblean_bridge_native.so",
+                "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+              },
+              "libleanshared.so": {
+                "file": "moved sdk/lib/libleanshared.so",
+                "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              }
+            }
+          }
+        }
+      },
+      "summary": {
+        "checks": 2010,
+        "executions": 4,
+        "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profiles": [
+          "c",
+          "cpp"
+        ],
+        "rejectedProofArguments": 2,
+        "route": "reviewed"
+      },
+      "tree": "233718366408374fce58de2e9ead0c719384c4ddbffee8d16d58cd5c7dc52d81"
+    },
+    {
+      "archive": {
+        "bytes": 59195180,
+        "path": "archives/directprooferasure-1.0.0-wit-wasi.tar.gz",
+        "sha256": "ab305fcfea654e9a98344b189d1569e37ac94149974dffbcf7e3ef6f9c4865f9"
+      },
+      "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+      "binding": "f831795285099bcf52ff9472e9c9d69bc498a4890cf2611c4b3c0de434e6d2f6",
+      "caller": "3c2cffedb3ee71523f1dba11d4e15e90c4909bd423fdd78cb49c1a1803c0d156",
+      "deployment": {
+        "installed": {
+          "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "libdirectprooferasure_wasmtime.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure_wasmtime.so",
+              "sha256": "1c3bfef37347268d745869b09c1e7e98efd317cb0ed2c2bcc44d2a364304603e"
+            },
+            "liblean_bridge_native.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "libwasmtime.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libwasmtime.so",
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "stdout": "dc7ec1ee03100b593a9ddbceca2287e297db0aeb96f86fdefbbfc4aabdd6ad0b"
+        },
+        "moved": {
+          "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "libdirectprooferasure_wasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure_wasmtime.so",
+              "sha256": "1c3bfef37347268d745869b09c1e7e98efd317cb0ed2c2bcc44d2a364304603e"
+            },
+            "liblean_bridge_native.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "libwasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libwasmtime.so",
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "stdout": "dc7ec1ee03100b593a9ddbceca2287e297db0aeb96f86fdefbbfc4aabdd6ad0b"
+        },
+        "reoccupied": {
+          "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "libdirectprooferasure_wasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure_wasmtime.so",
+              "sha256": "1c3bfef37347268d745869b09c1e7e98efd317cb0ed2c2bcc44d2a364304603e"
+            },
+            "liblean_bridge_native.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "libwasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libwasmtime.so",
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "stdout": "dc7ec1ee03100b593a9ddbceca2287e297db0aeb96f86fdefbbfc4aabdd6ad0b"
+        }
+      },
+      "header": "aecdd945814bd3914f63ff6d62c3143decdc1ee4c8ba0617b877a0e944a04d8b",
+      "manifest": "1dc356d4b5bf73b626958054fd4c7feae6c08ef3310eb2726784c6f1b6385c52",
+      "model": "f0a9363d4f4beb45cfda4b2b9eea3e9ecd40194d7803ee19e95d030831bde2b0",
+      "profile": "wit-wasi",
+      "proofSlots": 0,
+      "providers": {
+        "libcomponent_dced69e98cfae2a797ed.so": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+        "libdirectprooferasure.so": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925",
+        "libdirectprooferasure_wasmtime.so": "1c3bfef37347268d745869b09c1e7e98efd317cb0ed2c2bcc44d2a364304603e",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "e07f00308b3fb8ce68d924397bc72d4e94f4014e9fc5a9ed05100a5a071b2159",
+      "rejection": {
+        "diagnostic": "Unknown export, invalid WIT input or 16 MiB conversion limit",
+        "rejected": true,
+        "relocated": true,
+        "suppliedArguments": 3
+      },
+      "report": "552f500fb55267173d2d1eac5b6f3400719c6104f342ba1ca824bb5712a1dc66",
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "runtimeParameters": 1,
+      "stem": "directprooferasure-1.0.0-wit-wasi",
+      "stock": null,
+      "summary": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "wit-wasi",
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      },
+      "tree": "76cd574f9c92ce2eb587ea326a1c03108c3c1b977656f02c8b7076daf0b7ead1"
+    },
+    {
+      "archive": {
+        "bytes": 59196878,
+        "path": "archives/directprooferasure-1.0.0-wit-wasi.tar.gz",
+        "sha256": "8e3734cc091549293c4776023c933e9917801987f78f16fc097b3af72ff2ce3e"
+      },
+      "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+      "binding": "adbfa02d869f7022722cf9f3162729b8a5444995fd98755d613e36c9bfc51b4a",
+      "caller": "3c2cffedb3ee71523f1dba11d4e15e90c4909bd423fdd78cb49c1a1803c0d156",
+      "deployment": {
+        "installed": {
+          "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "libdirectprooferasure_wasmtime.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure_wasmtime.so",
+              "sha256": "3ec718ecaa7b941af05b5604ec351f7c1b3df9dec09f14e93b245d417850b4ff"
+            },
+            "liblean_bridge_native.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "libwasmtime.so": {
+              "file": "wit-wasi/directprooferasure-1.0.0-wit-wasi/lib/libwasmtime.so",
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "stdout": "dc7ec1ee03100b593a9ddbceca2287e297db0aeb96f86fdefbbfc4aabdd6ad0b"
+        },
+        "moved": {
+          "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "libdirectprooferasure_wasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure_wasmtime.so",
+              "sha256": "3ec718ecaa7b941af05b5604ec351f7c1b3df9dec09f14e93b245d417850b4ff"
+            },
+            "liblean_bridge_native.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "libwasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libwasmtime.so",
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "stdout": "dc7ec1ee03100b593a9ddbceca2287e297db0aeb96f86fdefbbfc4aabdd6ad0b"
+        },
+        "reoccupied": {
+          "binary": "efb15db320a029e4f88f2b8719a52caa03fd7963cfb2217093672ea7ca03e0aa",
+          "providers": {
+            "libcomponent_dced69e98cfae2a797ed.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libcomponent_dced69e98cfae2a797ed.so",
+              "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+            },
+            "libdirectprooferasure.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure.so",
+              "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+            },
+            "libdirectprooferasure_wasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libdirectprooferasure_wasmtime.so",
+              "sha256": "3ec718ecaa7b941af05b5604ec351f7c1b3df9dec09f14e93b245d417850b4ff"
+            },
+            "liblean_bridge_native.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+              "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+            },
+            "libleanshared.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libleanshared.so",
+              "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "libwasmtime.so": {
+              "file": "wit-wasi-relocated/directprooferasure-1.0.0-wit-wasi/lib/libwasmtime.so",
+              "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+            }
+          },
+          "stdout": "dc7ec1ee03100b593a9ddbceca2287e297db0aeb96f86fdefbbfc4aabdd6ad0b"
+        }
+      },
+      "header": "aecdd945814bd3914f63ff6d62c3143decdc1ee4c8ba0617b877a0e944a04d8b",
+      "manifest": "07f11ad265b88a14496d5e34300d47013ab7e569438eaa3b95152fca4e389ead",
+      "model": "48d333dc39c87e80a0b235178afee6607334a4a03f03dcf64ec7955536bc37cb",
+      "profile": "wit-wasi",
+      "proofSlots": 0,
+      "providers": {
+        "libcomponent_dced69e98cfae2a797ed.so": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8",
+        "libdirectprooferasure.so": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925",
+        "libdirectprooferasure_wasmtime.so": "3ec718ecaa7b941af05b5604ec351f7c1b3df9dec09f14e93b245d417850b4ff",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "2b2f0166d582c23a881a35ef285b0c52c007253aa1a9665cd84046a1c6e6ca4b",
+      "rejection": {
+        "diagnostic": "Unknown export, invalid WIT input or 16 MiB conversion limit",
+        "rejected": true,
+        "relocated": true,
+        "suppliedArguments": 3
+      },
+      "report": "a148bb49587a1c1ba760014748424346c5f09802b4760a9c60130bce0a1d1c89",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "runtimeParameters": 1,
+      "stem": "directprooferasure-1.0.0-wit-wasi",
+      "stock": null,
+      "summary": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+        "profile": "wit-wasi",
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      },
+      "tree": "6614df35d7d9791f73ea89e57b6626feb8c733269c60911eaed495bb40380b82"
+    }
+  ],
+  "scope": "successor-stock-proof-erasure",
+  "taps": {
+    "native/ordinary": "48bf2c5676bbe0e890161f7e5f921becb603108ae846fdd1f5172641bc5cd1e5",
+    "native/reviewed": "6a83cdbf24241203b1e5a82f3e1b4876f96184935a1c7e2428c60fb617c9c701",
+    "wit/ordinary": "52a4ed64916e312d69dba91845cbc8ccca550769cdbad68e44e22641c57cdd88",
+    "wit/reviewed": "8d27cd9992e3071b28fa619c3f55d34570c51d046ef998880a78b9e7651f15f2"
+  },
+  "tests": {
+    "native": "7fa6661e42337c1b154ed7aefed556da559fabbb24bc94a777af0bf19f33e043",
+    "wit": "37fef780769276f4f84d9405cc710bb41ca83efc651eb70fa5aaa73c8c279ffe"
+  },
+  "verifier": "ad49358828523a893e8c8f3eae3bf7cd462c8279"
+}

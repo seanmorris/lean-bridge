@@ -82,7 +82,13 @@ test("C++ Fin integration preserves the independently reviewed producer sources 
 		, "tests/helpers/cpp-fin-dispatch.mjs": "f19610c6f710366a0ca458eed771810fe7c3f2168c2ced2aff57003e7a1950d3"
 		, "tests/helpers/cpp-fin-dispatch-tests.mjs": "3b69bdbcc7f46c22f0525342764537601b46c3c0ae6a4a1eaf8a459acfca8d00"
 	};
-	for(const [path, expected] of Object.entries(sources)) assert.equal(sha256(await readFile(path)), expected, path);
+	for(const [path, expected] of Object.entries(sources))
+	{
+		const current = await readFile(path, "utf8");
+		assert.equal(sha256(beforeFinRefinementSource(path, current, expected)), expected, path);
+		const drift = current + "\n// unrecorded edit\n";
+		assert.equal(beforeFinRefinementSource(path, drift, expected), drift, path);
+	}
 	const root = await readFile("tests/native-fin.test.mjs", "utf8");
 	assert.ok(root.includes('import "./helpers/cpp-fin-dispatch-tests.mjs";'));
 	assert.ok(root.includes('const relocation = await relocate(profile, consumer, packages, observation);\n\t\t\tif(profile === "cpp") dispatch = await observeCppFinDispatch({ consumer, packages, model });'));

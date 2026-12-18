@@ -1,0 +1,45 @@
+{
+  "positions": [
+    "python/recursive/ordinary-source/callback-parameter",
+    "python/recursive/ordinary-source/callback-result",
+    "python/recursive/ordinary-source/parameter",
+    "python/recursive/ordinary-source/result",
+    "python/recursive/reviewed-ir/callback-parameter",
+    "python/recursive/reviewed-ir/callback-result",
+    "python/recursive/reviewed-ir/parameter",
+    "python/recursive/reviewed-ir/result",
+    "ruby/recursive/ordinary-source/callback-parameter",
+    "ruby/recursive/ordinary-source/callback-result",
+    "ruby/recursive/ordinary-source/parameter",
+    "ruby/recursive/ordinary-source/result",
+    "ruby/recursive/reviewed-ir/callback-parameter",
+    "ruby/recursive/reviewed-ir/callback-result",
+    "ruby/recursive/reviewed-ir/parameter",
+    "ruby/recursive/reviewed-ir/result",
+    "rust/recursive/ordinary-source/callback-parameter",
+    "rust/recursive/ordinary-source/callback-result",
+    "rust/recursive/ordinary-source/parameter",
+    "rust/recursive/ordinary-source/result",
+    "rust/recursive/reviewed-ir/callback-parameter",
+    "rust/recursive/reviewed-ir/callback-result",
+    "rust/recursive/reviewed-ir/parameter",
+    "rust/recursive/reviewed-ir/result"
+  ],
+  "reports": {
+    "portable-recursive": {
+      "baseline": "2b7a4195565515438801bf9a1e28f10f8482159bec8c99e843df13a3a1b9dac0",
+      "executables": [
+        {
+          "bounds": "aa9133839ce470a7fb274ab6a3c02ed1c5736854b455430fcea5c3fb55e283db",
+          "consumer": "a63f062a8f2057a731096d9d467c03366794926ca6fd1c07e16b852ee3ad989e"
+        },
+        {
+          "bounds": "83af4d23d5782d95ae6949fb6cf6e8ca69869feb66e5945d2fcb41548412d6e5",
+          "consumer": "bf77d817650787d17afc652e0e6ca995d63e3e8afef87af5e63f99f3d8de8029"
+        }
+      ],
+      "observed": "0b69952ab8a13fb9e3b1cd20a67e2144b5cef50fecb6689d6788a492b985b221"
+    }
+  },
+  "suite": "recursive"
+}

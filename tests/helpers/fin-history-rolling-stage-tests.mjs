@@ -16,14 +16,14 @@ const baseline = sourceAtProducer("21d0dfc7f0e487ca6937d450eed5b33198b00366", pa
 const repaired = sourceAtProducer("9ce78fcac3dfff304fae9b284c2259a9b3a3c7be", path);
 const kept = new Set(["text", "input", "previous"]);
 const visit = (node, accept) => { accept(node); ts.forEachChild(node, child => visit(child, accept)); };
-const parse = text => {
+const parse = (text, name = "beforeFinRefinementSource") => {
 	const file = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
 	let fn;
 	visit(file, node => {
-		if(ts.isVariableDeclaration(node) && node.name.getText(file) === "beforeFinRefinementSource")
+		if(ts.isVariableDeclaration(node) && node.name.getText(file) === name)
 			fn = node.initializer;
 	});
-	assert.ok(fn && ts.isArrowFunction(fn));
+	assert.ok(fn && ts.isArrowFunction(fn) && ts.isBlock(fn.body), name);
 	const stages = fn.body.statements.filter(ts.isVariableStatement)
 		.flatMap(statement => statement.declarationList.declarations.map(declaration => ({ statement, declaration })))
 		.filter(({ declaration }) => !kept.has(declaration.name.getText(file)));
@@ -158,6 +158,7 @@ test("rolling history preserves unknown and unchanged buffer identity", () => {
 });
 
 test("the live history hub retains only one top-level stage binding", async () => {
-	const { stages, file } = parse(await readFile(path, "utf8"));
+	// The public wrapper now scopes the digest cache around this pipeline.
+	const { stages, file } = parse(await readFile(path, "utf8"), "restoreSource");
 	assert.deepEqual(stages.map(({ declaration }) => declaration.name.getText(file)), ["stage"]);
 });

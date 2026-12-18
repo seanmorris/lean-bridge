@@ -1,0 +1,140 @@
+{
+  "builds": "2d21fdd7477f8bc9a4527cc5768ca84155dd355e1831ff66bdab95f5eeee60a5",
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "inputs": {
+    "Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+    "InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e",
+    "Jobs.lean": "08c6473bc8e6aa49af5ef1be5be93c020f5987548ced5dcdc0f0fd0575948570"
+  },
+  "routes": {
+    "ordinary": {
+      "facades": {
+        "java": "3d61d95780963350fb0cfb692df717ee17844c6a3173b925508710b21cdfd7c0",
+        "kotlin": "9b44aa9702ecab40b3dc263411ca4072fb306f0fd938e93dbda6841a50dea95a"
+      },
+      "jar": "5731c9e8dd8e7cd4d9a10a7c909b6c6f654b568d732c42dbfc44cde3c4089407",
+      "pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f",
+      "receipt": "8d4d00c7a4ff0baf543715fd1f866a6cd288aaf4a9e20dd0fc7246ebf6da6da3",
+      "sites": [
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.boxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.close",
+            "next": "Jobs.next",
+            "open": "Jobs.boxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        },
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.ioBoxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.ioClose",
+            "next": "Jobs.ioNext",
+            "open": "Jobs.ioBoxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        }
+      ],
+      "upload": 16634631381
+    },
+    "reviewed": {
+      "facades": {
+        "java": "3d61d95780963350fb0cfb692df717ee17844c6a3173b925508710b21cdfd7c0",
+        "kotlin": "9b44aa9702ecab40b3dc263411ca4072fb306f0fd938e93dbda6841a50dea95a"
+      },
+      "jar": "86d3060034bba6a13b383ba9f6893e06c0fd1058fa32a333031eb0f164187bb4",
+      "pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f",
+      "receipt": "aecef43bfae51f4e126d5beeb2606d2241f95bd7af61e6d2a717a59d6655a803",
+      "sites": [
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.boxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.close",
+            "next": "Jobs.next",
+            "open": "Jobs.boxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        },
+        {
+          "failure": {
+            "errors": [
+              "error:AsyncStep.Jobs.ioBoxes"
+            ],
+            "mode": "declared",
+            "unexpected": "poison-runtime"
+          },
+          "mode": "async-iterator",
+          "protocol": {
+            "close": "Jobs.ioClose",
+            "next": "Jobs.ioNext",
+            "open": "Jobs.ioBoxes"
+          },
+          "result": {
+            "lifetime": {
+              "anchor": null,
+              "scope": "explicit"
+            },
+            "ownership": "lease",
+            "type": {
+              "id": "host:meter.Box",
+              "kind": "named"
+            }
+          }
+        }
+      ],
+      "upload": 16633664263
+    }
+  },
+  "scope": "repaired-jvm-worker-cursor-interfaces"
+}

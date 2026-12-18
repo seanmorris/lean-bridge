@@ -1,0 +1,180 @@
+name: Installed managed bounds and defaults
+on: create
+permissions:
+  contents: read
+jobs:
+  product:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-managed-signatures/{0}', github.sha) }}
+    name: Repaired NuGet and Maven bounds and defaults
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    env:
+      LEAN_BRIDGE_EVIDENCE_REVISION: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      MAKEFLAGS: -j1
+      DOTNET_PROCESSOR_COUNT: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
+            /schema/
+            /config/
+            /docs/evidence/candidate-226b7fe8/managed-direct-fin.json
+            /docs/evidence/candidate-226b7fe8/managed-dependent.json
+            /docs/evidence/candidate-226b7fe8/managed-defaults.json
+            /package.json
+            /package-lock.json
+            /site/paths.mjs
+            /site/serve.mjs
+      - name: Check out immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      # The original fixed-bound publisher picked the highest 8.0 SDK (.428).
+      # Its downstream callers still require .424, as do the other two publishers.
+      - name: Isolate the original fixed-bound publisher SDKs
+        uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/managed-fin-dotnet
+        with:
+          dotnet-version: |
+            8.0.424
+            8.0.428
+      - uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/managed-signature-dotnet
+        with:
+          dotnet-version: '8.0.424'
+      - name: Match pinned authors and install managed toolchains
+        id: setup
+        timeout-minutes: 35
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$LEAN_BRIDGE_EVIDENCE_REVISION"
+          # MSBuild imports environment variables as case-insensitive properties.
+          node -e 'if (Object.keys(process.env).some(k => k.toLowerCase() === "product")) throw Error("Unexpected MSBuild Product override")'
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          cmp package-lock.json ../verifier/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          for suite in direct-fin dependent defaults; do node "../verifier/scripts/run-candidate-managed-$suite.mjs" "$PWD" --preflight --repair; done
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake libgmp-dev libuv1-dev m4 maven pkg-config unzip xz-utils zstd
+          test "$(realpath "$(command -v dotnet)")" = "$RUNNER_TEMP/managed-signature-dotnet/dotnet"
+          test "$(dotnet --version)" = '8.0.424'
+          test "$("$JAVA_HOME/bin/javac" -version)" = 'javac 22.0.2'
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          mkdir -p build
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+          unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+          seed="$RUNNER_TEMP/managed-signature-maven"
+          mvn -B -s tests/fixtures/jvm-sync-io/settings.xml -f tests/fixtures/jvm-sync-io/prerequisites.xml \
+            "-Dmaven.repo.local=$seed" org.apache.maven.plugins:maven-install-plugin:3.1.4:help \
+            org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          source scripts/env.sh
+          {
+            echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
+            echo "LEAN_BRIDGE_JAVA=$JAVA_HOME/bin/java"
+            echo "LEAN_BRIDGE_JAVAC=$JAVA_HOME/bin/javac"
+            echo "LEAN_BRIDGE_KOTLINC=$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+            echo "LEAN_BRIDGE_KOTLIN_HOME=$PWD/build/kotlin-tools/kotlinc"
+            echo "LEAN_BRIDGE_MAVEN=$(command -v mvn)"
+            echo "LEAN_BRIDGE_JVM_IO_M2_SEED=$seed"
+            echo "LEAN_BRIDGE_DOTNET=$RUNNER_TEMP/managed-signature-dotnet/dotnet"
+          } >> "$GITHUB_ENV"
+      - name: Check both installed direct-fin routes
+        id: direct
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export DOTNET_ROOT="$RUNNER_TEMP/managed-fin-dotnet"
+          export LEAN_BRIDGE_DOTNET="$DOTNET_ROOT/dotnet"
+          export PATH="$node_bin:$DOTNET_ROOT:$PATH"
+          test "$("$LEAN_BRIDGE_DOTNET" --version)" = 8.0.428
+          "$LEAN_BRIDGE_DOTNET" --list-sdks | grep '^8\.0\.424 '
+          node ../verifier/scripts/run-candidate-managed-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/managed-direct-fin" --repair
+          node ../verifier/scripts/check-managed-signature-builds.mjs direct-fin "$GITHUB_WORKSPACE/managed-direct-fin"
+      - name: Retain both direct-fin SDKs and build receipts
+        if: ${{ !cancelled() && steps.direct.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: repaired-managed-direct-fin-${{ env.LEAN_BRIDGE_EVIDENCE_REVISION }}-${{ github.sha }}
+          path: managed-direct-fin/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Check both installed dependent routes
+        id: dependent
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-managed-dependent.mjs "$PWD" "$GITHUB_WORKSPACE/managed-dependent" --repair
+          node ../verifier/scripts/check-managed-signature-builds.mjs dependent "$GITHUB_WORKSPACE/managed-dependent"
+      - name: Retain both dependent SDKs and build receipts
+        if: ${{ !cancelled() && steps.dependent.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: repaired-managed-dependent-${{ env.LEAN_BRIDGE_EVIDENCE_REVISION }}-${{ github.sha }}
+          path: managed-dependent/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Check both installed defaults routes
+        id: defaults
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-managed-defaults.mjs "$PWD" "$GITHUB_WORKSPACE/managed-defaults" --repair
+          node ../verifier/scripts/check-managed-signature-builds.mjs defaults "$GITHUB_WORKSPACE/managed-defaults"
+      - name: Retain both defaults SDKs and build receipts
+        if: ${{ !cancelled() && steps.defaults.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: repaired-managed-defaults-${{ env.LEAN_BRIDGE_EVIDENCE_REVISION }}-${{ github.sha }}
+          path: managed-defaults/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

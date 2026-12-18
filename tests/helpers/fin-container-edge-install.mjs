@@ -5,7 +5,8 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { access, cp, lstat, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { withFixtureRpath } from "./sdk-fixture-layout.mjs";
+import { access, cp, lstat, mkdir, mkdtemp, readFile, readlink, rename, rm, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -137,11 +138,22 @@ export const prepareFinContainerEdgeExecutable = async ({ profile, root, directo
 	assert.ok(["c", "cpp", "wit-wasi"].includes(profile));
 	assert.match(directory, /^[A-Za-z0-9][A-Za-z0-9._-]*$/u);
 	const installed = join(root, directory), command = join(root, "consumer");
+	// The stock SDK consumer is in bin/. Never let the custom-layout link
+	// overwrite it through the compatibility alias.
+	const alias = await readlink(command).catch(error => {
+		if(error.code !== "ENOENT") throw error;
+		return null;
+	});
+	if(alias !== null)
+	{
+		assert.equal(alias, "bin/consumer");
+		assert.equal(await readlink(join(root, "lib")), directory + "/lib");
+		await unlink(command);
+	}
 	const compile = { ...copiedCleanEnvironment, PATH: join(root, "tools"), PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", pkgConfig], root, compile)).stdout.trim().split(/\s+/u);
-	assert.equal(flags.filter(flag => flag.startsWith("-Wl,-rpath,")).length, 1, "expected the installed package runtime search path");
 	const runtimeSearchPath = `$ORIGIN/${directory}/lib`;
-	const relativeFlags = flags.map(flag => flag.startsWith("-Wl,-rpath,") ? `-Wl,-rpath,${runtimeSearchPath}` : flag);
+	const relativeFlags = withFixtureRpath(flags, installed, runtimeSearchPath);
 	await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc"
 		, [`-std=${profile === "cpp" ? "c++20" : "c11"}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG", `consumer.${profile === "cpp" ? "cpp" : "c"}`, ...relativeFlags, "-o", command]
 		, root, compile);
@@ -316,16 +328,20 @@ export const repeatFinContainerEdges = async ({ profile, consumer, handoff, pack
 		assert.ok(Object.keys(deployed).some(path => path.endsWith(".so")));
 		assert.ok(Object.keys(deployed).some(path => path.endsWith(".dll") && path !== "out/Consumer.dll"));
 	}
-	const executable = ["c", "cpp", "wit-wasi"].includes(profile)
+	const sdk = ["c", "cpp", "wit-wasi"].includes(profile);
+	if(sdk) assert.equal(command, join(root, "bin/consumer"));
+	const stockDigest = sdk ? sha256(await readFile(command)) : null;
+	const executable = sdk
 		? await prepareFinContainerEdgeExecutable({ profile, root, directory: basename(installed), pkgConfig: profile === "wit-wasi" ? `${pkg.name}-wit` : receipt.pkgConfig })
 		: profile === "rust" ? { executableSha256: sha256(await readFile(command)) } : null;
 	if(executable?.runtimeSearchPath)
 	{
-		assert.equal(command, join(root, "consumer"));
-		const before = await runCopied(command, args, root, copiedCleanEnvironment);
+		const probe = join(root, "consumer");
+		const before = await runCopied(probe, args, root, copiedCleanEnvironment);
 		assert.equal(before.stderr, "");
 		assert.equal(before.stdout, `fin-container-ok:${expectedChecks}\n`);
-		assert.equal(sha256(await readFile(command)), executable.executableSha256);
+		assert.equal(sha256(await readFile(probe)), executable.executableSha256);
+		assert.equal(sha256(await readFile(command)), stockDigest);
 	}
 	const moved = `${root}-relocated`;
 	assert.deepEqual(await checkClosure(installed), fileClosure, "package file set before relocation");
@@ -357,7 +373,15 @@ export const repeatFinContainerEdges = async ({ profile, consumer, handoff, pack
 	}
 	assert.equal(await readFile(join(movedInstall, receiptPath), "utf8"), archiveBytes);
 	await verifyNativeFiles(movedInstall, receipt.files);
-	if(executable) assert.equal(sha256(await readFile(movedCommand)), executable.executableSha256);
+	if(sdk)
+	{
+		assert.equal(sha256(await readFile(movedCommand)), stockDigest);
+		const probe = join(moved, "consumer");
+		const after = await runCopied(probe, args, moved, environment);
+		assert.equal(after.stdout, repeated.stdout); assert.equal(after.stderr, "");
+		assert.equal(sha256(await readFile(probe)), executable.executableSha256);
+	}
+	else if(executable) assert.equal(sha256(await readFile(movedCommand)), executable.executableSha256);
 	for(const [path, digest] of Object.entries(deployed)) assert.equal(sha256(await readFile(join(moved, path))), digest);
 	const rawAdapter = measureDispatch ? await observeFinContainerEdgeRaw({
 		installed: movedInstall, receiptPath, receiptBytes: archiveBytes

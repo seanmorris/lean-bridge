@@ -18,6 +18,7 @@ import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs"
 import { ownedRustReceiverConfiguration, ownedRustReceiverReviewedIr, ownedRustReceiverSource } from "./helpers/owned-rust-receiver-fixture.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { checkOwnedWitInstalledDependencies } from "./helpers/wit-owned-package-loader.mjs";
 import { ownedWitReceiverProbe } from "./helpers/wit-owned-receiver-probe.mjs";
@@ -185,11 +186,13 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 	const documented = page.split("### Methods and properties\n")[1]?.split("```c\n")[1]?.split("```")[0];
 	assert.ok(documented, "Missing executable WIT receiver example");
 	await saveLakeFile(root, "documented.c", documented);
+	const sdkBin = await prepareSdkBin(join(root, "deployment"), relocated);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], root,
 		{ ...compileEnv, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
 	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror"
-		, "documented.c", ...flags, "-o", "documented"], root, compileEnv);
-	const example = await runCopied(join(root, "documented"), [], root);
+		, "documented.c", ...flags
+		, "-o", join(sdkBin, "documented")], root, compileEnv);
+	const example = await runCopied(join(sdkBin, "documented"), [], root);
 	assert.equal(example.stderr, ""); assert.equal(example.stdout, "99\nexpired\n99\n");
 	await saveLakeFile("build/owned-wit-receivers", mode + "-package.json", canonicalJson({
 		schemaVersion: 1, mode, model, receipt: compiled, manifest

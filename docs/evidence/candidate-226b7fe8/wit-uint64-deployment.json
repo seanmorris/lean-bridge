@@ -1,0 +1,61 @@
+{
+  "baseline": "5526f2bfab6347e3df434f53e8c56b8b23831f3c41ea5aebff74b32eb3a9ffa6",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "fixture": "d0b790efdad5f142e43d57fc6f0ae85a37767ac20bc59c04f236ae7e02f2b95f",
+  "origin": "f945019e9fb594a293797f124f4927aa5e056bbcae67d535bb2b02497ce33b04",
+  "routes": {
+    "ordinary": {
+      "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+      "cases": {
+        "cancel": {
+          "guest": "f411f6f10d3e07b051e1f01e92afff8e74c320856e9fbb14c405b1eb5d6d58a0",
+          "output": "12884901890"
+        },
+        "signed": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `cursor-counts`\ntype mismatch with result type\nexpected primitive `s64` found primitive `u64` (at offset 0x1f1ff)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "566b85618dd46a25305022a6d982de5f18ecce5c88757beb7537685f281a4086"
+        },
+        "stream": {
+          "guest": "986713467c43ee38c75ab21de0201d56323804a8b7c883b293596cf2c27a17a6",
+          "output": "8589934593"
+        },
+        "truncated": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec34 - client!eq\n    1:  0x1ec68 - client!stats\n    2:  0x1ed74 - client!advance\n    3:  0x1eebc - client!<wasm function 32>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "3bfdb603f9175e8ddab1ddc32e3d75c92db0d99eb8d29af25082dc0b0dbba197"
+        }
+      },
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36"
+    },
+    "reviewed": {
+      "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+      "cases": {
+        "cancel": {
+          "guest": "f411f6f10d3e07b051e1f01e92afff8e74c320856e9fbb14c405b1eb5d6d58a0",
+          "output": "12884901890"
+        },
+        "signed": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `cursor-counts`\ntype mismatch with result type\nexpected primitive `s64` found primitive `u64` (at offset 0x1f1ff)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "566b85618dd46a25305022a6d982de5f18ecce5c88757beb7537685f281a4086"
+        },
+        "stream": {
+          "guest": "986713467c43ee38c75ab21de0201d56323804a8b7c883b293596cf2c27a17a6",
+          "output": "8589934593"
+        },
+        "truncated": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec34 - client!eq\n    1:  0x1ec68 - client!stats\n    2:  0x1ed74 - client!advance\n    3:  0x1eebc - client!<wasm function 32>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "3bfdb603f9175e8ddab1ddc32e3d75c92db0d99eb8d29af25082dc0b0dbba197"
+        }
+      },
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "relocated-counter-uint64-result",
+  "upload": "sha256:54ecd729c34e553f6e012c753002cc54e3fd58c6253805a3ac3eb0a0523983d5"
+}

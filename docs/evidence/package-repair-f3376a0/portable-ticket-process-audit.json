@@ -1,0 +1,111 @@
+{
+  "positions": [
+    "python/callback/ordinary-source/callback-parameter",
+    "python/callback/ordinary-source/callback-result",
+    "python/callback/ordinary-source/field",
+    "python/callback/ordinary-source/result",
+    "python/callback/reviewed-ir/callback-parameter",
+    "python/callback/reviewed-ir/callback-result",
+    "python/callback/reviewed-ir/field",
+    "python/callback/reviewed-ir/result",
+    "python/closure/ordinary-source/callback-parameter",
+    "python/closure/ordinary-source/callback-result",
+    "python/closure/ordinary-source/field",
+    "python/closure/ordinary-source/parameter",
+    "python/closure/reviewed-ir/callback-parameter",
+    "python/closure/reviewed-ir/callback-result",
+    "python/closure/reviewed-ir/field",
+    "python/closure/reviewed-ir/parameter",
+    "python/resource/ordinary-source/callback-parameter",
+    "python/resource/ordinary-source/callback-result",
+    "python/resource/ordinary-source/parameter",
+    "python/resource/ordinary-source/result",
+    "python/resource/reviewed-ir/callback-parameter",
+    "python/resource/reviewed-ir/callback-result",
+    "python/resource/reviewed-ir/parameter",
+    "python/resource/reviewed-ir/result",
+    "ruby/callback/ordinary-source/callback-parameter",
+    "ruby/callback/ordinary-source/callback-result",
+    "ruby/callback/ordinary-source/field",
+    "ruby/callback/ordinary-source/result",
+    "ruby/callback/reviewed-ir/callback-parameter",
+    "ruby/callback/reviewed-ir/callback-result",
+    "ruby/callback/reviewed-ir/field",
+    "ruby/callback/reviewed-ir/result",
+    "ruby/closure/ordinary-source/callback-parameter",
+    "ruby/closure/ordinary-source/callback-result",
+    "ruby/closure/ordinary-source/field",
+    "ruby/closure/ordinary-source/parameter",
+    "ruby/closure/reviewed-ir/callback-parameter",
+    "ruby/closure/reviewed-ir/callback-result",
+    "ruby/closure/reviewed-ir/field",
+    "ruby/closure/reviewed-ir/parameter",
+    "ruby/resource/ordinary-source/callback-parameter",
+    "ruby/resource/ordinary-source/callback-result",
+    "ruby/resource/ordinary-source/parameter",
+    "ruby/resource/ordinary-source/result",
+    "ruby/resource/reviewed-ir/callback-parameter",
+    "ruby/resource/reviewed-ir/callback-result",
+    "ruby/resource/reviewed-ir/parameter",
+    "ruby/resource/reviewed-ir/result",
+    "rust/callback/ordinary-source/callback-parameter",
+    "rust/callback/ordinary-source/callback-result",
+    "rust/callback/ordinary-source/field",
+    "rust/callback/ordinary-source/result",
+    "rust/callback/reviewed-ir/callback-parameter",
+    "rust/callback/reviewed-ir/callback-result",
+    "rust/callback/reviewed-ir/field",
+    "rust/callback/reviewed-ir/result",
+    "rust/closure/ordinary-source/callback-parameter",
+    "rust/closure/ordinary-source/callback-result",
+    "rust/closure/ordinary-source/field",
+    "rust/closure/ordinary-source/parameter",
+    "rust/closure/reviewed-ir/callback-parameter",
+    "rust/closure/reviewed-ir/callback-result",
+    "rust/closure/reviewed-ir/field",
+    "rust/closure/reviewed-ir/parameter",
+    "rust/resource/ordinary-source/callback-parameter",
+    "rust/resource/ordinary-source/callback-result",
+    "rust/resource/ordinary-source/parameter",
+    "rust/resource/ordinary-source/result",
+    "rust/resource/reviewed-ir/callback-parameter",
+    "rust/resource/reviewed-ir/callback-result",
+    "rust/resource/reviewed-ir/parameter",
+    "rust/resource/reviewed-ir/result"
+  ],
+  "reports": {
+    "old-portable-installs": {
+      "baseline": "73f4de14a986d0a7dd2b50b2ea937c32a6e16ffefd78e79e12deb8a207f739c7",
+      "executables": [
+        {
+          "bounds": "ca066110412e51264359291a5585939682607f66887605cf6d670926b0107bd0",
+          "consumer": "b095b506bc0926540303545e41b732043602b82f6a21ea6b4a8700e0b765f3fc",
+          "observed": "70fb073e44277a38d050934788a9ed4ca60f5b04791b569936a8079aa4f4aa82"
+        },
+        {
+          "bounds": "e8f032d353da72abd69720cb139b367fdc55887e6ac07d4b3ca597c891911d9f",
+          "consumer": "8ed2edac085cb314a6ff39776ebe43d326cad4245002a5491db21d541e7f6242",
+          "observed": "f01f5c602b185864768cc8926508052b0dbc3b83499a7dbe79fefe04955f3136"
+        }
+      ],
+      "observed": "a6fe3ead4668be8797bf2a768c471990a7eb2e18cd396d21c06ab46d61e55e1e"
+    },
+    "portable-installs": {
+      "baseline": "7e7a53ac265b72b36da9f5f6d7d7d09c8d23c358e5e1eb6b3da4bcf9ef51ea45",
+      "executables": [
+        {
+          "bounds": "a9e49cad7353ef5feffa50ece89ee852c5dfc019e38be13ffa8a7aa4163c2000",
+          "consumer": "0455bf1098dffddc4701755a40fa5e7af8247152b3da31fa3e5ad200b82e3e59",
+          "observed": "52306e7b112b5cb4210136958188e235b1dff4667a6d6c1054f947756f84a9b5"
+        },
+        {
+          "bounds": "1d928b35b29de4597eebdf69162a7ff30a49121ca06b0ac7bc753f9c5dea4517",
+          "consumer": "7cde5220587c0c3eec82360b15f41d4fd10d2600e81507fcb83fccd10bac0690",
+          "observed": "c85c788990b99e1ccccb4f020ef854ed2d63a69b967adabba20f61ee767c3d36"
+        }
+      ],
+      "observed": "7bb9fd889166eef9788322afaec121f815142a016e6a03989cca43a14cfb4b35"
+    }
+  },
+  "suite": "ticket"
+}

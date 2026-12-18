@@ -1,0 +1,34 @@
+{
+  "handoffs": 16,
+  "hosted": {
+    "attempt": 1,
+    "job": 152121490024,
+    "run": 49421118392,
+    "verifier": "ff75843813c68f1e64ea9bdab97f87e418dbb4ce"
+  },
+  "keys": [
+    "php-wasm/fin/ordinary-source/callback-parameter",
+    "php-wasm/fin/ordinary-source/callback-result",
+    "php-wasm/fin/ordinary-source/field",
+    "php-wasm/fin/reviewed-ir/callback-parameter",
+    "php-wasm/fin/reviewed-ir/callback-result",
+    "php-wasm/fin/reviewed-ir/field",
+    "php-wasm/subtype/ordinary-source/callback-parameter",
+    "php-wasm/subtype/ordinary-source/callback-result",
+    "php-wasm/subtype/reviewed-ir/callback-parameter",
+    "php-wasm/subtype/reviewed-ir/callback-result"
+  ],
+  "log": "d5d550563e6564b50bcbe5dc6f37ae1a80803c9668393de03daaa1922a11ad0e",
+  "receipts": {
+    "fin": "3d2961c6c566decf893dfc2f628cbd817eccaa01171ae30f8fdcf1f0113873a9",
+    "subtype": "2de928a1cda76ba0c2fdbf9fbcf5efd262bedaceb2d1031fc2cb07de10436633"
+  },
+  "schemaVersion": 1,
+  "scope": "authenticated-stock-php-wasm-callback-continuation",
+  "upload": {
+    "bytes": 43176901,
+    "digest": "sha256:43e801d4590e06318911ce8a25d42277771338e879a857877342978c525639a2",
+    "id": 16823128595
+  },
+  "verifier": "ff75843813c68f1e64ea9bdab97f87e418dbb4ce"
+}

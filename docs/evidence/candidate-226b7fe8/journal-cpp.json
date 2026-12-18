@@ -1,0 +1,92 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "a2cfbe81ca1855c7669ff1f03a649e519a920c28b68a32277c960af6a9b31963",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 102736420,
+    "conclusion": "failure",
+    "digest": "sha256:a3c3721b9968410ed169eb8ba24bb1b3a8821c341b94a184b9a5aa6b4951454d",
+    "job": 147488683086,
+    "run": 48069626314,
+    "upload": 16171553365
+  },
+  "log": "58ae7b6fe2b9ead29bd7d68182cf45b47b00b1b400e7430c357cf45333c38fbc",
+  "observations": "c578af6a62f2d8bd02dd6a9dbe3b09043339dc8e319e59a58bc9b595a4639253",
+  "originals": {
+    "first": {
+      "observations": "c578af6a62f2d8bd02dd6a9dbe3b09043339dc8e319e59a58bc9b595a4639253"
+    },
+    "second": {
+      "observations": "c578af6a62f2d8bd02dd6a9dbe3b09043339dc8e319e59a58bc9b595a4639253"
+    }
+  },
+  "packages": [
+    {
+      "archive": "9d5987e23b849bd4c52e81ae3e6c2fe740447dd03da075ba50e4acc41d6c9961",
+      "component": "491928c4d7a03992452724886bb29bbec18e4bf5304414ce57bb8e4b4ba625d4",
+      "elaboration": "9583961931cf90cfbd654618d00c4434f1e662df469462b028b436e6164cb453",
+      "manifest": "256458556caeab9ddca498332d69d31c2b5e96c8b29b57d0e8445550a19cdf95",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "ordinary"
+    },
+    {
+      "archive": "a6aeae0fe55f39426487f31aa5e6ae8a2ef910626fbb4670230d5e41fcac64d7",
+      "component": "6f0455c459630f076b98cc4988de02fe512ecadd6bc8a427d8ad64a6dc8f5e43",
+      "elaboration": "8be29e4f957a4434d60638b4a0fb28d3404d765dea67826d1ec7269e4c3475ae",
+      "manifest": "1a802429111c10cbc21905e7b0b3a697da74d46ca739ccda3c0f91d3f5ff3945",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed"
+    }
+  ],
+  "routes": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51317751,
+          "path": "archives/journal-cpp-1.0.0-cpp.tar.gz",
+          "sha256": "9d5987e23b849bd4c52e81ae3e6c2fe740447dd03da075ba50e4acc41d6c9961"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "b641166869f81592e8bc98af2ca251e438d8ae8fe67f183371b4281e1dda4723",
+      "profile": "native-cpp-io-v1",
+      "receipt": "8a47c2e4ee7b9fa49f3acf33425e08ade3c24b05e8c3512230a7106c642d7bb3",
+      "review": null,
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "5622e17de5d82ffc1f473141f213b202ae99839cc04b5d511abfe141be990c62"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51317757,
+          "path": "archives/journal-cpp-1.0.0-cpp.tar.gz",
+          "sha256": "a6aeae0fe55f39426487f31aa5e6ae8a2ef910626fbb4670230d5e41fcac64d7"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "7fb88b930ffb5ce8f7460f1f8dba2826f0620790e9c8d12d7a8148fb556a190b",
+      "profile": "native-cpp-io-v1",
+      "receipt": "3c531569843ca71c13dfa1ba715341e70bb656d80d20f16bab866362f2c99469",
+      "review": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "4b4814aa352c9e9247241512e918d41d6aa86d402d04218523217cce442021c0"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-io",
+  "source": "7bdd844574dc356d0642c39393a7c0d49bed72d6c8cd4c448fcc84b910810998",
+  "suite": "journal-cpp",
+  "target": "cpp",
+  "toolchain": "0feadb6cd6530f4c14fcce54b7ba4829a825786c839e61278fe48a941f7358f1",
+  "verifier": "716ea0bbc64f69dae03ce7e48ab55356c4dfbcca",
+  "versions": {
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "cmake": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "cxx": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "glibc": "glibc 2.39",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5"
+  }
+}

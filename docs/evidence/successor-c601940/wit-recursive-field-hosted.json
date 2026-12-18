@@ -1,0 +1,518 @@
+{
+  "comparison": "9d64e6eded9fc2eb71d2717b6413f6130af792acd6f6dbd1e69ad3f04a8562aa",
+  "harness": "58f235fdb9d5a3a32e79409eaeca43f3424f4fb7",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 119914055,
+    "digest": "sha256:a83d73e71edbe035c11287acb240e2b151ab3fa0b1bc0fb1f8ddb91434d75038",
+    "job": 150457591825,
+    "log": "fd4db0bf7862e6c73d71e587d25847d67e6e91c6500ed669c952a14bef8a1f5e",
+    "run": 48920311263,
+    "upload": 16593286774
+  },
+  "positions": [
+    "wit-wasi/recursive/ordinary-source/field",
+    "wit-wasi/recursive/reviewed-ir/field"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "rows": [
+    {
+      "archive": {
+        "bytes": 59359316,
+        "path": "archives/recursive-1.0.0-wit-wasi.tar.gz",
+        "sha256": "0266785c17675793c716ba7fa54738a5244a2067584fa4fed616ce7f2abdf3c2"
+      },
+      "binding": "a6dc44ba3280e86ac941d5b69b7670a40422164a7e76c45c6626a37b4e631c7a",
+      "component": "b59490f3b49bdf416f4103079a7a38268712913aaa7df50d28cc748c018fca02",
+      "contract": "49dfee5eda48688a93c8ab6e4465c18a33312f4a8ef541d35ebdcb07ac6432b9",
+      "manifest": "eb6165fd74ffcc1013bf60bdf5e1bc8e9c71c542578a45961b80ea46b9dcfad0",
+      "model": "2ad1545feef5f4ef0aaabd1460de56f716a44b7b7f3043fa456597769cd4f355",
+      "providers": {
+        "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "librecursive.so": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d",
+        "librecursive_wasmtime.so": "7211a07e20f632dfe1030a13ec97d4e5718fb0a6084f25817dc826d4eb1c9c4d",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "a4d0b25d9d9f75b53fc10eac928826c27a6de9f13b0550af9dc751507cc11d58",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "0bb0106d02714ca5ad5d8515cf04882bdb35f65e9989d1146c0fbf8a8ffc211b",
+      "trials": [
+        {
+          "author": "10d49ee14ebbb34bd3dd78a2d13e3d267a03d57be2984c28cd5b6c620b78940a",
+          "clients": {
+            "original": {
+              "binary": "d4dc1d6fcdf560048b56e9498b8657776909a2c343d724dfa48d85f8a88079cc",
+              "source": "734164b732baa9419380fa316f3e81698b25c3128403e529f42fef75fd443ec9",
+              "stages": {
+                "installed": {
+                  "binary": "d4dc1d6fcdf560048b56e9498b8657776909a2c343d724dfa48d85f8a88079cc",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "installed/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "installed/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "installed/lib/librecursive_wasmtime.so",
+                      "sha256": "7211a07e20f632dfe1030a13ec97d4e5718fb0a6084f25817dc826d4eb1c9c4d"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "moved": {
+                  "binary": "d4dc1d6fcdf560048b56e9498b8657776909a2c343d724dfa48d85f8a88079cc",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "7211a07e20f632dfe1030a13ec97d4e5718fb0a6084f25817dc826d4eb1c9c4d"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "reoccupied": {
+                  "binary": "d4dc1d6fcdf560048b56e9498b8657776909a2c343d724dfa48d85f8a88079cc",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "7211a07e20f632dfe1030a13ec97d4e5718fb0a6084f25817dc826d4eb1c9c4d"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "66b9dcb5a11534af61192420308c3fd7793542bfaa0723fd667fa5c705d931f9"
+        },
+        {
+          "author": "d6d9fb267be39ed85ebfd2282408c67e4a2e34170e5793bd857426b8f0617120",
+          "clients": {
+            "original": {
+              "binary": "87462aa0983feb476277f50fa4e499a4091e6a79f18f76b29069985643123042",
+              "source": "734164b732baa9419380fa316f3e81698b25c3128403e529f42fef75fd443ec9",
+              "stages": {
+                "installed": {
+                  "binary": "87462aa0983feb476277f50fa4e499a4091e6a79f18f76b29069985643123042",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "installed/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "installed/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "installed/lib/librecursive_wasmtime.so",
+                      "sha256": "7211a07e20f632dfe1030a13ec97d4e5718fb0a6084f25817dc826d4eb1c9c4d"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "moved": {
+                  "binary": "87462aa0983feb476277f50fa4e499a4091e6a79f18f76b29069985643123042",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "7211a07e20f632dfe1030a13ec97d4e5718fb0a6084f25817dc826d4eb1c9c4d"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "reoccupied": {
+                  "binary": "87462aa0983feb476277f50fa4e499a4091e6a79f18f76b29069985643123042",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "7211a07e20f632dfe1030a13ec97d4e5718fb0a6084f25817dc826d4eb1c9c4d"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "3a0abf79fe6a63c7c0e47582a7095808afd5f843dcdb22144f91aa10e7269498"
+        }
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 59365968,
+        "path": "archives/recursive-1.0.0-wit-wasi.tar.gz",
+        "sha256": "6428816a3b0d59d116189b1ac5b6972dfa32022f0dfb417bd480c0e3ea455518"
+      },
+      "binding": "f602a4a0291e055fd8a4d175835272695ab7271f3889475cbe68d2efab097a35",
+      "component": "58bbd38249591402af0cfacee611957641f97d71cfb542e1690470ff01774097",
+      "contract": "49dfee5eda48688a93c8ab6e4465c18a33312f4a8ef541d35ebdcb07ac6432b9",
+      "manifest": "194eb06e9ff3912376c0df7fc153e9fa8a6ffebc6d7204b917e753e164b6ad03",
+      "model": "96c7a10212f3f721d9e22a1cf8956ebbdef39ad600aba1cac9a2b3551f465054",
+      "providers": {
+        "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "librecursive.so": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d",
+        "librecursive_wasmtime.so": "1322120d6d10d34481e97d6b1dfa1bc65ae7a442f248fd76a7a3045b7d8e3fb0",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "d4dbc4b10eca291fbfd8605ea5ec1421f00de25b1cc9b13418cb6f6ec33f2a40",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "13f955574f5900869922a248f86e63a9997dc61cd453a56c73c67aee0bdb51fe",
+      "trials": [
+        {
+          "author": "df18f34e6a3bda1a4e15c0d184978c99453a4b45cab3830a6cfc8d89220b7dd6",
+          "clients": {
+            "original": {
+              "binary": "d8f5eddaa132ec26b8f4f5b369daf361f299d00302ee2f80dc27111a2031c8bb",
+              "source": "734164b732baa9419380fa316f3e81698b25c3128403e529f42fef75fd443ec9",
+              "stages": {
+                "installed": {
+                  "binary": "d8f5eddaa132ec26b8f4f5b369daf361f299d00302ee2f80dc27111a2031c8bb",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "installed/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "installed/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "installed/lib/librecursive_wasmtime.so",
+                      "sha256": "1322120d6d10d34481e97d6b1dfa1bc65ae7a442f248fd76a7a3045b7d8e3fb0"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "moved": {
+                  "binary": "d8f5eddaa132ec26b8f4f5b369daf361f299d00302ee2f80dc27111a2031c8bb",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "1322120d6d10d34481e97d6b1dfa1bc65ae7a442f248fd76a7a3045b7d8e3fb0"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "reoccupied": {
+                  "binary": "d8f5eddaa132ec26b8f4f5b369daf361f299d00302ee2f80dc27111a2031c8bb",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "1322120d6d10d34481e97d6b1dfa1bc65ae7a442f248fd76a7a3045b7d8e3fb0"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "fde81763171e90a737161c779544c9a762fb193160475a09e79efbafbe5d3d1e"
+        },
+        {
+          "author": "ada1020fa0d8494289900c312405a45bec74f5af616d38582be8d93641b84588",
+          "clients": {
+            "original": {
+              "binary": "d135a0e152b7425e4f677e41cc947168359e8466a05820f9d4bebc17b902d3d9",
+              "source": "734164b732baa9419380fa316f3e81698b25c3128403e529f42fef75fd443ec9",
+              "stages": {
+                "installed": {
+                  "binary": "d135a0e152b7425e4f677e41cc947168359e8466a05820f9d4bebc17b902d3d9",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "installed/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "installed/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "installed/lib/librecursive_wasmtime.so",
+                      "sha256": "1322120d6d10d34481e97d6b1dfa1bc65ae7a442f248fd76a7a3045b7d8e3fb0"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "moved": {
+                  "binary": "d135a0e152b7425e4f677e41cc947168359e8466a05820f9d4bebc17b902d3d9",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "1322120d6d10d34481e97d6b1dfa1bc65ae7a442f248fd76a7a3045b7d8e3fb0"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                },
+                "reoccupied": {
+                  "binary": "d135a0e152b7425e4f677e41cc947168359e8466a05820f9d4bebc17b902d3d9",
+                  "providers": {
+                    "libcomponent_715ae96a00c066a4ae1e.so": {
+                      "file": "moved/lib/libcomponent_715ae96a00c066a4ae1e.so",
+                      "sha256": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "librecursive.so": {
+                      "file": "moved/lib/librecursive.so",
+                      "sha256": "741afa8504aa7072bfc3a0d911ad76cde39f4370326ca075ef5dfb8fe393596d"
+                    },
+                    "librecursive_wasmtime.so": {
+                      "file": "moved/lib/librecursive_wasmtime.so",
+                      "sha256": "1322120d6d10d34481e97d6b1dfa1bc65ae7a442f248fd76a7a3045b7d8e3fb0"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "children": 2,
+                    "retainedLeaf": 73
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "d27e648282f352f9d8c62245a3e6edac90d35377b4e22fda52da13787239b41a"
+        }
+      ]
+    }
+  ],
+  "scope": "successor-wit-recursive-field",
+  "verifier": "73be2c60c24cc12e14279404f5ead165c2039006"
+}

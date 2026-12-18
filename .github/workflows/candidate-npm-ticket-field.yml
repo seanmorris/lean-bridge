@@ -1,0 +1,69 @@
+name: Ticket fields from exact npm release archives
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  delivery:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-ticket-field/{0}', github.sha) }}
+    name: Installed resource fields in Node JS, TypeScript, React, page and worker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the downstream verifier and callers
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /package.json
+            /tests/fixtures/
+            /tests/helpers/
+            /docs/evidence/candidate-226b7fe8/npm-ticket.json
+            /docs/evidence/candidate-226b7fe8/ledger.json
+      - name: Check out the pinned consumer installation helpers
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the pinned clients and browser engines
+        timeout-minutes: 21
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Verify the original archives and execute the relocated clients
+        timeout-minutes: 18
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ../verifier/scripts/run-candidate-ticket-field.mjs "$PWD" "$GITHUB_WORKSPACE/ticket-field.json"
+      - name: Retain the client observations and original archive identities
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-ticket-field-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ticket-field.json
+          if-no-files-found: error
+          retention-days: 30

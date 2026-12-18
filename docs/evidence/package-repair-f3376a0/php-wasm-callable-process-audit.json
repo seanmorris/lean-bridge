@@ -1,0 +1,928 @@
+{
+  "historical": {
+    "browserHash": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+    "mode": "historical",
+    "parent": "3dacadf88a3741c6fac713285d66ff9c36e4d5917cf65fe8f9627cae8607f3f2",
+    "reports": {
+      "callables": [
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "ordinary-source"
+        },
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "reviewed-ir"
+        }
+      ],
+      "structured-callables": [
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "ordinary-source"
+        },
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "reviewed-ir"
+        }
+      ]
+    }
+  },
+  "repaired": {
+    "browserHash": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+    "mode": "repaired",
+    "parent": "6b8c44336572a0ef0a36b0e5c35cbc957843410212cef770c7835e3059a65c3f",
+    "reports": {
+      "callables": [
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_a010fa5428e79907.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "ordinary-source"
+        },
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 79934,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_callables_126b18a61e2a4efa.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "reviewed-ir"
+        }
+      ],
+      "structured-callables": [
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_d5f0a85e4991d4db.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "ordinary-source"
+        },
+        {
+          "observations": [
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "node"
+            },
+            {
+              "arrangement": "embedded",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "node"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "startup",
+              "mode": "strict",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "weak",
+              "realm": "chromium"
+            },
+            {
+              "arrangement": "bundled",
+              "bailoutRecovery": true,
+              "checks": 105617,
+              "documentationExecuted": true,
+              "libraries": 2,
+              "libraryNames": [
+                "php8.4-lb_structured_2f795c53f7463a3d.so",
+                "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so"
+              ],
+              "loading": "lazy",
+              "mode": "strict",
+              "realm": "chromium"
+            }
+          ],
+          "route": "reviewed-ir"
+        }
+      ]
+    }
+  }
+}

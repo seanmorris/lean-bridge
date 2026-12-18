@@ -1,0 +1,359 @@
+{
+  "clients": {
+    "driver": "3804ae994a66ed8af05f6ea3f1e15cf8011e9f1ff4550317d07d81e1f86165de",
+    "node": "53e707c60e849803a4edfdebed16befaebdf7cf24365dc874dafb1d86940c1e6",
+    "program": "d86209e401d4dae07720638021d288e0a1b329307da0d0969e59e6cfd2fdc613"
+  },
+  "hostedReceipt": "d83297842185298fb10a017488cfc8809fabe95e1db0b9c09c15daad33fe0d16",
+  "hostedTools": {
+    "chromium": "Google Chrome for Testing 151.0.7922.34",
+    "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+    "node": "v22.23.5",
+    "npm": "10.9.9"
+  },
+  "localTools": {
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 12 (bookworm)",
+    "composer": "Composer version 2.5.5 2023-03-21 11:50:05",
+    "node": "v22.23.5",
+    "npm": "10.9.9"
+  },
+  "pins": {
+    "revision": "c601940973e36c37c08b118f29538180f435b2ae",
+    "routes": {
+      "ordinary-source": {
+        "a": "4c2b029378be452ddb9e479e65b2cd4d244da2c51173abd095c1b9ec2782c767",
+        "b": "4c2b029378be452ddb9e479e65b2cd4d244da2c51173abd095c1b9ec2782c767"
+      },
+      "reviewed-ir": {
+        "a": "9f21c1f7ba1080437f5449c7af725e175e770aac7edf66c067af18ff73fb3965",
+        "b": "9f21c1f7ba1080437f5449c7af725e175e770aac7edf66c067af18ff73fb3965"
+      }
+    }
+  },
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "provenance": {
+    "attempt": 1,
+    "bytes": 7519742,
+    "digest": "sha256:acd10c32588cdddbf6fb0d3e5bbf9b178dfceb2293d7eeac858d0dc47d96abfc",
+    "job": 150339556216,
+    "run": 48885917102,
+    "upload": 16575140855
+  },
+  "replayReceipt": "410c3fff3252f39f2ff0ff94a83fc7abe4ba1a0faa30f40b4177c6e366330659",
+  "reports": {
+    "a-ordinary-source": {
+      "archives": {
+        "api": "db88dc98a5496f30b6c478ce6b6aafa2e76d1d1feafbc53e13639842e6b3da48",
+        "component": "492089203dd398a5200931307eebd66b9668e552f46fd1a94556f77ba5524f78",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "composer": {
+        "direct": {
+          "lean-bridge/ledger": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "lean-bridge/ledger": {
+            "shasum": "27f47997cfaaf344f4ccb54441b1977f0e6bc25f",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "extension": "3d3e9481a2dba2d2b7908a52705aea88f1a51dbd88022ee76936174054e4eb50",
+      "npm": {
+        "direct": {
+          "php-wasm-ledger": "1.0.0"
+        },
+        "packages": {
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+            "peer": false,
+            "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+            "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "php-wasm": {
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "peer": true,
+            "sha256": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "version": "0.1.0"
+          },
+          "php-wasm-ledger": {
+            "integrity": "sha512-2Mz6JagRvG2QyaMcSs3LeUoLwmNnNXSHhMj2hFd6txjSz1zi6uL9eJSOP2LK29dwdt3RO0cbvi/GWuzt2sugSg==",
+            "peer": false,
+            "sha256": "492089203dd398a5200931307eebd66b9668e552f46fd1a94556f77ba5524f78",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "packageSet": "4c2b029378be452ddb9e479e65b2cd4d244da2c51173abd095c1b9ec2782c767",
+      "pass": "a",
+      "route": "ordinary-source",
+      "runs": {
+        "Chromium/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100"
+      }
+    },
+    "a-reviewed-ir": {
+      "archives": {
+        "api": "b497204026ddfb51c7f6e550b93b7b291b29842def694d581bf58692d597204f",
+        "component": "fc567240fcf28c4a1ddb3bb03ca5f3ce5806aa5740358bf7ad585a8a05c3cf51",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "composer": {
+        "direct": {
+          "lean-bridge/ledger": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "lean-bridge/ledger": {
+            "shasum": "1e3a187240c52f4d9f7916751d0ab40898ba7061",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "extension": "b6da793de3ba6304ef10df5de4a2f12384bc65ccbc2ce2159d513b99fd6ea454",
+      "npm": {
+        "direct": {
+          "php-wasm-ledger": "1.0.0"
+        },
+        "packages": {
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+            "peer": false,
+            "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+            "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "php-wasm": {
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "peer": true,
+            "sha256": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "version": "0.1.0"
+          },
+          "php-wasm-ledger": {
+            "integrity": "sha512-uTafDSo8pyHfiT/T1+O4BOluXiAvtZUVLbBF4KBOFaEtOC2+PUwlmed9CQ6ct2MAiONY7hqVl9fTliBw/Df+ww==",
+            "peer": false,
+            "sha256": "fc567240fcf28c4a1ddb3bb03ca5f3ce5806aa5740358bf7ad585a8a05c3cf51",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "packageSet": "9f21c1f7ba1080437f5449c7af725e175e770aac7edf66c067af18ff73fb3965",
+      "pass": "a",
+      "route": "reviewed-ir",
+      "runs": {
+        "Chromium/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100"
+      }
+    },
+    "b-ordinary-source": {
+      "archives": {
+        "api": "db88dc98a5496f30b6c478ce6b6aafa2e76d1d1feafbc53e13639842e6b3da48",
+        "component": "492089203dd398a5200931307eebd66b9668e552f46fd1a94556f77ba5524f78",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "composer": {
+        "direct": {
+          "lean-bridge/ledger": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "lean-bridge/ledger": {
+            "shasum": "27f47997cfaaf344f4ccb54441b1977f0e6bc25f",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "extension": "3d3e9481a2dba2d2b7908a52705aea88f1a51dbd88022ee76936174054e4eb50",
+      "npm": {
+        "direct": {
+          "php-wasm-ledger": "1.0.0"
+        },
+        "packages": {
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+            "peer": false,
+            "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+            "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "php-wasm": {
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "peer": true,
+            "sha256": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "version": "0.1.0"
+          },
+          "php-wasm-ledger": {
+            "integrity": "sha512-2Mz6JagRvG2QyaMcSs3LeUoLwmNnNXSHhMj2hFd6txjSz1zi6uL9eJSOP2LK29dwdt3RO0cbvi/GWuzt2sugSg==",
+            "peer": false,
+            "sha256": "492089203dd398a5200931307eebd66b9668e552f46fd1a94556f77ba5524f78",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "packageSet": "4c2b029378be452ddb9e479e65b2cd4d244da2c51173abd095c1b9ec2782c767",
+      "pass": "b",
+      "route": "ordinary-source",
+      "runs": {
+        "Chromium/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100"
+      }
+    },
+    "b-reviewed-ir": {
+      "archives": {
+        "api": "b497204026ddfb51c7f6e550b93b7b291b29842def694d581bf58692d597204f",
+        "component": "fc567240fcf28c4a1ddb3bb03ca5f3ce5806aa5740358bf7ad585a8a05c3cf51",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "composer": {
+        "direct": {
+          "lean-bridge/ledger": "1.0.0"
+        },
+        "packages": {
+          "brick/math": {
+            "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+            "version": "1.0.0"
+          },
+          "lean-bridge/ledger": {
+            "shasum": "1e3a187240c52f4d9f7916751d0ab40898ba7061",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "extension": "b6da793de3ba6304ef10df5de4a2f12384bc65ccbc2ce2159d513b99fd6ea454",
+      "npm": {
+        "direct": {
+          "php-wasm-ledger": "1.0.0"
+        },
+        "packages": {
+          "@lean-bridge/php-wasm-copied-runtime": {
+            "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+            "peer": false,
+            "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+            "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "php-wasm": {
+            "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+            "peer": true,
+            "sha256": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+            "version": "0.1.0"
+          },
+          "php-wasm-ledger": {
+            "integrity": "sha512-uTafDSo8pyHfiT/T1+O4BOluXiAvtZUVLbBF4KBOFaEtOC2+PUwlmed9CQ6ct2MAiONY7hqVl9fTliBw/Df+ww==",
+            "peer": false,
+            "sha256": "fc567240fcf28c4a1ddb3bb03ca5f3ce5806aa5740358bf7ad585a8a05c3cf51",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "packageSet": "9f21c1f7ba1080437f5449c7af725e175e770aac7edf66c067af18ff73fb3965",
+      "pass": "b",
+      "route": "reviewed-ir",
+      "runs": {
+        "Chromium/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Chromium/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/composer/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/lazy/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/false": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100",
+        "Node/embedded/startup/true": "46cced8b149cb2a67fdb3b0f325c6ceafd56e14ab299640bc9ee04b4fbcf5100"
+      }
+    }
+  },
+  "signatures": [
+    "php-wasm/iterator/ordinary-source/signature",
+    "php-wasm/iterator/reviewed-ir/signature"
+  ],
+  "trace": {
+    "afterBreak": "402",
+    "afterShutdown": "1208",
+    "beforeShutdown": "1207",
+    "closeTwice": [
+      "1207",
+      "1207"
+    ],
+    "exhausted": [],
+    "nestedResult": [
+      "value λ",
+      "1"
+    ],
+    "openError": [
+      "Pulls.checked",
+      "open"
+    ],
+    "sequence": [
+      "0",
+      "1"
+    ],
+    "stepError": [
+      "Pulls.nextChecked",
+      "pull λ"
+    ],
+    "unit": [
+      [
+        null
+      ],
+      "Pulls.nextUnit",
+      "unit step"
+    ]
+  },
+  "verifier": "192d526332af79c73b0728b6d54139b0d37ac057"
+}

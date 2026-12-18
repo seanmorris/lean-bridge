@@ -1,0 +1,90 @@
+{
+  "artifact": {
+    "bytes": 102705771,
+    "digest": "sha256:c03ef7137fe2734607cb50a7f428be9f1c3ec3bbc042e5d2db4cd945fbbc8a10",
+    "id": 16147850721,
+    "name": "direct-proof-erasure-language-perl-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:03:36Z",
+    "job": 147299313013,
+    "name": "Native and Perl producers / Ordinary and reviewed generic Subtypes across four Perl ABIs",
+    "run": 48010228804,
+    "started": "2026-12-08T07:51:28Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "8d016fe0382eb7d8e3a16dbf8ac80fa4d4c8f27bd79c065c3da77baf4429c133",
+  "key": "language-perl",
+  "logSha256": "3c3b6f3931ee6a39521068d29e008769dd71f9ff16fef3cc1782aa556ac98550",
+  "profiles": [
+    "perl"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/LeanBridge-DirectProofErasure-1.000.tar.gz": "3157fae4cb5be77671842ffa7d46bd1cac0c3d3eb2f3037b05ff0acbdbf0073b",
+          "archives/LeanBridge-Runtime-0.0020336031389964732460590040276626839104790316299622066384155999746471031867095721.tar.gz": "2e48fec660b76dfe8be02450fc4c62524cf16c743fcb790d7e4b3ef45e1d0d29"
+        },
+        "artifactsSha256": "b7d491dcf657af34451f7e8f4d2f828bdbcd83adbdb8e4a756527ea8e668a1c9",
+        "bindingIrFileSha256": "943df69fb36545bad25c81bc19a2ae3998eebc86c909cb6a6a366277dc9a1c31",
+        "bindingIrSha256": "6c95598e62c34beabea6c36ae3199092ea5ffd615479d92ea242f65a505e4765",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "ffcf3ca76a06f14b81faeac6a3fee996bbe38c3b498c5e67791afb6046e7f9b2",
+        "nativeComponentReceiptSha256": "4d3388fe07cc85e56c355cf4076f085c25caf38a6930abb7c3111b2ef6d877bd",
+        "packageSetReceiptSha256": "a8299066f0b0b09a849750f3fc613ae5f58c2e10fa6f60e8f49209e513969329",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "receipt": "a8299066f0b0b09a849750f3fc613ae5f58c2e10fa6f60e8f49209e513969329",
+      "report": "650ba626d1589bbcf82dc14db5c87b27baccacaed545d9a5ce3ddb0c772d8577",
+      "route": "ordinary",
+      "tap": "e0474661c204f7099faaa2ae2e5d0ad99a57ca0db8fdca0b7c3602e6c80deb2f",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "perl",
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/LeanBridge-DirectProofErasure-1.000.tar.gz": "00f08bb2aaf1b55b81ebb92b116e804239f10e477527a8a164e8ca54e24f0a47",
+          "archives/LeanBridge-Runtime-0.0020336031389964732460590040276626839104790316299622066384155999746471031867095721.tar.gz": "2e48fec660b76dfe8be02450fc4c62524cf16c743fcb790d7e4b3ef45e1d0d29"
+        },
+        "artifactsSha256": "b770a44b66e07cdc5a7c63e65a5b7c1be54804b6bf36f5db4fb95a11d5b763f9",
+        "bindingIrFileSha256": "22e1653b479ca13dc5ee3ccce75c73e7a6946f3da3a95da91da4c6d09d2361bd",
+        "bindingIrSha256": "99c844c86763b390ff923d707f9e878782ee47f67a45f393b0b723db31f857b9",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "15902c738ea1ced6f9e76eaf9cc83a74b64317e94848fe0f708e41be27c0d77e",
+        "nativeComponentReceiptSha256": "3849add82c057d4c2a6c3b6bbdd743752f4f8f40947e7272d6b76ec2db40e18b",
+        "packageSetReceiptSha256": "c487aa55d88fc74e581c8af52cacd5e1bd3942316fba885bffb512007c7379ca",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "receipt": "c487aa55d88fc74e581c8af52cacd5e1bd3942316fba885bffb512007c7379ca",
+      "report": "afbeba94ea36983b33d037fe9e623d54955dcf79ac8b1ce389ed7602308c66b5",
+      "route": "reviewed",
+      "tap": "1c11faeca6ae716dfffe5202e8056723947d75b091b299298d2c29ce91121dac",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "perl",
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature"
+}

@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { checkGraphSources } from "./helpers/graph-receipt-pass.mjs";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -240,7 +241,7 @@ test("recursive C/C++ evidence retains copied archives alongside separate callab
 	assert.equal(record.wordBits, 64); assert.equal(record.packageGlibcFloor, "2.36");
 	assert.equal(record.reviewedIrSha256, sha256(canonicalJson(nativeRecursiveReviewedIr())));
 	assert.equal(record.reportSha256, sha256(canonicalJson({ schemaVersion: 1, reports: record.reports })));
-	for(const [path, hash] of Object.entries(record.sourceHashes)) await assertCargoGraphSourceUpdate(path, hash);
+	await checkGraphSources(record.sourceHashes, assertCargoGraphSourceUpdate);
 	assert.deepEqual(record.reports.map(run => `${run.path}/${run.profile}`), ["ordinary-source/c", "ordinary-source/cpp", "reviewed-ir/c", "reviewed-ir/cpp"]);
 	for(const run of record.reports)
 	{

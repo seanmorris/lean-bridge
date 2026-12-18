@@ -1,0 +1,113 @@
+name: Build exact repaired Rust host-object record fields
+on: create
+permissions:
+  contents: read
+jobs:
+  rust-pair:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-repaired-rust-pair/{0}', github.sha) }}
+    name: Build Gauge and Inspector releases twice with compiler captures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    env:
+      CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LEAN_NUM_THREADS: '2'
+      MAKEFLAGS: -j2
+      CARGO_BUILD_JOBS: '1'
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: '2.38'
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schemas
+            config
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Verify immutable Rust record sources and prepare pinned compilers
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/run-repaired-rust-pair.mjs "$PWD" --preflight
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-rust-ci.sh
+          {
+            echo "LEAN_BRIDGE_CARGO=$PWD/.toolchains/rust-1.90.0/bin/cargo"
+            echo "LEAN_BRIDGE_RUSTC=$PWD/.toolchains/rust-1.90.0/bin/rustc"
+            echo "CARGO_HOME=$RUNNER_TEMP/rust-pair-registry"
+          } >> "$GITHUB_ENV"
+      - name: Retain the locked synchronous Cargo dependency closure
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          node ../verifier/scripts/prepare-rust-dials-registry.mjs "$PWD" "$GITHUB_WORKSPACE/rust-pair-registry"
+          echo "LEAN_BRIDGE_RUST_SYNC_REGISTRY=$GITHUB_WORKSPACE/rust-pair-registry" >> "$GITHUB_ENV"
+      - name: Capture both cold Rust record builds for each author route
+        timeout-minutes: 75
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-repaired-rust-pair.mjs "$PWD" "$GITHUB_WORKSPACE/rust-pair-builds"
+      - name: Retain ordinary Rust record archives and both compiler captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: rust-pair-builds-ordinary-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: rust-pair-builds/ordinary/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain reviewed Rust record archives and both compiler captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: rust-pair-builds-reviewed-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: rust-pair-builds/reviewed/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Retain peer Rust record archives and both compiler captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: rust-pair-builds-peer-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: rust-pair-builds/peer/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

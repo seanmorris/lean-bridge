@@ -10,23 +10,31 @@ import { sha256 } from "../src/capsule/node.mjs";
 import { createCompiledNativeModel } from "../src/build/native-graph-model.mjs";
 import { generateOwnedPythonPackage } from "../src/backends/python/owned-package.mjs";
 import { ownedPythonRuntime } from "../src/backends/python/owned-runtime.mjs";
-import { historicalOwnedRubyCallbackPackage as generateOwnedRubyPackage
-	, historicalOwnedRubyCallbackRuntime as ownedRubyRuntime } from "./helpers/owned-ruby-callback-generated-history.mjs";
+import { ownedRubyCloseProducer } from "./helpers/owned-ruby-borrow-evidence.mjs";
+import { moduleAtProducerWithSourceReads } from "./helpers/producer-module.mjs";
 import { beforeManagedCloseGenerated, historicalManagedClosePythonPackage
 	, historicalManagedCloseRubyPackage } from "./helpers/managed-close-generated-history.mjs";
 
 const capabilities = { ownedGraphs: true, ownedHostCallbacks: true
 	, ownedInputTransfers: true, ownedAnchoredResults: true };
 const options = { transferredInputs: true, anchoredResults: true };
+// Reverse the close change from its actual generator, before later Ruby conversions.
+const rubyGenerator = async () => {
+	const { generateOwnedRubyPackage } = await moduleAtProducerWithSourceReads(
+		ownedRubyCloseProducer, "src/backends/ruby/owned-package.mjs");
+	const { ownedRubyRuntime } = await moduleAtProducerWithSourceReads(
+		ownedRubyCloseProducer, "src/backends/ruby/owned-runtime.mjs");
+	return [generateOwnedRubyPackage, ownedRubyRuntime];
+};
 
-for(const [language, path, generate, runtime, restore] of [
+for(const [language, path, generator, restore] of [
 	["python", "docs/evidence/owned-python-borrows-20260930.json"
-		, generateOwnedPythonPackage, ownedPythonRuntime
+		, () => [generateOwnedPythonPackage, ownedPythonRuntime]
 		, historicalManagedClosePythonPackage]
 	, ["ruby", "docs/evidence/owned-ruby-borrows-20260930.json"
-		, generateOwnedRubyPackage, ownedRubyRuntime
-		, historicalManagedCloseRubyPackage]
+		, rubyGenerator, historicalManagedCloseRubyPackage]
 ]) test(`${language} close repair reconstructs only authenticated generated predecessors`, async () => {
+	const [generate, runtime] = await generator();
 	const record = JSON.parse(await readFile(path, "utf8"));
 	for(const item of record.runtime)
 	{

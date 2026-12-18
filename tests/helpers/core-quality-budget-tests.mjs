@@ -1012,31 +1012,37 @@ test("four Core roots execute the former umbrella's entrypoints exactly once", a
 	assert.ok(!registration.includes('readFile("tests/component-refinement-mirrors.test.mjs"'));
 });
 
-test("the split closed set is the recorded predecessor plus three roots", async () => {
+test("the closed set is the recorded predecessor plus every registered test", async () => {
 	const paths = await collectCoreContractTestPaths();
 	const previous = coreContractCostManifest.provenance.previousContract;
-	assert.deepEqual(previous, {
-		added: [
-			"tests/component-nominal-subtype-history.test.mjs"
-			, "tests/component-nominal-subtype.test.mjs"
-			, "tests/nominal-primitive-subtype.test.mjs"
-		]
-		, count: 1120, removed: []
-		, sha256: "a1da1f6b28803108861cffeff14eab88a0c8008a17e69386b6510eaa5ddc9c04"
-	});
+	assert.equal(previous.count, 1120);
+	assert.equal(previous.sha256, "a1da1f6b28803108861cffeff14eab88a0c8008a17e69386b6510eaa5ddc9c04");
+	assert.deepEqual(previous.removed, []);
+	const priorRoots = [
+		"tests/component-nominal-subtype-history.test.mjs"
+		, "tests/component-nominal-subtype.test.mjs"
+		, "tests/nominal-primitive-subtype.test.mjs"
+	];
+	assert.ok(priorRoots.every(path => previous.added.includes(path)));
 	assert.equal(paths.length, previous.count + previous.added.length - previous.removed.length);
 	assert.ok(previous.added.every(path => paths.includes(path)));
-	assert.deepEqual(previous.added.toSorted(), Object.keys(componentMirrorRoots)
+	assert.deepEqual(priorRoots, Object.keys(componentMirrorRoots)
 		.filter(root => root !== "tests/component-refinement-mirrors.test.mjs").toSorted());
+	const newlyRegistered = previous.added.filter(path => !priorRoots.includes(path));
+	assert.deepEqual(newlyRegistered, paths.filter(path =>
+		!priorRoots.includes(path) && !coreContractCostManifest.costs[path].job
+		&& !coreContractCostManifest.costs[path].sampledInShard));
+	assert.ok(newlyRegistered.every(path => coreContractCostManifest.costs[path]?.basis
+		=== "unobserved-under-sampling-interval"));
 	const restored = [...paths.filter(path => !previous.added.includes(path)), ...previous.removed].toSorted();
 	assert.equal(sha256(canonicalJson(restored)), previous.sha256);
-	assert.equal(coreContractShardManifest(paths, "1/12").contract.count, 1123);
+	assert.equal(coreContractShardManifest(paths, "1/12").contract.count, paths.length);
 	// The umbrella's measured minutes were redistributed, not invented.
 	const { costs } = coreContractCostManifest;
 	const umbrella = costs["tests/component-refinement-mirrors.test.mjs"];
 	assert.equal(umbrella.basis, "sampler-max-etime-less-attributed");
-	assert.deepEqual(umbrella.attributedAway, previous.added);
-	const redistributed = previous.added.reduce((total, path) => {
+	assert.deepEqual(umbrella.attributedAway, priorRoots);
+	const redistributed = priorRoots.reduce((total, path) => {
 		assert.equal(costs[path].basis, "tap-duration-attributed");
 		assert.equal(costs[path].attributedFrom, "tests/component-refinement-mirrors.test.mjs");
 		assert.ok(costs[path].measured && costs[path].tapTests > 0);

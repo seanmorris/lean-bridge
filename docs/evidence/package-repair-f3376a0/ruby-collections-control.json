@@ -1,0 +1,79 @@
+{
+  "named": [
+    [
+      {
+        "archive": "91999847ccb43fc2e23ae853470c48f51fe6790bdba359c3b3cdacea1d691e5d",
+        "caller": "c3bbe1c53bbaf9d9b9998d350ff65c34ee389a577062ad28c99e20e9ac89cf81",
+        "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+        "resolution": {
+          "archive": "91999847ccb43fc2e23ae853470c48f51fe6790bdba359c3b3cdacea1d691e5d",
+          "file": "collections-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "collections-api=1.0.0"
+          ],
+          "selected": "collections-api",
+          "specs": [
+            "collections-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed collections-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "stages": [
+          {
+            "inner": "3933dc4bf40e0fffddd7408cad2eec3f445d71a6119290a00a0870a9b97ce0c9",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": false
+          },
+          {
+            "inner": "3933dc4bf40e0fffddd7408cad2eec3f445d71a6119290a00a0870a9b97ce0c9",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": true
+          }
+        ],
+        "tool": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "version": "3.3.12"
+      }
+    ],
+    [
+      {
+        "archive": "984c731b1d4fbe81d335207f0e471abf41c9608a7390b34ff095d39fcce12389",
+        "caller": "c3bbe1c53bbaf9d9b9998d350ff65c34ee389a577062ad28c99e20e9ac89cf81",
+        "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+        "resolution": {
+          "archive": "984c731b1d4fbe81d335207f0e471abf41c9608a7390b34ff095d39fcce12389",
+          "file": "collections-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "collections-api=1.0.0"
+          ],
+          "selected": "collections-api",
+          "specs": [
+            "collections-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed collections-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "stages": [
+          {
+            "inner": "31ccc5c4dec5d7f1bdbe8265d55fb40b4711549347137f152ab44adb37e74cf6",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": false
+          },
+          {
+            "inner": "31ccc5c4dec5d7f1bdbe8265d55fb40b4711549347137f152ab44adb37e74cf6",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": true
+          }
+        ],
+        "tool": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "version": "3.3.12"
+      }
+    ]
+  ],
+  "parent": "557bc493d941084c53a6758694564c0f0ec148a6a3939bb88b35cf96c6a0f1b2",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "historical-collection-ruby-installs"
+}

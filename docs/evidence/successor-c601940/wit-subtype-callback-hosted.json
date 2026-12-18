@@ -1,0 +1,508 @@
+{
+  "comparison": "7673324fef4fa2c34d41bb1721c3482bc2d25fb2a3b63ef5512ca6e59aeefee2",
+  "harness": "58f235fdb9d5a3a32e79409eaeca43f3424f4fb7",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 119038475,
+    "digest": "sha256:6d83a5493de0d9037fbeb24f4146e1a79a4a439ba99712194b1afbace3fede0f",
+    "job": 150446050608,
+    "log": "498befb12666a0608dad9b2683cd193532b8ba3056ddbb9bc80ff31e2d77d34c",
+    "run": 48916905833,
+    "upload": 16591268299
+  },
+  "positions": [
+    "wit-wasi/subtype/ordinary-source/callback-parameter",
+    "wit-wasi/subtype/ordinary-source/callback-result",
+    "wit-wasi/subtype/reviewed-ir/callback-parameter",
+    "wit-wasi/subtype/reviewed-ir/callback-result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "rows": [
+    {
+      "archive": {
+        "bytes": 59313081,
+        "path": "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+        "sha256": "f950c57778223bdd8d7be7f0265a2e82354852059a85d04edfd3918e82693de7"
+      },
+      "binding": "61a31261335978382de90b8a40da02a1278e793344c13b5811d8503fef0813d7",
+      "component": "8f1740c92e4b1c22d3891374c80d37276abce6bc8119d40f699714ab028319b6",
+      "contract": "4ba46d458c5d9c9d69cbfde0a7ad9cdec9c2b17d068a5f332ef5a9b087c3d433",
+      "manifest": "7659b22af8a6eb858efc8cb7605e34c3e8ad4406afebeb9354b08de846a32226",
+      "model": "72a05dc016b8ae2305be9bf21a12ec46c1d92c9db0e842170fa2f300c9cc38ad",
+      "providers": {
+        "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+        "libcallbacksubtypes_wasmtime.so": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008",
+        "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "31ff06f8d2b163b3de7e9dbe24b0db3dfb1c16d351f052a68e9834f42810d60f",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "16d3854978a1406d9b40b51228b42e2f35198fbda6531d461508d50841426a0f",
+      "trials": [
+        {
+          "author": "a0f3629be7e8079df78d09808dfee1e794fc99ce199bf15f4aa99282988bb6e6",
+          "clients": {
+            "original": {
+              "binary": "aa56a194cc084c10172d1b31f2471a0281e6377a53a304d0951f5ee489e2a4ae",
+              "source": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+              "stages": {
+                "installed": {
+                  "binary": "aa56a194cc084c10172d1b31f2471a0281e6377a53a304d0951f5ee489e2a4ae",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "installed/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "installed/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "installed/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "moved": {
+                  "binary": "aa56a194cc084c10172d1b31f2471a0281e6377a53a304d0951f5ee489e2a4ae",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "reoccupied": {
+                  "binary": "aa56a194cc084c10172d1b31f2471a0281e6377a53a304d0951f5ee489e2a4ae",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "65d98d7e89efce46be33c919509b6bc4fcec2dfdf5ff7155ba918996e3ff4d1d"
+        },
+        {
+          "author": "777c7c863a058bd7fe74de940c83c85f766109b1b97a63e5d8fc9349c805d732",
+          "clients": {
+            "original": {
+              "binary": "fd38b26dac0d18572d23dd01ed1067a78a282076d9e907019952e5785bc7bb9b",
+              "source": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+              "stages": {
+                "installed": {
+                  "binary": "fd38b26dac0d18572d23dd01ed1067a78a282076d9e907019952e5785bc7bb9b",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "installed/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "installed/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "installed/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "moved": {
+                  "binary": "fd38b26dac0d18572d23dd01ed1067a78a282076d9e907019952e5785bc7bb9b",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "reoccupied": {
+                  "binary": "fd38b26dac0d18572d23dd01ed1067a78a282076d9e907019952e5785bc7bb9b",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "c064b4402922d49a0e95976e82bc424fa586c1825c83cf6fa179ce2aec6b8cc8"
+        }
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 59317659,
+        "path": "archives/callback-subtypes-1.0.0-wit-wasi.tar.gz",
+        "sha256": "08ca2b914920872212415cc72ed3e968dd917e7a966d6cb6afc523a31248b579"
+      },
+      "binding": "658d71ff77126a99c6f19f49efb09d4f8a5713500df9347db2e4d4b6225728a1",
+      "component": "8f1740c92e4b1c22d3891374c80d37276abce6bc8119d40f699714ab028319b6",
+      "contract": "4ba46d458c5d9c9d69cbfde0a7ad9cdec9c2b17d068a5f332ef5a9b087c3d433",
+      "manifest": "85e433522e606de032458ca379a505f1de3fa10c7d9e02d7c5072479449386a9",
+      "model": "4027b69f7a5ab4fd576725adfdd29da058cb72b207106371a681ae63a49de7ac",
+      "providers": {
+        "libcallbacksubtypes.so": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296",
+        "libcallbacksubtypes_wasmtime.so": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008",
+        "libcomponent_730462696d8af341b48a.so": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "00a9213a073fbfe27b107ad8f97305a72b9fd1ed253780304443f6d9e1566040",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "6db24c1e97ef896e84681889a93c47d88708e75aacec2451437b382ed3d71f6e",
+      "trials": [
+        {
+          "author": "49430fbcc80b16311126aafaea3569a7e8473cdf540d2ae96492d997feaf9e1d",
+          "clients": {
+            "original": {
+              "binary": "a9af1baa427f24b71a7c4a843bf159b1ccae735aee3935616afcd9279f8b1fae",
+              "source": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+              "stages": {
+                "installed": {
+                  "binary": "a9af1baa427f24b71a7c4a843bf159b1ccae735aee3935616afcd9279f8b1fae",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "installed/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "installed/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "installed/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "moved": {
+                  "binary": "a9af1baa427f24b71a7c4a843bf159b1ccae735aee3935616afcd9279f8b1fae",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "reoccupied": {
+                  "binary": "a9af1baa427f24b71a7c4a843bf159b1ccae735aee3935616afcd9279f8b1fae",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "58e094a162209615a8319d5f7e982abd9bf58e77463c3846b1dfdf267c3c024c"
+        },
+        {
+          "author": "9e532c5a6229d4172c73283db9f1409b14d3f0fb7c625be04ff888b3bb6cdbff",
+          "clients": {
+            "original": {
+              "binary": "0bb77e4154a5a2ad260954bcb8ef059e6e500d392d47dd3211e699bb9530e93f",
+              "source": "037f809675c379a9f80b786188283282d6cd010d2f5cba72742664c9fc3b0af0",
+              "stages": {
+                "installed": {
+                  "binary": "0bb77e4154a5a2ad260954bcb8ef059e6e500d392d47dd3211e699bb9530e93f",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "installed/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "installed/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "installed/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "moved": {
+                  "binary": "0bb77e4154a5a2ad260954bcb8ef059e6e500d392d47dd3211e699bb9530e93f",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                },
+                "reoccupied": {
+                  "binary": "0bb77e4154a5a2ad260954bcb8ef059e6e500d392d47dd3211e699bb9530e93f",
+                  "providers": {
+                    "libcallbacksubtypes.so": {
+                      "file": "moved/lib/libcallbacksubtypes.so",
+                      "sha256": "823e4a3d1fe266c3b72a1bc8eeff4c0b9f88abd3853379912f631f0e056fc296"
+                    },
+                    "libcallbacksubtypes_wasmtime.so": {
+                      "file": "moved/lib/libcallbacksubtypes_wasmtime.so",
+                      "sha256": "267e08e2693c0b4febbee281a49e79d118dc99859c1a05540bb971f87906a008"
+                    },
+                    "libcomponent_730462696d8af341b48a.so": {
+                      "file": "moved/lib/libcomponent_730462696d8af341b48a.so",
+                      "sha256": "839154183007ffb79cbb7071ba40955d9fb28103f2c1d778d7e5744b713275e4"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "checks": 26
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "fcaf3a1a22fdd067769caed34d18eaab8eaa6d856a7035093b497591e13bbc6f"
+        }
+      ]
+    }
+  ],
+  "scope": "successor-wit-checked-callback-subtype",
+  "verifier": "bfce2f623ae5b8b26f46eb6185db70fde3e27008"
+}

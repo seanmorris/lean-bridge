@@ -1,0 +1,165 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "failures": [],
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:a634fd9f93bf9b12a6e49f159e84726acbc8576cfbd3ef6a082b519c7660df91",
+      "bytes": 20607906,
+      "createdAt": "2026-12-08T06:13:23Z",
+      "expiresAt": "2027-01-07T06:13:20Z",
+      "id": 16140352994,
+      "name": "candidate-npm-corpus-226b7fe8db2bfef130b0587bcfabd9b218e1f759-46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39",
+      "sha256": "a634fd9f93bf9b12a6e49f159e84726acbc8576cfbd3ef6a082b519c7660df91"
+    },
+    "createdAt": "2026-12-08T05:27:24Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T06:13:28Z",
+      "id": 147234100342,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed primitive callbacks, structured callbacks and record fields",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085642",
+      "startedAt": "2026-12-08T05:27:27Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47994394749,
+    "updatedAt": "2026-12-08T06:13:28Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47994394749",
+    "workflow": ".github/workflows/candidate-npm-corpus.yml"
+  },
+  "originals": {
+    "callables": {
+      "first": {
+        "report": "7a36dff032e82be8547a61479a141cfe78fc7d008f3b31781ef025f7ab4e3f9c",
+        "tap": "ec47e8b53f1d0e88ca540723fa847c9ec21c614eb9369b7b6bf0e15600065269"
+      },
+      "second": {
+        "report": "7a36dff032e82be8547a61479a141cfe78fc7d008f3b31781ef025f7ab4e3f9c",
+        "tap": "02e7866588526b4f81f34ff10c0d9042791c035a3132e0cb9ef5e7178600ea2d"
+      }
+    },
+    "records": {
+      "first": {
+        "report": "553143ebf8772778c11d86b276fdc98f319280e1efaa9edf26291b294fdc634c",
+        "tap": "af9424a0b5805dc862320ede954a07f0045243c8b2c11e4b1496872a44b5fa34"
+      },
+      "second": {
+        "report": "553143ebf8772778c11d86b276fdc98f319280e1efaa9edf26291b294fdc634c",
+        "tap": "90861f867438bd6827ddfbf9133e958476494ba7279b3bc69e4f033c52ab26eb"
+      }
+    },
+    "structured-callables": {
+      "first": {
+        "report": "8116650486049ee6ae9e43101de974416390a5489774509c229409d4abf3b795",
+        "tap": "6beab2c16b67cb0277c97bfbfdd6a33240af49dc087fee390f8fd1149d8d670b"
+      },
+      "second": {
+        "report": "8116650486049ee6ae9e43101de974416390a5489774509c229409d4abf3b795",
+        "tap": "2c0cd1313b912bd08f03fa3cd3246b332f7a613186ae86b8aed561112ae9d79c"
+      }
+    }
+  },
+  "results": {
+    "callables": [
+      {
+        "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+        "consumerSha256": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+        "path": "ordinary-source",
+        "receipt": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+        "result": {
+          "checks": 8084,
+          "primitives": 19,
+          "wordBits": 32
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "13a1a675fa5bdb06f562bf6d5f3cfd79a86684569a2be8840d52d63f65b5f269"
+      },
+      {
+        "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+        "consumerSha256": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+        "path": "reviewed-ir",
+        "receipt": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+        "result": {
+          "checks": 8084,
+          "primitives": 19,
+          "wordBits": 32
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "13a1a675fa5bdb06f562bf6d5f3cfd79a86684569a2be8840d52d63f65b5f269"
+      }
+    ],
+    "records": [
+      {
+        "component": "da5929ebfd12dbe02df66b094072cc304dee6b6d7fac4f8c032e825ed1bfe4d6",
+        "consumerSha256": "28de4e0f266392879de720536971a9761cf92dc52504fa21053503c33e5f7383",
+        "path": "ordinary-source",
+        "receipt": "8e0e4a87ba1a9f3c2b81281a520d7534c411ec61aa9e540f22d8b06d72e0e848",
+        "result": {
+          "checks": 4257,
+          "primitives": 19,
+          "records": 7
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "18f30510a58c2ff9cf030cbf0c976816390ba9845826316f99e0a86e72fa0540"
+      },
+      {
+        "component": "ee0395a004fb869d0bf520257627d14d927d6e0d9498f67b0b9f408648297e5d",
+        "consumerSha256": "28de4e0f266392879de720536971a9761cf92dc52504fa21053503c33e5f7383",
+        "path": "reviewed-ir",
+        "receipt": "437beb2764d4913dfc3e1eb3f548538d5285a41cfe601e435e9930f1975a953b",
+        "result": {
+          "checks": 4257,
+          "primitives": 19,
+          "records": 7
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "18f30510a58c2ff9cf030cbf0c976816390ba9845826316f99e0a86e72fa0540"
+      }
+    ],
+    "structured-callables": [
+      {
+        "component": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc",
+        "consumerSha256": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+        "path": "ordinary-source",
+        "receipt": "29b03b01315c1e4664f7ca1916e1ff1636191131cba8982e72c82e1085cfe4ee",
+        "result": {
+          "checks": 133120,
+          "primitive": {
+            "checks": 8084,
+            "primitives": 19,
+            "wordBits": 32
+          },
+          "rejections": 53,
+          "shapes": 9
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "184800f362307abdf7bbe5e4bb5c521310de496e6447536456828c968144f9cb"
+      },
+      {
+        "component": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0",
+        "consumerSha256": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+        "path": "reviewed-ir",
+        "receipt": "970f4a89b4eaec32ae95cfdf5e58296bdbf495bc6b325fa17600c984c98b75cb",
+        "result": {
+          "checks": 133120,
+          "primitive": {
+            "checks": 8084,
+            "primitives": 19,
+            "wordBits": 32
+          },
+          "rejections": 53,
+          "shapes": 9
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "184800f362307abdf7bbe5e4bb5c521310de496e6447536456828c968144f9cb"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "npm-primitive-collection-first-batch",
+  "verifier": "46d9e4f0890cb86e0ba2f980d8dcb4d7cb8b6c39"
+}

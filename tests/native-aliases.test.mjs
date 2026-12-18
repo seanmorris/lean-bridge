@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -17,7 +17,8 @@ import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { nativeAliasReviewedIr, nativeAliasSignatures } from "./helpers/native-alias-fixture.mjs";
 import { nativeAliasConsumer } from "./helpers/native-alias-consumers.mjs";
-import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { installCopiedConsumer, nativeFixtureEnvironment } from "./helpers/copied-fixture-install.mjs";
+import { moveCopiedClient } from "./helpers/copied-native-loader.mjs";
 
 const shape = ir => ({
 	declarations: ir.declarations.map(item => ({ id: item.id, parameters: item.parameters.map(p => p.type), result: item.result.type })).sort((a, b) => a.id.localeCompare(b.id))
@@ -32,25 +33,13 @@ const recheckRelocated = async (profile, consumer, packages, observation) => {
 	const root = join(consumer, profile), pkg = packages.find(item => item.role === "component");
 	const directory = `${pkg.name}-${pkg.version}-${profile}`, installed = join(root, directory);
 	const receipt = JSON.parse(await readFile(join(installed, "lean-bridge-package.json")));
-	const compile = { ...copiedCleanEnvironment, PATH: join(root, "tools"), PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
-	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
-	assert.equal(flags.filter(flag => flag.startsWith("-Wl,-rpath,")).length, 1);
-	// An application chooses its installation layout. Link that relative layout
-	// before moving it; the package's own libraries already use $ORIGIN.
-	const relative = flags.map(flag => flag.startsWith("-Wl,-rpath,") ? `-Wl,-rpath,$ORIGIN/${directory}/lib` : flag);
-	const extension = profile === "cpp" ? "cpp" : "c";
-	await runCopied(profile === "cpp" ? "/usr/bin/c++" : "/usr/bin/cc"
-		, [`-std=${profile === "cpp" ? "c++20" : "c11"}`, "-Wall", "-Wextra", "-Werror", "-UNDEBUG", `consumer.${extension}`, ...relative, "-o", "consumer"]
-		, root, compile);
-	const executableSha256 = sha256(await readFile(join(root, "consumer")));
 	const relocated = join(consumer, `${profile}-relocated`);
-	await rename(root, relocated);
-	const repeated = await runCopied(join(relocated, "consumer"), [], relocated);
-	assert.equal(repeated.stderr, ""); assert.equal(repeated.stdout.trim(), `alias-ok:${observation.checks}`);
+	const deployment = await moveCopiedClient(root, relocated, directory, `alias-ok:${observation.checks}\n`);
 	await verifyNativeFiles(join(relocated, directory), receipt.files);
 	return { relocatedInstallation: true, repeatExecution: true
 		, installedFilesUnchanged: true
-		, executableSha256, installedFilesSha256: sha256(canonicalJson(receipt.files))
+		, executableSha256: deployment.installed.binary, deployment
+		, installedFilesSha256: sha256(canonicalJson(receipt.files))
 		, nativeLibraries: Object.fromEntries(Object.entries(receipt.files)
 			.filter(([path]) => /\.so(?:\.|$)/.test(path))) };
 };
@@ -70,7 +59,7 @@ test("installed C/C++ aliases retain public names and exact copied target semant
 			, ...(path === "ordinary-source" ? { exports: nativeAliasSignatures.map(item => item.name) } : {}) }));
 		if(path === "reviewed-ir") await saveLakeFile(projectRoot, "reviewed.binding-ir.json", canonicalJson(nativeAliasReviewedIr()));
 		t.diagnostic(`${path}: compiling C/GMP and C++ aliases`);
-		const built = await buildCanonicalProject({ projectRoot, outputRoot, targets: ["c", "cpp"], environment }).catch(error => {
+		const built = await buildCanonicalProject({ projectRoot, outputRoot, targets: ["c", "cpp"], environment, cache: {policy: "off", directory: null} }).catch(error => {
 			error.message += `: ${JSON.stringify(error.details)}`; throw error;
 		});
 		const model = JSON.parse(await readFile(join(outputRoot, "native/component/model.json")));

@@ -1,0 +1,53 @@
+{
+  "family": "subtype",
+  "positions": [
+    "dotnet/subtype/ordinary-source/parameter",
+    "ruby/subtype/ordinary-source/parameter",
+    "php-native/subtype/ordinary-source/parameter",
+    "dotnet/subtype/reviewed-ir/parameter",
+    "ruby/subtype/reviewed-ir/parameter",
+    "php-native/subtype/reviewed-ir/parameter"
+  ],
+  "reports": {
+    "direct-subtype-control-dotnet": {
+      "deployed": [
+        "b5362dc792f1868f72ce1e928e4201f69aa085969addd58e65a176a1e36b57c7",
+        "153c4c788eca80f165bdd6f3ab66818e58940a6c4fbae5f0db79f1b950cc3908",
+        "2bf0647ed80279d663e22eca807beeb196163dd2011c7800675aa62949adc429",
+        "df2d931f90a30ecb5b3598669ec8796a689c937070f72e60387871bf1b8fc242"
+      ],
+      "parent": "d4e27d2d9638854fbe9083d1ac32af2b54d3915b42da1d784aafe7e40606b4ed",
+      "report": "09fd202c8436b2169a363ac29efe97966a6252ecfdeede305311a6d4dbf426b8"
+    },
+    "direct-subtype-control-php-native": {
+      "deployed": [],
+      "parent": "cc626ac99fb466642a59abb7edc933c5b58ae2510b8f8b948586abe8b927ac77",
+      "report": "cc626ac99fb466642a59abb7edc933c5b58ae2510b8f8b948586abe8b927ac77"
+    },
+    "direct-subtype-control-ruby": {
+      "deployed": [],
+      "parent": "82b6ad43ce772890bcf110b0de064d199efe5a7e7eb2c414f2b1a63116bb70ea",
+      "report": "82b6ad43ce772890bcf110b0de064d199efe5a7e7eb2c414f2b1a63116bb70ea"
+    },
+    "direct-subtype-repaired-dotnet": {
+      "deployed": [
+        "b4559d5fad95319575a0dd4dc73de1a6b86a8e32a1294b3f358b2b9051a4e7fb",
+        "fba0ae7e4abaff6e1f5d85c9fb7daf0736096d7cfec220c1cec0a9fc1c18b39b",
+        "efe0581eafd5e433c70abf6c0a993c538f0366f405dca6e58a70fcd90ece4dc3",
+        "c69ae216707fbd70f0357940f3774e4e8e7f36367e05d873eaef33ae9946678b"
+      ],
+      "parent": "6a836f92b929184fdfbe40dfee9f569f07cabd8df43ed5f7bebd663ac29a720f",
+      "report": "c040c43666947cfea4e50ca2ae558e3d14bacbcc818c2f724f1cbe47bcab3b46"
+    },
+    "direct-subtype-repaired-php-native": {
+      "deployed": [],
+      "parent": "53bd1aa1bbbfbe97c63c7987bbb8c8639e76b07249fecb304845ca0960472843",
+      "report": "53bd1aa1bbbfbe97c63c7987bbb8c8639e76b07249fecb304845ca0960472843"
+    },
+    "direct-subtype-repaired-ruby": {
+      "deployed": [],
+      "parent": "197fbea20933cb85c34d3b6aab5b8a7bb7f195d2745705e278b1320b8dfb00fd",
+      "report": "197fbea20933cb85c34d3b6aab5b8a7bb7f195d2745705e278b1320b8dfb00fd"
+    }
+  }
+}

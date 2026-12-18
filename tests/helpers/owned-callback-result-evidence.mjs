@@ -229,9 +229,13 @@ export const assertOwnedCallbackRuntimeInventory = async (inventory, sources, re
 		for(const module of ["component-scalars", "component-callables"
 			, "component-copied", "component-records", "component-recursive"
 			, "component-recursive-abi", "component-structured-callables"
-			, "component-owned-wasm", "owned-wasm-control"])
+			, "component-owned-wasm", "owned-wasm-control", "component-sync-io"
+			, "component-wasm-control", "component-host-io"])
 			text = text.replaceAll(`../abi/${module}.mjs`, `./${module}.mjs`);
-		text = text.replaceAll("../binding-ir/", "./binding-ir/");
+		text = text.replaceAll("../binding-ir/", "./binding-ir/")
+			.replaceAll("../runtime/wasm-host-", "./wasm-host-")
+			.replaceAll("../backends/javascript/host-members.mjs", "./host-members.mjs")
+			.replaceAll("../backends/php/host-members.mjs", "./zend-host-members.mjs");
 		assert.deepEqual(inventory[`@lean-bridge/runtime/internal/${name}.mjs`]
 			, { bytes: Buffer.byteLength(text), sha256: sha256(text) }, name);
 	}

@@ -1,0 +1,786 @@
+{
+  "client": {
+    "component": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+    "installs": [
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.36.3-threaded",
+        "files": "9263dfdcb00f11f34db908216678e36ccd4173a3c0c35aa765478f9251bd39a6",
+        "interpreter": {
+          "configuration": "5.36.3-threaded",
+          "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.36.3"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "prebuilt-xs",
+            "receipt": "37f8b0d9ba591d2cb2c45644eaa49107aa72ace855d88ff44b57433723d94b5c",
+            "trace": "9b4dca86122751e139dc035bcd381670462ece4698c5210beb12983896cbc1dc"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+            "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+          }
+        }
+      },
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.36.3-threaded",
+        "files": "120dd7e076bdacab3a6ad5c7d679ee3f96230e1d2bb14e385bd9d12c0eb37353",
+        "interpreter": {
+          "configuration": "5.36.3-threaded",
+          "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.36.3"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "generated-xs-only",
+            "receipt": "5aacef7510591a87180e4e3b0fa6fa1912a5006da37615e942c714928a58f672",
+            "trace": "cf609f6e16e7902888382aa08045feb9ab5ae7eef122574d74f04dbb9d0f8efe"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "779266cd4e77e1a8b7de5b61709caa8e74b94dc62fd44f58d2eec00df30127a4",
+            "trace": "3debce827b632eef72a9cfb262826aec66fc565ec4536cbc6f14e31e1cc92db7"
+          }
+        }
+      },
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.36.3-unthreaded",
+        "files": "83d39afff9899a65f16e665ff1c932977d437de729d5e6e1d4eb959bec5f60e9",
+        "interpreter": {
+          "configuration": "5.36.3-unthreaded",
+          "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.36.3"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "prebuilt-xs",
+            "receipt": "d4a8af7943daf5f1d2d87ab58189c19da6c87a5c8432da35cb7f38b5fbb71646",
+            "trace": "c6fc1759dea7376a60be46825caa0d9c2e269bbfb4306283d83a7cbeae6cc92e"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+            "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+          }
+        }
+      },
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.36.3-unthreaded",
+        "files": "92dd1e24971d89c1fca0af4d786c33a0a032a243bd5c3ef1cf989828cf69ef06",
+        "interpreter": {
+          "configuration": "5.36.3-unthreaded",
+          "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.36.3"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "generated-xs-only",
+            "receipt": "60124d69f0267220ec1508458ee6789181cf135baa146b5cf303612c16f636d9",
+            "trace": "3f4a99146474b8dfa7766f962ac5b8aebf8d8995986564be5861ef3b1d7a7f9a"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "74ecb9bf76d00c7ec33fd5690ff4f897aab4a2c3f81e0f30999893770289a0d8",
+            "trace": "19a5224b33f78c08fe6f5a216daa734bd4078eb4394350ae5ebddeb25ccfe967"
+          }
+        }
+      },
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.38.2-threaded",
+        "files": "c93332ce496279eac870c4882a97b0ff7365a6e4191dfb70ba276910d0b07453",
+        "interpreter": {
+          "configuration": "5.38.2-threaded",
+          "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.38.2"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "prebuilt-xs",
+            "receipt": "5624ae1782f86f222e1fa4a685e1b5bcee80564966c107f7d15c6d010cf1b5fc",
+            "trace": "2bde77940a63d80e05a98517930a61b518ed31c8f8ca998d425300f01f105f56"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+            "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+          }
+        }
+      },
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.38.2-threaded",
+        "files": "de1e00c008c64dbc39ebee9fb49804099b79d79adff2267e8bbc3201ba9f609d",
+        "interpreter": {
+          "configuration": "5.38.2-threaded",
+          "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+          "identity": {
+            "archname": "x86_64-linux-thread-multi",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": "define",
+            "usemultiplicity": "define",
+            "version": "5.38.2"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "generated-xs-only",
+            "receipt": "9c9864cea33a1266641250dd7a134108ce0c0a5ebc6cd430c53d6643a86a57ba",
+            "trace": "cbd6ad6f02004b5db4479be7fcde0686e04fe15c5b5e93930eab69718751c8dd"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "eb712c8eba38095318035a5178a775ac7c4d627e53c8dfa4efb84111ec57bafb",
+            "trace": "15cff2d07f6f7249851d2934018f5b43b5807fe9b047cff821186f8fae3481f7"
+          }
+        }
+      },
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.38.2-unthreaded",
+        "files": "5f376fb1b80c857998dac3bf8a2652c9a207b635bb5b867e96ebf52d8a422517",
+        "interpreter": {
+          "configuration": "5.38.2-unthreaded",
+          "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.38.2"
+          }
+        },
+        "mode": "prebuilt-only",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "prebuilt-xs",
+            "receipt": "b285b4f41b8a3e9cbf51eded20d2d2a8a25a52a9ed76b7343c7f19d3db7321ec",
+            "trace": "85324bd3dc58bf98fd9229599b7ea4eff7d080df9256cc0b4d55bae1ea0393f6"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "prebuilt-xs",
+            "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+            "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+          }
+        }
+      },
+      {
+        "caller": "764b71758d0f564b70067a08dc539cf59ffd30c78777f22fc4fa873d11dc5a5e",
+        "checks": 2037,
+        "cold": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "configuration": "5.38.2-unthreaded",
+        "files": "0c4c8f84d05bc45bc866736e60432a5e6e3835a78a5a9e6f06124d7d211418c6",
+        "interpreter": {
+          "configuration": "5.38.2-unthreaded",
+          "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+          "identity": {
+            "archname": "x86_64-linux",
+            "ivsize": "8",
+            "ptrsize": "8",
+            "useithreads": null,
+            "usemultiplicity": null,
+            "version": "5.38.2"
+          }
+        },
+        "mode": "build-xs",
+        "probe": "85f0f7b0b79a303ae2467623b0b817e5e1b8ff191649c840aec6a244ac39b3e4",
+        "relocated": [
+          "dependent-fin-ok:2037\n",
+          "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+        ],
+        "resolution": "c58bd04b6874dfcad408304c5ea86ec5c6d36365f2fba501a6092347edf95faf",
+        "traces": {
+          "component": {
+            "archive": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+            "operation": "generated-xs-only",
+            "receipt": "f4503d14d310650f5ac8eb1d81e24b9e54d4a561a032c6386ae857b69880aa3f",
+            "trace": "fb0c48ce9d6a50fe93f44e7618837612b2016dd90cc3f22285942980b901e7bf"
+          },
+          "runtime": {
+            "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+            "operation": "generated-xs-only",
+            "receipt": "ebc5cb156a1d13dda531e572cba12e32ab15435dc6844149cf600dc050b211d4",
+            "trace": "cbfe1b5148a6544f8a00f5c55e5e538068136abe22dc1edfcdee36b4512a1416"
+          }
+        }
+      }
+    ],
+    "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+  },
+  "entries": [
+    {
+      "artifacts": [
+        {
+          "bytes": 62452,
+          "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+          "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52"
+        }
+      ],
+      "ecosystem": "cpan",
+      "name": "LeanBridge-DependentFin",
+      "profile": "native-library-v1",
+      "requires": [
+        {
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "target": "cpan",
+      "version": "1.000"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51423155,
+          "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+          "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        }
+      ],
+      "ecosystem": "cpan",
+      "name": "LeanBridge-Runtime",
+      "profile": "native-library-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "target": "cpan",
+      "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+    }
+  ],
+  "hosted": {
+    "attempt": 1,
+    "job": 148303338891,
+    "run": 48303958429
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "interpreters": {
+    "5.36.3-threaded": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+    "5.36.3-unthreaded": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+    "5.38.2-threaded": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+    "5.38.2-unthreaded": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c"
+  },
+  "log": "99ccb7e3b784327983c3f47a516b8b6167c346037f8658aa80308a34452c532a",
+  "producer": {
+    "captures": [],
+    "comparison": "9f26cefc64765ba5fed9be05237dd3599aebe1b40496263fc626ca0a1d330f53",
+    "group": "7f394ea2571112e4ec376874b98a426786069ef0bbee00d222988237d7e73773",
+    "observations": [
+      {
+        "original": "016540daa0fd9bc464db9c6c7e19bc23e5649747d1393489df4500fe7ba85348",
+        "semantic": "a465d15ae8d8da6e5bfc9572cab1aacfe8eb976915b0143405fb3dffb2fb633d"
+      },
+      {
+        "original": "4f655dfd4322f81b6d7a2d25a1aaf29db1a3f5b171b9c3f8ac3c8eeab4d6826e",
+        "semantic": "a465d15ae8d8da6e5bfc9572cab1aacfe8eb976915b0143405fb3dffb2fb633d"
+      }
+    ],
+    "verifier": "c1e3208234ca3012ee8ae1c30397b99b3e576771"
+  },
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "release": {
+    "archives": {
+      "component": {
+        "bytes": 62452,
+        "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+        "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52"
+      },
+      "runtime": {
+        "bytes": 51423155,
+        "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+        "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+      }
+    },
+    "binding": "a78dcaadd9e5db0e65a0781564d02f5473faf2859792349477a6ec190337680f",
+    "contract": {
+      "DependentFin.label": {
+        "parameters": [
+          null,
+          null,
+          {
+            "kind": "fin-parameter",
+            "parameter": 1
+          },
+          null
+        ],
+        "result": null
+      },
+      "DependentFin.mirror": {
+        "parameters": [
+          null,
+          {
+            "kind": "fin-parameter",
+            "parameter": 0
+          }
+        ],
+        "result": null
+      }
+    },
+    "model": "355c18c11c1b4ef9af078a8f5811a919f474ad801203fa47e536682a8316888f",
+    "receipt": "ba1761aa3a731d6ddf306a597dcafc74464cdb70a17a0aab4b77b5cf6daeeb6e",
+    "sourceTree": "dc8671439dae4f0fc2027fcdd5cfe73059672cfe102b6a0b60d3957b67d12d19"
+  },
+  "route": "reviewed-ir",
+  "scope": "stock-cpan-signature-control",
+  "stock": [
+    {
+      "abi": "5.36.3-threaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    },
+    {
+      "abi": "5.36.3-unthreaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    },
+    {
+      "abi": "5.38.2-threaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    },
+    {
+      "abi": "5.38.2-unthreaded",
+      "resolutions": [
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        },
+        {
+          "entries": [
+            {
+              "dist": "LeanBridge-DependentFin-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz",
+              "module": "LeanBridge::DependentFin",
+              "path": "archives/LeanBridge-DependentFin-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167ecc56097b70113dae6e0aaed7402af00af4c6e61ef814785138531b5bba52",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "740f527405f18ceefb68b09cf30ebed250f7a409097fec21ad4ea83f0ea59b97",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-DependentFin-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::DependentFin\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-DependentFin-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-DependentFin-1.000 ... OK\nBuilding and testing LeanBridge-DependentFin-1.000 ... OK\nSuccessfully installed LeanBridge-DependentFin-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::DependentFin"
+          ],
+          "source": "7ccd471a7af3d39de67df38e3384ac74cdea2282b4484c980638125e9793d92c"
+        }
+      ],
+      "tools": [
+        "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+        "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+      ]
+    }
+  ],
+  "suite": "dependent",
+  "upload": {
+    "bytes": 103302438,
+    "digest": "sha256:cee29958b600f7cb07820473365f9ff8e2da2c1dd763369da1b2d5a662db7a9e",
+    "id": 16286299721
+  }
+}

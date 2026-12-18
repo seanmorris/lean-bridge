@@ -1,0 +1,236 @@
+{
+  "group": "php-native",
+  "hosted": {
+    "attempt": 1,
+    "job": 148462781233,
+    "run": 48348670530,
+    "uploads": {
+      "control": {
+        "bytes": 325480,
+        "digest": "sha256:d2d6103c0b08fd48aed52b8247a964ca18929d503f5ea75e60f5c260d13b0d49",
+        "upload": 16307838986
+      },
+      "first-ordinary": {
+        "bytes": 154231717,
+        "digest": "sha256:2b8a281de9da1cde151aa3f38125dbda8a1e3c83b8257c155cedb37d7a0a9ac7",
+        "upload": 16308526993
+      },
+      "first-reviewed": {
+        "bytes": 154243485,
+        "digest": "sha256:8aced2c1d313e2ed9c4a732d1a09af1b9657b8e038d53e517926bd4811ebd628",
+        "upload": 16308172146
+      },
+      "second-ordinary": {
+        "bytes": 154231717,
+        "digest": "sha256:938c4bf936188308a367e8e7b3e66e1fa321a64f60a3f9a274fdb0e2c51c9b51",
+        "upload": 16308057227
+      },
+      "second-reviewed": {
+        "bytes": 154243485,
+        "digest": "sha256:7bca00c6df27d691505f0d3cb16b1ec6b230c9c63ac0d5148301094002d96c3d",
+        "upload": 16307812320
+      }
+    }
+  },
+  "producer": "03f00d3da66e4562d12e07af33f607effce1ec0554b93fcc7cb55bdc67669071",
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "rows": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51373206,
+          "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+          "sha256": "c50383f7d77c87950d4cedfa8d6635e3c2eada946f3e202956ca65de8fa78281"
+        }
+      ],
+      "host": "php-native",
+      "receipt": "51f76977696e6fc1626b4e81c533869919b66553a4ed66ed15fdb7a79714ee34",
+      "results": [
+        {
+          "caller": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080",
+          "kind": "valid",
+          "trace": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/finreplies": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/finreplies": "1.0.0"
+            }
+          }
+        },
+        {
+          "caller": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+          "kind": "bounds",
+          "trace": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/finreplies": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/finreplies": "1.0.0"
+            }
+          }
+        }
+      ],
+      "route": "ordinary-source"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51377105,
+          "path": "archives/lean-bridge-finreplies-1.0.0-linux-x86_64.zip",
+          "sha256": "83a6f9494488eda519d41b80e44e82c3a8fd978f8e0292be7d5dc5c0217b2348"
+        }
+      ],
+      "host": "php-native",
+      "receipt": "f20f5752c2eb65bda925420c1651618f6278b853e6aa481bba0cdca497e05eff",
+      "results": [
+        {
+          "caller": "b90fb9e37ed8dae6920382f1078a248fc905d2b7343bee3bfef313b08c952080",
+          "kind": "valid",
+          "trace": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/finreplies": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-valid:8\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/finreplies": "1.0.0"
+            }
+          }
+        },
+        {
+          "caller": "a5d1d4c883780c0d0047cb92747c9170dac6e48ba589f686a0ae96ce7ebe6613",
+          "kind": "bounds",
+          "trace": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "lean-bridge/finreplies": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                },
+                "weak": {
+                  "api": "462e39e7c7cfe3174669673f41c4b83fa298d2b78cb97191c942a5f58d863802",
+                  "component": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+                  "stdout": "option-fin-bounds:6-refused:6-recovered:continuation-suppressed\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "lean-bridge/finreplies": "1.0.0"
+            }
+          }
+        }
+      ],
+      "route": "reviewed-ir"
+    }
+  ],
+  "scope": "independent-installed-optional-fin-replies"
+}

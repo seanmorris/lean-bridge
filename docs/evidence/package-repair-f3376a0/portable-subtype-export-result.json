@@ -1,0 +1,116 @@
+{
+  "parent": "8b55b211a8bd5bbf8b137423d2d864d3acfc153923e8a3f0d0bb424b45a89b4e",
+  "positions": [
+    "python/subtype/ordinary-source/result",
+    "python/subtype/reviewed-ir/result",
+    "ruby/subtype/ordinary-source/result",
+    "ruby/subtype/reviewed-ir/result",
+    "rust/subtype/ordinary-source/result",
+    "rust/subtype/reviewed-ir/result"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": {
+    "ordinary": {
+      "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+      "clients": {
+        "python": [
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "floor": "3.11.18",
+            "observations": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+            "probe": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872"
+          },
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "floor": "3.12.16",
+            "observations": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+            "probe": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+            "floor": "ruby",
+            "observations": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+            "probe": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+            "floor": "rust",
+            "observations": "a050b71ac350c5d1ed59b376c18b437f3cd350245c7cb35b04c81a3740ac9440",
+            "probe": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5"
+          }
+        ]
+      },
+      "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+      "receipt": "1d80ef4957e4902134068934dfa5944d43dedd799a101c213d0bd597a6ffbab8",
+      "site": {
+        "carrier": {
+          "kind": "primitive",
+          "name": "nat"
+        },
+        "declaration": "lean:CallbackSubtypes.callHost",
+        "position": "result",
+        "refinement": {
+          "constructor": null,
+          "kind": "subtype"
+        }
+      },
+      "upload": 16611286150
+    },
+    "reviewed": {
+      "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+      "clients": {
+        "python": [
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "floor": "3.11.18",
+            "observations": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+            "probe": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872"
+          },
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "floor": "3.12.16",
+            "observations": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+            "probe": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+            "floor": "ruby",
+            "observations": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+            "probe": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+            "floor": "rust",
+            "observations": "a050b71ac350c5d1ed59b376c18b437f3cd350245c7cb35b04c81a3740ac9440",
+            "probe": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5"
+          }
+        ]
+      },
+      "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+      "receipt": "08d5bb3929cba7e05b8ba495c480fec73c2eebe6dd795551bdd6e957466f0375",
+      "site": {
+        "carrier": {
+          "kind": "primitive",
+          "name": "nat"
+        },
+        "declaration": "lean:CallbackSubtypes.callHost",
+        "position": "result",
+        "refinement": {
+          "constructor": null,
+          "kind": "subtype"
+        }
+      },
+      "upload": 16611770099
+    }
+  },
+  "scope": "repaired-positive-subtype-export-result",
+  "source": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6"
+}

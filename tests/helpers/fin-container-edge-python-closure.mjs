@@ -184,16 +184,19 @@ export const runFinContainerEdgePython = async (context, args, cwd, environment 
  * @param options.archive - Original wheel path.
  * @param options.archiveSha256 - Package-set digest of that wheel.
  * @param options.receiptPath - Original receipt member, defaulting to the Fin edge fixture.
+ * @param [options.installByName] - Optional stock resolver; the pre-install baseline and archive closure still apply.
  */
-export const installFinContainerEdgePython = async ({ baseCommand, root, archive, archiveSha256, receiptPath = "lean_fincontainers/lean_bridge/package-receipt.json" }) => {
+export const installFinContainerEdgePython = async ({ baseCommand, root, archive, archiveSha256, receiptPath = "lean_fincontainers/lean_bridge/package-receipt.json", installByName }) => {
 	assert.equal(sha256(await readFile(archive)), archiveSha256, "original Python wheel drift");
 	safePath(receiptPath);
 	const member = await runCopied("/usr/bin/unzip", ["-p", archive, receiptPath], root);
 	assert.equal(member.stderr, "");
 	const context = await createFinContainerEdgePythonEnvironment({ baseCommand, venv: join(root, "venv"), cwd: root });
 	await verifyFinContainerEdgePythonEnvironment(context);
-	await runUncached(join(context.venv, "bin/python"), ["-m", "pip", "--isolated", "install", "--no-index", "--no-deps", "--no-cache-dir", "--no-compile", archive], root, copiedCleanEnvironment);
+	const runPip = args => runUncached(join(context.venv, "bin/python"), ["-m", "pip", "--isolated", ...args], root, copiedCleanEnvironment);
+	const resolution = installByName ? await installByName({ root, archive, archiveSha256, runPip }) : null;
+	if(!installByName) await runPip(["install", "--no-index", "--no-deps", "--no-cache-dir", "--no-compile", archive]);
 	assert.equal(sha256(await readFile(archive)), archiveSha256, "Python wheel must not change during installation");
 	const installed = await attachFinContainerEdgePythonPackage(context, { receiptPath, receiptBytes: member.stdout });
-	return { context: installed, run: (args, cwd, environment) => runFinContainerEdgePython(installed, args, cwd, environment) };
+	return { context: installed, run: (args, cwd, environment) => runFinContainerEdgePython(installed, args, cwd, environment), ...(installByName ? { resolution } : {}) };
 };

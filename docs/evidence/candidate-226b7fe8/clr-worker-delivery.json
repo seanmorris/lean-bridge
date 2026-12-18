@@ -1,0 +1,486 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "closure": {
+    "ordinary": {
+      "LeanBridge.Workshop.dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+      "runtimes/linux-x64/native/liblb_dotnet_host_eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c.so": "8e45046b7927da4ea566cbacf41a5f73f2aeeb4d9503084a9f72a7b98a823ee1",
+      "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+      "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+      "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+      "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+    },
+    "peer": {
+      "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+      "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+      "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+      "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+      "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+      "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+    },
+    "reviewed": {
+      "LeanBridge.Workshop.dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+      "runtimes/linux-x64/native/liblb_dotnet_host_df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c.so": "47987bd71b31423728595c222d68c57fc4c8b606e6ba0c7c60936db7027a7a8c",
+      "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+      "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+      "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+      "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+    }
+  },
+  "comparison": "c5da7e8bb4c56f4cd3550308e9efb6c41a6342ffc0c4ac3842af2a7d0b983e37",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 2813,
+    "digest": "sha256:6935af19fad426d6ee822ce78e0cc2165c57c7901d2038e245afa74c3b967818",
+    "job": 148237378570,
+    "run": 48285054632,
+    "upload": 16272898555
+  },
+  "log": "0e7f2f7fcd791ce43acf84ad7487410341d33c5c87db03d52b11258107659cb9",
+  "report": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "donor": "b135049419f9035eacc75b94d4b41a1679527ce13dd5de22b89a0364ec51c1de",
+    "ids": {
+      "first-ordinary": {
+        "bytes": 51486452,
+        "digest": "sha256:a38fbd588264bd8e616673556c57044a27654c3d5adf546d7b454144d5e5ca3e",
+        "upload": 16270869297
+      },
+      "first-peer": {
+        "bytes": 51486206,
+        "digest": "sha256:4e03c87b7eb34b68990183a9fb2879521cb1235ca735a2c3441d5767b36eee1c",
+        "upload": 16272776536
+      },
+      "first-reviewed": {
+        "bytes": 51486563,
+        "digest": "sha256:658868b4b888f9f735c69147f50f8f2472aa6cc24f73cc8589a8f1bf7e5c6a09",
+        "upload": 16272081703
+      },
+      "second-ordinary": {
+        "bytes": 51486452,
+        "digest": "sha256:f43a216cb656bbfa871ba7fd46a012f53c63932dc852d5be9510f391ef73f913",
+        "upload": 16272596034
+      },
+      "second-peer": {
+        "bytes": 51486206,
+        "digest": "sha256:28f84b98b92406c12e7be5da5f0a15687e9a89d7c8b67c62145f7b956fa388b7",
+        "upload": 16272052904
+      },
+      "second-reviewed": {
+        "bytes": 51486563,
+        "digest": "sha256:f1497e7148fbe9cda0688748348941955cd7669016e6f1e7c32ce4e6f2f39169",
+        "upload": 16272931300
+      }
+    },
+    "inputs": {
+      "Audit.cs": "aa5bb1391377472075d9ba816fdbf75f65973edac8ba7df44d80da38451a74f9",
+      "Delivery.cs": "4dd97c0a4ac36e3df563effe20df0eba9f7dc6ebc00c3dc46e5651beb2f65c59",
+      "Installed.cs": "4bb58774589bdda1c793c23c2efd43741f536afe8d6326eb3f6fce337f127fd1"
+    },
+    "project": "c7c649de1053c6cbedbc7a89533942f13f7314d024dea699b34c0cb82b84ceec",
+    "records": {
+      "first": {
+        "ordinary": {
+          "expectedFiles": {
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+            "runtimes/linux-x64/native/liblb_dotnet_host_eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c.so": "8e45046b7927da4ea566cbacf41a5f73f2aeeb4d9503084a9f72a7b98a823ee1",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "files": {
+            "Client.deps.json": "8e023ce12eb87dbb9ca61e45dc4078bfd263dc34b18930377a3169a9fa2c23ba",
+            "Client.dll": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+            "Client.runtimeconfig.json": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df",
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+            "runtimes/linux-x64/native/liblb_dotnet_host_eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c.so": "8e45046b7927da4ea566cbacf41a5f73f2aeeb4d9503084a9f72a7b98a823ee1",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "outputs": {
+            "installed": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            },
+            "relocated": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            }
+          },
+          "restored": {
+            "ordinary": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+            "peer": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          }
+        },
+        "reviewed": {
+          "expectedFiles": {
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+            "runtimes/linux-x64/native/liblb_dotnet_host_df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c.so": "47987bd71b31423728595c222d68c57fc4c8b606e6ba0c7c60936db7027a7a8c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "files": {
+            "Client.deps.json": "6a64196ab73c29e9fabefcd4b659f35f79082e5c492c9976d63a734697bc8cf0",
+            "Client.dll": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+            "Client.runtimeconfig.json": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df",
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+            "runtimes/linux-x64/native/liblb_dotnet_host_df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c.so": "47987bd71b31423728595c222d68c57fc4c8b606e6ba0c7c60936db7027a7a8c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "outputs": {
+            "installed": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            },
+            "relocated": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            }
+          },
+          "restored": {
+            "peer": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+            "reviewed": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          }
+        }
+      },
+      "second": {
+        "ordinary": {
+          "expectedFiles": {
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+            "runtimes/linux-x64/native/liblb_dotnet_host_eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c.so": "8e45046b7927da4ea566cbacf41a5f73f2aeeb4d9503084a9f72a7b98a823ee1",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "files": {
+            "Client.deps.json": "8e023ce12eb87dbb9ca61e45dc4078bfd263dc34b18930377a3169a9fa2c23ba",
+            "Client.dll": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+            "Client.runtimeconfig.json": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df",
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+            "runtimes/linux-x64/native/liblb_dotnet_host_eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c.so": "8e45046b7927da4ea566cbacf41a5f73f2aeeb4d9503084a9f72a7b98a823ee1",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "outputs": {
+            "installed": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            },
+            "relocated": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            }
+          },
+          "restored": {
+            "ordinary": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+            "peer": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          }
+        },
+        "reviewed": {
+          "expectedFiles": {
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+            "runtimes/linux-x64/native/liblb_dotnet_host_df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c.so": "47987bd71b31423728595c222d68c57fc4c8b606e6ba0c7c60936db7027a7a8c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "files": {
+            "Client.deps.json": "6a64196ab73c29e9fabefcd4b659f35f79082e5c492c9976d63a734697bc8cf0",
+            "Client.dll": "ff772134b029bc506f77828f14c2b169b742ae9515bccdb6679b031e0d724bec",
+            "Client.runtimeconfig.json": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df",
+            "LeanBridge.Peer.dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+            "LeanBridge.Workshop.dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+            "runtimes/linux-x64/native/liblb_dotnet_host_df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c.so": "47987bd71b31423728595c222d68c57fc4c8b606e6ba0c7c60936db7027a7a8c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec.so": "cf6ab689e2a561e7ed71e5914a059d74cf4c9d37153a752a671ca666b1ba895c",
+            "runtimes/linux-x64/native/liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c",
+            "runtimes/linux-x64/native/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "outputs": {
+            "installed": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            },
+            "relocated": {
+              "ab": [
+                "retired native drain: 0 -> 0",
+                "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "ba": [
+                "retired native drain: 0 -> 0",
+                "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement"
+              ],
+              "delivery": [
+                "C#: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after a late callback"
+              ],
+              "shutdown": [
+                "owner shutdown cancelled outstanding work; both bindings survived"
+              ]
+            }
+          },
+          "restored": {
+            "peer": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+            "reviewed": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          }
+        }
+      }
+    },
+    "schemaVersion": 1,
+    "site": {
+      "ordinary": {
+        "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+        "sites": {
+          "Workers.echo": {
+            "effect": "pure",
+            "errors": [],
+            "mode": "promise"
+          },
+          "Workers.outcome": {
+            "effect": "pure",
+            "errors": [],
+            "mode": "promise"
+          },
+          "Workers.recover": {
+            "effect": "BaseIO",
+            "errors": [
+              "error:TaskIO.Error",
+              "error:DotNetCallbackException"
+            ],
+            "mode": "promise"
+          },
+          "Workers.reject": {
+            "effect": "EIO",
+            "errors": [
+              "error:EIO.Workers.reject"
+            ],
+            "mode": "promise"
+          },
+          "Workers.relay": {
+            "effect": "BaseIO",
+            "errors": [
+              "error:TaskIO.Error",
+              "error:DotNetCallbackException"
+            ],
+            "mode": "promise"
+          },
+          "Workers.scalar": {
+            "effect": "pure",
+            "errors": [],
+            "mode": "promise"
+          },
+          "Workshop.mapped": {
+            "effect": "EIO",
+            "errors": [
+              "error:EIO.Workshop.mapped"
+            ],
+            "mode": "value"
+          },
+          "Workshop.read": {
+            "effect": "IO",
+            "errors": [
+              "error:IO.Error",
+              "error:DotNetHostException"
+            ],
+            "mode": "value"
+          },
+          "Workshop.update": {
+            "effect": "IO",
+            "errors": [
+              "error:IO.Error",
+              "error:DotNetHostException"
+            ],
+            "mode": "value"
+          }
+        }
+      },
+      "reviewed": {
+        "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+        "sites": {
+          "Workers.echo": {
+            "effect": "pure",
+            "errors": [],
+            "mode": "promise"
+          },
+          "Workers.outcome": {
+            "effect": "pure",
+            "errors": [],
+            "mode": "promise"
+          },
+          "Workers.recover": {
+            "effect": "BaseIO",
+            "errors": [
+              "error:TaskIO.Error",
+              "error:DotNetCallbackException"
+            ],
+            "mode": "promise"
+          },
+          "Workers.reject": {
+            "effect": "EIO",
+            "errors": [
+              "error:EIO.Workers.reject"
+            ],
+            "mode": "promise"
+          },
+          "Workers.relay": {
+            "effect": "BaseIO",
+            "errors": [
+              "error:TaskIO.Error",
+              "error:DotNetCallbackException"
+            ],
+            "mode": "promise"
+          },
+          "Workers.scalar": {
+            "effect": "pure",
+            "errors": [],
+            "mode": "promise"
+          },
+          "Workshop.mapped": {
+            "effect": "EIO",
+            "errors": [
+              "error:EIO.Workshop.mapped"
+            ],
+            "mode": "value"
+          },
+          "Workshop.read": {
+            "effect": "IO",
+            "errors": [
+              "error:IO.Error",
+              "error:DotNetHostException"
+            ],
+            "mode": "value"
+          },
+          "Workshop.update": {
+            "effect": "IO",
+            "errors": [
+              "error:IO.Error",
+              "error:DotNetHostException"
+            ],
+            "mode": "value"
+          }
+        }
+      }
+    },
+    "tools": {
+      "binary": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+      "version": "8.0.424",
+      "versions": {
+        "host/fxr": "8.0.30",
+        "shared/Microsoft.NETCore.App": "8.0.30"
+      }
+    },
+    "verifier": "cc383a0d6f0aae486ae29beb926c20b511126be9"
+  },
+  "schemaVersion": 1,
+  "scope": "installed-clr-worker-delivery",
+  "verifier": "cc383a0d6f0aae486ae29beb926c20b511126be9"
+}

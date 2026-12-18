@@ -1,0 +1,818 @@
+{
+  "comparison": "e2381fbe908380b68c62606669ff27718b32b81a2a378ac4a7bb5e221810be09",
+  "hosted": {
+    "attempt": 1,
+    "job": 151349836768,
+    "run": 49198402044
+  },
+  "log": "4a168256691560b8ef15dca0705ff851968ba8007df70d1a7670427453338e5c",
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "records": {
+    "ordinary-source": {
+      "group": {
+        "bounds": {
+          "java": "b79bc1ef5d9ec91f322a8f51a24f2faba3608ea5c34e64f2039bdbf246e2d2e6",
+          "kotlin": "e40b4e0f4325e136b34024a9e3dab0c77fa847c224c4bc0a760e7471557fff7f"
+        },
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "route": "ordinary-source",
+        "sources": {
+          "tests/fixtures/onboarding/structural-subtypes/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/structural-subtypes/StructuralSubtypes.lean": "a5c559c1122a1bdc2a2264b2d1a0f5987b71fcbb1fddd400948f34a0cb211a5f",
+          "tests/fixtures/onboarding/structural-subtypes/lakefile.toml": "16a51fbc493627ffd1a5beebdccbe577039cc22ce333e4233417444417cf188f",
+          "tests/fixtures/onboarding/structural-subtypes/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/structural-subtypes/package.json": "5cc3610c19032e010e0c18c017695d0a2f16b46828effec79bb5089ccf1932df",
+          "tests/fixtures/structural-subtype-consumers/java.java": "7bf6e5ff3fa29dd3ba99ab24de8462b64505725714cf1be9eb02e975a4b86139",
+          "tests/fixtures/structural-subtype-consumers/kotlin.kt": "9d7aa11c5bd5ee6e6cbde812678f0f4bef93397813c6b921fa5fc7caa12c4855",
+          "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+          "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+          "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+          "tests/helpers/structural-subtype-installed-fixture.mjs": "16d18c3362aa99625c20f82ba6662990483b6ac4f845e34de79605085c96fbed",
+          "tests/helpers/structural-subtype-jvm-fixture.mjs": "2eec1365091697ccdebbc5e8a92d8da22eb0b3dcc4a6860d72c6dd94ab6c73b1",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "verifier:Boundary.java": "b79bc1ef5d9ec91f322a8f51a24f2faba3608ea5c34e64f2039bdbf246e2d2e6",
+          "verifier:Boundary.kt": "e40b4e0f4325e136b34024a9e3dab0c77fa847c224c4bc0a760e7471557fff7f"
+        },
+        "tools": {
+          "javac": "javac 22.0.2"
+        },
+        "trials": [
+          {
+            "original": "929852f10b850f1f48c161cf9652cc4713e5e496be817035a53ba3e8e1851255",
+            "semantic": "9a044c5519c05b8b86f6fde6f7ec757eeccf56bbd1bf74a88c080f7c22ee0cfe"
+          },
+          {
+            "original": "4e8bc037eae1d333c1d3f3941e1a64ec9bc25949286af9fa44b301d57213303f",
+            "semantic": "9a044c5519c05b8b86f6fde6f7ec757eeccf56bbd1bf74a88c080f7c22ee0cfe"
+          }
+        ],
+        "verifier": "1bd6b0dca107e05ac53c1b7ef3576118ab33d3cd"
+      },
+      "passes": [
+        {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51480501,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "author": "62682e89919899900655a93f16361d23ded3f114ef6e81cd50409743334b454c",
+            "binding": "ada77a8eae11eda942361638943796ac6ef32c8f14eade7a25b631f306567fb5",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "7eea6545589598e79c8bf5642a53a651306ad0dcfbb6893b161cda8ab21dfc2e",
+            "model": "b76a8c07fcbb0c1b93efc91ea8b53b9b81f7e98bd042213f7a1ccc1c2533de98",
+            "output": "410a66f39f6f61f97fd8322bba0bbf1dea868d771aa7feb37d875a2bf9eb75bc",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "3ccdd39d86befa8fa375afd7bc4bf5d6aa9087a488bec0c5ed3bd51cd1b6d446",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven"
+            ],
+            "tree": "9422a32b806c8cd14d7c6efa83fe9c6296700fdc20365c6cee2d089e3c89d029"
+          },
+          "inner": "2e33338c280b4d3a3905db4bbdb7bd85178c414c2d38cf99175b2bdac71a71ec",
+          "observations": {
+            "java": {
+              "archive": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e",
+              "callers": [
+                "7bf6e5ff3fa29dd3ba99ab24de8462b64505725714cf1be9eb02e975a4b86139",
+                "b79bc1ef5d9ec91f322a8f51a24f2faba3608ea5c34e64f2039bdbf246e2d2e6"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e",
+              "callers": [
+                "9d7aa11c5bd5ee6e6cbde812678f0f4bef93397813c6b921fa5fc7caa12c4855",
+                "e40b4e0f4325e136b34024a9e3dab0c77fa847c224c4bc0a760e7471557fff7f"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                }
+              }
+            }
+          },
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51480501,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "binding": "ada77a8eae11eda942361638943796ac6ef32c8f14eade7a25b631f306567fb5",
+            "contract": {
+              "parameters": [
+                {
+                  "constructor": "StructuralSubtypes.checkedPositive",
+                  "kind": "subtype"
+                }
+              ],
+              "result": {
+                "constructor": null,
+                "kind": "subtype"
+              }
+            },
+            "model": "b76a8c07fcbb0c1b93efc91ea8b53b9b81f7e98bd042213f7a1ccc1c2533de98",
+            "receipt": "3ccdd39d86befa8fa375afd7bc4bf5d6aa9087a488bec0c5ed3bd51cd1b6d446",
+            "sourceTree": "9422a32b806c8cd14d7c6efa83fe9c6296700fdc20365c6cee2d089e3c89d029"
+          }
+        },
+        {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51480501,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "author": "8946486bedffeebfb7323be72c6470d66b8c03cbfc0bc626a8231485cf322af6",
+            "binding": "ada77a8eae11eda942361638943796ac6ef32c8f14eade7a25b631f306567fb5",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "7eea6545589598e79c8bf5642a53a651306ad0dcfbb6893b161cda8ab21dfc2e",
+            "model": "b76a8c07fcbb0c1b93efc91ea8b53b9b81f7e98bd042213f7a1ccc1c2533de98",
+            "output": "4fd391cf1658c73278dc8c5a19c2d3925e1bd34203c73e605234aa7f6ad2693a",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "3ccdd39d86befa8fa375afd7bc4bf5d6aa9087a488bec0c5ed3bd51cd1b6d446",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven"
+            ],
+            "tree": "9422a32b806c8cd14d7c6efa83fe9c6296700fdc20365c6cee2d089e3c89d029"
+          },
+          "inner": "2e33338c280b4d3a3905db4bbdb7bd85178c414c2d38cf99175b2bdac71a71ec",
+          "observations": {
+            "java": {
+              "archive": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e",
+              "callers": [
+                "7bf6e5ff3fa29dd3ba99ab24de8462b64505725714cf1be9eb02e975a4b86139",
+                "b79bc1ef5d9ec91f322a8f51a24f2faba3608ea5c34e64f2039bdbf246e2d2e6"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e",
+              "callers": [
+                "9d7aa11c5bd5ee6e6cbde812678f0f4bef93397813c6b921fa5fc7caa12c4855",
+                "e40b4e0f4325e136b34024a9e3dab0c77fa847c224c4bc0a760e7471557fff7f"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                }
+              }
+            }
+          },
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51480501,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "binding": "ada77a8eae11eda942361638943796ac6ef32c8f14eade7a25b631f306567fb5",
+            "contract": {
+              "parameters": [
+                {
+                  "constructor": "StructuralSubtypes.checkedPositive",
+                  "kind": "subtype"
+                }
+              ],
+              "result": {
+                "constructor": null,
+                "kind": "subtype"
+              }
+            },
+            "model": "b76a8c07fcbb0c1b93efc91ea8b53b9b81f7e98bd042213f7a1ccc1c2533de98",
+            "receipt": "3ccdd39d86befa8fa375afd7bc4bf5d6aa9087a488bec0c5ed3bd51cd1b6d446",
+            "sourceTree": "9422a32b806c8cd14d7c6efa83fe9c6296700fdc20365c6cee2d089e3c89d029"
+          }
+        }
+      ],
+      "stock": {
+        "java": [
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "7bf6e5ff3fa29dd3ba99ab24de8462b64505725714cf1be9eb02e975a4b86139"
+          },
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "b79bc1ef5d9ec91f322a8f51a24f2faba3608ea5c34e64f2039bdbf246e2d2e6"
+          }
+        ],
+        "kotlin": [
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "9d7aa11c5bd5ee6e6cbde812678f0f4bef93397813c6b921fa5fc7caa12c4855"
+          },
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "80c6aabc11a1d26a1ae2f1384e2306ad5274ef70a4be422bc90971f2e9547b5e"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "e40b4e0f4325e136b34024a9e3dab0c77fa847c224c4bc0a760e7471557fff7f"
+          }
+        ]
+      },
+      "upload": {
+        "bytes": 103243526,
+        "digest": "sha256:60e6facd010198ced6ffc2a47d8547471fa41ea2cb5e29b321f7eac0f4209448",
+        "id": 16711642635
+      }
+    },
+    "reviewed-ir": {
+      "group": {
+        "bounds": {
+          "java": "b79bc1ef5d9ec91f322a8f51a24f2faba3608ea5c34e64f2039bdbf246e2d2e6",
+          "kotlin": "e40b4e0f4325e136b34024a9e3dab0c77fa847c224c4bc0a760e7471557fff7f"
+        },
+        "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "route": "reviewed-ir",
+        "sources": {
+          "tests/fixtures/onboarding/structural-subtypes/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/onboarding/structural-subtypes/StructuralSubtypes.lean": "a5c559c1122a1bdc2a2264b2d1a0f5987b71fcbb1fddd400948f34a0cb211a5f",
+          "tests/fixtures/onboarding/structural-subtypes/lakefile.toml": "16a51fbc493627ffd1a5beebdccbe577039cc22ce333e4233417444417cf188f",
+          "tests/fixtures/onboarding/structural-subtypes/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/onboarding/structural-subtypes/package.json": "5cc3610c19032e010e0c18c017695d0a2f16b46828effec79bb5089ccf1932df",
+          "tests/fixtures/structural-subtype-consumers/java.java": "7bf6e5ff3fa29dd3ba99ab24de8462b64505725714cf1be9eb02e975a4b86139",
+          "tests/fixtures/structural-subtype-consumers/kotlin.kt": "9d7aa11c5bd5ee6e6cbde812678f0f4bef93397813c6b921fa5fc7caa12c4855",
+          "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+          "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+          "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+          "tests/helpers/structural-subtype-installed-fixture.mjs": "16d18c3362aa99625c20f82ba6662990483b6ac4f845e34de79605085c96fbed",
+          "tests/helpers/structural-subtype-jvm-fixture.mjs": "2eec1365091697ccdebbc5e8a92d8da22eb0b3dcc4a6860d72c6dd94ab6c73b1",
+          "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+          "verifier:Boundary.java": "b79bc1ef5d9ec91f322a8f51a24f2faba3608ea5c34e64f2039bdbf246e2d2e6",
+          "verifier:Boundary.kt": "e40b4e0f4325e136b34024a9e3dab0c77fa847c224c4bc0a760e7471557fff7f"
+        },
+        "tools": {
+          "javac": "javac 22.0.2"
+        },
+        "trials": [
+          {
+            "original": "8324f5c22ee3cf9e6f7f085f80b684bcb7772019c8703a26ec8766fabbc60f4d",
+            "semantic": "0409c8aea1ffdc62c9d7bd4f4ef5b1e3fbcfc74cc85727e3f49d02e828d9e7a6"
+          },
+          {
+            "original": "099c6919994aaff2b340a27e23008bbdb2ecc8918f6dd9da1e7cfc45c9166a74",
+            "semantic": "0409c8aea1ffdc62c9d7bd4f4ef5b1e3fbcfc74cc85727e3f49d02e828d9e7a6"
+          }
+        ],
+        "verifier": "1bd6b0dca107e05ac53c1b7ef3576118ab33d3cd"
+      },
+      "passes": [
+        {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51484394,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "author": "cbd32c57af0edfe95d5d63426dcd9e8eb2b2f352469bf862f01b972bcf30ccb6",
+            "binding": "6a9de92059c27880f9185e7d433afc5530b9e7add0ff94b08d73263e911b70d8",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "76cffa05ec3ce88a34a008d8e99613ea7c6de23501f8a83e8d285769058d6147",
+            "model": "25b12870300fd456980f74d20763c972d3a4c3bd4a96931311d87cd5542dce46",
+            "output": "132cf72073cbbf9dbbc0209dc07a8a93271ff17d47151f7c4b0c24f2179852be",
+            "pass": "first",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "0c3fb259e355bfcdb723ed2022d19cb4a503cf5fb2ccb0fd27c71746d6375fdf",
+            "review": "5ad938bfe31c7a98ac28a2d2b9e5c8fcc855e0886618cbbf4fa9f288a0e78f74",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven"
+            ],
+            "tree": "1f1ccfd6973e1919a5aaee922a169ccc36542add02b854fe9eb5c7c35d202bf4"
+          },
+          "inner": "4dd53932922ef1811322a6229aa91df76e09afd673ba7103ca8ec8eca332a4cf",
+          "observations": {
+            "java": {
+              "archive": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb",
+              "callers": [
+                "0142d969b62e390115782edbcb3fcd6a2c081f7537ea56635bf572dbc744f4a8",
+                "8306b3db4726966e6df326e06be71ece6a156ce7954d87408154c9dcd718059e"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb",
+              "callers": [
+                "37265558430108a73156688990acfd6dcef111f79039b23c1985e5a51294a2ae",
+                "ee0553e5e19eb82b5401cf32a4ab022293734a1c06fa745e41272842fada0600"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                }
+              }
+            }
+          },
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51484394,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "binding": "6a9de92059c27880f9185e7d433afc5530b9e7add0ff94b08d73263e911b70d8",
+            "contract": {
+              "parameters": [
+                {
+                  "constructor": "StructuralSubtypes.checkedPositive",
+                  "kind": "subtype"
+                }
+              ],
+              "result": {
+                "constructor": null,
+                "kind": "subtype"
+              }
+            },
+            "model": "25b12870300fd456980f74d20763c972d3a4c3bd4a96931311d87cd5542dce46",
+            "receipt": "0c3fb259e355bfcdb723ed2022d19cb4a503cf5fb2ccb0fd27c71746d6375fdf",
+            "sourceTree": "1f1ccfd6973e1919a5aaee922a169ccc36542add02b854fe9eb5c7c35d202bf4"
+          }
+        },
+        {
+          "capture": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51484394,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "author": "282b6e6cbc021dfc1cf1cbe16f558285555ef66bbd83694b00951103b251ce6c",
+            "binding": "6a9de92059c27880f9185e7d433afc5530b9e7add0ff94b08d73263e911b70d8",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "76cffa05ec3ce88a34a008d8e99613ea7c6de23501f8a83e8d285769058d6147",
+            "model": "25b12870300fd456980f74d20763c972d3a4c3bd4a96931311d87cd5542dce46",
+            "output": "ab23fc956cbf1da2e36e647eaded348e29c5f2b9805b1fd115fe1ee85d501c39",
+            "pass": "second",
+            "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+            "receipt": "0c3fb259e355bfcdb723ed2022d19cb4a503cf5fb2ccb0fd27c71746d6375fdf",
+            "review": "5ad938bfe31c7a98ac28a2d2b9e5c8fcc855e0886618cbbf4fa9f288a0e78f74",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "targets": [
+              "maven"
+            ],
+            "tree": "1f1ccfd6973e1919a5aaee922a169ccc36542add02b854fe9eb5c7c35d202bf4"
+          },
+          "inner": "4dd53932922ef1811322a6229aa91df76e09afd673ba7103ca8ec8eca332a4cf",
+          "observations": {
+            "java": {
+              "archive": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb",
+              "callers": [
+                "0142d969b62e390115782edbcb3fcd6a2c081f7537ea56635bf572dbc744f4a8",
+                "8306b3db4726966e6df326e06be71ece6a156ce7954d87408154c9dcd718059e"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb",
+              "callers": [
+                "37265558430108a73156688990acfd6dcef111f79039b23c1985e5a51294a2ae",
+                "ee0553e5e19eb82b5401cf32a4ab022293734a1c06fa745e41272842fada0600"
+              ],
+              "checks": 4119,
+              "outputs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                ],
+                [
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "resolution": {
+                "pom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                }
+              }
+            }
+          },
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51484394,
+                  "path": "archives/structuralsubtypes-1.0.0.jar",
+                  "sha256": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+                },
+                {
+                  "bytes": 628,
+                  "path": "archives/structuralsubtypes-1.0.0.pom",
+                  "sha256": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f"
+                }
+              ]
+            },
+            "binding": "6a9de92059c27880f9185e7d433afc5530b9e7add0ff94b08d73263e911b70d8",
+            "contract": {
+              "parameters": [
+                {
+                  "constructor": "StructuralSubtypes.checkedPositive",
+                  "kind": "subtype"
+                }
+              ],
+              "result": {
+                "constructor": null,
+                "kind": "subtype"
+              }
+            },
+            "model": "25b12870300fd456980f74d20763c972d3a4c3bd4a96931311d87cd5542dce46",
+            "receipt": "0c3fb259e355bfcdb723ed2022d19cb4a503cf5fb2ccb0fd27c71746d6375fdf",
+            "sourceTree": "1f1ccfd6973e1919a5aaee922a169ccc36542add02b854fe9eb5c7c35d202bf4"
+          }
+        }
+      ],
+      "stock": {
+        "java": [
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "0142d969b62e390115782edbcb3fcd6a2c081f7537ea56635bf572dbc744f4a8"
+          },
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "8306b3db4726966e6df326e06be71ece6a156ce7954d87408154c9dcd718059e"
+          }
+        ],
+        "kotlin": [
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "37265558430108a73156688990acfd6dcef111f79039b23c1985e5a51294a2ae"
+          },
+          {
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "installed": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+            "resolution": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar": "0c2f3d9bb6a0706ddc4d109cca043b29c170d6542ead7106ab7189383740a7fb"
+              },
+              "consumerPom": "0460cdfddd9eba3b78bc1c45259041b67cfc2c3848de2528b6bed78900d25d4c",
+              "direct": [
+                "org.leanbridge:structuralsubtypes:1.0.0"
+              ],
+              "installedPom": "dfb79cfdea80cfaca727d027e1fb25dbbeabff4eea3e776de668f897156b5a3f",
+              "paths": [
+                "org/leanbridge/structuralsubtypes/1.0.0/structuralsubtypes-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            },
+            "source": "ee0553e5e19eb82b5401cf32a4ab022293734a1c06fa745e41272842fada0600"
+          }
+        ]
+      },
+      "upload": {
+        "bytes": 103361888,
+        "digest": "sha256:c4d1a41c350312219d9379afa776a9f3fb12cac8d8de64cc5236ae53e5cd590a",
+        "id": 16711753035
+      }
+    }
+  },
+  "scope": "installed-jvm-direct-subtype-parameters",
+  "verifier": "1bd6b0dca107e05ac53c1b7ef3576118ab33d3cd"
+}

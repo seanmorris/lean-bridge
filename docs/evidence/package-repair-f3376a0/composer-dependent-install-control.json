@@ -1,0 +1,251 @@
+{
+  "comparison": "a0de861c785cd5e37bda1d9bbdbcdc3a5b280251295fffa5eeec1c051897ae9c",
+  "history": "32b2d447c0bfc247a3ac884e38d050cba31fce6a35008810b2a9065b509f9b4c",
+  "hosted": {
+    "attempt": 1,
+    "job": 148229566310,
+    "run": 48282814093,
+    "uploads": {
+      "defaults-ordinary-source": {
+        "bytes": 102922655,
+        "digest": "sha256:62eefad393172ec02cb03df2ea2f0ca1d70ecbac21036e5fa6952497d72ffd2d",
+        "upload": 16272018330
+      },
+      "defaults-reviewed-ir": {
+        "bytes": 103015233,
+        "digest": "sha256:dd24e3432e740410f0f34af2cd77c6ea9ccca90bee743ede9800dadb3ea91d55",
+        "upload": 16273076895
+      },
+      "dependent-ordinary-source": {
+        "bytes": 102757383,
+        "digest": "sha256:8404d1179c51cf6da6e0269b103ddf6ff9b91d22d7cc9e7593d850ec2bd9fe34",
+        "upload": 16271899645
+      },
+      "dependent-reviewed-ir": {
+        "bytes": 102782387,
+        "digest": "sha256:d85aa9ee2339cf1a3d06e6e534de8755502785fad40122fe9943b35464da1723",
+        "upload": 16274096137
+      },
+      "specializations-ordinary-source": {
+        "bytes": 102858459,
+        "digest": "sha256:46bb55ad39d4d1dd8d282400b97392c59c2b5cb15f445c1bec115a9a6ec12b3c",
+        "upload": 16273752684
+      },
+      "specializations-reviewed-ir": {
+        "bytes": 102941639,
+        "digest": "sha256:eeb2a233771689d44e39dc166c51ebfa74f6409b98abdfd7dd793d7d20f96e7f",
+        "upload": 16273737613
+      }
+    }
+  },
+  "installs": [
+    {
+      "archive": {
+        "bytes": 51343323,
+        "path": "archives/example-dependentfin-1.0.0-linux-x86_64.zip",
+        "sha256": "e7ff6be06859bdaddeb7f7701ed2b7f12bac296f80b77d154e766d20660c5d7a"
+      },
+      "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+      "observations": [
+        {
+          "caller": "original",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/dependentfin": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/dependentfin": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "b375a2f0293a7c424f2ef48c5590f5e3c958d61249a64fa73d871f40145e708a",
+            "weak": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de"
+          }
+        },
+        {
+          "caller": "boundary",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/dependentfin": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/dependentfin": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "0199c356f3b2b6c9b4a644952c249d6f5eb50bbd2779bafca57317ef7bde5e42",
+            "weak": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+          }
+        }
+      ],
+      "receipt": "695bde6ad94284e00599b9b4845c154a9c5ad1692b61af9e06978b2d3cfa111c",
+      "route": "ordinary-source"
+    },
+    {
+      "archive": {
+        "bytes": 51345543,
+        "path": "archives/example-dependentfin-1.0.0-linux-x86_64.zip",
+        "sha256": "c990fe3ba2195aa3086a0566a03265b974071806a1ba6291a0e094c59efd325d"
+      },
+      "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+      "observations": [
+        {
+          "caller": "original",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/dependentfin": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "dependent-fin-ok:2037\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/dependentfin": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "b375a2f0293a7c424f2ef48c5590f5e3c958d61249a64fa73d871f40145e708a",
+            "weak": "8945930da47c4e7521fb1f0d7463fb7e5ae11cd970c498c402b2bc58e20b74de"
+          }
+        },
+        {
+          "caller": "boundary",
+          "calls": {
+            "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+            "direct": {
+              "example/dependentfin": "1.0.0"
+            },
+            "observations": {
+              "installed": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                }
+              },
+              "relocated": {
+                "strict": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                },
+                "weak": {
+                  "api": "89a67f5334705be4b9028418cd1589b16e2d3acc207e086ca897390e55449b27",
+                  "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+                  "stdout": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                }
+              }
+            },
+            "php": "8.3.6",
+            "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+            "resolved": {
+              "brick/math": "1.0.0",
+              "example/dependentfin": "1.0.0"
+            }
+          },
+          "sources": {
+            "strict": "0199c356f3b2b6c9b4a644952c249d6f5eb50bbd2779bafca57317ef7bde5e42",
+            "weak": "5d07b8d7fab4a665138e91d054927c1970fbe5e4fb0e9b2dbf9cb8f670cf35bd"
+          }
+        }
+      ],
+      "receipt": "91b825e14174b1db2bc09fb27f7f763b3f3691221526da4869c14ac527c7defe",
+      "route": "reviewed-ir"
+    }
+  ],
+  "log": "0320b63d8c13348aa6bd7af755a60af8951ffc3865843d7a467456d937868615",
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "scope": "stock-composer-signature-control",
+  "suite": "dependent"
+}

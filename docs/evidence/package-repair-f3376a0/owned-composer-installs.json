@@ -1,0 +1,315 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "installs": [
+    {
+      "receipt": "1b48b625bc9525ea7671823dcf240fc1a744e8d358d464c778a2d01180b2d5fa",
+      "route": "ordinary-full",
+      "trace": {
+        "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+        "archive": "a20335705ffa9111e0df13bffaef8a86e504d50cee6eadaf68b4cd46631e1a71",
+        "calls": {
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "leanbridge/owned-checked-records": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "633580a66edc6581647cf803b51ceb4045c062f1f68209fcecdff1eb27a14294",
+                "stdout": "owned-checked-record-php-native:180\n"
+              },
+              "weak": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "633580a66edc6581647cf803b51ceb4045c062f1f68209fcecdff1eb27a14294",
+                "stdout": "owned-checked-record-php-native:180\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "633580a66edc6581647cf803b51ceb4045c062f1f68209fcecdff1eb27a14294",
+                "stdout": "owned-checked-record-php-native:180\n"
+              },
+              "weak": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "633580a66edc6581647cf803b51ceb4045c062f1f68209fcecdff1eb27a14294",
+                "stdout": "owned-checked-record-php-native:180\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "leanbridge/owned-checked-records": "1.0.0"
+          }
+        },
+        "component": "633580a66edc6581647cf803b51ceb4045c062f1f68209fcecdff1eb27a14294",
+        "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+        "inner": "d5445cd10ddb41ab5eec9d538ad12edb3bd0ed9f0411ab6e081d5f421e48bbc1",
+        "native": {
+          "native/linux-x64/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 130744,
+            "sha256": "633580a66edc6581647cf803b51ceb4045c062f1f68209fcecdff1eb27a14294"
+          },
+          "native/linux-x64/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "native/linux-x64/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "native/linux-x64/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "native/linux-x64/libowned_checked_records_php.so": {
+            "bytes": 135224,
+            "sha256": "f1432b56116c8b8c533fc34a6de9284e221ea38d252ac220c8178bdd8e561806"
+          }
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "strict": "670d704e0ec82f8b94656227758170c37f22b4d85ddabc9e373a00200df4dc56",
+          "weak": "50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947fbcca4b"
+        }
+      },
+      "upload": 16637120704
+    },
+    {
+      "receipt": "726faef920d74335fd3227b8939f1d80f2960cd2747b38e3c8686bda2df1df4f",
+      "route": "ordinary-result-only",
+      "trace": {
+        "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+        "archive": "005fd13443338f028b915af310db449380ff38e8e41e92cd0b6211477ef6bdd3",
+        "calls": {
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "leanbridge/owned-checked-records-result-only": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "ecc1bfa4a33cd2a1345b588372d2316396728862ab42ef88e5125b62b8124c2c",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              },
+              "weak": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "ecc1bfa4a33cd2a1345b588372d2316396728862ab42ef88e5125b62b8124c2c",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "ecc1bfa4a33cd2a1345b588372d2316396728862ab42ef88e5125b62b8124c2c",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              },
+              "weak": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "ecc1bfa4a33cd2a1345b588372d2316396728862ab42ef88e5125b62b8124c2c",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "leanbridge/owned-checked-records-result-only": "1.0.0"
+          }
+        },
+        "component": "ecc1bfa4a33cd2a1345b588372d2316396728862ab42ef88e5125b62b8124c2c",
+        "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+        "inner": "847f75027815d75eba5ec57b15c6ad7f06aef9a5c0635fead7e45fcae6972a14",
+        "native": {
+          "native/linux-x64/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 60840,
+            "sha256": "ecc1bfa4a33cd2a1345b588372d2316396728862ab42ef88e5125b62b8124c2c"
+          },
+          "native/linux-x64/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "native/linux-x64/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "native/linux-x64/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "native/linux-x64/libowned_checked_records_php.so": {
+            "bytes": 58008,
+            "sha256": "ee26961b5b2237b3fd576b4942aa6d1eb84c16ea7f2f3e541f348e547549746e"
+          }
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "strict": "9d1cf017b9dc1370035bd240cb5314e5bd5a69c652cf8d3d4b63d3af5660748a",
+          "weak": "4f7d9e2170138cc2edcced6498174af61e1d1cc1942da8d37e4434d23b4a8bdb"
+        }
+      },
+      "upload": 16636558973
+    },
+    {
+      "receipt": "e24e9baedabdbfe91e49373c7ead9b6d974a778c7d62c5eea5b64bbf48b54ae0",
+      "route": "reviewed-full",
+      "trace": {
+        "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+        "archive": "9459eab730bcb25920b22bedd7d51edcedddf7da4f16062b8b5d353d2f05dfd5",
+        "calls": {
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "leanbridge/owned-checked-records": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "ef73723447dc5a9780dddca77de41ff0a8d470f1df6258a991cd00bd1d5bc717",
+                "stdout": "owned-checked-record-php-native:180\n"
+              },
+              "weak": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "ef73723447dc5a9780dddca77de41ff0a8d470f1df6258a991cd00bd1d5bc717",
+                "stdout": "owned-checked-record-php-native:180\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "ef73723447dc5a9780dddca77de41ff0a8d470f1df6258a991cd00bd1d5bc717",
+                "stdout": "owned-checked-record-php-native:180\n"
+              },
+              "weak": {
+                "api": "ce2a2f3f1b601e0691a5999d03264b9324f78d91b377a3fc89c29af7cdbeb243",
+                "component": "ef73723447dc5a9780dddca77de41ff0a8d470f1df6258a991cd00bd1d5bc717",
+                "stdout": "owned-checked-record-php-native:180\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "leanbridge/owned-checked-records": "1.0.0"
+          }
+        },
+        "component": "ef73723447dc5a9780dddca77de41ff0a8d470f1df6258a991cd00bd1d5bc717",
+        "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+        "inner": "0f2902e8a49461daad92a57909c86a906568d416a4222e8b0eb889493ae82380",
+        "native": {
+          "native/linux-x64/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 130744,
+            "sha256": "ef73723447dc5a9780dddca77de41ff0a8d470f1df6258a991cd00bd1d5bc717"
+          },
+          "native/linux-x64/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "native/linux-x64/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "native/linux-x64/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "native/linux-x64/libowned_checked_records_php.so": {
+            "bytes": 135224,
+            "sha256": "c9e4c5bdf21dc9cd05f672148887db9e4716ff0c7b8dc257bfcd7b92f6d762a0"
+          }
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "strict": "670d704e0ec82f8b94656227758170c37f22b4d85ddabc9e373a00200df4dc56",
+          "weak": "50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947fbcca4b"
+        }
+      },
+      "upload": 16636074836
+    },
+    {
+      "receipt": "b8a1083fb4c7a425ab790d64b29064d407f2274685a53644edc3813be96dbf1c",
+      "route": "reviewed-result-only",
+      "trace": {
+        "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+        "archive": "8484f1ba69b7427a811c820eef8ce8a77887c5a7aa34ec3aefe299b5eee074c1",
+        "calls": {
+          "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+          "direct": {
+            "leanbridge/owned-checked-records-result-only": "1.0.0"
+          },
+          "observations": {
+            "installed": {
+              "strict": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "59d4c489273612cf813112d5d07f36531b71d7ab47620e228cbb358166b7588f",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              },
+              "weak": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "59d4c489273612cf813112d5d07f36531b71d7ab47620e228cbb358166b7588f",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              }
+            },
+            "relocated": {
+              "strict": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "59d4c489273612cf813112d5d07f36531b71d7ab47620e228cbb358166b7588f",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              },
+              "weak": {
+                "api": "bda311769aca035e0e360bded74810b126471c4eff78d236085c199e9b29a8ab",
+                "component": "59d4c489273612cf813112d5d07f36531b71d7ab47620e228cbb358166b7588f",
+                "stdout": "owned-checked-record-result-only-php-native:4\n"
+              }
+            }
+          },
+          "php": "8.3.6",
+          "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+          "resolved": {
+            "brick/math": "1.0.0",
+            "leanbridge/owned-checked-records-result-only": "1.0.0"
+          }
+        },
+        "component": "59d4c489273612cf813112d5d07f36531b71d7ab47620e228cbb358166b7588f",
+        "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3",
+        "inner": "58d03384a602b3f0ec902de04a12fc4b6717223f8301d31fca764dba63890a84",
+        "native": {
+          "native/linux-x64/libcomponent_161bdaa35ee11fef40c6.so": {
+            "bytes": 60840,
+            "sha256": "59d4c489273612cf813112d5d07f36531b71d7ab47620e228cbb358166b7588f"
+          },
+          "native/linux-x64/libgmp-lean-bridge.so.10": {
+            "bytes": 720616,
+            "sha256": "9687f8d50f5c413728d4fcc8d96328912239ce8b1269cbb9a1ff793e430a7b27"
+          },
+          "native/linux-x64/liblean_bridge_native.so": {
+            "bytes": 22112,
+            "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+          },
+          "native/linux-x64/libleanshared.so": {
+            "bytes": 158401256,
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "native/linux-x64/libowned_checked_records_php.so": {
+            "bytes": 58008,
+            "sha256": "77df0bb7454548892af285f96edabb28168e39229a4e1c40e4b143a59c8ce119"
+          }
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "strict": "9d1cf017b9dc1370035bd240cb5314e5bd5a69c652cf8d3d4b63d3af5660748a",
+          "weak": "4f7d9e2170138cc2edcced6498174af61e1d1cc1942da8d37e4434d23b4a8bdb"
+        }
+      },
+      "upload": 16637210350
+    }
+  ],
+  "parent": "b7aacc6478f8b0362121e1e77d5bde7d9179d933b9b84606977a5bf6ebb4ebe7",
+  "scope": "repaired-stock-owned-composer"
+}

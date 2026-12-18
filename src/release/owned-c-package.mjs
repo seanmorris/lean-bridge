@@ -15,6 +15,7 @@ import { nativeArtifactPaths, readVerifiedNativeComponent, readVerifiedNativeRun
 import { compiledPackageMetadata } from "../analyze/package-metadata.mjs";
 import { readVerifiedSourceNotices } from "./source-notices.mjs";
 import { createDeterministicTarGzFromFiles } from "./deterministic-archive.mjs";
+import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "./linux-sdk-layout.mjs";
 import { validateNativeCSettings } from "./native-c-family.mjs";
 
 /**
@@ -103,6 +104,7 @@ export const packageOwnedNativeC = async ({ working, adapterRoot, nativeRoot, ru
 	await copy(fileURLToPath(new URL("../../LICENSE", import.meta.url)), `${evidence}/licenses/LeanBridge-LICENSE`);
 	await save("package-metadata.json", canonicalJson(compiledPackageMetadata(model.sourceIdentity)));
 	const cmakePackage = `LeanBridge${p.split("_").map(part => part[0].toUpperCase() + part.slice(1)).join("")}${target === "cpp" ? "Cpp" : ""}`, cmakeTarget = `LeanBridge::${p}${target === "cpp" ? "_cpp" : ""}`;
+	await save(sdkLayoutFile, sdkLayoutContents);
 	await save(`lib/pkgconfig/${name}.pc`, `prefix=\${pcfiledir}/../..
 includedir=\${prefix}/include
 libdir=\${prefix}/lib
@@ -110,13 +112,14 @@ libdir=\${prefix}/lib
 Name: ${name}
 Description: Compiled Lean ${model.component.name} ownership-aware ${target === "cpp" ? "C++20" : "C11"} API
 Version: ${version}
-Libs: -L\${libdir} -Wl,-rpath,\${libdir} -l${p} -l:libgmp.so.10${target === "cpp" ? " -pthread" : ""}
+Libs: -L\${libdir} ${sdkPkgConfigOption} -l${p} -l:libgmp.so.10${target === "cpp" ? " -pthread" : ""}
 Cflags: -I\${includedir}${target === "cpp" ? " -pthread" : ""}${target === "cpp" && cpp.contract.boost ? " -DBOOST_MP_STANDALONE" : ""}
 `);
 	await save(`lib/cmake/${cmakePackage}/${cmakePackage}Config.cmake`, `${target === "cpp" ? "include(CMakeFindDependencyMacro)\nfind_dependency(Threads REQUIRED)\n" : ""}get_filename_component(_LB_PREFIX "\${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 if(NOT TARGET ${cmakeTarget})
   add_library(${cmakeTarget} SHARED IMPORTED)
   set_target_properties(${cmakeTarget} PROPERTIES
+    ${sdkCmakeLinkProperty("${_LB_PREFIX}")}
     IMPORTED_LOCATION "\${_LB_PREFIX}/lib/${adapter.library}"
     INTERFACE_INCLUDE_DIRECTORIES "\${_LB_PREFIX}/include"
     INTERFACE_COMPILE_FEATURES "${target === "cpp" ? "cxx_std_20" : "c_std_11"}"${target === "cpp" && cpp.contract.boost ? '\n    INTERFACE_COMPILE_DEFINITIONS "BOOST_MP_STANDALONE"' : ""}
@@ -218,7 +221,13 @@ Factories that cannot derive a failure-path value require
 with_recovery(callback, typedValue); failures never publish it as successful output.
 Returned Lean closures support function-call syntax and retain(). A closure that
 captures a borrowed host callback cannot invoke that callback after the borrow ends.
-`}
+`}${cpp.contract.hostInputRecords ? `
+For borrowed record parameters, construct the generated input record with your
+own function object, including move-only lambdas. The overload uses the original
+function for this call only. Returned records still contain checked Lean function
+leases. Returning a record cannot keep a caller's borrowed function alive.
+${cpp.contract.hostInputRecords.map(r => "- " + r.input + ": " + r.fields.join(", ")).join("\n")}
+` : ""}
 
 Input, callback and result conversions share per-call depth128,262144-visit and
 16MiB native/storage budgets. C/native conversion limits also apply; these do not

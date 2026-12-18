@@ -1,0 +1,51 @@
+{
+  "baseline": "f945019e9fb594a293797f124f4927aa5e056bbcae67d535bb2b02497ce33b04",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "routes": {
+    "ordinary": {
+      "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+      "results": {
+        "original": {
+          "guest": "c8db55521805701e0fa0dee037e1cadf878a145c7f792fdf9767ea6eaa471ee0",
+          "observation": 101
+        },
+        "wrong-boolean": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `choose`\ntype mismatch in function parameter `yes`\nexpected primitive `u32` found primitive `bool` (at offset 0x1f275)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "c4ce40cc26336f7cde63bade14013d298db8e57a6bd3dac4eeeb5951e00f743a"
+        },
+        "wrong-error": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `choose`\ntype mismatch with result type\ntype mismatch in err variant\nexpected primitive `s32` found primitive `u32` (at offset 0x1f275)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "7f1fc37ac2b1f78552fed9b9ccd2080f30bb3fd727bdc692e9eef7924aa6a57f"
+        }
+      }
+    },
+    "reviewed": {
+      "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+      "results": {
+        "original": {
+          "guest": "c8db55521805701e0fa0dee037e1cadf878a145c7f792fdf9767ea6eaa471ee0",
+          "observation": 101
+        },
+        "wrong-boolean": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `choose`\ntype mismatch in function parameter `yes`\nexpected primitive `u32` found primitive `bool` (at offset 0x1f275)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "c4ce40cc26336f7cde63bade14013d298db8e57a6bd3dac4eeeb5951e00f743a"
+        },
+        "wrong-error": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `choose`\ntype mismatch with result type\ntype mismatch in err variant\nexpected primitive `s32` found primitive `u32` (at offset 0x1f275)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "7f1fc37ac2b1f78552fed9b9ccd2080f30bb3fd727bdc692e9eef7924aa6a57f"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-wit-choose",
+  "upload": "54ecd729c34e553f6e012c753002cc54e3fd58c6253805a3ac3eb0a0523983d5"
+}

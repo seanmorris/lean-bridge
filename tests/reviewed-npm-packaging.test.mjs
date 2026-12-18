@@ -31,17 +31,24 @@ const extras = { ".gitignore": "build/\n.lake/\n", "README.md": "# Specialized\n
 
 const packagingGate = "          LEAN_BRIDGE_REVIEWED_NPM_PACKAGING_TEST=1 node --test --test-concurrency=1 tests/reviewed-npm-packaging.test.mjs\n";
 const lockedStep = "      - name: Compile locked and dependency-free projects and install relocated npm releases offline\n";
+const inputStep = "      - name: Prepare shared npm package acceptance inputs\n";
+const buildEngine = "          nix build .#component-build-engine --out-link build/locked-lake-engine\n";
 const assertPackagingGate = workflow => {
+	assert.equal(workflow.split(inputStep).length, 2);
 	assert.equal(workflow.split(lockedStep).length, 2);
+	const preparation = workflow.split(inputStep)[1].split("      - name:")[0];
+	assert.ok(preparation.includes("        id: npm_package_inputs\n"));
+	assert.equal(preparation.split(buildEngine).length, 2);
+	assert.ok(preparation.indexOf("          test -x build/locked-lake-engine/bin/lean-bridge-component-engine\n") > preparation.indexOf(buildEngine));
+	assert.ok(workflow.indexOf(inputStep) < workflow.indexOf(lockedStep));
+	assert.doesNotMatch(workflow.slice(workflow.indexOf(inputStep), workflow.indexOf(lockedStep)), /^ {2}\S/mu);
 	const rest = workflow.slice(workflow.indexOf(lockedStep) + lockedStep.length);
 	const step = rest.slice(0, rest.indexOf("      - name:"));
 	assert.equal(workflow.split(packagingGate).length, 2);
 	assert.ok(step.includes(packagingGate));
 	assert.ok(step.includes("          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine\n"));
 	assert.ok(step.includes("          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy\n"));
-	assert.ok(step.indexOf("          nix build .#component-build-engine --out-link build/locked-lake-engine\n") >= 0);
-	assert.ok(step.indexOf("          nix build .#component-build-engine --out-link build/locked-lake-engine\n") < step.indexOf(packagingGate));
-	assert.doesNotMatch(step, /continue-on-error:|\bif:|set \+e|\|\|\s*(?:true|:)/u);
+	assert.doesNotMatch(preparation + step, /continue-on-error:|\bif:|set \+e|\|\|\s*(?:true|:)/u);
 };
 
 test("CI executes the reviewed npm snapshot regression through the locked engine", async () => {
@@ -54,6 +61,13 @@ test("CI executes the reviewed npm snapshot regression through the locked engine
 		, value => value.replace(packagingGate, packagingGate.replace(" node --test ", " node --test --test-name-pattern=missing "))
 		, value => value.replace(packagingGate, packagingGate.trimEnd() + " || true\n")
 		, value => value.replace(lockedStep, lockedStep + "        continue-on-error: true\n")
+		, value => value.replace(inputStep, inputStep + "        continue-on-error: true\n")
+		, value => value.replace(inputStep, inputStep + "        if: false\n")
+		, value => value.replace(inputStep, "").replace(lockedStep, lockedStep + inputStep)
+		, value => value.replace(inputStep, inputStep + inputStep)
+		, value => value.replace(inputStep, inputStep + "  other-job:\n")
+		, value => value.replace(buildEngine, "")
+		, value => value.replace(buildEngine, "").replace(packagingGate, buildEngine + packagingGate)
 		, value => value.replace("          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine\n", "")
 		, value => value.replace("          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy\n", "")
 		, value => value.replace(packagingGate, "").replace(lockedStep, packagingGate + lockedStep)

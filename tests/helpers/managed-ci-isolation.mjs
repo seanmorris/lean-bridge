@@ -46,6 +46,24 @@ const evaluate = (condition, profile, overrides = {}, additionalProfileSteps = {
 	}, { timeout: 100 });
 };
 
+const recorderNames = ["Record managed consumer observations", "Record Ruby consumer observations"];
+/**
+ * Select and render the recording step for a single runner, including skipped
+ * outcomes for all the other profiles.
+ *
+ * @param workflow - Complete workflow text.
+ * @param profile - Managed matrix profile.
+ * @param additional - Required profile-specific steps beyond the standard corpus.
+ * @param overrides - Individual outcomes to exercise.
+ */
+export const managedCiRecordScript = (workflow, profile, additional, overrides = {}) => {
+	assert.ok(profiles.includes(profile));
+	const render = expr => evaluate(expr, profile, overrides, additional);
+	const selected = steps(job(workflow)).filter(step => recorderNames.includes(step.name) && render(step.condition));
+	assert.equal(selected.length, 1, "exactly one managed recorder for " + profile);
+	return commands(selected[0]).replace(/\$\{\{ (.+?) \}\}/gu, (_, expr) => String(render(expr)));
+};
+
 /**
  * Exercise every profile's selection, failed/skipped gate and artifact identity.
  * When an authenticated predecessor is supplied, compare complete command blocks.
@@ -141,9 +159,17 @@ export const assertManagedCiIsolation = (workflow, previous = null, additionalPr
 				for(const outcome of ["failure", "skipped", "cancelled"])
 					assert.equal(evaluateForProfile(gate.condition, profile, { [id]: outcome }), false, profile + " ignores " + id + "/" + outcome);
 	}
-	const record = named("Record managed consumer observations");
-	assert.equal(record.condition, "always()");
-	assert.ok(commands(record).includes("for consumer in ${{ matrix.profile }}; do"));
+	const record = named(recorderNames[0]);
+	const recorders = parsed.filter(step => recorderNames.includes(step.name));
+	assert.deepEqual(recorders.map(step => step.condition), previous !== null ? ["always()"] : [
+		"always() && (matrix.profile == 'dotnet' || matrix.profile == 'jvm')"
+		, "always() && matrix.profile == 'ruby'"
+	]);
+	for(const step of recorders)
+	{
+		assert.ok(commands(step).includes("for consumer in ${{ matrix.profile }}; do"));
+		assert.doesNotMatch(step.text, /continue-on-error:/u);
+	}
 	const upload = named("Upload managed consumer observations");
 	assert.equal(upload.condition, "always()");
 	assert.ok(upload.text.includes("name: consumer-results-managed-${{ matrix.profile }}-${{ github.sha }}"));

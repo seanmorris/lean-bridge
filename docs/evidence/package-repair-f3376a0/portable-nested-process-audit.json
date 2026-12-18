@@ -1,0 +1,99 @@
+{
+  "positions": [
+    "python/checked-record/ordinary-source/field",
+    "python/checked-record/ordinary-source/parameter",
+    "python/checked-record/ordinary-source/result",
+    "python/checked-record/reviewed-ir/field",
+    "python/checked-record/reviewed-ir/parameter",
+    "python/checked-record/reviewed-ir/result",
+    "python/fin/ordinary-source/field",
+    "python/fin/reviewed-ir/field",
+    "python/proof/ordinary-source/field",
+    "python/proof/reviewed-ir/field",
+    "ruby/checked-record/ordinary-source/field",
+    "ruby/checked-record/ordinary-source/parameter",
+    "ruby/checked-record/ordinary-source/result",
+    "ruby/checked-record/reviewed-ir/field",
+    "ruby/checked-record/reviewed-ir/parameter",
+    "ruby/checked-record/reviewed-ir/result",
+    "ruby/fin/ordinary-source/field",
+    "ruby/fin/reviewed-ir/field",
+    "ruby/proof/ordinary-source/field",
+    "ruby/proof/reviewed-ir/field",
+    "rust/checked-record/ordinary-source/field",
+    "rust/checked-record/ordinary-source/parameter",
+    "rust/checked-record/ordinary-source/result",
+    "rust/checked-record/reviewed-ir/field",
+    "rust/checked-record/reviewed-ir/parameter",
+    "rust/checked-record/reviewed-ir/result",
+    "rust/fin/ordinary-source/field",
+    "rust/fin/reviewed-ir/field",
+    "rust/proof/ordinary-source/field",
+    "rust/proof/reviewed-ir/field"
+  ],
+  "reports": {
+    "nested-ordinary-full-control": {
+      "baseline": "85cd34bda38dc89a13ab4cc92a9b10a24c78cd79717e431547502b5c28640d02",
+      "executables": [
+        {
+          "bounds": "edfc3dd106de0a60f0cf457c4408abc446add62d77fbb39e3a67cb94f0b1a871",
+          "consumer": "3147a630db8f2c7e8d64d0425efa094920b818eced540afd8a4bc073fd2032c7"
+        }
+      ],
+      "observed": "9dd9b369bb5f35ba9506d82bd10a0db47fecf533790dbd62ba06bf625d987fbc"
+    },
+    "nested-ordinary-result-only-control": {
+      "baseline": "f15c5727c5eab35e86d05c0ef2e1ddf7424cc08a5e22ef38277a716b59d768c2",
+      "executables": [
+        {
+          "bounds": "9af6a50cb0e3d023d0e95b90e9b0f0be386dec2f58929e888e50d90e22205cbb",
+          "consumer": "2ec640df0ae9bb8367af8e9a2be84f69a6756abbffded84ee52bc5253253cf4c"
+        }
+      ],
+      "observed": "f5812cfd0b1b1329f34039e48ee259d780ac13e6c90bea1a37c0f06a29ce8139"
+    },
+    "nested-repaired": {
+      "baseline": "6573a47285c59b61a5b26673af4b6022d9346546bd7d4e93fc771a0dd17e5670",
+      "executables": [
+        {
+          "bounds": "4105a8ee44fb59768a167b330d177b742a987c8e3a11bd1524eb840f0d179a90",
+          "consumer": "e74fde1d08d836efad5a41af4dc2e41772c00b61de3df28ca34092423ad222f1"
+        },
+        {
+          "bounds": "b5f1d36410655e9006b9ba55ba03007647e1afd95b1a326d6b5a74991dd84ea0",
+          "consumer": "665efdc342d37d91a5a2804648bd70cdfbf6c6f638c3076fd9caab7b9ce2bbc8"
+        },
+        {
+          "bounds": "3790533abf9660ad7c02f8da57728bfc40f567a2e476e833fc16ed44e3f7c735",
+          "consumer": "a879983890e242003980df9e89f6b71879cd6ab2ffa8509f9e475e05de9866bc"
+        },
+        {
+          "bounds": "dee6f5e2c2d1b6d219158118c127dc26da5af608e3a8987980b08ecf08bce84a",
+          "consumer": "71f7a730d0d76fde5118af7e3a1decf8d2cbcbceed3e5bbe409f3bbed1316369"
+        }
+      ],
+      "observed": "b21f25b9b35fbd210827cdefabdee020423335ae08084dd8adbaad389e3ac844"
+    },
+    "nested-reviewed-full-control": {
+      "baseline": "8529895ffe4b6d879e9355ea369d9ab0d27e21c0bca0dcbcdf4fff28eab13b47",
+      "executables": [
+        {
+          "bounds": "9ea219dd827d10cf597c44bd5181d59f48fbe77154becd9fc21727d100772cb3",
+          "consumer": "07792224f94409f7c221bf9ce835e70698756d6f0afdbdbb5ecc004a8bdd759f"
+        }
+      ],
+      "observed": "b83b16ddf09eb7a7b963e067ce0443d8efecf7eacc03b8ee0fee90f526ccdf36"
+    },
+    "nested-reviewed-result-only-control": {
+      "baseline": "1215985b7d485d039fdb79e04efde850b6b6e8fe59b14b0a6bf692f5bcc5dabb",
+      "executables": [
+        {
+          "bounds": "8f9bbba561ed2c6e38e607af4dee1845dd1a7faf0c2b9112bf95245aa3ee2662",
+          "consumer": "880e043e77f2656a0c9a2ba469601b4f76ac62c32054111abde80535467fe346"
+        }
+      ],
+      "observed": "4cde899ea16ef4ee7c9c355991e01429f98094131e28fd8781e9887ccc721718"
+    }
+  },
+  "suite": "nested"
+}

@@ -1,0 +1,677 @@
+{
+  "group": "dotnet",
+  "positions": [
+    "dotnet/proof/ordinary-source/parameter",
+    "dotnet/proof/ordinary-source/signature",
+    "dotnet/proof/reviewed-ir/parameter",
+    "dotnet/proof/reviewed-ir/signature"
+  ],
+  "releases": {
+    "earlier": {
+      "application": {
+        "group": "dotnet",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102838494,
+          "digest": "sha256:db491dd40f8daac5ca1f679aca9aa35bbf3c8d58e32bd3605e15ab1d54a9b7d9",
+          "job": 150912294933,
+          "log": "038e46a7c06ec0422a5742783eb25ac821cd64cf1f3d6a63c4f94e1c61fcba0b",
+          "run": 49060995977,
+          "upload": 16653557688
+        },
+        "installs": [
+          {
+            "archives": [
+              {
+                "bytes": 51345891,
+                "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                "sha256": "7cdc2b25772d42d546e376c208417644b44553c53824701c33016b13d5fdc061"
+              }
+            ],
+            "clients": {
+              "dotnet": {
+                "api": "ccef6774204f216c1630785f8a715d154a468b3015a0e4350ef10b242fa98168",
+                "archive": "7cdc2b25772d42d546e376c208417644b44553c53824701c33016b13d5fdc061",
+                "caller": "bf6627ebf1cfb458a633e1fbef25f0639db9df822fa00feba77e282171990d16",
+                "deployed": "0376fceda90056af1c3260017396ff47f9aa4ee89f1bb1dc813e4ecac3eb1c94",
+                "files": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+                "first": "direct-proof-dotnet:1005\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_dced69e98cfae2a797ed.so": {
+                    "bytes": 17304,
+                    "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+                  },
+                  "runtimes/linux-x64/native/libdirectprooferasure.so": {
+                    "bytes": 16376,
+                    "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "negative": {
+                  "diagnostic": "does not have a parameter named '_before'",
+                  "exit": 1,
+                  "source": "37cbd757ca906adb47d7e65172f464f31bca8601bcf63e9dab8ce5a110207dcf"
+                },
+                "receipt": "7d693017864c2e7ae6adb70a5cdd9d83702bf597acf6334d8d203af0a23bc8d4",
+                "relocated": "direct-proof-dotnet:1005\n",
+                "resolved": {
+                  "archiveSha512": "OSeOmTfoXq7fFoUor+pmTkTP6hCy4dKJmV9qIDWeku07JwswZ7mErGOJKnANDnn5nGZBhAAMXSxUDfFmOL8yoQ==",
+                  "compile": "lib/net8.0/LeanBridge.Directprooferasure.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "DirectProofErasure.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "DirectProofErasure.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Directprooferasure.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              }
+            },
+            "receipt": "b3cccad5d520a31578a705aee3ceea283a8ca1172983e576c57cf0973060773a",
+            "route": "ordinary"
+          },
+          {
+            "archives": [
+              {
+                "bytes": 51347951,
+                "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                "sha256": "e0e2fa3dc17aaa42e131779248923642e687f5bd057e4a4c724c97a7db6cdd37"
+              }
+            ],
+            "clients": {
+              "dotnet": {
+                "api": "0bcc4fd52eef9f175f0ea65e3defe95b2a15e0ee69c1358cff5f5783de41e913",
+                "archive": "e0e2fa3dc17aaa42e131779248923642e687f5bd057e4a4c724c97a7db6cdd37",
+                "caller": "bf6627ebf1cfb458a633e1fbef25f0639db9df822fa00feba77e282171990d16",
+                "deployed": "71beb5f2b6442d96af9398200629249e39a556e8edf469767a120356f08f3b63",
+                "files": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+                "first": "direct-proof-dotnet:1005\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_dced69e98cfae2a797ed.so": {
+                    "bytes": 17304,
+                    "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+                  },
+                  "runtimes/linux-x64/native/libdirectprooferasure.so": {
+                    "bytes": 16376,
+                    "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "negative": {
+                  "diagnostic": "does not have a parameter named '_before'",
+                  "exit": 1,
+                  "source": "37cbd757ca906adb47d7e65172f464f31bca8601bcf63e9dab8ce5a110207dcf"
+                },
+                "receipt": "10a4e0eee9a14303b60bab65223995afb2a8cf87c54a8bfd6cb8ba15f1abceeb",
+                "relocated": "direct-proof-dotnet:1005\n",
+                "resolved": {
+                  "archiveSha512": "UVrqoH3j0nRR+ufjFwK4c4TmUBRAJGjr7V6ydJBUcEm1Fn+03IjtGg6Q2OB8PgTSCIjFGCNS/vA3fE1y8mP4oQ==",
+                  "compile": "lib/net8.0/LeanBridge.Directprooferasure.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "DirectProofErasure.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "DirectProofErasure.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Directprooferasure.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              }
+            },
+            "receipt": "269dacaf7810a36e1b226193c85c11c3c6e91f6188640304a4c80d3dcefa4d1c",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "27eadf0ca91b5530a1819145fe648f9de93f15d3175f5d6e0d823d47725dab42",
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "scope": "installed-proof-free-managed-signature"
+      },
+      "assemblyStamps": [
+        {
+          "api": "ccef6774204f216c1630785f8a715d154a468b3015a0e4350ef10b242fa98168",
+          "archive": "7cdc2b25772d42d546e376c208417644b44553c53824701c33016b13d5fdc061",
+          "archiveSha512": "OSeOmTfoXq7fFoUor+pmTkTP6hCy4dKJmV9qIDWeku07JwswZ7mErGOJKnANDnn5nGZBhAAMXSxUDfFmOL8yoQ==",
+          "normalized": {
+            "api": "16cb14f592d8c1a9e4807852db47024c5501bd4dca65c40e9db4aec3a7486603",
+            "metadata": "93191d481ba2b71fa3ce52f2478afd4c7c9ae0b07dd45f0ba49619308ca367db",
+            "receipt": "f5c04624df2a0db4cc02a5267685b83ce40992aa3b8bfa3fb61e72697a85d443"
+          },
+          "receipt": "7d693017864c2e7ae6adb70a5cdd9d83702bf597acf6334d8d203af0a23bc8d4"
+        },
+        {
+          "api": "0bcc4fd52eef9f175f0ea65e3defe95b2a15e0ee69c1358cff5f5783de41e913",
+          "archive": "e0e2fa3dc17aaa42e131779248923642e687f5bd057e4a4c724c97a7db6cdd37",
+          "archiveSha512": "UVrqoH3j0nRR+ufjFwK4c4TmUBRAJGjr7V6ydJBUcEm1Fn+03IjtGg6Q2OB8PgTSCIjFGCNS/vA3fE1y8mP4oQ==",
+          "normalized": {
+            "api": "2fd60ea623de00b412889dfa8fb53cc239277fe5ff8747af0b75ce06eba98b55",
+            "metadata": "09965c017f4cd7eaaec4b9c182f73d9b480d69865c9c54ac10c9d37b1fef379f",
+            "receipt": "870b8f87279411fd28586a5ba5ca5d10afb687456801c0aef0747ce78e639827"
+          },
+          "receipt": "10a4e0eee9a14303b60bab65223995afb2a8cf87c54a8bfd6cb8ba15f1abceeb"
+        }
+      ],
+      "producer": {
+        "comparison": "17c5ddadf633e30cf77861a380bb98e7fef2ffa3b87d921dc4183f84893e307c",
+        "group": "dotnet",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102838494,
+          "digest": "sha256:db491dd40f8daac5ca1f679aca9aa35bbf3c8d58e32bd3605e15ab1d54a9b7d9",
+          "job": 150912294933,
+          "log": "038e46a7c06ec0422a5742783eb25ac821cd64cf1f3d6a63c4f94e1c61fcba0b",
+          "run": 49060995977,
+          "upload": 16653557688
+        },
+        "product": "c601940973e36c37c08b118f29538180f435b2ae",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51345891,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "7cdc2b25772d42d546e376c208417644b44553c53824701c33016b13d5fdc061"
+                  }
+                ],
+                "author": "d48b8bc25fa9ae08e43683447b30bd6991ec14e76189f6e2fbf4ffa7202ceaed",
+                "binding": "75d8aa883cff098fd6c8232ab03cfa0c6a3db58c853fe286cdfb4631e4f89f5f",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b5743e98319312efea032027b0ab212c59aaa961b9082dbd1756eadae899f8bd",
+                "model": "dadb13710f6dcc65465453374e2e1f11f1ab73c6021b131d5603d83d3444b374",
+                "output": "9219478f9b1d92847803f0acaa194d5dca0d4f7ea753a625a386ae38fb9fb836",
+                "receipt": "b3cccad5d520a31578a705aee3ceea283a8ca1172983e576c57cf0973060773a",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "43bd810fba7130b7912bd10c55822ad6c21cac0903a80b233c37b97b411599ac"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51345891,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "7cdc2b25772d42d546e376c208417644b44553c53824701c33016b13d5fdc061"
+                  }
+                ],
+                "author": "636c745081b3ba6cae98a7f8f2c282291494a2d31216bbec3bc406ed0f8008f4",
+                "binding": "75d8aa883cff098fd6c8232ab03cfa0c6a3db58c853fe286cdfb4631e4f89f5f",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b5743e98319312efea032027b0ab212c59aaa961b9082dbd1756eadae899f8bd",
+                "model": "dadb13710f6dcc65465453374e2e1f11f1ab73c6021b131d5603d83d3444b374",
+                "output": "3097d771ecb84878ad52d13778e44a788a45df48c66977fc6d513ee2fcd7b408",
+                "receipt": "b3cccad5d520a31578a705aee3ceea283a8ca1172983e576c57cf0973060773a",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "43bd810fba7130b7912bd10c55822ad6c21cac0903a80b233c37b97b411599ac"
+              }
+            ],
+            "group": "dotnet",
+            "report": "46b709f37998d1fa812fad6bad7554811433390eb30d19fb7e4909713ed208c6",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "group": "dotnet",
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profiles": [
+                "dotnet"
+              ],
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "8e603e97e7a8d03dd4c680634704c1f310a14f5cecb246cf62f8113ef0dddae8"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51347951,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "e0e2fa3dc17aaa42e131779248923642e687f5bd057e4a4c724c97a7db6cdd37"
+                  }
+                ],
+                "author": "fd1062f82d611d1e57bde83fa019a9d1362f14528014d24f49be8afa7ad5ce7e",
+                "binding": "d98eed0d2674a0905b3215e35337e7ac50a8f0e57276369f3ca442318cfb6996",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "43b32df61dd57032c95568650955c5b5130bf1158320d5dc118d730029e13eae",
+                "model": "daeeb137cb7a87213722007422812db594ac49646c79a9a031a369182aee33a2",
+                "output": "c57c3a5014886f052d9a244fa4a5e42b2f9593f076ffef0a3d00acac7cc79c6c",
+                "receipt": "269dacaf7810a36e1b226193c85c11c3c6e91f6188640304a4c80d3dcefa4d1c",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "fb2cfa71208761442c16acdc150b249624839cafaf006132129d17b38e1c7104"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51347951,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "e0e2fa3dc17aaa42e131779248923642e687f5bd057e4a4c724c97a7db6cdd37"
+                  }
+                ],
+                "author": "a850d154fb2843d6fa67adc87247bed9876fdb8108c492d6b757b817de3da39f",
+                "binding": "d98eed0d2674a0905b3215e35337e7ac50a8f0e57276369f3ca442318cfb6996",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "43b32df61dd57032c95568650955c5b5130bf1158320d5dc118d730029e13eae",
+                "model": "daeeb137cb7a87213722007422812db594ac49646c79a9a031a369182aee33a2",
+                "output": "783fa099ab8fdef5d39dc8a055f5047f9d76e17c08482d4729a9df29093594b6",
+                "receipt": "269dacaf7810a36e1b226193c85c11c3c6e91f6188640304a4c80d3dcefa4d1c",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "fb2cfa71208761442c16acdc150b249624839cafaf006132129d17b38e1c7104"
+              }
+            ],
+            "group": "dotnet",
+            "report": "1f069a93d43bfe93426cda2934a74b97e71dc0c3554cb83aa5ad16e8a61d417b",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "group": "dotnet",
+              "producerCommit": "c601940973e36c37c08b118f29538180f435b2ae",
+              "profiles": [
+                "dotnet"
+              ],
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "8d3256ca40ce8e3049d3903f96bd17f64484c1d5ab28b899bae7008be9b34626"
+          }
+        ],
+        "test": "d40cb38f2d34a0b98a0f50ea7c940e749bba684c8b06100f072750aa0224ac52",
+        "verifier": "3fdb4c840ce41227e7b4f0168beeb17b2eaa0ab5"
+      }
+    },
+    "repaired": {
+      "application": {
+        "group": "dotnet",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102838492,
+          "digest": "sha256:81379bf0df69f9ee8486aeedce763cf8dfb100193096821b8e11f21eec308662",
+          "job": 150912294689,
+          "log": "39db1ae863e614b84ef0a3707fde74ac56a858fb87dd3ff42ee15d4ff77fd1c9",
+          "run": 49060995977,
+          "upload": 16654027965
+        },
+        "installs": [
+          {
+            "archives": [
+              {
+                "bytes": 51345890,
+                "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                "sha256": "717fa9ea92c282fdc29903704e7b4180f0b82158312174c24ed73c3f0fe65952"
+              }
+            ],
+            "clients": {
+              "dotnet": {
+                "api": "0613def318576c262935ed545257723d738c43ee525f0ed8e605344416d9355f",
+                "archive": "717fa9ea92c282fdc29903704e7b4180f0b82158312174c24ed73c3f0fe65952",
+                "caller": "bf6627ebf1cfb458a633e1fbef25f0639db9df822fa00feba77e282171990d16",
+                "deployed": "21eb11d499c91d783dbd7151463b82d89dada228c496367452b22b0dfcaf8e34",
+                "files": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+                "first": "direct-proof-dotnet:1005\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_dced69e98cfae2a797ed.so": {
+                    "bytes": 17304,
+                    "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+                  },
+                  "runtimes/linux-x64/native/libdirectprooferasure.so": {
+                    "bytes": 16376,
+                    "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "negative": {
+                  "diagnostic": "does not have a parameter named '_before'",
+                  "exit": 1,
+                  "source": "37cbd757ca906adb47d7e65172f464f31bca8601bcf63e9dab8ce5a110207dcf"
+                },
+                "receipt": "7ae7c46448745eb52557f4e10616dfdb3290135e448c38d6b8c682826828272f",
+                "relocated": "direct-proof-dotnet:1005\n",
+                "resolved": {
+                  "archiveSha512": "4t0pnl3QpAlwYIKdvWibqQbQRS20ekN3ilSrQrGhxHXLijsMMinwQrc9DU3+UX+ebclSwuCZLD1jbO2xh3okTg==",
+                  "compile": "lib/net8.0/LeanBridge.Directprooferasure.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "DirectProofErasure.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "DirectProofErasure.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Directprooferasure.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              }
+            },
+            "receipt": "68020d627450676e94941e0e54c3dabd108ef76f119134cd1ff603483c06ed4f",
+            "route": "ordinary"
+          },
+          {
+            "archives": [
+              {
+                "bytes": 51347949,
+                "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                "sha256": "7a092ba697957b559097d3c99ebf8a88d0d86b41b324b15b6b45953533bd314b"
+              }
+            ],
+            "clients": {
+              "dotnet": {
+                "api": "7c6beabb29bb9c5d6f2b2472d069fe20f0c89be3c563f1bbaa11a5005f6a6352",
+                "archive": "7a092ba697957b559097d3c99ebf8a88d0d86b41b324b15b6b45953533bd314b",
+                "caller": "bf6627ebf1cfb458a633e1fbef25f0639db9df822fa00feba77e282171990d16",
+                "deployed": "6169e59b7a8e0062dac693a307edb73a285f024d0b9450845c0f51c0ad9d459b",
+                "files": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+                "first": "direct-proof-dotnet:1005\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_dced69e98cfae2a797ed.so": {
+                    "bytes": 17304,
+                    "sha256": "33aeb4c7661110f1719e394e3b675a4841dcd69b427d06702a01af29d139b5b8"
+                  },
+                  "runtimes/linux-x64/native/libdirectprooferasure.so": {
+                    "bytes": 16376,
+                    "sha256": "48a4b1dbebd9b09db16d684d8a9de25c439f35a82c8124e0b72558a5a70db925"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  }
+                },
+                "negative": {
+                  "diagnostic": "does not have a parameter named '_before'",
+                  "exit": 1,
+                  "source": "37cbd757ca906adb47d7e65172f464f31bca8601bcf63e9dab8ce5a110207dcf"
+                },
+                "receipt": "266396388cae7cc8290797e0563b9392009bdde61fae20cef101d0f3fdef8945",
+                "relocated": "direct-proof-dotnet:1005\n",
+                "resolved": {
+                  "archiveSha512": "7dwDkqy1yFzL1KNx1VVU0U+iJJNzNSjimgTNedg6FvtmPu9Z+xtpaj9/Sao/siNAhgWZ8e/cpYU06s0w6y17UQ==",
+                  "compile": "lib/net8.0/LeanBridge.Directprooferasure.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "DirectProofErasure.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "DirectProofErasure.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Directprooferasure.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              }
+            },
+            "receipt": "2d2243522f170a819c0b5d78023617e8d97dcfa9de272fb2b06873f3b0f1fcaf",
+            "route": "reviewed"
+          }
+        ],
+        "producer": "86ca3fa1122d6e5ea8860e10e7d6678ce1b41a8291f4bf75c7edf499f4dfb3c5",
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "scope": "installed-proof-free-managed-signature"
+      },
+      "assemblyStamps": [
+        {
+          "api": "0613def318576c262935ed545257723d738c43ee525f0ed8e605344416d9355f",
+          "archive": "717fa9ea92c282fdc29903704e7b4180f0b82158312174c24ed73c3f0fe65952",
+          "archiveSha512": "4t0pnl3QpAlwYIKdvWibqQbQRS20ekN3ilSrQrGhxHXLijsMMinwQrc9DU3+UX+ebclSwuCZLD1jbO2xh3okTg==",
+          "normalized": {
+            "api": "16cb14f592d8c1a9e4807852db47024c5501bd4dca65c40e9db4aec3a7486603",
+            "metadata": "93191d481ba2b71fa3ce52f2478afd4c7c9ae0b07dd45f0ba49619308ca367db",
+            "receipt": "f5c04624df2a0db4cc02a5267685b83ce40992aa3b8bfa3fb61e72697a85d443"
+          },
+          "receipt": "7ae7c46448745eb52557f4e10616dfdb3290135e448c38d6b8c682826828272f"
+        },
+        {
+          "api": "7c6beabb29bb9c5d6f2b2472d069fe20f0c89be3c563f1bbaa11a5005f6a6352",
+          "archive": "7a092ba697957b559097d3c99ebf8a88d0d86b41b324b15b6b45953533bd314b",
+          "archiveSha512": "7dwDkqy1yFzL1KNx1VVU0U+iJJNzNSjimgTNedg6FvtmPu9Z+xtpaj9/Sao/siNAhgWZ8e/cpYU06s0w6y17UQ==",
+          "normalized": {
+            "api": "2fd60ea623de00b412889dfa8fb53cc239277fe5ff8747af0b75ce06eba98b55",
+            "metadata": "09965c017f4cd7eaaec4b9c182f73d9b480d69865c9c54ac10c9d37b1fef379f",
+            "receipt": "870b8f87279411fd28586a5ba5ca5d10afb687456801c0aef0747ce78e639827"
+          },
+          "receipt": "266396388cae7cc8290797e0563b9392009bdde61fae20cef101d0f3fdef8945"
+        }
+      ],
+      "producer": {
+        "comparison": "bb300122dcce741f65f3f9ebfd8457ab80c4062003bead2966187e4221927ca8",
+        "group": "dotnet",
+        "hosted": {
+          "attempt": 1,
+          "bytes": 102838492,
+          "digest": "sha256:81379bf0df69f9ee8486aeedce763cf8dfb100193096821b8e11f21eec308662",
+          "job": 150912294689,
+          "log": "39db1ae863e614b84ef0a3707fde74ac56a858fb87dd3ff42ee15d4ff77fd1c9",
+          "run": 49060995977,
+          "upload": 16654027965
+        },
+        "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+        "rows": [
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51345890,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "717fa9ea92c282fdc29903704e7b4180f0b82158312174c24ed73c3f0fe65952"
+                  }
+                ],
+                "author": "d7f335428f026aa9a28316aa33cf957d95d3109caca3b8d90fb9a78131f4d6eb",
+                "binding": "75d8aa883cff098fd6c8232ab03cfa0c6a3db58c853fe286cdfb4631e4f89f5f",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b5743e98319312efea032027b0ab212c59aaa961b9082dbd1756eadae899f8bd",
+                "model": "dadb13710f6dcc65465453374e2e1f11f1ab73c6021b131d5603d83d3444b374",
+                "output": "82d6668cc2660ad6515e4bd510cadbcf66d7ee99db698302c5ed96248e925849",
+                "receipt": "68020d627450676e94941e0e54c3dabd108ef76f119134cd1ff603483c06ed4f",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "43bd810fba7130b7912bd10c55822ad6c21cac0903a80b233c37b97b411599ac"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51345890,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "717fa9ea92c282fdc29903704e7b4180f0b82158312174c24ed73c3f0fe65952"
+                  }
+                ],
+                "author": "7c8109289875458b3d26fa5a06100f95d24ab5b706715793d20d9f71fe13371a",
+                "binding": "75d8aa883cff098fd6c8232ab03cfa0c6a3db58c853fe286cdfb4631e4f89f5f",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "b5743e98319312efea032027b0ab212c59aaa961b9082dbd1756eadae899f8bd",
+                "model": "dadb13710f6dcc65465453374e2e1f11f1ab73c6021b131d5603d83d3444b374",
+                "output": "1446866d1b8ad9145424797ae9955b83ec032fb0ac9dfc4f6264a6b1beb8fa56",
+                "receipt": "68020d627450676e94941e0e54c3dabd108ef76f119134cd1ff603483c06ed4f",
+                "review": null,
+                "route": "ordinary",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "43bd810fba7130b7912bd10c55822ad6c21cac0903a80b233c37b97b411599ac"
+              }
+            ],
+            "group": "dotnet",
+            "report": "255193b010ffae0d3b1d900059ced85151f3203ed93cd624aa8dc3f20035f649",
+            "route": "ordinary",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "group": "dotnet",
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profiles": [
+                "dotnet"
+              ],
+              "rejectedProofArguments": 1,
+              "route": "ordinary"
+            },
+            "tap": "b5a1218fe5afdb727721ddfa7933311b5de0b9b1aabfdcaa4dad0719c5e950b0"
+          },
+          {
+            "builds": [
+              {
+                "archives": [
+                  {
+                    "bytes": 51347949,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "7a092ba697957b559097d3c99ebf8a88d0d86b41b324b15b6b45953533bd314b"
+                  }
+                ],
+                "author": "bb2ab44865aad284c8ab7e09a9d91904c017d3d7dbbd828941dcff5a4d7c3531",
+                "binding": "d98eed0d2674a0905b3215e35337e7ac50a8f0e57276369f3ca442318cfb6996",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "43b32df61dd57032c95568650955c5b5130bf1158320d5dc118d730029e13eae",
+                "model": "daeeb137cb7a87213722007422812db594ac49646c79a9a031a369182aee33a2",
+                "output": "59b6f2dfe9eed6dec2930b79a8dfcf1991021cf85c9f77888d8062489fbaf1b4",
+                "receipt": "2d2243522f170a819c0b5d78023617e8d97dcfa9de272fb2b06873f3b0f1fcaf",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "fb2cfa71208761442c16acdc150b249624839cafaf006132129d17b38e1c7104"
+              },
+              {
+                "archives": [
+                  {
+                    "bytes": 51347949,
+                    "path": "archives/DirectProofErasure.Api.1.0.0.nupkg",
+                    "sha256": "7a092ba697957b559097d3c99ebf8a88d0d86b41b324b15b6b45953533bd314b"
+                  }
+                ],
+                "author": "75d9c6de58904fbdd26495f9de9ef25fdbe68fd1b37f1a7201d6edd2ef29b682",
+                "binding": "d98eed0d2674a0905b3215e35337e7ac50a8f0e57276369f3ca442318cfb6996",
+                "cache": {
+                  "directory": null,
+                  "policy": "off"
+                },
+                "config": "43b32df61dd57032c95568650955c5b5130bf1158320d5dc118d730029e13eae",
+                "model": "daeeb137cb7a87213722007422812db594ac49646c79a9a031a369182aee33a2",
+                "output": "a9e45e687c89c506cdcb9dc786817ab507b2307dfaf801878c2847f626ebafbe",
+                "receipt": "2d2243522f170a819c0b5d78023617e8d97dcfa9de272fb2b06873f3b0f1fcaf",
+                "review": "84a4be08a7feb7e781ec7ef09e707a03e1430571249d280420819b9d11ca5906",
+                "route": "reviewed",
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "targets": [
+                  "nuget"
+                ],
+                "tree": "fb2cfa71208761442c16acdc150b249624839cafaf006132129d17b38e1c7104"
+              }
+            ],
+            "group": "dotnet",
+            "report": "d84b49a1a9b31abca4e67ede615991b0577c680edef8588ea71d74fe312fda54",
+            "route": "reviewed",
+            "summary": {
+              "checks": 1005,
+              "executions": 2,
+              "group": "dotnet",
+              "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "profiles": [
+                "dotnet"
+              ],
+              "rejectedProofArguments": 1,
+              "route": "reviewed"
+            },
+            "tap": "6bd94c6985c1b56603d54dbaf9794976c417cd42ac220f6002b2a4dbfeca1df3"
+          }
+        ],
+        "test": "d40cb38f2d34a0b98a0f50ea7c940e749bba684c8b06100f072750aa0224ac52",
+        "verifier": "3fdb4c840ce41227e7b4f0168beeb17b2eaa0ab5"
+      }
+    }
+  }
+}

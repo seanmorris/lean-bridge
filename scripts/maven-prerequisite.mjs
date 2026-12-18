@@ -17,8 +17,8 @@ const failureDetails = error => {
 	const failure = error?.cause ?? error;
 	const details = failure?.details ?? failure;
 	return { code: failure?.code, killed: failure?.killed, signal: failure?.signal
-		, stdout: typeof details?.stdout === "string" ? details.stdout.slice(-8000) : ""
-		, stderr: typeof details?.stderr === "string" ? details.stderr.slice(-8000) : "" };
+		, stdout: typeof details?.stdout === "string" ? details.stdout : ""
+		, stderr: typeof details?.stderr === "string" ? details.stderr : "" };
 };
 
 /**
@@ -35,10 +35,12 @@ export const isMavenPrerequisiteResolutionFailure = (error, goal) => {
 	const coordinate = goal.slice(0, goal.lastIndexOf(":"));
 	const [group, artifact, version] = coordinate.split(":");
 	const output = `${failure.stdout}\n${failure.stderr}`;
-	// --errors can put the root artifact failure in the retained tail after the plugin heading.
+	// Inspect the full captured output. A long --errors stack can push both
+	// the plugin heading and the POM transfer failure outside the log tail.
 	const selected = output.includes(`Plugin ${coordinate} or one of its dependencies could not be resolved`)
-		|| output.includes(`Could not find artifact ${group}:${artifact}:jar:${version} `)
-		|| output.includes(`Could not transfer artifact ${group}:${artifact}:jar:${version} `);
+		|| ["jar", "pom"].some(kind =>
+			output.includes(`Could not find artifact ${group}:${artifact}:${kind}:${version} `)
+			|| output.includes(`Could not transfer artifact ${group}:${artifact}:${kind}:${version} `));
 	return selected
 		&& /https:\/\/repo\.maven\.apache\.org\/maven2(?:[/\s)]|$)/u.test(output)
 		&& /Could not (?:find|transfer) artifact|was not found[^\n]*previous attempt|Failure to transfer/u.test(output);
@@ -58,7 +60,7 @@ export const runMavenPrerequisite = async (args, invoke, options = {}) => {
 	assert.ok(args.every(value => value === goals[0] || value.startsWith("-")), "Do not combine plugin acquisition with another Maven goal");
 	assert.ok(!args.some(value => ["--offline", "-o", "--fail-never", "-fn"].includes(value)), "Do not retry offline consumers or suppressed failures");
 	const diagnostic = options.diagnostic ?? (record => process.stderr.write(`Maven prerequisite: ${JSON.stringify(record)}\n`));
-	const pause = options.pause ?? (() => setTimeout(2000));
+	const pause = options.pause ?? (delay => setTimeout(delay));
 	const selected = args.filter(value => !["--quiet", "-q"].includes(value));
 	for(const flag of ["--errors", "--no-transfer-progress"]) if(!selected.includes(flag)) selected.unshift(flag);
 	for(let attempt = 1; attempt <= 2; attempt++)
@@ -68,9 +70,13 @@ export const runMavenPrerequisite = async (args, invoke, options = {}) => {
 		catch(error)
 		{
 			const retry = attempt === 1 && isMavenPrerequisiteResolutionFailure(error, goals[0]);
-			diagnostic({ goal: goals[0], attempt, retry, ...failureDetails(error) });
+			const { stdout, stderr, ...status } = failureDetails(error);
+			diagnostic({ goal: goals[0], attempt, retry
+				, ...status
+				, stdout: stdout.slice(-8000), stderr: stderr.slice(-8000) });
 			if(!retry) throw error;
-			await pause();
+			const limited = /status code: 429\b|429 Too Many Requests/iu;
+			await pause(limited.test(stdout) || limited.test(stderr) ? 30_000 : 2000);
 		}
 	}
 };

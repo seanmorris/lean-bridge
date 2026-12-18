@@ -1,0 +1,145 @@
+{
+  "scope": "local-wit-installed-guest-object-exchange",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "profile": "native-wit-object-task-v1",
+  "builds": [
+    "first",
+    "second"
+  ],
+  "author": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "historical": {
+      "archive": "58178d4d494e428ba0153ff9c3dbbc156db9f5af1dddbe7ee2ed883b81e5cb06",
+      "receipt": "8228988f28bb93467caa6717a73381b701471e07c4d12f7e0c5bb0361d058129",
+      "review": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb"
+    },
+    "profile": "native-wit-object-task-v1",
+    "rows": {
+      "ordinary": {
+        "archive": "6272c6d50d73a727b4072a9239f01fa61f4dd3f456d88c17d14bb5fdf4c34811",
+        "receipt": "8f832e9b087fa559e13c73656a4ea9a9e8df1c4b57a174f8a684c417f524a136",
+        "tree": "e969546855aecec1b1275559029917a15a2ad903439503cb8567260642f8836f"
+      },
+      "reviewed": {
+        "archive": "e60c59ca01ff3fd4de1c3f32bad2e1b05cd28a21138999051313d3c794dc2cf7",
+        "receipt": "5e0df7a8f0e91dbba8832741e12ed30dd4c460c466969b2a6c8907c1ee354968",
+        "tree": "9100010811fdc349a573153ca84b32fec17b6404267fdceb33221aaf9256dfb1"
+      }
+    }
+  },
+  "installed": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "cases": {
+      "ordinary": [
+        {
+          "level": 0,
+          "provider": "echo",
+          "result": 101
+        },
+        {
+          "level": 0,
+          "provider": "swap",
+          "result": 202
+        },
+        {
+          "level": 2147483648,
+          "provider": "echo",
+          "result": 101
+        },
+        {
+          "level": 2147483648,
+          "provider": "swap",
+          "result": 202
+        },
+        {
+          "level": 4294967293,
+          "provider": "echo",
+          "result": 101
+        },
+        {
+          "level": 4294967293,
+          "provider": "swap",
+          "result": 202
+        }
+      ],
+      "reviewed": [
+        {
+          "level": 0,
+          "provider": "echo",
+          "result": 101
+        },
+        {
+          "level": 0,
+          "provider": "swap",
+          "result": 202
+        },
+        {
+          "level": 2147483648,
+          "provider": "echo",
+          "result": 101
+        },
+        {
+          "level": 2147483648,
+          "provider": "swap",
+          "result": 202
+        },
+        {
+          "level": 4294967293,
+          "provider": "echo",
+          "result": 101
+        },
+        {
+          "level": 4294967293,
+          "provider": "swap",
+          "result": 202
+        }
+      ]
+    },
+    "client": "ff7ea3c4a56cac1dad0ebc0f0ef38f8e57eeaea5579c946ad99e14205843b654",
+    "guests": {
+      "echo": "0a45d8b1698b3c46790a8ab393d496c3f4bd3e59d05d092d60c4f55e563b45a0",
+      "exchange-0": "c8db55521805701e0fa0dee037e1cadf878a145c7f792fdf9767ea6eaa471ee0",
+      "exchange-2147483648": "a9292e950aa09472eff6b0b848a2de11ec6e92b509069a7ad0b4d0e87c8faa2a",
+      "exchange-4294967293": "dfc95386ccdd9f8948e80285cd40d3baa7d773caf463898322c47aa6ad2b4d32",
+      "owner": "0fc459561d0c2eda2c84c2e0d308be51d2217762062b0261e64bb52749d31915",
+      "swap": "4d2ee54fb858cb2cc044e2f33c26e2b64743aa83993a7d3edcbbe8e9c58740f5"
+    },
+    "packages": {
+      "ordinary": {
+        "archive": "6272c6d50d73a727b4072a9239f01fa61f4dd3f456d88c17d14bb5fdf4c34811",
+        "publicIr": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+        "receipt": "8f832e9b087fa559e13c73656a4ea9a9e8df1c4b57a174f8a684c417f524a136",
+        "reviewed": null,
+        "runner": "bin/workshop-run",
+        "runpath": "$ORIGIN/../lib",
+        "verifiedMembers": 25
+      },
+      "reviewed": {
+        "archive": "e60c59ca01ff3fd4de1c3f32bad2e1b05cd28a21138999051313d3c794dc2cf7",
+        "publicIr": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+        "receipt": "5e0df7a8f0e91dbba8832741e12ed30dd4c460c466969b2a6c8907c1ee354968",
+        "reviewed": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+        "runner": "bin/workshop-run",
+        "runpath": "$ORIGIN/../lib",
+        "verifiedMembers": 26
+      }
+    },
+    "positions": [
+      "parameter",
+      "result",
+      "callback-parameter",
+      "callback-result"
+    ],
+    "profile": "native-wit-object-task-v1",
+    "provider": "dfcdb5de1a9dd60a6eaa5b1a4b0eb0d5226ff0f0e4c9e2d10150ef088f641b8c"
+  },
+  "toolchain": {
+    "cc": "12.2.0",
+    "glibc": "2.36",
+    "lean": "4.32.2",
+    "node": "22.23.5",
+    "wasmTools": "1.245.1",
+    "wasmtime": "51.0.0",
+    "sdk": "515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3"
+  }
+}

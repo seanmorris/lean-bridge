@@ -1,0 +1,318 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "client": "7b362e88b182155dc9c9c954ab2f27eeb9c6306f95fa5c93d9a87c43022dc8d2",
+  "comparison": "a9d207d59bcd598b9be7705a9eaaf79507b36f044fe0354185bf87003ffb8916",
+  "crates": {
+    "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573.crate": {
+      "bytes": 51323666,
+      "name": "lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate"
+    },
+    "98ae4d07d3040917e6d3bad95a93ee2f3bcd8c37ef003017b53ee5add4149315.crate": {
+      "bytes": 95407,
+      "name": "workshop-1.0.0.crate"
+    },
+    "bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3.crate": {
+      "bytes": 97025,
+      "name": "peer-1.0.0.crate"
+    },
+    "f80d3469853f2857eef3437d918751fe2f749d164a892e7bcad88d89f440f858.crate": {
+      "bytes": 95401,
+      "name": "workshop-1.0.0.crate"
+    }
+  },
+  "hosted": {
+    "artifact": 16245994360,
+    "attempt": 1,
+    "bytes": 51660499,
+    "job": 148030006311,
+    "run": 48223698143,
+    "zip": "sha256:5e8bc8b11310857c191ea0dcf0cfed1109826ec605d4572ad1d5f7d357ecc63b"
+  },
+  "inputs": {
+    "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "scripts/warm-rust-task-deps.mjs": "2ca9e938ca242431aa019e451b328389bc37d6929a69efb55808eab94ee14944",
+    "src/backends/rust/task-component.lock": "cf5140abf01716771b6cf4f3033fca5f3ea819c5b7472e420da64b49cacfd09a",
+    "src/backends/rust/task-runtime/Cargo.lock": "717e1042cafcb41a23e3b2347d178d1abf499817637ef0d0ce78794f0f2f6299",
+    "src/backends/rust/task-runtime/Cargo.toml": "fe0d567cdc2e0d250e393de1a8033e3ccba42c4ed7a06c47d45ceb7a564667d0",
+    "tests/fixtures/cpp-host-workshop/Workshop.lean": "4f9008b16809025238bef0289bf5c139f6f4333b20a3222e144249bdfaa9e90e",
+    "tests/fixtures/cpp-host-workshop/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+    "tests/fixtures/cpp-host-workshop/lean-bridge.exports.json": "936a912ef4e8845548c72d8cb14c77ff6c404eb6d76656f65565979be603fbdd",
+    "tests/fixtures/cpp-host-workshop/lean-bridge.hosts.json": "09c64a843e16a929ee6f3d22566fbc2a6268adeab7fa6925f6ccef1e83c74378",
+    "tests/fixtures/cpp-host-workshop/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/rust-host-members/archives.rs": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180",
+    "tests/fixtures/static-host-workers/Jobs.lean": "2f4226d377dc66a980f6f33344e9c4f7ed90c23d7e6f678ba9cd2566dc852fb2",
+    "tests/fixtures/static-host-workers/cargo-effects.lean.in": "c00c6afb1f54bfad9f465b4a6a259e13ec8b8128ebcf1435be2e116bc59ad565",
+    "tests/fixtures/static-host-workers/consumer.rs": "c4dd2a6a415ac6a4a689a06df32c373a279b3d38509ed1588b55d83e6a37709a",
+    "tests/fixtures/static-host-workers/effects.rs": "23f6876d593862df89af30f372297c0e8a3f2b05fd8aaf9e735998df376e343f",
+    "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+    "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193",
+    "tests/helpers/rust-host-packages.mjs": "de7af5e3e5832b5afd561f3a5979aa91724709fa3d7bc7e4c102fd6e390def14",
+    "tests/helpers/rust-host-publish.mjs": "7000e452044e84f49c1d5ee6292f84c95b7d41333a9b3015412a28aa7d4b1efe",
+    "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb",
+    "tests/helpers/static-worker-project.mjs": "4c0683824b665272e135392cdb80c807dd64a6ad5432ee4ee157b3e9d24fe9f5"
+  },
+  "log": "1acdb943657994db0a4dae888a049bc408fa5ccad60a1b11c3c1065b0c227984",
+  "passes": [
+    {
+      "binaries": {
+        "ordinary": "a41c0d159f22aa37fa14f989fa7753ba1c499581e78baa844ce16fc14e47e20a",
+        "reviewed": "1ef7f0510c0f289e57aa5a968a7d16b0f66e7d9ab833d799f79e01ab8e802f5c"
+      },
+      "semantic": "f4a370f1535b96351dac2adfdd658561d46696b6776aad0f768b7390c7e0644e",
+      "tap": "cb9d232504711f935b1fbecd193bd5aa0984df70da373f8ef776fefca0f4806f",
+      "terminal": "TAP version 13\n# Subtest: ordinary and reviewed Rust worker archives run offline through one exact Cargo provider\nok 1 - ordinary and reviewed Rust worker archives run offline through one exact Cargo provider\n  ---\n  duration_ms: 129988.457728\n  type: 'test'\n  ...\n# [{\"name\":\"ordinary\",\"receipt\":\"e2d51ad7576711f818064f1b691c89a864a12cac3995c9d1e620b370587359e3\",\"component\":\"f80d3469853f2857eef3437d918751fe2f749d164a892e7bcad88d89f440f858\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c\",\"reviewed\":null,\"source\":\"24c2204a2de311f7ac423daf4778f4ce590b25775a3315d424760c947885118f\",\"owner\":\"rust\"},{\"name\":\"peer\",\"receipt\":\"98517d14cb2868dda3ab4bed4dc560e49646019afbb6b5f5a098101a4e6e82b4\",\"component\":\"bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151\",\"reviewed\":null,\"source\":\"83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0\",\"owner\":\"rust\"}]\n# [{\"name\":\"reviewed\",\"receipt\":\"c56cbb24e95b5a65507b08334465681ed48d6bbe5869d244959109fa194e058c\",\"component\":\"98ae4d07d3040917e6d3bad95a93ee2f3bcd8c37ef003017b53ee5add4149315\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c\",\"reviewed\":\"c458f8475c13e9ac06563e8637700a40067d3b6546214371d84be0f19e6df288\",\"source\":\"71d9c80775900d093099801a845be2aab91ff550452165aaaec359f31e93e6d3\",\"owner\":\"rust\"},{\"name\":\"peer\",\"receipt\":\"98517d14cb2868dda3ab4bed4dc560e49646019afbb6b5f5a098101a4e6e82b4\",\"component\":\"bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151\",\"reviewed\":null,\"source\":\"83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0\",\"owner\":\"rust\"}]\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 130317.049605\n",
+      "trial": "539e2f90fcb12f0644f11fdfbdad0e1a000937e83a0d4c151d5ac347eb66141b"
+    },
+    {
+      "binaries": {
+        "ordinary": "5dca057ab34c700d82b3cc6a6d5574675a2298703fa0060cfeee799caa5fa0e6",
+        "reviewed": "5e89dcabdf81c7135882d2abbcdcd46f7e7b64b36ebc55c66241e5e31a22650d"
+      },
+      "semantic": "f4a370f1535b96351dac2adfdd658561d46696b6776aad0f768b7390c7e0644e",
+      "tap": "d6eadb048671a44e52f15f22c1ba745a0184e6c3960f96fc8706e81d442d76c6",
+      "terminal": "TAP version 13\n# Subtest: ordinary and reviewed Rust worker archives run offline through one exact Cargo provider\nok 1 - ordinary and reviewed Rust worker archives run offline through one exact Cargo provider\n  ---\n  duration_ms: 127145.285718\n  type: 'test'\n  ...\n# [{\"name\":\"ordinary\",\"receipt\":\"e2d51ad7576711f818064f1b691c89a864a12cac3995c9d1e620b370587359e3\",\"component\":\"f80d3469853f2857eef3437d918751fe2f749d164a892e7bcad88d89f440f858\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c\",\"reviewed\":null,\"source\":\"24c2204a2de311f7ac423daf4778f4ce590b25775a3315d424760c947885118f\",\"owner\":\"rust\"},{\"name\":\"peer\",\"receipt\":\"98517d14cb2868dda3ab4bed4dc560e49646019afbb6b5f5a098101a4e6e82b4\",\"component\":\"bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151\",\"reviewed\":null,\"source\":\"83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0\",\"owner\":\"rust\"}]\n# [{\"name\":\"reviewed\",\"receipt\":\"c56cbb24e95b5a65507b08334465681ed48d6bbe5869d244959109fa194e058c\",\"component\":\"98ae4d07d3040917e6d3bad95a93ee2f3bcd8c37ef003017b53ee5add4149315\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c\",\"reviewed\":\"c458f8475c13e9ac06563e8637700a40067d3b6546214371d84be0f19e6df288\",\"source\":\"71d9c80775900d093099801a845be2aab91ff550452165aaaec359f31e93e6d3\",\"owner\":\"rust\"},{\"name\":\"peer\",\"receipt\":\"98517d14cb2868dda3ab4bed4dc560e49646019afbb6b5f5a098101a4e6e82b4\",\"component\":\"bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3\",\"runtime\":\"0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573\",\"bindingIr\":\"d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151\",\"reviewed\":null,\"source\":\"83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0\",\"owner\":\"rust\"}]\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 127402.666475\n",
+      "trial": "f1ae109688121acc6db046488ae4692e9e4a4284028dba62e8ea09ce794a02ea"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "replayed-installed-rust-workers",
+  "semantic": {
+    "observations": {
+      "ordinary": {
+        "cold": "4870cce5ce312edc99dce7dd668f6ae24cf73fdeaebf8fbd5faab4a9d18b598c",
+        "components": [
+          "f80d3469853f2857eef3437d918751fe2f749d164a892e7bcad88d89f440f858",
+          "bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3"
+        ],
+        "domain": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180",
+        "input": "7b362e88b182155dc9c9c954ab2f27eeb9c6306f95fa5c93d9a87c43022dc8d2",
+        "lock": "baacb513df7973b0b95cd34a555f45afd02b5e88402322206635e11b06026ae4",
+        "manifest": "d23bdc5bd3503b3b1be3139edb80a66aaed6836a813ea0f3f32de02129245f7c",
+        "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+        "registry": "1327b3cdbd9dacf5fad7a432096dfb60cfab2e273d521df96a9f4948157b8666",
+        "relocated": "4870cce5ce312edc99dce7dd668f6ae24cf73fdeaebf8fbd5faab4a9d18b598c"
+      },
+      "reviewed": {
+        "cold": "4870cce5ce312edc99dce7dd668f6ae24cf73fdeaebf8fbd5faab4a9d18b598c",
+        "components": [
+          "98ae4d07d3040917e6d3bad95a93ee2f3bcd8c37ef003017b53ee5add4149315",
+          "bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3"
+        ],
+        "domain": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180",
+        "input": "7b362e88b182155dc9c9c954ab2f27eeb9c6306f95fa5c93d9a87c43022dc8d2",
+        "lock": "c484e3669b48dd749f01414105a065c204dea6f9bd1bf19de196a8f7a4bc1e16",
+        "manifest": "d23bdc5bd3503b3b1be3139edb80a66aaed6836a813ea0f3f32de02129245f7c",
+        "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+        "registry": "5275d15156ae048541f4f5336ddd4456102ea789336dac33434de226211fd702",
+        "relocated": "4870cce5ce312edc99dce7dd668f6ae24cf73fdeaebf8fbd5faab4a9d18b598c"
+      }
+    },
+    "original": {
+      "ordinary": {
+        "executions": [
+          {
+            "mode": "workers",
+            "observations": [
+              "object positions: immediate Box identity; callback received Box and returned the original Dial",
+              "worker checks passed: exact identity, errors, reentry, cancellation, wake and cleanup"
+            ]
+          },
+          {
+            "mode": "panic-worker",
+            "observations": [
+              "worker checks passed: panic retirement and cleanup"
+            ]
+          }
+        ],
+        "releases": [
+          {
+            "bindingIr": "b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c",
+            "component": "f80d3469853f2857eef3437d918751fe2f749d164a892e7bcad88d89f440f858",
+            "name": "ordinary",
+            "owner": "rust",
+            "receipt": "e2d51ad7576711f818064f1b691c89a864a12cac3995c9d1e620b370587359e3",
+            "reviewed": null,
+            "runtime": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+            "source": "24c2204a2de311f7ac423daf4778f4ce590b25775a3315d424760c947885118f"
+          },
+          {
+            "bindingIr": "d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151",
+            "component": "bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3",
+            "name": "peer",
+            "owner": "rust",
+            "receipt": "98517d14cb2868dda3ab4bed4dc560e49646019afbb6b5f5a098101a4e6e82b4",
+            "reviewed": null,
+            "runtime": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+            "source": "83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0"
+          }
+        ],
+        "route": "ordinary",
+        "sources": {
+          "effects.rs": "23f6876d593862df89af30f372297c0e8a3f2b05fd8aaf9e735998df376e343f",
+          "main.rs": "c4dd2a6a415ac6a4a689a06df32c373a279b3d38509ed1588b55d83e6a37709a",
+          "synchronous.rs": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180"
+        }
+      },
+      "reviewed": {
+        "executions": [
+          {
+            "mode": "workers",
+            "observations": [
+              "object positions: immediate Box identity; callback received Box and returned the original Dial",
+              "worker checks passed: exact identity, errors, reentry, cancellation, wake and cleanup"
+            ]
+          },
+          {
+            "mode": "panic-worker",
+            "observations": [
+              "worker checks passed: panic retirement and cleanup"
+            ]
+          }
+        ],
+        "releases": [
+          {
+            "bindingIr": "b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c",
+            "component": "98ae4d07d3040917e6d3bad95a93ee2f3bcd8c37ef003017b53ee5add4149315",
+            "name": "reviewed",
+            "owner": "rust",
+            "receipt": "c56cbb24e95b5a65507b08334465681ed48d6bbe5869d244959109fa194e058c",
+            "reviewed": "c458f8475c13e9ac06563e8637700a40067d3b6546214371d84be0f19e6df288",
+            "runtime": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+            "source": "71d9c80775900d093099801a845be2aab91ff550452165aaaec359f31e93e6d3"
+          },
+          {
+            "bindingIr": "d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151",
+            "component": "bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3",
+            "name": "peer",
+            "owner": "rust",
+            "receipt": "98517d14cb2868dda3ab4bed4dc560e49646019afbb6b5f5a098101a4e6e82b4",
+            "reviewed": null,
+            "runtime": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573",
+            "source": "83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0"
+          }
+        ],
+        "route": "reviewed",
+        "sources": {
+          "effects.rs": "23f6876d593862df89af30f372297c0e8a3f2b05fd8aaf9e735998df376e343f",
+          "main.rs": "c4dd2a6a415ac6a4a689a06df32c373a279b3d38509ed1588b55d83e6a37709a",
+          "synchronous.rs": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180"
+        }
+      }
+    },
+    "releases": {
+      "ordinary": {
+        "api": {
+          "handoff": [
+            "host:meter.Box",
+            "host:meter.Dial"
+          ],
+          "library": "75b99744e3bae5a4d564b2c0d8564d63d6038a228369c27124add7c7d1510d86",
+          "signatures": "158ae5064a89a94d5db10ce577c04b0263be21df60988c07d0494c40d5571cb0"
+        },
+        "binding": "b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c",
+        "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "component": {
+          "bytes": 95401,
+          "path": "archives/workshop-1.0.0.crate",
+          "sha256": "f80d3469853f2857eef3437d918751fe2f749d164a892e7bcad88d89f440f858"
+        },
+        "componentIdentity": "674352b0b363c6ff30adc844df9f47707b0c2b69ddeae4cab890e70d573b7a18",
+        "libraries": {
+          "native/linux-x64/liblb_rust_host_674352b0b363c6ff30adc844df9f47707b0c2b69ddeae4cab890e70d573b7a18.so": "fd2b9ce8a68b5d0b9b1f9500aec11b711a6d052dadf7c135be6922132392d268",
+          "native/linux-x64/liblb_rust_host_domain_59f0435f74453a7c1f55893db0302c77c4999a5945555316c8fe51796c1d0807.so": "6c342c739f0bfd70fc1b42f61cee8a2183219ca25207efb3e6fb3b4056c196f4",
+          "native/linux-x64/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+        },
+        "publicIr": "c458f8475c13e9ac06563e8637700a40067d3b6546214371d84be0f19e6df288",
+        "receipt": "e2d51ad7576711f818064f1b691c89a864a12cac3995c9d1e620b370587359e3",
+        "reviewed": null,
+        "runtime": {
+          "bytes": 51323666,
+          "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+          "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+        },
+        "source": "24c2204a2de311f7ac423daf4778f4ce590b25775a3315d424760c947885118f",
+        "support": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+        "workers": "de1a837e0d9b9f811b07a7f7440c13a3624509186488ca1b6adab458c3282fe9"
+      },
+      "peer": {
+        "api": {
+          "handoff": [
+            "host:meter.Box",
+            "host:meter.Dial"
+          ],
+          "library": "55d4ef5149d416e1225ce938ada3be96430d519fcc5b5e30e228a2ce5942f284",
+          "signatures": "158ae5064a89a94d5db10ce577c04b0263be21df60988c07d0494c40d5571cb0"
+        },
+        "binding": "d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151",
+        "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "component": {
+          "bytes": 97025,
+          "path": "archives/peer-1.0.0.crate",
+          "sha256": "bd2b49d64246471bcd19f67aee424cb9c6131b38145edd399e62dc1ff3425aa3"
+        },
+        "componentIdentity": "e26744b7441f623950f1d8de612615a98ce54ef687478828a3a3e6424f48059a",
+        "libraries": {
+          "native/linux-x64/liblb_rust_host_domain_59f0435f74453a7c1f55893db0302c77c4999a5945555316c8fe51796c1d0807.so": "6c342c739f0bfd70fc1b42f61cee8a2183219ca25207efb3e6fb3b4056c196f4",
+          "native/linux-x64/liblb_rust_host_e26744b7441f623950f1d8de612615a98ce54ef687478828a3a3e6424f48059a.so": "d809fbed783010af6a772443807cce972b8f2ff2beb070662f4524b0757f84b6",
+          "native/linux-x64/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+        },
+        "publicIr": "fd3ae075572705aeae78e404e14e2e3fa00062db4417bd22f57ee476c487f664",
+        "receipt": "98517d14cb2868dda3ab4bed4dc560e49646019afbb6b5f5a098101a4e6e82b4",
+        "reviewed": null,
+        "runtime": {
+          "bytes": 51323666,
+          "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+          "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+        },
+        "source": "83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0",
+        "support": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+        "workers": "de1a837e0d9b9f811b07a7f7440c13a3624509186488ca1b6adab458c3282fe9"
+      },
+      "reviewed": {
+        "api": {
+          "handoff": [
+            "host:meter.Box",
+            "host:meter.Dial"
+          ],
+          "library": "7654a9c7a6b03e65eec7fd8b76c20c0e7127609c0240ada4f8d918b31c8fecf8",
+          "signatures": "158ae5064a89a94d5db10ce577c04b0263be21df60988c07d0494c40d5571cb0"
+        },
+        "binding": "b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c",
+        "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "component": {
+          "bytes": 95407,
+          "path": "archives/workshop-1.0.0.crate",
+          "sha256": "98ae4d07d3040917e6d3bad95a93ee2f3bcd8c37ef003017b53ee5add4149315"
+        },
+        "componentIdentity": "d06b8889e99b43a0a95ea05b951a497e3ecfd360b07bc02cbb784c5a993f9c0d",
+        "libraries": {
+          "native/linux-x64/liblb_rust_host_d06b8889e99b43a0a95ea05b951a497e3ecfd360b07bc02cbb784c5a993f9c0d.so": "c5e92baea7e13c0ed6943b4a6caf53293aa1768bbfd6a9f1110eedeccfc06f6c",
+          "native/linux-x64/liblb_rust_host_domain_59f0435f74453a7c1f55893db0302c77c4999a5945555316c8fe51796c1d0807.so": "6c342c739f0bfd70fc1b42f61cee8a2183219ca25207efb3e6fb3b4056c196f4",
+          "native/linux-x64/liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+        },
+        "publicIr": "c458f8475c13e9ac06563e8637700a40067d3b6546214371d84be0f19e6df288",
+        "receipt": "c56cbb24e95b5a65507b08334465681ed48d6bbe5869d244959109fa194e058c",
+        "reviewed": "c458f8475c13e9ac06563e8637700a40067d3b6546214371d84be0f19e6df288",
+        "runtime": {
+          "bytes": 51323666,
+          "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+          "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+        },
+        "source": "71d9c80775900d093099801a845be2aab91ff550452165aaaec359f31e93e6d3",
+        "support": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+        "workers": "de1a837e0d9b9f811b07a7f7440c13a3624509186488ca1b6adab458c3282fe9"
+      }
+    }
+  },
+  "tools": {
+    "cargo": {
+      "sha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+      "version": "cargo 1.90.0 (840b83a10 2025-07-30)"
+    },
+    "rustc": {
+      "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+      "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+    }
+  },
+  "verifier": "1aa38930582bf601e729ee607f8c188132b010fa"
+}

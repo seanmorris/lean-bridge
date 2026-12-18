@@ -1,0 +1,121 @@
+{
+  "family": "signatures",
+  "positions": [
+    "java/fin/ordinary-source/parameter",
+    "java/fin/ordinary-source/result",
+    "java/fin/reviewed-ir/parameter",
+    "java/fin/reviewed-ir/result",
+    "kotlin/fin/ordinary-source/parameter",
+    "kotlin/fin/ordinary-source/result",
+    "kotlin/fin/reviewed-ir/parameter",
+    "kotlin/fin/reviewed-ir/result",
+    "dotnet/fin/ordinary-source/parameter",
+    "dotnet/fin/ordinary-source/result",
+    "dotnet/fin/reviewed-ir/parameter",
+    "dotnet/fin/reviewed-ir/result",
+    "java/dependent/ordinary-source/signature",
+    "java/dependent/reviewed-ir/signature",
+    "kotlin/dependent/ordinary-source/signature",
+    "kotlin/dependent/reviewed-ir/signature",
+    "dotnet/dependent/ordinary-source/signature",
+    "dotnet/dependent/reviewed-ir/signature",
+    "java/optional-parameter/ordinary-source/signature",
+    "java/optional-parameter/reviewed-ir/signature",
+    "kotlin/optional-parameter/ordinary-source/signature",
+    "kotlin/optional-parameter/reviewed-ir/signature",
+    "dotnet/optional-parameter/ordinary-source/signature",
+    "dotnet/optional-parameter/reviewed-ir/signature"
+  ],
+  "reports": {
+    "sig-control-defaults-dotnet": {
+      "deployed": [
+        "08643b44789ee778f7dbc6f2f6387e50b641fe9be330630a46f2861a96e94c68",
+        "5711da799afc7d668564f543e582c2b680b1e6a762253977c8656448eb5bfc41",
+        "478b49ef0da93e6ef2fd5f8d1b264a467d1f5178212d9f9760f9a688fc7d1889",
+        "546bcc229458ac25b499c1551502422bd95534470286d7c0895791aea0d49d0b"
+      ],
+      "parent": "3374f2e9b52831c2589f8eac9fa1fb2d1a5f4a889d79faa275c476d73fa3892e",
+      "report": "14ce5b9e91c350116ee62a6631c2156c468c4a4c7a89c8f24b3adb56a6977136"
+    },
+    "sig-control-defaults-jvm": {
+      "deployed": [],
+      "parent": "32233415a92a2b6057ca791991279103e8fb2fd31ca95812cef2a682b9ea65cd",
+      "report": "32233415a92a2b6057ca791991279103e8fb2fd31ca95812cef2a682b9ea65cd"
+    },
+    "sig-control-dependent-dotnet": {
+      "deployed": [
+        "e3a1ad02bdf83678a25b42a8c383136ac43d9fb9b1e7aba131ef0c88e2293b8f",
+        "d8140c0bc9d34c5e20a4d18e9d2a2622d34f83b4dc72363b93a9a675176cc57b",
+        "336bc2d9d7279a9ef95b6db3a4077c6b3fe2f0b65fe0a55c7420997185dae4b0",
+        "992461495e555a6ab1247564b43000d608ea5e2692c7622313fa55170c77b2ea"
+      ],
+      "parent": "c3bca24ed0dc7779504d93f3fd02746155c28e7e5875daa4a3f9f1d2ef1f05f8",
+      "report": "e8fd213df1135b5dc84135e5e17df2388a67b3bb48944d18fe5fec14c465b7e9"
+    },
+    "sig-control-dependent-jvm": {
+      "deployed": [],
+      "parent": "c725b59e6f132346c2dea5194b0a996485b52594010338b101fab67aab754ece",
+      "report": "c725b59e6f132346c2dea5194b0a996485b52594010338b101fab67aab754ece"
+    },
+    "sig-control-direct-fin-dotnet": {
+      "deployed": [
+        "0b2cf3c9ed30773448c6df2e24a012dc5d5a2000edb8a132e28ba8da02da1697",
+        "be905d24e216783349afdbbefda8525f50dc0faced60982e009f17c5da7054ab",
+        "89e794d767468218fc987127b43042ad5a4c3f5123f4f3d1541df3c2231b8919",
+        "c1009dd7796cc13f60292c517deaa012fb78b283c0512d3112c5fc76aaf53ed2"
+      ],
+      "parent": "1a1a19aa09a91d0bfbfa217bf3521041452694c871b6b256b054f3d6a5a6573e",
+      "report": "e95e0806ede6c35ba79df41cafec0d14890949c46a7a611a6cd1711dd171ae6b"
+    },
+    "sig-control-direct-fin-jvm": {
+      "deployed": [],
+      "parent": "d961e97f6838a7eeb938607c98b54a9d3a656145a0cb90746826cfdb407d4088",
+      "report": "d961e97f6838a7eeb938607c98b54a9d3a656145a0cb90746826cfdb407d4088"
+    },
+    "sig-repaired-defaults-dotnet": {
+      "deployed": [
+        "7045525c793ef0c59ddc9e339173eeb3338087ebdc106e255a8bed9f5b6e2615",
+        "b2dae20c63b9cd11ea9ddf522dc832dab73fbd564bb15592f3a40a23ed6ff8b6",
+        "a94c912ecbf3dc7c34936934cc5f4208fa7d8a2b4e070e8c756854a7aec25dd2",
+        "b0684a095da6ac3714cd9ed1729008b8dc0987829b3c47f588c5a270311963fa"
+      ],
+      "parent": "ee6275dbe57a8ef8df2a91f772f0cb14b49cc0802e388d3540280839ebb214c2",
+      "report": "f3d3c7d4957f83dcc067909bd36675233d6c2d8d6142e1ac3e0247a8a7cee59e"
+    },
+    "sig-repaired-defaults-jvm": {
+      "deployed": [],
+      "parent": "c50cb4d1a7cf15061de64cc0daa8f4d22332de25aac1b64a02e8115e3bbd510a",
+      "report": "c50cb4d1a7cf15061de64cc0daa8f4d22332de25aac1b64a02e8115e3bbd510a"
+    },
+    "sig-repaired-dependent-dotnet": {
+      "deployed": [
+        "eec52dcf6dbbd3678102ab5015dfb7608631af78620a4a14d0e872fb5a8fd19f",
+        "c0eab5412796cdb7d30e89842cd4dd16dc8cb1fec88358eda43995446e482c44",
+        "c521f0746a9ddae52843ab8889236a8b999723a0155e75c653784548f7729361",
+        "f92f9ae45e31d3f04251aba4a8b68b2cdfa1077eed1a8006f4dd8620c3f9a32c"
+      ],
+      "parent": "0c4650c81ab917fc4c849b4867e62831fb7bdd1e4fee27bc68e88b05b89ad27f",
+      "report": "56d6f42df77a599f4497f455e292bd5b333c862b42b01a86e6a29c59214edb15"
+    },
+    "sig-repaired-dependent-jvm": {
+      "deployed": [],
+      "parent": "a5696d8fb7e845c2042c9157a7a51a7723e4d82d6b4d4759f0e7e14de8978e69",
+      "report": "a5696d8fb7e845c2042c9157a7a51a7723e4d82d6b4d4759f0e7e14de8978e69"
+    },
+    "sig-repaired-direct-fin-dotnet": {
+      "deployed": [
+        "c9bea7f4b0f3a885ab17c8239fae1166ff48274ada20814e2bf6ba13e0ee35e6",
+        "29844eb61bc560e86ea15849cbffe88b0210ebe1ef92178fa8a91ab5e9bea40d",
+        "9ba2dce3a95518bfa9762363158199ecb8ea8b5bbfb98e572085f79b484dc1c2",
+        "c2358c33fd4c951848978b89de08bf6d2a528e87a9d3c6be383ea225361efd25"
+      ],
+      "parent": "a54eb9f7c944029944ee24922e9531d95ae8ab95b9927a5b73664b55bbe6e5e7",
+      "report": "74ab89c11caa44fee4e67be5ce350654864952ec7bd8cdbaa17262682b0c2599"
+    },
+    "sig-repaired-direct-fin-jvm": {
+      "deployed": [],
+      "parent": "62af34e03f96b146308f476e70d0d511424f9f7bcae397563d53f77bf68b8ea6",
+      "report": "62af34e03f96b146308f476e70d0d511424f9f7bcae397563d53f77bf68b8ea6"
+    }
+  }
+}

@@ -12,6 +12,7 @@ import { buildPhpWasmCompilerInputs, readVerifiedPhpWasmCompilerInputs } from ".
 import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { copiedCleanEnvironment } from "./copied-fixture-install.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
+import { checkedPackageSetVerification } from "./package-set.mjs";
 
 /**
  * Install original CLI bytes, remove packaging inputs, then run public commands.
@@ -58,8 +59,7 @@ export const installOwnedPhpWasmCli = async ({ directory, runtimeRoot, phpSource
 	};
 	const verify = async receipt => {
 		const result = await run([cli, "verify", "--receipt", receipt, "--json"], directory, copiedCleanEnvironment);
-		const response = JSON.parse(result.stdout); assert.equal(response.status, "ok");
-		assert.equal(response.result.verificationType, "local-package-set"); return response;
+		return checkedPackageSetVerification(result);
 	};
 	return { identity, build, verify };
 };

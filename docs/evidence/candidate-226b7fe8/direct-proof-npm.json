@@ -1,0 +1,142 @@
+{
+  "artifact": {
+    "bytes": 3424056,
+    "digest": "sha256:2d9db0263b6814c2c3941de30694470d7ed9201ae062852af5601a17ce4f74ff",
+    "id": 16147005890,
+    "name": "direct-proof-erasure-node-browser-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T07:51:25Z",
+    "job": 147286645910,
+    "name": "Node and browser producer / reviewed generic Subtypes in Node and browsers",
+    "run": 48010228804,
+    "started": "2026-12-08T07:24:49Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "343bc671ee6cae960a1937a13fddb93ea88917d753beb34e6124c1c1b54e0524",
+  "key": "npm",
+  "logSha256": "edb9d7766d70feb24f89016316ea6b5b1f924effac93d3e93168d49dc3f3a77a",
+  "profiles": [
+    "node-javascript",
+    "node-typescript",
+    "browser-javascript",
+    "browser-react",
+    "browser-worker"
+  ],
+  "routes": [
+    {
+      "build": {
+        "bindingIrFileSha256": "e49319fe07104df2e3a3f1eb013e10218c876b3d9219cd4f172f5b55b0e91d0c",
+        "bindingIrSha256": "8a7bf404759fc39cdec961b407214e1c232a65bcba7cec9d7f389c94e8365c23",
+        "compilerAdaptersSha256": "250c365fa412bf32b627f7b98cdb656334b79e9f0b68ff225f4f5e42eed9899d",
+        "componentArchiveSha256": "4a1519720d60f679aff181c9d3401f5d43d47e5154ed70b9985297e176ffe25d",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "cd136fc2242b4ad67632f3c3a70ec2796eeb1f938f421e525c04edb91edac5e4",
+        "receiptSha256": "673b252745aa8a78acde406bc58969bf9e4190478b4c1c077a59249fc63c7004",
+        "runtimeArchiveSha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "runtimeParameters": 1
+      },
+      "checker": "788a064ec9f50fa9a4a3e99abaea53e368cde0a5c1d0cd8ec8bfc915d9d5771a",
+      "receipt": "673b252745aa8a78acde406bc58969bf9e4190478b4c1c077a59249fc63c7004",
+      "report": "6f5da0da4c047dec1ad5e7180fed02c291095843d2f32789863c869a6ba18df2",
+      "route": "ordinary",
+      "tap": "fe7eda3589001a50d04573cc70659998b538cc8be0e7b19a64e19605ef6dbedb",
+      "typescript": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "4a1519720d60f679aff181c9d3401f5d43d47e5154ed70b9985297e176ffe25d",
+        "declarationsSha256": "5895f39b9a860360b064d51e2b8861ce4dfdc8d627d5ed10197fe9ee402f0cb2",
+        "emittedSha256": "a3dfeffb94853e1a95b5bbad82dd1fa34cd7ed8ca70eccc094d63f708beff8f5",
+        "node": "v22.23.5",
+        "receiptSha256": "673b252745aa8a78acde406bc58969bf9e4190478b4c1c077a59249fc63c7004",
+        "result": {
+          "arity": 1,
+          "recovered": 42,
+          "rejected": 4,
+          "values": [
+            0,
+            1,
+            2147483647,
+            4294967295
+          ]
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "2c4b6f4c9f0ee80feac7cd82a9ba7ef9c557b7b630eeeb014c39952af69511c9",
+        "tsc": "Version 5.9.3"
+      },
+      "verified": {
+        "browserProfiles": 3,
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "node-javascript",
+          "node-typescript",
+          "browser-javascript",
+          "browser-react",
+          "browser-worker"
+        ],
+        "rejections": 4,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "bindingIrFileSha256": "c4cfde4475294784d3f9b50a20c82e3f40e56d22b4499661c8e56ef358b8bc74",
+        "bindingIrSha256": "c1bd587c865924c27b73dde09c757bb96fa49fa317729ce374fd0ba958b993bf",
+        "compilerAdaptersSha256": "5b4cd367c0cd94107bdc8f5da1c8c3200afde6b3eff8540223c5cd8050e4e4a7",
+        "componentArchiveSha256": "9ccde228f4590ee64029dcc08f18bcf48cbdaa829a4afb0b55d06d5e76da59f4",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "afbffb84d8998394b5075261380bba8f00b6eaeb25e23a729d12b304fe32c6e6",
+        "receiptSha256": "7d602de755994426dac3c504da91585f93c2a31f93fc09aee2a56c931621e8e2",
+        "runtimeArchiveSha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "runtimeParameters": 1
+      },
+      "checker": "788a064ec9f50fa9a4a3e99abaea53e368cde0a5c1d0cd8ec8bfc915d9d5771a",
+      "receipt": "7d602de755994426dac3c504da91585f93c2a31f93fc09aee2a56c931621e8e2",
+      "report": "c7d8e1a55a95529c4e5aa4fe662cee243d79a2248cb5d24c4e00d06d1235e78c",
+      "route": "reviewed",
+      "tap": "3f0529bee51ca2b60ab8d5563d953ae04dace04352571931b7f5f9a6c23b4017",
+      "typescript": {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "9ccde228f4590ee64029dcc08f18bcf48cbdaa829a4afb0b55d06d5e76da59f4",
+        "declarationsSha256": "576e5a49f3977e0622a691647c293487b5039cce6b5b70c0daf644568f30bc06",
+        "emittedSha256": "a3dfeffb94853e1a95b5bbad82dd1fa34cd7ed8ca70eccc094d63f708beff8f5",
+        "node": "v22.23.5",
+        "receiptSha256": "7d602de755994426dac3c504da91585f93c2a31f93fc09aee2a56c931621e8e2",
+        "result": {
+          "arity": 1,
+          "recovered": 42,
+          "rejected": 4,
+          "values": [
+            0,
+            1,
+            2147483647,
+            4294967295
+          ]
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "2c4b6f4c9f0ee80feac7cd82a9ba7ef9c557b7b630eeeb014c39952af69511c9",
+        "tsc": "Version 5.9.3"
+      },
+      "verified": {
+        "browserProfiles": 3,
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "node-javascript",
+          "node-typescript",
+          "browser-javascript",
+          "browser-react",
+          "browser-worker"
+        ],
+        "rejections": 4,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature"
+}

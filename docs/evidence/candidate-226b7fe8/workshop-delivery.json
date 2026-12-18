@@ -1,0 +1,476 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 147713990886,
+    "run": 48133025900,
+    "upload": {
+      "bytes": 1717,
+      "digest": "sha256:3a3033b681c10cd2481d616c7c402a7e3de0812a1c5c31b9eb747706444b1793",
+      "id": 16200354398
+    }
+  },
+  "local": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "node": "v22.23.5",
+    "parent": "53931fff5a67aa4f3ed64e259a2fdf96add833e14976444fa05bc03bc6da8fe8",
+    "rows": [
+      {
+        "component": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+        "emitted": "58726ed3b6a8a08d3c5abfd3cc8f00c817dc54f295c7542398067f3b2ebaedfd",
+        "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797",
+        "route": "ordinary",
+        "runs": [
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": false,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          },
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": true,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          }
+        ],
+        "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+        "sourceTree": "ca34b6232617025c0fdcdf33a71094d1948cfb7339394d7e1baaae52d74d518f"
+      },
+      {
+        "component": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+        "emitted": "58726ed3b6a8a08d3c5abfd3cc8f00c817dc54f295c7542398067f3b2ebaedfd",
+        "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd",
+        "route": "reviewed",
+        "runs": [
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": false,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          },
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": true,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          }
+        ],
+        "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+        "sourceTree": "1121d33d05b0cc68d80a3bd867e672ba993813bd5b6c108ad55b2938cc366fdb"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "workshop-task-node-only",
+    "sources": {
+      "client.mjs": "68d800728c34af9bebdc1c623f31f7aad799e2c7847ea25af4ef64adf8fa46b6",
+      "node.mjs": "c22d1cfe4463473cc2607577727f82f26f32adaf1b44045628f93ba585132ab6",
+      "observe.d.mts": "3e0260658e4cf450abed500303c93ecd02f778ba08cc1661858bd054b75f5b54",
+      "observe.mjs": "1c88cabedef6b4dccc4d8350adeb650951a96bc882ba7e68fef6423d02cda17a",
+      "react.mjs": "c87c7cb6971af3a7bf51771d403967c0b3d8af0b41c83ab679ff569be79ec3d2",
+      "typed.mts": "4fdff5a81ba182ddf465fb202ee2479c4b9358972081c3151f00c162782a9cb2",
+      "worker.mjs": "e0aa54b8b9c19459c2a26c530658abd633fbe0c854447d1a870f4ec0bd3df045"
+    },
+    "typescript": "5.9.3",
+    "verifier": null
+  },
+  "log": "fc7fc6aab1ca410a4b5b586406d306435f344684ee64493b1c1e03b8d685ccb9",
+  "report": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "node": "v22.23.5",
+    "parent": "53931fff5a67aa4f3ed64e259a2fdf96add833e14976444fa05bc03bc6da8fe8",
+    "rows": [
+      {
+        "component": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+        "deployed": [
+          "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+          "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+        ],
+        "emitted": "58726ed3b6a8a08d3c5abfd3cc8f00c817dc54f295c7542398067f3b2ebaedfd",
+        "engines": {
+          "chromium": {
+            "observations": {
+              "page": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "react": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "unmount": {
+                "reason": "operation-cancelled",
+                "requested": true,
+                "updates": 0
+              },
+              "worker": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              }
+            },
+            "version": "151.0.7922.34"
+          },
+          "firefox": {
+            "observations": {
+              "page": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "react": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "unmount": {
+                "reason": "operation-cancelled",
+                "requested": true,
+                "updates": 0
+              },
+              "worker": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              }
+            },
+            "version": "153.0"
+          },
+          "webkit": {
+            "observations": {
+              "page": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "react": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "unmount": {
+                "reason": "operation-cancelled",
+                "requested": true,
+                "updates": 0
+              },
+              "worker": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              }
+            },
+            "version": "26.5"
+          }
+        },
+        "frameworkVersions": {
+          "react": "19.2.8",
+          "react-dom": "19.2.8",
+          "scheduler": "0.27.0"
+        },
+        "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797",
+        "route": "ordinary",
+        "runs": [
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": false,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          },
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": true,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          }
+        ],
+        "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+        "sourceTree": "ca34b6232617025c0fdcdf33a71094d1948cfb7339394d7e1baaae52d74d518f"
+      },
+      {
+        "component": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+        "deployed": [
+          "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+        ],
+        "emitted": "58726ed3b6a8a08d3c5abfd3cc8f00c817dc54f295c7542398067f3b2ebaedfd",
+        "engines": {
+          "chromium": {
+            "observations": {
+              "page": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "react": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "unmount": {
+                "reason": "operation-cancelled",
+                "requested": true,
+                "updates": 0
+              },
+              "worker": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              }
+            },
+            "version": "151.0.7922.34"
+          },
+          "firefox": {
+            "observations": {
+              "page": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "react": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "unmount": {
+                "reason": "operation-cancelled",
+                "requested": true,
+                "updates": 0
+              },
+              "worker": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              }
+            },
+            "version": "153.0"
+          },
+          "webkit": {
+            "observations": {
+              "page": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "react": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              },
+              "unmount": {
+                "reason": "operation-cancelled",
+                "requested": true,
+                "updates": 0
+              },
+              "worker": {
+                "cancelledSettlements": 1,
+                "completedCancel": false,
+                "lateInspections": 0,
+                "reason": "operation-cancelled",
+                "recovered": 42,
+                "turnWhilePending": true
+              }
+            },
+            "version": "26.5"
+          }
+        },
+        "frameworkVersions": {
+          "react": "19.2.8",
+          "react-dom": "19.2.8",
+          "scheduler": "0.27.0"
+        },
+        "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd",
+        "route": "reviewed",
+        "runs": [
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": false,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          },
+          {
+            "node": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            },
+            "relocated": true,
+            "typescript": {
+              "cancelledSettlements": 1,
+              "completedCancel": false,
+              "lateInspections": 0,
+              "reason": "operation-cancelled",
+              "recovered": 42,
+              "turnWhilePending": true
+            }
+          }
+        ],
+        "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+        "sourceTree": "1121d33d05b0cc68d80a3bd867e672ba993813bd5b6c108ad55b2938cc366fdb"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "installed-workshop-task-delivery",
+    "sources": {
+      "client.mjs": "68d800728c34af9bebdc1c623f31f7aad799e2c7847ea25af4ef64adf8fa46b6",
+      "node.mjs": "c22d1cfe4463473cc2607577727f82f26f32adaf1b44045628f93ba585132ab6",
+      "observe.d.mts": "3e0260658e4cf450abed500303c93ecd02f778ba08cc1661858bd054b75f5b54",
+      "observe.mjs": "1c88cabedef6b4dccc4d8350adeb650951a96bc882ba7e68fef6423d02cda17a",
+      "react.mjs": "c87c7cb6971af3a7bf51771d403967c0b3d8af0b41c83ab679ff569be79ec3d2",
+      "typed.mts": "4fdff5a81ba182ddf465fb202ee2479c4b9358972081c3151f00c162782a9cb2",
+      "worker.mjs": "e0aa54b8b9c19459c2a26c530658abd633fbe0c854447d1a870f4ec0bd3df045"
+    },
+    "typescript": "5.9.3",
+    "verifier": "36909d87ceb8379bac6467c6a3a07fae2918f28d"
+  },
+  "schemaVersion": 1,
+  "scope": "replayed-workshop-task-delivery"
+}

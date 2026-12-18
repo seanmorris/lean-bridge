@@ -17,6 +17,7 @@ import { readVerifiedNativeComponent, readVerifiedNativeRuntime, verifyNativeFil
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { ownedCallbackResultCombinedConfiguration, ownedCallbackResultCombinedReviewedIr, ownedCallbackResultCombinedSource } from "./helpers/owned-callback-result-fixture.mjs";
 import { copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { saveLakeFile, lakeInputState } from "./helpers/lake-workspace.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { checkOwnedJavaScriptBrowsers } from "./helpers/owned-javascript-npm-browser.mjs";
@@ -173,12 +174,13 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 		const cppCmake = await runCopied(join(cppRoot, "cmake-build/consumer"), [], cppRoot);
 		assert.equal(cppCmake.stderr, ""); assert.equal(cppCmake.stdout, "owned-cpp-callback-results-installed:76\n");
 		await saveLakeFile(cppRoot, "documented.cpp", cppExample);
+		const sdkBin = await prepareSdkBin(join(cppRoot, "deployment"), cppRelocated);
 		const cppFlags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", cppManifest.pkgConfig], cppRoot,
 			{ ...cppEnvironment, PKG_CONFIG_LIBDIR: join(cppRelocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
 		await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror"
-			, "documented.cpp", ...cppFlags, "-o", "documented"]
+			, "documented.cpp", ...cppFlags, "-o", join(sdkBin, "documented")]
 		, cppRoot, cppEnvironment);
-		const cppDocumented = await runCopied(join(cppRoot, "documented"), [], cppRoot);
+		const cppDocumented = await runCopied(join(sdkBin, "documented"), [], cppRoot);
 		assert.equal(cppDocumented.stderr, ""); assert.equal(cppDocumented.stdout, "42\n");
 		const jsRoot = join(consumer, "npm");
 		await saveLakeFile(jsRoot, "package.json", canonicalJson({ name: "installed-callback-combinations", version: "1.0.0", private: true, type: "module" }));

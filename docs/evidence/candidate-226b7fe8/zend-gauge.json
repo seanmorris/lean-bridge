@@ -1,0 +1,283 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "6c7e510d54b1e332ca4daf07588a400f701ea0eddda88e03f181d7432bbb83d5",
+  "independent": {
+    "applications": {
+      "ordinary": {
+        "clients": {
+          "consumer.php": "1085784c639a67c7663892fc42e86d50e488169f86b2b2eaf12be68f94f5364f",
+          "installed.mjs": "cd27dc70edf6ccf5914efe5e286e6cee1875f9ed47b154bd03256d5f1076cd6d",
+          "node.mjs": "1fa0d137d5dd52ce9ddc9f2ed82f49d2ec2dec6652a3536803b3d5352951d1ca"
+        },
+        "install": {
+          "composer": {
+            "direct": {
+              "example/php-sidekick": "1.0.0",
+              "example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "brick/math": {
+                "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                "version": "1.0.0"
+              },
+              "example/php-sidekick": {
+                "shasum": "de7794248536467b37f8a2abf0fb07034a45f2fa",
+                "version": "1.0.0"
+              },
+              "example/php-workshop": {
+                "shasum": "ba5eafec97f01396b326e4e388b26bef92a39c60",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "npm": {
+            "direct": {
+              "@example/php-sidekick": "1.0.0",
+              "@example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "@example/php-sidekick": {
+                "archive": "24b1bf31a5618d149c4236cccd6abab2bcab07fb20aa00a5703d91823c3febeb",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "files": "a17695ab9907eeb1615939d66922cf1b3a65e292d5e4d25e4181a744bae86a15",
+                "integrity": "sha512-JrojiejCDbzTwz9N5AEpZCwN/vxAFaGxCgeEDrrC/KxmFTMpiVlid7fjTsAqCjoK5GNgCpcZMdsRZgpDYx09dg==",
+                "version": "1.0.0"
+              },
+              "@example/php-workshop": {
+                "archive": "25681a469811156295584e64feeb5cf2ed2f1d8adebb50b642da5e28b3a561a9",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "files": "366c5c7f07a2a226f5b97763ec58c9abe20303e707d0584103998fe5d46b82ff",
+                "integrity": "sha512-x2/vYEx3jxfuCM1qKsKcF8+baSiwTirq/ctG+4hblIzSjk7xY/kaui+u5cqd2Thlcp3w5y26L4pGxSI6H3fT+w==",
+                "version": "1.0.0"
+              },
+              "@lean-bridge/runtime": {
+                "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                "dependencies": {},
+                "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              }
+            }
+          }
+        },
+        "report": "f264799f3937badb95ad535089d7f95e03ac5864883a02fe9d94e5e1be288614",
+        "runs": [
+          {
+            "code": 0,
+            "host": "Node",
+            "mode": "embedded",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          },
+          {
+            "code": 0,
+            "host": "Chromium",
+            "mode": "embedded",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          },
+          {
+            "code": 0,
+            "host": "Node",
+            "mode": "composer",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          },
+          {
+            "code": 0,
+            "host": "Chromium",
+            "mode": "composer",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          }
+        ]
+      },
+      "reviewed": {
+        "clients": {
+          "consumer.php": "1085784c639a67c7663892fc42e86d50e488169f86b2b2eaf12be68f94f5364f",
+          "installed.mjs": "cd27dc70edf6ccf5914efe5e286e6cee1875f9ed47b154bd03256d5f1076cd6d",
+          "node.mjs": "1fa0d137d5dd52ce9ddc9f2ed82f49d2ec2dec6652a3536803b3d5352951d1ca"
+        },
+        "install": {
+          "composer": {
+            "direct": {
+              "example/php-sidekick": "1.0.0",
+              "example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "brick/math": {
+                "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                "version": "1.0.0"
+              },
+              "example/php-sidekick": {
+                "shasum": "de7794248536467b37f8a2abf0fb07034a45f2fa",
+                "version": "1.0.0"
+              },
+              "example/php-workshop": {
+                "shasum": "96984e7535458a2192af397abc0aa7545883b9e5",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "npm": {
+            "direct": {
+              "@example/php-sidekick": "1.0.0",
+              "@example/php-workshop": "1.0.0"
+            },
+            "packages": {
+              "@example/php-sidekick": {
+                "archive": "24b1bf31a5618d149c4236cccd6abab2bcab07fb20aa00a5703d91823c3febeb",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "files": "a17695ab9907eeb1615939d66922cf1b3a65e292d5e4d25e4181a744bae86a15",
+                "integrity": "sha512-JrojiejCDbzTwz9N5AEpZCwN/vxAFaGxCgeEDrrC/KxmFTMpiVlid7fjTsAqCjoK5GNgCpcZMdsRZgpDYx09dg==",
+                "version": "1.0.0"
+              },
+              "@example/php-workshop": {
+                "archive": "c263bae6394636b018bb25f7c83719bdc0ddc6ea7d36e62cf8bae06afd62bec7",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "files": "d3efa8a78341768b064ca13a1ed343845d2c89fe71cd4869f5e4f72c3c76bc78",
+                "integrity": "sha512-k1ml/AU9KIbhsipVvWz4G0JaXHlH9KzhO2FMDkeOXkGB2/CiDVyIyWfZPYvvJMGpoevBJZM8Wh6pMxhEPQ0JMQ==",
+                "version": "1.0.0"
+              },
+              "@lean-bridge/runtime": {
+                "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                "dependencies": {},
+                "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              }
+            }
+          }
+        },
+        "report": "a6fd5f25446c9f948cf4f338bdcc1d7d4f1fab6adaf45f5b1197cb2c3d7e9f20",
+        "runs": [
+          {
+            "code": 0,
+            "host": "Node",
+            "mode": "embedded",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          },
+          {
+            "code": 0,
+            "host": "Chromium",
+            "mode": "embedded",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          },
+          {
+            "code": 0,
+            "host": "Node",
+            "mode": "composer",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          },
+          {
+            "code": 0,
+            "host": "Chromium",
+            "mode": "composer",
+            "stderr": "",
+            "stdout": "Gauge: alias, invalid field, recovery, swapped identities, sibling values and peer mutation passed"
+          }
+        ]
+      }
+    },
+    "rows": {
+      "ordinary": {
+        "archives": {
+          "api": "b8bfac69da9fe700b33466beaedfc067abe31a91842a9b8819c9674db9992de7",
+          "component": "25681a469811156295584e64feeb5cf2ed2f1d8adebb50b642da5e28b3a561a9",
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "binding": "32067ffd0a250aad13470f6c08d112fce919c609839b8ad6a0613ff7ef8b4e4d",
+        "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+        "core": "5cf0f8096971073216dbf144b4dd0b576b5efc7f40993c482b23fdfddbf912a2",
+        "identity": "e202fbba5f7a8bd6ddef8ff128ce8f497bf1631b13490e41c0bf6959c0c0c3e2",
+        "receipt": "80e461041e214b061b7130c78d2eed4d2cad05191334cd3da535aaebcdb16476",
+        "review": null,
+        "runtime": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+        "site": {
+          "fields": [
+            "lead",
+            "spare"
+          ],
+          "flip": "lean:Gauge.flip",
+          "host": "host:meter.Box",
+          "record": "lean:Gauge.Pair"
+        },
+        "tree": "28c9cc96ada2c0e709a92609949be640e001f23484adf2513935eac32cd2e30b"
+      },
+      "peer": {
+        "archives": {
+          "api": "9424ccce1503e52c357bd52716f4ef494d4f7915a12913255c57bf2e9f1a2060",
+          "component": "24b1bf31a5618d149c4236cccd6abab2bcab07fb20aa00a5703d91823c3febeb",
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "binding": "4a593599bfb26b248cb3fb4f3ecc9bce0ebfa73a58415b564e418fc6a5c00599",
+        "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+        "core": "f4b038d58546f64b38c4f2cb4e53c477c9af76b673b6823d14a306246fb3c319",
+        "identity": "41d8c8f2a8c24dcff5c022e2b7f2baedd73a82e2a4e0720438fc75da6e0a964c",
+        "receipt": "b32ed7579d49f073f1d155268509fbb72fe43e8893447d9a90fc7b3a311c850f",
+        "review": null,
+        "runtime": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+        "site": null,
+        "tree": "19e4f44339d1896d71b7f89c2f3755a969ca8d97ed0d219aee4b5b6e5ad3ce21"
+      },
+      "reviewed": {
+        "archives": {
+          "api": "8bebd04b09df2a901b7bf767fbd07741e87796dfbf6db58dbdbedb0243191c1f",
+          "component": "c263bae6394636b018bb25f7c83719bdc0ddc6ea7d36e62cf8bae06afd62bec7",
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+        },
+        "binding": "3134b3c4c5f9baf15c2b2c02ef46f5dfa23bb0aeed2bc227e14dc2c4b50aa930",
+        "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+        "core": "d3fbe8a9799974d39d0025b1d693471eac8e68e30bfd3c4a2e5aa1db547cca14",
+        "identity": "8e217005ac5392751a3c3558c589853c4d182f13fea55311f5b12facb9815686",
+        "receipt": "fe0a0a3b190c0cf9d39a210293bb14b28fdab6d4b416805c21f1e2c9c4bfb4e9",
+        "review": "e7771be351d4f09f81484714736e95e2c8c1f62b0dd41afb8f6c5e69b1bb82bb",
+        "runtime": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+        "site": {
+          "fields": [
+            "lead",
+            "spare"
+          ],
+          "flip": "lean:Gauge.flip",
+          "host": "host:meter.Box",
+          "record": "lean:Gauge.Pair"
+        },
+        "tree": "1884e25ca169039326da2093a241be0afc4f688748dd6530e79417f3eed76956"
+      }
+    }
+  },
+  "origin": {
+    "attempt": 1,
+    "bytes": 10760945,
+    "digest": "sha256:a4c88905c4185288852b4cb2c7fd6e090c9d854ec1cde00c5d4729b23abe2986",
+    "job": 148860865349,
+    "log": "bc38c60b4e563b4b94ea60e75273a3d1e6a8117394044c114797d91fe580a206",
+    "run": 48460942014,
+    "upload": 16362096304
+  },
+  "profile": "php-wasm-zend-host-io-v1",
+  "review": "e7771be351d4f09f81484714736e95e2c8c1f62b0dd41afb8f6c5e69b1bb82bb",
+  "schemaVersion": 1,
+  "scope": "hosted-standalone-zend-gauge-fields",
+  "tools": {
+    "browser": "Google Chrome for Testing 151.0.7922.34 ",
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.6 (ce75e06884093bcefb86a6b8fd56a5d62a4cc245)",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5",
+    "verifier": "d73677308cebc8dc63cf8b99b31a38260f6a780b"
+  },
+  "verifier": "d73677308cebc8dc63cf8b99b31a38260f6a780b"
+}

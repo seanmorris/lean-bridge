@@ -288,8 +288,9 @@ test("corpus cases cover two renamed nested libraries, valid positions and expli
 test("corpus identity binds the cases, consumers, Lean sources, oracles and harness", async () => {
 	const identity = await corpusIdentity(repository, catalog);
 	assert.match(identity.sha256, /^[a-f0-9]{64}$/);
-	assert.equal(identity.files.length, 59);
-	assert.equal(new Set(identity.files.map(file => file.path)).size, 59);
+	assert.equal(identity.files.length, 60);
+	assert.equal(new Set(identity.files.map(file => file.path)).size, 60);
+	assert.ok(identity.files.some(file => file.path === "tests/helpers/installed-sdk-application.mjs"));
 	assert.ok(identity.files.every(file => file.bytes > 0 && /^[a-f0-9]{64}$/.test(file.sha256)));
 	assert.ok(identity.files.some(file => file.path === "tests/helpers/lake-workspace.mjs"));
 	assert.ok(identity.files.some(file => file.path === "src/backends/php/brick-math.source.json"));

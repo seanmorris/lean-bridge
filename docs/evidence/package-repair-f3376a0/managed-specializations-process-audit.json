@@ -1,0 +1,51 @@
+{
+  "family": "specializations",
+  "positions": [
+    "dotnet/generic/ordinary-source/signature",
+    "dotnet/generic/reviewed-ir/signature",
+    "dotnet/implicit/ordinary-source/signature",
+    "dotnet/implicit/reviewed-ir/signature",
+    "dotnet/instance/ordinary-source/signature",
+    "dotnet/instance/reviewed-ir/signature",
+    "java/generic/ordinary-source/signature",
+    "java/generic/reviewed-ir/signature",
+    "java/implicit/ordinary-source/signature",
+    "java/implicit/reviewed-ir/signature",
+    "java/instance/ordinary-source/signature",
+    "java/instance/reviewed-ir/signature",
+    "kotlin/generic/ordinary-source/signature",
+    "kotlin/generic/reviewed-ir/signature",
+    "kotlin/implicit/ordinary-source/signature",
+    "kotlin/implicit/reviewed-ir/signature",
+    "kotlin/instance/ordinary-source/signature",
+    "kotlin/instance/reviewed-ir/signature"
+  ],
+  "reports": {
+    "managed-specializations": {
+      "deployed": [
+        "590a1ab058c7f1b9a06724a373afe9748838be3fc2e078d9f9d8504daa35d210",
+        "571e1524e2a584eff6229d46208e5651ffa8e1513ed55bf6fad3bd03377063d1",
+        "d446316c593b798d1f900aaddbb31880df489d1ea68379b9a5a36e9622f6d48b",
+        "b66dbee523bcf4ac6601c58a7644c617748a6067fc1a86e005f0fb9e576e0445"
+      ],
+      "parent": "245909cc419b70c122c0e25069c0c239b065af46b42feb4f15a9d289cf0e7071",
+      "report": "fe48e2ece9893e800cdc9360e22a4c7386e6875c6e73c912ac4575e669698c35"
+    },
+    "managed-specializations-ordinary-source-control": {
+      "deployed": [
+        "064cc24fc63d5ece63ef56a2cd52c882cb17bf367bc179ae46f1108f0d6d06f0",
+        "ac1e1b8ca57363d6623db19535a6dc30425ae7c1d5cb28fe7d64ce5da97d4568"
+      ],
+      "parent": "8e11eb51c2f8b1ff8f46181f7a4f686aa28c8ef94fe260e98dfdd2b5789075e7",
+      "report": "d3511fae5118002244c3202009f95f37783d522da625eba31dbcc1c3d40e6695"
+    },
+    "managed-specializations-reviewed-ir-control": {
+      "deployed": [
+        "3af9bab1e255fe0a4f2f8a50ecb83135b4866788e47654732122a77a87c7d8ac",
+        "7992ec7759fd694a787d8f23f5c1ca7f889080bf4203735199da25781e225669"
+      ],
+      "parent": "1782ea8e3d93fec9098ce4d235f80febe3cf8ca9655055d8f4aff43e742dc58f",
+      "report": "f55f55520701580dab3fc688291fd9af80939f0fe243a840853854440b19a533"
+    }
+  }
+}

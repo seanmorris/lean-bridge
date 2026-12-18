@@ -1,0 +1,598 @@
+{
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "finreplies@1.0.0",
+    "name": "finreplies",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Call FinReplies.maybe."
+      },
+      "effects": [
+        "fails",
+        "host-call"
+      ],
+      "failure": {
+        "errors": [
+          "error:native-callback"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:FinReplies.maybe",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "maybe",
+      "overloadKey": "FinReplies.maybe",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "arg0",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "bridge:Callback7dac04b909ee4f3ae137",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "FinReplies.maybe",
+        "extensions": {},
+        "producer": "review"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Call FinReplies.none0."
+      },
+      "effects": [
+        "fails",
+        "host-call"
+      ],
+      "failure": {
+        "errors": [
+          "error:native-callback"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:FinReplies.none0",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "none0",
+      "overloadKey": "FinReplies.none0",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "arg0",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "bridge:Callbackc21ab597a82961906e69",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "FinReplies.none0",
+        "extensions": {},
+        "producer": "review"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Call FinReplies.wide."
+      },
+      "effects": [
+        "fails",
+        "host-call"
+      ],
+      "failure": {
+        "errors": [
+          "error:native-callback"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:FinReplies.wide",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "wide",
+      "overloadKey": "FinReplies.wide",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "arg0",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "bridge:Callbackdf68e6a8d972c09443fe",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "FinReplies.wide",
+        "extensions": {},
+        "producer": "review"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Call FinReplies.twice."
+      },
+      "effects": [
+        "fails",
+        "host-call"
+      ],
+      "failure": {
+        "errors": [
+          "error:native-callback"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:FinReplies.twice",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "twice",
+      "overloadKey": "FinReplies.twice",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "arg0",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "bridge:Callback7dac04b909ee4f3ae137",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "arg1",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "bridge:Callbackf2af9db3bda87ab235db",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "FinReplies.twice",
+        "extensions": {},
+        "producer": "review"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "A host can return an optional bounded digit."
+  },
+  "errors": [
+    {
+      "category": "boundary",
+      "documentation": {
+        "details": "",
+        "summary": "A host callback failed."
+      },
+      "id": "error:native-callback",
+      "name": "NativeCallbackFailure",
+      "payload": null
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "independent-callback-review",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "review",
+      "tool": "Callback contract review",
+      "toolVersion": "1"
+    }
+  ],
+  "schemaVersion": 3,
+  "types": [
+    {
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "host-call",
+          "fails"
+        ],
+        "failure": {
+          "errors": [
+            "error:native-callback"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Checked Lean callback."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:Callbackf2af9db3bda87ab235db",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "Callbackf2af9db3bda87ab235db",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Callbackf2af9db3bda87ab235db",
+        "extensions": {},
+        "producer": "review"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "host-call",
+          "fails"
+        ],
+        "failure": {
+          "errors": [
+            "error:native-callback"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "arguments": [
+              {
+                "kind": "primitive",
+                "name": "nat"
+              }
+            ],
+            "constructor": "option",
+            "kind": "apply"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Checked Lean callback."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:Callback7dac04b909ee4f3ae137",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "Callback7dac04b909ee4f3ae137",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Callback7dac04b909ee4f3ae137",
+        "extensions": {
+          "lean-lang.org/refinements": {
+            "parameters": [
+              null
+            ],
+            "result": {
+              "arguments": [
+                {
+                  "bound": "5",
+                  "kind": "fin"
+                }
+              ],
+              "kind": "option"
+            }
+          }
+        },
+        "producer": "review"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "host-call",
+          "fails"
+        ],
+        "failure": {
+          "errors": [
+            "error:native-callback"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "arguments": [
+              {
+                "kind": "primitive",
+                "name": "nat"
+              }
+            ],
+            "constructor": "option",
+            "kind": "apply"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Checked Lean callback."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:Callbackc21ab597a82961906e69",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "Callbackc21ab597a82961906e69",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Callbackc21ab597a82961906e69",
+        "extensions": {
+          "lean-lang.org/refinements": {
+            "parameters": [
+              null
+            ],
+            "result": {
+              "arguments": [
+                {
+                  "bound": "0",
+                  "kind": "fin"
+                }
+              ],
+              "kind": "option"
+            }
+          }
+        },
+        "producer": "review"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": {
+        "effects": [
+          "host-call",
+          "fails"
+        ],
+        "failure": {
+          "errors": [
+            "error:native-callback"
+          ],
+          "mode": "declared",
+          "unexpected": "poison-runtime"
+        },
+        "invocation": "many",
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "reentry": "same-agent",
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "arguments": [
+              {
+                "kind": "primitive",
+                "name": "nat"
+              }
+            ],
+            "constructor": "option",
+            "kind": "apply"
+          }
+        },
+        "resultMode": "value",
+        "selfDisposal": "defer"
+      },
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Checked Lean callback."
+      },
+      "fields": [],
+      "host": null,
+      "id": "bridge:Callbackdf68e6a8d972c09443fe",
+      "kind": "callback",
+      "mutability": "immutable",
+      "name": "Callbackdf68e6a8d972c09443fe",
+      "representation": "identity",
+      "resource": null,
+      "source": {
+        "declaration": "Callbackdf68e6a8d972c09443fe",
+        "extensions": {
+          "lean-lang.org/refinements": {
+            "parameters": [
+              null
+            ],
+            "result": {
+              "arguments": [
+                {
+                  "bound": "184467440737095516170",
+                  "kind": "fin"
+                }
+              ],
+              "kind": "option"
+            }
+          }
+        },
+        "producer": "review"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}

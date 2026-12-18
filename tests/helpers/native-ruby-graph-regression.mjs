@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { graphReceipt } from "./graph-receipt-pass.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { assertAdministrativeSourceUpdate } from "./test-registration-history.mjs";
@@ -133,7 +134,7 @@ export const assertRubyGraphSourceUpdate = async (path, expected) => {
 		assert.equal(sha256(restoreVerification(source, path)), expected, path); return;
 	}
 	if(!shared.includes(path)) return assertAdministrativeSourceUpdate(path, expected);
-	const { record, baselines } = await assertRubyGraphRegressions();
+	const { record, baselines } = await graphReceipt(assertRubyGraphRegressions);
 	assert.ok(Object.values(baselines).some(item => item.sourceHashes?.[path] === expected), `Unknown shared build baseline: ${path}`);
 	await assertAdministrativeSourceUpdate(path, record.sourceHashes[path]);
 };

@@ -1,0 +1,61 @@
+name: Prepare three npm interfaces for independent review
+on: create
+permissions:
+  contents: read
+jobs:
+  interfaces:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-gap-interfaces/{0}', github.sha) }}
+    name: Elaborate the three original npm use cases with pinned host Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/
+            /package.json
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Install only the host compiler and pinned Node dependencies
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Elaborate exports from ordinary Lean source for separate review
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          node ../verifier/scripts/prepare-candidate-npm-gap-interfaces.mjs "$PWD" "$GITHUB_WORKSPACE/interfaces"
+      - name: Retain only the public interfaces and their source identities
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-gap-interfaces-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: interfaces/
+          if-no-files-found: error
+          retention-days: 30

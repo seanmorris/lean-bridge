@@ -1,0 +1,185 @@
+{
+  "positions": [
+    "perl/dependent/ordinary-source/signature",
+    "perl/dependent/reviewed-ir/signature",
+    "perl/generic/ordinary-source/signature",
+    "perl/generic/reviewed-ir/signature",
+    "perl/implicit/ordinary-source/signature",
+    "perl/implicit/reviewed-ir/signature",
+    "perl/instance/ordinary-source/signature",
+    "perl/instance/reviewed-ir/signature",
+    "perl/optional-parameter/ordinary-source/signature",
+    "perl/optional-parameter/reviewed-ir/signature"
+  ],
+  "reports": {
+    "perl-signatures-stock-defaults-ordinary-control": {
+      "baseline": "bf80ab75db8d5a3887c8d2aa7fb9a1a11d2dffc1b7541f72e8e55df9b7b7dc5d",
+      "observed": "9a6e58c7c3fc73bf120360140feb646673c089e9dad024c6ff62a90a3244fb8c",
+      "prefixes": [
+        "2838a17d4753fe8339c3ee262eaf30f9f35af1836b3a5adfadf2412699128bbe",
+        "7dc96816b03cbbfadf1cdf7307e91840c2f3e4962be25861366d5ff6a3c31b45",
+        "852df72268cf94ffa6563e7e435f729b663fd00b82f6294cdde87d9cacf64f6f",
+        "c77b29a39d847f6fe5cc55361a68a33eb4f01dda7bd60f5acb22cb4dc3087c4a",
+        "56bd273b20a1aeb80468241ab3bd956d9428d5b1595f63dba7b463fcf6d81906",
+        "daefc596bda03b45c28ce51cc87543b92eebbb42db0e08d252a5f6d1a80c60bf",
+        "215af05b68934de5dc7ebe21661a893169a11ddcb43da9deeb910853ff781b10",
+        "a3eef4df89360e4ec20c62119ce8c322a2fb76f5aebc6b1c3235b6789123cef8"
+      ]
+    },
+    "perl-signatures-stock-defaults-ordinary-repair": {
+      "baseline": "d0128951308c6a6c6112e89450a8b5f6cea3b93093290c91411dc0cae4bd0844",
+      "observed": "58f719233800d7eea5add11c1630456204cf2397365e0e3636055e38c56263bd",
+      "prefixes": [
+        "9e9e541fdca3eff6d5131560c694c387466ccc7cefcbc2290b5cffd90bfc069f",
+        "266f0943cf898ee291e06a1084ad5e2f6cb8a27c59c7fd8103164fe71258bb0a",
+        "6d476f6bf6ba572bc57be13fa7dacc819603af1d0c2ec932c1072cbc3bafaae8",
+        "f3c90b36ba943e5d8bb7d08f74e5a40a0106a400da2dd4f2397e72d9a6f26ab5",
+        "ba087f1cfadae14e47158f3ff35bf3bf211fb6cbe54f76d1d3e7a1848ec94dca",
+        "4cc7f17de6942ac03048087a48acd7a2c4eb75122b3206df1db699acf306383b",
+        "0deebfb0fb78d7786ec1fb3afd11e664b0b3328c80b28abfbe332ca17e096746",
+        "2de68f6b62e5f792189e50006a59e41ca2b040f5cdf3458b2d0e0c4e268f85c5"
+      ]
+    },
+    "perl-signatures-stock-defaults-reviewed-control": {
+      "baseline": "6cc98b9321a9c79b5493b371b43b3c9f45a4b3bc9a9a6d305c259a83aa7a0346",
+      "observed": "b79a4d415f6cfc0f6613c349634d231dce525ff0272e3ccc16b431ddc6193f27",
+      "prefixes": [
+        "9bf9365b96ad18d4150419752cf950324fe5beb21154e2e03f8eb65ad190990d",
+        "27b4855c69bd658131ee427ccdd47a808c9dd7593f98f233376f1c73ee4cc460",
+        "3945b6deac3cd8618539e0666bac9206e15c9bd38d3efbdc0a9ea216c6bef691",
+        "19b592c1df696b5341d49684d29d7a61dc0779881c7e8df34c4636b9553ae3bd",
+        "d1cdbf4826a50e7b9e345a6a75960d60c47f29de31865d185deb41dc709c1664",
+        "76375d39722f8383f23ab636d81d8e754648e2f746c978caa5fdafdaabc55feb",
+        "22d830112c2fb0db4b6d9c3765822b255badb4b6efc01f088151ee9ea262f7dd",
+        "8ee2b3de2e4596947d1d7670d57af5460ba0db3b5bfcc5b93acdb078511a2944"
+      ]
+    },
+    "perl-signatures-stock-defaults-reviewed-repair": {
+      "baseline": "3dedd6504f8850b0bfd92fd0be3e98b8343828eb2c4f1e70c2e231c020f41d23",
+      "observed": "099bd911b97e1e0fcaf70a8db73dc0368ed3b7963489f06cc76397e1b59ba54b",
+      "prefixes": [
+        "89c0568ebd01ff8c1168394f042fa9c7e950501e1a741fabb34294eaf4614e80",
+        "efad54f90c5761dd8be6b3a1d2619d1dd64974b3c925b0f3bab674518405ee1a",
+        "55664ea3f43e456a6e6faf50781ec35b0d0f2556786b6a7866c3e4b2820a89cf",
+        "6b9fa9b7ba17baa4774936af483b7a365cd80d8b8edfe8fa846b2093c6f357f3",
+        "3a2c297fe62e7aa4d05992f04a0b27a298dd65d107d2e78e71f32c17ce32d8b7",
+        "7a64966123fc1c240f92b4df4eed876f79ef9796c6ab0920435172a9719eed78",
+        "5d0bd31ff24c61673f3256d323804c78a6474a1ec026713d15728853a59c9a53",
+        "c9408858b96c043b5915b2ef3eeca2d9cf5a5aa0fa352d460cbb7445cd919e88"
+      ]
+    },
+    "perl-signatures-stock-dependent-ordinary-control": {
+      "baseline": "2850b2f7164b47ffb0faef67f95883e7e2f980374becac560d1cd1ae762264d0",
+      "observed": "b018c1d67fba80210ae986b9722f5433d5c65820c8a3a25e142d066a8f050887",
+      "prefixes": [
+        "3e4784739b71d28b34e34ca25c7b72ff5b74313a612e7c850a3f10e99d45f7ba",
+        "fec1f36a14ca87581f188d991649422e02f8b614952a7fe36b864309b7ee7471",
+        "00dc4d9d00608df167b3a10aa17647b22dfe95b423145e544beb990108be6014",
+        "b04cc096ed4d2ed76d40c2b2ba827f77baf8a5620a429ab0ab528e550a0a4535",
+        "c557269ffffd16542454f2cee7a41ef1a4fa64c04241f200f1e100d2cc9989ae",
+        "6de0ef4b6bbef7785517f1a0038f60c06ded17b0dc7bdcf8b99a69f6792214ca",
+        "250d3ddb82908377074e50d4c5d862065330c10c0d8cd53f3ab6688a24d44a9b",
+        "913ce57762289e20842740c6853738646bc719317a5cd6bf9ed781af41f872d8"
+      ]
+    },
+    "perl-signatures-stock-dependent-ordinary-repair": {
+      "baseline": "1b581f2cf32628923a350538312eda503bdf4ffe5a38094b42719ffc4ed88dc4",
+      "observed": "44702c73c8fd056c36fe185be87ba064fcc219c473956106bb765b3a0386fed7",
+      "prefixes": [
+        "7b0118dd59253f9890998caf94de6db05e973bf9863ea9ae40ff2dea911e8ccd",
+        "32bd04efd1d5c1aea7412d28b8c5970eae813a669b561359d3d24251bac9cc6c",
+        "fe7f64cba58480fbc4cc6228f6a8c02b682895f02f2a3550ab0cb4fd97879081",
+        "18a3f615cee68f9ce35abc8d1946fa55bc195c7618e5283603a2364639064709",
+        "396437426d25c06b3b8d65839d5296becbc20b9c8a69af7753bd3f4a8d5914fb",
+        "b3cb041a8765171091dbb848fef5994cadc2f64ba036fab233ae9ffb55c6dbf9",
+        "cd58be6f7d64688e5ac23e918355671a2678274acd220fd03421466524b2bcd1",
+        "850f53ec8381d6ad523c466273e30024efada746f02f66a9a4bc36d207afc043"
+      ]
+    },
+    "perl-signatures-stock-dependent-reviewed-control": {
+      "baseline": "d89604723bffd3f6e8899a4253a539278317c240c664502d9ee4b14751027fe6",
+      "observed": "887a277c2c25e9bb0dbf2d6f46e30a18211f050d65cbd164786b0984e5898c52",
+      "prefixes": [
+        "26561e3d889a3088fab4c1f9e233c8207457979a40e8fa49d40a7d0f182a3d04",
+        "f3e8ff723cc111aa6c9e3c5c2f849cbe80e65a938284e1b694affe988543acab",
+        "ce685cf10378f91abfc2bf8c12cfcd9c99500ac3e19a1cb257ec7e9198336083",
+        "f49a806191d542be7a6b5e00b4258542adbfa30c047f1d87c8a228209b9b5441",
+        "553e167723517c2ea528b1e35c6db6b9416fcf955e3f44a1a03243c3d9f41f88",
+        "7c662aebb2e4e319ae5b5d5202abc1e38ded9d78e0c8e7a957a0e74fbab9a58c",
+        "4395077377bac644fd08fd9a990a5591ed3537485d9a236a151d4b096a713784",
+        "f2edad3c81e943f2b41bfbe14a00a169609c6ab645fd4e582420c17898b91237"
+      ]
+    },
+    "perl-signatures-stock-dependent-reviewed-repair": {
+      "baseline": "543afba46f8d942d367029e30d5720a9135ebef806b6da6c7212f4fffe5a501d",
+      "observed": "8afd23935ff0f6c413f44ae9890d4c52264c49b1de382e583cfe9de27f1b49d0",
+      "prefixes": [
+        "dbf9f81fd2da6a622f4638f9fa72025e9b8658f73f2ec31a5d9831326a88fa2f",
+        "294f67a086938eae6a8b7d82bb86250e370504a0a6da7c72791970413a3ed38a",
+        "cf9ce4d9de6a27d77b6abbfd837b128a6290a780c4b6bb59bd628b72352d0348",
+        "c435a7179d9f09f68fd6327de653c6cd8a40eb20050cc6c4df1ffd83242a6b58",
+        "54518352569e06a324b1bf087343acdb116bf72976756171ffb8b06bbe7c43cd",
+        "a0c4430feb79eb5a122595938617f97421ee0956d6ae36f32acfa59e94c1a0b8",
+        "067516065b5ea2fb4f8dde87b48e8d600ec68b283e7d87d55afcf4692e6561b9",
+        "14ddbdddbb2110139e1e9ffdadea034b3cc07cbc50a7443e7ed1a5daa126694e"
+      ]
+    },
+    "perl-signatures-stock-specializations-ordinary-control": {
+      "baseline": "b567af16fa2d226cfab060d7051ddbcd31d61e56c97e5ffc9b47582a5a1ebc28",
+      "observed": "5fb68dbba069dbf5e6f5e53bd0ab86b980df44d79b700f00e9a7000a71a5dacb",
+      "prefixes": [
+        "5037b54649a0d7f7efa07bd596bc3a90787bea345f073b08ec8e55844e4d7956",
+        "54aaf1436322a88c34dfe86c052810e421d18b5298a8d6e3a3484682fe7e4d48",
+        "2d8cc78e7928debb1fbad7eb1e2d7e31c9669d92b309ef49680cdb0d4726c2c6",
+        "93495d8196e7e27510eaca317e681521fdb24fe13de037f14830ac7c43d706d9",
+        "fb3800614cb6463d10fb3a60ee91b16637a7720f5be480445ba5d2de6d8c684a",
+        "f729439e2c848b70a2d1c808f03faaf732e76bd3e40e0a28a265227b7e30e3f1",
+        "5965d6fda2a6c39f45a378fa948636cd99c94ec1db36478b8c52af43a6ad2ad5",
+        "1f24bad35c25480558988d912ba0364384d45665780d01bf087e534769ff4acf"
+      ]
+    },
+    "perl-signatures-stock-specializations-ordinary-repair": {
+      "baseline": "652a99a6f6d08a818f31f1aeec89df3080c11def977450fc045b01e9f60dbac2",
+      "observed": "023a745e05ea854efdfbdebe47eaba4f9baa932df10482b3dc8bbdcef07b40ff",
+      "prefixes": [
+        "ba6defb03e3dc32e3e37988a01aa715a0db99b5967c23fa775c6f5952b87695c",
+        "15083be5570b7c0501a7c6486aaf2d83c519151ef47baaeff55957ec91d500c8",
+        "eec4d3bf433109c05fd9dfeb8b15977f3f286d1caaa72e5c2515a416ecb5dcce",
+        "b783cb61b26bb0d1a58c2d0114ae1834a16dd43abcc15814fcff177b91ef3ed0",
+        "44eae50ae33236e5d51e75059f2ab260392084933877dbd8860ad746708f787d",
+        "e3159512f167315575ab8055b50a1833b1e532887bf35466777588b93dadae3e",
+        "dd62ced6edcf3c8ee52cbf845ec2baea3a50b3c788af4fc599e7ec9eb8189273",
+        "67b5951dd5999c5a02dcc26128fec432bde1e93c00b60bdf62f74087724e61d2"
+      ]
+    },
+    "perl-signatures-stock-specializations-reviewed-control": {
+      "baseline": "0adc6ca85655a71fd0a26148cc53c4d2dc84ceb9b57a0d49e94284147f3d54e5",
+      "observed": "04eebffe73e6658dc9852b44699862dfab8d550c74b275bd9b9cbe089fb49a82",
+      "prefixes": [
+        "b2b279645009deef783c86a1093fe923f132555f432d30e19243a05a38fe0af8",
+        "d36494f07ed4f3d5b4ee78f889ec5ff21732f017e1ec542cf5f54e1e6f041394",
+        "c6e4662d0d4fe143098a7c9cdc6453f7c39538492464f41ccf1db21078ebc18e",
+        "d776eed6abb0403654f1e3814f5cf83938acc986ef20cb516baade174b078ebe",
+        "3712ec6aa7abd7f84c1ba4ef081aa766ff88c01663292b3b71a9f1e0b8b795fe",
+        "b38bdca7212297d64c65040a8595994445904d7e8c3ca306bea05ad5546b754b",
+        "45954cb0465c5bb9d5888b2a92fe0af616090638068f96ba4e141acd8d555e96",
+        "d7fbba845f5f13053712776909bce61ff713ffdb7ec553ed9b811b02cd614045"
+      ]
+    },
+    "perl-signatures-stock-specializations-reviewed-repair": {
+      "baseline": "a748334feaf2c7a7751298772ab23c07fc8ffc20ce25c02f668d76e74f92d421",
+      "observed": "5b6f8b0c27d6cc0ff54f3685931f770344375421dc6e6e4aae8741ee9dead201",
+      "prefixes": [
+        "b52371c302686f11415e8c1ea710cb3ad4f312108233eb5b8033a59194c67567",
+        "5695296bd62139ee6701524aceffb4234b288d1e238c7eb450676dd14efd8c49",
+        "8a2ec8298de9ea72ecc1b97e1ccf0f32acde206711a7c35f0510360060099d0d",
+        "f29630fe3541d6164e5a6ce59705615e0af861e3a76799ea764ddb0eb64433c0",
+        "680a122871bab036ecd807e4313ad43b2f90269c981734c76ea0c0f20d6d3cda",
+        "b7c2c2c7bb92fda34384f64f86aff19783741457e4a0df4787b4e64d28a213cd",
+        "859b7e9b8f73a13eb6bbb29932766402e75569e53c986d4478f44f99cc269c09",
+        "10ff4001ad0c465fd03efedef7844bacf31ccacf3ee276cf98a48cfc0645dd5f"
+      ]
+    }
+  },
+  "suite": "perl-signatures"
+}

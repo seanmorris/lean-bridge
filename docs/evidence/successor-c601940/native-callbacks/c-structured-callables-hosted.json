@@ -1,0 +1,142 @@
+{
+  "comparison": "1554b3c5c143f4987d9de6a8079b01bd959fff392a264679d8970520671048d6",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 110936200,
+    "digest": "sha256:b0a018213da69a67e5e5eba6d9889ea353ee7c09ff04227e4a1f621231f5e708",
+    "job": 150318369362,
+    "run": 48879891829,
+    "upload": 16574433343
+  },
+  "observedPositions": [
+    "c/alias/ordinary-source/parameter",
+    "c/alias/ordinary-source/result",
+    "c/alias/reviewed-ir/parameter",
+    "c/alias/reviewed-ir/result",
+    "c/array/ordinary-source/callback-parameter",
+    "c/array/ordinary-source/callback-result",
+    "c/array/ordinary-source/parameter",
+    "c/array/ordinary-source/result",
+    "c/array/reviewed-ir/callback-parameter",
+    "c/array/reviewed-ir/callback-result",
+    "c/array/reviewed-ir/parameter",
+    "c/array/reviewed-ir/result",
+    "c/list/ordinary-source/callback-parameter",
+    "c/list/ordinary-source/callback-result",
+    "c/list/ordinary-source/parameter",
+    "c/list/ordinary-source/result",
+    "c/list/reviewed-ir/callback-parameter",
+    "c/list/reviewed-ir/callback-result",
+    "c/list/reviewed-ir/parameter",
+    "c/list/reviewed-ir/result",
+    "c/option/ordinary-source/callback-parameter",
+    "c/option/ordinary-source/callback-result",
+    "c/option/ordinary-source/parameter",
+    "c/option/ordinary-source/result",
+    "c/option/reviewed-ir/callback-parameter",
+    "c/option/reviewed-ir/callback-result",
+    "c/option/reviewed-ir/parameter",
+    "c/option/reviewed-ir/result",
+    "c/record/ordinary-source/callback-parameter",
+    "c/record/ordinary-source/callback-result",
+    "c/record/ordinary-source/parameter",
+    "c/record/ordinary-source/result",
+    "c/record/reviewed-ir/callback-parameter",
+    "c/record/reviewed-ir/callback-result",
+    "c/record/reviewed-ir/parameter",
+    "c/record/reviewed-ir/result",
+    "c/result/ordinary-source/callback-parameter",
+    "c/result/ordinary-source/callback-result",
+    "c/result/ordinary-source/parameter",
+    "c/result/ordinary-source/result",
+    "c/result/reviewed-ir/callback-parameter",
+    "c/result/reviewed-ir/callback-result",
+    "c/result/reviewed-ir/parameter",
+    "c/result/reviewed-ir/result",
+    "c/tuple/ordinary-source/callback-parameter",
+    "c/tuple/ordinary-source/callback-result",
+    "c/tuple/ordinary-source/parameter",
+    "c/tuple/ordinary-source/result",
+    "c/tuple/reviewed-ir/callback-parameter",
+    "c/tuple/reviewed-ir/callback-result",
+    "c/tuple/reviewed-ir/parameter",
+    "c/tuple/reviewed-ir/result",
+    "c/variant/ordinary-source/callback-parameter",
+    "c/variant/ordinary-source/callback-result",
+    "c/variant/ordinary-source/parameter",
+    "c/variant/ordinary-source/result",
+    "c/variant/reviewed-ir/callback-parameter",
+    "c/variant/reviewed-ir/callback-result",
+    "c/variant/reviewed-ir/parameter",
+    "c/variant/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": {
+    "ordinary-source": {
+      "archive": {
+        "bytes": 53963535,
+        "path": "archives/structured-1.0.0-c.tar.gz",
+        "sha256": "ee911bb88319419ac182e32bc4710fb293dc87efc10ca565fed90dd22908bd27"
+      },
+      "binding": "8aeeb8faa8ef59bc0c2cf8138aa31260462b5a8a203f6c647c3b2f31e8a04c0a",
+      "caller": "22ec87894f7ac6f3de08b2a0257fd96bf31f47a1f4cd1f07c19f651a207c7b86",
+      "checks": 5999,
+      "deployments": {
+        "first": "37a20a563f26744ee247323ec7ebbd87429d10d08bf1830f8d6144fd6ae6e54d",
+        "second": "37a20a563f26744ee247323ec7ebbd87429d10d08bf1830f8d6144fd6ae6e54d"
+      },
+      "header": "686395f67b4fd649d36bfb4fc61a1fa52aa7ef5a57cd60eb809ddab4747afff1",
+      "manifest": "76bcf90ac193e498d35d5b18f1b6dd19dd7ed26d9cd9402d6f4e4a82fef93da7",
+      "model": "7e4e53f918102961e80fc89607198fac0eea57365e9f96e2520e0fd83d11fb5a",
+      "receipt": "e8910429c0b88b97d88bbd6f792b5cea35577f9f51a2fea659ee497f9da095dd",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "selected": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+        "libstructured_gmp.so": "497c77f4bccb07fa94c6fec7871d05acc2fd5e0931be4aadcce95e2916603249"
+      },
+      "source": "ad77648b660b22d4b4140fc2ac7f95e5138f3275c9db39171b887b1ebefd004f",
+      "stdout": "c5e41a7280b58a47da6e9c58d6c138c98778d10c4b1e609f9df7965460c2a38b"
+    },
+    "reviewed-ir": {
+      "archive": {
+        "bytes": 53969630,
+        "path": "archives/structured-1.0.0-c.tar.gz",
+        "sha256": "c1e9170caed62752d67e4a87cfb711702e8cda32663c5fc8ce65fbdb2b472412"
+      },
+      "binding": "4f9c67fd6a80f04e1202e47cc1df1e0114c35ce492ebb85b7e203f736dfd90d7",
+      "caller": "22ec87894f7ac6f3de08b2a0257fd96bf31f47a1f4cd1f07c19f651a207c7b86",
+      "checks": 5999,
+      "deployments": {
+        "first": "8c96cdc0e5d7323e475bef666930ce0e3a608df7c13706dab611949f3f4fa687",
+        "second": "8c96cdc0e5d7323e475bef666930ce0e3a608df7c13706dab611949f3f4fa687"
+      },
+      "header": "686395f67b4fd649d36bfb4fc61a1fa52aa7ef5a57cd60eb809ddab4747afff1",
+      "manifest": "cfe79dbee8105a4e3874495423e1c91e043881202f60d749a4a2c5e601bc1183",
+      "model": "822df56bbe4b0161d4b6a3285e17a6aa3b9e70771aaccf1317e58e6ca574ecc6",
+      "receipt": "ca0ea41f9a52bbd451ca8da82bafecbd46990a6f4459189a8859096aa177b99c",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "selected": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+        "libstructured_gmp.so": "497c77f4bccb07fa94c6fec7871d05acc2fd5e0931be4aadcce95e2916603249"
+      },
+      "source": "1eb6e9727115964d0d99d0fd1c08baeb3a8075a8e08851a3e83e4778d5a3c556",
+      "stdout": "c5e41a7280b58a47da6e9c58d6c138c98778d10c4b1e609f9df7965460c2a38b"
+    }
+  },
+  "suite": "c-structured-callables",
+  "taps": {
+    "first": "5e92e2ea181e41c8247d12fa25970981655cf6e599c50926b3d7401dd1f49660",
+    "second": "53c83fc86919a56048fa736de5fb474dedb968d97a6c7e5a5a5f5794f121b67e"
+  },
+  "verifier": "53faba7033ff8b26b59300fd716846db815aa5d5"
+}

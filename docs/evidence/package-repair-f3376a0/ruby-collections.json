@@ -1,0 +1,206 @@
+{
+  "caller": "c3bbe1c53bbaf9d9b9998d350ff65c34ee389a577062ad28c99e20e9ac89cf81",
+  "comparison": "04ff26e3d9d33f9e4b394ab2a4b0538a1903f0a062ba640baaf25e47b58e0099",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 103110600,
+    "conclusion": "success",
+    "digest": "sha256:3610fd1fd5cb8044c54ae08caa0b9362eb3cca88a4b8ff8a4efb94dbce303733",
+    "job": 150725174503,
+    "run": 49003388604,
+    "upload": 16628897964
+  },
+  "inputs": "232a497cc9e5144730163bd102474b5f4bd480e6b217a319f5254e32cdb518fb",
+  "log": "d8a101a842770e894fb5bd6c9d48d336f6e4f9cd1272bc722cf001127505cf2b",
+  "named": [
+    [
+      {
+        "archive": "91999847ccb43fc2e23ae853470c48f51fe6790bdba359c3b3cdacea1d691e5d",
+        "caller": "c3bbe1c53bbaf9d9b9998d350ff65c34ee389a577062ad28c99e20e9ac89cf81",
+        "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+        "resolution": {
+          "archive": "91999847ccb43fc2e23ae853470c48f51fe6790bdba359c3b3cdacea1d691e5d",
+          "file": "collections-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "collections-api=1.0.0"
+          ],
+          "selected": "collections-api",
+          "specs": [
+            "collections-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed collections-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "stages": [
+          {
+            "inner": "3933dc4bf40e0fffddd7408cad2eec3f445d71a6119290a00a0870a9b97ce0c9",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": false
+          },
+          {
+            "inner": "3933dc4bf40e0fffddd7408cad2eec3f445d71a6119290a00a0870a9b97ce0c9",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": true
+          }
+        ],
+        "tool": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "version": "3.3.12"
+      }
+    ],
+    [
+      {
+        "archive": "984c731b1d4fbe81d335207f0e471abf41c9608a7390b34ff095d39fcce12389",
+        "caller": "c3bbe1c53bbaf9d9b9998d350ff65c34ee389a577062ad28c99e20e9ac89cf81",
+        "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+        "resolution": {
+          "archive": "984c731b1d4fbe81d335207f0e471abf41c9608a7390b34ff095d39fcce12389",
+          "file": "collections-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "collections-api=1.0.0"
+          ],
+          "selected": "collections-api",
+          "specs": [
+            "collections-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed collections-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        },
+        "stages": [
+          {
+            "inner": "31ccc5c4dec5d7f1bdbe8265d55fb40b4711549347137f152ab44adb37e74cf6",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": false
+          },
+          {
+            "inner": "31ccc5c4dec5d7f1bdbe8265d55fb40b4711549347137f152ab44adb37e74cf6",
+            "observation": "fb0355bada0e1a73513b30ffd24e74a9cb8c1e76fb7f35ae53dcc0dff6d3ac8b",
+            "relocated": true
+          }
+        ],
+        "tool": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "version": "3.3.12"
+      }
+    ]
+  ],
+  "originals": {
+    "first": {
+      "report": "9acec503d2393123ef2762a2cfa2760217c4a441bc3be59c2e92086cd1d7691b",
+      "tap": "84bc154f12866d7254dccb8f4596bdd263a46f978490f89a1c8b9d6c65f477d8"
+    },
+    "second": {
+      "report": "9acec503d2393123ef2762a2cfa2760217c4a441bc3be59c2e92086cd1d7691b",
+      "tap": "5f8d98d75e3cff7e9b6a309a3c9899085b43af53e160b846875791645c36b07a"
+    }
+  },
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": [
+    {
+      "archive": {
+        "bytes": 50215936,
+        "path": "archives/collections-api-1.0.0-x86_64-linux.gem",
+        "sha256": "91999847ccb43fc2e23ae853470c48f51fe6790bdba359c3b3cdacea1d691e5d"
+      },
+      "binding": "f4cedd9bd3fafc800b2d629ffefdc5b22e915cc355bf94a4b90abf24a54d7a23",
+      "calls": [
+        {
+          "calls": 3225,
+          "checks": 167545,
+          "installedReceipt": "3933dc4bf40e0fffddd7408cad2eec3f445d71a6119290a00a0870a9b97ce0c9",
+          "rejected": 118,
+          "source": "c3bbe1c53bbaf9d9b9998d350ff65c34ee389a577062ad28c99e20e9ac89cf81",
+          "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+        }
+      ],
+      "facade": "0589b0b465c0c96641f7ac7840108d0d06471331d6d2ff71e467bb6e804f73f7",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "4b3a0ea7ef16bd4d7e0910359a43cdc87858dd49d49ff3e6a987cb5f5ab1969a",
+      "host": "ruby",
+      "inner": "3933dc4bf40e0fffddd7408cad2eec3f445d71a6119290a00a0870a9b97ce0c9",
+      "model": "2982ee7e897e34db63495d86532627050462b867f56db6b35b808af9bc80c837",
+      "path": "ordinary-source",
+      "receipt": "03b78494cf5ed87d167f0ea777c28d292cde1a297ed1a5061573cf8d99d0fc0c",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "29dcd799aae7515b51eff5f72aea9eabd536fb7b28bda1904d63abb1e3a466b2"
+    },
+    {
+      "archive": {
+        "bytes": 50230272,
+        "path": "archives/collections-api-1.0.0-x86_64-linux.gem",
+        "sha256": "984c731b1d4fbe81d335207f0e471abf41c9608a7390b34ff095d39fcce12389"
+      },
+      "binding": "55589b36a8fb93108a56189d0a61531bfd05e763715fd691ab07c2aa4b2481ef",
+      "calls": [
+        {
+          "calls": 3225,
+          "checks": 167545,
+          "installedReceipt": "31ccc5c4dec5d7f1bdbe8265d55fb40b4711549347137f152ab44adb37e74cf6",
+          "rejected": 118,
+          "source": "c3bbe1c53bbaf9d9b9998d350ff65c34ee389a577062ad28c99e20e9ac89cf81",
+          "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+        }
+      ],
+      "facade": "0589b0b465c0c96641f7ac7840108d0d06471331d6d2ff71e467bb6e804f73f7",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "8cf37e9a237d761810ffe2d11b12f6cd9159d311a8990de20df73bd337d87d4f",
+      "host": "ruby",
+      "inner": "31ccc5c4dec5d7f1bdbe8265d55fb40b4711549347137f152ab44adb37e74cf6",
+      "model": "60775910f07f789f494bb79f2dae7602b5c753f9bd7fc21324198c946e731b86",
+      "path": "reviewed-ir",
+      "receipt": "ec7956b9d45f319bf335f50e4f3f9a3c5976069767de326c1e7390daff8f23c2",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "06dd2ccf5aea23d25dee95ff6cf41d17e983246c0b6601ec95e0addc9d71a6ba"
+    }
+  ],
+  "scope": "repaired-collection-fields-replay",
+  "suite": "ruby-collections",
+  "test": "4666200f37092ababf868c6cbb278070734b1146da9aa02339b2f0becea11d5c",
+  "verifier": "281b273167582c036d36a914f88c4e79396d4f71"
+}

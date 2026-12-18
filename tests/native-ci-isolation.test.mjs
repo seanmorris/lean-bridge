@@ -8,7 +8,7 @@ import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { assertNativeCiIsolation, nativeCiJob, nativeCiProfiles, nativeCiRecordScript } from "./helpers/native-ci-isolation.mjs";
+import { assertNativeCiIsolation, nativeCiCommands, nativeCiJob, nativeCiProfiles, nativeCiRecordScript, nativeCiSteps } from "./helpers/native-ci-isolation.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
 import "./helpers/native-budget-replay-repair-source-history-tests.mjs";
@@ -20,6 +20,22 @@ import "./helpers/fin-core-repair-history-tests.mjs";
 
 const workflow = () => readFile(".github/workflows/consumer-matrix.yml", "utf8");
 const baseline = async () => JSON.parse(await readFile("tests/fixtures/ci/native-acceptance-before-isolation.json"));
+
+test("each Python host acceptance shell activates Lean before building both ABI wheels", async () => {
+	const steps = nativeCiSteps(await workflow());
+	const bootstrap = steps.findIndex(step => step.name === "Prepare native compiler for this shard");
+	assert.ok(bootstrap >= 0);
+	for(const name of [
+		"Install and exercise compiled Lean host objects and asyncio tasks"
+		, "Verify installed Python worker bindings and host-object record fields"
+	]) {
+		const index = steps.findIndex(step => step.name === name);
+		assert.ok(index > bootstrap, name);
+		const commands = nativeCiCommands(steps[index]).trimStart();
+		assert.ok(commands.startsWith("source scripts/env.sh\n"), name);
+		assert.ok(commands.includes('for interpreter in "$HOST_PYTHON_311" "$HOST_PYTHON_312"; do'), name);
+	}
+});
 
 test("native CI isolates C/C++, Python and Rust without dropping acceptance", async () => {
 	assert.deepEqual(assertNativeCiIsolation(await workflow(), await baseline()), {
@@ -93,7 +109,7 @@ test("native recording scripts emit only selected rows and reject every incomple
 			++runs; rows += parsed.length;
 		}
 	}
-	assert.equal(runs, 48); assert.equal(rows, 64);
+	assert.equal(runs, 51); assert.equal(rows, 67);
 	t.diagnostic(`${runs} actual Bash recording runs checked ${rows} result rows.`);
 });
 

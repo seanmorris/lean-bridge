@@ -1,0 +1,16 @@
+/** @file Unit controls for the three-archive resolver policy; actual installed proof comes only from separate stock application replays. */
+import assert from "node:assert/strict";
+import test from "node:test";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {perlPairContracts} from "../scripts/lib/stock-perl-pair.mjs";
+import {cpanResolverToolPins} from "../scripts/lib/repaired-perl-owned-installs.mjs";
+import {cpanPairEntries,cpanPairIndex,cpanPairOutcomes,checkCpanPairResolution,stockCpanPairModules} from "../scripts/lib/stock-cpan-pair-resolver.mjs";
+const c=perlPairContracts(),f=c.facts["ordinary-source"],q=c.facts.peer,hash=v=>sha256(canonicalJson(v)),packages=[f.packs.component,q.packs.component,f.packs.runtime].map((p,i)=>({target: "cpan",ecosystem: "cpan",profile: "native-perl-host-v1",role: i===2?"runtime":"component",name: p.name,version: p.version,runtimeIdentity: p.native,requires: i===2?[]:[{ecosystem: "cpan",name: f.packs.runtime.name,version: f.packs.runtime.version}],artifacts: [p.artifact]}));
+test("the resolver indexes exactly Gauge, Inspector and their one exact common runtime",()=>{
+ const entries=cpanPairEntries(packages);assert.deepEqual(entries.map(e=>e.module),["LeanBridge::Gauge","LeanBridge::Inspector","LeanBridge::Runtime"]);assert.deepEqual(stockCpanPairModules,["LeanBridge::Gauge","LeanBridge::Inspector"]);assert.ok(cpanPairIndex(entries).includes("Line-Count: 3\n\n"));for(const edit of [p=>{p.pop();},p=>{p.push(p[2]);},p=>{p[1].requires[0].version="0.001";},p=>{p[0].runtimeIdentity="0".repeat(64);},p=>{p[0].requires=[];},p=>{p[2].role="component";},p=>{p[0].profile="native-library-v1";},p=>{p[1].name="LeanBridge-Peer";}])
+ {const bad=structuredClone(packages);edit(bad);assert.throws(()=>cpanPairEntries(bad));}
+});
+test("resolver output qualification requires both component requests and exactly one dependency-selected runtime",()=>{
+ const entries=cpanPairEntries(packages),byModule=new Map(entries.map(e=>[e.module,e])),output=[...["LeanBridge::Gauge","LeanBridge::Runtime","LeanBridge::Inspector"].flatMap(m=>["--> Working on "+m,"Fetching file://<offline-mirror>/authors/id/"+byModule.get(m).file+" ... OK"]),"==> Found dependencies: LeanBridge::Runtime",...["LeanBridge::Runtime",...stockCpanPairModules].map(m=>"Successfully installed "+byModule.get(m).dist),"3 distributions installed"].join("\n")+"\n",installed=cpanPairOutcomes(output,entries),record={requested: stockCpanPairModules,entries,index: sha256(cpanPairIndex(entries)),source: hash(entries),installed,output,toolStderr: "",installer: cpanResolverToolPins[0].split(" ")[0],frontend: cpanResolverToolPins[1].split(" ")[0]};checkCpanPairResolution(record,packages,cpanResolverToolPins);for(const edit of [r=>{r.requested=[...stockCpanPairModules,"LeanBridge::Runtime"];},r=>{r.entries.reverse();},r=>{r.output=r.output.replace("==> Found dependencies: LeanBridge::Runtime\n","");},r=>{r.output=r.output.replace("3 distributions installed","2 distributions installed");},r=>{r.output="--> Working on LeanBridge::Runtime\n"+r.output;},r=>{r.output=r.output.replace("file://<offline-mirror>","https://foreign.invalid");},r=>{r.installed.pop();},r=>{r.installer="0".repeat(64);}])
+ {const bad=structuredClone(record);edit(bad);assert.throws(()=>checkCpanPairResolution(bad,packages,cpanResolverToolPins));}
+});

@@ -1,0 +1,232 @@
+name: Exact candidate native task and stream packages
+
+on:
+  create:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-delivery:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-structured-callables/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-collections/{0}', github.sha) || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) || github.event.ref == format('ci/vo1224-native-delivery/{0}', github.sha) || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 'Installed C and C++ callback and compound corpus' || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'Installed CPAN proof erasure across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-perl-structured-callables/{0}', github.sha) && 'Installed CPAN structured callbacks across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-perl-collections/{0}', github.sha) && 'Installed CPAN record fields across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) && 'Installed CPAN primitive callbacks across four ABIs and two install modes' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'One Lean oracle and four installed C, C++, Python and Ruby packages' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'Installed NuGet primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'Installed Python primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'Installed Ruby primitive callbacks, structured callbacks and compounds' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'Installed Cargo primitive callbacks, structured callbacks and compounds' || 'Installed C and C++ tasks, cancellation and streams' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 180 || 110 }}
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+      NATIVE_LANE: ${{ github.event.ref == format('ci/vo1224-c-family/{0}', github.sha) && 'c-family' || github.event.ref == format('ci/vo1224-perl-proof/{0}', github.sha) && 'perl-proof' || github.event.ref == format('ci/vo1224-perl-structured-callables/{0}', github.sha) && 'perl-structured-callables' || github.event.ref == format('ci/vo1224-perl-collections/{0}', github.sha) && 'perl-collections' || github.event.ref == format('ci/vo1224-perl-callables/{0}', github.sha) && 'perl-callables' || github.event.ref == format('ci/vo1224-oracle-native/{0}', github.sha) && 'oracle-native' || github.event.ref == format('ci/vo1224-dotnet-corpus/{0}', github.sha) && 'dotnet-corpus' || github.event.ref == format('ci/vo1224-python-corpus/{0}', github.sha) && 'python-corpus' || github.event.ref == format('ci/vo1224-ruby-corpus/{0}', github.sha) && 'ruby-corpus' || github.event.ref == format('ci/vo1224-rust-corpus/{0}', github.sha) && 'rust-corpus' || 'native-delivery' }}
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            ${{ (env.NATIVE_LANE == 'ruby-corpus' || env.NATIVE_LANE == 'python-corpus' || (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections' || env.NATIVE_LANE == 'perl-structured-callables')) && 'tests/helpers' || '' }}
+            ${{ (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections' || env.NATIVE_LANE == 'perl-structured-callables') && 'tests/fixtures' || '' }}
+      - name: Check out the immutable PR candidate separately
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Select the pinned .NET 8 SDK
+        if: env.NATIVE_LANE == 'dotnet-corpus'
+        uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/candidate-corpus-dotnet
+        with:
+          dotnet-version: '8.0.424'
+      - name: Select CPython 3.11
+        if: env.NATIVE_LANE == 'oracle-native' || env.NATIVE_LANE == 'python-corpus'
+        id: py311
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.NATIVE_LANE == 'python-corpus' && '3.11.18' || '3.11' }}
+      - name: Select CPython 3.12
+        if: env.NATIVE_LANE == 'oracle-native' || env.NATIVE_LANE == 'python-corpus'
+        id: py312
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.NATIVE_LANE == 'python-corpus' && '3.12.16' || '3.12' }}
+      - name: Prepare the isolated Python type checker
+        if: env.NATIVE_LANE == 'python-corpus'
+        env:
+          PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          "$PY312" -m venv build/python-collection-typecheck
+          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir --only-binary=:all: mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2
+      - name: Select MRI Ruby 3.3
+        if: env.NATIVE_LANE == 'oracle-native' || env.NATIVE_LANE == 'ruby-corpus'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Install the pinned producer toolchain
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libboost-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          if [[ "$NATIVE_LANE" == rust-corpus ]]; then bash scripts/bootstrap-rust-ci.sh; fi
+      - name: Restore the four CPAN interpreters at their original absolute prefix
+        if: env.NATIVE_LANE == 'perl-proof' || (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections' || env.NATIVE_LANE == 'perl-structured-callables')
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build the four Perl toolchains
+        if: env.NATIVE_LANE == 'perl-proof' || (env.NATIVE_LANE == 'perl-callables' || env.NATIVE_LANE == 'perl-collections' || env.NATIVE_LANE == 'perl-structured-callables')
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+            done
+          done
+      - name: Build twice and replay with downstream tools only
+        env:
+          ORACLE_PY311: ${{ steps.py311.outputs.python-path }}
+          ORACLE_PY312: ${{ steps.py312.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_LEAN_PREFIX
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          node --version
+          lean --version
+          cc --version
+          cmake --version
+          ldd --version
+          if [[ "$NATIVE_LANE" == c-family ]]; then
+            c++ --version
+            sha256sum /usr/bin/cc /usr/bin/c++
+            node ../verifier/scripts/run-candidate-c-family-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery"
+          elif [[ "$NATIVE_LANE" == oracle-native ]]; then
+            export LEAN_BRIDGE_PYTHON="$ORACLE_PY311" LEAN_BRIDGE_CORPUS_SECOND_PYTHON="$ORACLE_PY312"
+            export LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
+            LEAN_BRIDGE_RUBY=$(command -v ruby)
+            LEAN_BRIDGE_GEM=$(command -v gem)
+            "$LEAN_BRIDGE_RUBY" --version
+            "$LEAN_BRIDGE_PYTHON" --version
+            "$LEAN_BRIDGE_CORPUS_SECOND_PYTHON" --version
+            node ../verifier/scripts/run-candidate-oracle-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery"
+          elif [[ "$NATIVE_LANE" == python-corpus ]]; then
+            export LEAN_BRIDGE_PYTHON="$ORACLE_PY311"
+            export LEAN_BRIDGE_COLLECTION_PYTHONS
+            LEAN_BRIDGE_COLLECTION_PYTHONS=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' "$ORACLE_PY311" "$ORACLE_PY312")
+            sha256sum "$ORACLE_PY311" "$ORACLE_PY312"
+            "$ORACLE_PY311" --version
+            "$ORACLE_PY312" --version
+            build/python-collection-typecheck/bin/python -I -m mypy --version
+            node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery" python-corpus
+          elif [[ "$NATIVE_LANE" == ruby-corpus ]]; then
+            export LEAN_BRIDGE_RUBY LEAN_BRIDGE_GEM
+            LEAN_BRIDGE_RUBY=$(command -v ruby)
+            LEAN_BRIDGE_GEM=$(command -v gem)
+            "$LEAN_BRIDGE_RUBY" --version
+            sha256sum "$LEAN_BRIDGE_RUBY" "$LEAN_BRIDGE_GEM"
+            node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery" ruby-corpus
+          elif [[ "$NATIVE_LANE" == perl-structured-callables ]]; then
+            node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/native-delivery" "$GITHUB_WORKSPACE/.toolchains/perl" structured-callables
+          elif [[ "$NATIVE_LANE" == perl-collections ]]; then
+            node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/native-delivery" "$GITHUB_WORKSPACE/.toolchains/perl" collections
+          elif [[ "$NATIVE_LANE" == perl-callables ]]; then
+            node ../verifier/scripts/run-candidate-perl-callables.mjs . "$GITHUB_WORKSPACE/native-delivery" "$GITHUB_WORKSPACE/.toolchains/perl"
+          elif [[ "$NATIVE_LANE" == perl-proof ]]; then
+            node ../verifier/scripts/run-candidate-perl-proof.mjs . "$GITHUB_WORKSPACE/native-delivery" "$GITHUB_WORKSPACE/.toolchains/perl"
+          elif [[ "$NATIVE_LANE" == rust-corpus ]]; then
+            export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
+            export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo"
+            export CARGO_BUILD_JOBS=1
+            "$LEAN_BRIDGE_RUSTC" --version --verbose
+            "$LEAN_BRIDGE_CARGO" --version
+            sha256sum "$LEAN_BRIDGE_RUSTC" "$LEAN_BRIDGE_CARGO"
+            node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery" rust-corpus
+          elif [[ "$NATIVE_LANE" == dotnet-corpus ]]; then
+            export LEAN_BRIDGE_DOTNET="$RUNNER_TEMP/candidate-corpus-dotnet/dotnet"
+            export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+            "$LEAN_BRIDGE_DOTNET" --info
+            node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/native-delivery" dotnet-corpus
+          else
+            node ../verifier/scripts/run-candidate-native-delivery.mjs collect . "$GITHUB_WORKSPACE/native-delivery"
+          fi
+      - name: Retain original archives and installed caller evidence
+        if: always() && env.NATIVE_LANE != 'c-family'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ env.NATIVE_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: native-delivery/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain c-callables package evidence
+        if: always() && env.NATIVE_LANE == 'c-family'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-c-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: native-delivery/c-callables/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain cpp-callables package evidence
+        if: always() && env.NATIVE_LANE == 'c-family'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-cpp-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: native-delivery/cpp-callables/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain c-structured-callables package evidence
+        if: always() && env.NATIVE_LANE == 'c-family'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-c-structured-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: native-delivery/c-structured-callables/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain cpp-structured-callables package evidence
+        if: always() && env.NATIVE_LANE == 'c-family'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-cpp-structured-callables-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: native-delivery/cpp-structured-callables/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain native-compounds package evidence
+        if: always() && env.NATIVE_LANE == 'c-family'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-native-compounds-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: native-delivery/native-compounds/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30

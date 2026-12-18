@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { withFixtureRpath } from "./sdk-fixture-layout.mjs";
 import { access, mkdir, readFile, readdir, realpath, rm, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -77,9 +78,8 @@ export const installInheritedCheckedRecordWit = async ({ root, archive, pkg, mod
 	for(const [name, role] of [["as", "assembler"], ["ld", "linker"]]) await symlink(tools.commands[role].command, join(buildTools, name));
 	const environment = { ...copiedCleanEnvironment, PATH: buildTools, PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
 	const flags = (await capture("pkgConfig", ["--cflags", "--libs", inheritedCheckedRecordWitPkgConfig], environment)).stdout.trim().split(/\s+/u);
-	assert.equal(flags.filter(flag => flag.startsWith("-Wl,-rpath,")).length, 1);
 	const runtimeSearchPath = `$ORIGIN/${inheritedCheckedRecordWitDirectory}/lib`;
-	const relativeFlags = flags.map(flag => flag.startsWith("-Wl,-rpath,") ? `-Wl,-rpath,${runtimeSearchPath}` : flag);
+	const relativeFlags = withFixtureRpath(flags, installed, runtimeSearchPath);
 	await saveLakeFile(root, "consumer.c", caller); await saveLakeFile(output, "consumer.c", caller);
 	await capture("cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", "consumer.c", ...relativeFlags, "-o", join(root, "consumer")], environment);
 	const dynamic = await capture("readelf", ["--dynamic", join(root, "consumer")]);

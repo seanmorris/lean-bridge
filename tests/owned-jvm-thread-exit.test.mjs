@@ -41,7 +41,8 @@ for(const reviewed of [false, true]) test(`owned JVM native cleanup precedes all
 	const result = await runCopied(toolchain.java, args, compiled.directory);
 	assert.equal(result.stderr, ""); const report = JSON.parse(result.stdout.trim());
 	assert.deepEqual(report, {
-		javaChecks: 651, kotlinChecks: 192, managedFailures: 255, nativeFailures: 121
+		// Each injected failure checks both allocation and identity rollback.
+		javaChecks: 655, kotlinChecks: 192, managedFailures: 255, nativeFailures: 123
 		, live: 0, identities: 0, threadExits: 1, threadExitErrors: 0
 		, heldExits: 1, releasedExits: 1
 	});

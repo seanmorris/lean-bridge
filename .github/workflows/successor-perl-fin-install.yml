@@ -1,0 +1,99 @@
+name: Reinstall the exact Fin CPAN archives by component name
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installed:
+    if: github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-unified-perl-fin-install/{0}', github.sha)
+    name: Installed Fin replies without explicit runtime wiring
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CANDIDATE: c601940973e36c37c08b118f29538180f435b2ae
+      LEAN_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+    steps:
+      - name: Check out verifier and reviewed original receipt
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /schema/
+            /scripts/
+            /tests/helpers/
+            /tests/fixtures/
+            /tests/successor-perl-fin-install.test.mjs
+            /docs/evidence/successor-c601940/perl-fin-replies-hosted.json
+      - name: Check out the original consumer helpers
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/actions/bounded-apt/
+            /src/
+            /schema/
+            /scripts/build-perl-toolchains.mjs
+            /tests/helpers/
+            /tests/fixtures/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Prepare only downstream tooling
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cpanminus perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config unzip
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node --test ../verifier/tests/successor-perl-fin-install.test.mjs
+      - name: Download the original CPAN handoffs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node verifier/scripts/run-successor-perl-fin-install.mjs --fetch-original "$RUNNER_TEMP/original.zip"
+      - name: Restore the four Perl interpreters
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build the downstream interpreter matrix
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node candidate/scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+            done
+          done
+      - name: Install by component name and exercise cold and moved Fin callers
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          test -z "${GH_TOKEN-}"
+          getconf GNU_LIBC_VERSION
+          node verifier/scripts/run-successor-perl-fin-install.mjs candidate .toolchains/perl "$RUNNER_TEMP/resolved" "$RUNNER_TEMP/original.zip"
+      - name: Retain all resolver and XS installation traces
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-fin-install-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ${{ runner.temp }}/resolved
+          if-no-files-found: error
+          retention-days: 30

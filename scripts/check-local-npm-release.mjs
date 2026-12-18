@@ -12,16 +12,18 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout } from "node:timers/promises";
+import { cliInputFlags } from "./lib/verify-cli-candidate.mjs";
 
 const options = new Map();
 for(let index = 2; index < process.argv.length; index += 2)
 {
 	const name = process.argv[index];
 	const value = process.argv[index + 1];
-	assert.ok(["--candidate", "--output", "--verdaccio", "--backend", "--browsers"].includes(name) && !options.has(name) && value && !value.startsWith("--"), "Unknown, duplicate, or incomplete rehearsal option");
+	assert.ok(["--candidate", "--output", "--verdaccio", "--backend", "--browsers", ...cliInputFlags].includes(name) && !options.has(name) && value && !value.startsWith("--"), "Unknown, duplicate, or incomplete rehearsal option");
 	options.set(name, value);
 }
-assert.ok(options.has("--candidate") && options.has("--output"), "Supply --candidate and a new --output directory");
+assert.ok(options.has("--candidate") && options.has("--output") && options.has("--runtime"), "Supply --candidate, --runtime and a new --output directory");
+const inputs = cliInputFlags.filter(flag => options.has(flag)).flatMap(flag => [flag, resolve(options.get(flag))]);
 const verdaccio = resolve(options.get("--verdaccio") ?? "build/release-hardening-tools/node_modules/.bin/verdaccio");
 const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-registry-"));
 const reservation = createServer();
@@ -58,7 +60,7 @@ try
 	});
 	assert.ok(response.ok, "Local registry account creation failed");
 	const { token } = await response.json();
-	const child = spawn(process.execPath, [resolve("scripts/check-cli-package.mjs"), "--candidate", resolve(options.get("--candidate")), "--output", resolve(options.get("--output")), "--registry", registry, "--backend", options.get("--backend") ?? "docker"], {
+	const child = spawn(process.execPath, [resolve("scripts/check-cli-package.mjs"), "--candidate", resolve(options.get("--candidate")), ...inputs, "--output", resolve(options.get("--output")), "--registry", registry, "--backend", options.get("--backend") ?? "docker"], {
 		stdio: "inherit", env: { ...process.env, LEAN_BRIDGE_REHEARSAL_TOKEN: token }
 	});
 	const [code] = await once(child, "exit");

@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
-	access, lstat, mkdir, mkdtemp, readFile, rename, rm
+	access, lstat, mkdir, mkdtemp, readFile, rm
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -16,9 +16,10 @@ import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import {
-	copiedCleanEnvironment, installCopiedConsumer, nativeFixtureEnvironment
+	installCopiedConsumer, nativeFixtureEnvironment
 	, runCopied
 } from "./helpers/copied-fixture-install.mjs";
+import { moveCopiedClient } from "./helpers/copied-native-loader.mjs";
 import { verifyFinContainerEdgeArchiveClosure } from "./helpers/fin-container-edge-closure.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import {
@@ -73,6 +74,7 @@ for(const route of routes) test(
 			const outputRoot = join(prepared.directory, "release");
 			const built = await buildCanonicalProject({
 				projectRoot: prepared.projectRoot, outputRoot
+				, cache: {policy: "off", directory: null}
 				, targets: ["wit-wasi"], environment
 			}).catch(error => {
 				error.message += `: ${JSON.stringify(error.details)}`;
@@ -132,8 +134,8 @@ for(const route of routes) test(
 		const root = join(consumerRoot, "wit-wasi");
 		const executableSha256 = sha256(await readFile(join(root, "consumer")));
 		const relocated = join(consumerRoot, "wit-wasi-relocated");
-		await rename(root, relocated);
-		await assert.rejects(access(root), { code: "ENOENT" });
+		const deployment = await moveCopiedClient(root, relocated, `${pkg.name}-${pkg.version}-wit-wasi`
+			, "optional-parameter-wit-wasi:21\n");
 		const installedRoot = join(relocated
 			, `${pkg.name}-${pkg.version}-wit-wasi`);
 		const archive = join(handoff, pkg.artifacts[0].path);
@@ -142,10 +144,6 @@ for(const route of routes) test(
 			, receiptPath: "lean-bridge-package.json"
 			, archive, archiveSha256: pkg.artifacts[0].sha256
 		});
-		const rerun = await runCopied(join(relocated, "consumer"), [], relocated
-			, copiedCleanEnvironment);
-		assert.equal(rerun.stderr, "");
-		assert.equal(rerun.stdout, "optional-parameter-wit-wasi:21\n");
 		assert.equal(sha256(await readFile(join(relocated, "consumer")))
 			, executableSha256);
 		assert.equal(await readFile(join(relocated, "consumer.c"), "utf8"), source);
@@ -175,7 +173,7 @@ for(const route of routes) test(
 				, compilerFreePath: installed.compilerFreePath
 				, consumerSha256: sha256(source), headerSha256: sha256(header)
 				, witSha256: sha256(wit), componentWitSha256: sha256(componentWit)
-				, executableSha256, closure
+				, executableSha256, deployment, closure
 				, executions: [
 					{ checks: 21, relocated: false }
 					, { checks: 21, relocated: true }

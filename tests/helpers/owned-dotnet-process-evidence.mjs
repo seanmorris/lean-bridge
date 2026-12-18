@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { readTypeSurfaceContracts } from "./type-surface-contracts.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { verifiedDotnetAssets } from "../../src/backends/dotnet/verified-assets.mjs";
 import { ownedDotnetColdProject } from "./owned-dotnet-cold.mjs";
@@ -198,7 +198,7 @@ export const assertOwnedDotnetProcess = async record => {
 	await assertOwnedDotnetReports(record, ownedDotnetProcessProducer);
 	assert.equal(record.inventory.promoted, 0);
 	assert.deepEqual(record.inventory, previous.inventory);
-	const contracts = await readTypeSurfaceContracts();
+	const contracts = typeSurfaceContractsAtProducer(ownedDotnetProcessProducer);
 	// The loop above already authenticated both inventories.
 	const document = JSON.parse(inventory);
 	const old = JSON.parse(oldInventory);

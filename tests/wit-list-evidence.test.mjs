@@ -10,6 +10,7 @@ import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { compileCopiedWitModel } from "../src/backends/wit/copied-model.mjs";
 import { generateCBindingPackage } from "../src/backends/c/generate.mjs";
 import { listSignatures } from "./helpers/list-fixture.mjs";
+import { beforeInstalledReleaseSource } from "./helpers/installed-release-source-history.mjs";
 import { validateWitEvidence } from "./helpers/type-corpus-wit-evidence.mjs";
 import { validateWitListSignatures, witListConsumer } from "./helpers/wit-list-fixture.mjs";
 import { witListFaultIr, witListFaultSource } from "./helpers/wit-list-faults.mjs";
@@ -22,7 +23,8 @@ test("WIT list evidence binds both source paths to installed packages and parsed
 	assert.deepEqual(record.profiles, ["wit-wasi"]); assert.equal(record.wordBits, 64);
 	assert.deepEqual(record.signatures, listSignatures);
 	assert.deepEqual(record.executions.map(run => run.path), ["ordinary-source", "reviewed-ir"]);
-	for(const [path, hash] of Object.entries(record.sourceHashes)) assert.equal(sha256(await readFile(path)), hash, path);
+	for(const [path, hash] of Object.entries(record.sourceHashes))
+		assert.equal(sha256(beforeInstalledReleaseSource(path, await readFile(path), hash)), hash, path);
 	assert.equal(record.reportSha256, sha256(canonicalJson({ schemaVersion: 1, reports: record.executions })));
 	const source = await witListConsumer(), sort = values => [...values].sort((a, b) => a.name.localeCompare(b.name));
 	const fixture = { source

@@ -1,0 +1,1242 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "4bdc9ebd227f6e54911a644a59920ba4c071484fa411bc534df4f6cfe42b4144",
+  "contract": {
+    "DependentFin.label": {
+      "parameters": [
+        null,
+        null,
+        {
+          "kind": "fin-parameter",
+          "parameter": 1
+        },
+        null
+      ],
+      "result": null
+    },
+    "DependentFin.mirror": {
+      "parameters": [
+        null,
+        {
+          "kind": "fin-parameter",
+          "parameter": 0
+        }
+      ],
+      "result": null
+    }
+  },
+  "groups": {
+    "ordinary-source": {
+      "bounds": {
+        "python": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+        "ruby": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+        "rust": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9"
+      },
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "route": "ordinary-source",
+      "sources": {
+        "tests/fixtures/dependent-fin-consumers/python.py": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+        "tests/fixtures/dependent-fin-consumers/ruby.rb": "e7a2e26a45ffd9233958932d38ff22712d6ff8606a7e32cfd94799f2a722e337",
+        "tests/fixtures/dependent-fin-consumers/rust.rs": "4b8c7c85aea46ca162c592dfbc064ac63c8aca472172cab58a825e926af6be79",
+        "tests/fixtures/onboarding/native-dependent-fin/DependentFin.lean": "2c178d2514e47200b63616e1a087c11cb17d1c19961b02eaa53ebf66a2e7d138",
+        "tests/fixtures/onboarding/native-dependent-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/native-dependent-fin/lakefile.toml": "92257064d9203d7f821f1416f01fc3935af99e9f1eaae1b5229a9bad3c82d39f",
+        "tests/fixtures/onboarding/native-dependent-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-dependent-fin/package.json": "2d88e73cdb24b5dbd86e85ac37cc140b2c82c85c8ebae9270676f7313528348d",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+        "tests/helpers/fin-container-edge-ruby-closure.mjs": "76556c24a4d540695aed2fd5dcb20cb25d98a7da0ceabff99ad291a92c444a5c",
+        "tests/helpers/managed-dependent-fin.mjs": "125e4c6e013c010c6df96a10fc4b397a147222bcfb4e2aa0766526b76367a0d1",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+        "tests/managed-dependent-fin.test.mjs": "4e27561d262932421e964ffc59e40f3d3bd34e0aaa0c72d4fc4973f7f7f019ea",
+        "verifier:bounds.py": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+        "verifier:bounds.rb": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+        "verifier:bounds.rs": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "trials": [
+        {
+          "original": "b683a56e04f74940dea01892bf4eef8c27c5c4930cf767f1fd69793e5e43cf0a",
+          "semantic": "574f75b7b4c11262a9df52c21d26ab10c7946d92789e0772b3080cc3378ce16c"
+        },
+        {
+          "original": "f56cd1b8f65f3656771ca302542c932d8d2c4459a1152c3d3cdf28f387682218",
+          "semantic": "574f75b7b4c11262a9df52c21d26ab10c7946d92789e0772b3080cc3378ce16c"
+        }
+      ],
+      "verifier": "6af591d1fcf3517c1855f315ac974efe12db6637"
+    },
+    "reviewed-ir": {
+      "bounds": {
+        "python": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+        "ruby": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+        "rust": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9"
+      },
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "route": "reviewed-ir",
+      "sources": {
+        "tests/fixtures/dependent-fin-consumers/python.py": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+        "tests/fixtures/dependent-fin-consumers/ruby.rb": "e7a2e26a45ffd9233958932d38ff22712d6ff8606a7e32cfd94799f2a722e337",
+        "tests/fixtures/dependent-fin-consumers/rust.rs": "4b8c7c85aea46ca162c592dfbc064ac63c8aca472172cab58a825e926af6be79",
+        "tests/fixtures/onboarding/native-dependent-fin/DependentFin.lean": "2c178d2514e47200b63616e1a087c11cb17d1c19961b02eaa53ebf66a2e7d138",
+        "tests/fixtures/onboarding/native-dependent-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/native-dependent-fin/lakefile.toml": "92257064d9203d7f821f1416f01fc3935af99e9f1eaae1b5229a9bad3c82d39f",
+        "tests/fixtures/onboarding/native-dependent-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-dependent-fin/package.json": "2d88e73cdb24b5dbd86e85ac37cc140b2c82c85c8ebae9270676f7313528348d",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+        "tests/helpers/fin-container-edge-ruby-closure.mjs": "76556c24a4d540695aed2fd5dcb20cb25d98a7da0ceabff99ad291a92c444a5c",
+        "tests/helpers/managed-dependent-fin.mjs": "125e4c6e013c010c6df96a10fc4b397a147222bcfb4e2aa0766526b76367a0d1",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/helpers/type-corpus-rust.mjs": "7203661ed2553808eba8d3b36af92c1cd3b881f0ec5158cb37ea34b247b8ea53",
+        "tests/managed-dependent-fin.test.mjs": "4e27561d262932421e964ffc59e40f3d3bd34e0aaa0c72d4fc4973f7f7f019ea",
+        "verifier:bounds.py": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+        "verifier:bounds.rb": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+        "verifier:bounds.rs": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "trials": [
+        {
+          "original": "9db8154ac10b3111be0a9d9f20e2998235a1b1005f269618177afaa47b9c4763",
+          "semantic": "2234cced92101df233b5300ee936fc6aedc56f1afdb6e29c3003fe1657a130ff"
+        },
+        {
+          "original": "82bd8c041b54a953b731d7c77b6de7b7f0f6a123696107c22872ff98202f6a2d",
+          "semantic": "2234cced92101df233b5300ee936fc6aedc56f1afdb6e29c3003fe1657a130ff"
+        }
+      ],
+      "verifier": "6af591d1fcf3517c1855f315ac974efe12db6637"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148197383189,
+    "run": 48273572278,
+    "uploads": {
+      "control": {
+        "bytes": 2755452,
+        "digest": "sha256:ed467d4f6cad5208ca935cd613be76cf462083d983ae2388a7040465a223c68b",
+        "upload": 16270310314
+      },
+      "first-ordinary": {
+        "bytes": 152757127,
+        "digest": "sha256:471885e1f95724092b06ccadb24d7c6572f8ee509ced07424e08a62ace56284d",
+        "upload": 16268454851
+      },
+      "first-reviewed": {
+        "bytes": 152762477,
+        "digest": "sha256:71969f382b597991f50f8f9e8c07b8f238a83607abcdf832564c6fbab3fcc29e",
+        "upload": 16268144080
+      },
+      "second-ordinary": {
+        "bytes": 152757127,
+        "digest": "sha256:49b731ef6eebb4443fd82d0d728db9dc77a6a934da77313a8df0292d089b1ebb",
+        "upload": 16270395086
+      },
+      "second-reviewed": {
+        "bytes": 152762477,
+        "digest": "sha256:d393707746053b85242660e5def634343789023de29e7beb51e4f39d16d9461a",
+        "upload": 16269331663
+      }
+    }
+  },
+  "log": "052fb756832f080dfcc0b997cbf5c65ba8b4d2a5b82fc82e8625c4583db93ec9",
+  "records": {
+    "ordinary-source": {
+      "first": {
+        "packages": {
+          "python": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "2ddd5986b0401af9b65fe617fa2147de5990aadaeb5da29d754c2d02e84e783f",
+            "archive": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae",
+            "dependency": null,
+            "fileSet": "9eafac6ac60f8e8e263d35fe183ea7499118ac4fd83ac23dd29b34b6600cd6a4",
+            "implementation": "5d5ca377e2bede578d3a4665b9d753620af3ca5f1120cf338fb303f68bba9685",
+            "inner": "2b407fa402596e8770d1dc3c6c301edc69e3a325106f8cb1fca6941c8addb498",
+            "interface": "854957a71bd49ef3d179c713996e49a51f0498ad37c1cf95d9c9aa090087847b",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "8eef15c9c784b0e2ae14f939d22a37444b2b8b07d97a6b77a62b1dcc0af86342",
+            "archive": "08ec58a780eb56fdc571fc9e1981793365f5cfe89029f33538d7b2e6090d434a",
+            "fileSet": "6b36eeb956b9ad9b8062b0b4cdabecb00370cd1273587aaf3220b3372a77e156",
+            "implementation": "8f168394f53991c4abcd8b2a67086d4d310a7080b5f581ffddfe9ddfb9b93324",
+            "inner": "38fb4635b3ed965c2a66ca2d3cf637796f65c6945bb8b9b5dca7f682c401e70f",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "666a25b0d90c1c4f2c927c675c3c6a072df5b2c83f2b948a1e4e45f4d4be1ab2",
+            "archive": "6cc03f72c46ba1bdd21151ec2b92e581fad85c7ccc1bf4360c58c91c493b669e",
+            "fileSet": "7ddd6c5819726088b086e3225cc88a6957aed22638ea4c9786ff9fcd328d5b03",
+            "implementation": "0ce3fe4d03b262c7fbd7e0fe915eab7555b355fce4259f6d4570b69d5e64d4bc",
+            "inner": "653cc0297124729dd7de99a0ab9326af87471f49970f5c637efc464da7b281bf",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "2b407fa402596e8770d1dc3c6c301edc69e3a325106f8cb1fca6941c8addb498",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "2b407fa402596e8770d1dc3c6c301edc69e3a325106f8cb1fca6941c8addb498",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "08ec58a780eb56fdc571fc9e1981793365f5cfe89029f33538d7b2e6090d434a",
+                "bounds": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "source": "e7a2e26a45ffd9233958932d38ff22712d6ff8606a7e32cfd94799f2a722e337"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "6cc03f72c46ba1bdd21151ec2b92e581fad85c7ccc1bf4360c58c91c493b669e",
+                "bounds": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9",
+                "executables": {
+                  "bounds": "6282329bfc5b244dd08c319224f6210c79ef9606580ac0459c0c5712cc31e8be",
+                  "consumer": "bf1c8d69aa809d9f505e0e84c8f2a1bdcd1a94072cefb84a3568864d48bbda30"
+                },
+                "lock": "611dc5eab7a1e6cb4c8c757642e38b4832a558c804ebf940a0c5faf6bc38a0f9",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "source": "4b8c7c85aea46ca162c592dfbc064ac63c8aca472172cab58a825e926af6be79",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51333568,
+                "path": "archives/dependentfin-1.0.0.crate",
+                "sha256": "6cc03f72c46ba1bdd21151ec2b92e581fad85c7ccc1bf4360c58c91c493b669e"
+              },
+              "pypi": {
+                "bytes": 51345703,
+                "path": "archives/dependentfin-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae"
+              },
+              "rubygems": {
+                "bytes": 50074624,
+                "path": "archives/dependentfin-1.0.0-x86_64-linux.gem",
+                "sha256": "08ec58a780eb56fdc571fc9e1981793365f5cfe89029f33538d7b2e6090d434a"
+              }
+            },
+            "binding": "5a1af01af038861f11a758873d6cad1ab9b90ca30d128a66db6dcdb2d6ab20a4",
+            "model": "7b1f33e74c707204c352e8edf9e1c8776ef9ca2c49bc32ff652d1b2081b58fe5",
+            "receipt": "45228133f46a2d838e8109f362491e70a84af3dfcf0e8893e4d2f09cee64fdba",
+            "sourceTree": "1849df23b6e03911002c95b7f4e8dc0c0750e0d619cc27f2b25980fb5a80a6b8",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "ordinary-source"
+        }
+      },
+      "second": {
+        "packages": {
+          "python": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "2ddd5986b0401af9b65fe617fa2147de5990aadaeb5da29d754c2d02e84e783f",
+            "archive": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae",
+            "dependency": null,
+            "fileSet": "9eafac6ac60f8e8e263d35fe183ea7499118ac4fd83ac23dd29b34b6600cd6a4",
+            "implementation": "5d5ca377e2bede578d3a4665b9d753620af3ca5f1120cf338fb303f68bba9685",
+            "inner": "2b407fa402596e8770d1dc3c6c301edc69e3a325106f8cb1fca6941c8addb498",
+            "interface": "854957a71bd49ef3d179c713996e49a51f0498ad37c1cf95d9c9aa090087847b",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "8eef15c9c784b0e2ae14f939d22a37444b2b8b07d97a6b77a62b1dcc0af86342",
+            "archive": "08ec58a780eb56fdc571fc9e1981793365f5cfe89029f33538d7b2e6090d434a",
+            "fileSet": "6b36eeb956b9ad9b8062b0b4cdabecb00370cd1273587aaf3220b3372a77e156",
+            "implementation": "8f168394f53991c4abcd8b2a67086d4d310a7080b5f581ffddfe9ddfb9b93324",
+            "inner": "38fb4635b3ed965c2a66ca2d3cf637796f65c6945bb8b9b5dca7f682c401e70f",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "666a25b0d90c1c4f2c927c675c3c6a072df5b2c83f2b948a1e4e45f4d4be1ab2",
+            "archive": "6cc03f72c46ba1bdd21151ec2b92e581fad85c7ccc1bf4360c58c91c493b669e",
+            "fileSet": "7ddd6c5819726088b086e3225cc88a6957aed22638ea4c9786ff9fcd328d5b03",
+            "implementation": "0ce3fe4d03b262c7fbd7e0fe915eab7555b355fce4259f6d4570b69d5e64d4bc",
+            "inner": "653cc0297124729dd7de99a0ab9326af87471f49970f5c637efc464da7b281bf",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "2b407fa402596e8770d1dc3c6c301edc69e3a325106f8cb1fca6941c8addb498",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "2b407fa402596e8770d1dc3c6c301edc69e3a325106f8cb1fca6941c8addb498",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "08ec58a780eb56fdc571fc9e1981793365f5cfe89029f33538d7b2e6090d434a",
+                "bounds": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "source": "e7a2e26a45ffd9233958932d38ff22712d6ff8606a7e32cfd94799f2a722e337"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "6cc03f72c46ba1bdd21151ec2b92e581fad85c7ccc1bf4360c58c91c493b669e",
+                "bounds": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9",
+                "executables": {
+                  "bounds": "c7fb91af693d35029d52d1a40d59ffabf6a785e6af7cc5180ee3e042ed0df556",
+                  "consumer": "388b6b71893c0e2aef9ede6ebfc716bb601aae1986c9e2547d2678e838d62be7"
+                },
+                "lock": "611dc5eab7a1e6cb4c8c757642e38b4832a558c804ebf940a0c5faf6bc38a0f9",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "source": "4b8c7c85aea46ca162c592dfbc064ac63c8aca472172cab58a825e926af6be79",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51333568,
+                "path": "archives/dependentfin-1.0.0.crate",
+                "sha256": "6cc03f72c46ba1bdd21151ec2b92e581fad85c7ccc1bf4360c58c91c493b669e"
+              },
+              "pypi": {
+                "bytes": 51345703,
+                "path": "archives/dependentfin-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "1aa5f753f8a2dd9085b13e761f415b32cce819015f2e32cd89b5c7f13e3e24ae"
+              },
+              "rubygems": {
+                "bytes": 50074624,
+                "path": "archives/dependentfin-1.0.0-x86_64-linux.gem",
+                "sha256": "08ec58a780eb56fdc571fc9e1981793365f5cfe89029f33538d7b2e6090d434a"
+              }
+            },
+            "binding": "5a1af01af038861f11a758873d6cad1ab9b90ca30d128a66db6dcdb2d6ab20a4",
+            "model": "7b1f33e74c707204c352e8edf9e1c8776ef9ca2c49bc32ff652d1b2081b58fe5",
+            "receipt": "45228133f46a2d838e8109f362491e70a84af3dfcf0e8893e4d2f09cee64fdba",
+            "sourceTree": "1849df23b6e03911002c95b7f4e8dc0c0750e0d619cc27f2b25980fb5a80a6b8",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "ordinary-source"
+        }
+      }
+    },
+    "reviewed-ir": {
+      "first": {
+        "packages": {
+          "python": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "2ddd5986b0401af9b65fe617fa2147de5990aadaeb5da29d754c2d02e84e783f",
+            "archive": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd",
+            "dependency": null,
+            "fileSet": "68edca9aa59faf16ecd873b7399c9379739826f129d24982851f569da4c842c4",
+            "implementation": "5d5ca377e2bede578d3a4665b9d753620af3ca5f1120cf338fb303f68bba9685",
+            "inner": "8c5951ffcab70b302094093bd28054bf9a8845da5a6e3ecf60fdb9be3a4f2371",
+            "interface": "854957a71bd49ef3d179c713996e49a51f0498ad37c1cf95d9c9aa090087847b",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "8eef15c9c784b0e2ae14f939d22a37444b2b8b07d97a6b77a62b1dcc0af86342",
+            "archive": "555854bfdc09c74a683c03219000aa079e0ce29f90904baf61a322f8d6f91ba6",
+            "fileSet": "c3910c1bdfa9cf96b5feea4671471435b2c60a11f9fd4bd65085c5b80f89e782",
+            "implementation": "8f168394f53991c4abcd8b2a67086d4d310a7080b5f581ffddfe9ddfb9b93324",
+            "inner": "1ac064afa13d4c3f01ce4680f3655ca69b43a7aa9f1c1e03350615326fc7392b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "666a25b0d90c1c4f2c927c675c3c6a072df5b2c83f2b948a1e4e45f4d4be1ab2",
+            "archive": "4e4ccc7c5851b08be71c63b3251fd0d86a5f1d2bcccf1c7ad8ae488deb7dc619",
+            "fileSet": "28a3fa6cabf4d7f00bcb771a56f6081d38ef671b1f84026e9343e73e77fee87b",
+            "implementation": "0ce3fe4d03b262c7fbd7e0fe915eab7555b355fce4259f6d4570b69d5e64d4bc",
+            "inner": "6bad5f8ae55ad68dd8d343fd27e3495342d0f2e0b4206ca9582e799d24418c97",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "8c5951ffcab70b302094093bd28054bf9a8845da5a6e3ecf60fdb9be3a4f2371",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "8c5951ffcab70b302094093bd28054bf9a8845da5a6e3ecf60fdb9be3a4f2371",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "555854bfdc09c74a683c03219000aa079e0ce29f90904baf61a322f8d6f91ba6",
+                "bounds": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "source": "e7a2e26a45ffd9233958932d38ff22712d6ff8606a7e32cfd94799f2a722e337"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "4e4ccc7c5851b08be71c63b3251fd0d86a5f1d2bcccf1c7ad8ae488deb7dc619",
+                "bounds": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9",
+                "executables": {
+                  "bounds": "f0fefa24daf6824949b8525bdc226ddaa59ba110a7585b193fb5ab3d45a1182e",
+                  "consumer": "59adc33a3c3dc28b6fded106c83ae096fdf577a19ca6a5e55e40ce73a73b2c9b"
+                },
+                "lock": "611dc5eab7a1e6cb4c8c757642e38b4832a558c804ebf940a0c5faf6bc38a0f9",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "source": "4b8c7c85aea46ca162c592dfbc064ac63c8aca472172cab58a825e926af6be79",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51334650,
+                "path": "archives/dependentfin-1.0.0.crate",
+                "sha256": "4e4ccc7c5851b08be71c63b3251fd0d86a5f1d2bcccf1c7ad8ae488deb7dc619"
+              },
+              "pypi": {
+                "bytes": 51347923,
+                "path": "archives/dependentfin-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd"
+              },
+              "rubygems": {
+                "bytes": 50076672,
+                "path": "archives/dependentfin-1.0.0-x86_64-linux.gem",
+                "sha256": "555854bfdc09c74a683c03219000aa079e0ce29f90904baf61a322f8d6f91ba6"
+              }
+            },
+            "binding": "d8d9a167ac306dd646c6f24374c77a57490e0d0bead565d1b2aac5c0dba299ee",
+            "model": "b98af6d9b7a83434d8327c54732a92b499e3c46e97a81c11c42692aaec697a89",
+            "receipt": "f9def9caf547c70ec5eb123caaa5f4043e4d9baf5c229d885761ee59721e93c0",
+            "sourceTree": "26a7e4c0eb306bd26bb62d56be64eaf97de814c85e2e193ad2a156ccd9c6046e",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "reviewed-ir"
+        }
+      },
+      "second": {
+        "packages": {
+          "python": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "2ddd5986b0401af9b65fe617fa2147de5990aadaeb5da29d754c2d02e84e783f",
+            "archive": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd",
+            "dependency": null,
+            "fileSet": "68edca9aa59faf16ecd873b7399c9379739826f129d24982851f569da4c842c4",
+            "implementation": "5d5ca377e2bede578d3a4665b9d753620af3ca5f1120cf338fb303f68bba9685",
+            "inner": "8c5951ffcab70b302094093bd28054bf9a8845da5a6e3ecf60fdb9be3a4f2371",
+            "interface": "854957a71bd49ef3d179c713996e49a51f0498ad37c1cf95d9c9aa090087847b",
+            "requires": [],
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "ruby": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "8eef15c9c784b0e2ae14f939d22a37444b2b8b07d97a6b77a62b1dcc0af86342",
+            "archive": "555854bfdc09c74a683c03219000aa079e0ce29f90904baf61a322f8d6f91ba6",
+            "fileSet": "c3910c1bdfa9cf96b5feea4671471435b2c60a11f9fd4bd65085c5b80f89e782",
+            "implementation": "8f168394f53991c4abcd8b2a67086d4d310a7080b5f581ffddfe9ddfb9b93324",
+            "inner": "1ac064afa13d4c3f01ce4680f3655ca69b43a7aa9f1c1e03350615326fc7392b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "rust": {
+            "adapter": "dc6069daaa85e200bc3100780c7a94d6bbed3db92d20b267fc6fae6bb1336e77",
+            "api": "666a25b0d90c1c4f2c927c675c3c6a072df5b2c83f2b948a1e4e45f4d4be1ab2",
+            "archive": "4e4ccc7c5851b08be71c63b3251fd0d86a5f1d2bcccf1c7ad8ae488deb7dc619",
+            "fileSet": "28a3fa6cabf4d7f00bcb771a56f6081d38ef671b1f84026e9343e73e77fee87b",
+            "implementation": "0ce3fe4d03b262c7fbd7e0fe915eab7555b355fce4259f6d4570b69d5e64d4bc",
+            "inner": "6bad5f8ae55ad68dd8d343fd27e3495342d0f2e0b4206ca9582e799d24418c97",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "vendor": {
+              "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "files": 685,
+              "lock": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": 14
+            }
+          }
+        },
+        "trial": {
+          "clients": {
+            "python": [
+              {
+                "archive": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "8c5951ffcab70b302094093bd28054bf9a8845da5a6e3ecf60fdb9be3a4f2371",
+                "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.11.18"
+              },
+              {
+                "archive": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd",
+                "bounds": "4b0a4e2a82740a97a0c52b8f63a24b95035437efa5211262bb923028edc5c071",
+                "dependency": null,
+                "inner": "8c5951ffcab70b302094093bd28054bf9a8845da5a6e3ecf60fdb9be3a4f2371",
+                "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2038\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "requires": [],
+                "resolvedOffline": true,
+                "source": "c4fd6b89e27a00c37c610b000142883c27ec72f3d6159effefc24dd22c438616",
+                "version": "3.12.16"
+              }
+            ],
+            "ruby": [
+              {
+                "archive": "555854bfdc09c74a683c03219000aa079e0ce29f90904baf61a322f8d6f91ba6",
+                "bounds": "92bbd63b13f5b408574b44c6617ca7f982860fa6074a198b718b75b8e6f595e8",
+                "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2037\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "source": "e7a2e26a45ffd9233958932d38ff22712d6ff8606a7e32cfd94799f2a722e337"
+              }
+            ],
+            "rust": [
+              {
+                "archive": "4e4ccc7c5851b08be71c63b3251fd0d86a5f1d2bcccf1c7ad8ae488deb7dc619",
+                "bounds": "3d27505f3643e3008f7d1e056fbeb2ab5e07c539d813d419012c6b37493ef3a9",
+                "executables": {
+                  "bounds": "b6ee87e5a43136d14800d745814bbaff79b6982763028ceaea42b14a26616f80",
+                  "consumer": "169932df3fc49f0572341b43269bbe554a9665b7a628fc2e7cc0a6f23879c8e3"
+                },
+                "lock": "611dc5eab7a1e6cb4c8c757642e38b4832a558c804ebf940a0c5faf6bc38a0f9",
+                "observations": [
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": false
+                  },
+                  {
+                    "outputs": [
+                      "dependent-fin-ok:2035\n",
+                      "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n"
+                    ],
+                    "relocated": true
+                  }
+                ],
+                "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+                "source": "4b8c7c85aea46ca162c592dfbc064ac63c8aca472172cab58a825e926af6be79",
+                "sourceRemoved": true
+              }
+            ]
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "cargo": {
+                "bytes": 51334650,
+                "path": "archives/dependentfin-1.0.0.crate",
+                "sha256": "4e4ccc7c5851b08be71c63b3251fd0d86a5f1d2bcccf1c7ad8ae488deb7dc619"
+              },
+              "pypi": {
+                "bytes": 51347923,
+                "path": "archives/dependentfin-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "0c0563425ae7ed4974d5169393a05819b5f8fd1d5e06383d40200e5e128819fd"
+              },
+              "rubygems": {
+                "bytes": 50076672,
+                "path": "archives/dependentfin-1.0.0-x86_64-linux.gem",
+                "sha256": "555854bfdc09c74a683c03219000aa079e0ce29f90904baf61a322f8d6f91ba6"
+              }
+            },
+            "binding": "d8d9a167ac306dd646c6f24374c77a57490e0d0bead565d1b2aac5c0dba299ee",
+            "model": "b98af6d9b7a83434d8327c54732a92b499e3c46e97a81c11c42692aaec697a89",
+            "receipt": "f9def9caf547c70ec5eb123caaa5f4043e4d9baf5c229d885761ee59721e93c0",
+            "sourceTree": "26a7e4c0eb306bd26bb62d56be64eaf97de814c85e2e193ad2a156ccd9c6046e",
+            "vendor": {
+              "archive": "rust-dependencies.tar.gz",
+              "lockSha256": "cc635accb0bab7a6718ec1b7b07f8afeb0337936340bcbd9d5613f5168319041",
+              "packages": [
+                {
+                  "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "directory": "autocfg-1.5.1",
+                  "files": 22,
+                  "manifestSha256": "5db7ec75093eb5d5217141d6d03fd4cfc6549e34ae8785bf7d25d8fbe60b63b5"
+                },
+                {
+                  "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "directory": "block-buffer-0.10.4",
+                  "files": 10,
+                  "manifestSha256": "7f0f369a2ec2f88a2a4cda9a5daa97c6dfdcc2110d33b52d1e6ac4fcfa2ffa0d"
+                },
+                {
+                  "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "directory": "cfg-if-1.0.4",
+                  "files": 13,
+                  "manifestSha256": "49dfe36998e233735fc07a4a7cc3df8fcdef7d09a3ae991622666d934c0a0908"
+                },
+                {
+                  "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "directory": "cpufeatures-0.2.17",
+                  "files": 16,
+                  "manifestSha256": "c679b6563298b498deb2b2766a7c52966bf943cd83bb42e5b937fb3d93e2faeb"
+                },
+                {
+                  "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "directory": "crypto-common-0.1.7",
+                  "files": 9,
+                  "manifestSha256": "d2d031e96935ddc30a92c30c276c90d3e27dbab3c51a55a7d56abb07660d25bd"
+                },
+                {
+                  "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "directory": "digest-0.10.7",
+                  "files": 21,
+                  "manifestSha256": "6031e7ffa87539939ddd24756561c2eec18bde6b560cc1343689b9242c62b2f4"
+                },
+                {
+                  "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "directory": "generic-array-0.14.7",
+                  "files": 16,
+                  "manifestSha256": "87e85df9db7f5334e87c47ba6038bea9670492dbb1a81283663334aa3d2f93d6"
+                },
+                {
+                  "checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "directory": "libc-0.2.189",
+                  "files": 403,
+                  "manifestSha256": "1df2768ea8b10dcfaeabbc65485b890d1b2c045f3bdc4882153ea77f0cfeaad7"
+                },
+                {
+                  "checksum": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "directory": "num-bigint-0.4.6",
+                  "files": 50,
+                  "manifestSha256": "5de58f41d99fee8e7c111e8a336effccaed1b59fc9d451e9cf6150909b1e7174"
+                },
+                {
+                  "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "directory": "num-integer-0.1.47",
+                  "files": 16,
+                  "manifestSha256": "d9dd70b1e3e81e5d1ee89c24fbbb5f18b1c2c4951d9a95d59497ba1cc28c464f"
+                },
+                {
+                  "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "directory": "num-traits-0.2.19",
+                  "files": 28,
+                  "manifestSha256": "f3a71413c6fbec0b5a94a407c1d2ccc80807a6f511d1823b7204ea3627b7f27e"
+                },
+                {
+                  "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "directory": "sha2-0.10.9",
+                  "files": 31,
+                  "manifestSha256": "81dc0505ebd2db4d9d588fc90442ac4d6ae4aba5a406d4b1fc14fe95643bae5a"
+                },
+                {
+                  "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "directory": "typenum-1.20.1",
+                  "files": 24,
+                  "manifestSha256": "81a4e868756286091f8200273c2ed14675b3db2daa40123f16ef51290b891531"
+                },
+                {
+                  "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+                  "directory": "version_check-0.9.5",
+                  "files": 12,
+                  "manifestSha256": "2c3e69d49eb86cf8f00c5d7c94ac9611a37c674f3c1fc5658d59be75e9e15911"
+                }
+              ],
+              "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+            }
+          },
+          "route": "reviewed-ir"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-portable-dependent-signatures",
+  "verifier": "6af591d1fcf3517c1855f315ac974efe12db6637"
+}

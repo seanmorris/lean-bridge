@@ -1,0 +1,25 @@
+{
+  "positions": [
+    "php-wasm/fin/ordinary-source/callback-parameter",
+    "php-wasm/fin/ordinary-source/callback-result",
+    "php-wasm/fin/ordinary-source/field",
+    "php-wasm/fin/reviewed-ir/callback-parameter",
+    "php-wasm/fin/reviewed-ir/callback-result",
+    "php-wasm/fin/reviewed-ir/field",
+    "php-wasm/subtype/ordinary-source/callback-parameter",
+    "php-wasm/subtype/ordinary-source/callback-result",
+    "php-wasm/subtype/reviewed-ir/callback-parameter",
+    "php-wasm/subtype/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "callback-fin-ordinary-source-control.json": "a5240026112b58b56241b00a09f3bf8c3ba39f9569e7f6a20a7459e844b31df7",
+    "callback-fin-ordinary-source-repair.json": "63cfb44ac704daf92a5dd6d45f94d7256d05bb843654a64d7cc0176780f2a3e7",
+    "callback-fin-reviewed-ir-control.json": "1baa519a9c300c708aaddad523d62a76ada20e9e42ca0da8b705cdf90b8b6d45",
+    "callback-fin-reviewed-ir-repair.json": "b97784547c885255ca614e63bff91f1cebb8566a28739f5de384cfece0010d9b",
+    "callback-subtype-ordinary-source-control.json": "ddab39cb944a82b96d04359fe4389b61e24bc3eccd14cfd7538bf0bedecaf495",
+    "callback-subtype-ordinary-source-repair.json": "29b7db96f66fa4c92bbef6fbaa6517d24ab8d69a8d8831053ae4bf3b6316323f",
+    "callback-subtype-reviewed-ir-control.json": "0ee0e2bb391dbaab21c117a701a648439c08715fe7809b6356ba36eef7e2a187",
+    "callback-subtype-reviewed-ir-repair.json": "9dddea14356ac559abaf35884b0bcf0aacfa4cf3a9a8b44e8f25d0039b42cd10"
+  },
+  "suite": "callbacks"
+}

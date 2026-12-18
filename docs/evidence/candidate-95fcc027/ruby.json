@@ -1,0 +1,88 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "b744a2f61b1c2da0100801ff53485b60d2e2331704dfc2bcc172e9d2015c2578",
+      "artifactId": 16037832457,
+      "attempt": 1,
+      "jobId": 146456359266,
+      "runId": 47767621585,
+      "runner": "GitHub Actions 1000085252",
+      "zipSha256": "84b1a92e1798b4920a0c4f9f01a0f7e8b160d78e28209971532510974c5fd32c"
+    },
+    {
+      "acceptanceSha256": "84b3da433394e9ac6e8b948919aa99fc09c10adba7b95b0759fdb1ad7985d3a6",
+      "artifactId": 16040113636,
+      "attempt": 1,
+      "jobId": 146467615662,
+      "runId": 47771129920,
+      "runner": "GitHub Actions 1000085285",
+      "zipSha256": "29e9a4e461b4f917602d43e2f3c081869c4a6780fbdb938b950d3a34aba55ef0"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 52706304,
+          "path": "archives/lean_bridge_owned_checked_records-1.0.0-x86_64-linux.gem",
+          "sha256": "4c1600cecc0c7cafcd4576c962422f9ad8084a3d765dd8f3092bf5d57d745e8e"
+        }
+      ],
+      "checks": {
+        "ruby": 219
+      },
+      "differences": [],
+      "receiptSha256": "efbc6305be11fe492d7e1ae02794ad53a87fca942714ea672442393db654d8bd",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 52610560,
+          "path": "archives/lean_bridge_owned_checked_records-result-only-1.0.0-x86_64-linux.gem",
+          "sha256": "6dd364d53f7b3aed474cfdbaf36b66e3771bc895dedcc3d688bd971ffca0bca2"
+        }
+      ],
+      "checks": {
+        "ruby": 5
+      },
+      "differences": [],
+      "receiptSha256": "4a8ca6660be0d99c70f00ca2fbe1e33c2a6308d318c34829679e2624460c33a3",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 52711936,
+          "path": "archives/lean_bridge_owned_checked_records-1.0.0-x86_64-linux.gem",
+          "sha256": "0c77399711539bed0441047f30bf4f1286708880e322eb491d48879af4b35c6d"
+        }
+      ],
+      "checks": {
+        "ruby": 219
+      },
+      "differences": [],
+      "receiptSha256": "06349a8d9db0d739b56176a549ebc1c8d3de790986630c9eecb2f23c47771974",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 52611584,
+          "path": "archives/lean_bridge_owned_checked_records-result-only-1.0.0-x86_64-linux.gem",
+          "sha256": "21eed5e3968fac6c32105b649f85cf885860527dd4bbc18b2338f93fa1c18a86"
+        }
+      ],
+      "checks": {
+        "ruby": 5
+      },
+      "differences": [],
+      "receiptSha256": "1a596b23faca4064cdf9c221df64f0b19759e501ada9df76b7905a33438a3093",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "ruby-owned-checked-records-clean-builds",
+  "status": "identical"
+}

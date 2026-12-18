@@ -1,0 +1,41 @@
+{
+  "positions": [
+    "rust/host-object/ordinary-source/parameter",
+    "rust/host-object/ordinary-source/result",
+    "rust/host-object/ordinary-source/callback-parameter",
+    "rust/host-object/ordinary-source/callback-result",
+    "rust/eio/ordinary-source/signature",
+    "rust/declared-error/ordinary-source/signature",
+    "rust/task/ordinary-source/signature",
+    "rust/async-iterator/ordinary-source/signature",
+    "rust/cancellation/ordinary-source/signature",
+    "rust/host-object/reviewed-ir/parameter",
+    "rust/host-object/reviewed-ir/result",
+    "rust/host-object/reviewed-ir/callback-parameter",
+    "rust/host-object/reviewed-ir/callback-result",
+    "rust/eio/reviewed-ir/signature",
+    "rust/declared-error/reviewed-ir/signature",
+    "rust/task/reviewed-ir/signature",
+    "rust/async-iterator/reviewed-ir/signature",
+    "rust/cancellation/reviewed-ir/signature"
+  ],
+  "reports": {
+    "rust-worker-install-control": {
+      "baseline": "92bc8a79c203ee61ee481ddf3de5370a3ec574a2c15c06e8c96436dd9da1342a",
+      "binaries": {
+        "ordinary": "655cc2c0e6aa7ba63bd355292260b9f804176d1ba85de4d6cf20a7eaf3bbcc08",
+        "reviewed": "16e84384339a0cd022d10015a75c247a1698211c31528b40b66ba01b471b5275"
+      },
+      "observed": "660e54c73b5a043568497a4e31eeedc345e6c41cc53887fc17020199657832a6"
+    },
+    "rust-workers": {
+      "baseline": "40fd3f0b1e93a4cc8655d1a31c1e6f89426e33ab4d17f38b62671c78e9e11055",
+      "binaries": {
+        "ordinary": "6deb5c18a7e1c67ba7da98e0281d00cc674b47c70f4884cbd47310056ecf1472",
+        "reviewed": "52d11e2ee466ae5714b5a3965ec6bf71cfdf0e496c4a10c5183c0fa4d7a3ba9c"
+      },
+      "observed": "d49aae772b9084aea841f9ae66fa8ea36a1ca83b93b27aa022cd5ca6d37df847"
+    }
+  },
+  "suite": "rust-workers"
+}

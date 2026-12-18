@@ -1,0 +1,95 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "review": "db5e9da23772219de1d4a5145baeed1dfd1a589a998452bcbdb9074637532be9",
+  "routes": [
+    {
+      "binding": "b6f1c744bf1fed2f10d9dc9f31ff9146bcfecfcd700a4f69fb5d6ac2bd8d7e52",
+      "checks": {
+        "FinReplies.maybe": {
+          "arguments": [
+            {
+              "bound": "5",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        },
+        "FinReplies.none0": {
+          "arguments": [
+            {
+              "bound": "0",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        },
+        "FinReplies.twice": {
+          "arguments": [
+            {
+              "bound": "5",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        },
+        "FinReplies.wide": {
+          "arguments": [
+            {
+              "bound": "184467440737095516170",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        }
+      },
+      "route": "ordinary",
+      "sourceTree": "530b84ea4ed5a00c7a38196e53ea20c998a5257e61c8e28b01b86dc35892ad45"
+    },
+    {
+      "binding": "253936a83990d19d77f170f1e4a75a1ab9d4039c7706bd83e7ccb72377278b5b",
+      "checks": {
+        "FinReplies.maybe": {
+          "arguments": [
+            {
+              "bound": "5",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        },
+        "FinReplies.none0": {
+          "arguments": [
+            {
+              "bound": "0",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        },
+        "FinReplies.twice": {
+          "arguments": [
+            {
+              "bound": "5",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        },
+        "FinReplies.wide": {
+          "arguments": [
+            {
+              "bound": "184467440737095516170",
+              "kind": "fin"
+            }
+          ],
+          "kind": "option"
+        }
+      },
+      "route": "reviewed",
+      "sourceTree": "6cb20b3f6e89259974a18565f663393a0a8f9ac35624029064643407a4559039"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "compiler-only-option-fin-replies"
+}

@@ -10,6 +10,7 @@ import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { readVerifiedSourceNotices } from "./source-notices.mjs";
 import { compiledPackageMetadata } from "../analyze/package-metadata.mjs";
 import { createDeterministicTarGzFromFiles } from "./deterministic-archive.mjs";
+import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "./linux-sdk-layout.mjs";
 import { nativeArtifactPaths, readVerifiedNativeComponent, readVerifiedNativeRuntime, verifyNativeFiles } from "../build/native-artifacts.mjs";
 import { compilePrimitiveCSurface } from "../backends/c/primitive-surface.mjs";
 import { compileCopiedGraphPackageModel } from "../backends/c/graph-package.mjs";
@@ -135,6 +136,7 @@ export const packageNativeCFamily = async ({ working, adapterRoot, nativeRoot, r
 	const cmakePackage = `LeanBridge${p.split("_").map(part => part[0].toUpperCase() + part.slice(1)).join("")}`;
 	const cmakeTarget = `LeanBridge::${p}`;
 	await save("package-metadata.json", canonicalJson(compiledPackageMetadata(model.sourceIdentity)));
+	await save(sdkLayoutFile, sdkLayoutContents);
 	await save(`lib/pkgconfig/${name}.pc`, `prefix=\${pcfiledir}/../..
 includedir=\${prefix}/include
 libdir=\${prefix}/lib
@@ -142,7 +144,7 @@ libdir=\${prefix}/lib
 Name: ${name}
 Description: Compiled Lean ${model.component.name} ${target === "cpp" ? "C++20" : "C11"} API
 Version: ${version}
-Libs: -L\${libdir} -Wl,-rpath,\${libdir} -l${p}${gmp ? "_gmp -l:libgmp.so.10" : ""}
+Libs: -L\${libdir} ${sdkPkgConfigOption} -l${p}${gmp ? "_gmp -l:libgmp.so.10" : ""}
 Cflags: -I\${includedir}${bigint ? " -DBOOST_MP_STANDALONE" : ""}
 `);
 	const callableGuide = (surface?.callbacks.size || model.copiedGraph?.callbacks?.length)
@@ -164,6 +166,7 @@ Cflags: -I\${includedir}${bigint ? " -DBOOST_MP_STANDALONE" : ""}
 if(NOT TARGET ${cmakeTarget})
   add_library(${cmakeTarget} SHARED IMPORTED)
   set_target_properties(${cmakeTarget} PROPERTIES
+    ${sdkCmakeLinkProperty("${_LB_PREFIX}")}
     IMPORTED_LOCATION "\${_LB_PREFIX}/lib/${publicLibrary}"
     INTERFACE_INCLUDE_DIRECTORIES "\${_LB_PREFIX}/include"
     INTERFACE_COMPILE_FEATURES "${target === "cpp" ? "cxx_std_20" : "c_std_11"}"

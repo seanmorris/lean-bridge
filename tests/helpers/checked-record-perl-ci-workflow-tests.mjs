@@ -10,14 +10,16 @@ import { beforeCheckedRecordPerlCiSource } from "./checked-record-perl-ci-histor
 import { beforePerlHistoryCheckoutSource, perlHistoryCheckoutHistoryPath } from "./perl-history-checkout-history.mjs";
 import { sourceAtHistoryMilestone } from "./source-history-test-source.mjs";
 import { withoutStructuralSubtypeWorkflow } from "./structural-subtype-ci-workflow.mjs";
+import { assertPerlCheckedRecordRouting } from "./nominal-subtype-perl-ci-workflow.mjs";
 
 const job = "  checked-records:\n    name: Checked records across all four Perl ABIs\n    runs-on: ubuntu-24.04\n    timeout-minutes: 120\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@v6\n        with:\n          node-version: \"22\"\n          cache: npm\n      - name: Install the checkout dependencies\n        run: npm ci --ignore-scripts --no-audit --no-fund\n      - name: Bound apt network waits\n        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n      - name: Install the native build tools\n        timeout-minutes: 20\n        run: sudo apt-get update && sudo apt-get install -y build-essential curl zstd\n      - name: Install only the pinned Lean compiler\n        run: bash scripts/bootstrap-toolchains.sh --lean-only\n      - name: Restore the complete checksummed Perl toolchain matrix\n        uses: actions/cache@v4\n        with:\n          path: .toolchains/perl\n          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n      - name: Build or verify every pinned Perl interpreter\n        run: |\n          node scripts/build-perl-toolchains.mjs 5.36.3 threaded\n          node scripts/build-perl-toolchains.mjs 5.36.3 unthreaded\n          node scripts/build-perl-toolchains.mjs 5.38.2 threaded\n          node scripts/build-perl-toolchains.mjs 5.38.2 unthreaded\n      - name: Require four source routes and both CPAN installation modes\n        env:\n          LEAN_NUM_THREADS: \"2\"\n        run: |\n          source scripts/env.sh\n          bash scripts/run-checked-record-perl-ci.sh\n      - name: Preserve complete and partial Perl checked-record observations\n        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: checked-record-perl-${{ github.sha }}\n          path: build/checked-record-perl-ci/\n          if-no-files-found: error\n\n";
 const originalCheckout = "      - uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n";
 const boundedCheckout = "      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 1\n          filter: blob:none\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n";
 const receiptDownload = "      - name: Restore the authenticated type-surface receipt\n        uses: actions/download-artifact@v8\n        with:\n          name: consumer-type-surface-${{ github.sha }}\n          path: build/consumer-type-surface\n";
-const normalizeCheckout = value => value.replace(boundedCheckout
+const normalizeCheckout = value => value.replace("  checked-records:\n    if: inputs.suite != 'standalone-resources'\n", "  checked-records:\n").replace(boundedCheckout
 	, originalCheckout).replace(receiptDownload, "");
 const requireJob = source => {
+	assertPerlCheckedRecordRouting(source);
 	source = withoutStructuralSubtypeWorkflow(source, "perl-consumer.yml");
 	const actual = source.split("  checked-records:\n")[1]?.split(/\n {2}[a-z][a-z0-9-]*:\n/u)[0];
 	assert.equal(normalizeCheckout("  checked-records:\n" + actual + "\n"), job);
@@ -45,6 +47,7 @@ test("Perl checked records require all four toolchains, every route and uncondit
 
 test("Perl checked-record workflow rejects skipped lanes, missing tools and tolerated failures", async () => {
 	const source = withoutStructuralSubtypeWorkflow(await readFile(".github/workflows/perl-consumer.yml", "utf8"), "perl-consumer.yml");
+	assertPerlCheckedRecordRouting(source);
 	const body = source.split("  checked-records:\n")[1]
 		?.split(/\n {2}[a-z][a-z0-9-]*:\n/u)[0];
 	const currentJob = "  checked-records:\n" + body + "\n";

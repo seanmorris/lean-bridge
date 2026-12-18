@@ -5,6 +5,7 @@
  */
 
 import assert from "node:assert/strict";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { cp, lstat, mkdir, mkdtemp, readFile, rm, statfs, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -58,7 +59,7 @@ const installedObservation = async ({ profile, library, consumer, handoff, pkg, 
 		const venv = join(root, "venv"), interpreter = join(venv, "bin/python");
 		await run(python, ["-I", "-m", "venv", venv], root, clean);
 		await run(interpreter, ["-I", "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", "--no-cache-dir", join(handoff, archive.path)], root, clean);
-		executed = await run(interpreter, ["-I", source, "request.json"], root, clean);
+		executed = await runCorpusApplication(interpreter, ["-I", source, "request.json"], root, clean);
 	}
 	else if(profile === "ruby")
 	{
@@ -66,7 +67,7 @@ const installedObservation = async ({ profile, library, consumer, handoff, pkg, 
 		const gem = environment.LEAN_BRIDGE_GEM ?? join(dirname(ruby), "gem");
 		const gemRoot = join(root, "gems"), env = { ...clean, GEM_HOME: gemRoot, GEM_PATH: gemRoot };
 		await run(ruby, [gem, "install", "--norc", join(handoff, archive.path), "--local", "--install-dir", gemRoot, "--no-document"], root, env);
-		executed = await run(ruby, [source, "request.json"], root, env);
+		executed = await runCorpusApplication(ruby, [source, "request.json"], root, env);
 	}
 	else
 	{
@@ -83,7 +84,7 @@ const installedObservation = async ({ profile, library, consumer, handoff, pkg, 
 		for(const [module, expectedHash] of [[library.perlModule, perlAbi.xsSha256], ["LeanBridge::Runtime", perlAbi.runtimeXsSha256]])
 		{
 			const file = `${module.replaceAll("::", "/")}.pm`;
-			const loaded = await run(perl, [`-M${module}`, "-e", `print $INC{${JSON.stringify(file)}}`], root, { ...clean, PERL5LIB: perl5lib });
+			const loaded = await runCorpusApplication(perl, [`-M${module}`, "-e", `print $INC{${JSON.stringify(file)}}`], root, { ...clean, PERL5LIB: perl5lib });
 			const path = resolve(loaded.stdout);
 			assert.ok(path.startsWith(`${perl5lib}/`) && path.endsWith(".pm"));
 			const receipt = await json(join(path.slice(0, -3), "install-receipt.json"));
@@ -91,7 +92,7 @@ const installedObservation = async ({ profile, library, consumer, handoff, pkg, 
 			assert.deepEqual(receipt.abi, perlAbi.abi);
 			assert.equal(receipt.outputSha256, expectedHash);
 		}
-		executed = await run(perl, [source, "request.json"], root, { ...clean, PERL5LIB: perl5lib });
+		executed = await runCorpusApplication(perl, [source, "request.json"], root, { ...clean, PERL5LIB: perl5lib });
 	}
 	const observation = JSON.parse(executed.stdout);
 	validateCorpusObservation(library, cases, oracle, observation);

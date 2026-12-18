@@ -1,0 +1,295 @@
+{
+  "artifact": {
+    "bytes": 102530940,
+    "digest": "sha256:f429040399815aa35a93acd755071a4e9f9ccef7443a68e8bf4102371eaa38d3",
+    "id": 16147124319,
+    "name": "direct-proof-erasure-language-python-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:11:09Z",
+    "job": 147305159831,
+    "name": "Python, Ruby and Rust producers / Ordinary and reviewed generic Subtypes on Python 3.11 and 3.12",
+    "run": 48010228804,
+    "started": "2026-12-08T08:03:38Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "bd595cf75be6d979bcc6f78451767259e72a754a002d996e430dc9a49ce86544",
+  "key": "language-python",
+  "logSha256": "5fbfe9d536d22d18d139e8d687e29ee0170c75e8935fa8ec5bf3b01c941b2213",
+  "profiles": [
+    "python"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5"
+        },
+        "artifactsSha256": "8c7c7e1744740ecba8bd356161aeafb70ee35700e42ece386ac2321244b76196",
+        "bindingIrFileSha256": "d588b610451a09cca06c621053d6ca700b3713f7043b4e3de0d27677047ab78d",
+        "bindingIrSha256": "bb95c0948c8ec978f4144b62a25ba6925304629850d6f8515c7a09a21595d1d6",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "7c30c2d96e822b85e346195ae97bf52c62dc70b15d9da83c343e089010abc644",
+        "nativeComponentReceiptSha256": "387c1a25d77b78bca3396d7f75460ef340ebbfe29068f294ef73d775487a3cf7",
+        "packageSetReceiptSha256": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "python": {
+        "archive": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "archiveSha256": "d4ec1f3c7c69ce297b7ee7d9789a5a1d68e026546604f7ed472de260eaded1a5",
+        "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+        "probe": "d30a3e83540e0d8b802aeae3841bd3476f9339f53e3ee6e5c305b5318fcb8eb5",
+        "rows": [
+          {
+            "baseline": "5cc5639428f8849abb1d648f7f276c1300a8bbb3624cc94f8945b0ef4846dd51",
+            "environment": "8cd547fe642782d49fba94ece184ec93793ac34b7ece5e94c0d24c1af2f6eba8",
+            "innerReceipt": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "runs": [
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": false,
+                "result": {
+                  "argument": "arg0",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.11.18"
+                }
+              },
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": true,
+                "result": {
+                  "argument": "arg0",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.11.18"
+                }
+              }
+            ],
+            "version": "3.11.18"
+          },
+          {
+            "baseline": "4af052d852e957160e57cfb70e81bdef666225eb59d8ac3d00b30b37d522674e",
+            "environment": "1455351867293d0effc6f99fb917ac3ca7370aa48e458c50ba5b727c9d3ab73a",
+            "innerReceipt": "f215dcf490f955a587413b5325d07b56309bcc9f48d17aab94069b690bff1551",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "runs": [
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": false,
+                "result": {
+                  "argument": "arg0",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.12.16"
+                }
+              },
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": true,
+                "result": {
+                  "argument": "arg0",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.12.16"
+                }
+              }
+            ],
+            "version": "3.12.16"
+          }
+        ]
+      },
+      "receipt": "5887a40d45295ebf39d795dcadb383b25a3d64fd7069074fb4b12f0280878215",
+      "report": "229f164f8fcaeaa172332a43d9e91a3c920a55f9972391aedf5d2a45c27c09ff",
+      "route": "ordinary",
+      "tap": "0931a203f10a2da674b5c71b38cfccdb218408534ca4e6ef2815ef836e62b072",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "python",
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64"
+        },
+        "artifactsSha256": "83fdea99d2414811f9d5fc9763e450ae1fa74b967994add6e164524f20f2c327",
+        "bindingIrFileSha256": "04b69564d4cbd2010107fca0444bb4726122a2d186981cd8d0cb8a098389d208",
+        "bindingIrSha256": "96531374d129d6d05cf174bc2e827e4ae6e3cf9f857e98ef7ce6f1ce12c12c3d",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "2ecf4ad8a603d8d9fc49f2a66617b30209adfd9958b462a817f778c4cef8aeca",
+        "nativeComponentReceiptSha256": "7d2465a52ec5f28db0ffd148edf7955e9c90c34686da089b9140d5e4d0604124",
+        "packageSetReceiptSha256": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "python": {
+        "archive": "archives/directprooferasure-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "archiveSha256": "6d515df48ed795061f7c83932153155221014bdba898f77a21c5bec8c98a1c64",
+        "caller": "a96a793038794bedc6fb9727f95081894b17177643fdea51a75c17aad65d30b9",
+        "probe": "d30a3e83540e0d8b802aeae3841bd3476f9339f53e3ee6e5c305b5318fcb8eb5",
+        "rows": [
+          {
+            "baseline": "688f5e0e5135e83417b3cc8a80f6f519cbb03c73068beb5c62b1a8a46be7a501",
+            "environment": "758e63d23fb05068c86b523130762c453e4de02c01fd1571e0fb04060864aba6",
+            "innerReceipt": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "runs": [
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": false,
+                "result": {
+                  "argument": "value",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.11.18"
+                }
+              },
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": true,
+                "result": {
+                  "argument": "value",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.11.18"
+                }
+              }
+            ],
+            "version": "3.11.18"
+          },
+          {
+            "baseline": "093c03082b7807ce9e7583749fd4e52991c9d2e94be81b822f246e4005b97dfe",
+            "environment": "28a098b6a6ac90a0d43491bdfdb194063b063ae28fac9b6b2216907e9edf041a",
+            "innerReceipt": "2496c2e5c393b4d08aaa6f7f5601ed269c764a4ef82b7ea91d9e67d450722896",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "runs": [
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": false,
+                "result": {
+                  "argument": "value",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.12.16"
+                }
+              },
+              {
+                "original": "direct-proof-python:1005\n",
+                "relocated": true,
+                "result": {
+                  "argument": "value",
+                  "diagnostic": "keep() takes 1 positional argument but 3 were given",
+                  "recovered": 42,
+                  "values": [
+                    0,
+                    2147483647,
+                    4294967295
+                  ],
+                  "version": "3.12.16"
+                }
+              }
+            ],
+            "version": "3.12.16"
+          }
+        ]
+      },
+      "receipt": "5d956ce1fa45a9ed1fe16fed776d0d6c58932ed72f71fc76bd6892ff6552bd4e",
+      "report": "f0a203b2b5b652b9aff479b3948c43634c9eadce32843d24da654e316c1112b4",
+      "route": "reviewed",
+      "tap": "7c5efecc40255188674acbf13ccee50e88a8dd552ba3a496b41772c0d4b57bc3",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "python",
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature",
+  "supplement": {
+    "hosted": {
+      "artifact": {
+        "apiDigest": "sha256:faf6f6dec07831c955dc96950f82bb5e477d9972e45952d39e85c7543d20bb15",
+        "bytes": 9238,
+        "createdAt": "2026-12-08T08:58:42Z",
+        "expiresAt": "2027-01-07T08:58:41Z",
+        "id": 16151945359,
+        "name": "candidate-python-proof-226b7fe8db2bfef130b0587bcfabd9b218e1f759-c542865490634e9b4200c0e9bdc6243fd7c2320e",
+        "sha256": "faf6f6dec07831c955dc96950f82bb5e477d9972e45952d39e85c7543d20bb15"
+      },
+      "createdAt": "2026-12-08T08:50:57Z",
+      "event": "create",
+      "job": {
+        "completedAt": "2026-12-08T08:58:45Z",
+        "id": 147330200985,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Install the original proof wheels on CPython 3.11 and 3.12",
+        "runnerGroup": "GitHub Actions",
+        "runnerName": "GitHub Actions 1000085669",
+        "startedAt": "2026-12-08T08:50:59Z"
+      },
+      "repository": "seanmorris/lean-bridge",
+      "runAttempt": 1,
+      "runId": 48023493216,
+      "updatedAt": "2026-12-08T08:58:45Z",
+      "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48023493216",
+      "workflow": ".github/workflows/candidate-python-proof.yml"
+    },
+    "log": "a1686f35f722b950beb4b47665d5351836b27634f9dfc73da45c170f3096e6da",
+    "receipt": "74f0123447af2569aab3ea2d0c7a7bcd8507c3d18800865cfc9b0fab3a486cf8",
+    "verifier": "c542865490634e9b4200c0e9bdc6243fd7c2320e"
+  }
+}

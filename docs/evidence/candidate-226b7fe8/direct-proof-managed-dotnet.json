@@ -1,0 +1,176 @@
+{
+  "artifact": {
+    "bytes": 102549113,
+    "digest": "sha256:cc94684d56f9eff47b801fb8657344b228eba8880899c8dcc73d8a97e11cebda",
+    "id": 16149180302,
+    "name": "direct-proof-erasure-managed-dotnet-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:17:50Z",
+    "job": 147309502285,
+    "name": "Managed and WIT producers / Generic Subtypes in .NET",
+    "run": 48010228804,
+    "started": "2026-12-08T08:12:07Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "a44c90e7adeab435b6583e21b252dc01e7710598743a53a72b9124fb10808e72",
+  "key": "managed-dotnet",
+  "logSha256": "56de97d189da1fd38b02eff174091488b89464312995f7f59cc9f2ce967f7241",
+  "profiles": [
+    "dotnet"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/DirectProofErasure.Api.1.0.0.nupkg": "91473f9a9bca031b0e787a94b3710be2d5e65c65ad7ff31a3834d13e8f31a251"
+        },
+        "artifactsSha256": "3c5395825988ecf727bef1cc734bd058de76c2c360e626dc71b63cfdea746415",
+        "bindingIrFileSha256": "f38fcf7181c0744e939897c4b3424d11bc6c1cea86743166eb06afea5a9286e7",
+        "bindingIrSha256": "75d8aa883cff098fd6c8232ab03cfa0c6a3db58c853fe286cdfb4631e4f89f5f",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "dadb13710f6dcc65465453374e2e1f11f1ab73c6021b131d5603d83d3444b374",
+        "nativeComponentReceiptSha256": "6512ae1b097439ebb3242b390071fc17b12fb548739b1a1b894e42db09a73adc",
+        "packageSetReceiptSha256": "a2f07d5d9f2f86eba5a67f48dd26f09f70161d5950456636417664e0487388df",
+        "runtimeParameters": 1
+      },
+      "checker": "39eca8d1b5458f2e019019ccc7de531c11351c97f0a255e2c34060472fa740a3",
+      "dotnet": {
+        "archiveSha256": "91473f9a9bca031b0e787a94b3710be2d5e65c65ad7ff31a3834d13e8f31a251",
+        "assembly": "70996e4a8ed1e53d860e3b1f2ae6d5ba9dfc2726c62608f9f7801fe09beff0a6",
+        "component": "6512ae1b097439ebb3242b390071fc17b12fb548739b1a1b894e42db09a73adc",
+        "innerReceipt": "dfe9a177060eddc9b040698ecb8022d135852a8e30b75fc68104729c509d4add",
+        "ir": "75d8aa883cff098fd6c8232ab03cfa0c6a3db58c853fe286cdfb4631e4f89f5f",
+        "memberSet": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+        "observation": {
+          "buildInputsSha256": "7b730dba5aa4c88a1a52451a1fef135cdcb8cffa7f2ef218656208610ebeca06",
+          "cacheFilesSha256": "e39a3f87b99d56fd96077b4abf5d9032dc4412aa673577bb3110c3617aa26758",
+          "checks": 1005,
+          "compilerFreePath": true,
+          "consumerSha256": "bf6627ebf1cfb458a633e1fbef25f0639db9df822fa00feba77e282171990d16",
+          "deployedFilesSha256": "fff6d20eb67549b3fe98df19cf3d6e9f15ec648572b489a464bcae8da61f5c22",
+          "executions": [
+            {
+              "checks": 1005,
+              "relocated": false
+            },
+            {
+              "checks": 1005,
+              "relocated": true
+            }
+          ],
+          "interpreterSha256": "99eb018192769d9964612afa04914e3c56187d87de1918426c0ade866db467a8",
+          "negativeProofArgument": {
+            "diagnostic": "<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\n\nBuild FAILED.\n\n<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\n    0 Warning(s)\n    1 Error(s)\n\nTime Elapsed 00:00:01.94\n\n/home/runner/work/_temp/lean-bridge-generic-subtype-dotnet-8.0.424/dotnet exited with status 1: {\"command\":\"/home/runner/work/_temp/lean-bridge-generic-subtype-dotnet-8.0.424/dotnet\",\"args\":[\"build\",\"--no-restore\",\"--disable-build-servers\",\"-p:UseSharedCompilation=false\",\"-o\",\"out\",\"-noAutoResponse\",\"-p:ImportDirectoryBuildProps=false\",\"-p:ImportDirectoryBuildTargets=false\",\"-p:ImportDirectoryPackagesProps=false\",\"-p:MSBuildEnableWorkloadResolver=false\"],\"exitCode\":1,\"signal\":null,\"stderr\":\"\",\"stdout\":\"<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\\n\\nBuild FAILED.\\n\\n<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\\n    0 Warning(s)\\n    1 Error(s)\\n\\nTime Elapsed 00:00:01.94\\n\",\"outputPolicy\":\"fail\",\"stdoutBytes\":562,\"stderrBytes\":0,\"stdoutTruncated\":false,\"stderrTruncated\":false}",
+            "rejected": true,
+            "relocated": false
+          },
+          "offlineInstall": true,
+          "packageFileSetSha256": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+          "profile": "dotnet",
+          "proofSlots": 0,
+          "receiptSha256": "dfe9a177060eddc9b040698ecb8022d135852a8e30b75fc68104729c509d4add",
+          "runtimeParameters": 1
+        },
+        "parameter": "arg0",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": "8.0.424"
+      },
+      "receipt": "a2f07d5d9f2f86eba5a67f48dd26f09f70161d5950456636417664e0487388df",
+      "report": "59d00ecdcf9ede61f12929997e952c6d0537e123e185fedf197682d70f4d9a5a",
+      "route": "ordinary",
+      "tap": "c08a247a1eb5915b7afbe28848c758b95c3730f92c129cdb345b6ec5c6cc39ec",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "group": "dotnet",
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "dotnet"
+        ],
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/DirectProofErasure.Api.1.0.0.nupkg": "1129ff2bd1a5eee9541cc2852897e761a3e25c93ae97ca507c9bea7701869c1f"
+        },
+        "artifactsSha256": "e4fdb2bbb05bf52d5fa381073a498a5aadc4de9b8d44e4201bf446d78a5778d9",
+        "bindingIrFileSha256": "68de83e6245289ae4bb64906064f34474ea3bbbc3980e0358210ec0ddf969c7b",
+        "bindingIrSha256": "d98eed0d2674a0905b3215e35337e7ac50a8f0e57276369f3ca442318cfb6996",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "daeeb137cb7a87213722007422812db594ac49646c79a9a031a369182aee33a2",
+        "nativeComponentReceiptSha256": "234412320f3b6881f72314c3b8ddcdd792f0b12e95acdbd32d79c2a55bed4a1b",
+        "packageSetReceiptSha256": "4eaf6d82c777c0ac72dd26d1775fd91fffa0d6e5f0d126f7b3c665b070be97af",
+        "runtimeParameters": 1
+      },
+      "checker": "39eca8d1b5458f2e019019ccc7de531c11351c97f0a255e2c34060472fa740a3",
+      "dotnet": {
+        "archiveSha256": "1129ff2bd1a5eee9541cc2852897e761a3e25c93ae97ca507c9bea7701869c1f",
+        "assembly": "0aa4150ec46867ebaca2caaaebc592505625384b8f84326831129b57979ae7f6",
+        "component": "234412320f3b6881f72314c3b8ddcdd792f0b12e95acdbd32d79c2a55bed4a1b",
+        "innerReceipt": "dcd79f4479589468d5ef8b842994afb7f8557f49ec99113cc9de69c5ef071a70",
+        "ir": "d98eed0d2674a0905b3215e35337e7ac50a8f0e57276369f3ca442318cfb6996",
+        "memberSet": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+        "observation": {
+          "buildInputsSha256": "be50f51ec46f4fcf57e96761347fdc2e4a9604bbbec1157d39afa8e0c11bc711",
+          "cacheFilesSha256": "8163015a598743e086952863a502575ccb8dbd06404d163a9bc212bda71ecb7a",
+          "checks": 1005,
+          "compilerFreePath": true,
+          "consumerSha256": "bf6627ebf1cfb458a633e1fbef25f0639db9df822fa00feba77e282171990d16",
+          "deployedFilesSha256": "b3776d2d277b2975bd73ecf21a483fc8f18ce3cf9f525795636352eab70713ac",
+          "executions": [
+            {
+              "checks": 1005,
+              "relocated": false
+            },
+            {
+              "checks": 1005,
+              "relocated": true
+            }
+          ],
+          "interpreterSha256": "99eb018192769d9964612afa04914e3c56187d87de1918426c0ade866db467a8",
+          "negativeProofArgument": {
+            "diagnostic": "<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\n\nBuild FAILED.\n\n<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\n    0 Warning(s)\n    1 Error(s)\n\nTime Elapsed 00:00:01.95\n\n/home/runner/work/_temp/lean-bridge-generic-subtype-dotnet-8.0.424/dotnet exited with status 1: {\"command\":\"/home/runner/work/_temp/lean-bridge-generic-subtype-dotnet-8.0.424/dotnet\",\"args\":[\"build\",\"--no-restore\",\"--disable-build-servers\",\"-p:UseSharedCompilation=false\",\"-o\",\"out\",\"-noAutoResponse\",\"-p:ImportDirectoryBuildProps=false\",\"-p:ImportDirectoryBuildTargets=false\",\"-p:ImportDirectoryPackagesProps=false\",\"-p:MSBuildEnableWorkloadResolver=false\"],\"exitCode\":1,\"signal\":null,\"stderr\":\"\",\"stdout\":\"<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\\n\\nBuild FAILED.\\n\\n<suite>/negative-dotnet/consumer.cs(2,59): error CS1739: The best overload for 'Keep' does not have a parameter named '_before' [<suite>/negative-dotnet/Consumer.csproj]\\n    0 Warning(s)\\n    1 Error(s)\\n\\nTime Elapsed 00:00:01.95\\n\",\"outputPolicy\":\"fail\",\"stdoutBytes\":562,\"stderrBytes\":0,\"stdoutTruncated\":false,\"stderrTruncated\":false}",
+            "rejected": true,
+            "relocated": false
+          },
+          "offlineInstall": true,
+          "packageFileSetSha256": "49f3cea182079b44d66ed7470683c896d189e04ed68c76c2823cdb98279d77a1",
+          "profile": "dotnet",
+          "proofSlots": 0,
+          "receiptSha256": "dcd79f4479589468d5ef8b842994afb7f8557f49ec99113cc9de69c5ef071a70",
+          "runtimeParameters": 1
+        },
+        "parameter": "value",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": "8.0.424"
+      },
+      "receipt": "4eaf6d82c777c0ac72dd26d1775fd91fffa0d6e5f0d126f7b3c665b070be97af",
+      "report": "7949825cb9a9820792f1d297cd88c6592e898ed89661a4df0ec81edc927f52fd",
+      "route": "reviewed",
+      "tap": "7524dabf22e0aff56672b2793fc05a4f3db8160e9f15e0c7b30d2acddc6e612b",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "group": "dotnet",
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profiles": [
+          "dotnet"
+        ],
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature"
+}

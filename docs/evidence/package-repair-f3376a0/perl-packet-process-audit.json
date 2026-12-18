@@ -1,0 +1,181 @@
+{
+  "pins": {
+    "control": "c33ffb4b6fbce523836d6f1397f1cbe7f2e6ecc757956249c01f2e5c7ab586d6",
+    "repair": "a5f581c94fcf6f6f4d553ac0399821c14c8fd891bb555525c06ae9ee60726243"
+  },
+  "positions": [
+    "perl/result/ordinary-source/field",
+    "perl/tuple/ordinary-source/field",
+    "perl/result/reviewed-ir/field",
+    "perl/tuple/reviewed-ir/field",
+    "perl/alias/ordinary-source/field",
+    "perl/alias/reviewed-ir/field",
+    "perl/variant/ordinary-source/field",
+    "perl/list/ordinary-source/field",
+    "perl/variant/reviewed-ir/field",
+    "perl/list/reviewed-ir/field"
+  ],
+  "reports": {
+    "control": {
+      "aliases/ordinary-source": {
+        "digest": "529fb800164cb37bc3e88a62ecbcc86a605e53d5081183c8caaee15fbf5a6d0b",
+        "files": [
+          "a51b6db44796f1b100336659cfbbf052f579cfec487d68e363691dc6c0bbe578",
+          "88889c2e9d988985b1ede345057b96b142524aa878b8720505c7c575b5a93dcd",
+          "4a3f36fc7a9341d9f4dd8547feff90159068fc27e6e6cf0b52928a357c77d462",
+          "23b010bc891d2fa7ac51e89d7512bc0365239140ef2beb6a23bb68a2be246115",
+          "f8df8506de1b0656e99400bf2c9bebb7430efcb6e8dbf23ac1fa304b3c1e13e4",
+          "4cac664a6558371c61e8191a9f83c020383e9ba72a4977d9aaee677386ea41f2",
+          "6863392c1965177f66a2138c2603becedbf3238e9b5e1882ce0239600816abe4",
+          "cd0d2c33cffacde4e881055df7330eade541fb3ae8b33ca6bae9843386b47889"
+        ]
+      },
+      "aliases/reviewed-ir": {
+        "digest": "40a69a4e3d2521d94082776a385f3f34ba716800ebd8cbba67111cc445e9b536",
+        "files": [
+          "1dd6698b55147d1b1c6d7c0cd66cdc3f631bcb37834bdfd715072d3c1f65fc0e",
+          "9c69244d92c109644fee6ec9ed21b8a5264e7eb02821592c964625444dc0d0d1",
+          "ca627d89267e47d46faf1ce94548ab518ca37cb64804055703de88de1e8241ab",
+          "e97088714c8656efdfdbf0b73c37d0da3bd81c846826710f25660c06ab6701d6",
+          "b4d6f9b4a604732657058a52073937e5a0ba8590f9295fb79b6481b5aa862998",
+          "d1f622fd38a9ef91706fe307b72ff92405c48bc22cf1c398d2d16e76461a8e77",
+          "058c56d1600353003f69c350380808eb25092872ff3adcc4ed59f380fdbe6b56",
+          "013cb39267477164ded409dbca1647e15b6ec4242baa632be3f1a5e5463ef596"
+        ]
+      },
+      "compounds/ordinary-source": {
+        "digest": "257fdb0b059da7444229fa9fb16370f5516ee7838f9d72404016efdf05f62102",
+        "files": [
+          "25984ddc623658c34105e75a1018e35d8d7c4c0db91d9d42c2ef67fadf316f28",
+          "5ac300a2f07366678d6dc1c7259d03323d8f93ecfa6d6cd2058b52192114a813",
+          "bee09af593cab446176785e9409f3089c7df1d4e697f6b9dc0dd4a035f518bae",
+          "8a3700c741abca7bcebc56b11a4664b39298923789d96c81435ebb4971a54ba0",
+          "ba6acb8e221444655918dfc7133eeeeffe2f16dfe7cbda067d69285d4321bf18",
+          "e8cdb7844b7e5187230e7f18fa950b98a8f0304961e5bfc89e9e72ca09af7767",
+          "5d77754748c9f4de19629d45369a3d511e1cf586f1ff4086a5936fd1cf07de3d",
+          "f059205aeed22913ce28b4c5dd9a973f74c41d464f2d89f92f766778afe08a5e"
+        ]
+      },
+      "compounds/reviewed-ir": {
+        "digest": "b39cb4fd0c182bc5fe820149808d78f1b7348599b7a609a49d0e004c96b8f88b",
+        "files": [
+          "c472b5c4f51e65e479947fcba7127a35a8147201d2a7d1b292bfcb9f4c342d85",
+          "cf0f0b841e18e719ff1871248e052e2a5a41c9855aa65110c3cc4d7ec76cc907",
+          "771ebdf8a7b24afe19ea50d7d0353c41f00703f509aac492d22bad23ca875af8",
+          "71a07d5ef945d711b094a48b6ac3ca5ea02f9444bd3617c1b5abbd51cac4c99b",
+          "8f25ac96a3463474bd2ea53fe4ffa7fb8635b4d218a1d9f08c878ba3fb4544bc",
+          "13e914a812b3cb2f5d336766fd4a31a16ab4ca368cdfd2dbb77955186d012ba9",
+          "0d81959fe655471a657c7f3522d171ee22e07001a376b0c16483bbb823e9ae0a",
+          "d38b3a00b709a1c9a0ae3b30a96aba9be7195824a94e1719924e8ffb1572c6f4"
+        ]
+      },
+      "variants/ordinary-source": {
+        "digest": "ce0de34586ad87b42b744c587f4f94ab26f7f566b40bbf91b5b2aaffa957d17e",
+        "files": [
+          "17a663536b7be902eec64918da6ee000077f16b050e3ebd71b6eccf8ddfae648",
+          "8b44b03c00f69a8a3e5ca66a6434c374673a710dc20a36aedeba60b3e281e5ed",
+          "0e1a3d9f060f46a0a16f1cf3f2c3c708ce76f8b8ed269179a7f9fc0c91476005",
+          "6f966e10907ca2b84da3e813f63595b0a2286d4aca9e7c43148a9e95cde4d30d",
+          "260e6f261897bcc17e16006441759a6379fd6106c00a6924df87605217166302",
+          "dffceafa2d54550fc773c4a3055c5eb4958ade9e5c75459e72a27fd103785ebe",
+          "fcb555c7cb4a9e50abc9c7e726c2d178e8faf7b08db2d15546526d6c8d00a4b2",
+          "7e476f4181c5f812ca65cb3a71aa5ad5c6d9a6e30a9deaf2c13cee9e625dda3c"
+        ]
+      },
+      "variants/reviewed-ir": {
+        "digest": "5d36492a026f62755ebd84d4a11a6b4002bb711bef5e626a9d3af353d45f06a7",
+        "files": [
+          "c2ed53dc89080edf934c250c60142f74d9fcb979bdab6485faf86e1ba89cba1e",
+          "88dcec055c1311da5698321e2ff1dcbf38b218c33d867724173039f6a207762b",
+          "ee89dd1bd1169aeb95ff0b6dc6409158d1193f343436c366cca11f4728629b1c",
+          "1ec06016d08a7a1dad4e1647e5638c625aafadc889ea3477d5693297989a4b51",
+          "c64fd0008b36b8765f0ed8e77327acc422011a9d244cbc514c705c78fe2a0b7d",
+          "93cfd498c07906a333eea5fa2e91ba00b9dca74e2680c7a7d53bc77b809127f5",
+          "96b03c8da9a8a1748edbe4e812bef8b239f210ef236980a5efe4dadd6c9b376e",
+          "4dd6b4fc8336325951e6efc8e760e646e96cb3d8dbca171ed68bcb35cbf3d9be"
+        ]
+      }
+    },
+    "repair": {
+      "aliases/ordinary-source": {
+        "digest": "a422c7179083a63317bda637a9702b0d34d7d35bb1b7e9228d71ea4356967a66",
+        "files": [
+          "651804d5d860b542a252fed4e3b96db981995ff436b1aac4217f81fcfd6791fd",
+          "8699d082e49979bfcf60b3a04070f4392811c80fb0989682c13aed25381bec7b",
+          "2b91f24347135787c77c5445e365ec163164b19d56f4aed06133da28b0ff36a5",
+          "e9787c64fac65a5fb680621873b4f60a60910f8fe647c79161e9a30cb1dc160a",
+          "79e7512c51d83222880e5f1cd695436b249560d1072acaa2fbc3f3692d358932",
+          "d2a56729c26b227daf7c92de202530111e27b33ae9cfeb07e1f7962b41b67f72",
+          "792579b910763cce9d7003d0632dc050654ac7296d2d5573b51da955d844c3f8",
+          "19e50d4f9f0e5fe589083d25c1412e81cb352f1df2ff4b939320d836c8b4f39c"
+        ]
+      },
+      "aliases/reviewed-ir": {
+        "digest": "7f4acca0146bc6ecbb8ded017904719a40d1dae19d7ce080fc8f95d831dbdb80",
+        "files": [
+          "178339c5e2868b14fb15d3ba02e4820412915f0111b308c5a3ac8b19bc62081c",
+          "bce9eeddb828d1e1c48a7df2a0801bb9e66028fe3c87343c89a505fe2fb09f64",
+          "1664ddb98675f44d8a3f5f191dd185859bc6cbce4ac16def4315bb6c3a484c3c",
+          "1b9942abfd948bf5a0e5ba39adbf21d9b371d5b2acdb8edd01e787f6f00258e5",
+          "6fe41945b44a1995cbe83afe79d741e58aa7c5692134b1cc65a2375f13336668",
+          "b55860fbfeb75a9b5f70d54e089d8654c022d2550711ba0f5b6f6c1280d04bdd",
+          "f0c11eed0191e6e4e9d0782c06e72f305ef465423d6d352167501170c6dfd4c6",
+          "31afff4964dc4d012d88647ee5103e7e6320fecd307c35aaa61fd216e0118463"
+        ]
+      },
+      "compounds/ordinary-source": {
+        "digest": "4e9115a2b4fc4b6b94915652d2b8162d6c4534601a4d1b17e92b2cf6c703c1c2",
+        "files": [
+          "5908190b962079f0387c38d04a19e842c7055bcf2b06fc86513745f1854daef9",
+          "5910cadb50f0b552ba57919efafe06d14ec57a14f7f0b0a35e255a1006aec1a9",
+          "56ec76f540f55cbfa9854a848268a3b755d529498b6e8876fddb65526fa17beb",
+          "df7057c214b11b4ffe23e5005df811e7a7d908809ae9f0d61e380e3de8846698",
+          "212a0daae02e0f776cad0febf2ecab2afbfed6735da393c927cc47e32661b2bc",
+          "f3f39a7e72042918f2c4a2ca75cd5804d43f6dc584e99855882e37db058c7e6c",
+          "bc3c189ae111db50e2e21619bd523016eedeb8755478b845d8de9783cd3d63cd",
+          "c26c994494208c29dbc3cd8637fceb3cc303351a71112efd1d04857084e9dc90"
+        ]
+      },
+      "compounds/reviewed-ir": {
+        "digest": "3e1d7dde3c9ebc4313ba235f105a4529f4d9e3f4aac3f6f376c1c836526eca9d",
+        "files": [
+          "ce5ff5edc754761e84b65e7041ab4b101b826e224eeea6a502f67dbee589adf5",
+          "c36940530c4a2d7b02b1bc156e7802e0f2a50879894699fa08e947ad58b8a39e",
+          "efd95408e5b86fadaac5b56aeaaafdc5fa7e64d58f9f6653ffc4aec6fd1c4264",
+          "0aca25e9fc82d26614702e98a6985f60c6fdaed0271366830fed34644e00513a",
+          "611cac308d205fa0bbba7338c3023d4409f5ba7aa63a8dd877941589d30018af",
+          "44d4a81297df83ca921dfe1ea8b7864b93341eebbee58c3203b4d349ed2062cc",
+          "90081a69c0bf35944903a9c4ee52e8fc93ee037fbb7f94c7857c2368c5880c25",
+          "14c7e6a91240607d2c244505925c19fa5c6f8418a8a5aa0e6d2f08378e32038f"
+        ]
+      },
+      "variants/ordinary-source": {
+        "digest": "ca68df7bee6bd6a897070a85dd09ec3930640e50667db96ed1ae176ecdbd5065",
+        "files": [
+          "f7071f55c2d981c7158aac8ab3ef648050ba7dad52527fe5ce9d1aa6508a7894",
+          "fab29c87f966d2b57b46adbec4e83cf4656cae4b06640db766bf7815ea6744c8",
+          "314488701598fdc9eb8c801f92397841ecbd07030c1887613914f70ed83c42b3",
+          "1434b9dd5f8959a2fd660cd091e2a1b2c6ec9d4f5958d179772fa3f7eee60052",
+          "433aff9e8d7bd7dcc7fe715f9ac844daaf6a41964b63ff84458f2fd7b6f38762",
+          "c94c63d4d8945f8f2f0a4280ae3e224b14abd4cae30290ae925d9999bb30fcba",
+          "feae224c5659e270f81b1a81b2a7c1f3852a265773b05cb6b436a9aad1f53258",
+          "3ed0d03a9e2d0afc0a5604ed8f0a6b06d5f602327d377a487de073690a4e2d93"
+        ]
+      },
+      "variants/reviewed-ir": {
+        "digest": "4bc9e54bae24a3d37266423f3e139dd3faa9a4af1791b81f12bb8e7a183c50f9",
+        "files": [
+          "4dba59eb15b73b4159b6d00e22fe8adb06c33849a9ef413a49f0a60fcac9a993",
+          "532dfbb426ecfe8dabbd0fb41b66d3f1ce9ce52ffef7f304f7b63b83cb0eac24",
+          "0a7f92df38e8e0dc31b74413294959eeac85afc1e65403cc26ff27d8bd8f55a8",
+          "95f9d71ea35b5f4302409bba912eb2fc5cd96342445bac7ce59b830e431730f9",
+          "23eee523505542e837f2c4d01b1e91708dd23a6018c76fe13dbad481d6ce91bf",
+          "90a86a4597efc3d036228cc1eb743b8290d58eb576244ead91070bb8b0cad40d",
+          "c355eb40187f11e2c2024e29b74d05e9a3b516673900836f8e08c245bd159bbd",
+          "f536c7754784ab6a857fa08c14220359730c5821a97c4fdbc1e73c95d0ce3399"
+        ]
+      }
+    }
+  },
+  "scope": "guarded-stock-perl-packet-applications"
+}

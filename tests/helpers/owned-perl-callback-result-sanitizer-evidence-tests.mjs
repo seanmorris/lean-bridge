@@ -195,6 +195,7 @@ test("Perl callback sanitizer evidence rejects forged source, execution, cleanup
 		, ["sanitizer library hash shape", item => { item.sanitizerLibraries[0].sha256 = "not-a-sha256"; }]
 		, ["sanitizer library path", item => { item.sanitizerLibraries[1].path = "/tmp/fake.so"; }]
 		, ["prebuilt Lean bytes", item => { item.prebuiltRuntimeManifest.files["lib/libleanshared.so"].bytes--; }]
+		, ["wrong broker header", item => { item.prebuiltRuntimeManifest.files["include/lean_bridge_native_runtime.h"].bytes--; }]
 		, ["prebuilt broker promotion", item => { item.prebuiltRuntimeManifest.files["lib/liblean_bridge_native.so"].instrumented = true; }]
 		, ["unknown source", item => { item.sources["unknown.c"] = { source: "", sha256: sha256("") }; }]
 		, ["missing source", item => { delete item.sources["Callbacks.c"]; }]

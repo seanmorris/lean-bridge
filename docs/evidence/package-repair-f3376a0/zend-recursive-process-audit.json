@@ -1,0 +1,21 @@
+{
+  "positions": [
+    "php-wasm/recursive/ordinary-source/parameter",
+    "php-wasm/recursive/ordinary-source/result",
+    "php-wasm/recursive/ordinary-source/callback-parameter",
+    "php-wasm/recursive/ordinary-source/callback-result",
+    "php-wasm/alias/ordinary-source/callback-parameter",
+    "php-wasm/alias/ordinary-source/callback-result",
+    "php-wasm/recursive/reviewed-ir/parameter",
+    "php-wasm/recursive/reviewed-ir/result",
+    "php-wasm/recursive/reviewed-ir/callback-parameter",
+    "php-wasm/recursive/reviewed-ir/callback-result",
+    "php-wasm/alias/reviewed-ir/callback-parameter",
+    "php-wasm/alias/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "zend-recursive-install-control.json": "0ab5e79130b0b7101d64567d9b718e59c5ea66bfd3c0ff2acf40c4ad43925f6e",
+    "zend-recursive-installs.json": "d7ae90098ebe8a4535900563904ae0569c5f9563dd38c458ef3a5d08f395466a"
+  },
+  "suite": "recursive"
+}

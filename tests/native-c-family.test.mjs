@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runSdkApplication } from "./helpers/installed-sdk-application.mjs";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -195,14 +196,15 @@ const consume = async (working, build, name) => {
 		await saveLakeFile(working, `${p}.${ext}`, target === "cpp" ? consumerCpp(p) : consumerC(p));
 		const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_PATH: join(packageRoot, "lib/pkgconfig") };
 		const flags = (await run("pkg-config", ["--cflags", "--libs", receipt.pkgConfig], working, env)).stdout.trim().split(/\s+/);
-		const executable = join(working, `${p}-${target}`);
+		await mkdir(join(packageRoot, "bin"), {recursive: true});
+		const executable = join(packageRoot, "bin", `${p}-${target}`);
 		await run(target === "cpp" ? "c++" : "cc", [target === "cpp" ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror", source, ...flags, "-pthread", "-o", executable], working, env);
-		await run(executable, [], working, env);
+		await runSdkApplication(executable, working, env, 32 << 20);
 		const cmakeRoot = join(working, `cmake-${p}-${target}`);
 		await saveLakeFile(cmakeRoot, "CMakeLists.txt", `cmake_minimum_required(VERSION 3.20)\nproject(installed LANGUAGES ${target === "cpp" ? "CXX" : "C"})\nfind_package(${receipt.cmakePackage} 2.0.0 EXACT CONFIG REQUIRED)\nadd_executable(consumer "${source}")\nfind_package(Threads REQUIRED)\ntarget_link_libraries(consumer PRIVATE ${receipt.cmakeTarget} Threads::Threads)\n`);
 		await run("cmake", ["-S", cmakeRoot, "-B", join(cmakeRoot, "build"), `-DCMAKE_PREFIX_PATH=${packageRoot}`], working, env);
 		await run("cmake", ["--build", join(cmakeRoot, "build")], working, env);
-		await run(join(cmakeRoot, "build/consumer"), [], working, env);
+		await runSdkApplication(join(cmakeRoot, "build/consumer"), working, env, 32 << 20);
 	}
 };
 

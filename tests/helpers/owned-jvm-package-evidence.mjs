@@ -9,7 +9,7 @@ import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { jvmProbeRepairBytes } from "./jvm-probe-repair-history.mjs";
-import { readTypeSurfaceContracts } from "./type-surface-contracts.mjs";
+import { typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
 import { gmpIdentity } from "../../src/backends/c/gmp.mjs";
 import { generateCopiedJvmKotlinPackage } from "../../src/backends/jvm/copied-kotlin.mjs";
@@ -434,7 +434,7 @@ export const assertOwnedJvmPackageIntegration = async record => {
 		}
 		else if(previous.sources[path]) assert.equal(record.sources[path], previous.sources[path], path);
 	}
-	const contracts = await readTypeSurfaceContracts();
+	const contracts = typeSurfaceContractsAtProducer(ownedJvmPackageProducer);
 	// The loop above already authenticated both inventories.
 	const document = JSON.parse(source);
 	const old = JSON.parse(oldSource);

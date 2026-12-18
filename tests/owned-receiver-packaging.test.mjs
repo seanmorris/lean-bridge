@@ -16,6 +16,7 @@ import { readVerifiedNativeComponent, readVerifiedNativeRuntime, verifyNativeFil
 import { generateOwnedCValues } from "../src/backends/c/owned-values.mjs";
 import { ownedReceiverConfiguration, ownedReceiverReviewedIr, ownedReceiverSource, ownedReceiverProbe, ownedReceiverCopyMacros } from "./helpers/owned-receiver-fixture.mjs";
 import { nativeFixtureEnvironment, copiedCleanEnvironment, installCopiedConsumer, runCopied } from "./helpers/copied-fixture-install.mjs";
+import { prepareSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { saveLakeFile, lakeInputState } from "./helpers/lake-workspace.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 
@@ -160,10 +161,11 @@ target_compile_options(consumer PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 	const page = await readFile("docs/consume/c.md", "utf8");
 	const example = page.split("### Methods and properties\n")[1]?.split("```c\n")[1]?.split("```")[0];
 	assert.ok(example); await saveLakeFile(root, "receiver.c", example);
+	const sdkBin = await prepareSdkBin(join(root, "deployment"), relocated);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", manifest.pkgConfig], root,
 		{ ...compileEnvironment, PKG_CONFIG_LIBDIR: join(relocated, "lib/pkgconfig"), PKG_CONFIG_PATH: "" })).stdout.trim().split(/\s+/u);
-	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "receiver.c", ...flags, "-o", "receiver"], root, compileEnvironment);
-	const documented = await runCopied(join(root, "receiver"), [], root);
+	await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "receiver.c", ...flags, "-o", join(sdkBin, "receiver")], root, compileEnvironment);
+	const documented = await runCopied(join(sdkBin, "receiver"), [], root);
 	assert.equal(documented.stderr, ""); assert.equal(documented.stdout, "42\nreceiver released: view expired\n");
 	await saveLakeFile("build/owned-receivers", mode + "-package.json", canonicalJson({
 		mode, model, receipt, adapter, manifest, metadata

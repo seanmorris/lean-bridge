@@ -7,9 +7,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
-import { generateOwnedAggregateCarriers } from "../src/build/owned-aggregate-carriers.mjs";
-import { generateOwnedDotnetPackage } from "../src/backends/dotnet/owned-package.mjs";
-import { beforeOwnedDotnetProcessGenerated, ownedDotnetProcessHistoricalBytes } from "./helpers/owned-dotnet-process-history.mjs";
+import { ownedDotnetProcessHistoricalBytes } from "./helpers/owned-dotnet-process-history.mjs";
+import { moduleAtProducerWithSourceReads } from "./helpers/producer-module.mjs";
+
+// Replay the loader receipt before the later process guard and identity ABI changes.
+const producer = "4c8f7fd2bf62ae2e587a7e243472446d2aa990a6";
+const { generateOwnedAggregateCarriers } = await moduleAtProducerWithSourceReads(producer, "src/build/owned-aggregate-carriers.mjs");
+const { generateOwnedDotnetPackage } = await moduleAtProducerWithSourceReads(producer, "src/backends/dotnet/owned-package.mjs");
 
 const verify = async record => {
 	assert.equal(record.schemaVersion, 1); assert.equal(record.planNode, 1219);
@@ -57,7 +61,7 @@ const verify = async record => {
 		const model = generateOwnedDotnetPackage(generated.model.bindingIr, report.evidence);
 		assert.deepEqual(report.contract, model.contract);
 		assert.deepEqual(report.generatedFiles, Object.fromEntries(Object.entries(model.files).map(([path, text]) =>
-			[path, sha256(beforeOwnedDotnetProcessGenerated(path, text, report.generatedFiles[path]))])));
+			[path, sha256(text)])));
 		assert.equal(report.evidence.componentReceiptSha256, sha256(canonicalJson({ sourceIdentity: input.sourceIdentity, metadata: input.metadata })));
 		assert.equal(report.probeSha256, sha256(await readFile("tests/fixtures/structured-types/owned-dotnet-loading.cs")));
 		assert.deepEqual(report.observation, { checks: 167, privateGmp: true, forkBeforeLock: true, identities: 0 });

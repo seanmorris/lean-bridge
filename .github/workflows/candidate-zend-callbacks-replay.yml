@@ -1,0 +1,77 @@
+name: Independently reinstall original PHP-Wasm callback packages
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-refined-callbacks-replay/{0}', github.sha) }}
+    name: Reinstall both callback refinements in Node and Chromium without the SDK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/bounded-apt
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Prepare the consumer tools without the producer runtime or SDK
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          sudo apt-get update
+          sudo apt-get install -y php-cli php-common php-zip php-mbstring composer
+          if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          mkdir -p build/php-wasm-host
+          node --input-type=module -e 'import {writeFile} from "node:fs/promises"; await writeFile("build/php-wasm-host/package.json",JSON.stringify({private:true})+"\n",{flag:"wx"})'
+          npm install --prefix build/php-wasm-host --ignore-scripts --no-audit --no-fund --save-exact php-wasm@0.1.0
+          bash scripts/install-playwright-browsers.sh chromium
+      - name: Authenticate four uploads and run fresh relocated installs
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test ! -e .toolchains/emsdk-php-wasm
+          test ! -e build/candidate-runtime
+          export CHROMIUM_PATH
+          CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+          node ../verifier/scripts/replay-candidate-zend-refined-callbacks.mjs "$PWD" "$RUNNER_TEMP/callback-reinstall"
+      - name: Retain authenticated summaries and independent installed observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-callbacks-reinstalled-${{ github.sha }}
+          path: ${{ runner.temp }}/callback-reinstall/
+          if-no-files-found: error
+          retention-days: 30

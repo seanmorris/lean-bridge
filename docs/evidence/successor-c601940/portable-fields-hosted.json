@@ -1,0 +1,315 @@
+{
+  "added": [
+    "python/callback/ordinary-source/field",
+    "python/callback/reviewed-ir/field",
+    "python/closure/ordinary-source/callback-parameter",
+    "python/closure/ordinary-source/callback-result",
+    "python/closure/reviewed-ir/callback-parameter",
+    "python/closure/reviewed-ir/callback-result",
+    "ruby/callback/ordinary-source/field",
+    "ruby/callback/reviewed-ir/field",
+    "ruby/closure/ordinary-source/callback-parameter",
+    "ruby/closure/ordinary-source/callback-result",
+    "ruby/closure/reviewed-ir/callback-parameter",
+    "ruby/closure/reviewed-ir/callback-result",
+    "rust/callback/ordinary-source/field",
+    "rust/callback/reviewed-ir/field",
+    "rust/closure/ordinary-source/callback-parameter",
+    "rust/closure/ordinary-source/callback-result",
+    "rust/closure/reviewed-ir/callback-parameter",
+    "rust/closure/reviewed-ir/callback-result"
+  ],
+  "commonOutput": "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 5851,
+    "digest": "sha256:b7868bee6b7f4b76f10e99378c8868d47e420d020392302f103a9e74bb795ee8",
+    "job": 150541211872,
+    "log": "1709cde22b080b4708b771d2eeaffce3db82128c1c873bda7de41298018e3708",
+    "run": 48945798964,
+    "upload": 16604617229
+  },
+  "input": "7a4a1311cf7f5980e540d837c688e0fc79058daa77f9266fa9624fb1e2124732",
+  "parent": "6a6085d09268dd68eb30e1b080f863a38cf5ab452dff0c7c1b6bb24f03902b3c",
+  "positions": [
+    "python/callback/ordinary-source/callback-parameter",
+    "python/callback/ordinary-source/callback-result",
+    "python/callback/ordinary-source/field",
+    "python/callback/ordinary-source/result",
+    "python/callback/reviewed-ir/callback-parameter",
+    "python/callback/reviewed-ir/callback-result",
+    "python/callback/reviewed-ir/field",
+    "python/callback/reviewed-ir/result",
+    "python/closure/ordinary-source/callback-parameter",
+    "python/closure/ordinary-source/callback-result",
+    "python/closure/ordinary-source/field",
+    "python/closure/ordinary-source/parameter",
+    "python/closure/reviewed-ir/callback-parameter",
+    "python/closure/reviewed-ir/callback-result",
+    "python/closure/reviewed-ir/field",
+    "python/closure/reviewed-ir/parameter",
+    "python/resource/ordinary-source/callback-parameter",
+    "python/resource/ordinary-source/callback-result",
+    "python/resource/ordinary-source/parameter",
+    "python/resource/ordinary-source/result",
+    "python/resource/reviewed-ir/callback-parameter",
+    "python/resource/reviewed-ir/callback-result",
+    "python/resource/reviewed-ir/parameter",
+    "python/resource/reviewed-ir/result",
+    "ruby/callback/ordinary-source/callback-parameter",
+    "ruby/callback/ordinary-source/callback-result",
+    "ruby/callback/ordinary-source/field",
+    "ruby/callback/ordinary-source/result",
+    "ruby/callback/reviewed-ir/callback-parameter",
+    "ruby/callback/reviewed-ir/callback-result",
+    "ruby/callback/reviewed-ir/field",
+    "ruby/callback/reviewed-ir/result",
+    "ruby/closure/ordinary-source/callback-parameter",
+    "ruby/closure/ordinary-source/callback-result",
+    "ruby/closure/ordinary-source/field",
+    "ruby/closure/ordinary-source/parameter",
+    "ruby/closure/reviewed-ir/callback-parameter",
+    "ruby/closure/reviewed-ir/callback-result",
+    "ruby/closure/reviewed-ir/field",
+    "ruby/closure/reviewed-ir/parameter",
+    "ruby/resource/ordinary-source/callback-parameter",
+    "ruby/resource/ordinary-source/callback-result",
+    "ruby/resource/ordinary-source/parameter",
+    "ruby/resource/ordinary-source/result",
+    "ruby/resource/reviewed-ir/callback-parameter",
+    "ruby/resource/reviewed-ir/callback-result",
+    "ruby/resource/reviewed-ir/parameter",
+    "ruby/resource/reviewed-ir/result",
+    "rust/callback/ordinary-source/callback-parameter",
+    "rust/callback/ordinary-source/callback-result",
+    "rust/callback/ordinary-source/field",
+    "rust/callback/ordinary-source/result",
+    "rust/callback/reviewed-ir/callback-parameter",
+    "rust/callback/reviewed-ir/callback-result",
+    "rust/callback/reviewed-ir/field",
+    "rust/callback/reviewed-ir/result",
+    "rust/closure/ordinary-source/callback-parameter",
+    "rust/closure/ordinary-source/callback-result",
+    "rust/closure/ordinary-source/field",
+    "rust/closure/ordinary-source/parameter",
+    "rust/closure/reviewed-ir/callback-parameter",
+    "rust/closure/reviewed-ir/callback-result",
+    "rust/closure/reviewed-ir/field",
+    "rust/closure/reviewed-ir/parameter",
+    "rust/resource/ordinary-source/callback-parameter",
+    "rust/resource/ordinary-source/callback-result",
+    "rust/resource/ordinary-source/parameter",
+    "rust/resource/ordinary-source/result",
+    "rust/resource/reviewed-ir/callback-parameter",
+    "rust/resource/reviewed-ir/callback-result",
+    "rust/resource/reviewed-ir/parameter",
+    "rust/resource/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "reports": {
+    "python": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "host": "python",
+      "original": "7a4a1311cf7f5980e540d837c688e0fc79058daa77f9266fa9624fb1e2124732",
+      "rows": {
+        "ordinary": {
+          "archive": "f139d24c2f10bc47485957a94f68d8b91cd43f7279efcf00f699c91eeb9d0c0e",
+          "component": "919c12e4f536b0d01585beb3bb5b0e10c808c6b870d8e0f493cdf63760671af2",
+          "floors": [
+            {
+              "details": {
+                "dependency": null,
+                "python": "3.11.18"
+              },
+              "program": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "version": "Python 3.11.18"
+            },
+            {
+              "details": {
+                "dependency": null,
+                "python": "3.12.16"
+              },
+              "program": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "version": "Python 3.12.16"
+            }
+          ],
+          "receipt": "9237129fdb4f017ac1044a667e9efd3cc5d567ac57169d9bb6851e4bd82a46ec",
+          "tree": "4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952"
+        },
+        "reviewed": {
+          "archive": "3fc570ef2722b7491451c56ec224e7a72df4857bba6b905d49563f2a7fc0a70a",
+          "component": "8cd40b245da169411ea4c717dcfa92c9ac5c924f1479a71c399b0f952ca06754",
+          "floors": [
+            {
+              "details": {
+                "dependency": null,
+                "python": "3.11.18"
+              },
+              "program": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "version": "Python 3.11.18"
+            },
+            {
+              "details": {
+                "dependency": null,
+                "python": "3.12.16"
+              },
+              "program": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "version": "Python 3.12.16"
+            }
+          ],
+          "receipt": "d5387bf07d91f8515dcc146d581f918b0758d7bccd55e4cf18aead39af643371",
+          "tree": "51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"
+        }
+      },
+      "schemaVersion": 1,
+      "sources": {
+        "python": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+        "ruby": "0814aacf373b4414eaa684ffd81985a4316e81148a5837c429a73ccf9aee06bb",
+        "rust": "a3affb2d4ab5d327634a792c7b79bda739d7a1403525b81939ea38362939acf6"
+      },
+      "verifier": "4772a11cde3f4cf3ad13035444cd92725e4cc3fe"
+    },
+    "ruby": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "host": "ruby",
+      "original": "7a4a1311cf7f5980e540d837c688e0fc79058daa77f9266fa9624fb1e2124732",
+      "rows": {
+        "ordinary": {
+          "archive": "26a67685af62117f90397c379e22de907f34b9a39891f8606f921f1f54c13f68",
+          "component": "919c12e4f536b0d01585beb3bb5b0e10c808c6b870d8e0f493cdf63760671af2",
+          "floors": [
+            {
+              "details": {
+                "cache": "26a67685af62117f90397c379e22de907f34b9a39891f8606f921f1f54c13f68"
+              },
+              "program": "0814aacf373b4414eaa684ffd81985a4316e81148a5837c429a73ccf9aee06bb",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+            }
+          ],
+          "receipt": "9237129fdb4f017ac1044a667e9efd3cc5d567ac57169d9bb6851e4bd82a46ec",
+          "tree": "4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952"
+        },
+        "reviewed": {
+          "archive": "47db4af42383dcecb6d684328bae059ed39a07d90106bf3281eeae87663553d2",
+          "component": "8cd40b245da169411ea4c717dcfa92c9ac5c924f1479a71c399b0f952ca06754",
+          "floors": [
+            {
+              "details": {
+                "cache": "47db4af42383dcecb6d684328bae059ed39a07d90106bf3281eeae87663553d2"
+              },
+              "program": "0814aacf373b4414eaa684ffd81985a4316e81148a5837c429a73ccf9aee06bb",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+            }
+          ],
+          "receipt": "d5387bf07d91f8515dcc146d581f918b0758d7bccd55e4cf18aead39af643371",
+          "tree": "51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"
+        }
+      },
+      "schemaVersion": 1,
+      "sources": {
+        "python": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+        "ruby": "0814aacf373b4414eaa684ffd81985a4316e81148a5837c429a73ccf9aee06bb",
+        "rust": "a3affb2d4ab5d327634a792c7b79bda739d7a1403525b81939ea38362939acf6"
+      },
+      "verifier": "4772a11cde3f4cf3ad13035444cd92725e4cc3fe"
+    },
+    "rust": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "host": "rust",
+      "original": "7a4a1311cf7f5980e540d837c688e0fc79058daa77f9266fa9624fb1e2124732",
+      "rows": {
+        "ordinary": {
+          "archive": "3f54f101a3a8a770b07e207c0a5f55a4abe7a98986050859385e1915b184347a",
+          "component": "919c12e4f536b0d01585beb3bb5b0e10c808c6b870d8e0f493cdf63760671af2",
+          "floors": [
+            {
+              "details": {
+                "compiled": "18572106d3774bc47d9cea61a447a6b78b70df1bc118496aad1d0144c696bdb9",
+                "lock": "1603d402addd269958b88224aae66e25021626cc958f4750b4ac93fcc4d3fb8a",
+                "releaseLock": "b583ebe2075055f282ff2706f1636a552cacccb3d4350839cc74ab50c2582a0e",
+                "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+              },
+              "program": "a3affb2d4ab5d327634a792c7b79bda739d7a1403525b81939ea38362939acf6",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+              "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+            }
+          ],
+          "receipt": "9237129fdb4f017ac1044a667e9efd3cc5d567ac57169d9bb6851e4bd82a46ec",
+          "tree": "4494c4d52675432512f919ec31d928fbfa7bf6bc96c4cd13331551f0f1b39952"
+        },
+        "reviewed": {
+          "archive": "6fcce83fc0b6b5faed00ad0447948a5bab88179597fe3e84ca71c1130a68b4a3",
+          "component": "8cd40b245da169411ea4c717dcfa92c9ac5c924f1479a71c399b0f952ca06754",
+          "floors": [
+            {
+              "details": {
+                "compiled": "aed4d889d93749014e7b2c8cfef2f60e168a0e2713fe3c83f26812a9da2f782d",
+                "lock": "1603d402addd269958b88224aae66e25021626cc958f4750b4ac93fcc4d3fb8a",
+                "releaseLock": "b583ebe2075055f282ff2706f1636a552cacccb3d4350839cc74ab50c2582a0e",
+                "vendor": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+              },
+              "program": "a3affb2d4ab5d327634a792c7b79bda739d7a1403525b81939ea38362939acf6",
+              "runs": [
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n",
+                "0,43,44,2,2,3,4\n40,43,44,2,42,43,44\n4294967294,43,44,2,0,1,2\n"
+              ],
+              "tool": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+              "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+            }
+          ],
+          "receipt": "d5387bf07d91f8515dcc146d581f918b0758d7bccd55e4cf18aead39af643371",
+          "tree": "51deeaabfb9f2f6ab5b608632455ef7d18fb5963ab306adfb62680a12c69bc87"
+        }
+      },
+      "schemaVersion": 1,
+      "sources": {
+        "python": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+        "ruby": "0814aacf373b4414eaa684ffd81985a4316e81148a5837c429a73ccf9aee06bb",
+        "rust": "a3affb2d4ab5d327634a792c7b79bda739d7a1403525b81939ea38362939acf6"
+      },
+      "verifier": "4772a11cde3f4cf3ad13035444cd92725e4cc3fe"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "restored-successor-portable-fields",
+  "sources": {
+    "python": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+    "ruby": "0814aacf373b4414eaa684ffd81985a4316e81148a5837c429a73ccf9aee06bb",
+    "rust": "a3affb2d4ab5d327634a792c7b79bda739d7a1403525b81939ea38362939acf6"
+  },
+  "verifier": "4772a11cde3f4cf3ad13035444cd92725e4cc3fe"
+}

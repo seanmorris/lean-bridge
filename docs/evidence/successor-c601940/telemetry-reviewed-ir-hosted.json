@@ -1,0 +1,204 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "bytes": 208683853,
+    "digest": "sha256:2cff0365e253208463c4e899fe978dcddd55af8b4a1d9856a96ba80fa3b960a0",
+    "job": 150281147623,
+    "run": 48869299929,
+    "upload": 16566129636
+  },
+  "library": "telemetry",
+  "model": "2ab027089fd369d5489e88614fb5f92e57921bf539219d6413dcedb9080051b9",
+  "native": {
+    "c": {
+      "archive": "7e21c4d9265ba637f7a8df2ac4e0a7f109b7f0bead278b343de91836062f7a83",
+      "binaries": {
+        "cmake": "041f0edfbc763c6563c4116ea1f5192f829c3b6d0663263bc531e1d7f332139b",
+        "pkg-config": "cce0b756ca9d58febbb7b6d8477e4c98bb0e518e8a9ce31460690212a2ae1b1b"
+      },
+      "caller": "3a52159b1c73b93a284bbea5239f99b42daed2df41ccfdab0a7f4ce7e379a590",
+      "errors": 21,
+      "observation": "026fc4cbd6db1d47a7cfb01abaaabfcf99eb879832f17feb134bea9cb2d67975",
+      "refusals": 13,
+      "results": 49,
+      "stock": {
+        "cmake": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "observation": "5e96ade266d6b08f4a1baaee07e39dc1243aa467355a9f1de4ac42628dc8f6a7",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "stdout": "88aa1948a15a7729363697790ef19d519c7c90a8725bb56a8af2f1c842048d67"
+        },
+        "pkg-config": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "observation": "5e96ade266d6b08f4a1baaee07e39dc1243aa467355a9f1de4ac42628dc8f6a7",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c",
+            "lib/libtelemetry_gmp.so": "576aa5c001712e51f1ce002d27dcaaa473c01cec9a50802accadabd44f4c854a"
+          },
+          "stdout": "88aa1948a15a7729363697790ef19d519c7c90a8725bb56a8af2f1c842048d67"
+        }
+      }
+    },
+    "cpp": {
+      "archive": "0a78e6a585deac30516ad89f645e40cc2d2209d6eff6c73e034fc6c727b0bd7e",
+      "binaries": {
+        "cmake": "7da89cc4241950680781644f0125dcebdaffd0f342b6a12ed8409dc4a6cf5c53",
+        "pkg-config": "025945c7b7ccd31b20bedf3368db080b211e760c960ab90dd1f6b42e8756389b"
+      },
+      "caller": "66e19336af1c37b64b4149e1700c7d2234fd9846823a2c8d862ebd5fed8e7d09",
+      "errors": 9,
+      "observation": "8162ead76fef4870efb737af98d8592f0c1b18fa1fd5ca971b5986b4dccfb7c6",
+      "refusals": 14,
+      "results": 48,
+      "stock": {
+        "cmake": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "observation": "89d310ba757b4d928eff4bc70e45a13a7f91826312cf713be5198a1f2f67d722",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "stdout": "2376a2ed3b164601ce0df65714f92ba4a90d67a389d2e33c772f9fbcc4a78c39"
+        },
+        "pkg-config": {
+          "installed": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "observation": "89d310ba757b4d928eff4bc70e45a13a7f91826312cf713be5198a1f2f67d722",
+          "relocated": {
+            "lib/libcomponent_deb1527d9da1177c3364.so": "6fda1423b25b31a8e7f9ca226d62851d286a19c6fbfa8833156f803e26c57bdf",
+            "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "lib/libtelemetry.so": "8f40159eaf7457e3b5a2e23e7c5785b376d8f320a44b8872549d6a00bb53131c"
+          },
+          "stdout": "2376a2ed3b164601ce0df65714f92ba4a90d67a389d2e33c772f9fbcc4a78c39"
+        }
+      }
+    }
+  },
+  "observedPositions": [
+    "c/array/reviewed-ir/field",
+    "c/array/reviewed-ir/parameter",
+    "c/array/reviewed-ir/result",
+    "c/bool/reviewed-ir/field",
+    "c/bool/reviewed-ir/parameter",
+    "c/bool/reviewed-ir/result",
+    "c/bytes/reviewed-ir/parameter",
+    "c/bytes/reviewed-ir/result",
+    "c/float32/reviewed-ir/parameter",
+    "c/float32/reviewed-ir/result",
+    "c/float64/reviewed-ir/parameter",
+    "c/float64/reviewed-ir/result",
+    "c/int/reviewed-ir/field",
+    "c/int/reviewed-ir/parameter",
+    "c/int/reviewed-ir/result",
+    "c/int16/reviewed-ir/parameter",
+    "c/int16/reviewed-ir/result",
+    "c/int32/reviewed-ir/parameter",
+    "c/int32/reviewed-ir/result",
+    "c/int64/reviewed-ir/parameter",
+    "c/int64/reviewed-ir/result",
+    "c/int8/reviewed-ir/parameter",
+    "c/int8/reviewed-ir/result",
+    "c/nat/reviewed-ir/field",
+    "c/nat/reviewed-ir/parameter",
+    "c/nat/reviewed-ir/result",
+    "c/record/reviewed-ir/parameter",
+    "c/record/reviewed-ir/result",
+    "c/string/reviewed-ir/field",
+    "c/string/reviewed-ir/parameter",
+    "c/string/reviewed-ir/result",
+    "c/uint16/reviewed-ir/parameter",
+    "c/uint16/reviewed-ir/result",
+    "c/uint32/reviewed-ir/parameter",
+    "c/uint32/reviewed-ir/result",
+    "c/uint64/reviewed-ir/parameter",
+    "c/uint64/reviewed-ir/result",
+    "c/uint8/reviewed-ir/parameter",
+    "c/uint8/reviewed-ir/result",
+    "c/unit/reviewed-ir/parameter",
+    "c/unit/reviewed-ir/result",
+    "cpp/array/reviewed-ir/field",
+    "cpp/array/reviewed-ir/parameter",
+    "cpp/array/reviewed-ir/result",
+    "cpp/bool/reviewed-ir/field",
+    "cpp/bool/reviewed-ir/parameter",
+    "cpp/bool/reviewed-ir/result",
+    "cpp/bytes/reviewed-ir/parameter",
+    "cpp/bytes/reviewed-ir/result",
+    "cpp/float32/reviewed-ir/parameter",
+    "cpp/float32/reviewed-ir/result",
+    "cpp/float64/reviewed-ir/parameter",
+    "cpp/float64/reviewed-ir/result",
+    "cpp/int/reviewed-ir/field",
+    "cpp/int/reviewed-ir/parameter",
+    "cpp/int/reviewed-ir/result",
+    "cpp/int16/reviewed-ir/parameter",
+    "cpp/int16/reviewed-ir/result",
+    "cpp/int32/reviewed-ir/parameter",
+    "cpp/int32/reviewed-ir/result",
+    "cpp/int64/reviewed-ir/parameter",
+    "cpp/int64/reviewed-ir/result",
+    "cpp/int8/reviewed-ir/parameter",
+    "cpp/int8/reviewed-ir/result",
+    "cpp/nat/reviewed-ir/field",
+    "cpp/nat/reviewed-ir/parameter",
+    "cpp/nat/reviewed-ir/result",
+    "cpp/record/reviewed-ir/parameter",
+    "cpp/record/reviewed-ir/result",
+    "cpp/string/reviewed-ir/field",
+    "cpp/string/reviewed-ir/parameter",
+    "cpp/string/reviewed-ir/result",
+    "cpp/uint16/reviewed-ir/parameter",
+    "cpp/uint16/reviewed-ir/result",
+    "cpp/uint32/reviewed-ir/parameter",
+    "cpp/uint32/reviewed-ir/result",
+    "cpp/uint64/reviewed-ir/parameter",
+    "cpp/uint64/reviewed-ir/result",
+    "cpp/uint8/reviewed-ir/parameter",
+    "cpp/uint8/reviewed-ir/result",
+    "cpp/unit/reviewed-ir/parameter",
+    "cpp/unit/reviewed-ir/result"
+  ],
+  "oracle": "57d693058655afd6a8f11f0b29e444fefd567ea7904a138caa05e7a7c3cf4d9f",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "receipt": "ec38ade5a115be90d02c56837066b2135e581861aa943f2e598242f588f12a11",
+  "route": "reviewed-ir",
+  "source": "0554814d119efe90a67dd75da44fc938994d6835f31c7e0541b733b9dd8fe6f1",
+  "verifier": "5aacc062c03e49ce9e27353113e48e0623754a48"
+}

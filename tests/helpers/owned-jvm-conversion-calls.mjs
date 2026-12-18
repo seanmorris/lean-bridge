@@ -48,12 +48,36 @@ ${parameters.map((node, i) => `            var input${i} = ${write(node, i, "inp
         } catch (Throwable error) { throw _OwnedRuntime.rethrow(error); }
     }`;
 	});
+	if(model.canonicalEquality) methods.push(`    private static boolean equal(String symbol, _OwnedRuntime.Handle left, _OwnedRuntime.Handle right) {
+        var state = runtime.current();
+        try (var pins = new _OwnedConvert.Scope(state, false, null, null)) {
+            var a = MemorySegment.ofAddress(pins.root(left));
+            var b = MemorySegment.ofAddress(pins.root(right));
+            var output = pins.allocate(1, 1);
+            var call = Linker.nativeLinker().downcallHandle(symbols.find(symbol).orElseThrow(),
+                FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS, ADDRESS));
+            _OwnedRuntime.check((int)call.invokeExact(MemorySegment.ofAddress(state.require()), a, b, output));
+            int value = Byte.toUnsignedInt(output.get(JAVA_BYTE, 0));
+            if (value > 1) throw new AssertionError("Invalid native identity result");
+            return value != 0;
+        } catch (Throwable error) { throw _OwnedRuntime.rethrow(error); }
+    }
+    private static void identities() {
+        try (var ticket = newTicket(BigInteger.TEN, "equal"); var alias = ticket.retain();
+             var other = newTicket(BigInteger.TEN, "equal")) {
+            check(ticket.sameIdentity(alias) && alias.equals(ticket), "retained resource identity");
+            check(!ticket.sameIdentity(other), "distinct resources with equal payloads");
+            alias.close();
+            reject(LeanBridgeException.class, () -> ticket.sameIdentity(alias));
+        }
+    }`);
 	const factory = model.types.filter(node => node.identity).map(node => {
 		const callback = model.callbacks.find(fn => fn.id === node.id);
 		const invoke = callback ? supported(callback)
 			? `, (${callback.invokeParameters.map((_, i) => `arg${i}`).join(", ")}) -> invoke${node.index}(handle${callback.invokeParameters.map((_, i) => `, arg${i}`).join("")})`
 			: `, (${callback.invokeParameters.map((_, i) => `arg${i}`).join(", ")}) -> { throw new UnsupportedOperationException("Host upcalls are outside this converter probe"); }` : "";
-		return `            case ${node.index} -> new ${node.publicType}(handle, OwnedConversionProbe::retain${node.index}${invoke});`;
+		const equal = model.canonicalEquality ? `, (left, right) -> equal(${JSON.stringify(node.cName + "_equal")}, left, right)` : "";
+		return `            case ${node.index} -> new ${node.publicType}(handle, OwnedConversionProbe::retain${node.index}${invoke}${equal});`;
 	});
 	return { methods: methods.join("\n")
 		, factory: `    private static Object factory(int id, _OwnedRuntime.Handle handle) {
@@ -73,6 +97,11 @@ ${factory.join("\n")}
  */
 export const ownedJvmConversionProbeSource = (model, template, exercise) => {
 	const calls = ownedJvmConversionCalls(model);
+	if(model.canonicalEquality)
+	{
+		if(template.split("lifetimes();").length !== 2) throw new Error("Missing unique JVM lifetime probe");
+		template = template.replace("lifetimes();", "lifetimes(); identities();");
+	}
 	return template.replace("/* METHODS */", calls.methods).replace("/* FACTORY */", calls.factory)
 		.replace("/* EXERCISE */", exercise).replace("/* TYPE IDS */", model.types.map(node =>
 			`        types.put(${JSON.stringify(node.name ?? node.id)}, ${node.index});`).join("\n"));

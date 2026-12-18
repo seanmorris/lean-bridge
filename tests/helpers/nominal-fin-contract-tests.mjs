@@ -6,7 +6,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { sha256 } from "../../src/capsule/node.mjs";
 import { nominalRefinement } from "../../src/abi/refinements.mjs";
 import { generateJavaScriptPackage } from "../../src/backends/javascript/generate.mjs";
 import { generateCompilerAdapters, validateCompilerAdapterPlan } from "../../src/build/compiler-adapters.mjs";
@@ -15,8 +14,8 @@ import { corpusReviewedIr } from "./type-corpus-reviewed-ir.mjs";
 import { assertJsonSchema } from "./json-schema.mjs";
 import { readTypeSurface } from "../../src/adoption/type-surface.mjs";
 import { historicalTypeSurfaceCells as typeSurfaceCells } from "./historical-type-surface-cells.mjs";
-import { beforeCallbackFinSource } from "./callback-fin-source-history.mjs";
-import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
+import { callbackFinHistoryPath } from "./callback-fin-source-history.mjs";
+import { sourceAtProducer, typeSurfaceContractsAtProducer } from "./producer-source.mjs";
 import { assertCallbackFinCoverage } from "./callback-fin-coverage.mjs";
 import "./callback-fin-coverage-tests.mjs";
 import "./callback-coverage-repair-source-history-tests.mjs";
@@ -105,14 +104,12 @@ test("nominal Fin constraints authenticate alias targets and exact variant branc
 });
 
 test("nominal Fin installed evidence promotes only the two ordinary Node field cells", async () => {
-	const { irSchema, consumers } = await readTypeSurface();
 	// Check this milestone's authenticated inventory, not the support added later.
+	const { predecessorCommit } = JSON.parse(await readFile(callbackFinHistoryPath, "utf8"));
+	const { irSchema, consumers } = typeSurfaceContractsAtProducer(predecessorCommit);
 	const path = "docs/type-surface.v1.json";
 	const milestone = "63ad1461dd5ba00fe766618308441c7fc1fe3a8c2d19d80c8a091f4435a7e103";
-	const current = beforeFinRefinementSource(
-		path, await readFile(path, "utf8"), milestone);
-	const source = beforeCallbackFinSource(path, current, milestone);
-	assert.equal(sha256(source), milestone);
+	const source = sourceAtProducer(predecessorCommit, path, milestone);
 	const document = JSON.parse(source);
 	const cells = typeSurfaceCells(document, { irSchema, consumers }).filter(cell => cell.shape === "fin");
 	const fields = cells.filter(cell => cell.position === "field" && cell.stages.installedExecution.state === "passed");

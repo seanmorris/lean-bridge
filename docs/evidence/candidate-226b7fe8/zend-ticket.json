@@ -1,0 +1,71 @@
+{
+  "builds": 4,
+  "caller": "58b44ddb7b5cf7d60633c02df2f78cfc3a044c54374a3d8e2c8f392cd7f81522",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "driver": "7402be450f7d819d81b45f7587cdfda3f8a10cd172770da95ebd393919092ca4",
+  "independentExecutions": 64,
+  "origin": {
+    "attempt": 1,
+    "bytes": 7788226,
+    "digest": "sha256:8231c11de444b4cee28fef18ad7e136b16aee4761e22beaac247d0c45f30d938",
+    "job": 148908418723,
+    "log": "9289f928a8cad6265e72659388f3bf5a3c813c908f1f228c084fc42b9176baa0",
+    "run": 48475040877,
+    "upload": 16366699463
+  },
+  "regeneratedArchives": 12,
+  "routes": {
+    "ordinary": {
+      "archives": {
+        "api": "9681f1f1012dbea675df9cee6c0724c4ff22c0e6b1dd28335c553587c1145e2c",
+        "component": "8864f9acfcf6300b725201d0427fedfde611211cf95bcc4d780c806f69416f67",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "binding": "e7b3643f49c52426af88e24a2675e98966bfbd753c7d9deb7cdf315420c74a9f",
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "installed": "a76ec2fef33343de50e6a4b740b9e4512c30f88d8f607facbfb4f72f25cc2fe3",
+      "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+      "model": "08b9e292bb6e66922cec1a22912594a4fe477ab137a8e911121e808614b95772",
+      "receipt": "0212b28cf62c8724fa6bafc5d45a93cec109c5cf382855fbec62e5272074fc67",
+      "review": null,
+      "route": "ordinary",
+      "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+      "source": "fdb8e52e99f89ccd512c93d60c3d37f1aefe75c66454e55cb6ceb345db655d92",
+      "tree": "f665a78126b9de79ad6c69c552e7ea3c5b2ef4670d72a1f1512556ef639d488f",
+      "wasm": "d1b253eb230f5435b25c36862410c307be39c80393261237562f3dfdd475291a"
+    },
+    "reviewed": {
+      "archives": {
+        "api": "f072c69c758e63887915bc50434e8e9012642f2519ace38b6c85a226d623021e",
+        "component": "e6025783e99f9c95e39233b035e3a0db20fda185765272029336c922b4280255",
+        "runtime": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84"
+      },
+      "binding": "7693463c505d3a208a9a25ab87611b25a7f44a1fe2c38f101d26650ceddb48bd",
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "installed": "92f6ffcc7add9e4477db2be88e7f2db6551f0de784770f2129b1101f81fe3174",
+      "loader": "fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302",
+      "model": "fe922a47804c63717cc437c1c068403513c3d102f55b3a3aeda26f77bb85cae8",
+      "receipt": "e5e565f88985bd30543587948fd73b02c76bcc0647061c8bf15ca0adb35c3bba",
+      "review": "76a1c0991918e86e8b4d81760a71306c10ace3d322b0af22c6b4290d0e7c2241",
+      "route": "reviewed",
+      "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+      "source": "fdb8e52e99f89ccd512c93d60c3d37f1aefe75c66454e55cb6ceb345db655d92",
+      "tree": "7b0733f68de8559e169a1a05d2bd85d98ca35c2f7ba54ed48aaba1cefe0eacc7",
+      "wasm": "92c87ff5d805d34a24b4d3d99086d96a5b3ba4593feb68f9b5d94b11911132bf"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "hosted-php-wasm-ticket-replay",
+  "summary": "fe6dc472136fc788cd46b7de84804fd025d4c10e10435c0a7ea02fb77a0d9153",
+  "tools": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "chromium": "Google Chrome for Testing 151.0.7922.34 ",
+    "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.68 (ceee49d2ecdab36a3feb85a684f8e5a453dde910)",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "verifier": "bb869c667492eefbe43ffafed2a40149107fc7e4"
+  },
+  "verifier": "bb869c667492eefbe43ffafed2a40149107fc7e4"
+}

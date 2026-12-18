@@ -767,13 +767,14 @@ export const observeFinContainerEntry = async ({ profile, consumer, command, pac
 		component = receipt.component ?? component;
 		directory = join(installed, "lib");
 		const columns = finContainerEntryColumns(model, component), source = witFinContainerEntryProbe(pkg.name);
+		const executable = join(root, "bin/entry");
 		const environmentForCompile = { ...copiedCleanEnvironment, PATH: join(root, "tools"), PKG_CONFIG_LIBDIR: join(installed, "lib/pkgconfig"), PKG_CONFIG_PATH: "" };
 		const compile = async () => {
 			await saveLakeFile(probeRoot, "entry.c", source);
 			const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", `${pkg.name}-wit`], root, environmentForCompile)).stdout.trim().split(/\s+/u);
-			await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", join(probeRoot, "entry.c"), ...flags, "-ldl", "-o", join(probeRoot, "entry")], root, environmentForCompile);
+			await runCopied("/usr/bin/cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-UNDEBUG", join(probeRoot, "entry.c"), ...flags, "-ldl", "-o", executable], root, environmentForCompile);
 		};
-		publicHost = await ldPreloaded({ probeRoot, directory, columns, componentId: component.id, argv: [join(probeRoot, "entry")], cwd: root, env: copiedCleanEnvironment, compile });
+		publicHost = await ldPreloaded({ probeRoot, directory, columns, componentId: component.id, argv: [executable], cwd: root, env: copiedCleanEnvironment, compile });
 		publicHost.identities.probeSha256 = sha256(source);
 		publicHost.caller = `public WIT exports mirror-all, sum-huge, or-default, present and label through the installed ${pkg.name}_wasmtime_call host API, the embedded Wasmtime component and its host imports into the bundled C adapters`;
 	}

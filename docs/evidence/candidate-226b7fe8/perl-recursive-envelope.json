@@ -1,0 +1,4167 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "2b8f98b4b3c5e511e25e86fa4e742c5f3ff6712e2edc0197ea717fd2b81e1ca5",
+  "hosted": {
+    "attempt": 1,
+    "job": 148707229710,
+    "run": 48416861157
+  },
+  "interpreters": {
+    "5.36.3-threaded": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+    "5.36.3-unthreaded": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+    "5.38.2-threaded": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+    "5.38.2-unthreaded": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e"
+  },
+  "log": "e65bf0869c22d80962e79bdf360913f0d97b1af58c851c0051b12b036851f1ba",
+  "producer": "a0c95106423f842cd314edb77ccc353c702717ff",
+  "records": {
+    "ordinary-source": {
+      "fresh": {
+        "component": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+        "installs": [
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-threaded",
+            "files": "5e742fbb83a849a74651f7c696f7c46ce92844b4a785b991f89fdef7e80af8bc",
+            "interpreter": {
+              "configuration": "5.36.3-threaded",
+              "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.36.3"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "prebuilt-xs",
+                "receipt": "6d7b5c862629f42233a5f00aa2f19742255b0e149b28b3674b441403939a8e0c",
+                "trace": "448b33d4cc360347801b3bb267e2ad69744dd7c172b0184ec59b489bfad13f8a"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-threaded",
+            "files": "fe61ea6f46eb2d35cf148208fb10926b2f356eb898ffb5f712645e3efdbae4f0",
+            "interpreter": {
+              "configuration": "5.36.3-threaded",
+              "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.36.3"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "generated-xs-only",
+                "receipt": "045e38e90a2134d9385cc414b02911f4fe5153067eabc7fb617dea72b9b5f572",
+                "trace": "fa55b1a5c55c7d36f249e8e4a568630c4d9e850c7d20fabe1772f50e25a6479b"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+                "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-unthreaded",
+            "files": "a55265f7582d2b79e173346464cc8492181888fd4542702c4f8c3d5fd710becf",
+            "interpreter": {
+              "configuration": "5.36.3-unthreaded",
+              "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.36.3"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "prebuilt-xs",
+                "receipt": "8680eab1af7bced921d67121b2990aca506100714e398d7afa76706a0b88be22",
+                "trace": "16a9f2b518de98b7389b02ae280963fde8dc4f4ba6a8c90e17237c6040182107"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-unthreaded",
+            "files": "ba8cd89e6609a01f1d64cb91f98a624bf1227c28e437faf98e96a21d24ae4580",
+            "interpreter": {
+              "configuration": "5.36.3-unthreaded",
+              "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.36.3"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "generated-xs-only",
+                "receipt": "c56bb0097fe454fef3aba08e02f09bf68b6c246318d07f5530586d20a3442230",
+                "trace": "1ff89ffa18c07f77e50d7d19463bf378fbeeb588a4f2a97beda46baf2f4020c0"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+                "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-threaded",
+            "files": "e2569138a9d136b88cbd7b7cad0c58c5ac6292126eff31888cfb26f3ff01b61c",
+            "interpreter": {
+              "configuration": "5.38.2-threaded",
+              "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.38.2"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "prebuilt-xs",
+                "receipt": "fd32b7afd1632528663b95d03fc1bca2868e65fec90a1363be40b1e2ab46722c",
+                "trace": "6c7a45e2be5e78257b2ab150f9ce498181bc9b57d10bfedea5018efd6ac18266"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-threaded",
+            "files": "9dd398cc8279a6e113546d747493c1e67e7d448aeac7caceb02a9a032044b06c",
+            "interpreter": {
+              "configuration": "5.38.2-threaded",
+              "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.38.2"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "generated-xs-only",
+                "receipt": "fe03d24421390d58994ec89e0f252a294e13ab3cc33ad2e91c2344430e91f576",
+                "trace": "a13be13ddb8bd0c1f106132a3a69cc75f3bca321ec04f7999a09eaf9cc78ca30"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+                "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-unthreaded",
+            "files": "853f9b4842b93f32b55188745b9f554c25c332dc3d23752a6ef27a663fca1bb9",
+            "interpreter": {
+              "configuration": "5.38.2-unthreaded",
+              "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.38.2"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "prebuilt-xs",
+                "receipt": "a3b4d815b1e34f711447da5ad6e0a44e6e32564823fef57afc4b8cbe3550e5f2",
+                "trace": "9633cdd46854264744a33df531ada958eaa393f9e69dece73ffd2ca080372f4f"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-unthreaded",
+            "files": "ddfc3c8f15093ec13963e22565182d2517136ee4c0af5efa08ab6be47a74d038",
+            "interpreter": {
+              "configuration": "5.38.2-unthreaded",
+              "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.38.2"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                "operation": "generated-xs-only",
+                "receipt": "5c6c77ec4a5bf7ce8004bb2ecda111f815f4470a6d01718dde502628c3abaa5d",
+                "trace": "2776218b12b1246953028fe807eacc8acd85e839b5f703ac629b031d82036976"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+                "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+              }
+            }
+          }
+        ],
+        "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+      },
+      "group": {
+        "bounds": {
+          "perl": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "author:Recursive.lean": "897fa954a62ee01cdf51686ffcd8af7b2fde27ca77267740b66b092125af10d7",
+          "scripts/build-perl-toolchains.mjs": "e7986f05c4a800d403a26b8d97835bbe67e0c9fc8aaf4169f20ab9e505f00ae7",
+          "src/release/cpan-install-trace.mjs": "739eaa88212b02b6607601158c3a379c609e4f8e5d82abf50a837ece40e6634e",
+          "src/release/cpan-install.mjs": "1b19d72d6926f9b23ff7d5b6f325bc21c60934214d28cdd3f53e2c1fd819a10f",
+          "src/release/cpan-package.mjs": "1303ff514f6f00976e6805f10cb593b56d97f615043525a13e13dafbb0a7df77",
+          "tests/fixtures/onboarding/npm-recursive/Recursive.lean": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+          "tests/fixtures/onboarding/npm-recursive/lakefile.toml": "b239924759d92c81602411eff6fed58516504a385e430b0d766d87c5f4f63fc7",
+          "tests/fixtures/onboarding/npm-recursive/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/structured-types/recursive-perl-fixture.pl": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+          "tests/fixtures/structured-types/recursive-perl-package.pl": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+          "tests/helpers/checked-record-perl-install.mjs": "765361bbf6ad8e68fdfafa915aa52c015d9a7ca051db1ca53aaf7ce837449b0d",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/native-recursive-reviewed.mjs": "110c4cd45b95b3f0660cac0aae48f0db3af989b21e79fec83aa3baad75d3e439",
+          "tests/helpers/native-recursive-transport.mjs": "f6fa961b51501f6c287c614f351ad32746a3be82645517cd87d855e6fcbbc6eb",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "tests/helpers/perl-graph-packages.mjs": "9536866fe95e7066f76e730d981370675bc8288b1a72bfdce1a80f43db5d36b4",
+          "tests/helpers/recursive-fixture.mjs": "18973bd78828c2bf98b3cf26191f2ff1b5d8fa32ab1d16dad31374b59a928dbb",
+          "tests/perl-graph-package.test.mjs": "73ea2b3e8c2affb82ea7ebc1d236e8b832c2033cb1aba5c1558b46a2681bdab7",
+          "verifier:boundary.pl": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42"
+        },
+        "tools": {
+          "executables": {
+            "5.36.3-threaded": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+            "5.36.3-unthreaded": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+            "5.38.2-threaded": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+            "5.38.2-unthreaded": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e"
+          }
+        },
+        "trials": [
+          {
+            "original": "8d1f54697a16ede273ebe9ab40f03e81ec7fe6da722963b32e8e8ced7cb95784",
+            "semantic": "37a31406ab150cad26730501c42237c6888f0b232b1eb0c2ea3fd06e4ba85520"
+          },
+          {
+            "original": "1c4aa600fb2c9b89c424fb59f49c5ed00a9b20cfe8a402110d82c5b4fac3d6c2",
+            "semantic": "37a31406ab150cad26730501c42237c6888f0b232b1eb0c2ea3fd06e4ba85520"
+          }
+        ],
+        "verifier": "a0c95106423f842cd314edb77ccc353c702717ff"
+      },
+      "originals": {
+        "first": {
+          "component": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+          "installs": [
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "ef8e9009ec2b5360228e2ee4d92328255f2bc7d3440f265506800940a5644d4c",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "6d7b5c862629f42233a5f00aa2f19742255b0e149b28b3674b441403939a8e0c",
+                  "trace": "448b33d4cc360347801b3bb267e2ad69744dd7c172b0184ec59b489bfad13f8a"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                  "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "d33608f9ed2d1d49e613cc0b012efd3d8b1619794b990453f612ec37bb503f6a",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "045e38e90a2134d9385cc414b02911f4fe5153067eabc7fb617dea72b9b5f572",
+                  "trace": "fa55b1a5c55c7d36f249e8e4a568630c4d9e850c7d20fabe1772f50e25a6479b"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+                  "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "4885f80091a702bfec851ae891624847e4ac2448c5d28e0cd28b8f5b7a4d7ca6",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "8680eab1af7bced921d67121b2990aca506100714e398d7afa76706a0b88be22",
+                  "trace": "16a9f2b518de98b7389b02ae280963fde8dc4f4ba6a8c90e17237c6040182107"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                  "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "aed35b7c4cd7e403ab4aa20e167049c97d57bfa77751a7cc5a5ece34ec4c38f5",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "c56bb0097fe454fef3aba08e02f09bf68b6c246318d07f5530586d20a3442230",
+                  "trace": "1ff89ffa18c07f77e50d7d19463bf378fbeeb588a4f2a97beda46baf2f4020c0"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+                  "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "43b6e7299904555c6955938f691853174aab7b2b6ddaa2a66a43bc591a37331e",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "fd32b7afd1632528663b95d03fc1bca2868e65fec90a1363be40b1e2ab46722c",
+                  "trace": "6c7a45e2be5e78257b2ab150f9ce498181bc9b57d10bfedea5018efd6ac18266"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                  "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "34be9254e99e7b27dee738f956aa15144f2851220c1e243046fbd9b3885b971a",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "fe03d24421390d58994ec89e0f252a294e13ab3cc33ad2e91c2344430e91f576",
+                  "trace": "a13be13ddb8bd0c1f106132a3a69cc75f3bca321ec04f7999a09eaf9cc78ca30"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+                  "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "f9410273ac5ba70a5f8d1667c684834b62f391428dd46364a57b1a0a26bd1c71",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a3b4d815b1e34f711447da5ad6e0a44e6e32564823fef57afc4b8cbe3550e5f2",
+                  "trace": "9633cdd46854264744a33df531ada958eaa393f9e69dece73ffd2ca080372f4f"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                  "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "edb017aeb579dd96faa9110c83da2c950262b1bb4e284991466e3066e21e3ae9",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "5c6c77ec4a5bf7ce8004bb2ecda111f815f4470a6d01718dde502628c3abaa5d",
+                  "trace": "2776218b12b1246953028fe807eacc8acd85e839b5f703ac629b031d82036976"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+                  "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+                }
+              }
+            }
+          ],
+          "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "second": {
+          "component": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+          "installs": [
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "2ee9f99118178234abe13bc90584bbf002b400d746f349f23079c63a300ea067",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "6d7b5c862629f42233a5f00aa2f19742255b0e149b28b3674b441403939a8e0c",
+                  "trace": "448b33d4cc360347801b3bb267e2ad69744dd7c172b0184ec59b489bfad13f8a"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                  "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "74093d48f4199de5f6bc846d00a55073d413e43820f120b5ee2d9cad951cf479",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "045e38e90a2134d9385cc414b02911f4fe5153067eabc7fb617dea72b9b5f572",
+                  "trace": "fa55b1a5c55c7d36f249e8e4a568630c4d9e850c7d20fabe1772f50e25a6479b"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+                  "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "feae9ce149e3d5eafd529d75e6703c19dddd0537f542134276fc1919ce7ce5bf",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "8680eab1af7bced921d67121b2990aca506100714e398d7afa76706a0b88be22",
+                  "trace": "16a9f2b518de98b7389b02ae280963fde8dc4f4ba6a8c90e17237c6040182107"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                  "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "4d6b1f62635b771c2f7d5f4e8c42027ea386889342bc589567a4a2a5a0883619",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "c56bb0097fe454fef3aba08e02f09bf68b6c246318d07f5530586d20a3442230",
+                  "trace": "1ff89ffa18c07f77e50d7d19463bf378fbeeb588a4f2a97beda46baf2f4020c0"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+                  "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "c08ff8edb81781e7e595fab5340c62ccdcb89bb35b4b13f67db37619fa14a7c2",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "fd32b7afd1632528663b95d03fc1bca2868e65fec90a1363be40b1e2ab46722c",
+                  "trace": "6c7a45e2be5e78257b2ab150f9ce498181bc9b57d10bfedea5018efd6ac18266"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                  "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "61c8066e5a78f65c97232ecb52a7c029536238277640ad4bb94cea027c9349f2",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "fe03d24421390d58994ec89e0f252a294e13ab3cc33ad2e91c2344430e91f576",
+                  "trace": "a13be13ddb8bd0c1f106132a3a69cc75f3bca321ec04f7999a09eaf9cc78ca30"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+                  "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "81918a4218eaf8596337eb243c2cb34a740110b737b0cceeb37cb9cd0b8cf337",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a3b4d815b1e34f711447da5ad6e0a44e6e32564823fef57afc4b8cbe3550e5f2",
+                  "trace": "9633cdd46854264744a33df531ada958eaa393f9e69dece73ffd2ca080372f4f"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                  "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "53bd8ffad3c56015bdb4858df2d0dcf7232f6d2c134677c366d131f6de506e7e",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+                  "operation": "generated-xs-only",
+                  "receipt": "5c6c77ec4a5bf7ce8004bb2ecda111f815f4470a6d01718dde502628c3abaa5d",
+                  "trace": "2776218b12b1246953028fe807eacc8acd85e839b5f703ac629b031d82036976"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+                  "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+                }
+              }
+            }
+          ],
+          "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        }
+      },
+      "packages": {
+        "component": {
+          "archive": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790",
+          "bindingRuntime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "files": "c82226eaf755c75c99eda7b25d728b6c43c4740e3d7ec2e28cf90f64744c09ff",
+          "manifest": "e7013d589c6a1b55c6dc08a50608f4623c2015a07977c1c5ac7557078b9e3f30",
+          "module": "59dcad5b38ff97888eac75faca895722886a36df1470101b98f3e2905a189e88",
+          "name": "LeanBridge-Recursive",
+          "prebuilt": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "5966e008ffc899579fdfb7c1359d15295da49dc820ce6047f50e41fde811f118"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "28d66545c0cce6cb719284c3b30d734054ea021e93291f78650fc98689561770"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "14579cd01a5fa724b1556b154fa47d2b25923448d534ae6b649808a32cd34469"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "6e9b3d630017e0715eba401e540cb719ef8a4a25f2445f1d306e04af86902fa7"
+            }
+          ],
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "version": "0.001",
+          "xs": "418d75a5dbf8bf928e702ebfa9312b84ab8824b1c87f30e6749872261e755092"
+        },
+        "interpreters": {
+          "5.36.3-threaded": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+          "5.36.3-unthreaded": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+          "5.38.2-threaded": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+          "5.38.2-unthreaded": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "bindingRuntime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "files": "2a9a9d9f1008f11c4efe0d74930197a2628ae6c8c0dec3108f4c39f9728b55d0",
+          "manifest": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad",
+          "name": "LeanBridge-Runtime",
+          "prebuilt": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "360177332351dfea1cb60940ea4ba0eeb714d706445cb8ad9a86d3391892fc62"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "a53030a90cf528ad65936117e69291d63abd1b053d4bb6d3675dc54b6834fd40"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "5bbb1b3343aa1b39683cb4672a233692b3a24de3cafd5ed7d86bfc0d79f83446"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "f80d2047c7a76147589b99e7b9fdfe89c6a2dadcac6215bf6df14b92019619fe"
+            }
+          ],
+          "requires": [],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      },
+      "release": {
+        "archives": {
+          "component": {
+            "bytes": 1000988,
+            "path": "archives/LeanBridge-Recursive-0.001.tar.gz",
+            "sha256": "82db236025a3cc401b3aff7111eb24304f01004a63e2f2488d7011d6379c2790"
+          },
+          "runtime": {
+            "bytes": 51423155,
+            "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+          }
+        },
+        "binding": "460bc30b090fc556e4f3fd15ea585bd4b040c32a73abe099361db313936dd5c5",
+        "contract": {
+          "sites": [
+            {
+              "declaration": "lean:Recursive.envelope",
+              "member": "tree",
+              "position": "field",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive"
+            }
+          ],
+          "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+        },
+        "model": "d883e50348e96a9c3296bf4941471670a88f09b5010ad3169fd25948af6443b0",
+        "receipt": "d45075afe0a437fe533d20c1cf6c06ed9b20206b2490a3d9fbf48ff9a0993db4",
+        "sourceTree": "70f85b399c89fceb28d41508c378396ff8f1201d14b8094332419869b184645b"
+      },
+      "runtimeModule": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+      "upload": {
+        "bytes": 106553313,
+        "digest": "sha256:6ff23a634589a44a4cdac0b6810838569f5c47ab152e742271716d781d0716d0",
+        "id": 16341701946
+      }
+    },
+    "reviewed-ir": {
+      "fresh": {
+        "component": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+        "installs": [
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-threaded",
+            "files": "0eae78f4afa51d089fd564db804c65e61e0e7a368038b764428315ec169932fe",
+            "interpreter": {
+              "configuration": "5.36.3-threaded",
+              "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.36.3"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "prebuilt-xs",
+                "receipt": "6d7b5c862629f42233a5f00aa2f19742255b0e149b28b3674b441403939a8e0c",
+                "trace": "448b33d4cc360347801b3bb267e2ad69744dd7c172b0184ec59b489bfad13f8a"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-threaded",
+            "files": "b2e821a533b7b2b122109a9649e3629e55c055015f5e84b8ec9b8f2b9a1178b5",
+            "interpreter": {
+              "configuration": "5.36.3-threaded",
+              "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.36.3"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "generated-xs-only",
+                "receipt": "045e38e90a2134d9385cc414b02911f4fe5153067eabc7fb617dea72b9b5f572",
+                "trace": "fa55b1a5c55c7d36f249e8e4a568630c4d9e850c7d20fabe1772f50e25a6479b"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+                "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-unthreaded",
+            "files": "780a70a729a7b2bc84a5d7d111390ac3fef10f83d45c7189559e5ed69e60828f",
+            "interpreter": {
+              "configuration": "5.36.3-unthreaded",
+              "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.36.3"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "prebuilt-xs",
+                "receipt": "8680eab1af7bced921d67121b2990aca506100714e398d7afa76706a0b88be22",
+                "trace": "16a9f2b518de98b7389b02ae280963fde8dc4f4ba6a8c90e17237c6040182107"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.36.3-unthreaded",
+            "files": "5fded6c19ed86b6c5e0f528d8ba94ce57a6c700b1a4b6ac351c8b87925dbe2aa",
+            "interpreter": {
+              "configuration": "5.36.3-unthreaded",
+              "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.36.3"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.36.3",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "generated-xs-only",
+                "receipt": "c56bb0097fe454fef3aba08e02f09bf68b6c246318d07f5530586d20a3442230",
+                "trace": "1ff89ffa18c07f77e50d7d19463bf378fbeeb588a4f2a97beda46baf2f4020c0"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+                "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-threaded",
+            "files": "075e90433d5bacd602e98799d1e038d194a0a8b19e5705d672799421a13a8daf",
+            "interpreter": {
+              "configuration": "5.38.2-threaded",
+              "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.38.2"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "prebuilt-xs",
+                "receipt": "fd32b7afd1632528663b95d03fc1bca2868e65fec90a1363be40b1e2ab46722c",
+                "trace": "6c7a45e2be5e78257b2ab150f9ce498181bc9b57d10bfedea5018efd6ac18266"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-threaded",
+            "files": "4a439cf900a8558d3be62ceeda5deb831b10b5421dfc87d0cb13c1a2265b419b",
+            "interpreter": {
+              "configuration": "5.38.2-threaded",
+              "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+              "identity": {
+                "archname": "x86_64-linux-thread-multi",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": "define",
+                "usemultiplicity": "define",
+                "version": "5.38.2"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 213,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 1,
+                "threaded": true,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "generated-xs-only",
+                "receipt": "fe03d24421390d58994ec89e0f252a294e13ab3cc33ad2e91c2344430e91f576",
+                "trace": "a13be13ddb8bd0c1f106132a3a69cc75f3bca321ec04f7999a09eaf9cc78ca30"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+                "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-unthreaded",
+            "files": "3c9ab377977fe9d69de7ea42970515cd4d9d1647c49f42bcfc9f2cddca465e40",
+            "interpreter": {
+              "configuration": "5.38.2-unthreaded",
+              "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.38.2"
+              }
+            },
+            "mode": "prebuilt-only",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "prebuilt-xs",
+                "receipt": "a3b4d815b1e34f711447da5ad6e0a44e6e32564823fef57afc4b8cbe3550e5f2",
+                "trace": "9633cdd46854264744a33df531ada958eaa393f9e69dece73ffd2ca080372f4f"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "prebuilt-xs",
+                "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+              }
+            }
+          },
+          {
+            "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+            "cold": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "configuration": "5.38.2-unthreaded",
+            "files": "4fa73f34b397a65cef6936f5988517b1a0db52a2658c82d724c44878723d70b4",
+            "interpreter": {
+              "configuration": "5.38.2-unthreaded",
+              "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+              "identity": {
+                "archname": "x86_64-linux",
+                "ivsize": "8",
+                "ptrsize": "8",
+                "useithreads": null,
+                "usemultiplicity": null,
+                "version": "5.38.2"
+              }
+            },
+            "mode": "build-xs",
+            "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+            "relocated": {
+              "boundary": {
+                "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                "cycle": "rejected",
+                "empty": 0,
+                "nested": 12,
+                "recovered": 0,
+                "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+              },
+              "result": {
+                "checks": 212,
+                "exports": 18,
+                "perl": "5.38.2",
+                "pointerBits": 64,
+                "threadRejections": 0,
+                "threaded": false,
+                "wordBits": 64
+              }
+            },
+            "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+            "traces": {
+              "component": {
+                "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                "operation": "generated-xs-only",
+                "receipt": "5c6c77ec4a5bf7ce8004bb2ecda111f815f4470a6d01718dde502628c3abaa5d",
+                "trace": "2776218b12b1246953028fe807eacc8acd85e839b5f703ac629b031d82036976"
+              },
+              "runtime": {
+                "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                "operation": "generated-xs-only",
+                "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+                "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+              }
+            }
+          }
+        ],
+        "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+      },
+      "group": {
+        "bounds": {
+          "perl": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42"
+        },
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "author:Recursive.lean": "897fa954a62ee01cdf51686ffcd8af7b2fde27ca77267740b66b092125af10d7",
+          "scripts/build-perl-toolchains.mjs": "e7986f05c4a800d403a26b8d97835bbe67e0c9fc8aaf4169f20ab9e505f00ae7",
+          "src/release/cpan-install-trace.mjs": "739eaa88212b02b6607601158c3a379c609e4f8e5d82abf50a837ece40e6634e",
+          "src/release/cpan-install.mjs": "1b19d72d6926f9b23ff7d5b6f325bc21c60934214d28cdd3f53e2c1fd819a10f",
+          "src/release/cpan-package.mjs": "1303ff514f6f00976e6805f10cb593b56d97f615043525a13e13dafbb0a7df77",
+          "tests/fixtures/onboarding/npm-recursive/Recursive.lean": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+          "tests/fixtures/onboarding/npm-recursive/lakefile.toml": "b239924759d92c81602411eff6fed58516504a385e430b0d766d87c5f4f63fc7",
+          "tests/fixtures/onboarding/npm-recursive/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/structured-types/recursive-perl-fixture.pl": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+          "tests/fixtures/structured-types/recursive-perl-package.pl": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+          "tests/helpers/checked-record-perl-install.mjs": "765361bbf6ad8e68fdfafa915aa52c015d9a7ca051db1ca53aaf7ce837449b0d",
+          "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+          "tests/helpers/native-recursive-reviewed.mjs": "110c4cd45b95b3f0660cac0aae48f0db3af989b21e79fec83aa3baad75d3e439",
+          "tests/helpers/native-recursive-transport.mjs": "f6fa961b51501f6c287c614f351ad32746a3be82645517cd87d855e6fcbbc6eb",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "tests/helpers/perl-graph-packages.mjs": "9536866fe95e7066f76e730d981370675bc8288b1a72bfdce1a80f43db5d36b4",
+          "tests/helpers/recursive-fixture.mjs": "18973bd78828c2bf98b3cf26191f2ff1b5d8fa32ab1d16dad31374b59a928dbb",
+          "tests/perl-graph-package.test.mjs": "73ea2b3e8c2affb82ea7ebc1d236e8b832c2033cb1aba5c1558b46a2681bdab7",
+          "verifier:boundary.pl": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42"
+        },
+        "tools": {
+          "executables": {
+            "5.36.3-threaded": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+            "5.36.3-unthreaded": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+            "5.38.2-threaded": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+            "5.38.2-unthreaded": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e"
+          }
+        },
+        "trials": [
+          {
+            "original": "6f4b4bd4bb7daf834faa9b366e061b272e4bd50bc2e89cda71ac2864ff8131a5",
+            "semantic": "7d5566652997bdb5cc0f24664541ff6ff36747b37aed304a9f7db6c73acbf270"
+          },
+          {
+            "original": "35f14eff676adda5b80010c812ebfe602ce3c176d3aacabdd01811968199fc1d",
+            "semantic": "7d5566652997bdb5cc0f24664541ff6ff36747b37aed304a9f7db6c73acbf270"
+          }
+        ],
+        "verifier": "a0c95106423f842cd314edb77ccc353c702717ff"
+      },
+      "originals": {
+        "first": {
+          "component": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+          "installs": [
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "1fac04442b0f6f03e5198f081d43a3c0467b7875b6c8f1dea9a492bf4ae29e0f",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "6d7b5c862629f42233a5f00aa2f19742255b0e149b28b3674b441403939a8e0c",
+                  "trace": "448b33d4cc360347801b3bb267e2ad69744dd7c172b0184ec59b489bfad13f8a"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                  "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "b9a7a7f08fbdd35844f054a93074f140a5c38c75e45f4fe783637b148bcab25c",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "045e38e90a2134d9385cc414b02911f4fe5153067eabc7fb617dea72b9b5f572",
+                  "trace": "fa55b1a5c55c7d36f249e8e4a568630c4d9e850c7d20fabe1772f50e25a6479b"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+                  "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "18bc8abdf06c3424ad15dbbc24d7999dc0834a690cf9b10f3d87ea7ed73fa33e",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "8680eab1af7bced921d67121b2990aca506100714e398d7afa76706a0b88be22",
+                  "trace": "16a9f2b518de98b7389b02ae280963fde8dc4f4ba6a8c90e17237c6040182107"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                  "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "5e9ac369e83d8957c295eb0217e855eb2133331e3e2eb30fe4c7b361aa986193",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "c56bb0097fe454fef3aba08e02f09bf68b6c246318d07f5530586d20a3442230",
+                  "trace": "1ff89ffa18c07f77e50d7d19463bf378fbeeb588a4f2a97beda46baf2f4020c0"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+                  "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "5a26ddbabc9f8cc7461128c2e15e993e1284e2d5551d64516d1a6719772e7cd4",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "fd32b7afd1632528663b95d03fc1bca2868e65fec90a1363be40b1e2ab46722c",
+                  "trace": "6c7a45e2be5e78257b2ab150f9ce498181bc9b57d10bfedea5018efd6ac18266"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                  "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "414c0b8b7e4fd944d1c444a5514efb711cc5ff964fe1b7c7ff63f0c6264f280f",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "fe03d24421390d58994ec89e0f252a294e13ab3cc33ad2e91c2344430e91f576",
+                  "trace": "a13be13ddb8bd0c1f106132a3a69cc75f3bca321ec04f7999a09eaf9cc78ca30"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+                  "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "c24026cc88f1f6746df28d85a75be9aec8f46eeb28d20690b47919736007d777",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a3b4d815b1e34f711447da5ad6e0a44e6e32564823fef57afc4b8cbe3550e5f2",
+                  "trace": "9633cdd46854264744a33df531ada958eaa393f9e69dece73ffd2ca080372f4f"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                  "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "9cf472822927ebca995f84e19c576e7f6443ee82a4349ba3357135db81d10fcb",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "5c6c77ec4a5bf7ce8004bb2ecda111f815f4470a6d01718dde502628c3abaa5d",
+                  "trace": "2776218b12b1246953028fe807eacc8acd85e839b5f703ac629b031d82036976"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+                  "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+                }
+              }
+            }
+          ],
+          "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        },
+        "second": {
+          "component": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+          "installs": [
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "c10c3def3126bc18a5b4aedab51cbe2cfa2f0c3acc3b8ddb65aa1ed2db52bc9d",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "6d7b5c862629f42233a5f00aa2f19742255b0e149b28b3674b441403939a8e0c",
+                  "trace": "448b33d4cc360347801b3bb267e2ad69744dd7c172b0184ec59b489bfad13f8a"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                  "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-threaded",
+              "files": "c5a8312125f7f699fa643ae6193d7412bab78283b7b64972b59f6271d7c8be74",
+              "interpreter": {
+                "configuration": "5.36.3-threaded",
+                "executableSha256": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "045e38e90a2134d9385cc414b02911f4fe5153067eabc7fb617dea72b9b5f572",
+                  "trace": "fa55b1a5c55c7d36f249e8e4a568630c4d9e850c7d20fabe1772f50e25a6479b"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "f64dda5e9fab607af87d99817ebb07d47e4c063c47c4f6ed93cc87d45a7116e6",
+                  "trace": "64a4d9d2c4296124cbaa97657297423ff1437e0d66c4ffef7df1a7625c1dcb53"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "020062a4ed4cd6cbc6c072f7fb3d620ec8a6aec49ad1da39e72b6a554e6d2ae5",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "8680eab1af7bced921d67121b2990aca506100714e398d7afa76706a0b88be22",
+                  "trace": "16a9f2b518de98b7389b02ae280963fde8dc4f4ba6a8c90e17237c6040182107"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                  "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.36.3-unthreaded",
+              "files": "62d7978938ed29887a6cba4b7bf01b68ffa1e8426b855d245952f515e9220624",
+              "interpreter": {
+                "configuration": "5.36.3-unthreaded",
+                "executableSha256": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.36.3"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.36.3",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "c56bb0097fe454fef3aba08e02f09bf68b6c246318d07f5530586d20a3442230",
+                  "trace": "1ff89ffa18c07f77e50d7d19463bf378fbeeb588a4f2a97beda46baf2f4020c0"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "214db680cb08ec681ba753b65fb31ea55fd03b23b2a3a369203a560a7aa81362",
+                  "trace": "29bc1d74479c0ea4f07e28ada8b9969b89e497e97a90bf46b8ad62896eeb61ba"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "94011b70c35e9e158d0ec3853136b8308f7f839b5bd26f37f3f8d17c4715394a",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "fd32b7afd1632528663b95d03fc1bca2868e65fec90a1363be40b1e2ab46722c",
+                  "trace": "6c7a45e2be5e78257b2ab150f9ce498181bc9b57d10bfedea5018efd6ac18266"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                  "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-threaded",
+              "files": "33a7adb6023f507107663ddacf49fc57639139959cb803f772f1bbb95a56ff25",
+              "interpreter": {
+                "configuration": "5.38.2-threaded",
+                "executableSha256": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+                "identity": {
+                  "archname": "x86_64-linux-thread-multi",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": "define",
+                  "usemultiplicity": "define",
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux-thread-multi/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux-thread-multi/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 213,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 1,
+                  "threaded": true,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "fe03d24421390d58994ec89e0f252a294e13ab3cc33ad2e91c2344430e91f576",
+                  "trace": "a13be13ddb8bd0c1f106132a3a69cc75f3bca321ec04f7999a09eaf9cc78ca30"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "fc6114e17f29e9ac2240e5414aeeb2fd306d3e4f90db5ed2edf4c89d788d35fc",
+                  "trace": "37201dc163a0d83a914b593bc4ea26d8a7b3a3696dd2ea64593e34e07857149c"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "c815ed2d614d078091ccfdc08a18cd6b4efaa3485693ee0f085a75790b2d6f1b",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "prebuilt-only",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a3b4d815b1e34f711447da5ad6e0a44e6e32564823fef57afc4b8cbe3550e5f2",
+                  "trace": "9633cdd46854264744a33df531ada958eaa393f9e69dece73ffd2ca080372f4f"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "prebuilt-xs",
+                  "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                  "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+                }
+              }
+            },
+            {
+              "caller": "37de623441cda1fa42807501370a5cde21887f05d543489477ccec96c69c71cd",
+              "cold": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "configuration": "5.38.2-unthreaded",
+              "files": "5c924b60ca5fe818984c4aaccefff2638425868accbba0fc75bb16bb982514e8",
+              "interpreter": {
+                "configuration": "5.38.2-unthreaded",
+                "executableSha256": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e",
+                "identity": {
+                  "archname": "x86_64-linux",
+                  "ivsize": "8",
+                  "ptrsize": "8",
+                  "useithreads": null,
+                  "usemultiplicity": null,
+                  "version": "5.38.2"
+                }
+              },
+              "mode": "build-xs",
+              "probe": "a56ce7852b0f7df61df1e7bb80a463b014732677a32f5d5eca774c236e848d42",
+              "relocated": {
+                "boundary": {
+                  "api": "x86_64-linux/LeanBridge/Recursive.pm",
+                  "cycle": "rejected",
+                  "empty": 0,
+                  "nested": 12,
+                  "recovered": 0,
+                  "runtime": "x86_64-linux/LeanBridge/Runtime.pm"
+                },
+                "result": {
+                  "checks": 212,
+                  "exports": 18,
+                  "perl": "5.38.2",
+                  "pointerBits": 64,
+                  "threadRejections": 0,
+                  "threaded": false,
+                  "wordBits": 64
+                }
+              },
+              "setup": "713d1271699e40058a711f7502516aab589c55cacfc1a3c35b5d41945d50ee78",
+              "traces": {
+                "component": {
+                  "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+                  "operation": "generated-xs-only",
+                  "receipt": "5c6c77ec4a5bf7ce8004bb2ecda111f815f4470a6d01718dde502628c3abaa5d",
+                  "trace": "2776218b12b1246953028fe807eacc8acd85e839b5f703ac629b031d82036976"
+                },
+                "runtime": {
+                  "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                  "operation": "generated-xs-only",
+                  "receipt": "c80f20fd26fa0cbe4222bb27c7646c0b4069ab776648d1bc073901eda447fb9d",
+                  "trace": "5861ea98e33a159e3551ed6bd36fb1365dfe0f4c641dd928549424faa5a1ed98"
+                }
+              }
+            }
+          ],
+          "runtime": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+        }
+      },
+      "packages": {
+        "component": {
+          "archive": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32",
+          "bindingRuntime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "files": "fa960c954d3d4e0dbcbc07a5f1577163d1df64a6810d5f959a66988b30701cde",
+          "manifest": "cdcc9fba8575e155aa5ce0c3bb9b30350d40b5111228e6870f35ef4401947a87",
+          "module": "59dcad5b38ff97888eac75faca895722886a36df1470101b98f3e2905a189e88",
+          "name": "LeanBridge-Recursive",
+          "prebuilt": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "5966e008ffc899579fdfb7c1359d15295da49dc820ce6047f50e41fde811f118"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "28d66545c0cce6cb719284c3b30d734054ea021e93291f78650fc98689561770"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "14579cd01a5fa724b1556b154fa47d2b25923448d534ae6b649808a32cd34469"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "6e9b3d630017e0715eba401e540cb719ef8a4a25f2445f1d306e04af86902fa7"
+            }
+          ],
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "version": "0.001",
+          "xs": "418d75a5dbf8bf928e702ebfa9312b84ab8824b1c87f30e6749872261e755092"
+        },
+        "interpreters": {
+          "5.36.3-threaded": "f4fa397a1f35be282278faa73a9fc0dad10379a4127debfc90719eb55c7204df",
+          "5.36.3-unthreaded": "cc567bb2c81514c8fc70b9218941414e92ee5eccb1cedae3d07a0b477b0fd079",
+          "5.38.2-threaded": "ea68ec5d584e08aaa87fd12340d0c3c19c12da95314601b222349c8a61352e14",
+          "5.38.2-unthreaded": "321f14ae609173fba968008ef6bcf99aa0ab46199ee20bc628ca75aace2c211e"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "bindingRuntime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "files": "2a9a9d9f1008f11c4efe0d74930197a2628ae6c8c0dec3108f4c39f9728b55d0",
+          "manifest": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad",
+          "name": "LeanBridge-Runtime",
+          "prebuilt": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "360177332351dfea1cb60940ea4ba0eeb714d706445cb8ad9a86d3391892fc62"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "a53030a90cf528ad65936117e69291d63abd1b053d4bb6d3675dc54b6834fd40"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "5bbb1b3343aa1b39683cb4672a233692b3a24de3cafd5ed7d86bfc0d79f83446"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "payload": "f80d2047c7a76147589b99e7b9fdfe89c6a2dadcac6215bf6df14b92019619fe"
+            }
+          ],
+          "requires": [],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      },
+      "release": {
+        "archives": {
+          "component": {
+            "bytes": 1008412,
+            "path": "archives/LeanBridge-Recursive-0.001.tar.gz",
+            "sha256": "fb36847585e78913a94ea7336edc3134d1c36500a263aa0bf432a5fc4aba5e32"
+          },
+          "runtime": {
+            "bytes": 51423155,
+            "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+          }
+        },
+        "binding": "48908b28ac0626830da5a317923b1d37f385a96f14d184d0ba804c2669363608",
+        "contract": {
+          "sites": [
+            {
+              "declaration": "lean:Recursive.envelope",
+              "member": "tree",
+              "position": "field",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive"
+            }
+          ],
+          "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+        },
+        "model": "d8ba8d604a36926a5e9d4478ff9d2aba2a872814921b9a3b04f7cd3704ac8274",
+        "receipt": "cb700324fc9072ce2eb0388f7aec7a05f3f0155553ad1943f34b416f0bd07d21",
+        "sourceTree": "09580082a46ad2e09db0e5244470db2efc73d9828a80c82ad50ec91e8a41165c"
+      },
+      "runtimeModule": "d5efe66811ce1c7b88fae2cbb31325f7546e80bd2d1e7801cc1071ff1db5aec6",
+      "upload": {
+        "bytes": 107146481,
+        "digest": "sha256:496c19269430c38333c1abf012272aa23b800db2ceb640fc3b710d015cababb6",
+        "id": 16342076324
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-cpan-recursive-envelope-field"
+}

@@ -1,0 +1,134 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "5682591eece6f427bec65652d7c6a73d9c9a0e64674c158cdf54a34205cb65a5",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 155567877,
+    "conclusion": "failure",
+    "digest": "sha256:723d3ce4a73aa9cbc75ca95a622845f7b28418d5a8df58b2ac2c42c8c74cae11",
+    "job": 147488683086,
+    "run": 48069626314,
+    "upload": 16172665979
+  },
+  "log": "58ae7b6fe2b9ead29bd7d68182cf45b47b00b1b400e7430c357cf45333c38fbc",
+  "observations": "639d676684c636f24113f69a4679f7e29061e8838c96428720ac2e76ff47b3c2",
+  "originals": {
+    "first": {
+      "build": {
+        "ordinary": "223b1fc90363f8086d645ea15538099f3fdfd3c6c5913aef9078ab25ec2d608c",
+        "reviewed": "d0db5360ef5e81ccd3988f8a511fb79f778b93dccd6a60fad32ae54646fbb5e2",
+        "tap": "d170ab2903ee454562de8c7947dbab90ef07f98666b35821921346313d050066"
+      },
+      "observations": "639d676684c636f24113f69a4679f7e29061e8838c96428720ac2e76ff47b3c2",
+      "replay": {
+        "ordinary": "223b1fc90363f8086d645ea15538099f3fdfd3c6c5913aef9078ab25ec2d608c",
+        "reviewed": "d0db5360ef5e81ccd3988f8a511fb79f778b93dccd6a60fad32ae54646fbb5e2",
+        "tap": "99fea393a0739094d56b4e9d479578f27ea31faae9bc6354284270bcfe0d0785"
+      }
+    },
+    "second": {
+      "build": {
+        "ordinary": "223b1fc90363f8086d645ea15538099f3fdfd3c6c5913aef9078ab25ec2d608c",
+        "reviewed": "d0db5360ef5e81ccd3988f8a511fb79f778b93dccd6a60fad32ae54646fbb5e2",
+        "tap": "6f5fd677cbc490b16e3c0316ebf86f27e6ddfe2133ec6644c0282717820d2408"
+      },
+      "observations": "639d676684c636f24113f69a4679f7e29061e8838c96428720ac2e76ff47b3c2",
+      "replay": {
+        "ordinary": "223b1fc90363f8086d645ea15538099f3fdfd3c6c5913aef9078ab25ec2d608c",
+        "reviewed": "d0db5360ef5e81ccd3988f8a511fb79f778b93dccd6a60fad32ae54646fbb5e2",
+        "tap": "63027baa3c49e01fecdac489fd9055b2cb390320f9fd7ab1693c0e085d0b086c"
+      }
+    }
+  },
+  "packages": [
+    {
+      "archive": "ecfb46156a867235e0ef653842bf92e2975be5dd16b384151fc7a5e6dae9b165",
+      "component": "ae39347646b311ce5402c4415c0fddbb465a463b05032a422b627424ce0e6631",
+      "elaboration": "0e34abc80d00c12cf87475099812fc01ff42b59fb3031762c674a5f32525b1fe",
+      "manifest": "112e56d5ac4576272bd408e7961a57b4597fb4aeb5d9b5824355a419e27d73a7",
+      "model": "08be93d29a62513fd307d37ff9156e0b575827d3c32508123a0f5f6da868eb55",
+      "route": "ordinary"
+    },
+    {
+      "archive": "bc5a46f62059e9b8d84ba29f18b28d197d0adfcaf24b2d4ff0a7b5af1cb8e0ad",
+      "component": "17c07736166eb763a034122779ed085270d6b7d4a4fceca0e90ff3b768b07baa",
+      "elaboration": "4ef0dfcc2904af3e43122aa612a1ec65c35a55454d36a3d3a3bea585844a055c",
+      "manifest": "18cdd673e40188df9f2500ea1b6093d086d43168fe15efc1465a4570c1d45532",
+      "model": "5e329992f46e8da04b99d1b0b23430bea75b16d7fa3174be12f94d3e3941c0be",
+      "route": "peer"
+    },
+    {
+      "archive": "3e38124c856aad94edce77771e1ddc11809b4ec0f9d3a88151bc421a732a431d",
+      "component": "3e1cb9c397a587aff30a76ea40c2df93fde848e1f8b4888cea67018026fd2a5f",
+      "elaboration": "98c671234fb76a8f2cab1a5c3164cfd5bed7cadcda7feb6404a8312c7d27d994",
+      "manifest": "b2ecc84c88090724ca774d322f9775b25e557c3330df859fdcb8371eee0a0a7b",
+      "model": "08be93d29a62513fd307d37ff9156e0b575827d3c32508123a0f5f6da868eb55",
+      "route": "reviewed"
+    }
+  ],
+  "routes": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51763778,
+          "path": "archives/workshop-1.0.0-cpp.tar.gz",
+          "sha256": "ecfb46156a867235e0ef653842bf92e2975be5dd16b384151fc7a5e6dae9b165"
+        }
+      ],
+      "binding": "55125beb21e3dcb552fa53fa9d20e2adeb75c0cfb2d51f10873884a8147b0310",
+      "profile": "native-cpp-host-v1",
+      "receipt": "86761b0613e8feb9b26a07db6abe8f79ba47083f5b0e0816153bbf8da9968b8d",
+      "review": null,
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "aa368e6c74225c726e9aa122d6a646814dd01d413457c21f467530ed29c5c56e"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51763711,
+          "path": "archives/peer-1.0.0-cpp.tar.gz",
+          "sha256": "bc5a46f62059e9b8d84ba29f18b28d197d0adfcaf24b2d4ff0a7b5af1cb8e0ad"
+        }
+      ],
+      "binding": "9f907553d7eee155525c595b19cdffc565d074f42382a3f437ab99de973f9920",
+      "profile": "native-cpp-host-v1",
+      "receipt": "ece55be0029cb67e75e1a55b82b23e0e13ba75c862011d20a3fd8d40b44cb501",
+      "review": null,
+      "route": "peer",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "997efd04b3288d230b1d6798a11cd51b929d2c8399c61dc96dfde6b9107426ff"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51763855,
+          "path": "archives/workshop-1.0.0-cpp.tar.gz",
+          "sha256": "3e38124c856aad94edce77771e1ddc11809b4ec0f9d3a88151bc421a732a431d"
+        }
+      ],
+      "binding": "55125beb21e3dcb552fa53fa9d20e2adeb75c0cfb2d51f10873884a8147b0310",
+      "profile": "native-cpp-host-v1",
+      "receipt": "92487d44dd401a9ae646a619f65412a60d57e75775736dc69f653cacddb5a90d",
+      "review": "08be93d29a62513fd307d37ff9156e0b575827d3c32508123a0f5f6da868eb55",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "854ad4ca5d3799938832d40ac97ded6b898e320c31947c3aa2de730936d7a4da"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-io",
+  "source": "ffabb4833d7e97ffc085724fbd2ab303a629567e7c39b5ace95c1fa8ba0f8221",
+  "suite": "workshop-cpp",
+  "target": "cpp",
+  "toolchain": "0feadb6cd6530f4c14fcce54b7ba4829a825786c839e61278fe48a941f7358f1",
+  "verifier": "716ea0bbc64f69dae03ce7e48ab55356c4dfbcca",
+  "versions": {
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "cmake": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "cxx": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "glibc": "glibc 2.39",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5"
+  }
+}

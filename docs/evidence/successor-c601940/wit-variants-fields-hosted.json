@@ -1,0 +1,614 @@
+{
+  "comparison": "d2eb46bc5f8184aeb0cd08d49bda3b1004c3cc272207c720f873448c065a1cf3",
+  "harness": "58f235fdb9d5a3a32e79409eaeca43f3424f4fb7",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 123098870,
+    "digest": "sha256:047afebd8ff0197ad22e2f8961f4d1cfc60378c722b505d4c969234920091133",
+    "job": 150440659549,
+    "log": "7ed1d60a1c07d51e5d3b633c2a2c90db9e79c483b9ef46820f30c5e7d7afba71",
+    "run": 48915292110,
+    "upload": 16590198915
+  },
+  "positions": [
+    "wit-wasi/variant/ordinary-source/field",
+    "wit-wasi/variant/reviewed-ir/field"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "rows": [
+    {
+      "archive": {
+        "bytes": 59594271,
+        "path": "archives/variants-1.0.0-wit-wasi.tar.gz",
+        "sha256": "977b7eab0f7f7ac6f0b30ae1ea9324f9e4df2f6b1d5403f3bab7260350f0dcda"
+      },
+      "binding": "de717751acb819d8a50f1c42fdc7f7bc8bc6a2ee26df1a23366e0c2d1c48d78b",
+      "component": "1de48a427e25bf08e5c4468e7ba8c359b95c9ff5c20aa6641773c2dd6f50f55f",
+      "contract": "1d9a22619ff535d4793ebdda66a48b14ec2681e5412251884345ebf14e45789b",
+      "manifest": "1e75afae41a1d6e718800ced07589ece817737b3acbc176c2cbba79b8814a0f9",
+      "model": "fe9bf2f9f4ffbcdb51ce9ae66b5591ec683bc0656cf29e6071a95bf928243cb3",
+      "providers": {
+        "libcomponent_ff2699bd8e78670677f5.so": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libvariants.so": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129",
+        "libvariants_wasmtime.so": "72d72b331a8c4ab3e60a0ddf387a2d5574dfa484774b19373b670c8966692ed5",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "7944f1acd734237f50b09d9060c20677ccedfaa90c7023575800c9b9c0facfe8",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "fb68c45fa449b33048139aa83cbcca82142363ad1a111993c41377392afe01fc",
+      "trials": [
+        {
+          "author": "bd85502788bd14a53bae465831cbb8192d7c844af9cbf03faf7974c01fb9e873",
+          "clients": {
+            "original": {
+              "binary": "5d7ce6c90511b1b35fda3b021484000a29f911e85827cb3c6bb0a423a7e072cb",
+              "source": "6ba07ce06b8a1fd6ff2377778502e79398beea788f7b1126f8aea0616e6c3318",
+              "stages": {
+                "installed": {
+                  "binary": "5d7ce6c90511b1b35fda3b021484000a29f911e85827cb3c6bb0a423a7e072cb",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "installed/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "installed/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "installed/lib/libvariants_wasmtime.so",
+                      "sha256": "72d72b331a8c4ab3e60a0ddf387a2d5574dfa484774b19373b670c8966692ed5"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "moved": {
+                  "binary": "5d7ce6c90511b1b35fda3b021484000a29f911e85827cb3c6bb0a423a7e072cb",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "72d72b331a8c4ab3e60a0ddf387a2d5574dfa484774b19373b670c8966692ed5"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "reoccupied": {
+                  "binary": "5d7ce6c90511b1b35fda3b021484000a29f911e85827cb3c6bb0a423a7e072cb",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "72d72b331a8c4ab3e60a0ddf387a2d5574dfa484774b19373b670c8966692ed5"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "fa18f70d25df5a0dfe9168b987b94c8915f4fb3102b88569b6862016b87c4090"
+        },
+        {
+          "author": "210dda47066122c441f78d7a8d9b7172d96f19b4fd2be379663c140ebea6aa68",
+          "clients": {
+            "original": {
+              "binary": "a2e9a937db6d947f0505cf2ebd3c6b62f787f8ae2069d23368259d2455c67df7",
+              "source": "6ba07ce06b8a1fd6ff2377778502e79398beea788f7b1126f8aea0616e6c3318",
+              "stages": {
+                "installed": {
+                  "binary": "a2e9a937db6d947f0505cf2ebd3c6b62f787f8ae2069d23368259d2455c67df7",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "installed/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "installed/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "installed/lib/libvariants_wasmtime.so",
+                      "sha256": "72d72b331a8c4ab3e60a0ddf387a2d5574dfa484774b19373b670c8966692ed5"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "moved": {
+                  "binary": "a2e9a937db6d947f0505cf2ebd3c6b62f787f8ae2069d23368259d2455c67df7",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "72d72b331a8c4ab3e60a0ddf387a2d5574dfa484774b19373b670c8966692ed5"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "reoccupied": {
+                  "binary": "a2e9a937db6d947f0505cf2ebd3c6b62f787f8ae2069d23368259d2455c67df7",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "72d72b331a8c4ab3e60a0ddf387a2d5574dfa484774b19373b670c8966692ed5"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "6cf2e35bcde5a1a485c4a5c6ea5cfe4ed336831279d8c865f333b0c94f75eb37"
+        }
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 59606392,
+        "path": "archives/variants-1.0.0-wit-wasi.tar.gz",
+        "sha256": "acc79a8c52ae9c01649cdb2db1b327c254c33e2c59a595b91ef9ffb15a36e9a9"
+      },
+      "binding": "12fb8dc019f0cc1b5519dbf402c044866cda77795ba6b572371ad22dcedc0fb8",
+      "component": "62b4c9ad6c27804155e68aa8f39091efc75020e2b00a8116bd16cd490d671dbf",
+      "contract": "1d9a22619ff535d4793ebdda66a48b14ec2681e5412251884345ebf14e45789b",
+      "manifest": "9331af01a4e1c515d5f7e4f5ea5d65d82b441ba9b45f4ad393972b1140f1b685",
+      "model": "9620fcbf20daa9ed6dd1d6c522fd0f086b326c5727a46e6d202f30dbe04f3ccc",
+      "providers": {
+        "libcomponent_ff2699bd8e78670677f5.so": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libvariants.so": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129",
+        "libvariants_wasmtime.so": "9b045aaebd85580d47dc765f10a1c91ee6ea40110e6c3efc6c76caeeff747570",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "a7bdcd5d8701b98807abb79cd7a47ab639116194a59f38fec9ac1d1fb31a8210",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "330d49b3599fc8eb53f0d9af66a78ea3a33852e648c5292252e4eeed442fd465",
+      "trials": [
+        {
+          "author": "90e04663350f58d7a81d8244c36b3b9f97ebc6839a17fbfe32d216c0847e6918",
+          "clients": {
+            "original": {
+              "binary": "46649cfad378ed751bc5e1aa465dd92bc069de5bf9c5eb5fee3a4bbe7e23e638",
+              "source": "6ba07ce06b8a1fd6ff2377778502e79398beea788f7b1126f8aea0616e6c3318",
+              "stages": {
+                "installed": {
+                  "binary": "46649cfad378ed751bc5e1aa465dd92bc069de5bf9c5eb5fee3a4bbe7e23e638",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "installed/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "installed/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "installed/lib/libvariants_wasmtime.so",
+                      "sha256": "9b045aaebd85580d47dc765f10a1c91ee6ea40110e6c3efc6c76caeeff747570"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "moved": {
+                  "binary": "46649cfad378ed751bc5e1aa465dd92bc069de5bf9c5eb5fee3a4bbe7e23e638",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "9b045aaebd85580d47dc765f10a1c91ee6ea40110e6c3efc6c76caeeff747570"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "reoccupied": {
+                  "binary": "46649cfad378ed751bc5e1aa465dd92bc069de5bf9c5eb5fee3a4bbe7e23e638",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "9b045aaebd85580d47dc765f10a1c91ee6ea40110e6c3efc6c76caeeff747570"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "a170bfd433082de801dfbc64ea9b28c9e96bf3b250682364336b492be1f3fb0b"
+        },
+        {
+          "author": "a422578035b824c63044a1d4e253e0597693f1ea518e508bf3ca67f1ce24ad11",
+          "clients": {
+            "original": {
+              "binary": "c55c2a607c97726c96d0995289c7983fa1c55f274cc933249916195bff8c2fe1",
+              "source": "6ba07ce06b8a1fd6ff2377778502e79398beea788f7b1126f8aea0616e6c3318",
+              "stages": {
+                "installed": {
+                  "binary": "c55c2a607c97726c96d0995289c7983fa1c55f274cc933249916195bff8c2fe1",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "installed/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "installed/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "installed/lib/libvariants_wasmtime.so",
+                      "sha256": "9b045aaebd85580d47dc765f10a1c91ee6ea40110e6c3efc6c76caeeff747570"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "moved": {
+                  "binary": "c55c2a607c97726c96d0995289c7983fa1c55f274cc933249916195bff8c2fe1",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "9b045aaebd85580d47dc765f10a1c91ee6ea40110e6c3efc6c76caeeff747570"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                },
+                "reoccupied": {
+                  "binary": "c55c2a607c97726c96d0995289c7983fa1c55f274cc933249916195bff8c2fe1",
+                  "providers": {
+                    "libcomponent_ff2699bd8e78670677f5.so": {
+                      "file": "moved/lib/libcomponent_ff2699bd8e78670677f5.so",
+                      "sha256": "228456d32e8c4d7e7a4d395318a936b06ab05ed32bbc71a82ca894d0ef606a70"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libvariants.so": {
+                      "file": "moved/lib/libvariants.so",
+                      "sha256": "ff0be9cfc39b172644c79ac2ac4052855747e38d25bb3946b7846620f8c36129"
+                    },
+                    "libvariants_wasmtime.so": {
+                      "file": "moved/lib/libvariants_wasmtime.so",
+                      "sha256": "9b045aaebd85580d47dc765f10a1c91ee6ea40110e6c3efc6c76caeeff747570"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "calls": 1936,
+                    "checks": 476219,
+                    "constructors": 281,
+                    "copiesSurviveSessionClose": true,
+                    "families": 10,
+                    "hostVersion": "42.0.1",
+                    "primitives": 19,
+                    "rejections": 53,
+                    "results": [],
+                    "wideCases": 257
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "8e7e384e1157d0f3a4df5f3131f80e8a5b18a3cdcb1c2207581624732b719a9e"
+        }
+      ]
+    }
+  ],
+  "scope": "successor-wit-variants-fields",
+  "verifier": "0eb8fe4131d1a6ec7b0da4c73f7093efc00b4dc4"
+}

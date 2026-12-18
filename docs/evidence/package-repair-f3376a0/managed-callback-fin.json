@@ -1,0 +1,1100 @@
+{
+  "authors": {
+    "ordinary": {
+      "configuration": "cc5998bf556b2baf7578fe3834d36e9466cea5ce0b06c2cc56fed4da7ec50720",
+      "review": null,
+      "source": "86bf340d6072fc538e1c020b24194cea0a668f8839c58fe141c4fd722c07a1cd",
+      "tree": "dd204ecf11c6fc68cac745b5df027e4466e4e56a581face16902e39baa19840f"
+    },
+    "reviewed": {
+      "configuration": "e4ebbd1abbff93a8a78d0ad96800144c0e407ed5c598b244ab8a05328d73ef44",
+      "review": "4dba9813f6b740b40b95f1c7bfb2dd2ed46d8db64eba4d200011424dd70c4c67",
+      "source": "86bf340d6072fc538e1c020b24194cea0a668f8839c58fe141c4fd722c07a1cd",
+      "tree": "d47d7532b775d4645201ec04e3656c76dd493aa4a723c06f5195d0d9727c1762"
+    }
+  },
+  "callers": {
+    "dotnet": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+    "java": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+    "kotlin": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+    "php-native": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1"
+  },
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "comparison": "a839697409d153ea9d1c3d50bfbf1023a05be2504c24728c6fd0d69767379d9a",
+  "contract": {
+    "counter": {
+      "parameters": [
+        null
+      ],
+      "result": {
+        "bound": "10",
+        "kind": "fin"
+      }
+    },
+    "scaler": {
+      "parameters": [
+        {
+          "bound": "10",
+          "kind": "fin"
+        }
+      ],
+      "result": null
+    },
+    "visit": {
+      "parameters": [
+        {
+          "bound": "5",
+          "kind": "fin"
+        }
+      ],
+      "result": null
+    }
+  },
+  "deliveries": [
+    {
+      "changed": [],
+      "reference": [
+        {
+          "bytes": 51477917,
+          "path": "archives/reviewedcallbacks-1.0.0.jar",
+          "sha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+        },
+        {
+          "bytes": 627,
+          "path": "archives/reviewedcallbacks-1.0.0.pom",
+          "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+        }
+      ],
+      "repaired": [
+        {
+          "bytes": 51477917,
+          "path": "archives/reviewedcallbacks-1.0.0.jar",
+          "sha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+        },
+        {
+          "bytes": 627,
+          "path": "archives/reviewedcallbacks-1.0.0.pom",
+          "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+        }
+      ],
+      "route": "ordinary",
+      "target": "maven"
+    },
+    {
+      "changed": [],
+      "reference": [
+        {
+          "bytes": 51393797,
+          "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+          "sha256": "9e842c54f40e117869b8266235cc573211bb58845f7ba6acadb6a4ec941d3463"
+        }
+      ],
+      "repaired": [
+        {
+          "bytes": 51393797,
+          "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+          "sha256": "9e842c54f40e117869b8266235cc573211bb58845f7ba6acadb6a4ec941d3463"
+        }
+      ],
+      "route": "ordinary",
+      "target": "nuget"
+    },
+    {
+      "changed": [],
+      "reference": [
+        {
+          "bytes": 51378999,
+          "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+          "sha256": "48ed51077586002d6d892b12505a206157cd4aada37251ead16ee0459bf8d85b"
+        }
+      ],
+      "repaired": [
+        {
+          "bytes": 51378999,
+          "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+          "sha256": "48ed51077586002d6d892b12505a206157cd4aada37251ead16ee0459bf8d85b"
+        }
+      ],
+      "route": "ordinary",
+      "target": "php-native"
+    },
+    {
+      "changed": [],
+      "reference": [
+        {
+          "bytes": 51483298,
+          "path": "archives/reviewedcallbacks-1.0.0.jar",
+          "sha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+        },
+        {
+          "bytes": 627,
+          "path": "archives/reviewedcallbacks-1.0.0.pom",
+          "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+        }
+      ],
+      "repaired": [
+        {
+          "bytes": 51483298,
+          "path": "archives/reviewedcallbacks-1.0.0.jar",
+          "sha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+        },
+        {
+          "bytes": 627,
+          "path": "archives/reviewedcallbacks-1.0.0.pom",
+          "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+        }
+      ],
+      "route": "reviewed",
+      "target": "maven"
+    },
+    {
+      "changed": [],
+      "reference": [
+        {
+          "bytes": 51399069,
+          "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+          "sha256": "8f61aae843bc1549181e26a008994410ef5d23a1e0d2925a0dd3efdfbaae7355"
+        }
+      ],
+      "repaired": [
+        {
+          "bytes": 51399069,
+          "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+          "sha256": "8f61aae843bc1549181e26a008994410ef5d23a1e0d2925a0dd3efdfbaae7355"
+        }
+      ],
+      "route": "reviewed",
+      "target": "nuget"
+    },
+    {
+      "changed": [],
+      "reference": [
+        {
+          "bytes": 51384272,
+          "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+          "sha256": "0eb1a842360e0715e7e97283509e73c8e357310d9c385b399c8fa580be771992"
+        }
+      ],
+      "repaired": [
+        {
+          "bytes": 51384272,
+          "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+          "sha256": "0eb1a842360e0715e7e97283509e73c8e357310d9c385b399c8fa580be771992"
+        }
+      ],
+      "route": "reviewed",
+      "target": "php-native"
+    }
+  ],
+  "finPositions": {
+    "bounds": {
+      "counter": 10,
+      "scaler": 10,
+      "tileDigit": 5,
+      "visit": 5
+    },
+    "counter": "bridge:Callbacka1b5e4d2cfa3d3e80004",
+    "positions": [
+      "callback-parameter",
+      "callback-result",
+      "field"
+    ],
+    "scaler": "bridge:Callback1469b3ae2047ff62e64f",
+    "tile": "lean:ReviewedCallbacks.Tile",
+    "visit": "bridge:Callback0b35b98375ec45f097a4"
+  },
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 150654582845,
+    "run": 48981304640,
+    "uploads": {
+      "control": {
+        "bytes": 97035,
+        "digest": "sha256:3feb20861b3e91ba9ddeed58489fac8c0f503a251746ce7d1b288092aa1abf71",
+        "upload": 16620645511
+      },
+      "first-ordinary": {
+        "bytes": 154255014,
+        "digest": "sha256:18f20e339b117a9749a059e1f0fbf139e5c1338af3b903a81fa562cf25aecdb9",
+        "upload": 16619816899
+      },
+      "first-reviewed": {
+        "bytes": 154270940,
+        "digest": "sha256:fa612138c008fa1df7043a679d4a8bf4d8142e26c08ea6fbe41b1cb98055eb77",
+        "upload": 16620675445
+      },
+      "second-ordinary": {
+        "bytes": 154255014,
+        "digest": "sha256:8626b411ce58a78ce572bc136a8903fefb6d91b5598d709b5bb36a9ee3136cd4",
+        "upload": 16620525762
+      },
+      "second-reviewed": {
+        "bytes": 154270940,
+        "digest": "sha256:923bf2584b50c7e2cb08e93c68dac5d644adc7575afa88b081074e211616faaa",
+        "upload": 16619429288
+      }
+    }
+  },
+  "inputs": {
+    "tests/callback-fin-remaining-installed.test.mjs": "b7b83fa15af94c0d8e6883545e7507fcf2bcb07b8d62f15c2fe6d8caef86a273",
+    "tests/fixtures/callback-fin-consumers/dotnet.cs": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+    "tests/fixtures/callback-fin-consumers/java.java": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+    "tests/fixtures/callback-fin-consumers/kotlin.kt": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+    "tests/fixtures/callback-fin-consumers/php-native.php": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1",
+    "tests/fixtures/onboarding/reviewed-callback-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "tests/fixtures/onboarding/reviewed-callback-fin/ReviewedCallbacks.lean": "86bf340d6072fc538e1c020b24194cea0a668f8839c58fe141c4fd722c07a1cd",
+    "tests/fixtures/onboarding/reviewed-callback-fin/lakefile.toml": "cadbb31efb733aff3760ddfe3d4a1813ba503e4e446998c3a457472a0e3496dd",
+    "tests/fixtures/onboarding/reviewed-callback-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/reviewed-callback-fin/package.json": "7ea341b4a43d658b7c85c828a61b86ffee0d6370d8b13b4db753976b78357b8f",
+    "tests/helpers/callback-fin-fixture.mjs": "9f77b39060a6adfac3482d1276c2e3822006eea9ae3f7e045ba9efb9d3cbd69f",
+    "tests/helpers/callback-fin-remaining-ci.mjs": "b5685292b51985d617564282c6f251d0dd652a946886489bd35fad2a6341278f",
+    "tests/helpers/callback-fin-retained-packages.mjs": "b08adda740aa24c16718ae523bb86ff77e0317cf35c5901a221680f946c23c35",
+    "tests/helpers/callback-subtype-jvm-install.mjs": "87edbc5442dcfaa18157bfde60663f100410ca37fda30077f98bcb13cb5595e9",
+    "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+    "tests/helpers/dotnet-copied-install.mjs": "ba2081792d64254a49a26bd78958a72df90bdd10eff8e945a2969b5dd285d936",
+    "tests/helpers/fin-container-edge-php-closure.mjs": "4a25983c646b851afe1f402fe4fb2453a4ee6c4e72df19bc6599932e62953de5",
+    "tests/helpers/pkg-config-arguments.mjs": "ff16a4609c95fc1cc7c91e497cb3282c3950a71776b3e022a09dbb8a00d2faa0",
+    "tests/helpers/reviewed-callback-fin-fixture.mjs": "29cee4a01cd4d7fa9abf8a4d2ffa3d18507aa368b6811ff1c72029d68822b781",
+    "tests/helpers/type-corpus-jvm-tools.mjs": "eddd4a6000aa8e0b3d9e906ec10fc25d8f9b3ba617c197518bde0ba900fa30bd"
+  },
+  "local": {
+    "ordinary": {
+      "composer": {
+        "archive": "48ed51077586002d6d892b12505a206157cd4aada37251ead16ee0459bf8d85b",
+        "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "direct": {
+          "lean-bridge/reviewedcallbacks": "1.0.0"
+        },
+        "observations": {
+          "installed": {
+            "strict": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "weak": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            }
+          },
+          "relocated": {
+            "strict": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "weak": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            }
+          }
+        },
+        "php": "8.3.6",
+        "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "resolved": {
+          "brick/math": "1.0.0",
+          "lean-bridge/reviewedcallbacks": "1.0.0"
+        },
+        "sources": {
+          "strict": "5ca21cebfa04f3239b6c354ea76087a8fed4cb79d3d9321910b587c994a691b1",
+          "weak": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1"
+        }
+      },
+      "maven": {
+        "archive": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431",
+        "pom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+        "profiles": {
+          "java": {
+            "api": "79dbb5717567b5e9251cbf891ba026e3abc8c787a35027ed217f9c3d1564907d",
+            "caller": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+            "classes": {
+              "Consumer.class": "511a64707a784e6f6632e46cc11edd349ad48d5cdad783266808fa25b0d63613"
+            },
+            "deployed": "55908ff3ef61654e25a1746cd52eafa4ec971288d48e781caf645b5e3c1b2d56",
+            "first": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "relocated": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "resolved": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+              },
+              "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+              "direct": [
+                "org.leanbridge:reviewedcallbacks:1.0.0"
+              ],
+              "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+              "paths": [
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            }
+          },
+          "kotlin": {
+            "api": "bd542c755e63eeb2968ca9dd3795685d7361f4cebab175d8b43022a2dc1afe3e",
+            "caller": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+            "classes": {
+              "ConsumerKt.class": "ce9180b20b23eb41acd5df69af144b4238c5ebd42aa72a372c7dc4b223304449",
+              "META-INF/main.kotlin_module": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+            },
+            "deployed": "bfbd3736867e051bbdced54e3d7ad5c174cf88c5b4f644109950faa3922cf42b",
+            "first": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "relocated": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "resolved": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+              },
+              "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+              "direct": [
+                "org.leanbridge:reviewedcallbacks:1.0.0"
+              ],
+              "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+              "paths": [
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            }
+          }
+        },
+        "versions": {
+          "java": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+          "javac": "javac 22.0.2",
+          "kotlin": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+          "maven": "1ad3292cd563381e3fd632f3fded1988f9e9b2be7a9f3db63ff4c4cedba13fa5"
+        }
+      },
+      "nuget": {
+        "api": "526fc7cbca22f7ea0ba03a9b45aa7f37ffb749a59d6cecfabecafeef8ecd849d",
+        "archive": "9e842c54f40e117869b8266235cc573211bb58845f7ba6acadb6a4ec941d3463",
+        "caller": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+        "deployed": "76952444cb3f6d100e2443eb0dddd5e6314e6eae3ea8883d69296b9ef32c42fe",
+        "files": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+        "first": "callback-fin-remaining-ok:19\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "receipt": "db43f00aee9040352bded4dc20d0bd614482575710717428f0d32c9416be4bc7",
+        "relocated": "callback-fin-remaining-ok:19\n",
+        "resolved": {
+          "archiveSha512": "WWxtv/uVL4ST8Jk/Jt/7yDmtiOgTVU+LSQNK/r0l5y7xvpGLmCo5xttXnFvUXMwFGakX9jtMYOQ624RC4gltHQ==",
+          "compile": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "LeanBridge.Reviewedcallbacks": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "LeanBridge.Reviewedcallbacks/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll"
+        },
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        }
+      }
+    },
+    "reviewed": {
+      "composer": {
+        "archive": "0eb1a842360e0715e7e97283509e73c8e357310d9c385b399c8fa580be771992",
+        "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "direct": {
+          "lean-bridge/reviewedcallbacks": "1.0.0"
+        },
+        "observations": {
+          "installed": {
+            "strict": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "weak": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            }
+          },
+          "relocated": {
+            "strict": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "weak": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "stdout": "callback-fin-remaining-ok:19\n"
+            }
+          }
+        },
+        "php": "8.3.6",
+        "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "resolved": {
+          "brick/math": "1.0.0",
+          "lean-bridge/reviewedcallbacks": "1.0.0"
+        },
+        "sources": {
+          "strict": "5ca21cebfa04f3239b6c354ea76087a8fed4cb79d3d9321910b587c994a691b1",
+          "weak": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1"
+        }
+      },
+      "maven": {
+        "archive": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751",
+        "pom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+        "profiles": {
+          "java": {
+            "api": "79dbb5717567b5e9251cbf891ba026e3abc8c787a35027ed217f9c3d1564907d",
+            "caller": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+            "classes": {
+              "Consumer.class": "511a64707a784e6f6632e46cc11edd349ad48d5cdad783266808fa25b0d63613"
+            },
+            "deployed": "b5bc414c7057e2c1ba00d48f86b9d4e24232963602e80dcb1459357ee4fbddf4",
+            "first": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "relocated": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "resolved": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+              },
+              "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+              "direct": [
+                "org.leanbridge:reviewedcallbacks:1.0.0"
+              ],
+              "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+              "paths": [
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            }
+          },
+          "kotlin": {
+            "api": "bd542c755e63eeb2968ca9dd3795685d7361f4cebab175d8b43022a2dc1afe3e",
+            "caller": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+            "classes": {
+              "ConsumerKt.class": "ce9180b20b23eb41acd5df69af144b4238c5ebd42aa72a372c7dc4b223304449",
+              "META-INF/main.kotlin_module": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+            },
+            "deployed": "7f3e1e3e1aabed1d832fd160947f2ef3f99efd07963c8f56042771828402a076",
+            "first": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "relocated": {
+              "stdout": "callback-fin-remaining-ok:19\n"
+            },
+            "resolved": {
+              "closure": {
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+              },
+              "consumerPom": "1f592ff8763e9650b779df78a7601eb8344f947144c3926e92c25d3026029cc0",
+              "direct": [
+                "org.leanbridge:reviewedcallbacks:1.0.0"
+              ],
+              "installedPom": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e",
+              "paths": [
+                "org/leanbridge/reviewedcallbacks/1.0.0/reviewedcallbacks-1.0.0.jar",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+              ],
+              "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+              "seedFiles": 460
+            }
+          }
+        },
+        "versions": {
+          "java": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+          "javac": "javac 22.0.2",
+          "kotlin": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+          "maven": "1ad3292cd563381e3fd632f3fded1988f9e9b2be7a9f3db63ff4c4cedba13fa5"
+        }
+      },
+      "nuget": {
+        "api": "62e12c5f642469cc52bf254334c5bf353fb5cf46bfc8871e242e530246998997",
+        "archive": "8f61aae843bc1549181e26a008994410ef5d23a1e0d2925a0dd3efdfbaae7355",
+        "caller": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+        "deployed": "8e5fcc48e55d1ca232f448639844732fdbab477c79f01264fba718ba7da2664f",
+        "files": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+        "first": "callback-fin-remaining-ok:19\n",
+        "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+        "receipt": "af92243db769074c9cf8e0c6e880c13218e33ec4e3bb95da549c67b4c4bbf4fd",
+        "relocated": "callback-fin-remaining-ok:19\n",
+        "resolved": {
+          "archiveSha512": "/ID5D6jL6xB0CjmjANPhdt3SLxZH9vX6aDUZkQhP1n3NF/MlmtXdon1Gwfn0sGEdxAwsf3k0m0QzDvPBlyaiFA==",
+          "compile": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "LeanBridge.Reviewedcallbacks": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "LeanBridge.Reviewedcallbacks/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.Reviewedcallbacks.dll"
+        },
+        "sdk": {
+          "allowPrerelease": false,
+          "rollForward": "disable",
+          "version": "8.0.424"
+        }
+      }
+    }
+  },
+  "log": "c69810ad0ed53a49c7f30be7c3b63937d9453ce94858af0a81ca3b25238c3975",
+  "positions": [
+    "dotnet/fin/ordinary-source/callback-parameter",
+    "dotnet/fin/ordinary-source/field",
+    "dotnet/fin/reviewed-ir/callback-parameter",
+    "dotnet/fin/reviewed-ir/field",
+    "java/fin/ordinary-source/callback-parameter",
+    "java/fin/ordinary-source/field",
+    "java/fin/reviewed-ir/callback-parameter",
+    "java/fin/reviewed-ir/field",
+    "kotlin/fin/ordinary-source/callback-parameter",
+    "kotlin/fin/ordinary-source/field",
+    "kotlin/fin/reviewed-ir/callback-parameter",
+    "kotlin/fin/reviewed-ir/field",
+    "php-native/fin/ordinary-source/callback-parameter",
+    "php-native/fin/ordinary-source/field",
+    "php-native/fin/reviewed-ir/callback-parameter",
+    "php-native/fin/reviewed-ir/field"
+  ],
+  "referenceProduct": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "reports": {
+    "first": {
+      "reports": [
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "compilerFreePath": true,
+          "consumerSha256": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+          "installedAssemblySha256": "526fc7cbca22f7ea0ba03a9b45aa7f37ffb749a59d6cecfabecafeef8ecd849d",
+          "offlineInstall": true,
+          "profile": "dotnet",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "repeatExecution": true,
+          "route": "ordinary",
+          "runtimeVersion": "8.0.34",
+          "sdkFreeRuntime": true,
+          "sourceFreeExecution": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431",
+          "consumerSha256": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "java",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "repeatExecution": true,
+          "route": "ordinary",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431",
+          "consumerSha256": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "kotlin",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "repeatExecution": true,
+          "route": "ordinary",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "closedComposerInstall": true,
+          "compilerFreePath": true,
+          "consumerSha256": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1",
+          "offlineInstall": true,
+          "packageFileSetSha256": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+          "profile": "php-native",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "relocatedReplay": true,
+          "repeatExecution": true,
+          "route": "ordinary",
+          "sourceRemovedBeforeInstallation": true,
+          "vendorFilesSha256": "d90b4d97c596e0e23c69bc40eed29daf6913741fc6c4bee457f25429ca9f7c4f"
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "compilerFreePath": true,
+          "consumerSha256": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+          "installedAssemblySha256": "62e12c5f642469cc52bf254334c5bf353fb5cf46bfc8871e242e530246998997",
+          "offlineInstall": true,
+          "profile": "dotnet",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "repeatExecution": true,
+          "route": "reviewed",
+          "runtimeVersion": "8.0.34",
+          "sdkFreeRuntime": true,
+          "sourceFreeExecution": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751",
+          "consumerSha256": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "java",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "repeatExecution": true,
+          "route": "reviewed",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751",
+          "consumerSha256": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "kotlin",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "repeatExecution": true,
+          "route": "reviewed",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "closedComposerInstall": true,
+          "compilerFreePath": true,
+          "consumerSha256": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1",
+          "offlineInstall": true,
+          "packageFileSetSha256": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+          "profile": "php-native",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "relocatedReplay": true,
+          "repeatExecution": true,
+          "route": "reviewed",
+          "sourceRemovedBeforeInstallation": true,
+          "vendorFilesSha256": "8def2d2243a9101d1028bae36441361aa3fbf5f83c172c81e9b44940a57b7b3f"
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "second": {
+      "reports": [
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "compilerFreePath": true,
+          "consumerSha256": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+          "installedAssemblySha256": "526fc7cbca22f7ea0ba03a9b45aa7f37ffb749a59d6cecfabecafeef8ecd849d",
+          "offlineInstall": true,
+          "profile": "dotnet",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "repeatExecution": true,
+          "route": "ordinary",
+          "runtimeVersion": "8.0.34",
+          "sdkFreeRuntime": true,
+          "sourceFreeExecution": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431",
+          "consumerSha256": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "java",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "repeatExecution": true,
+          "route": "ordinary",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431",
+          "consumerSha256": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "kotlin",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "repeatExecution": true,
+          "route": "ordinary",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "checks": 19,
+          "closedComposerInstall": true,
+          "compilerFreePath": true,
+          "consumerSha256": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1",
+          "offlineInstall": true,
+          "packageFileSetSha256": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+          "profile": "php-native",
+          "receiptSha256": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "relocatedReplay": true,
+          "repeatExecution": true,
+          "route": "ordinary",
+          "sourceRemovedBeforeInstallation": true,
+          "vendorFilesSha256": "daf6abfd7ff8fed364738f0d3ac38defbf1a5bc172c5e119f05f408adea3b528"
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "compilerFreePath": true,
+          "consumerSha256": "bd5a72180101b50cf92271402929da9ebb7cc5a22ca41470e0453866582bf5ad",
+          "installedAssemblySha256": "62e12c5f642469cc52bf254334c5bf353fb5cf46bfc8871e242e530246998997",
+          "offlineInstall": true,
+          "profile": "dotnet",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "repeatExecution": true,
+          "route": "reviewed",
+          "runtimeVersion": "8.0.34",
+          "sdkFreeRuntime": true,
+          "sourceFreeExecution": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751",
+          "consumerSha256": "64392b034c0bc6c78756eb961dfcec64fdcfdc4e6c351802bc7ac5bd60468c4b",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "java",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "repeatExecution": true,
+          "route": "reviewed",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "compilerFreePath": true,
+          "componentSha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751",
+          "consumerSha256": "385eb7b8c1c2b9794c97a24196649f9cb92bdf956f5cb62836f6b29d871b6b40",
+          "dependencyClosureSha256": "66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e",
+          "offlineInstall": true,
+          "offlineMaven": true,
+          "profile": "kotlin",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "repeatExecution": true,
+          "route": "reviewed",
+          "runtimeOnly": true,
+          "sourceRemovedBeforeInstallation": true
+        },
+        {
+          "bindingIrSha256": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "checks": 19,
+          "closedComposerInstall": true,
+          "compilerFreePath": true,
+          "consumerSha256": "abe01521316e8783ef23f662370b775cdf3c6004cc364cca27cfea6d83d493b1",
+          "offlineInstall": true,
+          "packageFileSetSha256": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+          "profile": "php-native",
+          "receiptSha256": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "relocatedReplay": true,
+          "repeatExecution": true,
+          "route": "reviewed",
+          "sourceRemovedBeforeInstallation": true,
+          "vendorFilesSha256": "dcfded37c149e371b40976d13826db9f4b6f925cf86ff33f0455c3cfe91562d9"
+        }
+      ],
+      "schemaVersion": 1
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "reinstalled-four-host-fin-callbacks",
+  "trials": [
+    {
+      "closures": {
+        "ordinary": "9d10f387361e0e410599284997dab1bfef02b74be864a90edab0f2d825856d19",
+        "reviewed": "9d10f387361e0e410599284997dab1bfef02b74be864a90edab0f2d825856d19"
+      },
+      "packs": {
+        "ordinary": {
+          "binding": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "packs": {
+            "maven": {
+              "artifacts": [
+                {
+                  "bytes": 51477917,
+                  "path": "archives/reviewedcallbacks-1.0.0.jar",
+                  "sha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+                },
+                {
+                  "bytes": 627,
+                  "path": "archives/reviewedcallbacks-1.0.0.pom",
+                  "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "fbca3f78056e2b1a9b407101b6b61db6a852d3191d9b82072a6511575dc21115",
+              "manifest": "d37906f609b3b03d830c4613a5ecbcd94c58d3a8c066278de23aaaef579490c6",
+              "model": "aa3e5f626b2f84a75c2d2cf032d63e2c3cb12224fb183e1df82454ec52c7f31e"
+            },
+            "nuget": {
+              "api": "526fc7cbca22f7ea0ba03a9b45aa7f37ffb749a59d6cecfabecafeef8ecd849d",
+              "artifacts": [
+                {
+                  "bytes": 51393797,
+                  "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+                  "sha256": "9e842c54f40e117869b8266235cc573211bb58845f7ba6acadb6a4ec941d3463"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+              "manifest": "db43f00aee9040352bded4dc20d0bd614482575710717428f0d32c9416be4bc7",
+              "model": "aa3e5f626b2f84a75c2d2cf032d63e2c3cb12224fb183e1df82454ec52c7f31e"
+            },
+            "php-native": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "artifacts": [
+                {
+                  "bytes": 51378999,
+                  "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+                  "sha256": "48ed51077586002d6d892b12505a206157cd4aada37251ead16ee0459bf8d85b"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+              "manifest": "e80c2f916406ff46d92e9e3963e762a30e122b251a899ea9537bf952300dce3a",
+              "model": "aa3e5f626b2f84a75c2d2cf032d63e2c3cb12224fb183e1df82454ec52c7f31e"
+            }
+          },
+          "receipt": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "dd204ecf11c6fc68cac745b5df027e4466e4e56a581face16902e39baa19840f"
+        },
+        "reviewed": {
+          "binding": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "packs": {
+            "maven": {
+              "artifacts": [
+                {
+                  "bytes": 51483298,
+                  "path": "archives/reviewedcallbacks-1.0.0.jar",
+                  "sha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+                },
+                {
+                  "bytes": 627,
+                  "path": "archives/reviewedcallbacks-1.0.0.pom",
+                  "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "fbca3f78056e2b1a9b407101b6b61db6a852d3191d9b82072a6511575dc21115",
+              "manifest": "efddb0b3b2a1d9813e7087da469b4d05d28956f7efa7140309641947ebae2052",
+              "model": "ac4eb1ac54f9bc6fc088e0902fce96e1e2340dabe90bfee2c60cb82c98b900f6"
+            },
+            "nuget": {
+              "api": "62e12c5f642469cc52bf254334c5bf353fb5cf46bfc8871e242e530246998997",
+              "artifacts": [
+                {
+                  "bytes": 51399069,
+                  "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+                  "sha256": "8f61aae843bc1549181e26a008994410ef5d23a1e0d2925a0dd3efdfbaae7355"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+              "manifest": "af92243db769074c9cf8e0c6e880c13218e33ec4e3bb95da549c67b4c4bbf4fd",
+              "model": "ac4eb1ac54f9bc6fc088e0902fce96e1e2340dabe90bfee2c60cb82c98b900f6"
+            },
+            "php-native": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "artifacts": [
+                {
+                  "bytes": 51384272,
+                  "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+                  "sha256": "0eb1a842360e0715e7e97283509e73c8e357310d9c385b399c8fa580be771992"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+              "manifest": "1395d4c41cdbcaad44db540cd3cf98a0790e19fd3f25469455c6b477142ae539",
+              "model": "ac4eb1ac54f9bc6fc088e0902fce96e1e2340dabe90bfee2c60cb82c98b900f6"
+            }
+          },
+          "receipt": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "d47d7532b775d4645201ec04e3656c76dd493aa4a723c06f5195d0d9727c1762"
+        }
+      },
+      "pass": "first",
+      "report": "392584bf1a1505f7b61c7a00c4969a197bdbb6a07d5719996cf0f2bc9c7f9e24",
+      "retained": "f0ac4872e154a406e863b7ee1384cbaccb4622bebd88be8fc72e05ee762bef3d",
+      "tap": "5d3525c0102d594e8ca372e88d8d49b37d82fa400dae51ccd2e8fb81800b7e8c"
+    },
+    {
+      "closures": {
+        "ordinary": "9d10f387361e0e410599284997dab1bfef02b74be864a90edab0f2d825856d19",
+        "reviewed": "9d10f387361e0e410599284997dab1bfef02b74be864a90edab0f2d825856d19"
+      },
+      "packs": {
+        "ordinary": {
+          "binding": "f931dcddd000b3a83efaff2274d2914f390eab606eb77f957f33f2723ef944f1",
+          "packs": {
+            "maven": {
+              "artifacts": [
+                {
+                  "bytes": 51477917,
+                  "path": "archives/reviewedcallbacks-1.0.0.jar",
+                  "sha256": "04996e2cd786bdf96bf40c8a96e214641193f9b575e5600b4c992bc4bd050431"
+                },
+                {
+                  "bytes": 627,
+                  "path": "archives/reviewedcallbacks-1.0.0.pom",
+                  "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "fbca3f78056e2b1a9b407101b6b61db6a852d3191d9b82072a6511575dc21115",
+              "manifest": "d37906f609b3b03d830c4613a5ecbcd94c58d3a8c066278de23aaaef579490c6",
+              "model": "aa3e5f626b2f84a75c2d2cf032d63e2c3cb12224fb183e1df82454ec52c7f31e"
+            },
+            "nuget": {
+              "api": "526fc7cbca22f7ea0ba03a9b45aa7f37ffb749a59d6cecfabecafeef8ecd849d",
+              "artifacts": [
+                {
+                  "bytes": 51393797,
+                  "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+                  "sha256": "9e842c54f40e117869b8266235cc573211bb58845f7ba6acadb6a4ec941d3463"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+              "manifest": "db43f00aee9040352bded4dc20d0bd614482575710717428f0d32c9416be4bc7",
+              "model": "aa3e5f626b2f84a75c2d2cf032d63e2c3cb12224fb183e1df82454ec52c7f31e"
+            },
+            "php-native": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "artifacts": [
+                {
+                  "bytes": 51378999,
+                  "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+                  "sha256": "48ed51077586002d6d892b12505a206157cd4aada37251ead16ee0459bf8d85b"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+              "manifest": "e80c2f916406ff46d92e9e3963e762a30e122b251a899ea9537bf952300dce3a",
+              "model": "aa3e5f626b2f84a75c2d2cf032d63e2c3cb12224fb183e1df82454ec52c7f31e"
+            }
+          },
+          "receipt": "48e542384c6f7ecd5f2150a2a5c52ce39813df7b6674e85bbe319964d7636b56",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "dd204ecf11c6fc68cac745b5df027e4466e4e56a581face16902e39baa19840f"
+        },
+        "reviewed": {
+          "binding": "b88237396df807219c36bc2d996fd28e552f7da861bc5e840d1423058aa2e6a5",
+          "packs": {
+            "maven": {
+              "artifacts": [
+                {
+                  "bytes": 51483298,
+                  "path": "archives/reviewedcallbacks-1.0.0.jar",
+                  "sha256": "3fcc2dd3c0dd8963ea89ba44e5dbaf6afdf1b51a82135046d541ddf37cdfd751"
+                },
+                {
+                  "bytes": 627,
+                  "path": "archives/reviewedcallbacks-1.0.0.pom",
+                  "sha256": "54c3392ee0d7149bd72e129b4d623ce86d37a8eb21c1b0681bbcc7deff919e6e"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "fbca3f78056e2b1a9b407101b6b61db6a852d3191d9b82072a6511575dc21115",
+              "manifest": "efddb0b3b2a1d9813e7087da469b4d05d28956f7efa7140309641947ebae2052",
+              "model": "ac4eb1ac54f9bc6fc088e0902fce96e1e2340dabe90bfee2c60cb82c98b900f6"
+            },
+            "nuget": {
+              "api": "62e12c5f642469cc52bf254334c5bf353fb5cf46bfc8871e242e530246998997",
+              "artifacts": [
+                {
+                  "bytes": 51399069,
+                  "path": "archives/LeanBridge.Reviewedcallbacks.1.0.0.nupkg",
+                  "sha256": "8f61aae843bc1549181e26a008994410ef5d23a1e0d2925a0dd3efdfbaae7355"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "896fef057c5adaf773ff40cb97934410e6389fd5825df0d665ee41819a03c310",
+              "manifest": "af92243db769074c9cf8e0c6e880c13218e33ec4e3bb95da549c67b4c4bbf4fd",
+              "model": "ac4eb1ac54f9bc6fc088e0902fce96e1e2340dabe90bfee2c60cb82c98b900f6"
+            },
+            "php-native": {
+              "api": "08fdb2a5026999e78a5689703786835f689c461147f5c0108d6bedb308d0d43f",
+              "artifacts": [
+                {
+                  "bytes": 51384272,
+                  "path": "archives/lean-bridge-reviewedcallbacks-1.0.0-linux-x86_64.zip",
+                  "sha256": "0eb1a842360e0715e7e97283509e73c8e357310d9c385b399c8fa580be771992"
+                }
+              ],
+              "component": "547cc110fd5ae63ca2d6a1885dc7e629e794286703a5a8191851ad419c5855a5",
+              "fileSet": "be015dee9f69f858e94b48f8ac0b6ef0132d588b59f959398599bd7810133325",
+              "manifest": "1395d4c41cdbcaad44db540cd3cf98a0790e19fd3f25469455c6b477142ae539",
+              "model": "ac4eb1ac54f9bc6fc088e0902fce96e1e2340dabe90bfee2c60cb82c98b900f6"
+            }
+          },
+          "receipt": "21c5999919190ec4e33fb4c2e6b52da31e1b41394a8eafda4508d233640bdb85",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "d47d7532b775d4645201ec04e3656c76dd493aa4a723c06f5195d0d9727c1762"
+        }
+      },
+      "pass": "second",
+      "report": "9e74b70b8685129f349cc4671df03068ab6aaaebcdb304868ac45fa5917e1468",
+      "retained": "f0ac4872e154a406e863b7ee1384cbaccb4622bebd88be8fc72e05ee762bef3d",
+      "tap": "823693942f8c1c6e3d197e4bca02d006899bfc79223a8a1ac70fdd50db69cc89"
+    }
+  ],
+  "verifier": "0e2ba2b32d3c6aa45be0cef9d0121c54044f2423"
+}

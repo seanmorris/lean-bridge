@@ -1,0 +1,505 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:d88814fbcfd4e172c117a4f83e3129710eb81d52e177186f4e4d823816240699",
+      "bytes": 423541957,
+      "createdAt": "2026-12-07T14:04:18Z",
+      "expiresAt": "2027-01-06T14:04:05Z",
+      "id": 16067937621,
+      "name": "nominal-primitive-subtype-native-226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "sha256": "d88814fbcfd4e172c117a4f83e3129710eb81d52e177186f4e4d823816240699"
+    },
+    "createdAt": "2026-12-07T13:45:20Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-12-07T14:04:21Z",
+      "id": 146680012910,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Four primitive-base nominal selections in C and C++",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085501",
+      "startedAt": "2026-12-07T13:45:25Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47834007107,
+    "updatedAt": "2026-12-07T14:04:22Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47834007107",
+    "workflow": ".github/workflows/nominal-primitive-subtype-native.yml"
+  },
+  "routes": [
+    {
+      "counts": {
+        "c": {
+          "checks": 3714,
+          "rejections": 306,
+          "rounds": 256,
+          "snapshotControls": 22,
+          "wordBits": 64
+        },
+        "cpp": {
+          "checks": 1314,
+          "rejections": 306,
+          "rounds": 256,
+          "snapshotControls": 9,
+          "wordBits": 64
+        }
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorPaths": [
+        "src/abi/component-copied.mjs",
+        "src/abi/component-recursive.mjs",
+        "src/abi/component-scalars.mjs",
+        "src/abi/generic-specialization.mjs",
+        "src/abi/refinements.mjs",
+        "src/analyze/callback-signature.mjs",
+        "src/analyze/checked-refinement-selection.mjs",
+        "src/analyze/copied-metadata-graph.mjs",
+        "src/analyze/elaborated-metadata.mjs",
+        "src/analyze/export-configuration.mjs",
+        "src/analyze/generator-configuration.mjs",
+        "src/analyze/native-host-effects.mjs",
+        "src/analyze/native-metadata.mjs",
+        "src/analyze/native-types.mjs",
+        "src/analyze/owned-aggregate-policy.mjs",
+        "src/analyze/owned-metadata-graph.mjs",
+        "src/analyze/package-license.mjs",
+        "src/analyze/package-metadata.mjs",
+        "src/analyze/reviewed-instantiation.mjs",
+        "src/analyze/reviewed-refinements.mjs",
+        "src/analyze/reviewed-source.mjs",
+        "src/analyze/reviewed-subtypes.mjs",
+        "src/analyze/semantic-model.mjs",
+        "src/analyze/spdx-data.json",
+        "src/backends/c/fin-diagnostic.mjs",
+        "src/backends/c/generate.mjs",
+        "src/backends/c/gmp-projection.mjs",
+        "src/backends/c/gmp-values.mjs",
+        "src/backends/c/native-callables.mjs",
+        "src/backends/c/native-copied-values.mjs",
+        "src/backends/c/package-audit.mjs",
+        "src/backends/c/primitive-surface.mjs",
+        "src/backends/cpp/boost.mjs",
+        "src/backends/cpp/boost.source.json",
+        "src/backends/cpp/callables.mjs",
+        "src/backends/cpp/copied-values.mjs",
+        "src/backends/cpp/default-value.mjs",
+        "src/backends/cpp/generate.mjs",
+        "src/backends/cpp/primitives.mjs",
+        "src/backends/perl/naming.mjs",
+        "src/backends/php/callables.mjs",
+        "src/backends/php/copied-equality.mjs",
+        "src/backends/php/copied-model.mjs",
+        "src/backends/php/copied-names.mjs",
+        "src/backends/php/copied-variants.mjs",
+        "src/binding-ir/canonical.mjs",
+        "src/binding-ir/contract.mjs",
+        "src/binding-ir/default-value.mjs",
+        "src/binding-ir/sha256.mjs",
+        "src/build/component-refinements.mjs",
+        "src/build/native-model.mjs",
+        "src/build/refinement-mirrors.mjs",
+        "src/capsule/contract.mjs",
+        "src/capsule/node.mjs",
+        "src/release/component-package-receipt.mjs"
+      ],
+      "initialExecutions": 2,
+      "mode": "full",
+      "packages": [
+        {
+          "artifact": {
+            "bytes": 54083102,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-c.tar.gz",
+            "sha256": "908398d0514827f7360f6de774d85dee52661597472304afcc482b7730e82165"
+          },
+          "files": 36,
+          "packageFileSetSha256": "231d98f7963328cc03af88016f1c96d66307fd131c49d073b24780995e91f6cc",
+          "profile": "c",
+          "receiptSha256": "b1f68fc19f406f16c7917caf2760739bc8ac07173e2d7a825c502672aa891315"
+        },
+        {
+          "artifact": {
+            "bytes": 51999373,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "6698bd71409269a4463d6f6c994e6c12e8df114ae58bc292f445ccc3c6328f4b"
+          },
+          "files": 226,
+          "packageFileSetSha256": "a1d206877315bd9e0921b03ad46e7baf953eb179a388b97e8c6721ca0cd1b1cb",
+          "profile": "cpp",
+          "receiptSha256": "9119b0db75060bd0294164ec35334bdda5d9293aa0bd97ee2784d0f2825e0a2d"
+        }
+      ],
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "c",
+        "cpp"
+      ],
+      "receiptSha256": "92b7ec600249361894c3cd36fa7dd0de2280a1677652e813eb66844854b04f9a",
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "1cf3eb34deaef32da27badafe4336d22b09555e09373ef0efb8b788b358fb60a"
+    },
+    {
+      "counts": {
+        "c": {
+          "checks": 583,
+          "rejections": 0,
+          "rounds": 256,
+          "snapshotControls": 22,
+          "wordBits": 64
+        },
+        "cpp": {
+          "checks": 579,
+          "rejections": 0,
+          "rounds": 256,
+          "snapshotControls": 9,
+          "wordBits": 64
+        }
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorPaths": [
+        "src/abi/component-copied.mjs",
+        "src/abi/component-recursive.mjs",
+        "src/abi/component-scalars.mjs",
+        "src/abi/generic-specialization.mjs",
+        "src/abi/refinements.mjs",
+        "src/analyze/callback-signature.mjs",
+        "src/analyze/checked-refinement-selection.mjs",
+        "src/analyze/copied-metadata-graph.mjs",
+        "src/analyze/elaborated-metadata.mjs",
+        "src/analyze/export-configuration.mjs",
+        "src/analyze/generator-configuration.mjs",
+        "src/analyze/native-host-effects.mjs",
+        "src/analyze/native-metadata.mjs",
+        "src/analyze/native-types.mjs",
+        "src/analyze/owned-aggregate-policy.mjs",
+        "src/analyze/owned-metadata-graph.mjs",
+        "src/analyze/package-license.mjs",
+        "src/analyze/package-metadata.mjs",
+        "src/analyze/reviewed-instantiation.mjs",
+        "src/analyze/reviewed-refinements.mjs",
+        "src/analyze/reviewed-source.mjs",
+        "src/analyze/reviewed-subtypes.mjs",
+        "src/analyze/semantic-model.mjs",
+        "src/analyze/spdx-data.json",
+        "src/backends/c/fin-diagnostic.mjs",
+        "src/backends/c/generate.mjs",
+        "src/backends/c/gmp-projection.mjs",
+        "src/backends/c/gmp-values.mjs",
+        "src/backends/c/native-callables.mjs",
+        "src/backends/c/native-copied-values.mjs",
+        "src/backends/c/package-audit.mjs",
+        "src/backends/c/primitive-surface.mjs",
+        "src/backends/cpp/boost.mjs",
+        "src/backends/cpp/boost.source.json",
+        "src/backends/cpp/callables.mjs",
+        "src/backends/cpp/copied-values.mjs",
+        "src/backends/cpp/default-value.mjs",
+        "src/backends/cpp/generate.mjs",
+        "src/backends/cpp/primitives.mjs",
+        "src/backends/perl/naming.mjs",
+        "src/backends/php/callables.mjs",
+        "src/backends/php/copied-equality.mjs",
+        "src/backends/php/copied-model.mjs",
+        "src/backends/php/copied-names.mjs",
+        "src/backends/php/copied-variants.mjs",
+        "src/binding-ir/canonical.mjs",
+        "src/binding-ir/contract.mjs",
+        "src/binding-ir/default-value.mjs",
+        "src/binding-ir/sha256.mjs",
+        "src/build/component-refinements.mjs",
+        "src/build/native-model.mjs",
+        "src/build/refinement-mirrors.mjs",
+        "src/capsule/contract.mjs",
+        "src/capsule/node.mjs",
+        "src/release/component-package-receipt.mjs"
+      ],
+      "initialExecutions": 2,
+      "mode": "result-only",
+      "packages": [
+        {
+          "artifact": {
+            "bytes": 53928872,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-c.tar.gz",
+            "sha256": "5725166ef5e34735388223656b17a9bf7c00bb5f63d62ac6829914dc1fa28a14"
+          },
+          "files": 36,
+          "packageFileSetSha256": "231d98f7963328cc03af88016f1c96d66307fd131c49d073b24780995e91f6cc",
+          "profile": "c",
+          "receiptSha256": "28fa9c2f6e7dc8d4450fbc0c33a4f81fe16f9cf1c1d03a22845d153d1f5a2efe"
+        },
+        {
+          "artifact": {
+            "bytes": 51852231,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "2e4e916bb68ef7ec6297ca836db197cdd206c8f18279d1aba27dca4c145436f4"
+          },
+          "files": 226,
+          "packageFileSetSha256": "a1d206877315bd9e0921b03ad46e7baf953eb179a388b97e8c6721ca0cd1b1cb",
+          "profile": "cpp",
+          "receiptSha256": "b6fa744a50bccc19d82507f139c9296b1e6a056d009e6b0d716336c777fcd82a"
+        }
+      ],
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "c",
+        "cpp"
+      ],
+      "receiptSha256": "b5cff34236bfb35294b8a51fb726d3e4e512d9682ecb7f4c9c2500bbde01bdd0",
+      "route": "ordinary",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "5c184258688b3aa91a5171b8622e02bbf52f874f88ae32c07aba8d4ebc333ca1"
+    },
+    {
+      "counts": {
+        "c": {
+          "checks": 3714,
+          "rejections": 306,
+          "rounds": 256,
+          "snapshotControls": 22,
+          "wordBits": 64
+        },
+        "cpp": {
+          "checks": 1314,
+          "rejections": 306,
+          "rounds": 256,
+          "snapshotControls": 9,
+          "wordBits": 64
+        }
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorPaths": [
+        "src/abi/component-copied.mjs",
+        "src/abi/component-recursive.mjs",
+        "src/abi/component-scalars.mjs",
+        "src/abi/generic-specialization.mjs",
+        "src/abi/refinements.mjs",
+        "src/analyze/callback-signature.mjs",
+        "src/analyze/checked-refinement-selection.mjs",
+        "src/analyze/copied-metadata-graph.mjs",
+        "src/analyze/elaborated-metadata.mjs",
+        "src/analyze/export-configuration.mjs",
+        "src/analyze/generator-configuration.mjs",
+        "src/analyze/native-host-effects.mjs",
+        "src/analyze/native-metadata.mjs",
+        "src/analyze/native-types.mjs",
+        "src/analyze/owned-aggregate-policy.mjs",
+        "src/analyze/owned-metadata-graph.mjs",
+        "src/analyze/package-license.mjs",
+        "src/analyze/package-metadata.mjs",
+        "src/analyze/reviewed-instantiation.mjs",
+        "src/analyze/reviewed-refinements.mjs",
+        "src/analyze/reviewed-source.mjs",
+        "src/analyze/reviewed-subtypes.mjs",
+        "src/analyze/semantic-model.mjs",
+        "src/analyze/spdx-data.json",
+        "src/backends/c/fin-diagnostic.mjs",
+        "src/backends/c/generate.mjs",
+        "src/backends/c/gmp-projection.mjs",
+        "src/backends/c/gmp-values.mjs",
+        "src/backends/c/native-callables.mjs",
+        "src/backends/c/native-copied-values.mjs",
+        "src/backends/c/package-audit.mjs",
+        "src/backends/c/primitive-surface.mjs",
+        "src/backends/cpp/boost.mjs",
+        "src/backends/cpp/boost.source.json",
+        "src/backends/cpp/callables.mjs",
+        "src/backends/cpp/copied-values.mjs",
+        "src/backends/cpp/default-value.mjs",
+        "src/backends/cpp/generate.mjs",
+        "src/backends/cpp/primitives.mjs",
+        "src/backends/perl/naming.mjs",
+        "src/backends/php/callables.mjs",
+        "src/backends/php/copied-equality.mjs",
+        "src/backends/php/copied-model.mjs",
+        "src/backends/php/copied-names.mjs",
+        "src/backends/php/copied-variants.mjs",
+        "src/binding-ir/canonical.mjs",
+        "src/binding-ir/contract.mjs",
+        "src/binding-ir/default-value.mjs",
+        "src/binding-ir/sha256.mjs",
+        "src/build/component-refinements.mjs",
+        "src/build/native-model.mjs",
+        "src/build/refinement-mirrors.mjs",
+        "src/capsule/contract.mjs",
+        "src/capsule/node.mjs",
+        "src/release/component-package-receipt.mjs"
+      ],
+      "initialExecutions": 2,
+      "mode": "full",
+      "packages": [
+        {
+          "artifact": {
+            "bytes": 54094141,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-c.tar.gz",
+            "sha256": "a3d060c7a3f7bcd66d646986e0ff3be1785b24d852a4d705086a16bf96d70de1"
+          },
+          "files": 36,
+          "packageFileSetSha256": "231d98f7963328cc03af88016f1c96d66307fd131c49d073b24780995e91f6cc",
+          "profile": "c",
+          "receiptSha256": "8538129687ff2876c95085855db5d7e3e1a52fbf0022128c485d37630317b75d"
+        },
+        {
+          "artifact": {
+            "bytes": 52009442,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "3ccbd42bef5439058ed9bba08d39b3cd518b447aa51578fc0e2059b14efb09c1"
+          },
+          "files": 226,
+          "packageFileSetSha256": "a1d206877315bd9e0921b03ad46e7baf953eb179a388b97e8c6721ca0cd1b1cb",
+          "profile": "cpp",
+          "receiptSha256": "46cc151412334ed1c8a5c5519633066d7be504db5a5c31ea876432b69e835fce"
+        }
+      ],
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "c",
+        "cpp"
+      ],
+      "receiptSha256": "4212d0b69d0e5527f392a2eaa9527a60da7deff820ae803cb5b29cf733754807",
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "5508ab2001bee5da3d3fadd2f96abe079e8e287fe626d88e5cffe2ea29f2bd58"
+    },
+    {
+      "counts": {
+        "c": {
+          "checks": 583,
+          "rejections": 0,
+          "rounds": 256,
+          "snapshotControls": 22,
+          "wordBits": 64
+        },
+        "cpp": {
+          "checks": 579,
+          "rejections": 0,
+          "rounds": 256,
+          "snapshotControls": 9,
+          "wordBits": 64
+        }
+      },
+      "dispatchObserved": false,
+      "executions": 4,
+      "floor": "2.38",
+      "generatorPaths": [
+        "src/abi/component-copied.mjs",
+        "src/abi/component-recursive.mjs",
+        "src/abi/component-scalars.mjs",
+        "src/abi/generic-specialization.mjs",
+        "src/abi/refinements.mjs",
+        "src/analyze/callback-signature.mjs",
+        "src/analyze/checked-refinement-selection.mjs",
+        "src/analyze/copied-metadata-graph.mjs",
+        "src/analyze/elaborated-metadata.mjs",
+        "src/analyze/export-configuration.mjs",
+        "src/analyze/generator-configuration.mjs",
+        "src/analyze/native-host-effects.mjs",
+        "src/analyze/native-metadata.mjs",
+        "src/analyze/native-types.mjs",
+        "src/analyze/owned-aggregate-policy.mjs",
+        "src/analyze/owned-metadata-graph.mjs",
+        "src/analyze/package-license.mjs",
+        "src/analyze/package-metadata.mjs",
+        "src/analyze/reviewed-instantiation.mjs",
+        "src/analyze/reviewed-refinements.mjs",
+        "src/analyze/reviewed-source.mjs",
+        "src/analyze/reviewed-subtypes.mjs",
+        "src/analyze/semantic-model.mjs",
+        "src/analyze/spdx-data.json",
+        "src/backends/c/fin-diagnostic.mjs",
+        "src/backends/c/generate.mjs",
+        "src/backends/c/gmp-projection.mjs",
+        "src/backends/c/gmp-values.mjs",
+        "src/backends/c/native-callables.mjs",
+        "src/backends/c/native-copied-values.mjs",
+        "src/backends/c/package-audit.mjs",
+        "src/backends/c/primitive-surface.mjs",
+        "src/backends/cpp/boost.mjs",
+        "src/backends/cpp/boost.source.json",
+        "src/backends/cpp/callables.mjs",
+        "src/backends/cpp/copied-values.mjs",
+        "src/backends/cpp/default-value.mjs",
+        "src/backends/cpp/generate.mjs",
+        "src/backends/cpp/primitives.mjs",
+        "src/backends/perl/naming.mjs",
+        "src/backends/php/callables.mjs",
+        "src/backends/php/copied-equality.mjs",
+        "src/backends/php/copied-model.mjs",
+        "src/backends/php/copied-names.mjs",
+        "src/backends/php/copied-variants.mjs",
+        "src/binding-ir/canonical.mjs",
+        "src/binding-ir/contract.mjs",
+        "src/binding-ir/default-value.mjs",
+        "src/binding-ir/sha256.mjs",
+        "src/build/component-refinements.mjs",
+        "src/build/native-model.mjs",
+        "src/build/refinement-mirrors.mjs",
+        "src/capsule/contract.mjs",
+        "src/capsule/node.mjs",
+        "src/release/component-package-receipt.mjs"
+      ],
+      "initialExecutions": 2,
+      "mode": "result-only",
+      "packages": [
+        {
+          "artifact": {
+            "bytes": 53934676,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-c.tar.gz",
+            "sha256": "979aa529396fa17c9f1bb50c9163ab6ade224ac08e5c9c3c0ab6849702a0a665"
+          },
+          "files": 36,
+          "packageFileSetSha256": "231d98f7963328cc03af88016f1c96d66307fd131c49d073b24780995e91f6cc",
+          "profile": "c",
+          "receiptSha256": "e1a569a626c520f03811f4a7f54a55a89dffea0068e4263a4405b773ae5dc36b"
+        },
+        {
+          "artifact": {
+            "bytes": 51857792,
+            "path": "archives/nominalprimitivesubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "0cd08c797c1855571adb2fee21891115c5071d2690b652344b06b0342dafa757"
+          },
+          "files": 226,
+          "packageFileSetSha256": "a1d206877315bd9e0921b03ad46e7baf953eb179a388b97e8c6721ca0cd1b1cb",
+          "profile": "cpp",
+          "receiptSha256": "ac5d3caa177bd8d2178d4b429d9b2e580e9fd2216c1489a152e24e2cd4217bcf"
+        }
+      ],
+      "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "profiles": [
+        "c",
+        "cpp"
+      ],
+      "receiptSha256": "42639663bc14bb38d29ea2f9b741886eda57bb7505ff81d4ec546cf2c31b0469",
+      "route": "reviewed",
+      "runtime": {
+        "arch": "x64",
+        "glibc": "2.39",
+        "platform": "linux"
+      },
+      "tapSha256": "46881e418affb78a4c92ed28e05f9205742ba0dc454e94e525bb25d6ca72c50c"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "nominal-primitive-subtype-native"
+}

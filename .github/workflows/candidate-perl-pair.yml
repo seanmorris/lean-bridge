@@ -1,0 +1,121 @@
+name: CPAN Gauge and Inspector host record fields
+on: create
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-perl-pair/{0}', github.sha) }}
+    name: Install Gauge and Inspector field callers on four Perl ABIs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check immutable inputs and install pinned Lean
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-perl-pair.mjs "$PWD" --preflight
+          perl -c ../verifier/tests/fixtures/candidate-perl-pair/installed-origin.pl
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Restore the four CPAN interpreters at their original absolute prefix
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build four version and threading combinations
+        id: perls
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+            done
+          done
+      - name: Build both author routes twice and run relocated CPAN field callers
+        id: exercise
+        timeout-minutes: 150
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38 LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR=2.38
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-perl-pair.mjs "$PWD" "$GITHUB_WORKSPACE/perl-pair"
+      - name: Retain first clean set of three CPAN handoffs
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-pair-first-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-pair/first/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain second clean set of three CPAN handoffs
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-pair-second-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-pair/second/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Retain authenticated install traces and comparison
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-pair-control-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-pair/control/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain incomplete diagnostics only
+        if: ${{ failure() && steps.exercise.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: diagnostic-only-perl-pair-${{ github.sha }}
+          path: |
+            perl-pair/control/
+            perl-pair/*/*/*.json
+          if-no-files-found: ignore
+          retention-days: 3

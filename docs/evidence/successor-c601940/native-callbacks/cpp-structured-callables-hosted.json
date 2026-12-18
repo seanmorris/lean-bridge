@@ -1,0 +1,138 @@
+{
+  "comparison": "55ea7a1288ca6735fdea42bf793b571cfe882fb63e4f440c44db86ab83ab04ec",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106760202,
+    "digest": "sha256:91e5c79ea0b2b403d680c44b079615eadf071b23a1bf98c54b11f2b549a4103b",
+    "job": 150318369134,
+    "run": 48879891829,
+    "upload": 16573196268
+  },
+  "observedPositions": [
+    "cpp/alias/ordinary-source/parameter",
+    "cpp/alias/ordinary-source/result",
+    "cpp/alias/reviewed-ir/parameter",
+    "cpp/alias/reviewed-ir/result",
+    "cpp/array/ordinary-source/callback-parameter",
+    "cpp/array/ordinary-source/callback-result",
+    "cpp/array/ordinary-source/parameter",
+    "cpp/array/ordinary-source/result",
+    "cpp/array/reviewed-ir/callback-parameter",
+    "cpp/array/reviewed-ir/callback-result",
+    "cpp/array/reviewed-ir/parameter",
+    "cpp/array/reviewed-ir/result",
+    "cpp/list/ordinary-source/callback-parameter",
+    "cpp/list/ordinary-source/callback-result",
+    "cpp/list/ordinary-source/parameter",
+    "cpp/list/ordinary-source/result",
+    "cpp/list/reviewed-ir/callback-parameter",
+    "cpp/list/reviewed-ir/callback-result",
+    "cpp/list/reviewed-ir/parameter",
+    "cpp/list/reviewed-ir/result",
+    "cpp/option/ordinary-source/callback-parameter",
+    "cpp/option/ordinary-source/callback-result",
+    "cpp/option/ordinary-source/parameter",
+    "cpp/option/ordinary-source/result",
+    "cpp/option/reviewed-ir/callback-parameter",
+    "cpp/option/reviewed-ir/callback-result",
+    "cpp/option/reviewed-ir/parameter",
+    "cpp/option/reviewed-ir/result",
+    "cpp/record/ordinary-source/callback-parameter",
+    "cpp/record/ordinary-source/callback-result",
+    "cpp/record/ordinary-source/parameter",
+    "cpp/record/ordinary-source/result",
+    "cpp/record/reviewed-ir/callback-parameter",
+    "cpp/record/reviewed-ir/callback-result",
+    "cpp/record/reviewed-ir/parameter",
+    "cpp/record/reviewed-ir/result",
+    "cpp/result/ordinary-source/callback-parameter",
+    "cpp/result/ordinary-source/callback-result",
+    "cpp/result/ordinary-source/parameter",
+    "cpp/result/ordinary-source/result",
+    "cpp/result/reviewed-ir/callback-parameter",
+    "cpp/result/reviewed-ir/callback-result",
+    "cpp/result/reviewed-ir/parameter",
+    "cpp/result/reviewed-ir/result",
+    "cpp/tuple/ordinary-source/callback-parameter",
+    "cpp/tuple/ordinary-source/callback-result",
+    "cpp/tuple/ordinary-source/parameter",
+    "cpp/tuple/ordinary-source/result",
+    "cpp/tuple/reviewed-ir/callback-parameter",
+    "cpp/tuple/reviewed-ir/callback-result",
+    "cpp/tuple/reviewed-ir/parameter",
+    "cpp/tuple/reviewed-ir/result",
+    "cpp/variant/ordinary-source/callback-parameter",
+    "cpp/variant/ordinary-source/callback-result",
+    "cpp/variant/ordinary-source/parameter",
+    "cpp/variant/ordinary-source/result",
+    "cpp/variant/reviewed-ir/callback-parameter",
+    "cpp/variant/reviewed-ir/callback-result",
+    "cpp/variant/reviewed-ir/parameter",
+    "cpp/variant/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "routes": {
+    "ordinary-source": {
+      "archive": {
+        "bytes": 51873863,
+        "path": "archives/structured-1.0.0-cpp.tar.gz",
+        "sha256": "8f7a6ca0ebc2a728d4d5e6aac0b9bb67818d7f6126b016e4007c32930bfe0a98"
+      },
+      "binding": "2b8f84cbf1f2b676ba24908f3863db9d377bb999ad14827c1ab8523ec7fda774",
+      "caller": "da7fe05e18c8ac8ba3a7e205b3850b7d06e4f630a6c4f3a4493e93c17a29609e",
+      "checks": 9366,
+      "deployments": {
+        "first": "9f9b05ec5e76ab745bced2ed5d5aa205ec8d62dcd4e0a2e6e2a1804d4e93853b",
+        "second": "9f9b05ec5e76ab745bced2ed5d5aa205ec8d62dcd4e0a2e6e2a1804d4e93853b"
+      },
+      "header": "53f2a1819de09056e5d6f3d583ab4a753ea4157953304c428ee0c0e28c38b2b6",
+      "manifest": "98cf69bdfb86e2ff290f57ed542ff4cd2f4ea68a7553c849ea0331f21ed02bf9",
+      "model": "4e03ce564e112c1dbdba56054bc20da6f29bae77d85ba22fd3b56046ce01a6d6",
+      "receipt": "3f76b192f5a4e8310be7409acb429293394c77685a956858bcc08ef3f6dd21ac",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "selected": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3"
+      },
+      "source": "6fec0a1ea9cb63c2155b3689ed04c4a0bbf52d38962687c4f9cc7e9115f557ab",
+      "stdout": "9699de60f4b7712f594f773df7f6b37788c512d711e910d9e8bcbbd84e1be65f"
+    },
+    "reviewed-ir": {
+      "archive": {
+        "bytes": 51881040,
+        "path": "archives/structured-1.0.0-cpp.tar.gz",
+        "sha256": "974f339ed9a8c968111a5f7ef719aa717102129c6dcce2ae138e16a9e6ece20e"
+      },
+      "binding": "78a7c0b1ec7850f996f572c725a44e336ff47857caedd4e26db29ec093a9bdf1",
+      "caller": "da7fe05e18c8ac8ba3a7e205b3850b7d06e4f630a6c4f3a4493e93c17a29609e",
+      "checks": 9366,
+      "deployments": {
+        "first": "cc3b6ba1a75bacd7a858584bec6f29646186ce3ad4c4472a69d1b5dc02784a25",
+        "second": "cc3b6ba1a75bacd7a858584bec6f29646186ce3ad4c4472a69d1b5dc02784a25"
+      },
+      "header": "1874f96904eb2ab44adc563a3d38b8b71da93d2e610533916211abea02d7cb3a",
+      "manifest": "8b2ec7231c03b3332a48c6a5962b12adb1237500b86c237f5fb55d5b00cccb85",
+      "model": "4b18ee720a513d58b56e137cba87e6e80fafd3820cf7134ba6d0be053c7cf0b0",
+      "receipt": "e4ac333ec56da965773d3d4a17edec109212c9c8a81809aa71f4baebc9644dc6",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "selected": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3"
+      },
+      "source": "771eea4833cf5fb503b5a0dd95a6e27d7898fa0d5ad0d0df04fb53363412096c",
+      "stdout": "9699de60f4b7712f594f773df7f6b37788c512d711e910d9e8bcbbd84e1be65f"
+    }
+  },
+  "suite": "cpp-structured-callables",
+  "taps": {
+    "first": "6506eb84b37761af096da2c953473b43a30b377c177432494707187dd1e9e06f",
+    "second": "93e272999321ca4d176533c655478ee44e6f1ade1a57249fe74f67d4dda35b70"
+  },
+  "verifier": "53faba7033ff8b26b59300fd716846db815aa5d5"
+}

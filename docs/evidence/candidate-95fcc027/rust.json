@@ -1,0 +1,88 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "d56f11c9092305dc7ab70c2677b33bd6062f4b1eead18f19db007ad2afc30b47",
+      "artifactId": 16038141189,
+      "attempt": 1,
+      "jobId": 146456359492,
+      "runId": 47767621585,
+      "runner": "GitHub Actions 1000085253",
+      "zipSha256": "a60b570347fc31547b149cceec85a7fa49e63c8a1f72f621913eaf899ad8da76"
+    },
+    {
+      "acceptanceSha256": "76f8f022b2e271d0c27ef4c3c475e1796520a0f7d35eb007c097074d9ec07046",
+      "artifactId": 16039221881,
+      "attempt": 1,
+      "jobId": 146467615636,
+      "runId": 47771129920,
+      "runner": "GitHub Actions 1000085286",
+      "zipSha256": "5c380f87de811eb388ecddb0bf735a542372fab262029a818763b1d0bc3db21d"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 53914942,
+          "path": "archives/owned-checked-records-1.0.0.crate",
+          "sha256": "13672b14f7f52a6b10564accb2eafef42907c5c02563ada21b0fe84190db3ec4"
+        }
+      ],
+      "checks": {
+        "rust": 218
+      },
+      "differences": [],
+      "receiptSha256": "6408e62977ca1f685c304638cfda60d60e6e0d47b85b09e1617ed6fffabe5a69",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53834371,
+          "path": "archives/owned-checked-records-result-only-1.0.0.crate",
+          "sha256": "f756107550970570799588fb5bebe57291e0f6dbbf5d4924b34286b463ea9097"
+        }
+      ],
+      "checks": {
+        "rust": 3
+      },
+      "differences": [],
+      "receiptSha256": "efad6d151caf05323993f3626513afac5761ae783ba4804b4d25cfd9bb0250c6",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53917980,
+          "path": "archives/owned-checked-records-1.0.0.crate",
+          "sha256": "a965d6ea955f5ffb6dc0c4077bda69847317fc1a0477dedaf72201ccb2cd5b6d"
+        }
+      ],
+      "checks": {
+        "rust": 218
+      },
+      "differences": [],
+      "receiptSha256": "635afbc2b04bb1c354abce628f0a70c951e001c466a6310e25970aa3fce0cd5f",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 53835526,
+          "path": "archives/owned-checked-records-result-only-1.0.0.crate",
+          "sha256": "0cbd6f3258e51916140cd736ffae34a386aab2db82b95f365f5596e0cbb80f9f"
+        }
+      ],
+      "checks": {
+        "rust": 3
+      },
+      "differences": [],
+      "receiptSha256": "02a2b3710f33e03974da6cb075424a9736544346f7906c99ba29ddf3848721f9",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "rust-owned-checked-records-clean-builds",
+  "status": "identical"
+}

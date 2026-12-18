@@ -1,0 +1,209 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "e36e84aee6f45ecbededa01a111997434c508c7c6a716163ce6f6afa254c0d0b",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 210328738,
+    "conclusion": "success",
+    "digest": "sha256:e2da68a390cd6468e2e4a940e44222c6c31abb29d277f5bf1efab1b29f6b3fca",
+    "job": 147474663349,
+    "run": 48065594161,
+    "upload": 16170661566
+  },
+  "log": "136f874f85e786a3ac98357ab64d69442b5255d5856147bbd1ee657a7976c69c",
+  "originals": {
+    "first": {
+      "report": "814446a23e7899b250395162e4801eac0fca4e04443d5e0e223ae6f418f2275e",
+      "tap": "1c6d8028ac6442e210866dc61c2ef5f98a76a68b1605abeff19b73bcab9f503c"
+    },
+    "second": {
+      "report": "8334b593deb4902cad90439eadcf4573b1e598f081a27d23279cee06d6967cc1",
+      "tap": "1fe4baeda0813d6e6fd31386d7fbcb9f6bb855cebbf674120d1344acaf2364ef"
+    }
+  },
+  "routes": [
+    {
+      "archive": "a3465843afad75487e931887f5f701fd1222b99cf7c85e77f3fe4d080afb069e",
+      "binding": "4cacd0d785bd58705f6ac6612ff13e76fdc55ed66d5ae6e97309b3977edd5b5b",
+      "callers": {
+        "java": {
+          "calls": 4435,
+          "checkpoints": 679,
+          "checks": 158171,
+          "classes": {
+            "Packet": "0f1b3ebfda65977ba06b70d5b2fb96a786c8f8bfd0ed3f2c0f0a6c1b196a92da",
+            "Primitives": "f6f7ee7371517c5e8d5dca931f5a179007ca57ef83d0c40c682f23ae2aca7eaa",
+            "Single": "6869c1d2f7de794ed55d0ec0125fdb983b1c7b85a49d57e3de867424c9cfdf05"
+          },
+          "compilerRejections": 8,
+          "documentation": "9882af05df6f7633f545a7be607a0b83eacc0fb6c99dc06f5e0c42fef7b6f996",
+          "fields": [
+            "unit",
+            "bool",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "nat",
+            "int",
+            "float32",
+            "float64",
+            "string",
+            "bytes",
+            "char",
+            "usize",
+            "isize",
+            "array",
+            "record"
+          ],
+          "rejected": 30,
+          "signatures": "0f793a67aef08abffc1dc50b5d432948d4bca499ad86ae43ef0e33f6c853d1f7",
+          "source": "7282bbd34a8d75dc0d456e17f4ed10431695cc948c797ac40efeff88d293b186"
+        },
+        "kotlin": {
+          "calls": 4435,
+          "checkpoints": 679,
+          "checks": 158334,
+          "classes": {
+            "Packet": "3dbadd997503ea76c72c05100944ef0e02819504a7a223e2e8b975b01c6d14e0",
+            "Primitives": "973a5e5154fb05d001ffa3961d028fc6efec6f0b0449df9be86df7d8be3b319b",
+            "Single": "6b53d0485943c4602252e59a3cca66db2e2d1e2a9a9f8ad6e73ea8e096970d8b"
+          },
+          "compilerRejections": 8,
+          "documentation": "addd64aaf74ddd13b82f3116cb91e477f8f1c44b3a831f5e565658ccbacb88eb",
+          "fields": [
+            "unit",
+            "bool",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "nat",
+            "int",
+            "float32",
+            "float64",
+            "string",
+            "bytes",
+            "char",
+            "usize",
+            "isize",
+            "array",
+            "record"
+          ],
+          "rejected": 30,
+          "signatures": "222205224424fe5b56819c0bea566de80f3a66b2fdb11b3f9c02f4e3cf5c430f",
+          "source": "9e5366e788b2c1539018bb541c047a0c18d442793a43d5b124962e84b202a322"
+        }
+      },
+      "manifest": "bfeaa39440a31746f3dd9d60100c192de2c549996d9903c824edbf95e377649f",
+      "model": "408d43052e5ae833eb8c0fc91b68be1f94aa20fb7d0cf2fb0da0d729187bdf73",
+      "path": "ordinary-source",
+      "pom": "b69e385bc6318833b319a68904c890ebb9267e1ac1538e3c05ffbfa590d60d61",
+      "receipt": "e8ebb209f3bcd8d1f9b7888571caf743985d06216bcb1c81d847ed0e871f12de",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "a9cc1fec87ade80a94b5ab71a41a798bdd16b73fa5be0068c26e4762d49d68d1"
+    },
+    {
+      "archive": "0cd17f28ffdc3156d87499d7f984914bdd822f329fe0faf7427e9724ae4339d6",
+      "binding": "12e968da7c4ac91714a1ccc8b3259692336ab5c83b584c28c5f1af63273b3256",
+      "callers": {
+        "java": {
+          "calls": 4435,
+          "checkpoints": 679,
+          "checks": 158171,
+          "classes": {
+            "Packet": "0f1b3ebfda65977ba06b70d5b2fb96a786c8f8bfd0ed3f2c0f0a6c1b196a92da",
+            "Primitives": "f6f7ee7371517c5e8d5dca931f5a179007ca57ef83d0c40c682f23ae2aca7eaa",
+            "Single": "6869c1d2f7de794ed55d0ec0125fdb983b1c7b85a49d57e3de867424c9cfdf05"
+          },
+          "compilerRejections": 8,
+          "documentation": "9882af05df6f7633f545a7be607a0b83eacc0fb6c99dc06f5e0c42fef7b6f996",
+          "fields": [
+            "unit",
+            "bool",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "nat",
+            "int",
+            "float32",
+            "float64",
+            "string",
+            "bytes",
+            "char",
+            "usize",
+            "isize",
+            "array",
+            "record"
+          ],
+          "rejected": 30,
+          "signatures": "0f793a67aef08abffc1dc50b5d432948d4bca499ad86ae43ef0e33f6c853d1f7",
+          "source": "7282bbd34a8d75dc0d456e17f4ed10431695cc948c797ac40efeff88d293b186"
+        },
+        "kotlin": {
+          "calls": 4435,
+          "checkpoints": 679,
+          "checks": 158334,
+          "classes": {
+            "Packet": "3dbadd997503ea76c72c05100944ef0e02819504a7a223e2e8b975b01c6d14e0",
+            "Primitives": "973a5e5154fb05d001ffa3961d028fc6efec6f0b0449df9be86df7d8be3b319b",
+            "Single": "6b53d0485943c4602252e59a3cca66db2e2d1e2a9a9f8ad6e73ea8e096970d8b"
+          },
+          "compilerRejections": 8,
+          "documentation": "addd64aaf74ddd13b82f3116cb91e477f8f1c44b3a831f5e565658ccbacb88eb",
+          "fields": [
+            "unit",
+            "bool",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64",
+            "int8",
+            "int16",
+            "int32",
+            "int64",
+            "nat",
+            "int",
+            "float32",
+            "float64",
+            "string",
+            "bytes",
+            "char",
+            "usize",
+            "isize",
+            "array",
+            "record"
+          ],
+          "rejected": 30,
+          "signatures": "222205224424fe5b56819c0bea566de80f3a66b2fdb11b3f9c02f4e3cf5c430f",
+          "source": "9e5366e788b2c1539018bb541c047a0c18d442793a43d5b124962e84b202a322"
+        }
+      },
+      "manifest": "c18556c0f7579cd7a06dd576081b197e4be6c792d67e98dddbbeecd5d4b2bc24",
+      "model": "156fa3fff7aed2f8ca1fc9bd4f394fd289526353e1f5f280a5aa6c69091b313e",
+      "path": "reviewed-ir",
+      "pom": "b69e385bc6318833b319a68904c890ebb9267e1ac1538e3c05ffbfa590d60d61",
+      "receipt": "44893eab7a1a36c4603bbc60629229d6d47f3d92d91958b2c9c16673b3b16548",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "53ef5d787ded75028b649fe3396851a65607390f6b82d2fd958a5d43ed49474b"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-jvm-fields",
+  "suite": "jvm-collections",
+  "test": "e1007d554fa57bb87e35ada938e95e24938ecbdb4dcf5b5d2c3dc49e74ca703f",
+  "verifier": "ef950037f191da978850bdc57ad005890311cdfc"
+}

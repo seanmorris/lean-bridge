@@ -13,9 +13,9 @@ import { startSiteServer } from "../../site/serve.mjs";
 import { corpusCases } from "../fixtures/type-corpus/cases.mjs";
 import { corpusBrowserSelection, validateCorpusObservation } from "./type-corpus.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
+import { observeInstalledBrowserDiagnostics } from "./installed-browser-diagnostics.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
-const fixtures = join(repository, "tests/fixtures/type-corpus/consumers/browser");
 const base = "/corpus/nested/";
 const browserReadyTimeoutMs = 60_000;
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -65,11 +65,12 @@ const instrumentWorkers = page => page.addInitScript(() => {
 });
 const openPage = async (browser, url, intercept = undefined) => {
 	const context = await browser.newContext({ serviceWorkers: "block" });
+	const diagnostics = observeInstalledBrowserDiagnostics(context);
 	const errors = [], foreignRequests = [], assets = [], pendingAssets = [];
 	await context.route("**/*", async route => {
 		if(!route.request().url().startsWith(url))
 		{ foreignRequests.push(route.request().url()); await route.abort(); return; }
-		if(intercept && route.request().url().endsWith(".wasm")) await intercept(route);
+		if(intercept && route.request().url().endsWith(".wasm")) await intercept(route, diagnostics);
 		else await route.continue();
 	});
 	context.on("response", response => {
@@ -81,10 +82,12 @@ const openPage = async (browser, url, intercept = undefined) => {
 			}).catch(error => errors.push(error.message)));
 	});
 	const page = await context.newPage();
-	page.setDefaultTimeout(20_000);
+	// A click that remounts React can itself wait for synchronous WASM work.
+	// Give each action the same finite budget as its resulting observation.
+	page.setDefaultTimeout(browserReadyTimeoutMs);
 	page.on("pageerror", error => errors.push(error.message));
 	await instrumentWorkers(page);
-	return { context, page, errors, foreignRequests, assets, pendingAssets };
+	return { context, page, errors, foreignRequests, assets, pendingAssets, diagnostics };
 };
 
 const checkExecution = async ({ browser, engine, variant, url, profile, validate, installedAssets }) => {
@@ -118,7 +121,12 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 		{
 			const before = await page.locator("#result").textContent();
 			await page.locator("#rerun").click();
-			await page.waitForFunction(previous => document.querySelector("#result").textContent !== previous, before);
+			try
+			{
+				await page.waitForFunction(previous => document.querySelector("#result").textContent !== previous, before, { timeout: browserReadyTimeoutMs });
+			}
+			catch(cause)
+			{ throw new Error(`${engine}/${profile}/${variant}: rerun did not produce a new result`, { cause }); }
 			await ready(page);
 			assert.deepEqual(await observation(page, browser, validate, at("rerun")), first);
 			lifecycle = { rerun: true };
@@ -149,19 +157,67 @@ const checkExecution = async ({ browser, engine, variant, url, profile, validate
 		return { engine, variant, observation: first, assets: state.assets, lifecycle };
 	}
 	finally
-	{ await state.context.close(); }
+	{ await state.context.close(); state.diagnostics.assertClean(state.assets); }
 };
 
-const checkFailure = async (browser, url, validate, identity) => {
+// Resolve the exact runtime asset and diagnostic sites from the verified Vite deployment.
+const failureSource = async (root, deployment, installedAssets, componentIntegrity) => {
+	// Fin authenticates the component before importing the runtime. Select
+	// the expected failure from the verified installation, never the error.
+	const preflight = componentIntegrity !== undefined;
+	const target = installedAssets[preflight ? 0 : 1];
+	if(preflight) assert.equal(componentIntegrity, target.sha256);
+	const assets = deployment.files.filter(file => file.path.endsWith(".wasm") && file.sha256 === target.sha256);
+	assert.equal(assets.length, 1);
+	if(preflight) return { wasm: assets[0].path, preflight };
+	const wasm = assets[0].path, loaders = [];
+	for(const file of deployment.files.filter(f => f.path.endsWith(".js")))
+	{
+		const bytes = await readFile(join(root, file.path));
+		assert.equal(sha256(bytes), file.sha256);
+		const source = bytes.toString();
+		if(!source.includes(base + wasm) || !source.includes("wasm streaming compile failed:")) continue;
+		const code = source.split("\n");
+		const sites = [
+			"wasm streaming compile failed:"
+			, "falling back to ArrayBuffer instantiation"
+			, "failed to asynchronously prepare wasm:"
+			, "err(what);"
+		];
+		const lines = sites.map(fragment => {
+			const matches = code.flatMap((line, i) => line.includes(fragment) ? [i] : []);
+			assert.equal(matches.length, 1, fragment);
+			return matches[0];
+		});
+		loaders.push({ wasm, loader: file.path, lines });
+	}
+	assert.equal(loaders.length, 1);
+	return loaders[0];
+};
+
+const checkFailure = async (browser, url, validate, identity, source, worker) => {
 	let failing = true;
-	const state = await openPage(browser, url, route => failing ? route.fulfill({ status: 404, body: "Missing test WASM asset" }) : route.continue());
+	const deliveries = [];
+	const state = await openPage(browser, url, (route, diagnostics) => {
+		deliveries.push([new URL(route.request().url()).pathname, failing ? "injected-404" : "network"]);
+		if(failing) diagnostics.expectMissingWasm(route.request().url());
+		return failing ? route.fulfill({ status: 404, body: "Missing test WASM asset" }) : route.continue();
+	});
+	let phase = "injected failure";
 	try
 	{
 		await state.page.goto(url);
 		await state.page.locator('#result[data-status="error"]').waitFor();
-		assert.notEqual(await state.page.locator("#result").textContent(), "");
+		const dom = await state.page.locator("#result").textContent();
 		assert.equal(await state.page.evaluate(() => globalThis.corpusResult), undefined);
+		state.diagnostics.finishInjectedFailure({
+			engine: identity.engine, worker, dom, lines: source.lines
+			, wasm: new URL(source.wasm, url).href
+			, preflight: source.preflight
+			, loader: source.loader && new URL(source.loader, url).href
+		});
 		failing = false;
+		phase = "reload after removing the injected failure";
 		await state.page.reload();
 		await ready(state.page);
 		await observation(state.page, browser, validate, { ...identity, phase: "failure-recovery" });
@@ -170,8 +226,23 @@ const checkFailure = async (browser, url, validate, identity) => {
 		assert.deepEqual(state.foreignRequests, []);
 		return true;
 	}
+	catch(cause)
+	{
+		// A wedged renderer must not block the error report. Preserve the original failing assertion.
+		let timer;
+		const dom = await Promise.race([
+			state.page.evaluate(() => ({
+				status: document.querySelector("#result")?.dataset.status ?? null
+				, text: document.querySelector("#result")?.textContent?.slice(0,180) ?? null
+				, lifecycle: globalThis.corpusLifecycle ?? null
+			})).catch(error => ({ unavailable: error.message }))
+			, new Promise(resolve => { timer = setTimeout(() => resolve({ unavailable: "renderer did not respond within 2s" }), 2_000); })
+		]).finally(() => clearTimeout(timer));
+		const detail = { phase, dom, deliveries: deliveries.slice(-12), assets: state.assets.map(a => [a.path, a.status]), errors: state.errors.slice(-6) };
+		throw new Error("Installed browser failure/recovery: " + JSON.stringify(detail), { cause });
+	}
 	finally
-	{ await state.context.close(); }
+	{ await state.context.close(); state.diagnostics.assertClean(state.assets); }
 };
 
 const checkPendingUnmount = async (browser, url, variant, validate, identity) => {
@@ -198,7 +269,7 @@ const checkPendingUnmount = async (browser, url, variant, validate, identity) =>
 		return true;
 	}
 	finally
-	{ release(); await state.context.close(); }
+	{ release(); await state.context.close(); state.diagnostics.assertClean(state.assets); }
 };
 
 /**
@@ -211,10 +282,12 @@ const checkPendingUnmount = async (browser, url, variant, validate, identity) =>
  * @param options.oracle - Fresh Lean results.
  * @param options.framework - Exact framework archives, when React is selected.
  * @param options.environment - Compiler-free consumer environment.
+ * @param [options.fixtureRepository] - Checkout supplying the original browser applications and locked build tool.
  * @param options.consumer - Optional package loader, an independent observation validator, which also receives each
  * observation's engine, variant and phase, and a hook run on the installation after bundling, before its removal.
  */
-export const installedBrowserCorpus = async ({ library, profile, root, oracle, framework, environment, consumer }) => {
+export const installedBrowserCorpus = async ({ library, profile, root, oracle, framework, environment, consumer, fixtureRepository = repository }) => {
+	const fixtures = join(fixtureRepository, "tests/fixtures/type-corpus/consumers/browser");
 	const validate = consumer?.validateObservation ?? (result => validateCorpusObservation(library, corpusCases(library), oracle, result));
 	const packageSource = consumer?.packageSource ?? `import request from "./request.json";\nexport { request };\nexport const loadApi = () => import(${JSON.stringify(library.npmModule)});\n`;
 	const requestedEngines = corpusBrowserSelection(process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS);
@@ -236,14 +309,15 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 		const bytes = await readFile(join(root, path));
 		installedAssets.push({ path, bytes: bytes.length, sha256: sha256(bytes) });
 	}
-	const deployments = [];
+	const deployments = [], failureSources = new Map();
 	for(const variant of variants)
 	{
 		const output = await processBuildRunner.capture({ command: process.execPath
-			, args: [join(repository, "tests/helpers/type-corpus-browser-build.mjs"), root, variant]
+			, args: [join(fixtureRepository, "tests/helpers/type-corpus-browser-build.mjs"), root, variant]
 			, cwd: root, env: environment, timeoutMs: 120_000 });
 		const deployment = JSON.parse(output.stdout);
 		assert.deepEqual(deployment.files.filter(file => file.path.endsWith(".wasm")).map(file => file.sha256).sort(), installedAssets.map(file => file.sha256).sort());
+		failureSources.set(variant, await failureSource(join(root, `dist-${variant}`), deployment, installedAssets, consumer?.componentIntegrity));
 		deployments.push(deployment);
 	}
 	// A consumer may inspect the installation once more, after bundling and before it is removed.
@@ -264,10 +338,12 @@ export const installedBrowserCorpus = async ({ library, profile, root, oracle, f
 				try
 				{
 					const execution = await checkExecution({ browser, engine, variant, url: server.url, profile, validate, installedAssets });
-					execution.failedAssetRecovery = await checkFailure(browser, server.url, validate, { engine, variant });
+					execution.failedAssetRecovery = await checkFailure(browser, server.url, validate, { engine, variant }, failureSources.get(variant), profile === "browser-worker");
 					if(profile === "browser-react") execution.pendingUnmount = await checkPendingUnmount(browser, server.url, variant, validate, { engine, variant });
 					executions.push(execution);
 				}
+				catch(cause)
+				{ throw new Error(`${engine}/${profile}/${variant}: installed browser execution failed: ${cause.message.slice(0, 1024)}`, { cause }); }
 				finally
 				{ await server.close(); }
 			}

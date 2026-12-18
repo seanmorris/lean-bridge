@@ -1,0 +1,2427 @@
+{
+  "attempt": 1,
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "conclusion": "success",
+  "groups": {
+    "fields": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "programHash": "5538031c6c64b5f513c8e419492c378e1cc69e3e64839b69179d3f7c4a64eee2",
+      "records": {
+        "ordinary": {
+          "archives": [
+            {
+              "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+              "bytes": 1661063,
+              "directory": "runtime/package",
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "role": "runtime",
+              "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            {
+              "archive": "example-tariff-quotes-1.0.0.tgz",
+              "bytes": 168842,
+              "directory": "component/package",
+              "ecosystem": "npm",
+              "name": "@example/tariff-quotes",
+              "role": "component",
+              "sha256": "a6cd6b6caa6d91643d03826d9db9dd17bb7c6b0ce558784166d18fb49e5da201",
+              "version": "1.0.0"
+            },
+            {
+              "archive": "example-tariff-quotes-1.0.0-php-wasm.zip",
+              "bytes": 85808,
+              "directory": "composer",
+              "ecosystem": "composer",
+              "name": "example/tariff-quotes",
+              "role": "api",
+              "sha256": "c571e2bec593b8c8e005cff81a971816710a0737f08149005784538d914d42bd",
+              "version": "1.0.0"
+            }
+          ],
+          "dependencies": {
+            "composer": [
+              {
+                "name": "brick/math",
+                "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                "version": "1.0.0"
+              },
+              {
+                "name": "example/tariff-quotes",
+                "shasum": null,
+                "version": "1.0.0"
+              }
+            ],
+            "npm": {
+              "node_modules/@example/tariff-quotes": {
+                "integrity": "sha512-wM+5gWtR/AphQlNeuHP5TFpHgckh7/l43i8F/55lyv9s/2Sf9Kp97ZrPsZSNORzIiYhVvAQ8dVo2RH3PsqDoNw==",
+                "version": "1.0.0"
+              },
+              "node_modules/@lean-bridge/php-wasm-copied-runtime": {
+                "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+                "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+              },
+              "node_modules/php-wasm": {
+                "integrity": "sha512-Ksz6QjGH0ZWOy6Jg2zhFuJ+cCYbM+KA4PZp4cEwqF/6zj461QVun7nyckREUgSJVeORya5wwYFd4K8n+IQKLEw==",
+                "version": "0.1.0"
+              }
+            }
+          },
+          "installed": {
+            "component": "03e6b5a1189deee86a1d67a608937aa25fbf93277cd2766074f4d6c35187bb65",
+            "composer": "87284584c4dac3efb8b2a6be76e01a47b054589975790d162679048c7339ec51",
+            "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250"
+          },
+          "observations": [
+            {
+              "host": "Node",
+              "loading": "startup",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Node",
+              "loading": "lazy",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Node",
+              "loading": "startup",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Node",
+              "loading": "lazy",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "startup",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "lazy",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "startup",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "lazy",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            }
+          ],
+          "observer": {
+            "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+            "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+            "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+            "testOnly": true
+          },
+          "receipt": "078bb1022bd3c679667b3255049f79a9919840cce67837fccbc6df41be5224b5"
+        },
+        "reviewed": {
+          "archives": [
+            {
+              "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+              "bytes": 1661063,
+              "directory": "runtime/package",
+              "ecosystem": "npm",
+              "name": "@lean-bridge/php-wasm-copied-runtime",
+              "role": "runtime",
+              "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+              "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+            },
+            {
+              "archive": "example-tariff-quotes-1.0.0.tgz",
+              "bytes": 172021,
+              "directory": "component/package",
+              "ecosystem": "npm",
+              "name": "@example/tariff-quotes",
+              "role": "component",
+              "sha256": "df36914367c821d3c01fd42a21548056f1e824a916544965e4afebcfa44d4a30",
+              "version": "1.0.0"
+            },
+            {
+              "archive": "example-tariff-quotes-1.0.0-php-wasm.zip",
+              "bytes": 87019,
+              "directory": "composer",
+              "ecosystem": "composer",
+              "name": "example/tariff-quotes",
+              "role": "api",
+              "sha256": "769fc47d07f05b56e78c74ddfed281b14af0ff3782078fc8122750321037cf6d",
+              "version": "1.0.0"
+            }
+          ],
+          "dependencies": {
+            "composer": [
+              {
+                "name": "brick/math",
+                "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+                "version": "1.0.0"
+              },
+              {
+                "name": "example/tariff-quotes",
+                "shasum": null,
+                "version": "1.0.0"
+              }
+            ],
+            "npm": {
+              "node_modules/@example/tariff-quotes": {
+                "integrity": "sha512-jBLInIrMbPOusE6JJnYR4i+u/iOCIAVPiBzy+P/CG+P0O9HiRep5PaPi92qnyMMO4CQDNc1/OiTy6jQ+zerYfA==",
+                "version": "1.0.0"
+              },
+              "node_modules/@lean-bridge/php-wasm-copied-runtime": {
+                "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+                "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+              },
+              "node_modules/php-wasm": {
+                "integrity": "sha512-Ksz6QjGH0ZWOy6Jg2zhFuJ+cCYbM+KA4PZp4cEwqF/6zj461QVun7nyckREUgSJVeORya5wwYFd4K8n+IQKLEw==",
+                "version": "0.1.0"
+              }
+            }
+          },
+          "installed": {
+            "component": "a09ef52f9671c9c6a415e9530c51c294bd60f504a89e3ef586c01af7ebb706c9",
+            "composer": "437f1d5e3456368531cdeade440480b4f2625d021d55353b918465be1fdc6dda",
+            "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250"
+          },
+          "observations": [
+            {
+              "host": "Node",
+              "loading": "startup",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Node",
+              "loading": "lazy",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Node",
+              "loading": "startup",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Node",
+              "loading": "lazy",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "startup",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "lazy",
+              "mode": "embedded",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "startup",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "host": "Chromium",
+              "loading": "lazy",
+              "mode": "composer",
+              "result": {
+                "bindingShutdown": [
+                  1,
+                  0
+                ],
+                "direct": {
+                  "baseline": 0
+                },
+                "refreshed": [
+                  "42",
+                  0
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "43",
+                    "44",
+                    "2",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "40",
+                    "43",
+                    "44",
+                    "2",
+                    "42",
+                    "43",
+                    "44"
+                  ],
+                  [
+                    "4294967294",
+                    "43",
+                    "44",
+                    "2",
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                ]
+              }
+            }
+          ],
+          "observer": {
+            "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+            "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+            "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+            "testOnly": true
+          },
+          "receipt": "7a7c6a9979504ffc5b764bb09f38b90081a94ebf82935fe39d8fde527f6fa159"
+        }
+      },
+      "schemaVersion": 1,
+      "sources": {
+        "tests/fixtures/onboarding/leased-closure-fields/Owned.lean": "5b680e098c29f9c6e26969503ada0f568ab974b4569bedcf8fecd7523a1e150b",
+        "tests/fixtures/php-wasm-sync-io-probe/installed-node.mjs": "53e707c60e849803a4edfdebed16befaebdf7cf24365dc874dafb1d86940c1e6",
+        "tests/fixtures/structured-types/pass-application-quote.lean": "cc916e4dc4a331fa2c04d493a7bbeec27cef7ce866c5b5cf8ff8226db0667c47",
+        "tests/fixtures/structured-types/tariff-zend-application.php": "e2bb75de9e4ef5c11c34979698573a4a791892574ca62fa6f310e9df1c71edfb",
+        "tests/fixtures/structured-types/tariff-zend-host.mjs": "27293d4bc7a3538d8d32a7b5c693d8d5f98598fefe4e8cef0b1e893c1c025db4",
+        "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+        "tests/helpers/owned-php-wasm-observer.mjs": "840734cf2cf44cf06fd448a6b9a98dfbec234edbc11509987b2bcb31bf94bb40",
+        "tests/helpers/php-wasm-graph-packages.mjs": "8e06d1b69492bc8809e9b4c2b9e7b0ac103988979b88f968806f4ea1293952ea",
+        "tests/helpers/php-wasm-io-installed-browser.mjs": "086e1a8ca18a9c1a8f6a834df80687198773294d8856a1a420903fe47ce89a5a",
+        "tests/helpers/php-wasm-load-matrix.mjs": "30b1b22cc954f832aebb6d768d82f8508188204bf5e883875364b410080f6f5b",
+        "tests/helpers/php-wasm-tariff-installed.mjs": "045f7fd30f892ce1203a18892ca14b03ec332eeab73be53e515b06d11ca46da2",
+        "tests/helpers/staged-quote-project.mjs": "4f0baf4c315580b84475b5dde375e0f7df14a77c1476509ee25cd40f850c4d64"
+      },
+      "stage": "fields",
+      "tools": {
+        "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+        "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "host": "d68ca1b8461437059dae6fa9f2a15fe5577a50548a8a0748c7c9686a62c88546",
+        "hostLock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+      },
+      "verifier": "44ec8c53c8d3a8f1247907f8ca0792a84a8aa209"
+    },
+    "original": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "programHash": "5538031c6c64b5f513c8e419492c378e1cc69e3e64839b69179d3f7c4a64eee2",
+      "records": {
+        "first": {
+          "rows": {
+            "ordinary": {
+              "archives": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "directory": "runtime/package",
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0.tgz",
+                  "bytes": 168842,
+                  "directory": "component/package",
+                  "ecosystem": "npm",
+                  "name": "@example/tariff-quotes",
+                  "role": "component",
+                  "sha256": "a6cd6b6caa6d91643d03826d9db9dd17bb7c6b0ce558784166d18fb49e5da201",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0-php-wasm.zip",
+                  "bytes": 85808,
+                  "directory": "composer",
+                  "ecosystem": "composer",
+                  "name": "example/tariff-quotes",
+                  "role": "api",
+                  "sha256": "c571e2bec593b8c8e005cff81a971816710a0737f08149005784538d914d42bd",
+                  "version": "1.0.0"
+                }
+              ],
+              "contract": {
+                "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+                "function": "bridge:Callbackc76efe1884eeff08ff2b",
+                "pass": "lean:Owned.passApplicationQuote",
+                "placements": [
+                  "callback/result",
+                  "callback/callback-parameter",
+                  "callback/callback-result"
+                ],
+                "visit": "lean:Owned.visitApplicationQuote",
+                "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+              },
+              "identity": {
+                "bindingIrSha256": "f86a90310920dac098f50324d93bdc57132a96242a8445be6abbace391552d33",
+                "reviewedSourceSha256": null
+              },
+              "installed": {
+                "component": "03e6b5a1189deee86a1d67a608937aa25fbf93277cd2766074f4d6c35187bb65",
+                "composer": "87284584c4dac3efb8b2a6be76e01a47b054589975790d162679048c7339ec51",
+                "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250"
+              },
+              "model": "484182499438180867e90c6d927183adf9fd3d8d43733e433a5629b3ba665a78",
+              "observations": [
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                }
+              ],
+              "observer": {
+                "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+                "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+                "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+                "testOnly": true
+              },
+              "receipt": "078bb1022bd3c679667b3255049f79a9919840cce67837fccbc6df41be5224b5",
+              "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "tree": "577c489cce306705920ebf9440c2df82b4540ff17e7df85383b0523f99d37dd6"
+            },
+            "reviewed": {
+              "archives": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "directory": "runtime/package",
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0.tgz",
+                  "bytes": 172021,
+                  "directory": "component/package",
+                  "ecosystem": "npm",
+                  "name": "@example/tariff-quotes",
+                  "role": "component",
+                  "sha256": "df36914367c821d3c01fd42a21548056f1e824a916544965e4afebcfa44d4a30",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0-php-wasm.zip",
+                  "bytes": 87019,
+                  "directory": "composer",
+                  "ecosystem": "composer",
+                  "name": "example/tariff-quotes",
+                  "role": "api",
+                  "sha256": "769fc47d07f05b56e78c74ddfed281b14af0ff3782078fc8122750321037cf6d",
+                  "version": "1.0.0"
+                }
+              ],
+              "contract": {
+                "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+                "function": "bridge:Callbackc76efe1884eeff08ff2b",
+                "pass": "lean:Owned.passApplicationQuote",
+                "placements": [
+                  "callback/result",
+                  "callback/callback-parameter",
+                  "callback/callback-result"
+                ],
+                "visit": "lean:Owned.visitApplicationQuote",
+                "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+              },
+              "identity": {
+                "bindingIrSha256": "4823f4e767d4b73cc2786a1632e3055374019cb7ea7a7642734fb5492c424390",
+                "reviewedSourceSha256": "873652ebf5a38e90a70700dede8ea8a4e84f078ef415537b32b47ae81c19b97f"
+              },
+              "installed": {
+                "component": "a09ef52f9671c9c6a415e9530c51c294bd60f504a89e3ef586c01af7ebb706c9",
+                "composer": "437f1d5e3456368531cdeade440480b4f2625d021d55353b918465be1fdc6dda",
+                "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250"
+              },
+              "model": "c73cdcac80f4dc9e5a18982c5b651163773b97f840b05ae8b5a35cd4ad2cdf00",
+              "observations": [
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                }
+              ],
+              "observer": {
+                "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+                "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+                "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+                "testOnly": true
+              },
+              "receipt": "7a7c6a9979504ffc5b764bb09f38b90081a94ebf82935fe39d8fde527f6fa159",
+              "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "tree": "26f1bbf40f23b09deb2c4f709bc3dececb64e19eb07895cac31b049495d1d850"
+            }
+          },
+          "tap": "763fbfdcfd78fde47bd4830f836ffe3db7676b7adb6554e1a996cf3d4d8b974d"
+        },
+        "second": {
+          "rows": {
+            "ordinary": {
+              "archives": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "directory": "runtime/package",
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0.tgz",
+                  "bytes": 168842,
+                  "directory": "component/package",
+                  "ecosystem": "npm",
+                  "name": "@example/tariff-quotes",
+                  "role": "component",
+                  "sha256": "a6cd6b6caa6d91643d03826d9db9dd17bb7c6b0ce558784166d18fb49e5da201",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0-php-wasm.zip",
+                  "bytes": 85808,
+                  "directory": "composer",
+                  "ecosystem": "composer",
+                  "name": "example/tariff-quotes",
+                  "role": "api",
+                  "sha256": "c571e2bec593b8c8e005cff81a971816710a0737f08149005784538d914d42bd",
+                  "version": "1.0.0"
+                }
+              ],
+              "contract": {
+                "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+                "function": "bridge:Callbackc76efe1884eeff08ff2b",
+                "pass": "lean:Owned.passApplicationQuote",
+                "placements": [
+                  "callback/result",
+                  "callback/callback-parameter",
+                  "callback/callback-result"
+                ],
+                "visit": "lean:Owned.visitApplicationQuote",
+                "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+              },
+              "identity": {
+                "bindingIrSha256": "f86a90310920dac098f50324d93bdc57132a96242a8445be6abbace391552d33",
+                "reviewedSourceSha256": null
+              },
+              "installed": {
+                "component": "03e6b5a1189deee86a1d67a608937aa25fbf93277cd2766074f4d6c35187bb65",
+                "composer": "87284584c4dac3efb8b2a6be76e01a47b054589975790d162679048c7339ec51",
+                "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250"
+              },
+              "model": "484182499438180867e90c6d927183adf9fd3d8d43733e433a5629b3ba665a78",
+              "observations": [
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                }
+              ],
+              "observer": {
+                "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+                "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+                "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+                "testOnly": true
+              },
+              "receipt": "078bb1022bd3c679667b3255049f79a9919840cce67837fccbc6df41be5224b5",
+              "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "tree": "577c489cce306705920ebf9440c2df82b4540ff17e7df85383b0523f99d37dd6"
+            },
+            "reviewed": {
+              "archives": [
+                {
+                  "archive": "lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz",
+                  "bytes": 1661063,
+                  "directory": "runtime/package",
+                  "ecosystem": "npm",
+                  "name": "@lean-bridge/php-wasm-copied-runtime",
+                  "role": "runtime",
+                  "sha256": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+                  "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0.tgz",
+                  "bytes": 172021,
+                  "directory": "component/package",
+                  "ecosystem": "npm",
+                  "name": "@example/tariff-quotes",
+                  "role": "component",
+                  "sha256": "df36914367c821d3c01fd42a21548056f1e824a916544965e4afebcfa44d4a30",
+                  "version": "1.0.0"
+                },
+                {
+                  "archive": "example-tariff-quotes-1.0.0-php-wasm.zip",
+                  "bytes": 87019,
+                  "directory": "composer",
+                  "ecosystem": "composer",
+                  "name": "example/tariff-quotes",
+                  "role": "api",
+                  "sha256": "769fc47d07f05b56e78c74ddfed281b14af0ff3782078fc8122750321037cf6d",
+                  "version": "1.0.0"
+                }
+              ],
+              "contract": {
+                "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+                "function": "bridge:Callbackc76efe1884eeff08ff2b",
+                "pass": "lean:Owned.passApplicationQuote",
+                "placements": [
+                  "callback/result",
+                  "callback/callback-parameter",
+                  "callback/callback-result"
+                ],
+                "visit": "lean:Owned.visitApplicationQuote",
+                "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+              },
+              "identity": {
+                "bindingIrSha256": "4823f4e767d4b73cc2786a1632e3055374019cb7ea7a7642734fb5492c424390",
+                "reviewedSourceSha256": "873652ebf5a38e90a70700dede8ea8a4e84f078ef415537b32b47ae81c19b97f"
+              },
+              "installed": {
+                "component": "a09ef52f9671c9c6a415e9530c51c294bd60f504a89e3ef586c01af7ebb706c9",
+                "composer": "437f1d5e3456368531cdeade440480b4f2625d021d55353b918465be1fdc6dda",
+                "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250"
+              },
+              "model": "c73cdcac80f4dc9e5a18982c5b651163773b97f840b05ae8b5a35cd4ad2cdf00",
+              "observations": [
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Node",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "embedded",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "startup",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                },
+                {
+                  "host": "Chromium",
+                  "loading": "lazy",
+                  "mode": "composer",
+                  "result": {
+                    "application": [
+                      "42",
+                      "43",
+                      "47",
+                      [
+                        "0",
+                        "2",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "bindingShutdown": [
+                      1,
+                      0
+                    ],
+                    "direct": {
+                      "baseline": 0,
+                      "expired": 0,
+                      "forward": 0,
+                      "fresh": 0,
+                      "held": 4,
+                      "nested": 0
+                    },
+                    "refreshed": [
+                      "42",
+                      0
+                    ]
+                  }
+                }
+              ],
+              "observer": {
+                "binarySha256": "c4e0d110ce384ec4f0250a95d6c63fbe5f0d0e7b471e8d0d8ca9fc3b8b2af6cd",
+                "runtimeIdentity": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+                "sourceSha256": "31ca8d7f5f5fccd834e592b6adfd460843a902f08f2c4c3dd65bb6289c13c163",
+                "testOnly": true
+              },
+              "receipt": "7a7c6a9979504ffc5b764bb09f38b90081a94ebf82935fe39d8fde527f6fa159",
+              "runtime": "36241aa79aea5270c22a19cbcd68212eb0edd5a76cbeaa5f6d33d1335ee87242",
+              "tree": "26f1bbf40f23b09deb2c4f709bc3dececb64e19eb07895cac31b049495d1d850"
+            }
+          },
+          "tap": "82206779421cff1b8bda261ff932fcb1052b34fdc630ea7abaa7b68a3c6b07f1"
+        }
+      },
+      "schemaVersion": 1,
+      "sources": {
+        "tests/fixtures/onboarding/leased-closure-fields/Owned.lean": "5b680e098c29f9c6e26969503ada0f568ab974b4569bedcf8fecd7523a1e150b",
+        "tests/fixtures/php-wasm-sync-io-probe/installed-node.mjs": "53e707c60e849803a4edfdebed16befaebdf7cf24365dc874dafb1d86940c1e6",
+        "tests/fixtures/structured-types/pass-application-quote.lean": "cc916e4dc4a331fa2c04d493a7bbeec27cef7ce866c5b5cf8ff8226db0667c47",
+        "tests/fixtures/structured-types/tariff-zend-application.php": "e2bb75de9e4ef5c11c34979698573a4a791892574ca62fa6f310e9df1c71edfb",
+        "tests/fixtures/structured-types/tariff-zend-host.mjs": "27293d4bc7a3538d8d32a7b5c693d8d5f98598fefe4e8cef0b1e893c1c025db4",
+        "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+        "tests/helpers/owned-php-wasm-observer.mjs": "840734cf2cf44cf06fd448a6b9a98dfbec234edbc11509987b2bcb31bf94bb40",
+        "tests/helpers/php-wasm-graph-packages.mjs": "8e06d1b69492bc8809e9b4c2b9e7b0ac103988979b88f968806f4ea1293952ea",
+        "tests/helpers/php-wasm-io-installed-browser.mjs": "086e1a8ca18a9c1a8f6a834df80687198773294d8856a1a420903fe47ce89a5a",
+        "tests/helpers/php-wasm-load-matrix.mjs": "30b1b22cc954f832aebb6d768d82f8508188204bf5e883875364b410080f6f5b",
+        "tests/helpers/php-wasm-tariff-installed.mjs": "045f7fd30f892ce1203a18892ca14b03ec332eeab73be53e515b06d11ca46da2",
+        "tests/helpers/staged-quote-project.mjs": "4f0baf4c315580b84475b5dde375e0f7df14a77c1476509ee25cd40f850c4d64"
+      },
+      "stage": "original",
+      "tools": {
+        "chromium": "0b20b130e7edd9dd51873be867761295fe0cfad490c2b9a64f95bd3cfc08fa71",
+        "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+        "host": "d68ca1b8461437059dae6fa9f2a15fe5577a50548a8a0748c7c9686a62c88546",
+        "hostLock": "930ad227ac250a6b7b49ba678ea51cef6c6530d8ea3d8799428ccb9696939b5d",
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+      },
+      "verifier": "44ec8c53c8d3a8f1247907f8ca0792a84a8aa209"
+    }
+  },
+  "job": 147847353664,
+  "log": "130f61ca0adcd632a90b6a120b082c940552bfeba07f66da5f4e021501d66436",
+  "packed": {
+    "ordinary": {
+      "api": "0cd3897b945de8200b6029e564f0fe744b72c5fab5d2a70fe3c98ef27a256ca6",
+      "component": "d4068ad5e91d1867dd0b4c1f39c2b4fd07180068a2db8135c0cf04e25a0ff876",
+      "files": [
+        "packages/php-wasm/archives/example-tariff-quotes-1.0.0-php-wasm.zip",
+        "packages/php-wasm/archives/example-tariff-quotes-1.0.0.tgz",
+        "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz"
+      ],
+      "inventories": {
+        "api": "87284584c4dac3efb8b2a6be76e01a47b054589975790d162679048c7339ec51",
+        "component": "03e6b5a1189deee86a1d67a608937aa25fbf93277cd2766074f4d6c35187bb65",
+        "runtime": "be49867408798f36a29c6d9d6383f983f13ce196a6d2e8e8e27e5c8e2fe2c232"
+      },
+      "libs": {
+        "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+          "bytes": 9045493,
+          "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+        },
+        "php8.4-lb_owned_f86a90310920dac098f5.so": {
+          "bytes": 114798,
+          "sha256": "d1d74b7538a500c90aa8d3c1ebe12be27953c523c3414f1ef79d2386929f8746"
+        }
+      },
+      "npmLocks": {
+        "node_modules/@example/tariff-quotes": {
+          "integrity": "sha512-wM+5gWtR/AphQlNeuHP5TFpHgckh7/l43i8F/55lyv9s/2Sf9Kp97ZrPsZSNORzIiYhVvAQ8dVo2RH3PsqDoNw==",
+          "version": "1.0.0"
+        },
+        "node_modules/@lean-bridge/php-wasm-copied-runtime": {
+          "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+          "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+        }
+      }
+    },
+    "reviewed": {
+      "api": "0cd3897b945de8200b6029e564f0fe744b72c5fab5d2a70fe3c98ef27a256ca6",
+      "component": "e03684cfc08bd9b3dc061e8793881f72d2d3a77a61ffd55c48b3fbe833e0eded",
+      "files": [
+        "packages/php-wasm/archives/example-tariff-quotes-1.0.0-php-wasm.zip",
+        "packages/php-wasm/archives/example-tariff-quotes-1.0.0.tgz",
+        "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302.tgz"
+      ],
+      "inventories": {
+        "api": "437f1d5e3456368531cdeade440480b4f2625d021d55353b918465be1fdc6dda",
+        "component": "a09ef52f9671c9c6a415e9530c51c294bd60f504a89e3ef586c01af7ebb706c9",
+        "runtime": "be49867408798f36a29c6d9d6383f983f13ce196a6d2e8e8e27e5c8e2fe2c232"
+      },
+      "libs": {
+        "liblean_bridge_php_wasm_copied_9912a1151650d70bccc1.so": {
+          "bytes": 9045493,
+          "sha256": "fcbab3494667abe57f38fceff49d6c8a42a8f9b6de3c1fd824d19f021c532f73"
+        },
+        "php8.4-lb_owned_4823f4e767d4b73cc278.so": {
+          "bytes": 114798,
+          "sha256": "8eb8d640c6944c4f5d80cb1577f28593169d6f5aa2d50d9028ce1d6530ff0dc7"
+        }
+      },
+      "npmLocks": {
+        "node_modules/@example/tariff-quotes": {
+          "integrity": "sha512-jBLInIrMbPOusE6JJnYR4i+u/iOCIAVPiBzy+P/CG+P0O9HiRep5PaPi92qnyMMO4CQDNc1/OiTy6jQ+zerYfA==",
+          "version": "1.0.0"
+        },
+        "node_modules/@lean-bridge/php-wasm-copied-runtime": {
+          "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+          "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+        }
+      }
+    }
+  },
+  "pins": {
+    "fields": {
+      "bytes": 3240,
+      "comparison": "ffd57d63a5b488d3eb78e3a8f18b7291e48f2c1c0ba11a7b3d58f620130dcf05",
+      "digest": "sha256:f49580e3cb7bd09a95094ea29ba7c03194796afed80049d0866bfe8b7e47924c",
+      "upload": 16222583799
+    },
+    "original": {
+      "bytes": 7766539,
+      "comparison": "ad4781a0c55c6c20eef36635ef4d2f34a908cbee6e1e148c9b93ceded5e26081",
+      "digest": "sha256:b63b63b2be44e80246b6ea4341fd5e098fc5c4e3a6d56697c270256e616f6cb9",
+      "upload": 16224405548
+    }
+  },
+  "run": 48170642416,
+  "schemaVersion": 1,
+  "scope": "installed-zend-prices",
+  "verifier": "44ec8c53c8d3a8f1247907f8ca0792a84a8aa209"
+}

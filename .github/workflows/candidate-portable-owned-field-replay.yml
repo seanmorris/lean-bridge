@@ -1,0 +1,66 @@
+name: Verify original portable owned-field packages
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-portable-owned-field-replay/{0}', github.sha) }}
+    name: Verify two original wheel, gem and crate builds without rebuilding
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            schema
+            config
+            scripts
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install the verifier dependencies
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../candidate rev-parse HEAD)" = "$CANDIDATE"
+          cmp package-lock.json ../candidate/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../candidate/node_modules
+      - name: Authenticate original job, executions, and package contents
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipt"
+          node scripts/replay-candidate-portable-owned-fields.mjs "$GITHUB_WORKSPACE/candidate" "$RUNNER_TEMP/receipt/portable-owned-fields.json"
+          sha256sum "$RUNNER_TEMP/receipt/portable-owned-fields.json"
+      - name: Retain only the checked receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-owned-fields-verified-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt/portable-owned-fields.json
+          if-no-files-found: error
+          retention-days: 30

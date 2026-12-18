@@ -1,0 +1,26 @@
+{
+  "positions": "9067044a2cb78a2b0c47dac87b41f8906e2130104082d27d608d2dfcc4921ac0",
+  "reports": {
+    "jvm-historical": {
+      "clients": 12,
+      "parent": "5e24a4b577e366b43c10d340f6e1ac4d85b653fd56222a2b69e8121b37a655df",
+      "sha256": "bb84c0b6444fa786a4b44fdd68884c46a048daa7004b8a4fb9ed9e00eb8ecde7"
+    },
+    "jvm-repaired": {
+      "clients": 12,
+      "parent": "3db30d390d0fdbb61ac722552abddccfb58430fac0ea77fa5c90bdc27d75b25a",
+      "sha256": "5dfc8e17c2ae054bb8be8d9fd534c37bb4ff77060d1d987693433f5980d8518c"
+    },
+    "nuget-historical": {
+      "clients": 6,
+      "parent": "c9902283928b970b059932f829fdf2d423e07b4e69e77fe193e5b1eca8b879d5",
+      "sha256": "a9d22893d09721ed396ae316f5fff095761d949280383d2d22ed49f8b79617a3"
+    },
+    "nuget-repaired": {
+      "clients": 6,
+      "parent": "5b3c0ea6cd79a990a2ef99ec89c23b2dbcef5be129ca1dcec38c6fe011e32588",
+      "sha256": "059a0acababdfccb8b140f2bcfcc519c5f48524dae0bd38ae37a3da2035f67ac"
+    }
+  },
+  "scope": "stock-managed-corpus-process-audit"
+}

@@ -146,6 +146,31 @@ inside its retained npm archive. It binds the compiled IR, component receipt,
 package coordinates, shared runtime and browser Wasm assets to that package set.
 It reads archive contents without executing them.
 
+To qualify those packages on a release candidate, use the **full candidate
+commit** and the successful scoped workflow's **run ID**. From the repository
+root with its npm dependencies installed, authenticate `gh` for read access to
+the repository's Actions artifacts. Choose a new directory on a volume with
+space for the original artifact:
+
+```sh
+npm run check:candidate:npm -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_OUTPUT_DIR"
+```
+
+The command checks the producing commit, workflow, job attempt and artifact
+digest. It replays the independent-build and browser evidence, then installs
+the exact runtime and component archives offline for each of the four package
+sets (ordinary/reviewed × full/result-only). The consumer declares only the
+component: an offline `npm ci` must install its exact runtime transitively,
+without a lifecycle script. It compiles two strict TypeScript
+clients per package and **runs the emitted JavaScript** after relocation, with
+the package feed removed. This complements the producer's compile-only
+TypeScript check. Only run this on code you trust: it executes the candidate.
+
+`acceptance.json` is written only after all eight client executions pass.
+Keep it with the original ZIP and GitHub metadata. A passing result qualifies
+this owned checked-record npm shard, not the whole type matrix; it neither
+rebuilds Lean nor publishes a package.
+
 The same job also retains the owned-Subtype npm packages under
 `build/owned-subtype-javascript-packaging/`. Each ordinary/reviewed author route
 builds in two independent directories, compares the compiled model, Wasm and
@@ -292,6 +317,174 @@ The nine native/managed lanes must share their authenticated producer revision;
 npm/browser and PHP-Wasm keep their independent producer identities. Progress goes
 to stderr, and the verification receipt appears on stdout only after every lane
 passes. This command runs no compilers and changes no support claims or archives.
+
+### Qualify the PHP-Wasm candidate archives
+
+Run the **Installed owned checked records in PHP-Wasm** workflow on the same
+commit as the other release shards. When it succeeds, run this from a checkout
+with the producer commit in its Git history, npm dependencies installed, and
+`gh` authenticated for Actions artifact reads:
+
+```sh
+npm run check:candidate:php-wasm -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_OUTPUT_DIR"
+```
+
+The hosted job builds each of the four ordinary/reviewed, full/result-only
+package sets twice and runs the installed PHP callers in Node and Chromium.
+The local command checks the run, attempt, job and ZIP digest. It verifies the
+retained npm and Composer archives against the rebuilt packages and checks the
+recorded executions against the producer's original sources. It does not run
+another compiler or browser. Use a trusted producer commit for this replay.
+
+Keep `acceptance.json`, the original ZIP, and the three GitHub metadata files
+together. The receipt qualifies the owned checked-record cases on PHP-Wasm;
+native PHP requires its own job and archives.
+
+### Identify which candidate archive tests still need evidence
+
+Use the [#1224 gap ledger](../evidence/candidate-226b7fe8/README.md) before
+dispatching a producer. It joins the pinned type inventory to verified
+receipts and distinguishes missing candidate evidence from failed tests.
+One ZIP can contain evidence for more than the family in its workflow name.
+
+### Check the Python, Ruby and Rust candidate archives
+
+Dispatch `owned-checked-record-languages.yml` on the candidate ref. It runs one
+installed-package job per language. After the workflow finishes, verify each
+successful job in a **new directory**:
+
+```sh
+npm run check:candidate:python -- "$CANDIDATE_SHA" "$RUN_ID" "$PYTHON_DIR"
+npm run check:candidate:ruby   -- "$CANDIDATE_SHA" "$RUN_ID" "$RUBY_DIR"
+npm run check:candidate:rust   -- "$CANDIDATE_SHA" "$RUN_ID" "$RUST_DIR"
+```
+
+Each verifier checks the wheel, gem or crate named by each route's receipt,
+the package digest after reassembly, and the installed consumer's result after
+relocation. Keep each output bundle and record its `acceptance.json` SHA-256.
+Only after all three pass, dispatch the workflow again on the **same commit**
+and verify its three jobs in new directories.
+
+Compare one language at a time. For example:
+
+```sh
+npm run compare:candidate:python -- "$CANDIDATE_SHA" \
+  "$FIRST_PYTHON_DIR" "$FIRST_PYTHON_SHA256" \
+  "$SECOND_PYTHON_DIR" "$SECOND_PYTHON_SHA256" "$NEW_PYTHON_REPORT"
+```
+
+Use `compare:candidate:ruby` and `compare:candidate:rust` with their own
+bundles and hashes. The hashes supplied to the command are those of the verified
+acceptance receipts, not the outer Actions ZIPs. A clean-build match requires
+identical handoff receipts, package archives and installed check counts for all
+four routes. A missing, failed or different result does not qualify that language.
+
+### Check the .NET, JVM and native PHP candidate archives
+
+Dispatch `owned-checked-record-managed.yml` on the candidate ref with
+`wit_only=false`. Once it finishes, replay each successful target in a new
+directory:
+
+```sh
+npm run check:candidate:dotnet     -- "$CANDIDATE_SHA" "$RUN_ID" "$DOTNET_DIR"
+npm run check:candidate:jvm        -- "$CANDIDATE_SHA" "$RUN_ID" "$JVM_DIR"
+npm run check:candidate:php-native -- "$CANDIDATE_SHA" "$RUN_ID" "$PHP_NATIVE_DIR"
+```
+
+.NET checks the installed NuGet package. JVM checks the Maven JAR and POM and
+requires both Java and Kotlin consumers. Native PHP checks the Composer archive
+and the native PHP consumer; it does not qualify PHP-Wasm. The workflow also
+schedules a WIT job, which does not count as a WIT-only qualification.
+
+Keep each original ZIP, its metadata, the attempt's job list and the SHA-256
+of its verified `acceptance.json`. After all three baselines pass, dispatch
+the workflow again on the **same commit** and verify into fresh directories.
+Compare each pair using its own two acceptance hashes:
+
+```sh
+npm run compare:candidate:jvm -- "$CANDIDATE_SHA" \
+  "$FIRST_JVM_DIR" "$FIRST_JVM_SHA256" \
+  "$SECOND_JVM_DIR" "$SECOND_JVM_SHA256" "$NEW_JVM_REPORT"
+```
+
+Use `compare:candidate:dotnet` and `compare:candidate:php-native` the same
+way. Each comparison checks four routes: ordinary and reviewed authors,
+each with the full API and with results only. A pass requires matching
+archive bytes, receipt hashes and installed check counts across two builds.
+
+### Check the C/C++ and Perl candidate archives
+
+Dispatch `owned-checked-record-native-perl.yml` once on the candidate commit.
+It runs two jobs. After the workflow finishes, verify each successful job in
+its own new directory:
+
+```sh
+npm run check:candidate:native -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_NATIVE_DIR"
+npm run check:candidate:perl -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_PERL_DIR"
+```
+
+Each verifier checks the original ZIP and the four installed package handoffs.
+The native check compares C and C++ observations before and after relocation,
+including the full C++ sanitizer runs. The Perl check requires both prebuilt
+and XS-fallback installations on threaded and unthreaded Perl 5.36.3 and 5.38.2.
+Keep each acceptance receipt with its original ZIP and GitHub metadata, including
+`attempt-jobs.json`. A failed sibling never earns credit from a passing job;
+one dispatch does not establish reproducibility across independent clean builds.
+
+For that comparison, dispatch the same workflow a second time on the same commit.
+Verify both new jobs as above. Use the acceptance hashes recorded for each
+successful job; do not substitute the SHA-256 of an Actions ZIP:
+
+```sh
+npm run compare:candidate:native -- "$CANDIDATE_SHA" \
+  "$FIRST_NATIVE_DIR" "$FIRST_NATIVE_SHA256" "$SECOND_NATIVE_DIR" "$SECOND_NATIVE_SHA256" "$NEW_NATIVE_REPORT"
+npm run compare:candidate:perl -- "$CANDIDATE_SHA" \
+  "$FIRST_PERL_DIR" "$FIRST_PERL_SHA256" "$SECOND_PERL_DIR" "$SECOND_PERL_SHA256" "$NEW_PERL_REPORT"
+```
+
+Each report compares four package handoffs between distinct runs and runners.
+The checker verifies the compiler logs, receipt bytes, every archive's size and
+digest, and the installed check counts. For Perl, it also checks that each route
+compiled XS for all four ABIs. A difference is recorded per route and returns
+a nonzero exit status. C/C++ and Perl receive separate results.
+
+### Check one WIT/WASI candidate
+
+Dispatch `owned-checked-record-managed.yml` on the candidate ref with
+`wit_only=true`. Confirm that the run built the intended commit and contains
+only **Owned checked records in wit packages**. After it succeeds, use the
+full SHA, run ID and a new output directory:
+
+```sh
+npm run check:candidate:wit -- "$CANDIDATE_SHA" "$ACTIONS_RUN_ID" "$NEW_OUTPUT_DIR"
+```
+
+The hosted job installs and runs a Wasmtime C consumer for each of four
+package sets: ordinary and reviewed authors, each with a full and a result-only
+API. It removes the handoff, relocates the installation and runs the consumer
+again. The verifier authenticates the original ZIP, checks each package against
+its receipt and reassembled archive digest, and compares the recorded results
+before and after relocation. This checks package reassembly from the same
+compiler outputs; it is not a second Lean compilation. Keep the original ZIP,
+its three metadata files and `acceptance.json` together.
+
+To check **independent clean builds**, dispatch the WIT-only workflow a second
+time on the same commit. Use a new run, not a rerun of the first attempt. Run
+`check:candidate:wit` for each, and record the SHA-256 of each successful
+`acceptance.json` in the evidence ledger when you verify it.
+
+```sh
+npm run compare:candidate:wit -- "$CANDIDATE_SHA" \
+  "$FIRST_DIR" "$FIRST_ACCEPTANCE_SHA256" \
+  "$SECOND_DIR" "$SECOND_ACCEPTANCE_SHA256" "$NEW_REPORT"
+```
+
+The comparison works offline with those trusted hashes and the retained bundles.
+It requires distinct GitHub-hosted jobs, checks both logs for a Lean compilation
+for every route, and verifies each handoff against its receipt. The outer Actions
+ZIPs may differ; each of the four package archives and its receipt must match
+the corresponding files from the other build byte for byte. A mismatch writes
+both sides to the report and exits nonzero; invalid inputs do not produce a report.
 
 ### Check PHP-Wasm owned-context isolation
 
@@ -648,6 +841,94 @@ export LEAN_ALPHA_PHP_PACKAGE=$(readlink -f build/consumer-php-native)
 The output includes `lib/php/lean_alpha.so`, the shared Lean runtime, and `share/php/component/composer.json`. The [native PHP guide](../php.md#native-php) installs those Composer sources and runs the application. The [native release record](../evidence/native-php-release-package.md) records the producer's pinned toolchain. The installed consumer check below uses the matching PHP and Composer from Nix.
 
 ## Python packages
+
+### Lean calling a host-owned Python object
+
+Run the host-import checks with the pinned Lean compiler, a C compiler, and
+CPython 3.11 or 3.12 with pip, headers, and its shared library:
+
+```sh
+source scripts/env.sh
+LEAN_BRIDGE_HOST_OBJECT_TEST=1 LEAN_BRIDGE_HOST_PYTHON="$(command -v python3)" \
+  node --test tests/host-object-generator.test.mjs
+```
+
+Lean checks the exact types of all nineteen primitives, nested collections and
+results, and a member returning another host type. A second test compiles a Lean
+application, links an independently written CPython provider and removes its
+build tree. The relocated executable calls an ordinary Python class: a setter
+changes the value seen through a second reference, a rejected write preserves
+the old value, and all instances leave the class's weak set after the call.
+The installed-package test uses a separate, **generated** provider. The public
+CLI builds two different Lake applications (ordinary exports and a reviewed
+API) without a hand-written application signature list. It verifies each component's
+two-archive package-set receipt, and installs both components using offline
+pip. The consumer uses keyword arguments and ordinary Python classes:
+
+```python
+import lean_workshop as workshop
+from host_app import Box
+
+with workshop.bind_hosts(Box=Box):
+    box = workshop.make(7)
+    workshop.set_level(box=box, value=81)
+    assert workshop.alias(box) is box
+    assert workshop.read(box) == 81
+```
+
+The test removes the producer and archives, relocates the installation, and
+takes Lean, C, and pip off the consumer's executable search path. It exercises
+all nineteen scalar conversions in host methods and in each success, returned
+error and thrown `EIO` payload, mutation, identity across two components,
+reentry, the original Python exception, a translated typed `EIO` failure,
+a returned nested `Except`, a replacement Lean IO error, stale
+objects, fork/thread rejection, cleanup, and an altered binary. The runtime is
+a pinned wheel dependency that pip resolves; the application never loads it by
+hand. The generated functions accept keywords and ship typing declarations.
+
+The native Python CI shard runs both interpreters sequentially. Its
+[meter project](../../tests/fixtures/python-host-meter/Workshop.lean) also
+builds both ways through an offline-installed CLI: directly from source,
+then from a reviewed public API and a Lake lock. The tests verify both
+receipts, remove the tools, source and archives, and call each relocated
+installation. Negative cases cover unsupported exports, a mismatched public type,
+an unimplemented axiom and an undeclared foreign call. See the
+[authoring steps](../publish/pypi.md#call-python-objects-from-lean).
+Dynamic members and compound or callable host-member values are not part
+of this installed profile. A separate [Timers fixture](../../tests/fixtures/python-lean-tasks/Timers.lean)
+builds standalone async wheels from both source routes with the installed CLI.
+The source-free consumer checks real task wakeup, typed startup failures,
+returned errors, cancellation before scheduling and during execution, late
+completion, loop shutdown, fork rejection and return to its file-descriptor
+baseline. It uses one Lean worker. Setting `LEAN_BRIDGE_HOST_OBJECT_EVIDENCE_DIR`
+retains these original wheels and receipts under `tasks/<tag>/<route>/`, with
+the shared runtime under `wheels/`. The installed [stream consumer](../../tests/fixtures/python-lean-tasks/streams.py)
+checks one pull per demand, scoped early exit, cancellation during a pull,
+typed failures, and loop shutdown using Lean-side counters. The independent
+broker audit checks cursor and task leases separately, including non-cooperative
+late completion. Each route retains the exact consumer and audit scripts.
+
+The wheel build compiles the extension's C declarations alongside Lean's
+generated entry definitions. Successful linking alone cannot check that two
+C translation units agree on function arguments. The cursor regression also
+checks a deliberately mismatched polymorphic signature at compile time;
+it never calls it.
+
+The separate [Signals fixture](../../tests/fixtures/python-lean-stream-only/Signals.lean)
+exports only streams. It installs two factories sharing one private pull/close
+pair and checks that a retired runtime rejects new work but releases an open
+cursor. Its handoff and test output are retained under `stream-only/<tag>/`.
+
+The shard's `python-host-imports-<attempt>` artifact contains the original wheels in
+`wheels/` (one copy of the shared runtime); each CPython tag contains the consumer
+and a directory per Workshop component with its exact source, API, compiler
+metadata and two-archive receipt. To retain the
+same files locally, set `LEAN_BRIDGE_HOST_OBJECT_EVIDENCE_DIR` to a fresh
+directory outside the source tree before running the checks for both versions.
+The CLI cases retain their source, review, compiler metadata, component wheel,
+receipt and consumer check in `projects/<tag>/<route>/`. To verify a retained
+receipt, place its component wheel and its matching runtime wheel from
+`wheels/` in an adjacent `archives/` directory, then run `lean-bridge verify`.
 
 ### Ordinary-source Python packages
 
@@ -2365,10 +2646,13 @@ For the full author check, prepare the existing shared runtime, then package tha
 npm run build:cli-package -- \
   --runtime build/consumer-ci-runtime/lazy --output build/cli-package
 npm run acceptance:cli-package -- \
+  --runtime build/consumer-ci-runtime/lazy \
   --candidate build/cli-package --output build/cli-package-acceptance --backend nix
 ```
 
 `build/consumer-ci-runtime/lazy` is the `universal-core-artifacts` runtime prepared by `npm run test:consumer:node`. Another reviewed runtime directory can be supplied explicitly. Select `--backend docker` when using Docker. The daemon must see the same filesystem paths as the CLI installation and acceptance output.
+
+Pass the same prepared runtime and any optional compiler input flags to packaging and acceptance. The verifier rebuilds the CLI in a fresh directory from this checkout, then checks the entire report and every byte of the candidate tarball. An old archive with its own valid report fails when the sources or runtime differ. The installed CLI never receives these build inputs.
 
 The acceptance runner installs the original CLI tarball with scripts disabled, creates an independent committed Lake project, builds and reproduces its packages without a runtime-path override, then calls the generated exports from a separate installed consumer. It retains the candidate reports and command logs, and removes its own scratch directory after success. It performs no registry upload.
 
@@ -2400,6 +2684,7 @@ npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund 
 node scripts/check-local-npm-release.mjs \
   --verdaccio build/registry-tools/node_modules/.bin/verdaccio \
   --candidate build/cli-package --output build/cli-registry-acceptance \
+  --runtime build/consumer-ci-runtime/lazy \
   --backend nix --browsers chromium,firefox,webkit
 ```
 
@@ -2506,6 +2791,16 @@ Failures do not cancel the other jobs. Each job publishes only its own consumer
 rows; the support summary still requires all fourteen targets. A selected step
 that fails, is skipped or is cancelled prevents that consumer from passing.
 
+The support report checks every upstream job, including jobs that do not publish
+a consumer row. Each artifact keeps its own directory so duplicate rows fail
+validation even when their filenames match. The report lists failed, skipped,
+cancelled and missing jobs alongside the live results.
+
+The documentation job runs `node scripts/compare-package-repair-coverage.mjs --check`
+against the current inventory. The report identifies the earlier package revision
+and counts its installed positions across 17 profiles separately from compiler-only
+controls. Replaying those receipts does not count as executing the current build.
+
 The native PHP job installs the Composer sources and runs the guide's program; its separate conformance and performance checks run in the same job. The PHP-Wasm job prepares its pinned Emscripten 3.1.68 and PHP source inputs, installs the host and generated package in a clean Node project, and executes the checked-in PHP and host files as part of the native/lazy/startup release gate.
 
 For changes spanning native PHP and both PHP-Wasm profiles, run `npm run test:php-release` in the pinned PHP build environment. This regression gate builds and tests the fixture profiles locally; it does not upload them.
@@ -2540,6 +2835,82 @@ CI runs these four configurations in parallel, with separate toolchain caches an
 For development on an older glibc host, `LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR=2.36` lowers only the test package's declared floor. Do not publish those development packages as the production profile. `LEAN_BRIDGE_KEEP_PERL_TEST=1` preserves a suite's task-local build directory for inspection; otherwise it is removed after the run.
 
 The native target accepts ordinary local Lean modules. Tests cover all sixteen scalars, copied records and arrays, shared resource identity, callbacks, returned closures, invalid inputs, runtime mismatch, compiler-free installation, and independent build reproducibility. Additional checks reject partial implementations, admitted definitions, dependent or generic signatures, unreviewed foreign code and scalar values incorrectly declared as identity resources.
+
+### Synchronous Perl IO
+
+Use the four Perl builds listed above and the pinned Lean toolchain. Set `LEAN_BRIDGE_PERLS` to a JSON array of their absolute interpreter paths and `LEAN_BRIDGE_LEAN_PREFIX` to the compiler prefix. Choose a fresh directory for the release archives:
+
+```sh
+export EVIDENCE="$PWD/build/acceptance/perl-io"
+LEAN_BRIDGE_PERL_IO_BUILD="$EVIDENCE" node --test --test-concurrency=1 tests/helpers/perl-io-installed.mjs
+LEAN_BRIDGE_PERL_IO_CAPTURE="$EVIDENCE" node --test --test-concurrency=1 tests/helpers/perl-io-consumers.mjs
+LEAN_BRIDGE_PERL_IO_POLICY="$EVIDENCE" node --test --test-concurrency=1 tests/helpers/perl-io-installed.mjs
+```
+
+The build produces an ordinary Journal, a reviewed Journal and an independent companion. Capture installs those original archives, moves the installations, then runs the public Perl example, conversion, cross-package and retirement checks. It writes the TAP and `acceptance.json` only after all rows pass. To repeat those calls without rebuilding Lean, replace `LEAN_BRIDGE_PERL_IO_CAPTURE` with `LEAN_BRIDGE_PERL_IO_REPLAY`. For the [retained release](../evidence/perl-sync-io-20261123.json), also set `LEAN_BRIDGE_PERL_IO_EXPECTED=docs/evidence/perl-sync-io-20261123.json` to check the pinned digest before running the clients. Both operations require Perl build tools for the XS-only fallback and test observer; the installed applications run with no compiler on their path.
+
+To test the producer a second time, set `LEAN_BRIDGE_PERL_IO_ORIGINAL` to the same directory and `LEAN_BRIDGE_PERL_IO_REPRO` to a new directory, then run `node --test --test-concurrency=1 tests/helpers/perl-io-repro.mjs`. It installs the CLI offline and compares both archives and their receipts byte for byte.
+
+### Perl host objects
+
+Set `LEAN_BRIDGE_PERLS` to the four interpreter paths above and
+`LEAN_BRIDGE_LEAN_PREFIX` to the pinned compiler. Run:
+
+```sh
+npm run test:perl-host-packages
+```
+
+This test installs the packed CLI offline and uses it to build two independent
+CPAN components, first from ordinary Lean source, then from a reviewed API.
+They must all depend on the same runtime archive. For each interpreter, the
+consumer installs the ordinary pair from prebuilt XS and compiles only XS for
+the reviewed pair. It moves the installed prefix and runs the same Perl
+application twice, reversing the order in which the components load. No Lean
+or C compiler is on the application's path.
+
+The [publisher example](../publish/cpan.md#call-a-perl-object-from-lean)
+uses one host class. The test adds a second class so it can distinguish
+weak objects from objects pinned by overlapping bindings.
+
+### Perl futures and demand-driven streams
+
+Use the same four `LEAN_BRIDGE_PERLS` interpreters and compiler as for the synchronous suite. Install the upstream `Future` (0.54) and `IO::Async` (0.805) distributions and their prerequisites in a local Perl prefix. Set `LEAN_BRIDGE_PERL_TASK_DEPS` to that prefix's `lib/perl5` directory and include it in `PERL5LIB`. The installed-client suite uses the real event loop, not a mocked scheduler.
+
+```sh
+export EVIDENCE="$PWD/build/acceptance/perl-tasks"
+export PERL5LIB="$LEAN_BRIDGE_PERL_TASK_DEPS${PERL5LIB:+:$PERL5LIB}"
+LEAN_BRIDGE_PERL_TASK_BUILD="$EVIDENCE" node --test --test-concurrency=1 tests/helpers/perl-tasks-installed.mjs
+LEAN_BRIDGE_PERL_TASK_CAPTURE="$EVIDENCE" node --test --test-concurrency=1 tests/helpers/perl-task-consumers.mjs
+```
+
+The producer builds Pulse from source, Pulse from the reviewed Binding IR, and a separate stream-only component. Capture installs the original archives and relocates them. Each application runs without a compiler on its path. The checks exercise two pending workers on the application event loop, cancellation, dropped futures, exact errors, lazy pull and early close, an emitted `Unit` versus exhaustion, shared-runtime retirement, and loading both packages in either order. The archive inspector reads the tar files, XS receipts, ABI fingerprints and ELF libraries without running the packages.
+
+Use `LEAN_BRIDGE_PERL_TASK_REPLAY` in place of `LEAN_BRIDGE_PERL_TASK_CAPTURE` to rerun the retained Perl clients using the same archives and compare their TAP. To reproduce the producer side, set `LEAN_BRIDGE_PERL_TASK_ORIGINAL` to the evidence directory and `LEAN_BRIDGE_PERL_TASK_REPRO` to a fresh output directory, then run `node --test --test-concurrency=1 tests/helpers/perl-io-repro.mjs`.
+
+For the [recorded task release](../evidence/perl-tasks-20261123.json), set `LEAN_BRIDGE_PERL_TASK_EXPECTED=docs/evidence/perl-tasks-20261123.json` when replaying. This checks the acceptance digest before installing. To audit the saved source files, TAP and offline rebuild without compiling or rerunning the packages:
+
+```sh
+LEAN_BRIDGE_PERL_TASK_AUDIT="$EVIDENCE" LEAN_BRIDGE_PERL_TASK_REPRODUCED="$REPRO" \
+  node --test --test-concurrency=1 tests/helpers/perl-task-consumers.mjs
+```
+
+Set `REPRO` to the completed reproduction directory. Unthreaded builds skip the thread-specific checks. On threaded builds, the owner must still work after a child interpreter tries to read a live cursor or settle a pending future.
+
+### Perl workers that call the application
+
+Use the same four Perl interpreters and upstream event-loop modules as in the futures suite above. Set `WORKERS` and `WORKER_REPRO` to new directories. Run the steps in order:
+
+```sh
+LEAN_BRIDGE_PERL_CALLBACK_BUILD="$WORKERS" node --test --test-concurrency=1 tests/helpers/perl-retained-packages.mjs
+LEAN_BRIDGE_PERL_CALLBACK_CAPTURE="$WORKERS" node --test --test-concurrency=1 tests/helpers/perl-retained-consumers.mjs
+LEAN_BRIDGE_PERL_TASK_ORIGINAL="$WORKERS" LEAN_BRIDGE_PERL_TASK_REPRO="$WORKER_REPRO" \
+  node --test --test-concurrency=1 tests/helpers/perl-io-repro.mjs
+node scripts/audit-perl-worker-evidence.mjs "$WORKERS" "$WORKER_REPRO"
+```
+
+The first step builds the ordinary Retained package, its reviewed counterpart and an independent Relay. The second installs and relocates the actual archives, checks both component load orders and retires a runtime with an outstanding callback request. The third rebuilds the ordinary package with a separately installed CLI. The audit reads the saved packages, receipts, fixtures and TAP; it prints a release summary and does not run Lean or update files.
+
+To repeat the installed calls without rebuilding, use `LEAN_BRIDGE_PERL_CALLBACK_REPLAY` instead of `LEAN_BRIDGE_PERL_CALLBACK_CAPTURE`. For the [recorded worker release](../evidence/perl-retained-workers-20261123.json), set `LEAN_BRIDGE_PERL_CALLBACK_EXPECTED=docs/evidence/perl-retained-workers-20261123.json`. Pass the same file as the audit's third argument to compare every row, receipt and transcript against it.
 
 ### Recursive Perl conversion
 

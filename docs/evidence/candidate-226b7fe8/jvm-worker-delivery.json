@@ -1,0 +1,548 @@
+{
+  "archives": {
+    "ordinary": {
+      "artifacts": [
+        {
+          "bytes": 51491906,
+          "path": "archives/workshop-1.0.0.jar",
+          "sha256": "5731c9e8dd8e7cd4d9a10a7c909b6c6f654b568d732c42dbfc44cde3c4089407"
+        },
+        {
+          "bytes": 759,
+          "path": "archives/workshop-1.0.0.pom",
+          "sha256": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+        }
+      ],
+      "receipt": "8d4d00c7a4ff0baf543715fd1f866a6cd288aaf4a9e20dd0fc7246ebf6da6da3"
+    },
+    "peer": {
+      "artifacts": [
+        {
+          "bytes": 51493129,
+          "path": "archives/workshop-peer-1.0.0.jar",
+          "sha256": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f"
+        },
+        {
+          "bytes": 764,
+          "path": "archives/workshop-peer-1.0.0.pom",
+          "sha256": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a"
+        }
+      ],
+      "receipt": "cbf0d8b2fd4ce79e896e0ea711d14d6e19c5ee82cdfa69b9ccd387427d158ad7"
+    },
+    "reviewed": {
+      "artifacts": [
+        {
+          "bytes": 51491963,
+          "path": "archives/workshop-1.0.0.jar",
+          "sha256": "86d3060034bba6a13b383ba9f6893e06c0fd1058fa32a333031eb0f164187bb4"
+        },
+        {
+          "bytes": 759,
+          "path": "archives/workshop-1.0.0.pom",
+          "sha256": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+        }
+      ],
+      "receipt": "aecef43bfae51f4e126d5beeb2606d2241f95bd7af61e6d2a717a59d6655a803"
+    }
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "e41fcba6a13343dc809562197eb467d2d447e1c14c8baf2fbc1dc9da51238bb6",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 2597,
+    "digest": "sha256:02082fbe7c369094fccd8aebbcc18fd998edefadd9f2b654a50cecd59f64fa7e",
+    "job": 148192240287,
+    "run": 48272087269,
+    "upload": 16268795156
+  },
+  "log": "26d3978504dbbf93e315172cc14de64913712676bdac74c4ec65f522ca30beb5",
+  "report": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "donor": "a53d19dc8906f01b5b97b33e49410dcff267a54c13ac74b6bdc5e6a3de2b9567",
+    "groups": {
+      "ordinary": [
+        {
+          "pass": "first",
+          "semantic": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5",
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.jar": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "5731c9e8dd8e7cd4d9a10a7c909b6c6f654b568d732c42dbfc44cde3c4089407"
+            },
+            "compiled": {
+              "DeliveryJava$Box.class": "df5dc08cf410f92e8436f495d61d99cb013602f48977c890528504446ceff295",
+              "DeliveryJava.class": "80de189be21ff756070d95682994d8282a132ac8bc7d9b09f7bc0f11ca745e4a",
+              "DeliveryKotlinKt$main$1$1$1$5.class": "2f51a99fbb9c0662443c64dbe87faacf64f4b749495734b2e506cb2f00f45e8e",
+              "DeliveryKotlinKt$main$1$1$1$job$1.class": "74fa04826baf914ca1f2ab910cc20be487aca3edb860e94b00dd25001d9d28a0",
+              "DeliveryKotlinKt$main$1.class": "b3a6b3938d1822b06f35860704cdd8f16ecae26d072554a00c62d1b41402fb9c",
+              "DeliveryKotlinKt.class": "6a746302e2b08ac57427e23284749d786565742f2280c9acda1448de8c5f130a",
+              "Installed$Box.class": "fd45206c89efb107ab68605d46cda9a3fe80dafefb2fcdc1c0e9a4e0b6f7b6b5",
+              "Installed$Items.class": "55a829118666444056b497b6af730aa1675b8b009f251c2a96ee955ae4dbb0dc",
+              "Installed.class": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "InstalledKtClientKt$main$1$1$1$job$1.class": "dbec9986cfa2ce9ce0f64d2bc6c945a58c456107ede32e9b09f8f873f736162f",
+              "InstalledKtClientKt$main$1.class": "cd6baf19bbe0db6cd7ae2573d8a1aeef802990f0ede2b6069faacbaae5e05b3e",
+              "InstalledKtClientKt.class": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "META-INF/main.kotlin_module": "f72cd39c9aa83a31e5cbc531569c1dffdadc0256eeb1b0cf5891cbe51a96029f"
+            },
+            "outputs": [
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              }
+            ],
+            "poms": {
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.pom": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+            }
+          }
+        },
+        {
+          "pass": "second",
+          "semantic": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5",
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.jar": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "5731c9e8dd8e7cd4d9a10a7c909b6c6f654b568d732c42dbfc44cde3c4089407"
+            },
+            "compiled": {
+              "DeliveryJava$Box.class": "df5dc08cf410f92e8436f495d61d99cb013602f48977c890528504446ceff295",
+              "DeliveryJava.class": "80de189be21ff756070d95682994d8282a132ac8bc7d9b09f7bc0f11ca745e4a",
+              "DeliveryKotlinKt$main$1$1$1$5.class": "2f51a99fbb9c0662443c64dbe87faacf64f4b749495734b2e506cb2f00f45e8e",
+              "DeliveryKotlinKt$main$1$1$1$job$1.class": "74fa04826baf914ca1f2ab910cc20be487aca3edb860e94b00dd25001d9d28a0",
+              "DeliveryKotlinKt$main$1.class": "b3a6b3938d1822b06f35860704cdd8f16ecae26d072554a00c62d1b41402fb9c",
+              "DeliveryKotlinKt.class": "6a746302e2b08ac57427e23284749d786565742f2280c9acda1448de8c5f130a",
+              "Installed$Box.class": "fd45206c89efb107ab68605d46cda9a3fe80dafefb2fcdc1c0e9a4e0b6f7b6b5",
+              "Installed$Items.class": "55a829118666444056b497b6af730aa1675b8b009f251c2a96ee955ae4dbb0dc",
+              "Installed.class": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "InstalledKtClientKt$main$1$1$1$job$1.class": "dbec9986cfa2ce9ce0f64d2bc6c945a58c456107ede32e9b09f8f873f736162f",
+              "InstalledKtClientKt$main$1.class": "cd6baf19bbe0db6cd7ae2573d8a1aeef802990f0ede2b6069faacbaae5e05b3e",
+              "InstalledKtClientKt.class": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "META-INF/main.kotlin_module": "f72cd39c9aa83a31e5cbc531569c1dffdadc0256eeb1b0cf5891cbe51a96029f"
+            },
+            "outputs": [
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              }
+            ],
+            "poms": {
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.pom": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+            }
+          }
+        }
+      ],
+      "reviewed": [
+        {
+          "pass": "first",
+          "semantic": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5",
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.jar": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "86d3060034bba6a13b383ba9f6893e06c0fd1058fa32a333031eb0f164187bb4"
+            },
+            "compiled": {
+              "DeliveryJava$Box.class": "df5dc08cf410f92e8436f495d61d99cb013602f48977c890528504446ceff295",
+              "DeliveryJava.class": "80de189be21ff756070d95682994d8282a132ac8bc7d9b09f7bc0f11ca745e4a",
+              "DeliveryKotlinKt$main$1$1$1$5.class": "2f51a99fbb9c0662443c64dbe87faacf64f4b749495734b2e506cb2f00f45e8e",
+              "DeliveryKotlinKt$main$1$1$1$job$1.class": "74fa04826baf914ca1f2ab910cc20be487aca3edb860e94b00dd25001d9d28a0",
+              "DeliveryKotlinKt$main$1.class": "b3a6b3938d1822b06f35860704cdd8f16ecae26d072554a00c62d1b41402fb9c",
+              "DeliveryKotlinKt.class": "6a746302e2b08ac57427e23284749d786565742f2280c9acda1448de8c5f130a",
+              "Installed$Box.class": "fd45206c89efb107ab68605d46cda9a3fe80dafefb2fcdc1c0e9a4e0b6f7b6b5",
+              "Installed$Items.class": "55a829118666444056b497b6af730aa1675b8b009f251c2a96ee955ae4dbb0dc",
+              "Installed.class": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "InstalledKtClientKt$main$1$1$1$job$1.class": "dbec9986cfa2ce9ce0f64d2bc6c945a58c456107ede32e9b09f8f873f736162f",
+              "InstalledKtClientKt$main$1.class": "cd6baf19bbe0db6cd7ae2573d8a1aeef802990f0ede2b6069faacbaae5e05b3e",
+              "InstalledKtClientKt.class": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "META-INF/main.kotlin_module": "f72cd39c9aa83a31e5cbc531569c1dffdadc0256eeb1b0cf5891cbe51a96029f"
+            },
+            "outputs": [
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              }
+            ],
+            "poms": {
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.pom": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+            }
+          }
+        },
+        {
+          "pass": "second",
+          "semantic": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5",
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.jar": "9b9a1e8d14176f87406f521a2b75e42935ac4474b6d0edcdd8df435a1913a45f",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.jar": "86d3060034bba6a13b383ba9f6893e06c0fd1058fa32a333031eb0f164187bb4"
+            },
+            "compiled": {
+              "DeliveryJava$Box.class": "df5dc08cf410f92e8436f495d61d99cb013602f48977c890528504446ceff295",
+              "DeliveryJava.class": "80de189be21ff756070d95682994d8282a132ac8bc7d9b09f7bc0f11ca745e4a",
+              "DeliveryKotlinKt$main$1$1$1$5.class": "2f51a99fbb9c0662443c64dbe87faacf64f4b749495734b2e506cb2f00f45e8e",
+              "DeliveryKotlinKt$main$1$1$1$job$1.class": "74fa04826baf914ca1f2ab910cc20be487aca3edb860e94b00dd25001d9d28a0",
+              "DeliveryKotlinKt$main$1.class": "b3a6b3938d1822b06f35860704cdd8f16ecae26d072554a00c62d1b41402fb9c",
+              "DeliveryKotlinKt.class": "6a746302e2b08ac57427e23284749d786565742f2280c9acda1448de8c5f130a",
+              "Installed$Box.class": "fd45206c89efb107ab68605d46cda9a3fe80dafefb2fcdc1c0e9a4e0b6f7b6b5",
+              "Installed$Items.class": "55a829118666444056b497b6af730aa1675b8b009f251c2a96ee955ae4dbb0dc",
+              "Installed.class": "09d16b266c5d363aca73ced00a986be915cf97f1de98e3b5933d1b7e8ef6542b",
+              "InstalledKtClientKt$main$1$1$1$job$1.class": "dbec9986cfa2ce9ce0f64d2bc6c945a58c456107ede32e9b09f8f873f736162f",
+              "InstalledKtClientKt$main$1.class": "cd6baf19bbe0db6cd7ae2573d8a1aeef802990f0ede2b6069faacbaae5e05b3e",
+              "InstalledKtClientKt.class": "03ad770a6ef8d431f0ab9953d43314a7ce439eabc52c433e690c00815502c880",
+              "META-INF/main.kotlin_module": "f72cd39c9aa83a31e5cbc531569c1dffdadc0256eeb1b0cf5891cbe51a96029f"
+            },
+            "outputs": [
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "installed",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "installed",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "Installed",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Java: installed class workers, backpressure, exceptions and shutdown"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "InstalledKtClientKt",
+                "mode": "relocated",
+                "order": "peer-first",
+                "out": "Kotlin: installed suspend, Flow and cancellation across bindings"
+              },
+              {
+                "main": "DeliveryJava",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Java: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              },
+              {
+                "main": "DeliveryKotlinKt",
+                "mode": "relocated",
+                "order": "ordinary-first",
+                "out": "Kotlin: ordered IO; typed EIO and payload; rejected, recovered and poisoned tasks; cancelled once after late completion"
+              }
+            ],
+            "poms": {
+              "org/leanbridge/workshop-peer/1.0.0/workshop-peer-1.0.0.pom": "2f177a5648a913fe9bdfb0e8707213d05948ba6c92a2efaed5a5a7626974fe0a",
+              "org/leanbridge/workshop/1.0.0/workshop-1.0.0.pom": "53451c7ffb8256bdbabdab011c9c8cedd845329201454ea349baed63a16f7a3f"
+            }
+          }
+        }
+      ]
+    },
+    "inputs": {
+      "DeliveryJava.java": "804f7bf3b16a872e7a2da7d9e66d02ee79fb2367e73efe7a93f415fb6b46c8fc",
+      "DeliveryKotlin.kt": "fe8e5f7ea8b5349c10887597333dbb6cce22b2225b26af57f4eec467c49a3818",
+      "Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+      "InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e"
+    },
+    "schemaVersion": 1,
+    "sites": {
+      "ordinary": {
+        "eio": [
+          "Workshop.mapped",
+          "Jobs.refuse"
+        ],
+        "io": [
+          "Workshop.read",
+          "Workshop.update"
+        ],
+        "publicIr": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+        "task": [
+          "Jobs.echo",
+          "Jobs.outcome",
+          "Jobs.recover",
+          "Jobs.relay",
+          "Jobs.scalar"
+        ]
+      },
+      "reviewed": {
+        "eio": [
+          "Workshop.mapped",
+          "Jobs.refuse"
+        ],
+        "io": [
+          "Workshop.read",
+          "Workshop.update"
+        ],
+        "publicIr": "f70443c3e441061b598d3f5c41b1c202621298c31bf5eee347f1044151bcc9c9",
+        "task": [
+          "Jobs.echo",
+          "Jobs.outcome",
+          "Jobs.recover",
+          "Jobs.relay",
+          "Jobs.scalar"
+        ]
+      }
+    },
+    "tools": {
+      "compiler": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+      "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+      "javac": "javac 22.0.2",
+      "modules": [
+        "java.base@22.0.2",
+        "jdk.unsupported@22.0.2"
+      ]
+    },
+    "verifier": "56a2c97488d812894ce8435fe71880eaddc0ae92"
+  },
+  "schemaVersion": 1,
+  "scope": "installed-jvm-worker-delivery",
+  "verifier": "56a2c97488d812894ce8435fe71880eaddc0ae92"
+}

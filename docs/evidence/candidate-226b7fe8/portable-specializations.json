@@ -1,0 +1,475 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 147876255207,
+    "run": 48178908106,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 154167455,
+        "digest": "sha256:e54cf6be87e089b86f7a16cdeb1a884299aabfdf5ba85e2730162abeb950c446",
+        "id": 16224324951
+      },
+      "reviewed-ir": {
+        "bytes": 154214040,
+        "digest": "sha256:f621e313e74a28853f97c43c1f404e9509c186587bc890adc3fbbe06d79e8e13",
+        "id": 16224739605
+      }
+    }
+  },
+  "log": "6b851a6307eeb733dfa90c4a7a460bc5608feebd456e54fda536479ed60804cd",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 51345717,
+          "path": "archives/specialized-1.0.0.crate",
+          "sha256": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5"
+        },
+        {
+          "bytes": 51356229,
+          "path": "archives/specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f"
+        },
+        {
+          "bytes": 50088448,
+          "path": "archives/specialized-1.0.0-x86_64-linux.gem",
+          "sha256": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2"
+        }
+      ],
+      "binding": "7413320f468b75f36d9081a95242468131c4c1764b5fc489245fec73c88f5c05",
+      "comparison": "229fd21fdc7fa75944a0e89941fadc6d890dd5d1ae0ad85aa53deeaaf6cb6bca",
+      "contract": {
+        "applications": {
+          "chooseText": "(@_root_.Specialized.choose.{0} (@_root_.String) (@_root_.String.instInhabited))",
+          "chooseWord": "(@_root_.Specialized.choose.{0} (@_root_.UInt32) (@_root_.Specialized.instInhabitedUInt32_specialized))",
+          "chooseWords": "(@_root_.Specialized.choose.{0} (@_root_.Specialized.Words) ((@_root_.Array.instInhabited.{0} (@_root_.Specialized.Word))))",
+          "doubleNat": "(@_root_.Specialized.duplicate.{0} (@_root_.Nat) (@_root_.instAddNat))",
+          "doubleWord": "(@_root_.Specialized.duplicate.{0} (@_root_.UInt32) (@_root_.instAddUInt32))",
+          "echoNat": "(@_root_.Specialized.echo.{0} (@_root_.Nat))",
+          "echoText": "(@_root_.Specialized.echo.{0} (@_root_.String))",
+          "echoWord": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Word))",
+          "echoWords": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Words))",
+          "firstTextWord": "(@_root_.Specialized.first.{0, 0} (@_root_.String) (@_root_.UInt32))"
+        },
+        "closedExports": [
+          "chooseText",
+          "chooseWord",
+          "chooseWords",
+          "doubleNat",
+          "doubleWord",
+          "echoNat",
+          "echoText",
+          "echoWord",
+          "echoWords",
+          "firstTextWord",
+          "plain"
+        ],
+        "shapes": [
+          "generic",
+          "implicit",
+          "instance"
+        ]
+      },
+      "model": "0206dc846e3442ea802abfa5872a5d6dac8cddc0984607305e64955c8f15eea4",
+      "receipt": "6117bd3822526347470879e93903d6c5d4990e492e482a1b9caca7df305085ee",
+      "route": "ordinary-source",
+      "rows": {
+        "python": {
+          "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+          "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+          "inventory": "078390583627c76be0c3efcd94ed2180bce212e44743a82e936be4de3ec27e4b",
+          "observation": "3d3f616b85d0843ce61acc342b513d537c7cfbfbf7a7a1ab2a2019f28c6c2701",
+          "runs": [
+            {
+              "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "f7ed516c53ce3fd6028c9e8dd229c08dd41a2e931f0fcd169328bc9dce68628f",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "b5d6cdbf7f18b84fa87f75ebb9405264d68c6394253332b1fe0c5f791442a0c4",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.12.16"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "ruby": {
+          "archive": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2",
+          "inner": "f5b654a4ef02f2b78609797cf9e03ab290ca3eebabd050045da179a13b49c86a",
+          "inventory": "6271bbdd7b1df81f2dc69a80f4652aa19e20a55b404b14f17b04319a53f7cf74",
+          "observation": "ede18d4c8f2b43cc16045b28cb9a72168049218c717ee431f7d515a151d21342",
+          "runs": [
+            {
+              "archive": "24e19f1b311776b3c23c796b4e80ef7d708b78178830155e2c34305135f14cc2",
+              "bounds": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "source": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rust": {
+          "archive": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5",
+          "inner": "0f81fef8f19e41ba01303bcf50f0d6426588fbece648ed6dce6ac659c24bea12",
+          "inventory": "46448ac25c742002ca41c5492beee74914b304f7807a98bd0ff27bf7fa623926",
+          "observation": "ce885ad8c15188a6e65719f4aa18bf2190f326dd4fc9a8c907de51a1961263fc",
+          "runs": [
+            {
+              "archive": "4fed082bba43e0ab08b93fa6257b3899001780e1687f4cf3c65b6111a7ae50b5",
+              "bounds": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+              "executables": {
+                "bounds": "c109b1856c837078aa4c30edadee1c51be211547cd476d909497afc82ccc292d",
+                "consumer": "ec4a2c30e217a75e19646dac52c4d1ef9dfdb2e17f6f3da9a3aae0c51f769aa6"
+              },
+              "lock": "7489454dea80ae07db162d203738f734f7faa2553e326fbf45f3abafdb07b76d",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "probes": {
+                "accepted": "204f74beb4b265dd49e5ce75065d8dd5d5ee120eb8cea92e62d7dac953220ba7",
+                "recovery": true,
+                "refused": {
+                  "choose": "2c23e91b27ca2774a6dc933f0fffde17352ec52ff68bb9be39bd6ab36ba0b1a7",
+                  "duplicate": "b8165405909e9c9abbd83369c4b8e9aa360e6d498e6b2fe7f9d2437f2cf2b65b",
+                  "echo": "e49762436ce27345dd0f29cae6a8b3d7946f645bd0248f2c556d9e62ab2f8875",
+                  "first": "427a630294fa7f067c1dc0581b917f9f7a91319a5b2f7365e0b35f8881bef642"
+                }
+              },
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31",
+              "sourceRemoved": true
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "fafd8417ddf459ac17224b8e05b31e38591bb9b2588e8dff330b664e46ddc9de",
+            "packages": 14
+          }
+        }
+      },
+      "sourceTree": "e24e18a87915c47b1aff86b6611656bdca836f0f616b2f5a990f61ccc30e62fd",
+      "sources": {
+        "scripts/fixtures/candidate-specializations/portable.py": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+        "scripts/fixtures/candidate-specializations/portable.rb": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+        "scripts/fixtures/candidate-specializations/portable.rs": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/python.py": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+        "tests/fixtures/specialization-consumers/ruby.rb": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad",
+        "tests/fixtures/specialization-consumers/rust.rs": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": []
+    },
+    {
+      "archives": [
+        {
+          "bytes": 51347679,
+          "path": "archives/specialized-1.0.0.crate",
+          "sha256": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57"
+        },
+        {
+          "bytes": 51359375,
+          "path": "archives/specialized-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d"
+        },
+        {
+          "bytes": 50091520,
+          "path": "archives/specialized-1.0.0-x86_64-linux.gem",
+          "sha256": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c"
+        }
+      ],
+      "binding": "061710766020108d974f64812cb35e99b0d2bc499b06da0eac477a8dc1e121cc",
+      "comparison": "bb50a0cf991e6bd7ae0ca57e06e221121ca5a27ffcc3a4595e270b9efc3b78ff",
+      "contract": {
+        "applications": {
+          "chooseText": "(@_root_.Specialized.choose.{0} (@_root_.String) (@_root_.String.instInhabited))",
+          "chooseWord": "(@_root_.Specialized.choose.{0} (@_root_.UInt32) (@_root_.Specialized.instInhabitedUInt32_specialized))",
+          "chooseWords": "(@_root_.Specialized.choose.{0} (@_root_.Specialized.Words) ((@_root_.Array.instInhabited.{0} (@_root_.Specialized.Word))))",
+          "doubleNat": "(@_root_.Specialized.duplicate.{0} (@_root_.Nat) (@_root_.instAddNat))",
+          "doubleWord": "(@_root_.Specialized.duplicate.{0} (@_root_.UInt32) (@_root_.instAddUInt32))",
+          "echoNat": "(@_root_.Specialized.echo.{0} (@_root_.Nat))",
+          "echoText": "(@_root_.Specialized.echo.{0} (@_root_.String))",
+          "echoWord": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Word))",
+          "echoWords": "(@_root_.Specialized.echo.{0} (@_root_.Specialized.Words))",
+          "firstTextWord": "(@_root_.Specialized.first.{0, 0} (@_root_.String) (@_root_.UInt32))"
+        },
+        "closedExports": [
+          "chooseText",
+          "chooseWord",
+          "chooseWords",
+          "doubleNat",
+          "doubleWord",
+          "echoNat",
+          "echoText",
+          "echoWord",
+          "echoWords",
+          "firstTextWord",
+          "plain"
+        ],
+        "shapes": [
+          "generic",
+          "implicit",
+          "instance"
+        ]
+      },
+      "model": "7fd4d1591bdf1ce32e39e490a06bbeec1a3cf13be76b8db71b7ad24e44c7830d",
+      "receipt": "e4b307985cfe6394b850f6f7aea8ed235b4153ac00045e31be0f75270767657d",
+      "route": "reviewed-ir",
+      "rows": {
+        "python": {
+          "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+          "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+          "inventory": "0a83b4804c18d615a178923bb0cc06a08b6138e1daa1ad8c5cea27726f9c71da",
+          "observation": "0f9ab12469cccb175df9401bb59b1a6b384f22032b78e16a083260234836d5bc",
+          "runs": [
+            {
+              "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.11.18"
+            },
+            {
+              "archive": "88b4bd328ede2c2cfcb39105aaeb2ca2d758433e9f1c660ed3a6a0500372132d",
+              "bounds": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+              "dependency": null,
+              "inner": "ec5034ae56de0fec798ef84fb7211e94b1dfbffb74bd0989daaea02b28f1e47f",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "requires": [],
+              "resolvedOffline": true,
+              "source": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+              "version": "3.12.16"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "ruby": {
+          "archive": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c",
+          "inner": "df9561172826138083bacdfb5a5d7d4261a43f9b391a1fc6fb796520f0634e29",
+          "inventory": "aca1fc11b084ae21d21b57afb663b39f2121dbb45f9b4d6a4a6a26ed399075cf",
+          "observation": "40410186eb022c391d7c7da197cf8a6b2c8a54b7d9f92796f4ccabdb6bf386a8",
+          "runs": [
+            {
+              "archive": "59248263d1d69b6322b179bb9b803042002007ef629025225632332a3d853c0c",
+              "bounds": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+              "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2020\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "source": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad"
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        "rust": {
+          "archive": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57",
+          "inner": "a5257b2934b6d6c3c119deb8f1aee01a89f51fec9f2ed1634f27e1b388b9bb8b",
+          "inventory": "a797575cb26d900b59047eaaef197c3c16b1bf7d146710e20c737bcb11e6aaa3",
+          "observation": "4825e33017fda4415bf659c0b5d92b650df8ada6b950f447b06a81c2f0f103a8",
+          "runs": [
+            {
+              "archive": "9d157fd99f8c1745192513f5ee60da524b0b458326c53287284bee8e5b1c8b57",
+              "bounds": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+              "executables": {
+                "bounds": "5d151f57ea04ec528f25a12648a8e902477c5d89f6408fa6ef8a12326f6f4998",
+                "consumer": "b448df06ce35201652bcce1c3f13aa1bd020f4e78d1ae3816d4a58a2a544b62e"
+              },
+              "lock": "7489454dea80ae07db162d203738f734f7faa2553e326fbf45f3abafdb07b76d",
+              "observations": [
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "specialization-ok:2011\n",
+                    "4294967295,37,left,2722258935367507707706996859454145691662,2,23\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "probes": {
+                "accepted": "204f74beb4b265dd49e5ce75065d8dd5d5ee120eb8cea92e62d7dac953220ba7",
+                "recovery": true,
+                "refused": {
+                  "choose": "2c23e91b27ca2774a6dc933f0fffde17352ec52ff68bb9be39bd6ab36ba0b1a7",
+                  "duplicate": "b8165405909e9c9abbd83369c4b8e9aa360e6d498e6b2fe7f9d2437f2cf2b65b",
+                  "echo": "e49762436ce27345dd0f29cae6a8b3d7946f645bd0248f2c556d9e62ab2f8875",
+                  "first": "427a630294fa7f067c1dc0581b917f9f7a91319a5b2f7365e0b35f8881bef642"
+                }
+              },
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "source": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31",
+              "sourceRemoved": true
+            }
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "vendor": {
+            "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+            "files": 685,
+            "lock": "fafd8417ddf459ac17224b8e05b31e38591bb9b2588e8dff330b664e46ddc9de",
+            "packages": 14
+          }
+        }
+      },
+      "sourceTree": "99b47b5d34b2e769663702010d5ded6a15c506144da8d3acc9953bdf7ab7193d",
+      "sources": {
+        "scripts/fixtures/candidate-specializations/portable.py": "237ae83c4c07867d0d7fe1a2bc30d501e65976e81f46c47df7a4deba0cba8c28",
+        "scripts/fixtures/candidate-specializations/portable.rb": "02af434635f6523e815152149ccbf0230ffebd42d4f83477f192b13668b2f8ce",
+        "scripts/fixtures/candidate-specializations/portable.rs": "0c80ba4dff4d39efed33cf4d1a48ab3223fa7ac4de8d75830e9bafea2f51c9de",
+        "tests/fixtures/onboarding/native-specializations/Specialized.lean": "a4578c3de5657f52e602449a567eb43e1b0be32015ce9a3bad793a3de75ca693",
+        "tests/fixtures/onboarding/native-specializations/lakefile.toml": "98ab8a5b675c0255459532f463ddca59c316d1e359f08c85cbef0dbc46eba4b5",
+        "tests/fixtures/onboarding/native-specializations/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-specializations/package.json": "d67dbb73da60b11d455694897693a8e510ef012cbf40d4aa09930391ed20663c",
+        "tests/fixtures/specialization-consumers/python.py": "ca2a7b15e84ee0e83d40588e1f688cde70f6acb0b69ed9735df0e50ddab9cc64",
+        "tests/fixtures/specialization-consumers/ruby.rb": "7c63325b609b6f217059e97fd0a390fe6570323c15f039c723101dd174da19ad",
+        "tests/fixtures/specialization-consumers/rust.rs": "62c9c337f2917c6f8910db8d1c82703dfef54d9438bcecc31c70f18b8fa59d31"
+      },
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": []
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-portable-specializations",
+  "verifier": "8ff8b4c5b866f38bf7e456e12ce2224f4acfddc5"
+}

@@ -1,0 +1,703 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "3bbacc318196b43ea177c2b4910e139d8c2a5581a8cc60f78f37aa7252151ef9",
+  "hosted": {
+    "attempt": 1,
+    "job": 148334668406,
+    "run": 48312941568,
+    "uploads": {
+      "control": {
+        "bytes": 5890,
+        "digest": "sha256:d60159054054dcb4160fa4fb76f963b8326e935cadee5b83be5813f7fa23b3a5",
+        "upload": 16288942950
+      },
+      "first-ordinary": {
+        "bytes": 51452079,
+        "digest": "sha256:78aae6cf52c62878b196a95eed1f49d6c659211991ecb9636b95d9f7189be86f",
+        "upload": 16289227634
+      },
+      "first-reviewed": {
+        "bytes": 51452191,
+        "digest": "sha256:8fc94149fc16256e0d0c5a5d2bc081f773a250d23eb3caa8a1a23e9ccfcd648a",
+        "upload": 16289232562
+      },
+      "second-ordinary": {
+        "bytes": 51452079,
+        "digest": "sha256:0dd0df7e0abed565af9af5b2a91c7e596a96598f90c6ad3094ba9b9efd06250a",
+        "upload": 16289282572
+      },
+      "second-reviewed": {
+        "bytes": 51452191,
+        "digest": "sha256:ed6f4e267ea1e7c7db4e7f8a1a07bb7b2d776e7881ac1580f1b31f7f34ffa7a8",
+        "upload": 16289062931
+      }
+    }
+  },
+  "log": "e13346b5643116d15779fc7be5a08365d99b4cc1b3442801a169c8172050c303",
+  "pins": {
+    "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+    "tests/fixtures/php-host-tasks/Workshop.lean": "b843b44a696fbcf30a973daff41f37984b9f4e7998c44ccbd7d1679422af346a",
+    "tests/fixtures/php-host-tasks/installed.php": "c89e0f18bbcf5919b2f2b93c42b647eff448aa2f213a67b779da957832396f8d",
+    "tests/fixtures/php-host-tasks/lean-bridge.exports.json": "8949070d3200ff6c392914dcabd706192cd479a6b7bfd968190725255e733d63",
+    "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+    "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+    "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193",
+    "tests/helpers/php-host-task-installed.mjs": "32931ea54a9cfec6bbe7776b867c12b01deb7cd57728671f0ce83b6ed97c5f00",
+    "tests/helpers/php-io-install.mjs": "2655d296eb37a7a07682e35364b908bca033614e09daac52701793eb9bca87d0",
+    "tests/helpers/php-task-feed.mjs": "c00e8a5778422e71f9563fd3af318b5aa54d947047ab572bd2dfacf0342c1c02"
+  },
+  "schemaVersion": 1,
+  "scope": "installed-composer-workers",
+  "tools": {
+    "binary": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+    "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+    "php": "8.3.6"
+  },
+  "trials": [
+    {
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51403968,
+            "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+            "sha256": "baee7c23f416737220b9690074e3666c17c169ccd65df4ad84075631c2326cb4"
+          },
+          "component": "7ef0f925f3d5ffd480aae1cd0f0bc590a9c9a7b5345ff5cfe8a0247047d5ebb7",
+          "elaboration": "e75a9ad4a4578214362fb8822bac36a55896c76063401e647544baa5cf0f19c4",
+          "fileSet": "7e937cc211e8e2b0338b7b4f82686190940c9f28c687d85fa489747069b26100",
+          "hashes": {
+            "src/Api.php": "ffd21ca2e794f3f892040fdf406fbc4dd47880e5100348ac7adcecf9168a4d2c",
+            "src/Internal/HostTaskObjects.php": "cd57837b9eb19bfd86c4a1ac69d4b622d01044fbec983512f3f0f5cbce57ef7f",
+            "src/Internal/HostTasks.php": "bc7d8dd853878df2eb957344c93f494661bf209a3581d87bcc9a1a3587118368",
+            "src/Internal/Loader.php": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          "libraries": {
+            "liblb_php_host_7ef0f925f3d5ffd480aae1cd0f0bc590a9c9a7b5345ff5cfe8a0247047d5ebb7.so": "272bf771420635b32ef63c6cbccd87e39f0e09da0ad10a37777d58a1e800d46f",
+            "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+            "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "receipt": "8f43928be8f32d8aa04a9e754613cb1a66c12e0275038b1efb70d541ab175641",
+          "review": "d8819ab0e1de0d8581879effd9b9d29441c4e5587f9d1dc8f0dd75e0c2772ab5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checked": {
+              "effect": "EIO",
+              "errors": [
+                "error:EIO.Workshop.checked"
+              ],
+              "id": "lean:Workshop.checked",
+              "mode": "promise"
+            },
+            "either": {
+              "effect": "pure",
+              "errors": [],
+              "id": "lean:Workshop.either",
+              "mode": "promise"
+            },
+            "faulty": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.faulty",
+              "mode": "promise"
+            },
+            "openBroken": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openBroken"
+              ],
+              "id": "lean:Workshop.openBroken",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.closeBroken",
+                "next": "Workshop.pullBroken",
+                "open": "Workshop.openBroken"
+              }
+            },
+            "openCursor": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openCursor"
+              ],
+              "id": "lean:Workshop.openCursor",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.close",
+                "next": "Workshop.pull",
+                "open": "Workshop.openCursor"
+              }
+            },
+            "prepare": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpCallbackException",
+                "error:TaskIO.Error"
+              ],
+              "id": "lean:Workshop.prepare",
+              "mode": "promise"
+            },
+            "read": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpHostException"
+              ],
+              "id": "lean:Workshop.read",
+              "mode": "value"
+            },
+            "relay": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.relay",
+              "mode": "promise"
+            },
+            "select": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.select",
+              "mode": "promise"
+            }
+          },
+          "tree": "e621d41bf37c7e433326413a0de4fa08416ed45ecb7c969c5f0f42345776f91a"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51404018,
+            "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+            "sha256": "ff6caa111a31e2a6455efd2eec6ece5eba696c2470b72e43e28f84e056f5b29f"
+          },
+          "component": "925baa1f3b84e1e6ffb485d56dd8cebd826775c2349fffc02402673fd4412239",
+          "elaboration": "bfa515a4deb2c5e68d900795db7d253a4c58baf7e9a76113f6bcd73016adbb09",
+          "fileSet": "45e311959fce4d5c44c5432b8c662d27ddcd437474740ef7cb88095d24178349",
+          "hashes": {
+            "src/Api.php": "ffd21ca2e794f3f892040fdf406fbc4dd47880e5100348ac7adcecf9168a4d2c",
+            "src/Internal/HostTaskObjects.php": "cd57837b9eb19bfd86c4a1ac69d4b622d01044fbec983512f3f0f5cbce57ef7f",
+            "src/Internal/HostTasks.php": "bc7d8dd853878df2eb957344c93f494661bf209a3581d87bcc9a1a3587118368",
+            "src/Internal/Loader.php": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          "libraries": {
+            "liblb_php_host_925baa1f3b84e1e6ffb485d56dd8cebd826775c2349fffc02402673fd4412239.so": "3d976e13dbc2a8b2da1de9662691e5b0765bf76e5375d2b24e288bd8d0db2696",
+            "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+            "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "receipt": "60a1c6f2d6f3983455c67adb4ec42b3b29b2ebcfc484560012190ba2b30e3314",
+          "review": "d8819ab0e1de0d8581879effd9b9d29441c4e5587f9d1dc8f0dd75e0c2772ab5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checked": {
+              "effect": "EIO",
+              "errors": [
+                "error:EIO.Workshop.checked"
+              ],
+              "id": "lean:Workshop.checked",
+              "mode": "promise"
+            },
+            "either": {
+              "effect": "pure",
+              "errors": [],
+              "id": "lean:Workshop.either",
+              "mode": "promise"
+            },
+            "faulty": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.faulty",
+              "mode": "promise"
+            },
+            "openBroken": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openBroken"
+              ],
+              "id": "lean:Workshop.openBroken",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.closeBroken",
+                "next": "Workshop.pullBroken",
+                "open": "Workshop.openBroken"
+              }
+            },
+            "openCursor": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openCursor"
+              ],
+              "id": "lean:Workshop.openCursor",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.close",
+                "next": "Workshop.pull",
+                "open": "Workshop.openCursor"
+              }
+            },
+            "prepare": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpCallbackException",
+                "error:TaskIO.Error"
+              ],
+              "id": "lean:Workshop.prepare",
+              "mode": "promise"
+            },
+            "read": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpHostException"
+              ],
+              "id": "lean:Workshop.read",
+              "mode": "value"
+            },
+            "relay": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.relay",
+              "mode": "promise"
+            },
+            "select": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.select",
+              "mode": "promise"
+            }
+          },
+          "tree": "ef597c31f5ef4440f1e298e82c48a3b4a1368fb75149ab8bcd3b590b98c03576"
+        }
+      },
+      "pass": "first",
+      "runs": {
+        "ordinary": {
+          "deps": [
+            [
+              "amphp/amp",
+              "v3.1.3",
+              "981377c41bb4b8f678876f5c9f7aba1a56604a0e"
+            ],
+            [
+              "brick/math",
+              "1.0.0",
+              "e20e8331979e666b341940339c75f2fb0e9244ea"
+            ],
+            [
+              "lean-bridge/workshop",
+              "1.0.0",
+              "93c57c3f107aa97df64bb4e0e4bfd16d65d242fb"
+            ],
+            [
+              "revolt/event-loop",
+              "v1.1.0",
+              "01b94470b2e463249178fadc949be29fa7af610e"
+            ]
+          ],
+          "installed": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "original": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "relocated": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          }
+        },
+        "reviewed": {
+          "deps": [
+            [
+              "amphp/amp",
+              "v3.1.3",
+              "981377c41bb4b8f678876f5c9f7aba1a56604a0e"
+            ],
+            [
+              "brick/math",
+              "1.0.0",
+              "e20e8331979e666b341940339c75f2fb0e9244ea"
+            ],
+            [
+              "lean-bridge/workshop",
+              "1.0.0",
+              "895763f653827026cdd14865f5903fa5500cc752"
+            ],
+            [
+              "revolt/event-loop",
+              "v1.1.0",
+              "01b94470b2e463249178fadc949be29fa7af610e"
+            ]
+          ],
+          "installed": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "original": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "relocated": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          }
+        }
+      },
+      "tap": "354a8b9a2e765de445184ace6f18ae7c63a8810ecf50a746cca182fae9ce10ad"
+    },
+    {
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51403968,
+            "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+            "sha256": "baee7c23f416737220b9690074e3666c17c169ccd65df4ad84075631c2326cb4"
+          },
+          "component": "7ef0f925f3d5ffd480aae1cd0f0bc590a9c9a7b5345ff5cfe8a0247047d5ebb7",
+          "elaboration": "e75a9ad4a4578214362fb8822bac36a55896c76063401e647544baa5cf0f19c4",
+          "fileSet": "7e937cc211e8e2b0338b7b4f82686190940c9f28c687d85fa489747069b26100",
+          "hashes": {
+            "src/Api.php": "ffd21ca2e794f3f892040fdf406fbc4dd47880e5100348ac7adcecf9168a4d2c",
+            "src/Internal/HostTaskObjects.php": "cd57837b9eb19bfd86c4a1ac69d4b622d01044fbec983512f3f0f5cbce57ef7f",
+            "src/Internal/HostTasks.php": "bc7d8dd853878df2eb957344c93f494661bf209a3581d87bcc9a1a3587118368",
+            "src/Internal/Loader.php": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          "libraries": {
+            "liblb_php_host_7ef0f925f3d5ffd480aae1cd0f0bc590a9c9a7b5345ff5cfe8a0247047d5ebb7.so": "272bf771420635b32ef63c6cbccd87e39f0e09da0ad10a37777d58a1e800d46f",
+            "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+            "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "receipt": "8f43928be8f32d8aa04a9e754613cb1a66c12e0275038b1efb70d541ab175641",
+          "review": "d8819ab0e1de0d8581879effd9b9d29441c4e5587f9d1dc8f0dd75e0c2772ab5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checked": {
+              "effect": "EIO",
+              "errors": [
+                "error:EIO.Workshop.checked"
+              ],
+              "id": "lean:Workshop.checked",
+              "mode": "promise"
+            },
+            "either": {
+              "effect": "pure",
+              "errors": [],
+              "id": "lean:Workshop.either",
+              "mode": "promise"
+            },
+            "faulty": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.faulty",
+              "mode": "promise"
+            },
+            "openBroken": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openBroken"
+              ],
+              "id": "lean:Workshop.openBroken",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.closeBroken",
+                "next": "Workshop.pullBroken",
+                "open": "Workshop.openBroken"
+              }
+            },
+            "openCursor": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openCursor"
+              ],
+              "id": "lean:Workshop.openCursor",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.close",
+                "next": "Workshop.pull",
+                "open": "Workshop.openCursor"
+              }
+            },
+            "prepare": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpCallbackException",
+                "error:TaskIO.Error"
+              ],
+              "id": "lean:Workshop.prepare",
+              "mode": "promise"
+            },
+            "read": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpHostException"
+              ],
+              "id": "lean:Workshop.read",
+              "mode": "value"
+            },
+            "relay": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.relay",
+              "mode": "promise"
+            },
+            "select": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.select",
+              "mode": "promise"
+            }
+          },
+          "tree": "e621d41bf37c7e433326413a0de4fa08416ed45ecb7c969c5f0f42345776f91a"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51404018,
+            "path": "archives/lean-bridge-workshop-1.0.0-linux-x86_64.zip",
+            "sha256": "ff6caa111a31e2a6455efd2eec6ece5eba696c2470b72e43e28f84e056f5b29f"
+          },
+          "component": "925baa1f3b84e1e6ffb485d56dd8cebd826775c2349fffc02402673fd4412239",
+          "elaboration": "bfa515a4deb2c5e68d900795db7d253a4c58baf7e9a76113f6bcd73016adbb09",
+          "fileSet": "45e311959fce4d5c44c5432b8c662d27ddcd437474740ef7cb88095d24178349",
+          "hashes": {
+            "src/Api.php": "ffd21ca2e794f3f892040fdf406fbc4dd47880e5100348ac7adcecf9168a4d2c",
+            "src/Internal/HostTaskObjects.php": "cd57837b9eb19bfd86c4a1ac69d4b622d01044fbec983512f3f0f5cbce57ef7f",
+            "src/Internal/HostTasks.php": "bc7d8dd853878df2eb957344c93f494661bf209a3581d87bcc9a1a3587118368",
+            "src/Internal/Loader.php": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          "libraries": {
+            "liblb_php_host_925baa1f3b84e1e6ffb485d56dd8cebd826775c2349fffc02402673fd4412239.so": "3d976e13dbc2a8b2da1de9662691e5b0765bf76e5375d2b24e288bd8d0db2696",
+            "liblb_php_host_domain_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so": "7ad9c28ef3d2f70f11503e1847ad92969e786ae3ff2d754fce102934fcf719e9",
+            "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          "receipt": "60a1c6f2d6f3983455c67adb4ec42b3b29b2ebcfc484560012190ba2b30e3314",
+          "review": "d8819ab0e1de0d8581879effd9b9d29441c4e5587f9d1dc8f0dd75e0c2772ab5",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sites": {
+            "checked": {
+              "effect": "EIO",
+              "errors": [
+                "error:EIO.Workshop.checked"
+              ],
+              "id": "lean:Workshop.checked",
+              "mode": "promise"
+            },
+            "either": {
+              "effect": "pure",
+              "errors": [],
+              "id": "lean:Workshop.either",
+              "mode": "promise"
+            },
+            "faulty": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.faulty",
+              "mode": "promise"
+            },
+            "openBroken": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openBroken"
+              ],
+              "id": "lean:Workshop.openBroken",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.closeBroken",
+                "next": "Workshop.pullBroken",
+                "open": "Workshop.openBroken"
+              }
+            },
+            "openCursor": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:AsyncStep.Workshop.openCursor"
+              ],
+              "id": "lean:Workshop.openCursor",
+              "mode": "async-iterator",
+              "protocol": {
+                "close": "Workshop.close",
+                "next": "Workshop.pull",
+                "open": "Workshop.openCursor"
+              }
+            },
+            "prepare": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpCallbackException",
+                "error:TaskIO.Error"
+              ],
+              "id": "lean:Workshop.prepare",
+              "mode": "promise"
+            },
+            "read": {
+              "effect": "IO",
+              "errors": [
+                "error:IO.Error",
+                "error:PhpHostException"
+              ],
+              "id": "lean:Workshop.read",
+              "mode": "value"
+            },
+            "relay": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.relay",
+              "mode": "promise"
+            },
+            "select": {
+              "effect": "BaseIO",
+              "errors": [
+                "error:TaskIO.Error",
+                "error:PhpCallbackException"
+              ],
+              "id": "lean:Workshop.select",
+              "mode": "promise"
+            }
+          },
+          "tree": "ef597c31f5ef4440f1e298e82c48a3b4a1368fb75149ab8bcd3b590b98c03576"
+        }
+      },
+      "pass": "second",
+      "runs": {
+        "ordinary": {
+          "deps": [
+            [
+              "amphp/amp",
+              "v3.1.3",
+              "981377c41bb4b8f678876f5c9f7aba1a56604a0e"
+            ],
+            [
+              "brick/math",
+              "1.0.0",
+              "e20e8331979e666b341940339c75f2fb0e9244ea"
+            ],
+            [
+              "lean-bridge/workshop",
+              "1.0.0",
+              "93c57c3f107aa97df64bb4e0e4bfd16d65d242fb"
+            ],
+            [
+              "revolt/event-loop",
+              "v1.1.0",
+              "01b94470b2e463249178fadc949be29fa7af610e"
+            ]
+          ],
+          "installed": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "original": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "relocated": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          }
+        },
+        "reviewed": {
+          "deps": [
+            [
+              "amphp/amp",
+              "v3.1.3",
+              "981377c41bb4b8f678876f5c9f7aba1a56604a0e"
+            ],
+            [
+              "brick/math",
+              "1.0.0",
+              "e20e8331979e666b341940339c75f2fb0e9244ea"
+            ],
+            [
+              "lean-bridge/workshop",
+              "1.0.0",
+              "895763f653827026cdd14865f5903fa5500cc752"
+            ],
+            [
+              "revolt/event-loop",
+              "v1.1.0",
+              "01b94470b2e463249178fadc949be29fa7af610e"
+            ]
+          ],
+          "installed": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "original": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          },
+          "relocated": {
+            "checks": 43,
+            "fork": true,
+            "livePhpReferences": 0,
+            "php": "8.3.6"
+          }
+        }
+      },
+      "tap": "1339926e7bba408989aac735ee0999297e5c8ed050dafa016b8e1176fa5fe374"
+    }
+  ],
+  "verifier": "eaa3c9f67765edc75cd73551aedbed519a42d17d"
+}

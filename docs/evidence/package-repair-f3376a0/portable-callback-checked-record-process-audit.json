@@ -1,0 +1,45 @@
+{
+  "positions": [
+    "python/checked-record/ordinary-source/callback-parameter",
+    "python/checked-record/ordinary-source/callback-result",
+    "python/checked-record/reviewed-ir/callback-parameter",
+    "python/checked-record/reviewed-ir/callback-result",
+    "python/proof/ordinary-source/callback-parameter",
+    "python/proof/ordinary-source/callback-result",
+    "python/proof/reviewed-ir/callback-parameter",
+    "python/proof/reviewed-ir/callback-result",
+    "ruby/checked-record/ordinary-source/callback-parameter",
+    "ruby/checked-record/ordinary-source/callback-result",
+    "ruby/checked-record/reviewed-ir/callback-parameter",
+    "ruby/checked-record/reviewed-ir/callback-result",
+    "ruby/proof/ordinary-source/callback-parameter",
+    "ruby/proof/ordinary-source/callback-result",
+    "ruby/proof/reviewed-ir/callback-parameter",
+    "ruby/proof/reviewed-ir/callback-result",
+    "rust/checked-record/ordinary-source/callback-parameter",
+    "rust/checked-record/ordinary-source/callback-result",
+    "rust/checked-record/reviewed-ir/callback-parameter",
+    "rust/checked-record/reviewed-ir/callback-result",
+    "rust/proof/ordinary-source/callback-parameter",
+    "rust/proof/ordinary-source/callback-result",
+    "rust/proof/reviewed-ir/callback-parameter",
+    "rust/proof/reviewed-ir/callback-result"
+  ],
+  "reports": {
+    "portable-callback-checked-record": {
+      "baseline": "751a2fe49b4f3ea7ebae327dd7be920555368ff4572d248ddeb8720b6ad45441",
+      "executables": [
+        {
+          "bounds": "5df1f3d011d2c5d2cc1877fc343aa6cce068c2cdf04901c0e7c5560cc61147d5",
+          "consumer": "9acabc549b4d0a94867080b85f0f1759b6b8af143c51d799f9d3d4da03b917cc"
+        },
+        {
+          "bounds": "f5859eb1b97f3ce2b591786565d3b289188563be70250dc4183a469583d5efcb",
+          "consumer": "5d2b8daafffcee5b708453aa6dc0513a9f4ae06c0632872cbcfd8c22c1149dff"
+        }
+      ],
+      "observed": "c0ad363e38645a6c9414696ca6e4490e6fd27d647f5c8f31193c67c1a5542115"
+    }
+  },
+  "suite": "callback-checked-record"
+}

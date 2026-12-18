@@ -1,0 +1,107 @@
+name: Exact CPAN owned record releases
+on: create
+permissions:
+  contents: read
+jobs:
+  owned:
+    if: ${{ github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-repaired-perl-owned-first/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-perl-owned-second/{0}', github.sha)) }}
+    name: Build and install four CPAN owned record APIs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CANDIDATE: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      PERL_OWNER_TRIAL: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-perl-owned-first/') && 'first' || 'second' }}
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the verifier and original caller controls
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/candidate-226b7fe8/owned-perl-pair-first-sites.json
+      - name: Check out the immutable product without verifier evidence
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check caller inputs and install the pinned Lean toolchain
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/run-repaired-perl-owned-records.mjs "$PWD" --preflight
+          node --test ../verifier/tests/helpers/repaired-perl-owned-checks.mjs
+          mkdir -p ../perl-owned/original/owned-checked-record-perl-ci ../perl-owned/captures
+          bash scripts/bootstrap-toolchains.sh --lean-only 2>&1 | tee ../perl-owned/original/owned-checked-record-perl-ci/toolchain.log
+      - name: Restore the four Perl toolchains
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build both Perl versions with and without threads
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+            done
+          done
+      - name: Build and execute the original four Perl public callers
+        timeout-minutes: 145
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_OWNED_CHECKED_RECORD_PERL_TEST=1
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          LEAN_BRIDGE_PERLS=$(node --input-type=module -e 'import {perlAbis} from "../verifier/scripts/lib/native-perl-candidate.mjs"; console.log(JSON.stringify(perlAbis.map(abi=>process.env.GITHUB_WORKSPACE+"/.toolchains/perl/"+abi+"/bin/perl")));')
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_PERLS LEAN_BRIDGE_OWNER_CAPTURES="$GITHUB_WORKSPACE/perl-owned/captures"
+          node --import "$GITHUB_WORKSPACE/verifier/scripts/observe-perl-owned-record-build.mjs" --test --test-reporter=tap --test-concurrency=1 tests/owned-checked-record-perl-packaging.test.mjs 2>&1 | tee ../perl-owned/original/owned-checked-record-perl-ci/acceptance.log
+          mv build/owned-checked-record-perl-packaging ../perl-owned/original/
+      - name: Authenticate original reports and both CPAN distributions
+        run: node ../verifier/scripts/run-repaired-perl-owned-records.mjs "$PWD" "$GITHUB_WORKSPACE/perl-owned"
+      - name: Retain this independent CPAN ownership trial
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-owned-${{ env.PERL_OWNER_TRIAL }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-owned/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

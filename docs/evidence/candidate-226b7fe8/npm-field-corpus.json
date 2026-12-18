@@ -1,0 +1,231 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "failures": [],
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:42e14ac89314abb07629def14f010f1fc440a5444eb7eac26daa4f7089364c50",
+      "bytes": 34185673,
+      "createdAt": "2026-12-08T07:15:30Z",
+      "expiresAt": "2027-01-07T07:15:27Z",
+      "id": 16144842395,
+      "name": "candidate-npm-fields-226b7fe8db2bfef130b0587bcfabd9b218e1f759-9bb9be3084e9d1a17c8a6597a2133af660360ed1",
+      "sha256": "42e14ac89314abb07629def14f010f1fc440a5444eb7eac26daa4f7089364c50"
+    },
+    "createdAt": "2026-12-08T06:34:24Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T07:15:34Z",
+      "id": 147263486665,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed list, compound, alias, variant and recursive fields",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085647",
+      "startedAt": "2026-12-08T06:34:28Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48003335612,
+    "updatedAt": "2026-12-08T07:15:35Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48003335612",
+    "workflow": ".github/workflows/candidate-npm-corpus.yml"
+  },
+  "originals": {
+    "aliases": {
+      "first": {
+        "report": "6eb851802fa6cbbf819dae1cbee2a8cce2567d2eef804a32b16f1915119db303",
+        "tap": "754457ad765428d5a58b6a2590601c7a975c41051462bd541e8245ead3bc38f1"
+      },
+      "second": {
+        "report": "6eb851802fa6cbbf819dae1cbee2a8cce2567d2eef804a32b16f1915119db303",
+        "tap": "e0e1783077580a18ddb6f75883fbb7f088b5335b506d85cb02fa7500863a216b"
+      }
+    },
+    "compounds": {
+      "first": {
+        "report": "ba3a9a8b514a2c9f8b6efdb80310a45b733e322ebab9f35017cc1f3316cdf264",
+        "tap": "339091ea4e6973ec1ef274cd3d9b11cd7702c7c17b124d40fad58d5cfbf15b63"
+      },
+      "second": {
+        "report": "ba3a9a8b514a2c9f8b6efdb80310a45b733e322ebab9f35017cc1f3316cdf264",
+        "tap": "b8782d9ca7d9757ddd47d5047db1ed97ccd6df141eb35caa4d991ba1b56d38c1"
+      }
+    },
+    "lists": {
+      "first": {
+        "report": "20fea6b925155a90a0c3a93210e473e332e135b54077761a10098c0e17eba1f4",
+        "tap": "73e10c19fc1f42b2166e3e0c93e365d312cbd30fa19b82cbfa74e4b1e6d8b1c4"
+      },
+      "second": {
+        "report": "20fea6b925155a90a0c3a93210e473e332e135b54077761a10098c0e17eba1f4",
+        "tap": "2c77f325764cc1f7f9930d730e1788b8e6c2c8013ddb2a49ed0ac395346002f2"
+      }
+    },
+    "recursive": {
+      "first": {
+        "report": "fccb1c568e997045db99a9529ff6d5b22ce3e19525cdc154c011433dc472c94b",
+        "tap": "6d65548fbd2027f10a29f89a1e71d2353749aacb37fcae1deb9bd000bb93331c"
+      },
+      "second": {
+        "report": "fccb1c568e997045db99a9529ff6d5b22ce3e19525cdc154c011433dc472c94b",
+        "tap": "8cf734a7fe88b23f55facdff651d0503178d57593e5a375014d53c3e50179c43"
+      }
+    },
+    "variants": {
+      "first": {
+        "report": "ebcd6f99f836f21226d0258556d674d61ef933ac2c95e0a6de8f6f0ae359cf0f",
+        "tap": "69834719cc5d663e690f6aad23e19045a0b43f234fd27afc5c00f10132c206dd"
+      },
+      "second": {
+        "report": "ebcd6f99f836f21226d0258556d674d61ef933ac2c95e0a6de8f6f0ae359cf0f",
+        "tap": "de85391a2fe3178429cfb1b55145aa675aee4b6cfd4c5ee8aa33967798a08af8"
+      }
+    }
+  },
+  "results": {
+    "aliases": [
+      {
+        "component": "3b1d3d5505bb524ef4fa86d6f1f83f8fa7b70481a3b4ea3d6755a96b7ad78467",
+        "consumerSha256": "83436d22a7dca3adc31da806476f20d39c44203a09ee4fbb8a6d76424626f0ad",
+        "path": "ordinary-source",
+        "receipt": "47f09b61fa1e9e5a3bd1927758a05c17ac8f188ba1926ede7bac5dc5226b4b5b",
+        "result": {
+          "checks": 3613,
+          "primitives": 19,
+          "rejections": 44
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "5406cb82815cabb9f0cb54f6ba6429f7ee078921f15f45a1aabe337417281dfc"
+      },
+      {
+        "component": "cf6e26832f130b8380eec9f0fdecca6885fe328e86e706aa1796b8e9daa2bff1",
+        "consumerSha256": "83436d22a7dca3adc31da806476f20d39c44203a09ee4fbb8a6d76424626f0ad",
+        "path": "reviewed-ir",
+        "receipt": "40c647289eea8a3ee535ed93dbf0eab287c16c36eda15151e43aebcfbb727e07",
+        "result": {
+          "checks": 3613,
+          "primitives": 19,
+          "rejections": 44
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "5406cb82815cabb9f0cb54f6ba6429f7ee078921f15f45a1aabe337417281dfc"
+      }
+    ],
+    "compounds": [
+      {
+        "component": "6a5da725f5e70b3de3cc57fc0a6731380df2e9a350ad7a417925dca3737e67f9",
+        "consumerSha256": "d335efcb9973bc9d9f913af0a6ce809c954c0e949fa8c60b59cfba5b1e8f2735",
+        "path": "ordinary-source",
+        "receipt": "67e841cb2222fc7f3871edd8753fca46152a9f22ce00afbb08b0c84e4e58e9af",
+        "result": {
+          "checks": 5197,
+          "constructors": 3,
+          "primitives": 19
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "f1f9789ceabdb32dbd30c0076c9378a67f09a89703d945cfaa80137982dbd2e5"
+      },
+      {
+        "component": "47a88e9cd6755e57e9e814d7b2e74da4d3088ab9c4c0f9e4c41e39bc99899cca",
+        "consumerSha256": "d335efcb9973bc9d9f913af0a6ce809c954c0e949fa8c60b59cfba5b1e8f2735",
+        "path": "reviewed-ir",
+        "receipt": "ba3119f6aa812fe98971472745fe0720b285bcf1f5cb4f4af4d8bfbcdf9d6dbe",
+        "result": {
+          "checks": 5197,
+          "constructors": 3,
+          "primitives": 19
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "f1f9789ceabdb32dbd30c0076c9378a67f09a89703d945cfaa80137982dbd2e5"
+      }
+    ],
+    "lists": [
+      {
+        "component": "d0a55e252d7e0e4153f915d9cfaa2b10391d3e6f9e73076fe0709134dd943545",
+        "consumerSha256": "cecc03ec97de102d98629941c85420778faebbd51ca06e273b99fd95a3098e74",
+        "path": "ordinary-source",
+        "receipt": "c2c757749cd8bef0178ba839805d1c40b2c716cbd0c03d7051182c68162f9a56",
+        "result": {
+          "checks": 30226,
+          "primitives": 19,
+          "rejections": 25
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "410007916439f78046c9fcb45672ceab64b8020d66e19f940dd58e787888ee38"
+      },
+      {
+        "component": "eee98b8c1a45838a2fcd714b1b54dc5cfc0b669cd3a968dc0f13c515d4e54f42",
+        "consumerSha256": "cecc03ec97de102d98629941c85420778faebbd51ca06e273b99fd95a3098e74",
+        "path": "reviewed-ir",
+        "receipt": "850b00651b4189473cf4a84f0710e9d988a3aa6ad238531a3e2b030543965f28",
+        "result": {
+          "checks": 30226,
+          "primitives": 19,
+          "rejections": 25
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "410007916439f78046c9fcb45672ceab64b8020d66e19f940dd58e787888ee38"
+      }
+    ],
+    "recursive": [
+      {
+        "component": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+        "consumerSha256": "9a6b9e471d7346a6d29846ff32b17d84db64d15365b5677e6711ad7c6b366221",
+        "path": "ordinary-source",
+        "receipt": "32cd421734d79967b41ae7b767cd394f3104744f97c7872900d4aa0f7f65c83c",
+        "result": {
+          "checks": 199675,
+          "primitives": 19,
+          "rejections": 46
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3"
+      },
+      {
+        "component": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+        "consumerSha256": "9a6b9e471d7346a6d29846ff32b17d84db64d15365b5677e6711ad7c6b366221",
+        "path": "reviewed-ir",
+        "receipt": "a1cbb91b5c75acac2f4ca6889b8cb59c56f22888d2adc325fa5825d2849c6175",
+        "result": {
+          "checks": 199675,
+          "primitives": 19,
+          "rejections": 46
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3"
+      }
+    ],
+    "variants": [
+      {
+        "component": "02834a795643dbedc2de39739aeba28f47ed31cf2c7aac47ede3bdd05943f187",
+        "consumerSha256": "f50b8009f1b9db916c8551a1b87334c6035a198a834737848179e09f739c1a3c",
+        "path": "ordinary-source",
+        "receipt": "27bc3858152fb4f9c96c65f5f1b2e591241e4fe56fe803addf46124db455f9d0",
+        "result": {
+          "checks": 2363,
+          "primitives": 19,
+          "rejections": 38
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "223f65daaedc2ccae6a08782dd837481e4e798c36e25ab0fb1fb803332a22a8f"
+      },
+      {
+        "component": "1065d3ae403ab1271aab3ac881252165d3b1c38319f838482a8e5a2c7a60d339",
+        "consumerSha256": "f50b8009f1b9db916c8551a1b87334c6035a198a834737848179e09f739c1a3c",
+        "path": "reviewed-ir",
+        "receipt": "00f98444171e4f6b178a6842a34fc88a199400b852b42836340832d5c740ce15",
+        "result": {
+          "checks": 2363,
+          "primitives": 19,
+          "rejections": 38
+        },
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "223f65daaedc2ccae6a08782dd837481e4e798c36e25ab0fb1fb803332a22a8f"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "npm-collection-fields",
+  "verifier": "9bb9be3084e9d1a17c8a6597a2133af660360ed1"
+}

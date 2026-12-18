@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { nominalSubtypePerlCiBlock, withoutNominalSubtypePerlWorkflow } from "./nominal-subtype-perl-ci-workflow.mjs";
+import { assertPerlCheckedRecordRouting, nominalSubtypePerlCiBlock, withoutNominalSubtypePerlWorkflow } from "./nominal-subtype-perl-ci-workflow.mjs";
 
 const runner = "bash scripts/run-structural-subtype-ci.sh";
 const nativeRunner = "bash scripts/run-checked-record-host-ci.sh";
@@ -176,7 +176,8 @@ export const assertStructuralSubtypeWorkflow = (source, name) => {
 	{
 		const index = source.indexOf(structuralSubtypePerlBlock); assert.equal(jobAt(source, index), "checked-records");
 		const job = jobBody(source, "checked-records");
-		assert.doesNotMatch(job, /continue-on-error:|set \+e|\|\| true|^ {4}if:/mu);
+		assertPerlCheckedRecordRouting(source);
+		assert.doesNotMatch(job, /continue-on-error:|set \+e|\|\| true/u);
 		assert.match(job, /^ {4}timeout-minutes: 120$/mu);
 		for(const selection of ["5.36.3 threaded", "5.36.3 unthreaded", "5.38.2 threaded", "5.38.2 unthreaded"])
 			assert.ok(job.indexOf(`node scripts/build-perl-toolchains.mjs ${selection}\n`) < job.indexOf(runner) && job.includes(`node scripts/build-perl-toolchains.mjs ${selection}\n`));

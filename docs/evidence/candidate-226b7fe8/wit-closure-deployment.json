@@ -1,0 +1,73 @@
+{
+  "baseline": "d7d4085675bdb749d1525b1a6ddacfcdcbdf1f72e1599f04850a14c2c773f733",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "routes": {
+    "ordinary": {
+      "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+      "cases": {
+        "captured": {
+          "guest": "80c54f700019eebb30fab8e5b124574fb2c76085447e7bf7d0785554128db20b",
+          "output": "98784247827"
+        },
+        "wrong-argument": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `[method]select-meter-function.invoke`\ntype mismatch in function parameter `value`\nexpected primitive `u32` found primitive `bool` (at offset 0x9628)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "fb355f2d995c74d202101922675afe79da2a3a58b6966873619af428dd251f57"
+        },
+        "wrong-closed": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x87ed - <unknown>!eq\n    1:   0x88a7 - <unknown>!<wasm function 13>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "26339278e560836edd71abbbdbba0714667c2e7fd494730b6677e1cb54572572"
+        },
+        "wrong-closure": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `select-meter`\ntype mismatch with result type\ntype mismatch in ok variant\nresource types are not the same (at offset 0x9634)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "c79f1b751e83237d43d43a0b242c29fb4cc5f46e3b4dce1ae23fa1de507f882d"
+        },
+        "wrong-value": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x87ed - <unknown>!eq\n    1:   0x887b - <unknown>!<wasm function 13>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "203432dc28015567d5c656c17a072f309e54be43118f3b1f0c9b363fbe36596b"
+        }
+      },
+      "ir": "4e07924e087adc6cd8ae80cdc8759cc952a194fd167c76bd1cecc57ea09b7000",
+      "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153"
+    },
+    "reviewed": {
+      "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+      "cases": {
+        "captured": {
+          "guest": "80c54f700019eebb30fab8e5b124574fb2c76085447e7bf7d0785554128db20b",
+          "output": "98784247827"
+        },
+        "wrong-argument": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `[method]select-meter-function.invoke`\ntype mismatch in function parameter `value`\nexpected primitive `u32` found primitive `bool` (at offset 0x9628)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "fb355f2d995c74d202101922675afe79da2a3a58b6966873619af428dd251f57"
+        },
+        "wrong-closed": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x87ed - <unknown>!eq\n    1:   0x88a7 - <unknown>!<wasm function 13>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "26339278e560836edd71abbbdbba0714667c2e7fd494730b6677e1cb54572572"
+        },
+        "wrong-closure": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `select-meter`\ntype mismatch with result type\ntype mismatch in ok variant\nresource types are not the same (at offset 0x9634)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "c79f1b751e83237d43d43a0b242c29fb4cc5f46e3b4dce1ae23fa1de507f882d"
+        },
+        "wrong-value": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:   0x87ed - <unknown>!eq\n    1:   0x887b - <unknown>!<wasm function 13>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "203432dc28015567d5c656c17a072f309e54be43118f3b1f0c9b363fbe36596b"
+        }
+      },
+      "ir": "eda8afb87802fbd334660827ebadef9065e48cb9bc651b0663946abbe014cf0e",
+      "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "relocated-returned-lean-closure",
+  "source": "7624a59e8afcb13c7ad611e8839ff04fdd851c5c68d8f94f57b7adc1593e7ca0",
+  "upload": "sha256:13b56f39d4ec9dfdff2726f1aac660a03818b8bb538cdb14db113b2a5f2da7ec",
+  "wasmTools": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)"
+}

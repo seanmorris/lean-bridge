@@ -73,6 +73,17 @@ test("CLI package configurations come only from the current source and its recor
 	await assert.rejects(() => selectCliPackageConfig(undefined), /exactly one authenticated configuration/u);
 });
 
+test("the repaired CLI can reach the original candidate, but a modified source cannot borrow its history", async () => {
+	const candidates = await authenticatedCliPackageConfigs();
+	const candidate = candidates.findIndex(item => item.sha256 === "b09add4dc15c917a44d1d9c7e72bcefcc3733db09d9500d29aaa6860986f32e7");
+	assert.ok(candidate > 0);
+	assert.equal(candidates[candidate - 1].sha256, "087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5");
+	assert.equal(candidates[candidate + 1].sha256, "d5d0e8ed9d42902f440b4caa9e72a7a2f997939dc3100308a35cc746ed1517ff");
+	const modified = (await readFile(cliPackageConfigPath, "utf8")) + " ";
+	const unknown = await authenticatedCliPackageConfigs(() => modified);
+	assert.deepEqual(unknown.map(item => item.sha256), [sha256(modified)]);
+});
+
 test("retargeted CLI inventories select every other recorded configuration", async () => {
 	const candidates = await authenticatedCliPackageConfigs();
 	const fixture = async path => Buffer.from(`fixture ${path}`);

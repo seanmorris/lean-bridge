@@ -1,0 +1,275 @@
+{
+  "compiler": "4573b40c60d9f63aa40f1cd8d4637423b32b7e79de282c76b74887e99e3eda10",
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "reference": "cb002de04f4d3196b81bae2e87049c7f4ebea99dd26300507e3a6b94d3b447b0",
+  "route": "reviewed-ir",
+  "schemaVersion": 1,
+  "scope": "stock-php-wasm-direct-subtype-author",
+  "stage": "ea433d8ff2cab65aed2e913d5230bce25505dc476c9dd2617be96a73f27d33de",
+  "stock": {
+    "composer": {
+      "direct": {
+        "lean-bridge-subtypes/wasm": "1.0.0"
+      },
+      "packages": {
+        "brick/math": {
+          "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+          "version": "1.0.0"
+        },
+        "lean-bridge-subtypes/wasm": {
+          "shasum": "af685687d4d7eb23ddfe0b7eaf6d551369bda31c",
+          "version": "1.0.0"
+        }
+      }
+    },
+    "drivers": {
+      "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+      "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+      "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+    },
+    "installed": {
+      "boundary": {
+        "chromium": "c008d3aaab72eaee5685af17f4356df61160d7e4f2fc51472f99882dc8b0ed29",
+        "executions": [
+          {
+            "at": "chromium/bundled/lazy/strict",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/lazy/weak",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/strict",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/weak",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/strict",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/weak",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/strict",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/weak",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/strict",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/weak",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/strict",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/weak",
+            "observation": {
+              "output": "subtype-boundaries:9\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          }
+        ],
+        "phases": "bc62762a6ce73ab3c7d19d2ae7da6627c815c410a280e4dd6967f00a394041d4",
+        "program": "88c2fc2d349569a92429815fb8e6bcf07bbfcc1d08831e9eb708ac73e7c34181",
+        "served": "a8db7532ad777acd5fb35234aee01b1a7aea81dceb922a0ed4fdab9816a3fac0"
+      },
+      "original": {
+        "chromium": "c008d3aaab72eaee5685af17f4356df61160d7e4f2fc51472f99882dc8b0ed29",
+        "executions": [
+          {
+            "at": "chromium/bundled/lazy/strict",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/lazy/weak",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/strict",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/weak",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/strict",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/weak",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/strict",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/weak",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/strict",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/weak",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/strict",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/weak",
+            "observation": {
+              "output": "subtype-ok:2024\n",
+              "php": "8.4.1",
+              "word_bits": 32
+            }
+          }
+        ],
+        "phases": "bc62762a6ce73ab3c7d19d2ae7da6627c815c410a280e4dd6967f00a394041d4",
+        "program": "73235776abaad9e84dffab385cb0bf6546c46d42d96c8aaa0f3feec56dde89ae",
+        "served": "e6a605c75fdffb2edbc65cae2f4f6b7c4ed71de7f4190bb7e128f9a6a4009ddf"
+      }
+    },
+    "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+    "npm": {
+      "direct": {
+        "lean-bridge-subtypes-wasm": "1.0.0"
+      },
+      "packages": {
+        "@lean-bridge/php-wasm-copied-runtime": {
+          "archive": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+          "dependencies": {},
+          "files": "6f3af5052e6f975dc27d2ea8ba321cb104c769f4095738a461c372a2093da996",
+          "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+          "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+        },
+        "lean-bridge-subtypes-wasm": {
+          "archive": "dd5aa4b4a99757b173bfc8256ce8f37908d5ad334191d9f350f49d460358009b",
+          "dependencies": {
+            "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "files": "ab5d827591c6de3e1e6f853a64c222a03e6360cc3b8f2b121fd261429318e1ad",
+          "integrity": "sha512-Qec6IYfT8zq2tLFCEvh5ubuCvy9lXg2yXf2/N9E6A1DBBHSi7CRDjHEl7HaYiO79UOgnYzu8jMtZ0gYMAR/VBw==",
+          "version": "1.0.0"
+        },
+        "php-wasm": {
+          "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+          "dependencies": {},
+          "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+          "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "receipt": "d2beb3795184185b187a6b0f47cffed45053c6a40a96bf76b15c5242dc695e05",
+    "relocated": "62911dc17dba31108251a24d2e037d09c1f8b42128fb661428622d8cca141581",
+    "tree": "88aad8d8c048d26516760fd4f17ca42d2b60670c399daabadc8ca0076363ef81"
+  }
+}

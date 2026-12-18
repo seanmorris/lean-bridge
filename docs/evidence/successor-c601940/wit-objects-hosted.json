@@ -1,0 +1,575 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "bytes": 305303188,
+    "digest": "sha256:e2f1cba9393931c4631c52a113b126933b34fcc3479850dba7bed0982a308579",
+    "id": 16596441484,
+    "job": 150479610393,
+    "log": "343c79b47a5442c2756d306b9b69fb2fa2b0713d9844f5a9df049d6305848fa0",
+    "run": 48926938082
+  },
+  "positions": [
+    "wit-wasi/async-iterator/ordinary-source/signature",
+    "wit-wasi/async-iterator/reviewed-ir/signature",
+    "wit-wasi/cancellation/ordinary-source/signature",
+    "wit-wasi/cancellation/reviewed-ir/signature",
+    "wit-wasi/declared-error/ordinary-source/signature",
+    "wit-wasi/declared-error/reviewed-ir/signature",
+    "wit-wasi/eio/ordinary-source/signature",
+    "wit-wasi/eio/reviewed-ir/signature",
+    "wit-wasi/host-object/ordinary-source/callback-parameter",
+    "wit-wasi/host-object/ordinary-source/callback-result",
+    "wit-wasi/host-object/ordinary-source/field",
+    "wit-wasi/host-object/ordinary-source/parameter",
+    "wit-wasi/host-object/ordinary-source/result",
+    "wit-wasi/host-object/reviewed-ir/callback-parameter",
+    "wit-wasi/host-object/reviewed-ir/callback-result",
+    "wit-wasi/host-object/reviewed-ir/field",
+    "wit-wasi/host-object/reviewed-ir/parameter",
+    "wit-wasi/host-object/reviewed-ir/result",
+    "wit-wasi/io/ordinary-source/signature",
+    "wit-wasi/io/reviewed-ir/signature",
+    "wit-wasi/task/ordinary-source/signature",
+    "wit-wasi/task/reviewed-ir/signature"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "exact-successor-installed-wit-objects",
+  "suites": {
+    "exchange": {
+      "archives": {
+        "ordinary": {
+          "api": "e668a6c8d63af6781f1264567d5fed20427b6328ea8b7db7541873914b871094",
+          "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+          "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+          "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+          "inner": "43c465dcfd1e42cbcb2f72e761c619dbd73bf51563573a07988914983a2060f7",
+          "members": 26,
+          "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "e969546855aecec1b1275559029917a15a2ad903439503cb8567260642f8836f"
+        },
+        "reviewed": {
+          "api": "e668a6c8d63af6781f1264567d5fed20427b6328ea8b7db7541873914b871094",
+          "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+          "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+          "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+          "inner": "cdec9abe04f15ea1676f588860c33559091156bafff7b96c2d68c98af21146ba",
+          "members": 27,
+          "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "9100010811fdc349a573153ca84b32fec17b6404267fdceb33221aaf9256dfb1"
+        }
+      },
+      "author": {
+        "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+        "historical": {
+          "archive": "58178d4d494e428ba0153ff9c3dbbc156db9f5af1dddbe7ee2ed883b81e5cb06",
+          "receipt": "8228988f28bb93467caa6717a73381b701471e07c4d12f7e0c5bb0361d058129",
+          "review": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb"
+        },
+        "profile": "native-wit-object-task-v1",
+        "rows": {
+          "ordinary": {
+            "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+            "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+            "tree": "e969546855aecec1b1275559029917a15a2ad903439503cb8567260642f8836f"
+          },
+          "reviewed": {
+            "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+            "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+            "tree": "9100010811fdc349a573153ca84b32fec17b6404267fdceb33221aaf9256dfb1"
+          }
+        }
+      },
+      "client": {
+        "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+        "cases": {
+          "ordinary": [
+            {
+              "level": 0,
+              "provider": "echo",
+              "result": 101
+            },
+            {
+              "level": 0,
+              "provider": "swap",
+              "result": 202
+            },
+            {
+              "level": 2147483648,
+              "provider": "echo",
+              "result": 101
+            },
+            {
+              "level": 2147483648,
+              "provider": "swap",
+              "result": 202
+            },
+            {
+              "level": 4294967293,
+              "provider": "echo",
+              "result": 101
+            },
+            {
+              "level": 4294967293,
+              "provider": "swap",
+              "result": 202
+            }
+          ],
+          "reviewed": [
+            {
+              "level": 0,
+              "provider": "echo",
+              "result": 101
+            },
+            {
+              "level": 0,
+              "provider": "swap",
+              "result": 202
+            },
+            {
+              "level": 2147483648,
+              "provider": "echo",
+              "result": 101
+            },
+            {
+              "level": 2147483648,
+              "provider": "swap",
+              "result": 202
+            },
+            {
+              "level": 4294967293,
+              "provider": "echo",
+              "result": 101
+            },
+            {
+              "level": 4294967293,
+              "provider": "swap",
+              "result": 202
+            }
+          ]
+        },
+        "client": "ff7ea3c4a56cac1dad0ebc0f0ef38f8e57eeaea5579c946ad99e14205843b654",
+        "effects": {
+          "ordinary": {
+            "delivery": {
+              "cancel": {
+                "guest": "f411f6f10d3e07b051e1f01e92afff8e74c320856e9fbb14c405b1eb5d6d58a0",
+                "observation": 12884901890
+              },
+              "future": {
+                "guest": "b814225f305e2dc22d84f2b0055970ebd74de97ba5325f9c4962b8d4c6e4bde2",
+                "observation": 4294967295
+              },
+              "missing-cancel": {
+                "diagnostic": [
+                  "client!advance",
+                  "cannot remove busy stream"
+                ],
+                "exit": 1,
+                "guest": "3f0e45769711e1b3087088c5ed53daa4460ede8e15415b153fb1c3d3459dfdd4"
+              },
+              "stream": {
+                "guest": "986713467c43ee38c75ab21de0201d56323804a8b7c883b293596cf2c27a17a6",
+                "observation": 8589934593
+              },
+              "wrong-close-count": {
+                "diagnostic": [
+                  "client!stats",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "89ebd99cb1f14a11fc0236da5f1d37e3f5c31c182d0834e662b72344e2dc334e"
+              },
+              "wrong-future-error": {
+                "diagnostic": [
+                  "client!tag",
+                  "client!settled",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "d32da6af8e62c936c7976aa3bb90326a0911303f5edd78d8df0a0cb22b84d506"
+              },
+              "wrong-future-import": {
+                "diagnostic": [
+                  "type mismatch in instance export `reject`",
+                  "type mismatch in future",
+                  "expected primitive `s32` found primitive `u32`"
+                ],
+                "exit": 1,
+                "guest": "fc6e49652d5f3a5da8d9e5aea44dc0c58cb5c70f5a2f26d87253804180a491e8"
+              },
+              "wrong-read-buffer": {
+                "diagnostic": [
+                  "client!untouched",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "7b077f25f879ec8ef2de0785b952ee0755e436a9a1e26c07d8e75a5d0b511ac9"
+              },
+              "wrong-stream-error": {
+                "diagnostic": [
+                  "client!terminal-error",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "554692fecfdf4d2ffc7fc1829a90566412b0cf20edd1b9206712eec6b9c0dbaa"
+              },
+              "wrong-stream-import": {
+                "diagnostic": [
+                  "type mismatch in instance export `finite`",
+                  "type mismatch in stream",
+                  "expected u32, found own"
+                ],
+                "exit": 1,
+                "guest": "6b5e7e0cc35884d83a4ca2c596239b9768173e2dc9794a840a8052e630c2f733"
+              }
+            },
+            "immediate": {
+              "original": {
+                "guest": "03368f6ce791d37add81010bff37b6fdaa83dd7ef51e5c4eac405e52323617f1",
+                "observation": 4294967295
+              },
+              "provider-trap": {
+                "diagnostic": [
+                  "<unknown>!read",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "owner": "233978384fb11141f5e9ec03bd48bb23ec2b010cc52e65907550c15db5f3d1d1"
+              },
+              "wrong-import": {
+                "diagnostic": [
+                  "type mismatch in instance export `mapped`",
+                  "expected primitive `u64` found primitive `string`"
+                ],
+                "exit": 1,
+                "guest": "88d99cbb3bc7376f918bacc9d11e8b61ecfb4037bc99a6258be81931bbee42a2"
+              },
+              "wrong-io-message": {
+                "diagnostic": [
+                  "code!eq",
+                  "code!string",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "c197920155e22c962d441bc6e0c3741ab03402d221d28a4a5e10acfdc8f29f2f"
+              },
+              "wrong-message": {
+                "diagnostic": [
+                  "code!eq",
+                  "code!string",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "4867fb14a717640931689401fbb2f2778c2e800941c84852e60b67fb83bb67c9"
+              }
+            }
+          },
+          "reviewed": {
+            "delivery": {
+              "cancel": {
+                "guest": "f411f6f10d3e07b051e1f01e92afff8e74c320856e9fbb14c405b1eb5d6d58a0",
+                "observation": 12884901890
+              },
+              "future": {
+                "guest": "b814225f305e2dc22d84f2b0055970ebd74de97ba5325f9c4962b8d4c6e4bde2",
+                "observation": 4294967295
+              },
+              "missing-cancel": {
+                "diagnostic": [
+                  "client!advance",
+                  "cannot remove busy stream"
+                ],
+                "exit": 1,
+                "guest": "3f0e45769711e1b3087088c5ed53daa4460ede8e15415b153fb1c3d3459dfdd4"
+              },
+              "stream": {
+                "guest": "986713467c43ee38c75ab21de0201d56323804a8b7c883b293596cf2c27a17a6",
+                "observation": 8589934593
+              },
+              "wrong-close-count": {
+                "diagnostic": [
+                  "client!stats",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "89ebd99cb1f14a11fc0236da5f1d37e3f5c31c182d0834e662b72344e2dc334e"
+              },
+              "wrong-future-error": {
+                "diagnostic": [
+                  "client!tag",
+                  "client!settled",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "d32da6af8e62c936c7976aa3bb90326a0911303f5edd78d8df0a0cb22b84d506"
+              },
+              "wrong-future-import": {
+                "diagnostic": [
+                  "type mismatch in instance export `reject`",
+                  "type mismatch in future",
+                  "expected primitive `s32` found primitive `u32`"
+                ],
+                "exit": 1,
+                "guest": "fc6e49652d5f3a5da8d9e5aea44dc0c58cb5c70f5a2f26d87253804180a491e8"
+              },
+              "wrong-read-buffer": {
+                "diagnostic": [
+                  "client!untouched",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "7b077f25f879ec8ef2de0785b952ee0755e436a9a1e26c07d8e75a5d0b511ac9"
+              },
+              "wrong-stream-error": {
+                "diagnostic": [
+                  "client!terminal-error",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "554692fecfdf4d2ffc7fc1829a90566412b0cf20edd1b9206712eec6b9c0dbaa"
+              },
+              "wrong-stream-import": {
+                "diagnostic": [
+                  "type mismatch in instance export `finite`",
+                  "type mismatch in stream",
+                  "expected u32, found own"
+                ],
+                "exit": 1,
+                "guest": "6b5e7e0cc35884d83a4ca2c596239b9768173e2dc9794a840a8052e630c2f733"
+              }
+            },
+            "immediate": {
+              "original": {
+                "guest": "03368f6ce791d37add81010bff37b6fdaa83dd7ef51e5c4eac405e52323617f1",
+                "observation": 4294967295
+              },
+              "provider-trap": {
+                "diagnostic": [
+                  "<unknown>!read",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "owner": "233978384fb11141f5e9ec03bd48bb23ec2b010cc52e65907550c15db5f3d1d1"
+              },
+              "wrong-import": {
+                "diagnostic": [
+                  "type mismatch in instance export `mapped`",
+                  "expected primitive `u64` found primitive `string`"
+                ],
+                "exit": 1,
+                "guest": "88d99cbb3bc7376f918bacc9d11e8b61ecfb4037bc99a6258be81931bbee42a2"
+              },
+              "wrong-io-message": {
+                "diagnostic": [
+                  "code!eq",
+                  "code!string",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "c197920155e22c962d441bc6e0c3741ab03402d221d28a4a5e10acfdc8f29f2f"
+              },
+              "wrong-message": {
+                "diagnostic": [
+                  "code!eq",
+                  "code!string",
+                  "wasm trap: wasm `unreachable` instruction executed"
+                ],
+                "exit": 1,
+                "guest": "4867fb14a717640931689401fbb2f2778c2e800941c84852e60b67fb83bb67c9"
+              }
+            }
+          }
+        },
+        "guests": {
+          "echo": "0a45d8b1698b3c46790a8ab393d496c3f4bd3e59d05d092d60c4f55e563b45a0",
+          "exchange-0": "c8db55521805701e0fa0dee037e1cadf878a145c7f792fdf9767ea6eaa471ee0",
+          "exchange-2147483648": "a9292e950aa09472eff6b0b848a2de11ec6e92b509069a7ad0b4d0e87c8faa2a",
+          "exchange-4294967293": "dfc95386ccdd9f8948e80285cd40d3baa7d773caf463898322c47aa6ad2b4d32",
+          "owner": "0fc459561d0c2eda2c84c2e0d308be51d2217762062b0261e64bb52749d31915",
+          "swap": "4d2ee54fb858cb2cc044e2f33c26e2b64743aa83993a7d3edcbbe8e9c58740f5"
+        },
+        "packages": {
+          "ordinary": {
+            "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+            "publicIr": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+            "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+            "reviewed": null,
+            "runner": "bin/workshop-run",
+            "runpath": "$ORIGIN/../lib",
+            "verifiedMembers": 25
+          },
+          "reviewed": {
+            "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+            "publicIr": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+            "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+            "reviewed": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+            "runner": "bin/workshop-run",
+            "runpath": "$ORIGIN/../lib",
+            "verifiedMembers": 26
+          }
+        },
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "profile": "native-wit-object-task-v1",
+        "provider": "dfcdb5de1a9dd60a6eaa5b1a4b0eb0d5226ff0f0e4c9e2d10150ef088f641b8c"
+      },
+      "independent": "707f08d3e46dfb36f743de515be3ec6e9f2177f23e1ed1a294c1fc0ac323c420",
+      "positions": [
+        "wit-wasi/async-iterator/ordinary-source/signature",
+        "wit-wasi/async-iterator/reviewed-ir/signature",
+        "wit-wasi/cancellation/ordinary-source/signature",
+        "wit-wasi/cancellation/reviewed-ir/signature",
+        "wit-wasi/declared-error/ordinary-source/signature",
+        "wit-wasi/declared-error/reviewed-ir/signature",
+        "wit-wasi/eio/ordinary-source/signature",
+        "wit-wasi/eio/reviewed-ir/signature",
+        "wit-wasi/host-object/ordinary-source/callback-parameter",
+        "wit-wasi/host-object/ordinary-source/callback-result",
+        "wit-wasi/host-object/ordinary-source/parameter",
+        "wit-wasi/host-object/ordinary-source/result",
+        "wit-wasi/host-object/reviewed-ir/callback-parameter",
+        "wit-wasi/host-object/reviewed-ir/callback-result",
+        "wit-wasi/host-object/reviewed-ir/parameter",
+        "wit-wasi/host-object/reviewed-ir/result",
+        "wit-wasi/io/ordinary-source/signature",
+        "wit-wasi/io/reviewed-ir/signature",
+        "wit-wasi/task/ordinary-source/signature",
+        "wit-wasi/task/reviewed-ir/signature"
+      ]
+    },
+    "meters": {
+      "archives": {
+        "ordinary": {
+          "api": "7c486c96620d9ebdb3641c20b554ebe9281802b8dfdfd818cf8639ca294dded6",
+          "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+          "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+          "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+          "inner": "5c05f58794baf0952d89dd7d5ed00ab60197adf201f76aaee69ddcf27c6be31a",
+          "members": 23,
+          "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "f46016acb063eca960aa0101075167e1d3ec212f0c24bf451654f9b46204384d"
+        },
+        "peer": {
+          "api": "249bd1bb9383af5ee75139fbe264b638cc872adcc99dcef3dc7d25c3515f50a4",
+          "archive": "dacad921550de43c131862a1e462d4935d06092c39e421d0c4de7e9e51209817",
+          "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+          "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+          "inner": "7c5c024b0f870ee5aa205a215801964cd86b7cf9efcd6e3aa4b372da545427ff",
+          "members": 23,
+          "receipt": "22ba521600d96c61b4ea098ce7569c265fe81e926d181c021a90f4f8dc825635",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "00027cde857017c605c239c52509f7cbab78118336303b80da2e567003236002"
+        },
+        "reviewed": {
+          "api": "178ead1969c71436a534ea545fc5b135b73b8897825eb5cb8b24ed544fe6e964",
+          "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+          "domainLibrary": "e21c42cbbc84ff51ce5dc11b6fa6f34a162c2c7d250d1940c867d5d51dec17b4",
+          "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+          "inner": "fddc7236d21b00ee6eadec38851dc519ce997caefa1fe4acd3aae17620d18a72",
+          "members": 24,
+          "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "2841215a525c1095e89ac737eac82a6b3f4d33b9b089aed3ae63c19b1ec2de66"
+        }
+      },
+      "author": {
+        "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+        "historicalReview": {
+          "archive": "04ed46cb02350693cea7c43a136b745d9222c5dc8dfece6ae9f892d6b6d2d508",
+          "sha256": "eda8afb87802fbd334660827ebadef9065e48cb9bc651b0663946abbe014cf0e"
+        },
+        "profile": "native-wit-object-io-v1",
+        "rows": {
+          "ordinary": {
+            "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+            "configuration": "90d972ab70ebb49b3cd3fcc86ef87070444e17a96a592e738246ede83d960ae1",
+            "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153",
+            "tree": "f46016acb063eca960aa0101075167e1d3ec212f0c24bf451654f9b46204384d"
+          },
+          "peer": {
+            "archive": "dacad921550de43c131862a1e462d4935d06092c39e421d0c4de7e9e51209817",
+            "configuration": "665a4d42ac29a521bc89c1885d24a9d6b99edc520e8ee0dbe829c31995b74309",
+            "receipt": "22ba521600d96c61b4ea098ce7569c265fe81e926d181c021a90f4f8dc825635",
+            "tree": "00027cde857017c605c239c52509f7cbab78118336303b80da2e567003236002"
+          },
+          "reviewed": {
+            "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+            "configuration": "97ca8e6942dd8f634b58a792602737d6f847b1b97b33855100d6f9a4b051975a",
+            "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96",
+            "tree": "2841215a525c1095e89ac737eac82a6b3f4d33b9b089aed3ae63c19b1ec2de66"
+          }
+        }
+      },
+      "client": {
+        "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+        "cases": {
+          "ordinary": {
+            "peerFirst": 42,
+            "standalone": 42,
+            "workshopFirst": 42
+          },
+          "reviewed": {
+            "peerFirst": 42,
+            "standalone": 42,
+            "workshopFirst": 42
+          }
+        },
+        "client": "ed258c0ef696faceee6293d9fc9b2abdf81291fd094570d79b74af92c788b788",
+        "guests": {
+          "objects": "49fe780511feffabd9df54099354ea9e14053e61af5c93620c36f91f090f47a8",
+          "peers": "5117ae15eca1104ee3a7935cf2ce1609e0518825f8a9c7d01790c84db6d20942",
+          "solo": "cd65d6c5258b651328b5c9c7b52a05dfb1c685c61cca79ce7b7fc48bf74b89e2"
+        },
+        "packages": {
+          "ordinary": {
+            "archive": "0e9f1b42d8a6df905ea164b50e869443ef8e5bd465870ba706f73b4404b0f15f",
+            "command": "bin/workshop-run",
+            "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+            "receipt": "2161b4e041ba31b8e1dbb0ab2fe65a01d645049b08024c5616f3f91b1b7f3153",
+            "runpath": "$ORIGIN/../lib"
+          },
+          "peer": {
+            "archive": "dacad921550de43c131862a1e462d4935d06092c39e421d0c4de7e9e51209817",
+            "command": "bin/gauge-run",
+            "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+            "receipt": "22ba521600d96c61b4ea098ce7569c265fe81e926d181c021a90f4f8dc825635",
+            "runpath": "$ORIGIN/../lib"
+          },
+          "reviewed": {
+            "archive": "c91f69158d5292bfce9da17ed2635e93b3a6704b94888d8b6687686899b2d49e",
+            "command": "bin/workshop-run",
+            "hostDomain": "liblb_wit_wasi_host_domain_e8bcc4ac85237f0e467b1ff51ecacbf4a51ae1e55d91a13ca8602fbb971e369f.so",
+            "receipt": "4f5a534cdbd3b99cb9f2a051594eaca743145dc44f237a483e00ddf2b7f35b96",
+            "runpath": "$ORIGIN/../lib"
+          }
+        },
+        "profile": "native-wit-object-io-v1"
+      },
+      "independent": "0cee975561c029515fb43da8ee317e493fb2db5b254dbe10fb0bc9cd51490ce9",
+      "positions": [
+        "wit-wasi/host-object/ordinary-source/field",
+        "wit-wasi/host-object/reviewed-ir/field"
+      ]
+    }
+  },
+  "tools": {
+    "attempt": "1",
+    "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+    "cc": "13.3.0",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "libc": "glibc 2.39",
+    "node": "v22.23.5",
+    "run": "48926938082",
+    "sdk": "515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3",
+    "verifier": "19d471cc83da60246c683ceac8166a69900d787d",
+    "wasmTools": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)"
+  },
+  "verifier": "19d471cc83da60246c683ceac8166a69900d787d"
+}

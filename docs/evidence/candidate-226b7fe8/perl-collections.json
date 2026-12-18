@@ -1,0 +1,389 @@
+{
+  "caller": "8e413d1dbb177e7785b0da020c7890ed9393e80af91307cef63dff2aa6cb5e89",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "6a33bcc2f41da6fd78dfd95a5a9ecef0eb5f9ea58339ff25c7bdbf9abaca0376",
+  "evidence": {
+    "first": {
+      "ordinary-source": [
+        "043f4b8e01b9b585ea2461fb3b91d4857e4c6581aa1022e2cc04d449c096cd2e",
+        "aa9844a8baf0d92d05e0b3bc55bd55ee5c6fa99cc6dcbc70edc1111cac33f6ee",
+        "f512e0349340e303d9c216db9e314943731e6dfafecb863d009658548ffa76f7",
+        "9e93c198da1b1b9bf8895b41af45f798f2bcd4e70d01ca469e96c14e18928f73",
+        "0530c857f94ed9cc4570b0187abb336e01642961923dbcd8fd0a6d1d4fa0efa9",
+        "310c34718e0bbf25fcbebc3a278e0423b58e74862939b493742082ac0be65aef",
+        "d1a274189af5c6909cf2987af43be3172cca245f5318483fa3cee90c691ad5b9",
+        "4eafed6ed0e01430e1eb8f1dd7126e64c46115957865a5faf3b83926e7a6feb4"
+      ],
+      "reviewed-ir": [
+        "43881e71a4ad5620d2e7019a569cf3e1baba4d197a56bfdbf8d95890d3c0dafa",
+        "d9ef8c3989638c58e277c465e1ba5bd0ac6f9cef2d1cd104828a09c2847dd4e9",
+        "ea28c580c76f65188031c98e37639ac20146358a754d9ad6fac7cd78149e6d1a",
+        "0b3ee4ed03124043da39d50f7878300870e07c2e620895579eb6513292512436",
+        "7077cf4b28d99a500f4985e0f91d981fedd8fb093ab09db3272dcba8182e14a0",
+        "f283cb637b78a2469a35445601f0b86c54f24d3e595ed8e21782952997ead14e",
+        "df98c19c51f7ebc53cb0a5193704fb1f12a8e731381672b9b38f01319e369c19",
+        "c26f0b5b2849a3f168fafabfd9e114c294d33fed241edb1f5355a63fa59a479b"
+      ]
+    },
+    "second": {
+      "ordinary-source": [
+        "f72f61136e07cb0beecc86eacddd57cc186508aca3fdc5fae5a67d4ca4746adc",
+        "7bd260b0fdbdd40cb9f2929b04d28ed8fd9a4b5843c949b08206776fcb3bf7bf",
+        "8e36eebaca0a0222ecf4e8948ef9f746d9f05992dd49ca4fe644c592402a19dc",
+        "cf197e1fd96756582f6b69235cd2264e8fda6f5eaf153e25410b3da45139bf25",
+        "14977fa09abbc5d0a447c71e7f72e3b5c5841cb73489ff59c3cb31a10b9f3b2c",
+        "16f46dd23c28e112963f2bbde81ab573c6a44430f9e31d4cd90b74be23768363",
+        "16b3bd08f538ee23833ff098560cfd5264a3da61e69f19fe895a1baf4b8d1833",
+        "106b22f9fb8e0c37e8e98f1fa0ce1b5700642eea66d1ed7307f7e743dba13ecc"
+      ],
+      "reviewed-ir": [
+        "e834f11e6fa039546e97fd4e09d43835a79dcbb5bfc8330fbbe03ecf4ea19e83",
+        "ee2645d1997a3c1923e74b933a01791de939feb5d42f01d7516335ecfa4909a1",
+        "3af86bf856d8e2f5651484a2f61ee956637e01826cb3c0c9b11f6ffd2e7e4f9e",
+        "a68d9381d83d838d576892eedaac8cb398dcd5e0cf52069574a5feb947ab237b",
+        "44b57b782361455b37db7b44a8c0c9c999494f8423cab7aff2b741583af762f1",
+        "a12561b77eb670242f35678e50e1d3dbd4e96f4de8fc678dd47724e1d24861d6",
+        "eef00a2e8ae3f7dcb34350e053d87f23b293aad97180c3c1a08946e1b3936bfa",
+        "aa8ed3b047625133abec5f39018169039a45732f53df3cb50ebd55d221ea0913"
+      ]
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 210812336,
+    "conclusion": "success",
+    "digest": "sha256:c19e8b9009d79d11423f57ba52368939a5b2ef829d6b4599d374534e478b1279",
+    "job": 147549203917,
+    "run": 48086751041,
+    "upload": 16183217494
+  },
+  "log": "443c6e9e4952035874da2595b73e4e2aad0fa85bd1f81a9298338a525666b25a",
+  "originals": {
+    "first": {
+      "report": "55b46934e3af989915461a4832a30f7ed9c28fefcd3f8df302cdc2369ae1a1fe",
+      "tap": "daed0fed522d57c42cba7bf2d2ee8118ad66762042e226da62a2b0b9b431f2ef"
+    },
+    "second": {
+      "report": "a6b932560e853235a8f38900f204ab18afafb6ff9043f9b04e7ab5b48750c052",
+      "tap": "e8619d704f8ce9de92bb1086abbab145e8cce836c5efa6d19f25d2a030458d31"
+    }
+  },
+  "rows": [
+    {
+      "binding": "54c26eff691fbe472fcb68175edce85e00fb17ad4bc7a7774c4fd653dc233e46",
+      "installs": [
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "543d8054b652932e2705bd21920d00e9b403033f2ce1d22ed575a1237dcb5586",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "6d8b4516d9cafb928c3e7a26e09ad45e577149def36c6b673a67a36b9cd97db5"
+        },
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "543d8054b652932e2705bd21920d00e9b403033f2ce1d22ed575a1237dcb5586",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "6d8b4516d9cafb928c3e7a26e09ad45e577149def36c6b673a67a36b9cd97db5"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "5aa50617c93ecfb1e0308acf9729027470a701cdc916bbe31e94b0fe56fb9f65",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "c08181333c1326c5fbfaab5546062861c26fcbdc248d5f49316fcb57533b2c0c"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "5aa50617c93ecfb1e0308acf9729027470a701cdc916bbe31e94b0fe56fb9f65",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "c08181333c1326c5fbfaab5546062861c26fcbdc248d5f49316fcb57533b2c0c"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "fcab3ce50fc61108996f306b9c3d74ac65ea97417c8ec55c9bdf5690d08fb053",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "ddd7d7f0415fd6720bb914712c074302b8af500def3da274f38d7434edeb8931"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "fcab3ce50fc61108996f306b9c3d74ac65ea97417c8ec55c9bdf5690d08fb053",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "ddd7d7f0415fd6720bb914712c074302b8af500def3da274f38d7434edeb8931"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "abfd10b1b41be24433c638c11bb0cf482b82332b6c565832b9993edd4c4604b4",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "d38deec082b8ff212d845b8f34642e4cbf25a83cc9f44f41dfeda603154c86ce"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "abfd10b1b41be24433c638c11bb0cf482b82332b6c565832b9993edd4c4604b4",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "d38deec082b8ff212d845b8f34642e4cbf25a83cc9f44f41dfeda603154c86ce"
+        }
+      ],
+      "model": "8e950e17daecf46a21587455690e1789d128ed129deb9ac93953d8080d28c4dc",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 354872,
+              "path": "archives/LeanBridge-Collections-1.000.tar.gz",
+              "sha256": "2813f579597c3cc98d66c21878b5ba9104b4173f57e94f5f84048bc67ffb5346"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Collections",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "1.000"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "path": "ordinary-source",
+      "positions": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "receipt": "71b69ea8106834cbb966af2947bdae12869bb498cd993c43b3930659561a39b4",
+      "sourceTree": "f6bfa12c9106cb69a1bc676239dbc8bb1c59a7fa0bd734b2a3f1a4500439bd85"
+    },
+    {
+      "binding": "3dda1ea9967684a5c5d67a628736f73e1f9b561e4ebe353253c64bd1eb868586",
+      "installs": [
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "543d8054b652932e2705bd21920d00e9b403033f2ce1d22ed575a1237dcb5586",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "6d8b4516d9cafb928c3e7a26e09ad45e577149def36c6b673a67a36b9cd97db5"
+        },
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "543d8054b652932e2705bd21920d00e9b403033f2ce1d22ed575a1237dcb5586",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "6d8b4516d9cafb928c3e7a26e09ad45e577149def36c6b673a67a36b9cd97db5"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "5aa50617c93ecfb1e0308acf9729027470a701cdc916bbe31e94b0fe56fb9f65",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "c08181333c1326c5fbfaab5546062861c26fcbdc248d5f49316fcb57533b2c0c"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "5aa50617c93ecfb1e0308acf9729027470a701cdc916bbe31e94b0fe56fb9f65",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "c08181333c1326c5fbfaab5546062861c26fcbdc248d5f49316fcb57533b2c0c"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "fcab3ce50fc61108996f306b9c3d74ac65ea97417c8ec55c9bdf5690d08fb053",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "ddd7d7f0415fd6720bb914712c074302b8af500def3da274f38d7434edeb8931"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "fcab3ce50fc61108996f306b9c3d74ac65ea97417c8ec55c9bdf5690d08fb053",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "ddd7d7f0415fd6720bb914712c074302b8af500def3da274f38d7434edeb8931"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "abfd10b1b41be24433c638c11bb0cf482b82332b6c565832b9993edd4c4604b4",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "d38deec082b8ff212d845b8f34642e4cbf25a83cc9f44f41dfeda603154c86ce"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "abfd10b1b41be24433c638c11bb0cf482b82332b6c565832b9993edd4c4604b4",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "d38deec082b8ff212d845b8f34642e4cbf25a83cc9f44f41dfeda603154c86ce"
+        }
+      ],
+      "model": "109f8b3cd93c1d7cfd67a40bf314abcff1c9278e768d74ca39d7b4f60e7a0340",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 359358,
+              "path": "archives/LeanBridge-Collections-1.000.tar.gz",
+              "sha256": "0601856d72f2daa14ed82c3ab946f1200a383da2230c62f2a0925f891dbb19a3"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Collections",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "1.000"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "path": "reviewed-ir",
+      "positions": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "receipt": "5a435a5d9a63bbbdcbaeef99e31100dfa066280df80f416aa1bafac058819c7f",
+      "sourceTree": "585ebfc6db6a6af1fbfdd9a60df14cdec04e276d4c72af28fa77b41ce4f55dae"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-four-abi-perl-record-fields",
+  "test": "d1545f7d2d3e36cb9daeef3376a018790f8c067a696670c89422fc1b0d3615c5",
+  "verifier": "110922a99be8a124818b70c1ba61e5a18df1657b"
+}

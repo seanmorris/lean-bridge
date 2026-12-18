@@ -1,0 +1,842 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "15d229d3f8f67122a6b340b9725daa946e1ccee73000c2e253207a52c3bdf7b2",
+  "contract": {
+    "DependentFin.label": {
+      "parameters": [
+        null,
+        null,
+        {
+          "kind": "fin-parameter",
+          "parameter": 1
+        },
+        null
+      ],
+      "result": null
+    },
+    "DependentFin.mirror": {
+      "parameters": [
+        null,
+        {
+          "kind": "fin-parameter",
+          "parameter": 0
+        }
+      ],
+      "result": null
+    }
+  },
+  "groups": {
+    "ordinary-source": {
+      "bounds": {
+        "dotnet": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+        "java": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5",
+        "kotlin": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+      },
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "route": "ordinary-source",
+      "sources": {
+        "tests/fixtures/dependent-fin-consumers/dotnet.cs": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2",
+        "tests/fixtures/dependent-fin-consumers/java.java": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c",
+        "tests/fixtures/dependent-fin-consumers/kotlin.kt": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc",
+        "tests/fixtures/jvm-sync-io/prerequisites.xml": "93346d59a1496faf9bd0a4f48dd368cab835acf4aa1db7c8876eb5cba2705861",
+        "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+        "tests/fixtures/onboarding/native-dependent-fin/DependentFin.lean": "2c178d2514e47200b63616e1a087c11cb17d1c19961b02eaa53ebf66a2e7d138",
+        "tests/fixtures/onboarding/native-dependent-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/native-dependent-fin/lakefile.toml": "92257064d9203d7f821f1416f01fc3935af99e9f1eaae1b5229a9bad3c82d39f",
+        "tests/fixtures/onboarding/native-dependent-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-dependent-fin/package.json": "2d88e73cdb24b5dbd86e85ac37cc140b2c82c85c8ebae9270676f7313528348d",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+        "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+        "tests/helpers/managed-dependent-fin.mjs": "125e4c6e013c010c6df96a10fc4b397a147222bcfb4e2aa0766526b76367a0d1",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/managed-dependent-fin.test.mjs": "4e27561d262932421e964ffc59e40f3d3bd34e0aaa0c72d4fc4973f7f7f019ea",
+        "verifier:bounds.cs": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+        "verifier:bounds.java": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5",
+        "verifier:bounds.kt": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+      },
+      "tools": {
+        "dotnet": "8.0.424",
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2"
+      },
+      "trials": [
+        {
+          "original": "239d203b945da118044b8fd51fd35f5a7bb4ca9ae6eaa60510395c743595fc80",
+          "semantic": "a781639fd395a141de3e94877c548c2eda43614b15f6f45e30c5219441223a1c"
+        },
+        {
+          "original": "79e8a572c3802fdf518204c49d3cd6fa6e90e24aad548d510ae40d6a08cc94d9",
+          "semantic": "a781639fd395a141de3e94877c548c2eda43614b15f6f45e30c5219441223a1c"
+        }
+      ],
+      "verifier": "4c81a48cf9ab62b75ed2d58ac0cb1daf09250204"
+    },
+    "reviewed-ir": {
+      "bounds": {
+        "dotnet": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+        "java": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5",
+        "kotlin": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+      },
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "route": "reviewed-ir",
+      "sources": {
+        "tests/fixtures/dependent-fin-consumers/dotnet.cs": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2",
+        "tests/fixtures/dependent-fin-consumers/java.java": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c",
+        "tests/fixtures/dependent-fin-consumers/kotlin.kt": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc",
+        "tests/fixtures/jvm-sync-io/prerequisites.xml": "93346d59a1496faf9bd0a4f48dd368cab835acf4aa1db7c8876eb5cba2705861",
+        "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+        "tests/fixtures/onboarding/native-dependent-fin/DependentFin.lean": "2c178d2514e47200b63616e1a087c11cb17d1c19961b02eaa53ebf66a2e7d138",
+        "tests/fixtures/onboarding/native-dependent-fin/LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+        "tests/fixtures/onboarding/native-dependent-fin/lakefile.toml": "92257064d9203d7f821f1416f01fc3935af99e9f1eaae1b5229a9bad3c82d39f",
+        "tests/fixtures/onboarding/native-dependent-fin/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+        "tests/fixtures/onboarding/native-dependent-fin/package.json": "2d88e73cdb24b5dbd86e85ac37cc140b2c82c85c8ebae9270676f7313528348d",
+        "tests/fixtures/type-corpus/cases.mjs": "30615735b9fa8af40a2d40cf645fb22ad3679b57abc3951e18395eaa5f2b5d10",
+        "tests/helpers/fin-container-edge-dotnet-closure.mjs": "102660a082ead30ac35fc87b3cde205d478d557778581cad93dc324b500f3c91",
+        "tests/helpers/fin-container-edge-jvm-closure.mjs": "63efc863e093251b9f7c5367fe7b7c08d7d632dc4243ff893850651d15406280",
+        "tests/helpers/jvm-maven-installed.mjs": "ee8557342e4fb5a7e26132f6415969abcdf50402e07a5169e7eaab5ab2795278",
+        "tests/helpers/managed-dependent-fin.mjs": "125e4c6e013c010c6df96a10fc4b397a147222bcfb4e2aa0766526b76367a0d1",
+        "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+        "tests/managed-dependent-fin.test.mjs": "4e27561d262932421e964ffc59e40f3d3bd34e0aaa0c72d4fc4973f7f7f019ea",
+        "verifier:bounds.cs": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294",
+        "verifier:bounds.java": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5",
+        "verifier:bounds.kt": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+      },
+      "tools": {
+        "dotnet": "8.0.424",
+        "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+        "javac": "javac 22.0.2"
+      },
+      "trials": [
+        {
+          "original": "621b945e731af2ef37245f813dd76ff045bc3ccda21e568d385dadaab88c3836",
+          "semantic": "e1d8a4b446103b2fb6ba2639507731f782619fdd6feddab18a428a038ea18edd"
+        },
+        {
+          "original": "5a707aa211cb0f840079640c4a5e26b808876bc47d89b3a54f63dc1642dbfe45",
+          "semantic": "e1d8a4b446103b2fb6ba2639507731f782619fdd6feddab18a428a038ea18edd"
+        }
+      ],
+      "verifier": "4c81a48cf9ab62b75ed2d58ac0cb1daf09250204"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148181034597,
+    "run": 48268816464,
+    "uploads": {
+      "control": {
+        "bytes": 121664,
+        "digest": "sha256:8979e850a3fea1a6f7af9e4590b54dafe0e77bd3216613b0837ae11dcce2103c",
+        "upload": 16266774434
+      },
+      "first-ordinary": {
+        "bytes": 102733974,
+        "digest": "sha256:08c2212df22f2c980c5027648f02d5821b62c1ad89a597c1fbc750ccf701c79b",
+        "upload": 16267907008
+      },
+      "first-reviewed": {
+        "bytes": 102738427,
+        "digest": "sha256:44bcaee526df702683a56c6302a7a47eab609e99e44ff432c658691cd1e7310c",
+        "upload": 16267149024
+      },
+      "second-ordinary": {
+        "bytes": 102733974,
+        "digest": "sha256:bc63af0fabad7ff9dd280c6e71c46a3848b3857899861e308715500ca3c102b0",
+        "upload": 16267636571
+      },
+      "second-reviewed": {
+        "bytes": 102738427,
+        "digest": "sha256:6290d641fd2bae3ff4e595e1d629629e6db301aa9a4b70098a255a32237669f4",
+        "upload": 16265989542
+      }
+    }
+  },
+  "log": "e17d9359f37faf4bdb56b3478c9c9078a5d7bde50b235ed023b2add6c88ae743",
+  "records": {
+    "ordinary-source": {
+      "first": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/dependentfin/Api.class": "1d3705f09ad17a4e0608c178a29a39932b6021efb96714a50beb6112399c0527",
+              "org/leanbridge/dependentfin/kotlin/Api.class": "8fb06460a42746b3c0a99fa9018211157ffba896a9f11c6a9461f61411b2da16"
+            },
+            "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+            "manifest": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1",
+            "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Dependentfin.dll": "c064b0453d7e1fddade871d0af589fdb6d30c84613993f7b3a8c315ec2caace9"
+            },
+            "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+            "manifest": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "294b84c818534dde6a217d7a5ea961e7d08c24592abc8b2b2dd183aca16742a0",
+                    "cacheFilesSha256": "a072217f24e22fcf078417923cffa6a79ad31a5f6639268d58508042195e71dc",
+                    "deployedFilesSha256": "2693bc69f1de94f5980039b41c469670fec59a562abf3de4b544e5264bfdf9d4",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "03eae6d3d5809f7ffa21bf886862fc5fc60ed8a721a714ff232bdbb9a6587167",
+                    "cacheFilesSha256": "7f5a1cf0f7efeb01c19bc2958185b27c2e1f94ef80e0540fe814ef0a73ddaa03",
+                    "deployedFilesSha256": "c166488d7c6f016a106f3c36893efde0f6daf47b46b5c9b70052c0f632fd8a82",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294"
+                }
+              ]
+            },
+            "java": {
+              "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+              "checks": 2037,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "7d5d493e10b3242298aca11c02c14154701ce9183838f5c2e4a09d3a693769de",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2037\n",
+                  "relocated": "dependent-fin-ok:2037\n",
+                  "source": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "2cfd490ccde3103ae3ac21df0d87dc1fae3b07a718fc16cd7b2aeb54a59636a9",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "422122c721791e6cfc1da0fcb68886328d6bd74474986865ef31e83902c2f660",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "c9305eadb7902a0efcdfbcc4a99a55906b8edfe5dd657089f8ab1951e2f354e2",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                }
+              }
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51377321,
+                  "path": "archives/dependentfin-1.0.0.jar",
+                  "sha256": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                },
+                {
+                  "bytes": 622,
+                  "path": "archives/dependentfin-1.0.0.pom",
+                  "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51353276,
+                  "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                  "sha256": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20"
+                }
+              ]
+            },
+            "binding": "c4bf76fc90d6fa69da6a89e2221d1d789900ab229dff5c4fe97e9911309e4205",
+            "model": "6c7e7d08d8b37586ed640a441605110ca6f502cdacc70da4a216e34cc26b1248",
+            "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+            "sourceTree": "ef9773caee4cdc717873e90c5df88245b1275c2a7649ac5b35aef3681cfe62c7"
+          },
+          "route": "ordinary-source"
+        }
+      },
+      "second": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/dependentfin/Api.class": "1d3705f09ad17a4e0608c178a29a39932b6021efb96714a50beb6112399c0527",
+              "org/leanbridge/dependentfin/kotlin/Api.class": "8fb06460a42746b3c0a99fa9018211157ffba896a9f11c6a9461f61411b2da16"
+            },
+            "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+            "manifest": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1",
+            "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Dependentfin.dll": "c064b0453d7e1fddade871d0af589fdb6d30c84613993f7b3a8c315ec2caace9"
+            },
+            "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+            "manifest": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "1e9c46a1eda598e7af5e054cd05e13e226563c904757c52520b9165896d49822",
+                    "cacheFilesSha256": "c06eb1513588918cd2be20de2c4214874e0cc25c43fbb809e2c51728f063f86c",
+                    "deployedFilesSha256": "154d8c6e86c5d92a8c5a34e728c1c90f6d252b75ef4df6bc66598e7d90dc3345",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "c8feede0e30ff36097aaf52401d6fc0bb7b10f0a8b6a0785e8ebd0a25102d0e7",
+                    "cacheFilesSha256": "b1622fb175583eecf133ef97ce80a64cc6cca0448138671a3c4bf687e0651e70",
+                    "deployedFilesSha256": "e4abbf4455279426a766f45562d94c8df4c5a60ec9d7af21c084ad85bc4f53d2",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "38a2bf6d80c336c8439c3e361d7b1fdae7772bd194ef4b40dea7f5ab80a3d2b5"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294"
+                }
+              ]
+            },
+            "java": {
+              "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+              "checks": 2037,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "7d5d493e10b3242298aca11c02c14154701ce9183838f5c2e4a09d3a693769de",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2037\n",
+                  "relocated": "dependent-fin-ok:2037\n",
+                  "source": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "2cfd490ccde3103ae3ac21df0d87dc1fae3b07a718fc16cd7b2aeb54a59636a9",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "422122c721791e6cfc1da0fcb68886328d6bd74474986865ef31e83902c2f660",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "c9305eadb7902a0efcdfbcc4a99a55906b8edfe5dd657089f8ab1951e2f354e2",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "c81488aec5fc5e1b7a65ef85ca9a1389fed5ed9a7a0cbdc06a7e28bb5c2945b1"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                }
+              }
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51377321,
+                  "path": "archives/dependentfin-1.0.0.jar",
+                  "sha256": "f0a4d25bc0a918750586f6dfa09a1d4fed15e662e2243a8748e5294bab54a486"
+                },
+                {
+                  "bytes": 622,
+                  "path": "archives/dependentfin-1.0.0.pom",
+                  "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51353276,
+                  "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                  "sha256": "401cec1dddba28c3e096601c60a53dc98f028cd6822487d660310e1868b89c20"
+                }
+              ]
+            },
+            "binding": "c4bf76fc90d6fa69da6a89e2221d1d789900ab229dff5c4fe97e9911309e4205",
+            "model": "6c7e7d08d8b37586ed640a441605110ca6f502cdacc70da4a216e34cc26b1248",
+            "receipt": "b1faa3a446af427f6660da1ae3d3228ae779ee99c5e8f98ec25242c13d1bd75f",
+            "sourceTree": "ef9773caee4cdc717873e90c5df88245b1275c2a7649ac5b35aef3681cfe62c7"
+          },
+          "route": "ordinary-source"
+        }
+      }
+    },
+    "reviewed-ir": {
+      "first": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/dependentfin/Api.class": "1d3705f09ad17a4e0608c178a29a39932b6021efb96714a50beb6112399c0527",
+              "org/leanbridge/dependentfin/kotlin/Api.class": "8fb06460a42746b3c0a99fa9018211157ffba896a9f11c6a9461f61411b2da16"
+            },
+            "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+            "manifest": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef",
+            "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Dependentfin.dll": "a50e96d08ee94bfaf916d57c5d1be970b8641db29efa73967ea50d496b7a67ef"
+            },
+            "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+            "manifest": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "966c497205acf7401f4b7a6f2f2dd04516830e5b8ce5658b76d3a10e351e26b7",
+                    "cacheFilesSha256": "98320d01484e071c0c54efd58c5331e31766b5e0748421def69e65baa177cedb",
+                    "deployedFilesSha256": "1573c18a664df18c47b274202ca81aa3c92a1a2a367a3bd2684c0b6a84b189c7",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "4aea02b592db6a98a618796c187520de8cf1b03853faab7fc06b3e06b02c1304",
+                    "cacheFilesSha256": "bf739fdf1c00ff44fa0c53df6a70f161592af1549f93f76d7d36f0565478b49a",
+                    "deployedFilesSha256": "e3eac188e64bd4564d07060ec17069bd605e26866264f6998e633a74105373ca",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294"
+                }
+              ]
+            },
+            "java": {
+              "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+              "checks": 2037,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "f3d184f143b61223783f44557109ee4bf118863f2318cd4ce3f981b25189f8b7",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2037\n",
+                  "relocated": "dependent-fin-ok:2037\n",
+                  "source": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "98f646dfba746b62e3d120fadd24fb1e179273537d0c530a359280bdb644769b",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "eb5342e7713f79f638fae35d764be501456959526d0a54ff22eca80aa1387d09",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "b80dbfc33f50ea726f21dba1366e029f4b14d0fb56c5c97bcc0ee11820e9d484",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                }
+              }
+            }
+          },
+          "pass": "first",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51379556,
+                  "path": "archives/dependentfin-1.0.0.jar",
+                  "sha256": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                },
+                {
+                  "bytes": 622,
+                  "path": "archives/dependentfin-1.0.0.pom",
+                  "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51355494,
+                  "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                  "sha256": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab"
+                }
+              ]
+            },
+            "binding": "77756939723713e44de847b0f7028570408d238bc143871ac8ed55afcf4f127d",
+            "model": "c7017c09f1863edecf12af4829b8c9918cae6a1a42223c4bf1b077f846a1e82c",
+            "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+            "sourceTree": "efa9c6f74d64832c833e045677507e16341beca857baa9ad72b88f4d2d071250"
+          },
+          "route": "reviewed-ir"
+        }
+      },
+      "second": {
+        "packages": {
+          "maven": {
+            "api": {
+              "org/leanbridge/dependentfin/Api.class": "1d3705f09ad17a4e0608c178a29a39932b6021efb96714a50beb6112399c0527",
+              "org/leanbridge/dependentfin/kotlin/Api.class": "8fb06460a42746b3c0a99fa9018211157ffba896a9f11c6a9461f61411b2da16"
+            },
+            "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+            "manifest": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef",
+            "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          },
+          "nuget": {
+            "api": {
+              "lib/net8.0/LeanBridge.Dependentfin.dll": "a50e96d08ee94bfaf916d57c5d1be970b8641db29efa73967ea50d496b7a67ef"
+            },
+            "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+            "component": "e5116e879f9c709d34d3055db89f24b24d934ffb2e1b9c2b2794945b382c8249",
+            "fileSet": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+            "manifest": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+          }
+        },
+        "trial": {
+          "clients": {
+            "dotnet": {
+              "archive": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "buildInputsSha256": "08d24bf5b85d1bbeaa2cef121ea522e81f452d549a490476b9e6b9c0c9d79813",
+                    "cacheFilesSha256": "8448fab93587fa0e53a5ea3158382e9421f9b7d575f1a71a3d6d52ab33a71787",
+                    "deployedFilesSha256": "332afd5ada470e64f4315dc34c8f47912e38bed259047e602e7c0be6261c4690",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "e80095133559136b55060147de81c05aea44710c27474c3bccbbca0ef469bac2"
+                },
+                {
+                  "closure": {
+                    "buildInputsSha256": "b006b0e35f47516632274661715e95a1646e9d26b03bc3b7df03c644657af67e",
+                    "cacheFilesSha256": "e0ae735a50a06655c9177ebb7fbf4de9ef338b7f681503b24b70f42099bc2709",
+                    "deployedFilesSha256": "3f5d2be215fde417640b52738d1ff90d2984168cbb528c002ed3ce46b4205fa4",
+                    "interpreterSha256": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+                    "packageFileSetSha256": "fbf98c3f5a482214c40af77e941db1a12e4adbfaf8229880752ccaf6df4cb927",
+                    "receiptSha256": "cb291ae10b075e5c7aa3df7d6a55434c99599d2f665e46c0da45d9385ca17651"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "42be8f6b516d5fcdb5a4adfe82ea08d44f5d24c90ae6e7f1afd2654c2972b294"
+                }
+              ]
+            },
+            "java": {
+              "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+              "checks": 2037,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "f3d184f143b61223783f44557109ee4bf118863f2318cd4ce3f981b25189f8b7",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2037\n",
+                  "relocated": "dependent-fin-ok:2037\n",
+                  "source": "d25b0fa3c4ba60632570121ee0eddb26b59a20cde20a78366c9b7a11c00cdf6c"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "98f646dfba746b62e3d120fadd24fb1e179273537d0c530a359280bdb644769b",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "43877e7a4bd12874b6285ce61695bb634917201fe75792f71d0e098deae1e0d5"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                }
+              }
+            },
+            "kotlin": {
+              "archive": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc",
+              "checks": 2036,
+              "observations": [
+                {
+                  "closure": {
+                    "classpathFilesSha256": "eb5342e7713f79f638fae35d764be501456959526d0a54ff22eca80aa1387d09",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "original",
+                  "original": "dependent-fin-ok:2036\n",
+                  "relocated": "dependent-fin-ok:2036\n",
+                  "source": "65a7ee0a051666c0b14d3638b79b753429f819befd309059a1a5528776f3c2dc"
+                },
+                {
+                  "closure": {
+                    "classpathFilesSha256": "b80dbfc33f50ea726f21dba1366e029f4b14d0fb56c5c97bcc0ee11820e9d484",
+                    "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                    "packageFileSetSha256": "6cc78db6284ce1b572c670f415851e7b1317c7c88f1cb1251098383ce7ac143b",
+                    "receiptSha256": "f15ac0a5b3ae0255f99817d5f0f39887fc289f1e4d4bc8580065715d30fe16ef"
+                  },
+                  "id": "boundary",
+                  "original": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "relocated": "0\narg2 is not below its dependent Fin bound arg1\nedge:2722258935367507707706996859454145691648\n",
+                  "source": "6cc7b29fe98007351b2ac99128cad8d1aee8f56153bc2239b1376de4b2589888"
+                }
+              ],
+              "resolution": {
+                "pom": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b",
+                "resolved": {
+                  "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                  "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                  "org/leanbridge/dependentfin/1.0.0/dependentfin-1.0.0.jar": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                }
+              }
+            }
+          },
+          "pass": "second",
+          "release": {
+            "archives": {
+              "maven": [
+                {
+                  "bytes": 51379556,
+                  "path": "archives/dependentfin-1.0.0.jar",
+                  "sha256": "f1231fa527806220a973a95799525d20d3eff9bd4e575ba763c06eee939605cc"
+                },
+                {
+                  "bytes": 622,
+                  "path": "archives/dependentfin-1.0.0.pom",
+                  "sha256": "0eba9036d3a6c6873611e8d8c1884f52a8005e7b679e98be51580da1bc44646b"
+                }
+              ],
+              "nuget": [
+                {
+                  "bytes": 51355494,
+                  "path": "archives/DependentFin.Api.1.0.0.nupkg",
+                  "sha256": "49a3c61ff87da6245072053c31a79d98b0dab8655383679efe5f7ed7605d17ab"
+                }
+              ]
+            },
+            "binding": "77756939723713e44de847b0f7028570408d238bc143871ac8ed55afcf4f127d",
+            "model": "c7017c09f1863edecf12af4829b8c9918cae6a1a42223c4bf1b077f846a1e82c",
+            "receipt": "97ec6a7c5aef0a33e8056b3b41ab15bc858698c00bf41ee0e0340424bc12f08b",
+            "sourceTree": "efa9c6f74d64832c833e045677507e16341beca857baa9ad72b88f4d2d071250"
+          },
+          "route": "reviewed-ir"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-managed-dependent-signatures",
+  "verifier": "4c81a48cf9ab62b75ed2d58ac0cb1daf09250204"
+}

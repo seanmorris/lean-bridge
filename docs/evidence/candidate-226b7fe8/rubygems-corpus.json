@@ -1,0 +1,847 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "failures": [],
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:98049ef549a2caea9fe4aae419e8288299e2069dab1a53b701ef19c103116860",
+      "bytes": 309697535,
+      "createdAt": "2026-12-08T09:17:47Z",
+      "expiresAt": "2027-01-07T09:17:42Z",
+      "id": 16152132970,
+      "name": "candidate-ruby-corpus-226b7fe8db2bfef130b0587bcfabd9b218e1f759-bf38913a82d70c5f0d72451d09fc9926952d6b1d",
+      "sha256": "98049ef549a2caea9fe4aae419e8288299e2069dab1a53b701ef19c103116860"
+    },
+    "createdAt": "2026-12-08T09:02:32Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T09:17:52Z",
+      "id": 147336466621,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed Ruby primitive callbacks, structured callbacks and compounds",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085670",
+      "startedAt": "2026-12-08T09:02:36Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48025343519,
+    "updatedAt": "2026-12-08T09:17:52Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48025343519",
+    "workflow": ".github/workflows/candidate-native-delivery.yml"
+  },
+  "logSha256": "67c285ba796dd3265c46c761e7c182895a3b1193db023845832a1e798c11699c",
+  "originals": {
+    "callables": {
+      "first": {
+        "report": "70169bbcf69695ea0a37d7bdc9fe6d62e5de6c0f6c13a3984fbbc5c2b40fa3e5",
+        "tap": "85727b8185374805dcd15c25b70d8120519258e8b75f52e008bcc40a41f8c63e",
+        "test": "dd9355b53bd89ecc18495193cdff61f952ebaa371f33ac2d8199091ed2e1433b"
+      },
+      "second": {
+        "report": "70169bbcf69695ea0a37d7bdc9fe6d62e5de6c0f6c13a3984fbbc5c2b40fa3e5",
+        "tap": "462310e195aa912d202c308e282725d93072d637dbef09c848db5779bafdc15c",
+        "test": "dd9355b53bd89ecc18495193cdff61f952ebaa371f33ac2d8199091ed2e1433b"
+      }
+    },
+    "compounds": {
+      "first": {
+        "report": "fa961c8da751146ac866a56a2f25a1d69a9972d077507a6c39dcd50552cd41e7",
+        "tap": "9e109b1360674d7b048bd810fe6eb5de64456928f1ba0f3a6e59171c721f8ef0",
+        "test": "c238836db1a7ee8627917672b1caafc0e49f86ab48f5de7ae63c05e2c2bab3bb"
+      },
+      "second": {
+        "report": "fa961c8da751146ac866a56a2f25a1d69a9972d077507a6c39dcd50552cd41e7",
+        "tap": "472b06ea3c1d3631c24cca45752da3ac1fe5b6893c32145ec2af971e11faef8c",
+        "test": "c238836db1a7ee8627917672b1caafc0e49f86ab48f5de7ae63c05e2c2bab3bb"
+      }
+    },
+    "structured-callables": {
+      "first": {
+        "report": "0468ac63f1ddb55ed4a6a975ef53f29782b25376bbfe0eef5712872775bd0947",
+        "tap": "d00d4aac8ab9d7f1460f1e8db4b6d7c23cae60cf5a00e246653cfc956f6c0c85",
+        "test": "db15d2b82f56e798723f132caf8730344e7fdf8363e1c9eb1dd668f77ffbfd9d"
+      },
+      "second": {
+        "report": "0468ac63f1ddb55ed4a6a975ef53f29782b25376bbfe0eef5712872775bd0947",
+        "tap": "28d33decba49a160fcf5dc93c97754c771db1c84566ed0ebef862af02c517fde",
+        "test": "db15d2b82f56e798723f132caf8730344e7fdf8363e1c9eb1dd668f77ffbfd9d"
+      }
+    }
+  },
+  "results": {
+    "callables": [
+      {
+        "archive": {
+          "bytes": 50224128,
+          "path": "archives/callables-api-1.0.0-x86_64-linux.gem",
+          "sha256": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6"
+        },
+        "bindingIr": "9af9d5e235bb442e6dd07d99aa71687ab602cdb88d7d77c6c837d0a102bd5308",
+        "facts": {
+          "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+          "checks": 50912,
+          "relocation": {
+            "archive": "6892fa8990a5bc092eaedbcb84972928ae455b3bd6a6fe87fd02992d683134e6",
+            "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+            "environmentSha256": "c5d4bc2e9906f8ef92f047fe09d43d91742eeaace20e8e0bb7cd4361d0efd6a0",
+            "gemspecSha256": "87b3096f69bb46833f857d2cd8c15aa3caf2e2caece95beb35a11a3bb15319f9",
+            "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+            "receiptSha256": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9",
+            "runs": [
+              {
+                "relocated": false,
+                "stdout": "callable-ruby-ok:50912\n"
+              },
+              {
+                "relocated": true,
+                "stdout": "callable-ruby-ok:50912\n"
+              }
+            ]
+          }
+        },
+        "inner": "44eaa7647797a53456e319f2a886d6b751e2f13f2ffd413974579be6546f1ee9",
+        "model": "59b09dad00b9eb778a12ab218ee1f3825c8e267461eff90f62ab74bd505fb444",
+        "path": "ordinary-source",
+        "receipt": "82dbe2ef1ae5bf8a8c5946eeee56f60de963bbb9818785a1179a37e3309da4f6",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "9206d10cd1ba8ede98f96211a626c367ba3335638b891f7cb70b5825cc99c472"
+      },
+      {
+        "archive": {
+          "bytes": 50240512,
+          "path": "archives/callables-api-1.0.0-x86_64-linux.gem",
+          "sha256": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f"
+        },
+        "bindingIr": "f9e5f7635dcd501a82b554df236df0f9056a00a5acbbdc274c7b2e28791db4ce",
+        "facts": {
+          "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+          "checks": 50912,
+          "relocation": {
+            "archive": "33ebc4a5acae7a76af9a388184a9123e2eb967ec4c89704caccc2b9ae3e7aa1f",
+            "caller": "b95c2c70fb6d4a06f44d6f7b7c82955456c0ae1b0d939f9980a3b2a8198255b8",
+            "environmentSha256": "f7bbaf37bb8775c84e8a4b6cf4e44f83f8cf666e04a9cac98d10e4e2a85f2ce7",
+            "gemspecSha256": "82f2e850b971b4da63792526989f7d8e966d406acfcc2473706c2554fd3eeedd",
+            "interpreterSha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+            "packageFileSetSha256": "a64e9e741f781d8120a65eb5ee0542638081c2bcc61d47c9620ec53e5fb02225",
+            "receiptSha256": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea",
+            "runs": [
+              {
+                "relocated": false,
+                "stdout": "callable-ruby-ok:50912\n"
+              },
+              {
+                "relocated": true,
+                "stdout": "callable-ruby-ok:50912\n"
+              }
+            ]
+          }
+        },
+        "inner": "837d7c8207624cce228f89fe4a2031a81d52e47e01cce4717d4dbcc6b3d061ea",
+        "model": "5e1ff9120f072a2eb6c20d363ac778a1b8a59538e1094af941fd396700a76b0c",
+        "path": "reviewed-ir",
+        "receipt": "c30362d9205f972045b36a72e3517afe3e37c6d38881b764dd50aca3a8ec9a34",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "08e6f7cf75fc1ddd0ea43bfe984c79a9fe03dae48c7cc50d282c21c1de366482"
+      }
+    ],
+    "compounds": [
+      {
+        "archive": {
+          "bytes": 50266624,
+          "path": "archives/compounds-api-1.0.0-x86_64-linux.gem",
+          "sha256": "6a969eed32c572e685dcc706d37bb3a0c74f5c631949f858a7246ff61d65884d"
+        },
+        "bindingIr": "33381bb7c71de840391251150dbff7b986871c0390bc7b1bba4a97768a47583b",
+        "facts": {
+          "caller": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e",
+          "checks": 38664,
+          "faults": {
+            "checks": 199,
+            "conversion_probes": 250,
+            "flags": 9,
+            "partial_inputs": 16
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "probe": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667"
+        },
+        "inner": "2ade2fd057d8c238674a4e36ee76572e665ad11f60235195559173c41f6673be",
+        "model": "d85845f8497ce4fb1fe7c0b0c5fcad0b4858b971afa46bb418210dc7371bf72d",
+        "path": "ordinary-source",
+        "receipt": "c784d98a9f5bb2de4b0528ef118f71e54e247012c2cdf2b13d2fd024f2325233",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "a86d95ae904e0ba151d421949a34c833ac3e5d4d52668ef2273e2adb78faa13f"
+      },
+      {
+        "archive": {
+          "bytes": 50278912,
+          "path": "archives/compounds-api-1.0.0-x86_64-linux.gem",
+          "sha256": "a85ab11344d0a724790b9bb11a50853c99a82a5645177c5d8ccc5fa8b48497a2"
+        },
+        "bindingIr": "9ed993a420b4eba196c305a302b1e91901c55eacb84757d62156db362081ef04",
+        "facts": {
+          "caller": "a9d45e63cdf5aec3c42b152c6cd6f118eba91668e4063cc3486c07fbc6a78e1e",
+          "checks": 38664,
+          "faults": {
+            "checks": 199,
+            "conversion_probes": 250,
+            "flags": 9,
+            "partial_inputs": 16
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "probe": "2da7d1a20f4fc1c084e8828eb5de1387d8aedfe54d964effe991d4e7524ce667"
+        },
+        "inner": "8e888bae036c23cfcc4e5ca33570bbb8e2fe9c34939afd632937fefe31c98bf4",
+        "model": "465c5813f680b7f55c86f33a7043521097517f116a9590d673c61d0ba20abeca",
+        "path": "reviewed-ir",
+        "receipt": "1507b914a9c139ba5d799a7463291607e32d5dfa498ac5cbe04ab77426935616",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "c4d5892d6e95a16f59147bbf156eeee236b4a762d72b0b7114ca897f92c2c68e"
+      }
+    ],
+    "structured-callables": [
+      {
+        "archive": {
+          "bytes": 50200576,
+          "path": "archives/structured-api-1.0.0-x86_64-linux.gem",
+          "sha256": "bfe118a781313d83488bb22d241d0861f426decbc76b1fa9a885680a27c015e5"
+        },
+        "bindingIr": "af901f0eee971f7e0c4e2d143809b2f8d89eee671e5f8399e2a0de0c750b3e97",
+        "facts": {
+          "caller": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a",
+          "checks": 51335,
+          "documentation": {
+            "executed": true,
+            "sourceSha256": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503"
+          },
+          "faults": {
+            "checks": 63242,
+            "clears": 5064,
+            "closes": 9344,
+            "conversion_methods": 65,
+            "faults": 8224,
+            "malformed": 15,
+            "shapes": [
+              {
+                "faults": 1020,
+                "paths": {
+                  "callback": 119,
+                  "create": 46,
+                  "create-call": 108,
+                  "held-call": 62,
+                  "repeated": 175
+                },
+                "shape": "array"
+              },
+              {
+                "faults": 1484,
+                "paths": {
+                  "callback": 175,
+                  "create": 64,
+                  "create-call": 154,
+                  "held-call": 90,
+                  "repeated": 259
+                },
+                "shape": "list"
+              },
+              {
+                "faults": 340,
+                "paths": {
+                  "callback": 39,
+                  "create": 16,
+                  "create-call": 38,
+                  "held-call": 22,
+                  "repeated": 55
+                },
+                "shape": "option"
+              },
+              {
+                "faults": 560,
+                "paths": {
+                  "callback": 61,
+                  "create": 34,
+                  "create-call": 60,
+                  "held-call": 26,
+                  "repeated": 99
+                },
+                "shape": "result"
+              },
+              {
+                "faults": 684,
+                "paths": {
+                  "callback": 79,
+                  "create": 32,
+                  "create-call": 74,
+                  "held-call": 42,
+                  "repeated": 115
+                },
+                "shape": "tuple"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "record"
+              },
+              {
+                "faults": 616,
+                "paths": {
+                  "callback": 83,
+                  "create": 10,
+                  "create-call": 68,
+                  "held-call": 58,
+                  "repeated": 89
+                },
+                "shape": "variant"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "alias"
+              }
+            ]
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "public": {
+            "calls": 1536,
+            "checks": 51335,
+            "rejected": 457,
+            "shapes": [
+              "array",
+              "list",
+              "option",
+              "result",
+              "tuple",
+              "record",
+              "variant",
+              "alias"
+            ]
+          },
+          "sourceHashes": {
+            "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+            "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+          }
+        },
+        "inner": "3ad0d7804cdcce513b486c7d57cbf0023e1de4442f085d8a752c32c6a5ef284f",
+        "model": "fe8f8a2f11fdaf647e0627bf60e850d587fe25b5a0dd2d9af07f1208c857f56c",
+        "path": "ordinary-source",
+        "receipt": "7b2cbae4baad3d0c07684f8858df5d841a7f026a29ef95a11b701f76f155bc90",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "48c5b65e45d18f02feade5dafe7d02e3f8bb1e5e37028692f731ef07d79a9265"
+      },
+      {
+        "archive": {
+          "bytes": 50210816,
+          "path": "archives/structured-api-1.0.0-x86_64-linux.gem",
+          "sha256": "be2b6d3111f75d7494fc28bec1d86cbd9e28170e83b1ccfcd96c9f97a0e120d3"
+        },
+        "bindingIr": "df369a8cb963982fc5d6b6f5247bd20aabdb953ef064075bd0da540d9ec6b257",
+        "facts": {
+          "caller": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a",
+          "checks": 51335,
+          "documentation": {
+            "executed": true,
+            "sourceSha256": "c3413e395f02f502b36f782776d36e1a63c637d4578c45194a17d7e27f023503"
+          },
+          "faults": {
+            "checks": 63242,
+            "clears": 5064,
+            "closes": 9344,
+            "conversion_methods": 65,
+            "faults": 8224,
+            "malformed": 15,
+            "shapes": [
+              {
+                "faults": 1020,
+                "paths": {
+                  "callback": 119,
+                  "create": 46,
+                  "create-call": 108,
+                  "held-call": 62,
+                  "repeated": 175
+                },
+                "shape": "array"
+              },
+              {
+                "faults": 1484,
+                "paths": {
+                  "callback": 175,
+                  "create": 64,
+                  "create-call": 154,
+                  "held-call": 90,
+                  "repeated": 259
+                },
+                "shape": "list"
+              },
+              {
+                "faults": 340,
+                "paths": {
+                  "callback": 39,
+                  "create": 16,
+                  "create-call": 38,
+                  "held-call": 22,
+                  "repeated": 55
+                },
+                "shape": "option"
+              },
+              {
+                "faults": 560,
+                "paths": {
+                  "callback": 61,
+                  "create": 34,
+                  "create-call": 60,
+                  "held-call": 26,
+                  "repeated": 99
+                },
+                "shape": "result"
+              },
+              {
+                "faults": 684,
+                "paths": {
+                  "callback": 79,
+                  "create": 32,
+                  "create-call": 74,
+                  "held-call": 42,
+                  "repeated": 115
+                },
+                "shape": "tuple"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "record"
+              },
+              {
+                "faults": 616,
+                "paths": {
+                  "callback": 83,
+                  "create": 10,
+                  "create-call": 68,
+                  "held-call": 58,
+                  "repeated": 89
+                },
+                "shape": "variant"
+              },
+              {
+                "faults": 1760,
+                "paths": {
+                  "callback": 209,
+                  "create": 76,
+                  "create-call": 182,
+                  "held-call": 106,
+                  "repeated": 307
+                },
+                "shape": "alias"
+              }
+            ]
+          },
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "public": {
+            "calls": 1536,
+            "checks": 51335,
+            "rejected": 457,
+            "shapes": [
+              "array",
+              "list",
+              "option",
+              "result",
+              "tuple",
+              "record",
+              "variant",
+              "alias"
+            ]
+          },
+          "sourceHashes": {
+            "ruby-faults.rb": "2d2ae4d96b22cae7262193db40499ad6241f3af64250412fc2eb083d5a9d1ed0",
+            "ruby-values.rb": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40",
+            "ruby.rb": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a"
+          }
+        },
+        "inner": "ddecd0a62b631100709ea420f0a8aac7447f4980139fc7b93cc53b6d95f9a0dd",
+        "model": "68d5d24f5f53e28497d5946a62b7f182ec8e2048cea823be087c3eee542f91c1",
+        "path": "reviewed-ir",
+        "receipt": "9fbce7a1d89886a7f58e664dd2b0a614037ea1921a43642999d08426ee24b348",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "47eb04fe78fab36130c752711df531a7235fed5eba7921c4882f5183637bce32"
+      }
+    ]
+  },
+  "ruby": {
+    "gems": {
+      "path": "/opt/hostedtoolcache/Ruby/3.3.12/x64/bin/gem",
+      "sha256": "0caf9af0566276fa7efd3fb48ed77ecff6bc41624625341d5d1ea1fcd14a543a"
+    },
+    "interpreter": {
+      "path": "/opt/hostedtoolcache/Ruby/3.3.12/x64/bin/ruby",
+      "sha256": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e"
+    },
+    "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+  },
+  "schemaVersion": 1,
+  "scope": "direct-rubygems-corpus",
+  "scopes": {
+    "callables": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ],
+    "compounds": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ],
+    "structured-callables": [
+      {
+        "callback": "bridge:Callback0d5702fb527140b985f2",
+        "export": "lean:Structured.callArray",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "array"
+      },
+      {
+        "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+        "export": "lean:Structured.callList",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "list"
+      },
+      {
+        "callback": "bridge:Callback66003fa3e74b7a3e871d",
+        "export": "lean:Structured.callOption",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "option"
+      },
+      {
+        "callback": "bridge:Callbackac730f95379041fc59fe",
+        "export": "lean:Structured.callResult",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "result"
+      },
+      {
+        "callback": "bridge:Callback408e3ae09cf3321a10a0",
+        "export": "lean:Structured.callTuple",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "tuple"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callRecord",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "record"
+      },
+      {
+        "callback": "bridge:Callbackc09a6857b525111d0a7d",
+        "export": "lean:Structured.callVariant",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "variant"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callAlias",
+        "positions": [
+          "parameter",
+          "result"
+        ],
+        "shape": "alias"
+      }
+    ]
+  },
+  "verifier": "bf38913a82d70c5f0d72451d09fc9926952d6b1d"
+}

@@ -1,0 +1,57 @@
+{
+  "family": "jvm-workers",
+  "positions": [
+    "java/io/ordinary-source/signature",
+    "java/eio/ordinary-source/signature",
+    "java/declared-error/ordinary-source/signature",
+    "java/task/ordinary-source/signature",
+    "java/cancellation/ordinary-source/signature",
+    "kotlin/io/ordinary-source/signature",
+    "kotlin/eio/ordinary-source/signature",
+    "kotlin/declared-error/ordinary-source/signature",
+    "kotlin/task/ordinary-source/signature",
+    "kotlin/cancellation/ordinary-source/signature",
+    "java/io/reviewed-ir/signature",
+    "java/eio/reviewed-ir/signature",
+    "java/declared-error/reviewed-ir/signature",
+    "java/task/reviewed-ir/signature",
+    "java/cancellation/reviewed-ir/signature",
+    "kotlin/io/reviewed-ir/signature",
+    "kotlin/eio/reviewed-ir/signature",
+    "kotlin/declared-error/reviewed-ir/signature",
+    "kotlin/task/reviewed-ir/signature",
+    "kotlin/cancellation/reviewed-ir/signature",
+    "java/host-object/ordinary-source/parameter",
+    "java/host-object/ordinary-source/result",
+    "java/host-object/ordinary-source/callback-parameter",
+    "java/host-object/ordinary-source/callback-result",
+    "java/async-iterator/ordinary-source/signature",
+    "kotlin/host-object/ordinary-source/parameter",
+    "kotlin/host-object/ordinary-source/result",
+    "kotlin/host-object/ordinary-source/callback-parameter",
+    "kotlin/host-object/ordinary-source/callback-result",
+    "kotlin/async-iterator/ordinary-source/signature",
+    "java/host-object/reviewed-ir/parameter",
+    "java/host-object/reviewed-ir/result",
+    "java/host-object/reviewed-ir/callback-parameter",
+    "java/host-object/reviewed-ir/callback-result",
+    "java/async-iterator/reviewed-ir/signature",
+    "kotlin/host-object/reviewed-ir/parameter",
+    "kotlin/host-object/reviewed-ir/result",
+    "kotlin/host-object/reviewed-ir/callback-parameter",
+    "kotlin/host-object/reviewed-ir/callback-result",
+    "kotlin/async-iterator/reviewed-ir/signature"
+  ],
+  "reports": {
+    "jvm-worker-install-controls": {
+      "parent": "a2e8730d454d9db4a95f1dcb356b052e9c5e3863711f3c9f30a84bddb4fca79e",
+      "report": "4b5550e299631ea701796ee257c4e21bd23a8dfa94cc1012c69793a91164651a",
+      "verifier": "4051d5e4cd061e86f4c42741e3ec5f563e4c2db1"
+    },
+    "jvm-worker-installs": {
+      "parent": "3c8abc19128293f83e572c2dd7484d21d6fd8caf66c35edbc4790b57b263c0bd",
+      "report": "a033419974f947ec0dacdc9ba5ee78270f3a17196ecde1d5f336680107155143",
+      "verifier": "4fc7fbba0a4dd1e6fbddea1683e491114487e3ff"
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "failures": [],
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:792de8d5ab8518cac8d0d562d4531f5f4ed60eb7b173225d48f3d5003f9cfd13",
+      "bytes": 411190792,
+      "createdAt": "2026-12-08T05:58:49Z",
+      "expiresAt": "2027-01-07T05:58:43Z",
+      "id": 16140331077,
+      "name": "candidate-native-delivery-226b7fe8db2bfef130b0587bcfabd9b218e1f759-3456ff5a8876f2853a178b1deeefad2f848023a2",
+      "sha256": "792de8d5ab8518cac8d0d562d4531f5f4ed60eb7b173225d48f3d5003f9cfd13"
+    },
+    "createdAt": "2026-12-08T05:53:20Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T05:58:53Z",
+      "id": 147245189635,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed C and C++ tasks, cancellation and streams",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085643",
+      "startedAt": "2026-12-08T05:53:24Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 47997759917,
+    "updatedAt": "2026-12-08T05:58:53Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/47997759917",
+    "workflow": ".github/workflows/candidate-native-delivery.yml"
+  },
+  "logSha256": "ddf2a4ec494952f2c97e0743190e70b74b30992475b18538d9aa750e78d02ba5",
+  "originals": {
+    "c": {
+      "first": {
+        "build.tap": "1328fee44654c04a9ea9708d54ddeadd009dca307060bc5d88c3dfd18dac1b0e",
+        "ordinary/acceptance.json": "4b196783936bfabf71bccbb764dffec887a8387a5ce52ec3600432fbff16a47e",
+        "ordinary/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "ordinary/host-export-evidence.json": "3d40dfe614bd836d69e1f67f74877f3c3822822e70bf3400e8aa4e3c94c2c42d",
+        "ordinary/package-set-receipt.json": "7ee4d43e19c4928155e3e81d7bff46f9258df1ff94a54d34b0c70f12c43d7cca",
+        "replay.tap": "2655dad4214983b2f3c2d1b53f9bb24979bf632ffe7075b3d74f0b99511b27ee",
+        "reviewed/acceptance.json": "2e5668e6db7d28caffe9b0a94ec4a9dfb5c1a6c46c069959879a431d7ede11e2",
+        "reviewed/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "reviewed/host-export-evidence.json": "9322654244a6cdc62a3a3f495d4333b0f2e38567654edfe01a9d61ee1d0aabc1",
+        "reviewed/package-set-receipt.json": "cf15959d7d6740bc384c219928aa21f48da893c8e4a31aa57ffaad554d4f0f3c"
+      },
+      "second": {
+        "build.tap": "0d12e6a2b1307e435c2dc7b36b39972847ea732d1092ce645c1694b6a99750fd",
+        "ordinary/acceptance.json": "4dc5367da95e835854b8d064a609259ca9cd38b51e03a33b62d68ae8f58116f5",
+        "ordinary/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "ordinary/host-export-evidence.json": "3d40dfe614bd836d69e1f67f74877f3c3822822e70bf3400e8aa4e3c94c2c42d",
+        "ordinary/package-set-receipt.json": "7ee4d43e19c4928155e3e81d7bff46f9258df1ff94a54d34b0c70f12c43d7cca",
+        "replay.tap": "4dbc351ac4d3e5d127907c30b668c65579a5f066a544f6fe1244c665953fc032",
+        "reviewed/acceptance.json": "c040ea20a144727968289d27f9ea19c07f4062049a920f0c9e95366355937b3e",
+        "reviewed/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "reviewed/host-export-evidence.json": "9322654244a6cdc62a3a3f495d4333b0f2e38567654edfe01a9d61ee1d0aabc1",
+        "reviewed/package-set-receipt.json": "cf15959d7d6740bc384c219928aa21f48da893c8e4a31aa57ffaad554d4f0f3c"
+      }
+    },
+    "cpp": {
+      "first": {
+        "build.tap": "dd1c5f8cd2c161606ee3f942cd8e8b30c62fd88941070c86d4087178c8a29cc2",
+        "ordinary/acceptance.json": "8a4671b7856b3da60b2e755bb68bf0b2a1891ec51014da2aa712966c12e8f04a",
+        "ordinary/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "ordinary/host-export-evidence.json": "fff2ef542392c1e7cf1ffcb5fa7efa4c9140754df41cbfef5cc33d0b861d3293",
+        "ordinary/package-set-receipt.json": "1c78aadf301caf8ac1d24f53c8720d45d2afaf69ed116a94da0216e6540e111e",
+        "replay.tap": "c8508ad4595da7f55f75d0771c01ba735fe40182a96a95d3d6d5735729fd006a",
+        "reviewed/acceptance.json": "411b05d9697ba00bc9fd15c2efe2f45da4c58106c1daf722be8a21c080fd4657",
+        "reviewed/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "reviewed/host-export-evidence.json": "6d64de533695f6fbbcfa2c79463521b546ff4182c85dd5785849c86d2c79b768",
+        "reviewed/package-set-receipt.json": "5844726bd9bb5fe0fa841ebf90ab62e4baa29eb031a07e93748036074ef4abe6"
+      },
+      "second": {
+        "build.tap": "4f6dc6bbbfe02f13ff25bf79706759c889e71262de642c6096bb5def29314f86",
+        "ordinary/acceptance.json": "8a4671b7856b3da60b2e755bb68bf0b2a1891ec51014da2aa712966c12e8f04a",
+        "ordinary/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "ordinary/host-export-evidence.json": "fff2ef542392c1e7cf1ffcb5fa7efa4c9140754df41cbfef5cc33d0b861d3293",
+        "ordinary/package-set-receipt.json": "1c78aadf301caf8ac1d24f53c8720d45d2afaf69ed116a94da0216e6540e111e",
+        "replay.tap": "51b5822f0563e818184e32b7e7a9bc28c3806726c6a4c0c9dbdaa40e32f76c53",
+        "reviewed/acceptance.json": "411b05d9697ba00bc9fd15c2efe2f45da4c58106c1daf722be8a21c080fd4657",
+        "reviewed/binding-ir.json": "5c0415471af3086eb1776b3a33d14b6daccafc37f6f3b8ddfa4abe46e083f54d",
+        "reviewed/host-export-evidence.json": "6d64de533695f6fbbcfa2c79463521b546ff4182c85dd5785849c86d2c79b768",
+        "reviewed/package-set-receipt.json": "5844726bd9bb5fe0fa841ebf90ab62e4baa29eb031a07e93748036074ef4abe6"
+      }
+    }
+  },
+  "results": {
+    "c": [
+      {
+        "archive": {
+          "bytes": 51332372,
+          "path": "archives/pulse-1.0.0-c.tar.gz",
+          "sha256": "20ff3f794d1bf9ba300c8f907d3d0b87fc1fe6165eea40a625ab6c82f55dbd42"
+        },
+        "bindingIrSha256": "c3d949a9273dedc5f38155a919b55371792f4af784419876906e00be16d5a56d",
+        "cmake": "cmake version 3.31.6",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "componentIdentity": "1dcdbde1ed8d2a353d0de24bf86dfb46f08662a8aea3bfc7c2a12c5424bc3999",
+        "consumerSha256": "ac0e61bed8be139c15a4bcfe80bb9930dbdf128bc7de6b801e0414756a9bf36e",
+        "profile": "native-c-task-v1",
+        "receiptSha256": "7ee4d43e19c4928155e3e81d7bff46f9258df1ff94a54d34b0c70f12c43d7cca",
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTreeSha256": "c8a71603c655ef959310228f51b7d098c0b0e4e368553028ac6b4fcb51a1b8db"
+      },
+      {
+        "archive": {
+          "bytes": 51332421,
+          "path": "archives/pulse-1.0.0-c.tar.gz",
+          "sha256": "0e951934ffa3e3a97755988f28443ca97632b9e4e4e8b37b5a0f70b58d1b7312"
+        },
+        "bindingIrSha256": "c3d949a9273dedc5f38155a919b55371792f4af784419876906e00be16d5a56d",
+        "cmake": "cmake version 3.31.6",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "componentIdentity": "70294911a9aa6be3c449e7e6f88ac42f59e04c4f827563209f7a8a0b99d8c688",
+        "consumerSha256": "ac0e61bed8be139c15a4bcfe80bb9930dbdf128bc7de6b801e0414756a9bf36e",
+        "profile": "native-c-task-v1",
+        "receiptSha256": "cf15959d7d6740bc384c219928aa21f48da893c8e4a31aa57ffaad554d4f0f3c",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTreeSha256": "0337dc306a9d509f41fb4881c2833f8283031b0f899e4c2f40eec7317960e191"
+      }
+    ],
+    "cpp": [
+      {
+        "archive": {
+          "bytes": 51340166,
+          "path": "archives/pulse-1.0.0-cpp.tar.gz",
+          "sha256": "5d867944011df456b03f70dd4c60d5e8f8ab845499ed190e62a7cde4559b7c17"
+        },
+        "bindingIrSha256": "c3d949a9273dedc5f38155a919b55371792f4af784419876906e00be16d5a56d",
+        "cmake": "cmake version 3.31.6",
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "componentIdentity": "9d593e782fe34c11dc4b10e3ee356a8c2bbd236ba8fec3d352d60e0dd1c6cc7c",
+        "consumerSha256": "f91af85a3d05026a4d8e76aed888654271e8314dc9a5b6b011191df61745d16d",
+        "profile": "native-cpp-task-v1",
+        "receiptSha256": "1c78aadf301caf8ac1d24f53c8720d45d2afaf69ed116a94da0216e6540e111e",
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTreeSha256": "fe89eae70a1251264ca9c452935630505f54f939f0adecd4afcbcf3b9221ced9"
+      },
+      {
+        "archive": {
+          "bytes": 51340199,
+          "path": "archives/pulse-1.0.0-cpp.tar.gz",
+          "sha256": "8dd62f59a328c3854a6b2d0ae0752547ec69b81faef05283190ccb2967e4c038"
+        },
+        "bindingIrSha256": "c3d949a9273dedc5f38155a919b55371792f4af784419876906e00be16d5a56d",
+        "cmake": "cmake version 3.31.6",
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "componentIdentity": "5e1b3bcf21c96ea9fae60f49ea490e15abecb7222034038ef7222713e58623dd",
+        "consumerSha256": "f91af85a3d05026a4d8e76aed888654271e8314dc9a5b6b011191df61745d16d",
+        "profile": "native-cpp-task-v1",
+        "receiptSha256": "5844726bd9bb5fe0fa841ebf90ab62e4baa29eb031a07e93748036074ef4abe6",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTreeSha256": "8f3e9bcbe8e4c720991d6baeace0791fad202114e23c0d550b4be7c40c3bbb49"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "native-pulse-delivery",
+  "tools": {
+    "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5"
+  },
+  "verifier": "3456ff5a8876f2853a178b1deeefad2f848023a2"
+}

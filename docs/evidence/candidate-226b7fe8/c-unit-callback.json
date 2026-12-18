@@ -1,0 +1,147 @@
+{
+  "caller": "319acd38dada2628718af54c28c3838ab08ce6af0baba3d850e6a640262a3588",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "compiler": {
+    "sha256": "75e997ec62297a6484f491bae28ab0ccb489daba23e398fd10fe68e9e6f0def8",
+    "version": "12.2.0"
+  },
+  "distribution": "ubuntu@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c",
+  "image": "sha256:febc1a2eec1fdaad5db7e542ce1fefaee9656b6e3a177f0c703d616e77b86a62",
+  "parent": "d2db7880b746529672f3624604f3845bbd678d33e9df5eba7bf99f9b1bf22e2f",
+  "profile": "c",
+  "routes": [
+    {
+      "archive": "e7bfe33f1706e2092d0b4c2bfeb30cf91af797a652247ce7b7de91c2b6133b51",
+      "binding": "0d849d06e3b23a294f1f6de3a4b490d26cceb5070605c45e3d4f6fa95d475d5d",
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "executable": "1015e30a695af2e68d456efbfcdedec78d7cbc18f0f620f14353c25f31abbb9e",
+      "header": "dcb284a7187b9d620c322c9b1f3a721b7b4da89a9cc95678617b152816b7aaa3",
+      "libs": {
+        "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+        "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+        "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "manifest": "7ccfb826a7ba0378becb47e5a71654e37d980d9ab0f5311cfc9e6b1fb437d22a",
+      "model": "0122268dcc344f3e4997e1c20b2a349554014fc0a8c33d73a20b2156f3c3cdbb",
+      "observation": {
+        "architecture": "x86_64",
+        "libc": "glibc 2.43",
+        "log": "glibc 2.43\nx86_64\nfirst\n1015e30a695af2e68d456efbfcdedec78d7cbc18f0f620f14353c25f31abbb9e  caller\nb78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690  lib/libcallables.so\nded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3  lib/libcallables_gmp.so\n46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751  lib/libcomponent_70529187269721ee540b.so\n1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7  lib/libgmp.so.10\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables_gmp.so => /tmp/first/lib/libcallables_gmp.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibcallables.so => /tmp/first/lib/libcallables.so (address)\n\tlibgmp.so.10 => /tmp/first/lib/libgmp.so.10 (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/first/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/first/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/first/lib/libleanshared.so (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\nc: canonical zero x5; nonzero and null rejected; declared error; recovered\nmoved\n1015e30a695af2e68d456efbfcdedec78d7cbc18f0f620f14353c25f31abbb9e  caller\nb78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690  lib/libcallables.so\nded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3  lib/libcallables_gmp.so\n46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751  lib/libcomponent_70529187269721ee540b.so\n1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7  lib/libgmp.so.10\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables_gmp.so => /tmp/moved/lib/libcallables_gmp.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibcallables.so => /tmp/moved/lib/libcallables.so (address)\n\tlibgmp.so.10 => /tmp/moved/lib/libgmp.so.10 (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/moved/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/moved/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/moved/lib/libleanshared.so (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\nc: canonical zero x5; nonzero and null rejected; declared error; recovered",
+        "stages": [
+          {
+            "loaded": {
+              "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+              "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+              "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "c: canonical zero x5; nonzero and null rejected; declared error; recovered",
+            "recovered": true,
+            "stage": "first"
+          },
+          {
+            "loaded": {
+              "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+              "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+              "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "c: canonical zero x5; nonzero and null rejected; declared error; recovered",
+            "recovered": true,
+            "stage": "moved"
+          }
+        ],
+        "trace": "14e1d2f643ac4ed2adc9ab5d72ef6c576bd8495a5a7adbc3f1dff73bfcf41826"
+      },
+      "receipt": "bd3b5479df3bd883930e61937ec29c08bb668f57dd98a64f84c28cfe01640ac7",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+    },
+    {
+      "archive": "170bfccd5d53cc06f27239e7af9e647950521719410c5bdd928039e09ebf58a3",
+      "binding": "7e2db7f9e2bcbab230d665cb300aed5c197f835fbcbd30cee87bb181ccd4e9ff",
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "executable": "1015e30a695af2e68d456efbfcdedec78d7cbc18f0f620f14353c25f31abbb9e",
+      "header": "dcb284a7187b9d620c322c9b1f3a721b7b4da89a9cc95678617b152816b7aaa3",
+      "libs": {
+        "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+        "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+        "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "manifest": "79a10b7840e7d3a500767836678a1e802cfdc6f5c8959da8f90e4857708455f1",
+      "model": "6efa87c9a881b61d3fcd1a2fef243d57f4ff29f875c6a676e590ad023f9832f0",
+      "observation": {
+        "architecture": "x86_64",
+        "libc": "glibc 2.43",
+        "log": "glibc 2.43\nx86_64\nfirst\n1015e30a695af2e68d456efbfcdedec78d7cbc18f0f620f14353c25f31abbb9e  caller\nb78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690  lib/libcallables.so\nded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3  lib/libcallables_gmp.so\n46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751  lib/libcomponent_70529187269721ee540b.so\n1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7  lib/libgmp.so.10\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables_gmp.so => /tmp/first/lib/libcallables_gmp.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibcallables.so => /tmp/first/lib/libcallables.so (address)\n\tlibgmp.so.10 => /tmp/first/lib/libgmp.so.10 (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/first/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/first/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/first/lib/libleanshared.so (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\nc: canonical zero x5; nonzero and null rejected; declared error; recovered\nmoved\n1015e30a695af2e68d456efbfcdedec78d7cbc18f0f620f14353c25f31abbb9e  caller\nb78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690  lib/libcallables.so\nded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3  lib/libcallables_gmp.so\n46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751  lib/libcomponent_70529187269721ee540b.so\n1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7  lib/libgmp.so.10\nff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0  lib/liblean_bridge_native.so\nd7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4  lib/libleanshared.so\n\tlinux-vdso.so.1 (address)\n\tlibcallables_gmp.so => /tmp/moved/lib/libcallables_gmp.so (address)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)\n\tlibcallables.so => /tmp/moved/lib/libcallables.so (address)\n\tlibgmp.so.10 => /tmp/moved/lib/libgmp.so.10 (address)\n\t/lib64/ld-linux-x86-64.so.2 (address)\n\tlibcomponent_70529187269721ee540b.so => /tmp/moved/lib/libcomponent_70529187269721ee540b.so (address)\n\tliblean_bridge_native.so => /tmp/moved/lib/liblean_bridge_native.so (address)\n\tlibleanshared.so => /tmp/moved/lib/libleanshared.so (address)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (address)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (address)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (address)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)\nc: canonical zero x5; nonzero and null rejected; declared error; recovered",
+        "stages": [
+          {
+            "loaded": {
+              "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+              "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+              "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "c: canonical zero x5; nonzero and null rejected; declared error; recovered",
+            "recovered": true,
+            "stage": "first"
+          },
+          {
+            "loaded": {
+              "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+              "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+              "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "observed": 5,
+            "outcome": "c: canonical zero x5; nonzero and null rejected; declared error; recovered",
+            "recovered": true,
+            "stage": "moved"
+          }
+        ],
+        "trace": "14e1d2f643ac4ed2adc9ab5d72ef6c576bd8495a5a7adbc3f1dff73bfcf41826"
+      },
+      "receipt": "e03bd12226c9359f50d35c572c15300a70c621440acfb15a3daad749755ef03e",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-c-unit-callback-parameter",
+  "script": "fb5d1721cb180dad4068d94329b7d751540ac4f22640289ed674814e788f9b4f",
+  "upload": 16159970704,
+  "zip": "sha256:977c90fad00e35918e3cfc3762ef76219c9e4d15f495af1ce679c30385608055"
+}

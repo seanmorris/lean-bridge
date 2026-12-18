@@ -1,0 +1,2549 @@
+{
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "comparison": "0fdd5ff29d522f100ad9ecef8d14d0f6f1006198f7d0bab47b5a2c0c792ecf52",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 3310840,
+    "conclusion": "success",
+    "digest": "sha256:f79ac9836b5eb273a4f71f54d6280865f94f4c25d8ae1bad0227bfcd25293dbc",
+    "job": 150583544539,
+    "run": 48958990920,
+    "upload": 16610168510
+  },
+  "log": "b2943fd0eaba089022d03aa0c81ba4061802d4e1d82ba668189035bdabaa3954",
+  "named": {
+    "comparison": "0fdd5ff29d522f100ad9ecef8d14d0f6f1006198f7d0bab47b5a2c0c792ecf52",
+    "plainEntry": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "rows": [
+      {
+        "facts": {
+          "binding": "fdaebbdde78dc72551cdca59e133aa256366c879a6bd5e5bc38f5ad5dc0c2b25",
+          "compiler": "f0ab9aa3f25d40af0a506c6c239b2d722973705742bad56e824867ab792dadd4",
+          "component": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+          "contract": {
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "hostObject": "host:meter.Box",
+            "placements": [
+              "host-object/parameter",
+              "host-object/result",
+              "host-object/callback-parameter",
+              "host-object/callback-result"
+            ]
+          },
+          "core": "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+          "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+          "identity": "fcfe614ec1a2b941013322661cb94768ee2fb2dfef1ee5c38d11b5b6a3ae4d73",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "publicIr": "6d39499182b4e34d831009767fb401500a9f0156f45c03ac4481e30788d59803",
+          "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797",
+          "review": null,
+          "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sourceTree": "ca34b6232617025c0fdcdf33a71094d1948cfb7339394d7e1baaae52d74d518f"
+        },
+        "named": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+              ],
+              "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                    "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+              ],
+              "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                    "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "71b44bf1c8a6b1eda59569926310305d415b128d3b443fd5b32c1b597c496b8e",
+            "node": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                  "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797"
+        },
+        "observed": "7db78b1ccaa0e4c3cdd4bbe9b958712609aed351e71a5f52991a270be68f950d",
+        "pass": "first",
+        "route": "ordinary"
+      },
+      {
+        "facts": {
+          "binding": "fdaebbdde78dc72551cdca59e133aa256366c879a6bd5e5bc38f5ad5dc0c2b25",
+          "compiler": "f0ab9aa3f25d40af0a506c6c239b2d722973705742bad56e824867ab792dadd4",
+          "component": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+          "contract": {
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "hostObject": "host:meter.Box",
+            "placements": [
+              "host-object/parameter",
+              "host-object/result",
+              "host-object/callback-parameter",
+              "host-object/callback-result"
+            ]
+          },
+          "core": "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+          "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+          "identity": "fcfe614ec1a2b941013322661cb94768ee2fb2dfef1ee5c38d11b5b6a3ae4d73",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "publicIr": "6d39499182b4e34d831009767fb401500a9f0156f45c03ac4481e30788d59803",
+          "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797",
+          "review": null,
+          "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sourceTree": "ca34b6232617025c0fdcdf33a71094d1948cfb7339394d7e1baaae52d74d518f"
+        },
+        "named": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+              ],
+              "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                    "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"
+              ],
+              "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                    "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "71b44bf1c8a6b1eda59569926310305d415b128d3b443fd5b32c1b597c496b8e",
+            "node": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+                  "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797"
+        },
+        "observed": "7db78b1ccaa0e4c3cdd4bbe9b958712609aed351e71a5f52991a270be68f950d",
+        "pass": "second",
+        "route": "ordinary"
+      },
+      {
+        "facts": {
+          "binding": "bfc2970a69095918daae9c32b952458264b66e3130c7232de755624f2a6659db",
+          "compiler": "1acf374e0ce875c77aefc5d7eb063b15ce1acceb02f55df2df363275d57b35e3",
+          "component": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+          "contract": {
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "hostObject": "host:meter.Box",
+            "placements": [
+              "host-object/parameter",
+              "host-object/result",
+              "host-object/callback-parameter",
+              "host-object/callback-result"
+            ]
+          },
+          "core": "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50",
+          "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+          "identity": "40e797aff6bf406033f5e08ee50676b7b2b7b326a4e7a5770f75e713d3c26a21",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "publicIr": "3f775f766ab4973f8b24320ca2ea8b1583d0bff3d8c873fe877a746fa425ce2e",
+          "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd",
+          "review": "490fe42796c28f22422da952137b787ac35be7ea742645e8ffd20f61d03fe8ec",
+          "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sourceTree": "1121d33d05b0cc68d80a3bd867e672ba993813bd5b6c108ad55b2938cc366fdb"
+        },
+        "named": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+                "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+              ],
+              "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                    "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+                "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+              ],
+              "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                    "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "71b44bf1c8a6b1eda59569926310305d415b128d3b443fd5b32c1b597c496b8e",
+            "node": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                  "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd"
+        },
+        "observed": "5c2531674906ed77676bdfd3e3c9fbafb9acf3dfa9fff265ced6c152bfe23403",
+        "pass": "first",
+        "route": "reviewed"
+      },
+      {
+        "facts": {
+          "binding": "bfc2970a69095918daae9c32b952458264b66e3130c7232de755624f2a6659db",
+          "compiler": "1acf374e0ce875c77aefc5d7eb063b15ce1acceb02f55df2df363275d57b35e3",
+          "component": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+          "contract": {
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "hostObject": "host:meter.Box",
+            "placements": [
+              "host-object/parameter",
+              "host-object/result",
+              "host-object/callback-parameter",
+              "host-object/callback-result"
+            ]
+          },
+          "core": "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50",
+          "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+          "identity": "40e797aff6bf406033f5e08ee50676b7b2b7b326a4e7a5770f75e713d3c26a21",
+          "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+          "publicIr": "3f775f766ab4973f8b24320ca2ea8b1583d0bff3d8c873fe877a746fa425ce2e",
+          "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd",
+          "review": "490fe42796c28f22422da952137b787ac35be7ea742645e8ffd20f61d03fe8ec",
+          "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+          "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+          "sourceTree": "1121d33d05b0cc68d80a3bd867e672ba993813bd5b6c108ad55b2938cc366fdb"
+        },
+        "named": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+                "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+              ],
+              "entrySha256": "52cacc8413e4a710fea197f34944dc298eab013787925aeee5f864a99d532a60",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                    "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+                "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50"
+              ],
+              "entrySha256": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "react": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    },
+                    "text": "8:8",
+                    "worker": {
+                      "drained": true,
+                      "levels": [
+                        8,
+                        8
+                      ],
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "@lean-bridge/workshop-host-example": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                    "dependencies": {},
+                    "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                    "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                    "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "@lean-bridge/workshop-host-example": {
+                    "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                    },
+                    "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                    "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "71b44bf1c8a6b1eda59569926310305d415b128d3b443fd5b32c1b597c496b8e",
+            "node": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "@lean-bridge/workshop-host-example": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+                  "dependencies": {},
+                  "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+                  "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+                  "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                },
+                "@lean-bridge/workshop-host-example": {
+                  "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+                  },
+                  "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+                  "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd"
+        },
+        "observed": "5c2531674906ed77676bdfd3e3c9fbafb9acf3dfa9fff265ced6c152bfe23403",
+        "pass": "second",
+        "route": "reviewed"
+      }
+    ],
+    "schemaVersion": 1,
+    "sourceHashes": {
+      "object-app.mjs": "ce43d47e7a95727edcbdc11fddca1a65dfd5e389fd10183348b6b2bf69e3a363",
+      "object-node.mjs": "b47419a31199085115de0de20dcd192d27a18bbef7030c50221fc69ce74ea617",
+      "object-react.mjs": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+      "object-worker.mjs": "33ebf79a9dd61176bd6c8eeab73856b4feb1aa5ef217fb15f0f52065ad68cbd1",
+      "typed.mts": "f82033017d928171d4db68e805d2d628e77abd225a19bff1bd20dfb9e8d40a09"
+    },
+    "verifier": "9f83403250366761e2a71d0ded2a6e74ae4a2a93"
+  },
+  "packedAuthorCli": "42bf3acc08ad45ffbff5ff47d86b23fc64fe5f09911354d8d9d2a844ae2e28a4",
+  "positions": [
+    "browser-javascript/host-object/ordinary-source/callback-parameter",
+    "browser-javascript/host-object/ordinary-source/callback-result",
+    "browser-javascript/host-object/ordinary-source/parameter",
+    "browser-javascript/host-object/ordinary-source/result",
+    "browser-javascript/host-object/reviewed-ir/callback-parameter",
+    "browser-javascript/host-object/reviewed-ir/callback-result",
+    "browser-javascript/host-object/reviewed-ir/parameter",
+    "browser-javascript/host-object/reviewed-ir/result",
+    "browser-react/host-object/ordinary-source/callback-parameter",
+    "browser-react/host-object/ordinary-source/callback-result",
+    "browser-react/host-object/ordinary-source/parameter",
+    "browser-react/host-object/ordinary-source/result",
+    "browser-react/host-object/reviewed-ir/callback-parameter",
+    "browser-react/host-object/reviewed-ir/callback-result",
+    "browser-react/host-object/reviewed-ir/parameter",
+    "browser-react/host-object/reviewed-ir/result",
+    "browser-worker/host-object/ordinary-source/callback-parameter",
+    "browser-worker/host-object/ordinary-source/callback-result",
+    "browser-worker/host-object/ordinary-source/parameter",
+    "browser-worker/host-object/ordinary-source/result",
+    "browser-worker/host-object/reviewed-ir/callback-parameter",
+    "browser-worker/host-object/reviewed-ir/callback-result",
+    "browser-worker/host-object/reviewed-ir/parameter",
+    "browser-worker/host-object/reviewed-ir/result",
+    "node-javascript/host-object/ordinary-source/callback-parameter",
+    "node-javascript/host-object/ordinary-source/callback-result",
+    "node-javascript/host-object/ordinary-source/parameter",
+    "node-javascript/host-object/ordinary-source/result",
+    "node-javascript/host-object/reviewed-ir/callback-parameter",
+    "node-javascript/host-object/reviewed-ir/callback-result",
+    "node-javascript/host-object/reviewed-ir/parameter",
+    "node-javascript/host-object/reviewed-ir/result",
+    "node-typescript/host-object/ordinary-source/callback-parameter",
+    "node-typescript/host-object/ordinary-source/callback-result",
+    "node-typescript/host-object/ordinary-source/parameter",
+    "node-typescript/host-object/ordinary-source/result",
+    "node-typescript/host-object/reviewed-ir/callback-parameter",
+    "node-typescript/host-object/reviewed-ir/callback-result",
+    "node-typescript/host-object/reviewed-ir/parameter",
+    "node-typescript/host-object/reviewed-ir/result"
+  ],
+  "rows": [
+    {
+      "binding": "fdaebbdde78dc72551cdca59e133aa256366c879a6bd5e5bc38f5ad5dc0c2b25",
+      "compiler": "f0ab9aa3f25d40af0a506c6c239b2d722973705742bad56e824867ab792dadd4",
+      "component": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+      "contract": {
+        "callback": "bridge:Retained_host3_Box_to_host3_Box",
+        "hostObject": "host:meter.Box",
+        "placements": [
+          "host-object/parameter",
+          "host-object/result",
+          "host-object/callback-parameter",
+          "host-object/callback-result"
+        ]
+      },
+      "core": "2b0bc078a5bc8f15aab48cd3e0a6758e7a4ac522a3cfb61f731477d9cf8172e4",
+      "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+      "engines": {
+        "chromium": {
+          "observations": {
+            "page": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "react": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "text": "8:8",
+            "worker": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "version": "151.0.7922.34"
+        },
+        "firefox": {
+          "observations": {
+            "page": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "react": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "text": "8:8",
+            "worker": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "version": "153.0"
+        },
+        "webkit": {
+          "observations": {
+            "page": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "react": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "text": "8:8",
+            "worker": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "version": "26.5"
+        }
+      },
+      "identity": "fcfe614ec1a2b941013322661cb94768ee2fb2dfef1ee5c38d11b5b6a3ae4d73",
+      "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+      "observations": "7db78b1ccaa0e4c3cdd4bbe9b958712609aed351e71a5f52991a270be68f950d",
+      "publicIr": "6d39499182b4e34d831009767fb401500a9f0156f45c03ac4481e30788d59803",
+      "react": {
+        "framework": [
+          {
+            "archive": "framework/react-19.2.8.tgz",
+            "name": "react",
+            "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/react-dom-19.2.8.tgz",
+            "name": "react-dom",
+            "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/scheduler-0.27.0.tgz",
+            "name": "scheduler",
+            "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+            "version": "0.27.0"
+          }
+        ],
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0",
+            "react": "19.2.8",
+            "react-dom": "19.2.8"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+              "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+              "version": "1.0.0"
+            },
+            "react": {
+              "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+              "dependencies": {},
+              "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+              "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+              "version": "19.2.8"
+            },
+            "react-dom": {
+              "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+              "dependencies": {
+                "scheduler": "^0.27.0"
+              },
+              "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+              "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+              "version": "19.2.8"
+            },
+            "scheduler": {
+              "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+              "dependencies": {},
+              "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+              "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+              "version": "0.27.0"
+            }
+          }
+        }
+      },
+      "receipt": "d32d960cfdb9b96649f2fe45bdf35056542ff9bf8acbda77f53871e9e2fe2797",
+      "replay": {
+        "emitted": "71b44bf1c8a6b1eda59569926310305d415b128d3b443fd5b32c1b597c496b8e",
+        "node": {
+          "drained": true,
+          "levels": [
+            8,
+            8
+          ],
+          "visits": 2
+        },
+        "relocated": true,
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "6774439a9257dd940a71bcd60329b1878b325f692c58c88d746d4afab5abcfa7",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "84cc31ae16dc5c2403adbd075fe53c10d5c1b34a8395ca569f2b48210cc66c9c",
+              "integrity": "sha512-CMXiAgeulbWgfpbEO09RiK+NdVfiwX39AaV3SRtEGzpK9drLi3l8JnGvUmUCogMGFxjilzJEgz4tZ6pRSy+j0Q==",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "typed": {
+          "drained": true,
+          "levels": [
+            8,
+            8
+          ],
+          "visits": 2
+        }
+      },
+      "review": null,
+      "route": "ordinary",
+      "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+      "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+      "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+      "sourceTree": "ca34b6232617025c0fdcdf33a71094d1948cfb7339394d7e1baaae52d74d518f"
+    },
+    {
+      "binding": "bfc2970a69095918daae9c32b952458264b66e3130c7232de755624f2a6659db",
+      "compiler": "1acf374e0ce875c77aefc5d7eb063b15ce1acceb02f55df2df363275d57b35e3",
+      "component": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+      "contract": {
+        "callback": "bridge:Retained_host3_Box_to_host3_Box",
+        "hostObject": "host:meter.Box",
+        "placements": [
+          "host-object/parameter",
+          "host-object/result",
+          "host-object/callback-parameter",
+          "host-object/callback-result"
+        ]
+      },
+      "core": "a464577057af783e42774c791fc660a5a803ec19dcad3ac415e3b087b286bf50",
+      "declarations": "b5ec3ba79e5d67e3a3c553c6c548abbd8ecc52a5e1beab3610a93e430c41ceb2",
+      "engines": {
+        "chromium": {
+          "observations": {
+            "page": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "react": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "text": "8:8",
+            "worker": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "version": "151.0.7922.34"
+        },
+        "firefox": {
+          "observations": {
+            "page": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "react": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "text": "8:8",
+            "worker": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "version": "153.0"
+        },
+        "webkit": {
+          "observations": {
+            "page": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "react": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            },
+            "text": "8:8",
+            "worker": {
+              "drained": true,
+              "levels": [
+                8,
+                8
+              ],
+              "visits": 2
+            }
+          },
+          "version": "26.5"
+        }
+      },
+      "identity": "40e797aff6bf406033f5e08ee50676b7b2b7b326a4e7a5770f75e713d3c26a21",
+      "main": "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3",
+      "observations": "5c2531674906ed77676bdfd3e3c9fbafb9acf3dfa9fff265ced6c152bfe23403",
+      "publicIr": "3f775f766ab4973f8b24320ca2ea8b1583d0bff3d8c873fe877a746fa425ce2e",
+      "react": {
+        "framework": [
+          {
+            "archive": "framework/react-19.2.8.tgz",
+            "name": "react",
+            "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/react-dom-19.2.8.tgz",
+            "name": "react-dom",
+            "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+            "version": "19.2.8"
+          },
+          {
+            "archive": "framework/scheduler-0.27.0.tgz",
+            "name": "scheduler",
+            "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+            "version": "0.27.0"
+          }
+        ],
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0",
+            "react": "19.2.8",
+            "react-dom": "19.2.8"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+              "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+              "version": "1.0.0"
+            },
+            "react": {
+              "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+              "dependencies": {},
+              "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+              "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+              "version": "19.2.8"
+            },
+            "react-dom": {
+              "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+              "dependencies": {
+                "scheduler": "^0.27.0"
+              },
+              "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+              "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+              "version": "19.2.8"
+            },
+            "scheduler": {
+              "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+              "dependencies": {},
+              "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+              "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+              "version": "0.27.0"
+            }
+          }
+        }
+      },
+      "receipt": "32c00308828d8d592f18ac2cd1ff208ea218c99243fe9412adbcc3b27f8e54cd",
+      "replay": {
+        "emitted": "71b44bf1c8a6b1eda59569926310305d415b128d3b443fd5b32c1b597c496b8e",
+        "node": {
+          "drained": true,
+          "levels": [
+            8,
+            8
+          ],
+          "visits": 2
+        },
+        "relocated": true,
+        "resolved": {
+          "direct": {
+            "@lean-bridge/workshop-host-example": "1.0.0"
+          },
+          "packages": {
+            "@lean-bridge/runtime": {
+              "archive": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+              "dependencies": {},
+              "files": "7872efcd9e988e636f41ded5b8080970ec30f1857bcbaf2ee8ecad4ef222f8a1",
+              "integrity": "sha512-u3u/viGlBWmPDquESWxeESofgUQo7vhiXll/iWE2sSjd5slrxbYVRPMTzmkIkEjg1AfVsnr1NaRvmlT46HdqEg==",
+              "version": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+            },
+            "@lean-bridge/workshop-host-example": {
+              "archive": "39ad7622e997d6b14769343d04233eea75960a87ef4fff6637dd931b7f97de73",
+              "dependencies": {
+                "@lean-bridge/runtime": "0.0.0-task1.r383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584"
+              },
+              "files": "a289087e80c0bf79e6e1d1a0a1af26e324e0afb46b15cf7e83a8be2dfb4f5a38",
+              "integrity": "sha512-qCzr0bph9hOb97NFvDB08fD/7kqEe155x5XqIE4XG37AFO5Kn50YBzJ6DTI7L0d9nFn8r8UPu9pRg/7zh5QIDQ==",
+              "version": "1.0.0"
+            }
+          }
+        },
+        "typed": {
+          "drained": true,
+          "levels": [
+            8,
+            8
+          ],
+          "visits": 2
+        }
+      },
+      "review": "490fe42796c28f22422da952137b787ac35be7ea742645e8ffd20f61d03fe8ec",
+      "route": "reviewed",
+      "runtime": "9b308d0dbdf32ad69852877c0267667a15d461017a613ee873bd148761f7fd98",
+      "runtimeIdentity": "383fa753eb11761cb21037d57effd03243c94a1ccf3753fa2d117fd08d5ca584",
+      "sdk": "37668a7558f2b57fd664955f9df1fa3a2a82ab687a7d5bb4aa63f241a986a1db",
+      "sourceTree": "1121d33d05b0cc68d80a3bd867e672ba993813bd5b6c108ad55b2938cc366fdb"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "successor-installed-by-name-npm-workshop-objects",
+  "sources": {
+    "object-node.mjs": "b47419a31199085115de0de20dcd192d27a18bbef7030c50221fc69ce74ea617",
+    "object-positions.mjs": "ce43d47e7a95727edcbdc11fddca1a65dfd5e389fd10183348b6b2bf69e3a363",
+    "object-positions.mts": "f82033017d928171d4db68e805d2d628e77abd225a19bff1bd20dfb9e8d40a09",
+    "object-react.mjs": "e997329f5967b37410b4a627cfb0157582095208f1741ddff79cff01a6805ba1",
+    "object-worker.mjs": "33ebf79a9dd61176bd6c8eeab73856b4feb1aa5ef217fb15f0f52065ad68cbd1"
+  },
+  "toolchain": {
+    "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "node": "v22.23.5",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  },
+  "verifier": "9f83403250366761e2a71d0ded2a6e74ae4a2a93"
+}

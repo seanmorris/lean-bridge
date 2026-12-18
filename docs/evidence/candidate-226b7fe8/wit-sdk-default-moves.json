@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "scope": "native-wit-default-sdk-relocation",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "host": {
+    "libc": "glibc 2.39",
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "pkgConfig": "1.8.1"
+  },
+  "suites": {
+    "native-wit-callables": {
+      "upload": "sha256:2cadce6d4ba49c8d04d330d4b474ace56e91bfdbc1b6662639e7cfd6d38fc5ae",
+      "trials": [
+        {
+          "route": "ordinary-source",
+          "archive": "1876d86ef5aba051b3f11ab2d577dd67e73eb03441f61b47bc82f2d4f6dcf094",
+          "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+          "receipt": "a390d3f64ba16f1f754bec7ecdd4f17da83434f7fc96327701a1e472ebba19f6",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 4905,
+              "librarySet": "d83bba696d3a4b682e90a9ef575fd7b06ba74ddf1fa6d699229376d0221ca641",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 4905,
+              "librarySet": "d83bba696d3a4b682e90a9ef575fd7b06ba74ddf1fa6d699229376d0221ca641",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libcallables_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 4905,
+              "librarySet": "d83bba696d3a4b682e90a9ef575fd7b06ba74ddf1fa6d699229376d0221ca641",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "reviewed-ir",
+              "checks": 4905,
+              "librarySet": "abae733fb289513d6454dfb412a3856d310c54a4b0cc6de3be3427ba7723775f",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 4905,
+              "librarySet": "d83bba696d3a4b682e90a9ef575fd7b06ba74ddf1fa6d699229376d0221ca641",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        },
+        {
+          "route": "reviewed-ir",
+          "archive": "86b5f880903d55d39b931e99dbf057b53844ea1e9de364f494d1ef765791f739",
+          "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+          "receipt": "cb0fe68a6c0a8334059c32eb21bd554e56e96a9aa7395032c6a8fb6c2d0ae881",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 4905,
+              "librarySet": "abae733fb289513d6454dfb412a3856d310c54a4b0cc6de3be3427ba7723775f",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 4905,
+              "librarySet": "abae733fb289513d6454dfb412a3856d310c54a4b0cc6de3be3427ba7723775f",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libcallables_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 4905,
+              "librarySet": "abae733fb289513d6454dfb412a3856d310c54a4b0cc6de3be3427ba7723775f",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "ordinary-source",
+              "checks": 4905,
+              "librarySet": "d83bba696d3a4b682e90a9ef575fd7b06ba74ddf1fa6d699229376d0221ca641",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 4905,
+              "librarySet": "abae733fb289513d6454dfb412a3856d310c54a4b0cc6de3be3427ba7723775f",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "native-wit-structured-callables": {
+      "upload": "sha256:ecb0f4f2005c49f185b99449fd5a2dc4cf38e0b7b85b20f51176efe8e496fadb",
+      "trials": [
+        {
+          "route": "ordinary-source",
+          "archive": "134a8ceb926d45ddf4e8b9ea489ae2bf6af63e7c76f1949ebff4cc0f65be38d7",
+          "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+          "receipt": "820ac57889a461598ea796fa411bbe733ee95614f8453a13cb89bbcbd88a6252",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 470573,
+              "librarySet": "6e4a554f664909d5ed82440e0f980df4c5fe1e1f7d08834f510e47fb6f5d19ec",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 470573,
+              "librarySet": "6e4a554f664909d5ed82440e0f980df4c5fe1e1f7d08834f510e47fb6f5d19ec",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libstructured_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 470573,
+              "librarySet": "6e4a554f664909d5ed82440e0f980df4c5fe1e1f7d08834f510e47fb6f5d19ec",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "reviewed-ir",
+              "checks": 470573,
+              "librarySet": "4b58cbe2b94ae0054bb39bf3bac10b06eaad6cdd53d93bffd8ba0efcbf82f3a9",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 470573,
+              "librarySet": "6e4a554f664909d5ed82440e0f980df4c5fe1e1f7d08834f510e47fb6f5d19ec",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        },
+        {
+          "route": "reviewed-ir",
+          "archive": "34d4ea5627c64f8f59527b3faafac1e117d535aa9cefe5e0a654a0a2c6942b5e",
+          "caller": "c3a67b3fc177b42cb8990f8883a27398fd348c4d6d23c48f5d731d820bb7a149",
+          "receipt": "e178269e6111543baae7b34ccaf78ec72b3aa0d5d07802bf32a1dc03937a4111",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 470573,
+              "librarySet": "4b58cbe2b94ae0054bb39bf3bac10b06eaad6cdd53d93bffd8ba0efcbf82f3a9",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 470573,
+              "librarySet": "4b58cbe2b94ae0054bb39bf3bac10b06eaad6cdd53d93bffd8ba0efcbf82f3a9",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libstructured_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 470573,
+              "librarySet": "4b58cbe2b94ae0054bb39bf3bac10b06eaad6cdd53d93bffd8ba0efcbf82f3a9",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "ordinary-source",
+              "checks": 470573,
+              "librarySet": "6e4a554f664909d5ed82440e0f980df4c5fe1e1f7d08834f510e47fb6f5d19ec",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 470573,
+              "librarySet": "4b58cbe2b94ae0054bb39bf3bac10b06eaad6cdd53d93bffd8ba0efcbf82f3a9",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "native-wit-compounds": {
+      "upload": "sha256:9618e3a84c2e2b6d2dc1eb41b6c451c646aaf4d902dfca5322de2d0b9a043992",
+      "trials": [
+        {
+          "route": "ordinary-source",
+          "archive": "ba3d434a1afbe446c9bb2ea0b5aee447ba85044357c78ea64c59563577f25e82",
+          "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+          "receipt": "b88a6b092e9a825c2b47215c97a34d88b3038107e6c28be3630a87ca1302ff3e",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 390113,
+              "librarySet": "0b7783eab661effb11aae87542312c7a45ca7a66a84102fb59db4d4191804d24",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 390113,
+              "librarySet": "0b7783eab661effb11aae87542312c7a45ca7a66a84102fb59db4d4191804d24",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libcompounds_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 390113,
+              "librarySet": "0b7783eab661effb11aae87542312c7a45ca7a66a84102fb59db4d4191804d24",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "reviewed-ir",
+              "checks": 390113,
+              "librarySet": "177cde2532df124bb243eb9cd93b88e8fc20160d2f5ce5f94ac9e76f954cbf38",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 390113,
+              "librarySet": "0b7783eab661effb11aae87542312c7a45ca7a66a84102fb59db4d4191804d24",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        },
+        {
+          "route": "reviewed-ir",
+          "archive": "a27dcc5b1b0f2658da82134184c5e2c5bbbc88a5cddb5b925650f0275bd225a3",
+          "caller": "cdbc235c0e47cb5ed5da8eb7c82efbb6923d7daac6fb904f5594336a1ec8f661",
+          "receipt": "39be7063a7acd02b0c5ec71909929fb2f691337397053e1ef34cf7b0ec070bac",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 390113,
+              "librarySet": "177cde2532df124bb243eb9cd93b88e8fc20160d2f5ce5f94ac9e76f954cbf38",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 390113,
+              "librarySet": "177cde2532df124bb243eb9cd93b88e8fc20160d2f5ce5f94ac9e76f954cbf38",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libcompounds_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 390113,
+              "librarySet": "177cde2532df124bb243eb9cd93b88e8fc20160d2f5ce5f94ac9e76f954cbf38",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "ordinary-source",
+              "checks": 390113,
+              "librarySet": "0b7783eab661effb11aae87542312c7a45ca7a66a84102fb59db4d4191804d24",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 390113,
+              "librarySet": "177cde2532df124bb243eb9cd93b88e8fc20160d2f5ce5f94ac9e76f954cbf38",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "wit-collections": {
+      "upload": "sha256:ef99a2590106ace39c6a532280cf1590c62297b79c0ffe3db5b71150cd6b8b8d",
+      "trials": [
+        {
+          "route": "ordinary-source",
+          "archive": "39690c74f2b622c8aef444e4220d1d9401d21a4bea058c9f2b0f83cf86f0528f",
+          "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+          "receipt": "5bf029971931babac14392e458c7f78eace3f92b268a5768ec8fa42c13d0b00a",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 800719,
+              "librarySet": "d3771c7d272bb01999975ce12eb1ab4a727dd45e0200383c3ddfc941ceb81f17",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 800719,
+              "librarySet": "d3771c7d272bb01999975ce12eb1ab4a727dd45e0200383c3ddfc941ceb81f17",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libcollections_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 800719,
+              "librarySet": "d3771c7d272bb01999975ce12eb1ab4a727dd45e0200383c3ddfc941ceb81f17",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "reviewed-ir",
+              "checks": 800719,
+              "librarySet": "5ca35c53e99d5a85522c8e6b45b3124faf8d47c41e8ab22748c17e78f11d90b9",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "ordinary-source",
+              "checks": 800719,
+              "librarySet": "d3771c7d272bb01999975ce12eb1ab4a727dd45e0200383c3ddfc941ceb81f17",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        },
+        {
+          "route": "reviewed-ir",
+          "archive": "e6eeab3f7b2a3b167d47f4e782641834d30702cdc77904041bc10428ce44dd69",
+          "caller": "e73dbff8ecc5e0f378a7776266d479ee50ebc75524b62c5c0cef65909722f452",
+          "receipt": "96ebc955637e31fc73ca7322c6975f04e8e2669afc8eb21b0d677f9c6f92335d",
+          "unchangedBinaries": true,
+          "installed": {
+            "stock": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 800719,
+              "librarySet": "5ca35c53e99d5a85522c8e6b45b3124faf8d47c41e8ab22748c17e78f11d90b9",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 800719,
+              "librarySet": "5ca35c53e99d5a85522c8e6b45b3124faf8d47c41e8ab22748c17e78f11d90b9",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "relocated": {
+            "stock": {
+              "outcome": "missing-library",
+              "missing": "libcollections_wasmtime.so",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 800719,
+              "librarySet": "5ca35c53e99d5a85522c8e6b45b3124faf8d47c41e8ab22748c17e78f11d90b9",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          },
+          "reoccupied": {
+            "stock": {
+              "outcome": "wrong-sdk",
+              "selectedRoute": "ordinary-source",
+              "checks": 800719,
+              "librarySet": "d3771c7d272bb01999975ce12eb1ab4a727dd45e0200383c3ddfc941ceb81f17",
+              "paths": [
+                "<trial>/original/lib/pkgconfig/../../lib"
+              ]
+            },
+            "control": {
+              "outcome": "matched",
+              "selectedRoute": "reviewed-ir",
+              "checks": 800719,
+              "librarySet": "5ca35c53e99d5a85522c8e6b45b3124faf8d47c41e8ab22748c17e78f11d90b9",
+              "paths": [
+                "$ORIGIN/../lib"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

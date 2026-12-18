@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "scope": "native-callback-sdk-default-moves",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "host": {
+    "libc": "glibc 2.39",
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cpp": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cmake": "cmake version 3.28.3",
+    "pkgConfig": "1.8.1"
+  },
+  "sources": {
+    "c-callables": "d2db7880b746529672f3624604f3845bbd678d33e9df5eba7bf99f9b1bf22e2f",
+    "cpp-callables": "9b0138ec97074df710fc4ffb1f06c6b0cb7ee61e1024a1ff6b32873b6e628997",
+    "c-structured-callables": "f471aea7ec1657b5235948951df360967c1245a033a05f58bf6c2a2c420cedbf",
+    "cpp-structured-callables": "5ac93a5b795d6b6bcf61b1177f873273749e41c08e568e8a014148741e013f86"
+  },
+  "trials": {
+    "c-callables": {
+      "ordinary-source": {
+        "binding": "0d849d06e3b23a294f1f6de3a4b490d26cceb5070605c45e3d4f6fa95d475d5d",
+        "receipt": "bd3b5479df3bd883930e61937ec29c08bb668f57dd98a64f84c28cfe01640ac7",
+        "archive": "e7bfe33f1706e2092d0b4c2bfeb30cf91af797a652247ce7b7de91c2b6133b51",
+        "caller": "2ef9a04cb81915560c25fd5aafe9881089ec912eb48acfb1a027c0685a4f4a3b",
+        "manifest": "7ccfb826a7ba0378becb47e5a71654e37d980d9ab0f5311cfc9e6b1fb437d22a",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 47037,
+          "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+            "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+            "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+            "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 47037,
+            "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+              "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+              "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables_gmp.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables_gmp.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables_gmp.so",
+            "search": []
+          }
+        }
+      },
+      "reviewed-ir": {
+        "binding": "7e2db7f9e2bcbab230d665cb300aed5c197f835fbcbd30cee87bb181ccd4e9ff",
+        "receipt": "e03bd12226c9359f50d35c572c15300a70c621440acfb15a3daad749755ef03e",
+        "archive": "170bfccd5d53cc06f27239e7af9e647950521719410c5bdd928039e09ebf58a3",
+        "caller": "2ef9a04cb81915560c25fd5aafe9881089ec912eb48acfb1a027c0685a4f4a3b",
+        "manifest": "79a10b7840e7d3a500767836678a1e802cfdc6f5c8959da8f90e4857708455f1",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 47037,
+          "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+            "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+            "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+            "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 47037,
+            "stdout": "b3db0495ecdda914e702a219e25f609c738392c7afd939e5200c28d99531b653",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcallables.so": "b78a03e24e39855b9713bb270f6e7787eb795dc9643d64c92b7ac558c5869690",
+              "libcallables_gmp.so": "ded3dcd43e91f9afedeea7f1299df14f21f4087fad733821cd39fc0df4b27be3",
+              "libcomponent_70529187269721ee540b.so": "46809f42205734a4df4e2f2e38fa1b9efe2c4e25018d3d47c628e2dc6a01d751",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables_gmp.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables_gmp.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables_gmp.so",
+            "search": []
+          }
+        }
+      }
+    },
+    "cpp-callables": {
+      "ordinary-source": {
+        "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+        "receipt": "012766b3b434f734d7d6ce39df40db0ca554885dcfd39b22ca9b14f482695f06",
+        "archive": "e82f301700691c8258731faff0e54a0757e3cb42eaa3b23f031fac8a094933f8",
+        "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+        "manifest": "2da418d136578ced04db7439025daf1abd90ce478f73d9a0a400d6d60396bc9c",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 23896,
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 23896,
+            "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables.so",
+            "search": []
+          }
+        }
+      },
+      "reviewed-ir": {
+        "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+        "receipt": "10e2d9ef7ecb30a7b0413947fd58abc202036623b9c87f2df53e3bf8b749afea",
+        "archive": "b7188b4b9a774dab215fc7d0459f51dec763dd8979fa0fdee1dd943572a57e4d",
+        "caller": "f2e16b029c3aca3782a2bca684e1309bb7715624351896b59bf4c4343d43c79b",
+        "manifest": "295c379a755b29c38243e9aff49f370adabcf8a9ef73042d61722c5748f5f774",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 23896,
+          "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+            "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 23896,
+            "stdout": "661a91fe784af2eada66898b6f2cc2d6e45e70c5f5d23747bacd27ce3648cbfa",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libcallables.so",
+            "search": []
+          }
+        }
+      }
+    },
+    "c-structured-callables": {
+      "ordinary-source": {
+        "binding": "8aeeb8faa8ef59bc0c2cf8138aa31260462b5a8a203f6c647c3b2f31e8a04c0a",
+        "receipt": "590ab372dadb11c9d2087ea2ae8f5b869c69fb596cd5ab9d95b76ed0277aee7f",
+        "archive": "ca5f987a93d6b236fdce2d55b90e18d0992147bac75b27b8d277eb699404eabc",
+        "caller": "22ec87894f7ac6f3de08b2a0257fd96bf31f47a1f4cd1f07c19f651a207c7b86",
+        "manifest": "810bbe571f05ccbc406dd99964238ad08325c23ef7e1e09e25e894e5a18a7429",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 5999,
+          "stdout": "c5e41a7280b58a47da6e9c58d6c138c98778d10c4b1e609f9df7965460c2a38b",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+            "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+            "libstructured_gmp.so": "497c77f4bccb07fa94c6fec7871d05acc2fd5e0931be4aadcce95e2916603249"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 5999,
+            "stdout": "c5e41a7280b58a47da6e9c58d6c138c98778d10c4b1e609f9df7965460c2a38b",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+              "libstructured_gmp.so": "497c77f4bccb07fa94c6fec7871d05acc2fd5e0931be4aadcce95e2916603249"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured_gmp.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured_gmp.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured_gmp.so",
+            "search": []
+          }
+        }
+      },
+      "reviewed-ir": {
+        "binding": "4f9c67fd6a80f04e1202e47cc1df1e0114c35ce492ebb85b7e203f736dfd90d7",
+        "receipt": "5d0c3842ae42647c32825f5aea6c3a68a13812419badc674dcefcf3512753a62",
+        "archive": "0151f7da29b49e9abe8f0b14b4d7d629817485511db3b62880e2dfb706a3b734",
+        "caller": "22ec87894f7ac6f3de08b2a0257fd96bf31f47a1f4cd1f07c19f651a207c7b86",
+        "manifest": "2468bfa75f93a7f589fe1745d062d79485bcd98bb91f86a5b5fdc002051db3b6",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 5999,
+          "stdout": "c5e41a7280b58a47da6e9c58d6c138c98778d10c4b1e609f9df7965460c2a38b",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+            "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+            "libstructured_gmp.so": "497c77f4bccb07fa94c6fec7871d05acc2fd5e0931be4aadcce95e2916603249"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 5999,
+            "stdout": "c5e41a7280b58a47da6e9c58d6c138c98778d10c4b1e609f9df7965460c2a38b",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+              "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3",
+              "libstructured_gmp.so": "497c77f4bccb07fa94c6fec7871d05acc2fd5e0931be4aadcce95e2916603249"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured_gmp.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured_gmp.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured_gmp.so",
+            "search": []
+          }
+        }
+      }
+    },
+    "cpp-structured-callables": {
+      "ordinary-source": {
+        "binding": "2b8f84cbf1f2b676ba24908f3863db9d377bb999ad14827c1ab8523ec7fda774",
+        "receipt": "12359e621e1e7f818b85bfa21f12d1ca2f0b2a88805c401bfb8c9dd24bb9df41",
+        "archive": "a997e353031628edc01e7ff3df770b074b3501c73dcb0ab65d4ddceaa1e877f6",
+        "caller": "da7fe05e18c8ac8ba3a7e205b3850b7d06e4f630a6c4f3a4493e93c17a29609e",
+        "manifest": "d512c7d609bc351a751f343a204b44c2c58ce17d6c4955783874a50351738f01",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 9366,
+          "stdout": "9699de60f4b7712f594f773df7f6b37788c512d711e910d9e8bcbbd84e1be65f",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 9366,
+            "stdout": "9699de60f4b7712f594f773df7f6b37788c512d711e910d9e8bcbbd84e1be65f",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured.so",
+            "search": []
+          }
+        }
+      },
+      "reviewed-ir": {
+        "binding": "78a7c0b1ec7850f996f572c725a44e336ff47857caedd4e26db29ec093a9bdf1",
+        "receipt": "548a31e23a5205feb9956ddb31f88e9dcedacf6b50467fdf437e64d8f4ceaca4",
+        "archive": "3559f36990d530b53e6a293a870d24b63cb1408b2095b1f24124dd2a52809fb6",
+        "caller": "da7fe05e18c8ac8ba3a7e205b3850b7d06e4f630a6c4f3a4493e93c17a29609e",
+        "manifest": "c221bb4e8bd900da0059cc669137b441d147fb1f55c2c630ca6edf11b072696a",
+        "unchangedExecutables": true,
+        "buildTree": {
+          "status": "passed",
+          "exit": 0,
+          "checks": 9366,
+          "stdout": "9699de60f4b7712f594f773df7f6b37788c512d711e910d9e8bcbbd84e1be65f",
+          "search": [
+            {
+              "tag": "RUNPATH",
+              "paths": [
+                "<trial>/installed sdk/lib",
+                ""
+              ]
+            }
+          ],
+          "selected": {
+            "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3"
+          }
+        },
+        "installed": {
+          "pkg": {
+            "status": "passed",
+            "exit": 0,
+            "checks": 9366,
+            "stdout": "9699de60f4b7712f594f773df7f6b37788c512d711e910d9e8bcbbd84e1be65f",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ],
+            "selected": {
+              "libcomponent_9f41b5a8721b21ce0371.so": "5a4d8d052e66472081dab5cbbd19463f5bf3afc51a99d9bfc5f8e8ab0435b038",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+              "libstructured.so": "3ddb9c1e492b830851d25d3766b0af04778d6ecf9fac8c0d024c215baaa1c5a3"
+            }
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured.so",
+            "search": []
+          }
+        },
+        "relocated": {
+          "pkg": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured.so",
+            "search": [
+              {
+                "tag": "RUNPATH",
+                "paths": [
+                  "<trial>/installed sdk/lib/pkgconfig/../../lib"
+                ]
+              }
+            ]
+          },
+          "config": {
+            "status": "missing-library",
+            "exit": 127,
+            "library": "libstructured.so",
+            "search": []
+          }
+        }
+      }
+    }
+  }
+}

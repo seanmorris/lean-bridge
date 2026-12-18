@@ -1,0 +1,131 @@
+name: Exact candidate Maven corpus packages
+
+on:
+  create:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jvm-corpus:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && github.event.ref_type == 'tag' && ((github.event.ref == format('ci/vo1224-jvm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-unified-jvm-corpus/{0}', github.sha) || (github.event.ref == format('ci/vo1224-repaired-jvm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-fields/{0}', github.sha))) || github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-repaired-jvm-fields/{0}', github.sha) && 'Install repaired Java and Kotlin fields by Maven coordinate' || github.event.ref == format('ci/vo1224-repaired-jvm-corpus/{0}', github.sha) && 'Install repaired Java and Kotlin corpus by Maven coordinate' || github.event.ref == format('ci/vo1224-unified-jvm-corpus/{0}', github.sha) && 'Installed successor Java and Kotlin corpus' || github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha) && 'Installed Java and Kotlin structured callbacks with named documentation examples' || 'Installed Java and Kotlin callbacks and compound values' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-fields/') && 285 || 220 }}
+    env:
+      CANDIDATE: ${{ (github.event.ref == format('ci/vo1224-repaired-jvm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-jvm-fields/{0}', github.sha)) && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || github.event.ref == format('ci/vo1224-unified-jvm-corpus/{0}', github.sha) && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      JVM_LANE: ${{ github.event.ref == format('ci/vo1224-repaired-jvm-fields/{0}', github.sha) && 'jvm-field-corpus' || github.event.ref == format('ci/vo1224-jvm-structured/{0}', github.sha) && 'jvm-structured' || 'jvm-corpus' }}
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-') && 'tests/helpers' || '' }}
+            ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-') && 'tests/fixtures/candidate-jvm-packets' || '' }}
+            ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-fields/') && 'tests/fixtures/alias-consumers' || '' }}
+            ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-fields/') && 'tests/fixtures/variant-consumers' || '' }}
+      - name: Check out the immutable PR candidate separately
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+      - name: Install the pinned producer toolchain
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          apt_sources=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae || "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            test -s /etc/apt/sources.list.d/ubuntu.sources
+            apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          fi
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 maven pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+            check=--repair-corpus
+            if [[ "$JVM_LANE" == jvm-field-corpus ]]; then check=--repair-fields; fi
+            node ../verifier/scripts/check-successor-jvm-field-inputs.mjs "$PWD" "$check"
+          fi
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          mkdir -p build
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+          unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+      - name: Restore third-party Maven feed cache
+        if: startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-')
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/packet-maven-prerequisites.tar.gz
+          key: vo1224-third-party-maven-66788d0f1faf47d380bd560d6997304ef791bbfbcee8a7a2fbebd8c38f9c624e
+      - name: Verify the closed third-party Maven feed
+        if: startsWith(github.event.ref, 'ci/vo1224-repaired-jvm-')
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          feed="$RUNNER_TEMP/packet-maven-prerequisites.tar.gz"
+          node ../verifier/scripts/prepare-candidate-jvm-maven-feed.mjs "$feed"
+          echo "LEAN_BRIDGE_PACKET_MAVEN_FEED=$feed" >> "$GITHUB_ENV"
+      - name: Build twice and run the original Java and Kotlin callers
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          if [[ "$JVM_LANE" == jvm-field-corpus ]]; then
+            export LEAN_BRIDGE_CACHE=off LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
+          fi
+          export LEAN_BRIDGE_LEAN_PREFIX
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          node --version
+          lean --version
+          cc --version
+          cmake --version
+          ldd --version
+          export LEAN_BRIDGE_JAVA="$JAVA_HOME/bin/java" LEAN_BRIDGE_JAVAC="$JAVA_HOME/bin/javac"
+          export LEAN_BRIDGE_KOTLIN_HOME="$PWD/build/kotlin-tools/kotlinc"
+          export LEAN_BRIDGE_KOTLINC="$PWD/build/kotlin-tools/kotlinc/bin/kotlinc"
+          LEAN_BRIDGE_MAVEN=$(command -v mvn)
+          export LEAN_BRIDGE_MAVEN
+          "$LEAN_BRIDGE_JAVA" -version
+          "$LEAN_BRIDGE_KOTLINC" -version
+          mvn --version
+          args=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae ]]; then args+=(--successor); fi
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-jvm-corpus.mjs . "$GITHUB_WORKSPACE/jvm-corpus" "$JVM_LANE" "${args[@]}"
+      - name: Retain Maven handoffs and installed caller evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ env.JVM_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: jvm-corpus/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30

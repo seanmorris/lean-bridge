@@ -1,0 +1,2745 @@
+{
+  "comparison": "c240f90ee5d864ea94f13eb39b3aba92fdde987081c0b84b1d0caf64e8dd83f9",
+  "harness": "15e9028eb93e37dcbd9ebddb91cfa022d9c49418",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 339947864,
+    "digest": "sha256:7e2769ae63397a7667668bdd2046723b2f9049b636c8cb33cfe5d6d179994a5a",
+    "job": 150378525979,
+    "log": "7c92f7b572eef2b7995fd7e65250fecacec0d1d63d0498783d109eb3b8a899ec",
+    "run": 48897154439,
+    "upload": 16581418815
+  },
+  "observations": {
+    "first": [
+      {
+        "archive": {
+          "bytes": 53879632,
+          "path": "archives/tariff-quotes-1.0.0-c.tar.gz",
+          "sha256": "95c5c684e8af6cc6ac2f9e6ccace3de60d1fd7d7c9571d2f915046f3467e719f"
+        },
+        "bindingIrSha256": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+        "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+        "deployment": {
+          "binaries": {
+            "cmake": "68f16b7e2e1ac5645d454c01f752add1d7e142f1c657a7b0812d800ba9b98b6d",
+            "pkgConfig": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d"
+          },
+          "cmakeSha256": "d42693ea562f13e6540d5225835a769fe57c686fe35a1d5284ce056ed528fd8c",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "68f16b7e2e1ac5645d454c01f752add1d7e142f1c657a7b0812d800ba9b98b6d",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+        "reviewedSourceSha256": null,
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 53888860,
+          "path": "archives/tariff-quotes-1.0.0-cpp.tar.gz",
+          "sha256": "0b4c1313fd6bfa808c676dd2730b88686b5244b99158769a91d8a8624c5346fc"
+        },
+        "bindingIrSha256": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+        "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+        "deployment": {
+          "binaries": {
+            "cmake": "7a8b6bf712a4ae2cdd9259c40e2900ad3dd96fb34065e1d26c3ce12d4f4182d3",
+            "pkgConfig": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078"
+          },
+          "cmakeSha256": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "7a8b6bf712a4ae2cdd9259c40e2900ad3dd96fb34065e1d26c3ce12d4f4182d3",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          },
+          "pkgConfig": {
+            "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          }
+        },
+        "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0",
+        "receiptSha256": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+        "reviewedSourceSha256": null,
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "CMakeLists.txt": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "tariff-application.cpp": "2b60b91cd0cea6bf6a02ed098255835ce63b44f726d2b4b7aa21473eba1f779c",
+          "tariff-cpp-probe.cpp": "a3b8242370c8225e4e760f9f6eee302959deb097aa481a76df2df3da9cb9625f"
+        },
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 61820404,
+          "path": "archives/tariff-quotes-1.0.0-wit-wasi.tar.gz",
+          "sha256": "9b314b877afced1c3d602a5365ed2b2366c2c233fbaf855d09d68dc9c179107d"
+        },
+        "bindingIrSha256": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+        "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+        "componentSha256": "465dfd824ca2317537af27dbdf11a389340438a2d078bb27dcdee1ccb6eb269a",
+        "deployment": {
+          "binaries": {
+            "cmake": "c9ffd1d0684981267c98863bd0e06ede67050655672082a7fde712f864cf9ca6",
+            "pkgConfig": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a"
+          },
+          "cmakeSha256": "39e5d634029a7bad5932e7b504975cd86631bdbea1dde8d0dce97b1985492c0d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "c9ffd1d0684981267c98863bd0e06ede67050655672082a7fde712f864cf9ca6",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+        "reviewedSourceSha256": null,
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "wit-wasi"
+      },
+      {
+        "archive": {
+          "bytes": 53883568,
+          "path": "archives/tariff-quotes-1.0.0-c.tar.gz",
+          "sha256": "408a8a5b823df3b952feb70baa7b9427c01e11dd8517ea18a41150f39a257f0d"
+        },
+        "bindingIrSha256": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+        "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+        "deployment": {
+          "binaries": {
+            "cmake": "158567e742712cd44ec5ccd0dd2784c0e6da3d7ff7c3f57e2344425608732d15",
+            "pkgConfig": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d"
+          },
+          "cmakeSha256": "d42693ea562f13e6540d5225835a769fe57c686fe35a1d5284ce056ed528fd8c",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "158567e742712cd44ec5ccd0dd2784c0e6da3d7ff7c3f57e2344425608732d15",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+        "reviewedSourceSha256": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 53892032,
+          "path": "archives/tariff-quotes-1.0.0-cpp.tar.gz",
+          "sha256": "f05e9be68c8c3b3947c9e07e856c92f2f9fee2ab13f846f319953279d132680d"
+        },
+        "bindingIrSha256": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+        "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+        "deployment": {
+          "binaries": {
+            "cmake": "ee6492fda7664fc7feeceb6b0f530304d09abca54103b4a343483287e3e2b9d0",
+            "pkgConfig": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078"
+          },
+          "cmakeSha256": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "ee6492fda7664fc7feeceb6b0f530304d09abca54103b4a343483287e3e2b9d0",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          },
+          "pkgConfig": {
+            "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          }
+        },
+        "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0",
+        "receiptSha256": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+        "reviewedSourceSha256": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "CMakeLists.txt": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "tariff-application.cpp": "2b60b91cd0cea6bf6a02ed098255835ce63b44f726d2b4b7aa21473eba1f779c",
+          "tariff-cpp-probe.cpp": "a3b8242370c8225e4e760f9f6eee302959deb097aa481a76df2df3da9cb9625f"
+        },
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 61827664,
+          "path": "archives/tariff-quotes-1.0.0-wit-wasi.tar.gz",
+          "sha256": "1d3066d74f978fc439da164634152302cb72af7b3b0626bc124cdf0489d96232"
+        },
+        "bindingIrSha256": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+        "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+        "componentSha256": "465dfd824ca2317537af27dbdf11a389340438a2d078bb27dcdee1ccb6eb269a",
+        "deployment": {
+          "binaries": {
+            "cmake": "e27da13fd5d4d8aef706c325bbf69109836faaf7f28fde09c967a87e2e53e2c7",
+            "pkgConfig": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a"
+          },
+          "cmakeSha256": "39e5d634029a7bad5932e7b504975cd86631bdbea1dde8d0dce97b1985492c0d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "e27da13fd5d4d8aef706c325bbf69109836faaf7f28fde09c967a87e2e53e2c7",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+        "reviewedSourceSha256": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "wit-wasi"
+      }
+    ],
+    "second": [
+      {
+        "archive": {
+          "bytes": 53879632,
+          "path": "archives/tariff-quotes-1.0.0-c.tar.gz",
+          "sha256": "95c5c684e8af6cc6ac2f9e6ccace3de60d1fd7d7c9571d2f915046f3467e719f"
+        },
+        "bindingIrSha256": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+        "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+        "deployment": {
+          "binaries": {
+            "cmake": "ec7b88c6ddff3fce98fd8404455129fae517efecdc72cb9c8da911a783d47d32",
+            "pkgConfig": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d"
+          },
+          "cmakeSha256": "d42693ea562f13e6540d5225835a769fe57c686fe35a1d5284ce056ed528fd8c",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "ec7b88c6ddff3fce98fd8404455129fae517efecdc72cb9c8da911a783d47d32",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+        "reviewedSourceSha256": null,
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 53888860,
+          "path": "archives/tariff-quotes-1.0.0-cpp.tar.gz",
+          "sha256": "0b4c1313fd6bfa808c676dd2730b88686b5244b99158769a91d8a8624c5346fc"
+        },
+        "bindingIrSha256": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+        "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+        "deployment": {
+          "binaries": {
+            "cmake": "00c7150cc569ba438fd660de4cd741d223040c7c472fdcb4379ac9c958fa8f24",
+            "pkgConfig": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078"
+          },
+          "cmakeSha256": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "accf4fdb1dae8b34a388ee585b6a55a9dd6fb351ec53aeff47bb187024753169"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "00c7150cc569ba438fd660de4cd741d223040c7c472fdcb4379ac9c958fa8f24",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          },
+          "pkgConfig": {
+            "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          }
+        },
+        "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0",
+        "receiptSha256": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+        "reviewedSourceSha256": null,
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "CMakeLists.txt": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "tariff-application.cpp": "2b60b91cd0cea6bf6a02ed098255835ce63b44f726d2b4b7aa21473eba1f779c",
+          "tariff-cpp-probe.cpp": "a3b8242370c8225e4e760f9f6eee302959deb097aa481a76df2df3da9cb9625f"
+        },
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 61820404,
+          "path": "archives/tariff-quotes-1.0.0-wit-wasi.tar.gz",
+          "sha256": "9b314b877afced1c3d602a5365ed2b2366c2c233fbaf855d09d68dc9c179107d"
+        },
+        "bindingIrSha256": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+        "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+        "componentSha256": "465dfd824ca2317537af27dbdf11a389340438a2d078bb27dcdee1ccb6eb269a",
+        "deployment": {
+          "binaries": {
+            "cmake": "a133a657fcf70e6e22c2c80f207eca9efd9c964559a6bbe17b9267aab9ee4add",
+            "pkgConfig": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a"
+          },
+          "cmakeSha256": "39e5d634029a7bad5932e7b504975cd86631bdbea1dde8d0dce97b1985492c0d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "338cbc151ea5d3c36159a48934ef366ff942b7cd5e8004bb6bb4390fbbd93fed"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "f416a09d31f816a0115184f56f85c4325048a79aef17a8ffee74a9f2add2b390"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "a133a657fcf70e6e22c2c80f207eca9efd9c964559a6bbe17b9267aab9ee4add",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+        "reviewedSourceSha256": null,
+        "route": "ordinary",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "wit-wasi"
+      },
+      {
+        "archive": {
+          "bytes": 53883568,
+          "path": "archives/tariff-quotes-1.0.0-c.tar.gz",
+          "sha256": "408a8a5b823df3b952feb70baa7b9427c01e11dd8517ea18a41150f39a257f0d"
+        },
+        "bindingIrSha256": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+        "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+        "deployment": {
+          "binaries": {
+            "cmake": "2ecd916bab6b8cdd1ca0e65c1208c2dc9d001448a5a4304aa6a68e941663a85a",
+            "pkgConfig": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d"
+          },
+          "cmakeSha256": "d42693ea562f13e6540d5225835a769fe57c686fe35a1d5284ce056ed528fd8c",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "2ecd916bab6b8cdd1ca0e65c1208c2dc9d001448a5a4304aa6a68e941663a85a",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "33be6c0a34f67e9a3c8dfff2420b025532bd2c8ea6d016867e87bca9627b8d2d",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+        "reviewedSourceSha256": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "c"
+      },
+      {
+        "archive": {
+          "bytes": 53892032,
+          "path": "archives/tariff-quotes-1.0.0-cpp.tar.gz",
+          "sha256": "f05e9be68c8c3b3947c9e07e856c92f2f9fee2ab13f846f319953279d132680d"
+        },
+        "bindingIrSha256": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+        "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+        "deployment": {
+          "binaries": {
+            "cmake": "fd3595ad4918a312eebb3758d8c77941ac047d238a339081ac3818d9f894649b",
+            "pkgConfig": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078"
+          },
+          "cmakeSha256": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "installed sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes.so": {
+                    "file": "moved sdk/lib/libtariff_quotes.so",
+                    "sha256": "9454ccbe41e860e95c5cb2b5b900677c66057ddf6cbf85cf3c4fb28c8446a7be"
+                  }
+                },
+                "stdout": "1647214ce8300b72da037927b11de7fce5a7fb460d45fc59942fec8d176d8006"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "fd3595ad4918a312eebb3758d8c77941ac047d238a339081ac3818d9f894649b",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          },
+          "pkgConfig": {
+            "clientSha256": "0458db41e099b2cb26b44bd08ef2ae8a15c1376344d8ef5e8b6219fd60585078",
+            "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0"
+          }
+        },
+        "output": "expired\nforwarded:42\nforward\nafter-failure:43\nnested\nticket:42:43\nticket42\nticket:71:72\nticket71\nfresh\nidentities:1,1,1,1,1,1,0",
+        "receiptSha256": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+        "reviewedSourceSha256": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "CMakeLists.txt": "844d771e6009dac04e475dbd9edb2389b5791b7d7fd405eec79e24046862a56d",
+          "tariff-application.cpp": "2b60b91cd0cea6bf6a02ed098255835ce63b44f726d2b4b7aa21473eba1f779c",
+          "tariff-cpp-probe.cpp": "a3b8242370c8225e4e760f9f6eee302959deb097aa481a76df2df3da9cb9625f"
+        },
+        "target": "cpp"
+      },
+      {
+        "archive": {
+          "bytes": 61827664,
+          "path": "archives/tariff-quotes-1.0.0-wit-wasi.tar.gz",
+          "sha256": "1d3066d74f978fc439da164634152302cb72af7b3b0626bc124cdf0489d96232"
+        },
+        "bindingIrSha256": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+        "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+        "componentSha256": "465dfd824ca2317537af27dbdf11a389340438a2d078bb27dcdee1ccb6eb269a",
+        "deployment": {
+          "binaries": {
+            "cmake": "afb3454810aafae947c78de019cb2d6327172fe48a96ebf4ad0e5292e4c443bd",
+            "pkgConfig": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a"
+          },
+          "cmakeSha256": "39e5d634029a7bad5932e7b504975cd86631bdbea1dde8d0dce97b1985492c0d",
+          "stages": {
+            "installed": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "installed sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "installed sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "installed sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "installed sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "installed sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "installed sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "moved": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            },
+            "reoccupied": {
+              "cmake": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              },
+              "pkgConfig": {
+                "providers": {
+                  "libcomponent_b4a8f6c5517806e1821f.so": {
+                    "file": "moved sdk/lib/libcomponent_b4a8f6c5517806e1821f.so",
+                    "sha256": "15d09bd0a260d193a3a6d9c111613ea6cd196a3e4043b149f6302ecdad13aacf"
+                  },
+                  "libgmp.so.10": {
+                    "file": "moved sdk/lib/libgmp.so.10",
+                    "sha256": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7"
+                  },
+                  "liblean_bridge_native.so": {
+                    "file": "moved sdk/lib/liblean_bridge_native.so",
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "libleanshared.so": {
+                    "file": "moved sdk/lib/libleanshared.so",
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "libtariff_quotes_wasmtime.so": {
+                    "file": "moved sdk/lib/libtariff_quotes_wasmtime.so",
+                    "sha256": "bad2861b70806eac234cea88eafe72e6389fac15d307af382d4076533e97ca74"
+                  },
+                  "libwasmtime.so": {
+                    "file": "moved sdk/lib/libwasmtime.so",
+                    "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                  }
+                },
+                "stdout": "24361dae7cc6cf123b194970bcda48284b924e22cb6f47e192e9e84326e35e73"
+              }
+            }
+          }
+        },
+        "leanSourceSha256": "a758f8e7a4210d99fe965aa06c4b42006df3c087c70f2bde8d0e1403c30a98fb",
+        "methods": {
+          "cmake": {
+            "clientSha256": "afb3454810aafae947c78de019cb2d6327172fe48a96ebf4ad0e5292e4c443bd",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          },
+          "pkgConfig": {
+            "clientSha256": "d32ece50372fb9f08d46bd8213ecd607d8c477fcd782de793f357bbbe8fdf68a",
+            "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0"
+          }
+        },
+        "output": "expired:1\nforward:1\nreply:1\nnested:1\nfailure:1\ncontrol:1\nexchange:42:43\nticket42:1\nexchange:71:72\nticket71:1\nafterShutdown:0",
+        "receiptSha256": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+        "reviewedSourceSha256": "6f85cf29080b2ce46d183ca925194ff296f5376b40cf623639c778ac0f43c341",
+        "route": "reviewed",
+        "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sources": {
+          "tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+          "tariff-application-observer.c": "68f030399c5f022c1846964c872e67927a17ee97f84307146d895f2b80d7cbb6",
+          "tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9"
+        },
+        "target": "wit-wasi"
+      }
+    ]
+  },
+  "positions": [
+    "c/callback/ordinary-source/callback-parameter",
+    "c/callback/ordinary-source/callback-result",
+    "c/callback/ordinary-source/result",
+    "c/callback/reviewed-ir/callback-parameter",
+    "c/callback/reviewed-ir/callback-result",
+    "c/callback/reviewed-ir/result",
+    "c/resource/ordinary-source/callback-parameter",
+    "c/resource/ordinary-source/callback-result",
+    "c/resource/reviewed-ir/callback-parameter",
+    "c/resource/reviewed-ir/callback-result",
+    "cpp/callback/ordinary-source/callback-parameter",
+    "cpp/callback/ordinary-source/callback-result",
+    "cpp/callback/ordinary-source/result",
+    "cpp/callback/reviewed-ir/callback-parameter",
+    "cpp/callback/reviewed-ir/callback-result",
+    "cpp/callback/reviewed-ir/result",
+    "cpp/resource/ordinary-source/callback-parameter",
+    "cpp/resource/ordinary-source/callback-result",
+    "cpp/resource/reviewed-ir/callback-parameter",
+    "cpp/resource/reviewed-ir/callback-result",
+    "wit-wasi/callback/ordinary-source/callback-parameter",
+    "wit-wasi/callback/ordinary-source/callback-result",
+    "wit-wasi/callback/ordinary-source/result",
+    "wit-wasi/callback/reviewed-ir/callback-parameter",
+    "wit-wasi/callback/reviewed-ir/callback-result",
+    "wit-wasi/callback/reviewed-ir/result",
+    "wit-wasi/resource/ordinary-source/callback-parameter",
+    "wit-wasi/resource/ordinary-source/callback-result",
+    "wit-wasi/resource/reviewed-ir/callback-parameter",
+    "wit-wasi/resource/reviewed-ir/callback-result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "reports": {
+    "first": [
+      "d2ca000fbb26d9b1e3f1f315e1b336405f55d38edd44c6369883c8ce80a0062d",
+      "e368328aadb1b79a3d2c1673d09b877492597b53dc98af14940c92063219083f",
+      "86d3583eccc0851c37785c26e8f58ba9e5bdf745c026371a20c01c0cc6ab0a17",
+      "302483889a187171ff6b3d319e1e9832e6bbda1d1cb2ebba87666c8107037c87",
+      "58c16f21735c919662d61c1cd5ef7a62ab75ae26587e444cb18aac877fd9932d",
+      "eaea1057c24b0b24bc213008670be4799e11d70f1f700d6d9b8dde41cbf9a562"
+    ],
+    "second": [
+      "c53c7e3e670285c255b24b5551814e53a56db2bb333a53a8711c87e029269646",
+      "c96c674b6492f73f0c7af247ba4f280b3e336f2e1dd498856c238c3778980aa5",
+      "df22937e739d8ce243550fbe0741612f1bd3510ace583922b355a2b202e24140",
+      "d600d66b14f9c095a6521c0de64d9f8bf6f9c63c5fda32d34a5d15a2a5035664",
+      "295c2c7f55b6b2609ce1ea6611e897d58ec076b9cceb2042da30fc98b334bd0a",
+      "7d318b7f01d42a135073c4d6423b693ccf88b11e76049a631e319bdb4debe14f"
+    ]
+  },
+  "roots": {
+    "first": {
+      "ordinary": "5fc85f4e42638d65c69e77a436e3735659e50217a260c1c4844c1302fd8d80c6",
+      "reviewed": "feb6f9c25f83a31f61024c2c482a88605607bc8adc87eca68c8d2598b6275522"
+    },
+    "second": {
+      "ordinary": "b8fa50b01e6d9c303f211fa124957f1bdbbcadee961b6557ea579acc17961dba",
+      "reviewed": "561ee0780ad646d9521f58d7af7f1d48f3727c3e616be8ed2da48acf9002406f"
+    }
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 53879632,
+        "path": "archives/tariff-quotes-1.0.0-c.tar.gz",
+        "sha256": "95c5c684e8af6cc6ac2f9e6ccace3de60d1fd7d7c9571d2f915046f3467e719f"
+      },
+      "binding": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "host": "c",
+      "manifest": "05cfad75eb58cdca4a946e720c9f8f7c683a95520908be8200d5f7358e3726dc",
+      "model": "1fa4a81c10bb69e0a6e22bfd09eb52d794dc209499d7919913f164af0a8683e1",
+      "receipt": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "633f04dc4cfdb1a48928e1ff6fd56aca82c0edfb0ac8762a60f85c172a156472"
+    },
+    {
+      "archive": {
+        "bytes": 53888860,
+        "path": "archives/tariff-quotes-1.0.0-cpp.tar.gz",
+        "sha256": "0b4c1313fd6bfa808c676dd2730b88686b5244b99158769a91d8a8624c5346fc"
+      },
+      "binding": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "host": "cpp",
+      "manifest": "7f6886e970af34e0333da33b57ba8642f6eab429354b1e2313acaa169277c2f7",
+      "model": "1fa4a81c10bb69e0a6e22bfd09eb52d794dc209499d7919913f164af0a8683e1",
+      "receipt": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "633f04dc4cfdb1a48928e1ff6fd56aca82c0edfb0ac8762a60f85c172a156472"
+    },
+    {
+      "archive": {
+        "bytes": 61820404,
+        "path": "archives/tariff-quotes-1.0.0-wit-wasi.tar.gz",
+        "sha256": "9b314b877afced1c3d602a5365ed2b2366c2c233fbaf855d09d68dc9c179107d"
+      },
+      "binding": "d706da59a9a7080881d5e5b02466665032d2cd114c0e3fe4824c5b24f68baa7c",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "host": "wit-wasi",
+      "manifest": "ca69cea472bdd6736acf663bf1179acd220b07a76c79f99b6f7fe299492ddda0",
+      "model": "1fa4a81c10bb69e0a6e22bfd09eb52d794dc209499d7919913f164af0a8683e1",
+      "receipt": "30116c3cfb1fdb69cb9375c7c237abaa3e5deb2dbc85c8148c4b3f548762c254",
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "633f04dc4cfdb1a48928e1ff6fd56aca82c0edfb0ac8762a60f85c172a156472"
+    },
+    {
+      "archive": {
+        "bytes": 53883568,
+        "path": "archives/tariff-quotes-1.0.0-c.tar.gz",
+        "sha256": "408a8a5b823df3b952feb70baa7b9427c01e11dd8517ea18a41150f39a257f0d"
+      },
+      "binding": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "host": "c",
+      "manifest": "865bb8d9654ed4f2775b1e5b241b254f28aa1d92b37a8cdeea025c8b472c258c",
+      "model": "a84408ce46363ed89aaae5f6f00aa21474ea1cdb0e1071c42dfe3d8277ed7433",
+      "receipt": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "09727ad7f8181bdb4bcc3da507f86b504391db3202f0f7554640fa3e7c85648f"
+    },
+    {
+      "archive": {
+        "bytes": 53892032,
+        "path": "archives/tariff-quotes-1.0.0-cpp.tar.gz",
+        "sha256": "f05e9be68c8c3b3947c9e07e856c92f2f9fee2ab13f846f319953279d132680d"
+      },
+      "binding": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "host": "cpp",
+      "manifest": "e4424d727dff2a644b70123fefc16e0bd5a279118413f59980916fd182dc8ff9",
+      "model": "a84408ce46363ed89aaae5f6f00aa21474ea1cdb0e1071c42dfe3d8277ed7433",
+      "receipt": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "09727ad7f8181bdb4bcc3da507f86b504391db3202f0f7554640fa3e7c85648f"
+    },
+    {
+      "archive": {
+        "bytes": 61827664,
+        "path": "archives/tariff-quotes-1.0.0-wit-wasi.tar.gz",
+        "sha256": "1d3066d74f978fc439da164634152302cb72af7b3b0626bc124cdf0489d96232"
+      },
+      "binding": "78615d68194bedcc3ae8ef19c09c76640a2c7fe7de3ae57da2b54798461282d2",
+      "contract": {
+        "application": {
+          "chooser": "bridge:Callback2ca40b1cd788f0bbf538",
+          "function": "bridge:Callbackc76efe1884eeff08ff2b",
+          "pass": "lean:Owned.passApplicationQuote",
+          "placements": [
+            "callback/result",
+            "callback/callback-parameter",
+            "callback/callback-result"
+          ],
+          "visit": "lean:Owned.visitApplicationQuote",
+          "visitor": "bridge:Callbackf30760c90fc2cd55a412"
+        },
+        "callback": "bridge:Callback2b0c2fd7467b30682816",
+        "exchange": "lean:Owned.exchangeTicket",
+        "make": "lean:Owned.newTicket",
+        "resource": "lean:Owned.Ticket",
+        "serial": "lean:Owned.ticketSerial"
+      },
+      "host": "wit-wasi",
+      "manifest": "a9e34cca43f15e006dde64a1a99d7edd1c39604df98549e52ff3c201b5e203ca",
+      "model": "a84408ce46363ed89aaae5f6f00aa21474ea1cdb0e1071c42dfe3d8277ed7433",
+      "receipt": "e56a20d0fadc652e34a2342936b85f25f4ae3b0378c5282f5e1cf17e570d6612",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "09727ad7f8181bdb4bcc3da507f86b504391db3202f0f7554640fa3e7c85648f"
+    }
+  ],
+  "scope": "successor-installed-native-functions",
+  "taps": {
+    "first": "33642b9249003cc8a91e80aa89121f4fc6e3b01e52c741e58a8ca554705fdaef",
+    "second": "83dc39211f7df27313ea64b637b5ff5b073c5e49c17d9ca545fdd861df69f859"
+  },
+  "test": "b6e2ee7643be837ab61eadd75166730d3700476489a028bb70dd061cfb25af34",
+  "verifier": "87afce88b7c29edeebcb4ef82f1b08a93a4706d8"
+}

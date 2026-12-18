@@ -1,0 +1,210 @@
+{
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "consumers": [
+    {
+      "clients": {
+        "ticket-fields": {
+          "emittedSha256": "b0923fc3c9f4b7c9836dc1f81cbbdd034a97d5e0f092c001b338ea7b6012546d",
+          "observed": {
+            "calls": 1,
+            "closed": true,
+            "received": 41,
+            "returned": 73,
+            "rollback": true,
+            "transferred": true
+          },
+          "sourceSha256": "38e24c5fdfa408eb448a63a9d55bcb9a7dac71b86251ea68e692a5c50f116997"
+        },
+        "ticket-positions": {
+          "emittedSha256": "7e8c2939c4d0806c081ec91f05ba06167ab3a6ae37a86aef5c7bfa40b82c1428",
+          "observed": {
+            "closed": true,
+            "retained": true,
+            "serial": "1237940039285380274899124231",
+            "staleRejected": true
+          },
+          "sourceSha256": "33ca509d8c4ce136d0f54f7c94caf9807cab7b1f15ca687c389db077c1162faa"
+        }
+      },
+      "directDependency": "@lean-bridge/owned-checked-records",
+      "receiptSha256": "d83b31d84c3a2419331ac226bfa252634f5216d73e9aa3ff39248f8cb1895c10",
+      "route": "ordinary-full",
+      "transitiveRuntime": {
+        "name": "@lean-bridge/runtime",
+        "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+      }
+    },
+    {
+      "clients": {
+        "ticket-positions": {
+          "emittedSha256": "e0cf723b0b971ee599e8acd5836e5fe99938576ae3b22d5768eca455e8a63e37",
+          "observed": {
+            "closed": true,
+            "retained": true,
+            "serial": "1237940039285380274899124231",
+            "staleRejected": true
+          },
+          "sourceSha256": "b7da7e506b710da6ff8d8306012a2f6790fc4c6e1c802395c9c05e37e3c17c8c"
+        },
+        "ticket-result-only": {
+          "emittedSha256": "ceb66edd0f1dc31e1b0b6c3952777c1db608a64e3a5f548c60f0a1cb6a0efe34",
+          "observed": {
+            "closed": true,
+            "inputAbsent": true,
+            "quota": "0",
+            "serial": "20"
+          },
+          "sourceSha256": "f7d73e8c564976dece631a9b212ade04f8171c9f137a22e0646040a98e11b0d9"
+        }
+      },
+      "directDependency": "@lean-bridge/owned-checked-records-result-only",
+      "receiptSha256": "7501169bc6afb4c60c4b21c5e8e16526ffa486adc664cc3d6b228f1b0877b5a2",
+      "route": "ordinary-result-only",
+      "transitiveRuntime": {
+        "name": "@lean-bridge/runtime",
+        "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+      }
+    },
+    {
+      "clients": {
+        "ticket-fields": {
+          "emittedSha256": "b0923fc3c9f4b7c9836dc1f81cbbdd034a97d5e0f092c001b338ea7b6012546d",
+          "observed": {
+            "calls": 1,
+            "closed": true,
+            "received": 41,
+            "returned": 73,
+            "rollback": true,
+            "transferred": true
+          },
+          "sourceSha256": "38e24c5fdfa408eb448a63a9d55bcb9a7dac71b86251ea68e692a5c50f116997"
+        },
+        "ticket-positions": {
+          "emittedSha256": "7e8c2939c4d0806c081ec91f05ba06167ab3a6ae37a86aef5c7bfa40b82c1428",
+          "observed": {
+            "closed": true,
+            "retained": true,
+            "serial": "1237940039285380274899124231",
+            "staleRejected": true
+          },
+          "sourceSha256": "33ca509d8c4ce136d0f54f7c94caf9807cab7b1f15ca687c389db077c1162faa"
+        }
+      },
+      "directDependency": "@lean-bridge/owned-checked-records",
+      "receiptSha256": "a528576387576cd086953c881a465f78fad5ddcedd51e50f7418cc98292a9646",
+      "route": "reviewed-full",
+      "transitiveRuntime": {
+        "name": "@lean-bridge/runtime",
+        "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+      }
+    },
+    {
+      "clients": {
+        "ticket-positions": {
+          "emittedSha256": "e0cf723b0b971ee599e8acd5836e5fe99938576ae3b22d5768eca455e8a63e37",
+          "observed": {
+            "closed": true,
+            "retained": true,
+            "serial": "1237940039285380274899124231",
+            "staleRejected": true
+          },
+          "sourceSha256": "b7da7e506b710da6ff8d8306012a2f6790fc4c6e1c802395c9c05e37e3c17c8c"
+        },
+        "ticket-result-only": {
+          "emittedSha256": "ceb66edd0f1dc31e1b0b6c3952777c1db608a64e3a5f548c60f0a1cb6a0efe34",
+          "observed": {
+            "closed": true,
+            "inputAbsent": true,
+            "quota": "0",
+            "serial": "20"
+          },
+          "sourceSha256": "f7d73e8c564976dece631a9b212ade04f8171c9f137a22e0646040a98e11b0d9"
+        }
+      },
+      "directDependency": "@lean-bridge/owned-checked-records-result-only",
+      "receiptSha256": "aa7bc689948869bed3d5e1b77ded573e4edd0880a6de932c44a4d97bd8585065",
+      "route": "reviewed-result-only",
+      "transitiveRuntime": {
+        "name": "@lean-bridge/runtime",
+        "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+      }
+    }
+  ],
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:b19b599a15c86778752d644cb6038f1401286212b6705ea49c833826f53bd2d3",
+      "bytes": 11307902,
+      "createdAt": "2026-11-29T01:28:01Z",
+      "expiresAt": "2026-12-29T01:28:00Z",
+      "id": 15289822233,
+      "name": "owned-javascript-wasm-95fcc027f5b7941499d9330eaa47421b88a88175",
+      "sha256": "b19b599a15c86778752d644cb6038f1401286212b6705ea49c833826f53bd2d3"
+    },
+    "conclusions": {
+      "job": "success",
+      "run": "success"
+    },
+    "createdAt": "2026-11-29T00:18:31Z",
+    "event": "workflow_dispatch",
+    "job": {
+      "completedAt": "2026-11-29T01:28:02Z",
+      "id": 141167933143,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Owned JavaScript and production Wasm runtime",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000082158",
+      "startedAt": "2026-11-29T00:18:35Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 46205751945,
+    "updatedAt": "2026-11-29T01:28:03Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/46205751945",
+    "workflow": ".github/workflows/owned-checked-record-npm-browser.yml"
+  },
+  "node": "v22.23.5",
+  "producer": {
+    "acceptanceLogSha256": "43e8562f7169c08cf689fc190465efc8e3aaba0be17b6275f7d0e7c09ff83547",
+    "kind": "owned-checked-record-hosted-replay",
+    "lane": "javascript",
+    "producerCommit": "95fcc027f5b7941499d9330eaa47421b88a88175",
+    "reportSha256": "acb33893c97287ed8cd7deeb29a1126e3b32494d145fd62afd563a665689822e",
+    "routes": [
+      {
+        "archiveBytes": 1795913,
+        "archives": 2,
+        "browserExecutions": 12,
+        "receiptSha256": "d83b31d84c3a2419331ac226bfa252634f5216d73e9aa3ff39248f8cb1895c10",
+        "route": "ordinary-full"
+      },
+      {
+        "archiveBytes": 1753230,
+        "archives": 2,
+        "browserExecutions": 12,
+        "receiptSha256": "7501169bc6afb4c60c4b21c5e8e16526ffa486adc664cc3d6b228f1b0877b5a2",
+        "route": "ordinary-result-only"
+      },
+      {
+        "archiveBytes": 1796910,
+        "archives": 2,
+        "browserExecutions": 12,
+        "receiptSha256": "a528576387576cd086953c881a465f78fad5ddcedd51e50f7418cc98292a9646",
+        "route": "reviewed-full"
+      },
+      {
+        "archiveBytes": 1755123,
+        "archives": 2,
+        "browserExecutions": 12,
+        "receiptSha256": "aa7bc689948869bed3d5e1b77ded573e4edd0880a6de932c44a4d97bd8585065",
+        "route": "reviewed-result-only"
+      }
+    ],
+    "schemaVersion": 1,
+    "tests": 5
+  },
+  "schemaVersion": 1,
+  "scope": "npm-owned-checked-records",
+  "typescript": "5.9.3"
+}

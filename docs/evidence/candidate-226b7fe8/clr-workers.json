@@ -1,0 +1,403 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "ffa5d04f3abc8d82607dfa82f8bd8c9d9af3634ffd15dbd2c9313fa1dee60057",
+  "control": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "inputs": {
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "config/cli-package.v1.json": "b09add4dc15c917a44d1d9c7e72bcefcc3733db09d9500d29aaa6860986f32e7",
+      "tests/fixtures/dotnet-host-workers/Installed.cs": "4bb58774589bdda1c793c23c2efd43741f536afe8d6326eb3f6fce337f127fd1",
+      "tests/fixtures/dotnet-host-workers/Workers.lean": "4949009a437faa0a484cdc50272476b2bc56d05457b06ca22910ce657fd46efb",
+      "tests/fixtures/dotnet-sync-io/Audit.cs": "aa5bb1391377472075d9ba816fdbf75f65973edac8ba7df44d80da38451a74f9",
+      "tests/fixtures/ruby-host-meter/Workshop.lean": "056ba7985a91f1d1ddb62f886fb9f217fa6131df939c7bc400886cb8db51b17e",
+      "tests/fixtures/ruby-host-meter/consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+      "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+      "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+      "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+      "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "tests/fixtures/ruby-host-meter/nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+      "tests/fixtures/ruby-host-meter/scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe",
+      "tests/helpers/dotnet-host-installed.mjs": "fd8ce3c4de17850b8a55a08e4c66bb50121baa97c4e192fcbc7ec271763c9c33",
+      "tests/helpers/dotnet-worker-packages.mjs": "b7e18a8f1b94fabbedd3d3401e198d6026cdcc026a057b2e6b3eb775698a514b",
+      "tests/helpers/dotnet-worker-project.mjs": "095f6c41cda1f06d3634e0b09da2f7e7c58cdd619963a9c05fef0d9b0f04e131",
+      "tests/helpers/dotnet-worker-release.mjs": "b0bdecc17f81ac873bca190a81f790112fcec04f78e2e4b8a4029fc3543a8101",
+      "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+      "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193"
+    },
+    "passes": {
+      "first": "a0ee981eb695bbf30a6a5a6d0fab32d84c241860d1ae717f272a13c5115fe168",
+      "second": "252f75bf8d4d8903a264a5e6ba10dd3ce81e86535a32a9ad4efc711fc52b2035"
+    },
+    "review": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+    "schemaVersion": 1,
+    "verifier": "c432aaec8e3619b8d186c06d232fa49bd513741b"
+  },
+  "hosted": {
+    "attempt": 1,
+    "job": 148222950994,
+    "run": 48280921856,
+    "uploads": {
+      "control": {
+        "bytes": 22222,
+        "digest": "sha256:f49b9d00dfe9c64f4fe7745ab649ba19f1e9f6719a333d298423e13a6b466f08",
+        "upload": 16272391231
+      },
+      "first-ordinary": {
+        "bytes": 51486452,
+        "digest": "sha256:a38fbd588264bd8e616673556c57044a27654c3d5adf546d7b454144d5e5ca3e",
+        "upload": 16270869297
+      },
+      "first-peer": {
+        "bytes": 51486206,
+        "digest": "sha256:4e03c87b7eb34b68990183a9fb2879521cb1235ca735a2c3441d5767b36eee1c",
+        "upload": 16272776536
+      },
+      "first-reviewed": {
+        "bytes": 51486563,
+        "digest": "sha256:658868b4b888f9f735c69147f50f8f2472aa6cc24f73cc8589a8f1bf7e5c6a09",
+        "upload": 16272081703
+      },
+      "second-ordinary": {
+        "bytes": 51486452,
+        "digest": "sha256:f43a216cb656bbfa871ba7fd46a012f53c63932dc852d5be9510f391ef73f913",
+        "upload": 16272596034
+      },
+      "second-peer": {
+        "bytes": 51486206,
+        "digest": "sha256:28f84b98b92406c12e7be5da5f0a15687e9a89d7c8b67c62145f7b956fa388b7",
+        "upload": 16272052904
+      },
+      "second-reviewed": {
+        "bytes": 51486563,
+        "digest": "sha256:f1497e7148fbe9cda0688748348941955cd7669016e6f1e7c32ce4e6f2f39169",
+        "upload": 16272931300
+      }
+    }
+  },
+  "log": "31aeeb33ec28258b9038731c66020da0e4f8dea89551f7f59ef1a3257be3f6dc",
+  "passes": {
+    "first": {
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51430311,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "0c1bdeb2b45460127f9bdea815b0b77c9dec395f88823fb9a315743bd734c9a0",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ba83d0c1e39766c5764ec19a178773e070a867b656023617bb94eb2d9bfbb5f9",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        },
+        "peer": {
+          "archive": {
+            "bytes": 51430113,
+            "path": "archives/Acme.Peer.1.0.0.nupkg",
+            "sha256": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          },
+          "binding": "02e0f8a4c1b4f37a987fe5c6f14a0d2d0d04419eb7b34023e498f692fb7c4309",
+          "component": "ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "dc80dcb0b1cc74e63c73b9cc916b96012ea966ab8d61bbea72cc207c553dfba5",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ed0e1e9a5f637098ed98b475b284fa032b3dfe3fcdb16ff2ffcb87ab555ff2af",
+          "publicIr": "2ab2e29e5544afde064c6ce0b4cec63992cf124cd8acf0440729090144367930",
+          "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+          "route": "peer",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "910e338f019027b22504d1d6a4617759466c97053aff04e14681917a841b7bf6"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51430360,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "70df3781f0ba9e792c3b42204d8951fad560277b62d8f8388145323c18e13305",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "24c8f2466b765a7fac34b917c9322d2f1ed8fda029fec5cf85c3045f4d539924",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        }
+      },
+      "results": [
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+              "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+              "route": "ordinary"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        },
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae",
+              "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+              "route": "reviewed"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        }
+      ],
+      "tap": "0b734623108106c0415afe41c0bf51ed98b382b7012cfd5cd9e8dc3e47d9ff1f"
+    },
+    "second": {
+      "packs": {
+        "ordinary": {
+          "archive": {
+            "bytes": 51430311,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "eb316c198db1f823e4a41d1f6aded816e0f484fe4cdbdca0ae6ad0ab0657294c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "212c44458dcd2cca6628ad97652fc84a9665f1868d7162496d9b6ae43a272553",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "0c1bdeb2b45460127f9bdea815b0b77c9dec395f88823fb9a315743bd734c9a0",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ba83d0c1e39766c5764ec19a178773e070a867b656023617bb94eb2d9bfbb5f9",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bfdf347515e87add3b27b8f5a6f8b86b6ab06c17b46cf222cce3b1ee3e1b9905"
+        },
+        "peer": {
+          "archive": {
+            "bytes": 51430113,
+            "path": "archives/Acme.Peer.1.0.0.nupkg",
+            "sha256": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb"
+          },
+          "binding": "02e0f8a4c1b4f37a987fe5c6f14a0d2d0d04419eb7b34023e498f692fb7c4309",
+          "component": "ef59ecdd9b25b340d6fbf77c907ebd7ed28c00c66a1fc8ecc0383eb51b6cf3ec",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "18f8478b90dcab1a65884050b105fee0bacfe99fbdd0ef38b7c498f07c0ccce2",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "dc80dcb0b1cc74e63c73b9cc916b96012ea966ab8d61bbea72cc207c553dfba5",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "ed0e1e9a5f637098ed98b475b284fa032b3dfe3fcdb16ff2ffcb87ab555ff2af",
+          "publicIr": "2ab2e29e5544afde064c6ce0b4cec63992cf124cd8acf0440729090144367930",
+          "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+          "route": "peer",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "910e338f019027b22504d1d6a4617759466c97053aff04e14681917a841b7bf6"
+        },
+        "reviewed": {
+          "archive": {
+            "bytes": 51430360,
+            "path": "archives/Acme.Workshop.1.0.0.nupkg",
+            "sha256": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae"
+          },
+          "binding": "f6ed5d802430bd59eb33ae059683fa6d5c4633cde2240a4d63d54640ac646775",
+          "component": "df5743029762bc5469b312b1995e6b47b895f6f9dd5a587b95cd1bb00986cc3c",
+          "contract": {
+            "box": "host:meter.Box",
+            "callback": "bridge:Retained_host3_Box_to_host3_Box",
+            "positions": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ]
+          },
+          "dll": "2f921a8eaddac09ac0b1486d9705229f2680d38d7b5fbe307a2c35d4c0a0c1f3",
+          "domain": {
+            "id": "ef6b387428873d4067c9b6d046754e2ea0ce7a40e2395dd286cdfa4a72bea0e9",
+            "library": "liblb_dotnet_host_f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.so",
+            "sha256": "a48c9924046f6d97f52cde05a1090e53d06175f05af8b61672561f2bc63e365c"
+          },
+          "elaboration": "70df3781f0ba9e792c3b42204d8951fad560277b62d8f8388145323c18e13305",
+          "ledger": {
+            "id": "e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d",
+            "library": "liblb_task_resources_e1400565777caf39f8c217049bcb1c5eb3ac961b355684638b66609746e8455d.so",
+            "sha256": "46542320726cca9d5018f7670aad6022df3f8710884ec8edc05854ff64d07c17"
+          },
+          "manifest": "24c8f2466b765a7fac34b917c9322d2f1ed8fda029fec5cf85c3045f4d539924",
+          "publicIr": "8f6794cb191b952a2f573e511cd4e41f140c2db56e2dbac55db4b40cf29379d8",
+          "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "tree": "bf372e6e79ab8143918a54dfd9d71950740e51420725b442b75bddaf3c3cd3a8"
+        }
+      },
+      "results": [
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "105339faca24b0dd8f76270b6195c014b7b0358865ed407ce10f3762561c7e85",
+              "receipt": "40fdd44031dbcd91088bf283b75e32307b34811b9833a47a7a2d36a0c28e9b3b",
+              "route": "ordinary"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        },
+        {
+          "consumers": [
+            "ab: retired native drain: 0 -> 0",
+            "ab: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "ba: retired native drain: 0 -> 0",
+            "ba: worker identity, callbacks, errors, cursors, cancellation, binding isolation and shared retirement",
+            "owner shutdown cancelled outstanding work; both bindings survived"
+          ],
+          "packages": [
+            {
+              "archive": "dd813aa7c3df90b497e8b7d2c83c08a27e8ca5bbcca440e68032c82a435200ae",
+              "receipt": "e56a6708c72324003e0b63faf2629c64fa632471ec5c37a696d24b1a8e2fba91",
+              "route": "reviewed"
+            },
+            {
+              "archive": "ca934ad41eb8051391d88db16a398be3d3d53ecdcae7d06cfebc954d89e8d0cb",
+              "receipt": "527e9cb158186a7017dd761debf18bc495834b67baa8fbb97ebb5c9466f76a69",
+              "route": "peer"
+            }
+          ]
+        }
+      ],
+      "tap": "4af92e89ed894bfba88d612978b5d36ae2e52ce1c0e4fa51b15fc9c60994de02"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-clr-worker-identity",
+  "verifier": "c432aaec8e3619b8d186c06d232fa49bd513741b"
+}

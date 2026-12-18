@@ -17,6 +17,8 @@ import { buildComponentNpmPackages } from "../../src/release/component-npm-packa
 import { verifyComponentPackageReceipt } from "../../src/release/component-package-receipt.mjs";
 import { startSiteServer } from "../../site/serve.mjs";
 import { browserFrameworkArchives } from "./type-corpus-browser.mjs";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
+import { observeInstalledBrowserDiagnostics } from "./installed-browser-diagnostics.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -103,6 +105,13 @@ Promise.all([worker, react]).then(([worker, react]) => { globalThis.scalarResult
 			try
 			{
 				const context = await browser.newContext({ serviceWorkers: "block" }), errors = [], traces = [];
+				const diagnostics = observeInstalledBrowserDiagnostics(context), assets = [], pending = [];
+				context.on("response", response => {
+					if(response.status() === 200 && response.url().endsWith(".wasm"))
+						pending.push(response.body().then(bytes => {
+							assets.push({ status: response.status(), sha256: sha256(bytes) });
+						}).catch(error => errors.push(error.message)));
+				});
 				await context.route("**/*", route => route.request().url().startsWith(server.url) ? route.continue() : route.abort());
 				const page = await context.newPage();
 				page.on("pageerror", error => errors.push(error.message));
@@ -111,10 +120,14 @@ Promise.all([worker, react]).then(([worker, react]) => { globalThis.scalarResult
 				try
 				{ await page.waitForFunction(() => globalThis.scalarResult || globalThis.scalarError, undefined, { timeout: fixture.browserTimeout ?? 30_000 }); }
 				catch(error)
-				{ error.message += `; page errors: ${JSON.stringify(errors)}; progress: ${JSON.stringify(traces)}`; throw error; }
+				{ error.message += `; engine: ${name}; page errors: ${JSON.stringify(errors)}; progress: ${JSON.stringify(traces)}`; throw error; }
 				assert.equal(await page.evaluate(() => globalThis.scalarError), undefined);
 				const result = await page.evaluate(() => globalThis.scalarResult);
 				assert.deepEqual(result, { page: expected, worker: expected, react: expected });
+				await Promise.all(pending);
+				await context.close();
+				await Promise.all(pending);
+				diagnostics.assertClean(assets);
 				assert.deepEqual(errors, []);
 				reports.push({ engine: name, version: browser.version(), result });
 			} finally
@@ -205,11 +218,12 @@ export const checkInstalledScalars = async (t, fixture) => {
 		const framework = browserNames.length ? await browserFrameworkArchives(root) : [];
 		const npm = await realpath(join(process.execPath, "../../bin/npm"));
 		await run(process.execPath, [npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", join(root, "empty-cache"), release.runtimeArchive, release.componentArchive, ...framework.map(item => join(root, item.archive))], root, { ...clean, PATH: bin });
-		const result = JSON.parse((await run(process.execPath, ["run.mjs"], root, clean)).stdout);
+		const result = JSON.parse((await runCorpusApplication(process.execPath, ["run.mjs"], root, clean)).stdout);
 		fixture.assertResult(result);
 		await writeFile(join(root, "index.ts"), fixture.typescript);
-		await run(process.execPath, [join(repository, "node_modules/typescript/lib/tsc.js"), "--strict", "--skipLibCheck", "false", "--target", "ES2022", "--module", "NodeNext", "--lib", "ES2022,DOM,ESNext.Disposable", "index.ts"], root, clean);
-		await run(process.execPath, ["index.js"], root, clean);
+		// A scratch directory below the repository must not inherit the site's ambient types.
+		await run(process.execPath, [join(repository, "node_modules/typescript/lib/tsc.js"), "--strict", "--skipLibCheck", "false", "--typeRoots", "./node_modules/@types", "--target", "ES2022", "--module", "NodeNext", "--lib", "ES2022,DOM,ESNext.Disposable", "index.ts"], root, clean);
+		await runCorpusApplication(process.execPath, ["index.js"], root, clean);
 		let documentation;
 		if(fixture.documentation)
 		{

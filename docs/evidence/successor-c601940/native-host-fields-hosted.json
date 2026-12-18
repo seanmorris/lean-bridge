@@ -1,0 +1,2835 @@
+{
+  "comparison": "6569bbe8e0718d6eba97efce538fd406a8ec8fa9ae0345af542024739cdba4e9",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 206813311,
+    "digest": "sha256:9a370b38315175ce94e7872a829d09b09f4f4cb40af539bfe2faac666a48a2e6",
+    "job": 150462419815,
+    "log": "c45e035dc188bd78ba5d854c85c61405b3a8af9de69872d29172391d9d5f2a07",
+    "run": 48921760126,
+    "upload": 16593467100
+  },
+  "passes": {
+    "first": [
+      {
+        "root": "0473f9f07e6e8b5812e5f7a08571e541e8273f4b17c1313fdf566034e25cf5bf",
+        "row": {
+          "archive": {
+            "bytes": 51351266,
+            "path": "archives/workshop-1.0.0-c.tar.gz",
+            "sha256": "7971082e222864152032a322bb2962e3e87dd9d0abcf17f3cd0ff6ab1d8db426"
+          },
+          "binding": "2c3eec4ff4b2442f5965e3095c918dbcf0ebb2924efb973459c933a97be2c237",
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "3a2b39ee44315101138e5c13fdb5a156705cc48795a827ef7cce28fe90df5afc",
+          "elaboration": "f8d14efd318bb4a17806e9bebd4f3a20bff123fca43d561cdd3c868225e69b18",
+          "header": "a456c2a6c5d90adac05e204c3a78333b3b054ed809cb60129948f0ad993ea068",
+          "host": "c",
+          "libraries": [
+            "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+            "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+          "manifest": "3fce7d849a4fee2a5c8db0ee90e0699ca8b55c5c8940c982650b28dbf0a5d53c",
+          "path": "ordinary-source",
+          "profile": "c",
+          "receipt": "9df0ac3bc3f127d434e4aa36ced4482b5b276697773debeb4083860343e4c24b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6",
+          "tree": "7d231b834a0b95d337bff47d12ffbe81cc8273834abd01eda1275028e7f50f36"
+        },
+        "selected": {
+          "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+          "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "7971082e222864152032a322bb2962e3e87dd9d0abcf17f3cd0ff6ab1d8db426",
+          "binaries": {
+            "config": "12c55535377f3c0c912a42df0be2d70149990ea3d934e0335bdc9d8c36276351",
+            "pkg": "9daa289c28804373906dfe6daa5a73d242d2ffabdb17a2d846ba8a0b9647d6af"
+          },
+          "binding": "2c3eec4ff4b2442f5965e3095c918dbcf0ebb2924efb973459c933a97be2c237",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+              "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+          },
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "manifest": "3fce7d849a4fee2a5c8db0ee90e0699ca8b55c5c8940c982650b28dbf0a5d53c",
+          "receipt": "9df0ac3bc3f127d434e4aa36ced4482b5b276697773debeb4083860343e4c24b",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      },
+      {
+        "root": "94849b5352ec93153c84396c133c91360de2746947e5a88a00e5b56a02af2423",
+        "row": {
+          "archive": {
+            "bytes": 51351319,
+            "path": "archives/workshop-1.0.0-c.tar.gz",
+            "sha256": "3c674b3645f828f6b3cd453d761db678f9708e085326a9e7262dbbda873eb321"
+          },
+          "binding": "38e4373b4d419ac761daf80fe357215004ebbcfe59ca9f629b9c6c7149f1eda4",
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "8c3dcde7aefdbb45e0c3d640b80688bfb36b217fdda98a116ef11f5556c3eedd",
+          "elaboration": "b7d4fbfdef261f611f32c17afa8b1ca6fc332b12b67b8bf02ef09dc79166ec16",
+          "header": "e7ddde075388a576ba3b963d60b9718db88d309b108a4cd5e90d1c134672bff0",
+          "host": "c",
+          "libraries": [
+            "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+            "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+          "manifest": "e94e78b11df94691b85e2bccd193b63775760c7991910fef9d718164b749a3bb",
+          "path": "reviewed-ir",
+          "profile": "c",
+          "receipt": "353306c6dcea604180916555022d167e1e007fb2802119b14ea237fe773ee920",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6",
+          "tree": "13613122d968d0247e0195312e52aaec8f93b5b62a26724a1c07ab48dc767b49"
+        },
+        "selected": {
+          "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+          "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "3c674b3645f828f6b3cd453d761db678f9708e085326a9e7262dbbda873eb321",
+          "binaries": {
+            "config": "cd15a6198276f31ddc8f8ab9ee0a8d3690e266e9506c5915ed503c73ab260aaf",
+            "pkg": "13f3f12064a262000fb02390e5e8d9d496d1ddda3953a3c65439043e0ef5de73"
+          },
+          "binding": "38e4373b4d419ac761daf80fe357215004ebbcfe59ca9f629b9c6c7149f1eda4",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+              "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+          },
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "manifest": "e94e78b11df94691b85e2bccd193b63775760c7991910fef9d718164b749a3bb",
+          "receipt": "353306c6dcea604180916555022d167e1e007fb2802119b14ea237fe773ee920",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      },
+      {
+        "root": "12177e65165f05ea489279d66530c6fa9e024399cc339b9126a738d8d382e98a",
+        "row": {
+          "archive": {
+            "bytes": 51773515,
+            "path": "archives/workshop-1.0.0-cpp.tar.gz",
+            "sha256": "6cec95a04d78936f6337758e61f0c1220d478e3033ec18df4501f118d919ea16"
+          },
+          "binding": "8ce0b8a7a0ddd227b7ca6acbee17c80b696bcb8cdb6788d2557ac89a8ca83484",
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "ecc2a2b28fc7058e381c738e17b22fef1687fb31e0dcf9d86204550504febd95",
+          "elaboration": "fb09ef066cd57c5edadddb751ee2852332ba706059584ca101253f171ea48c9d",
+          "header": "d245bf515cade9a23da90def7bf72de4cab9aadd56b1e98e788fcc4cd1f9ec22",
+          "host": "cpp",
+          "libraries": [
+            "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+            "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+          "manifest": "faf3bb4b898f87e299cb8e60125582c01a77f7fe9684b86e6853bc91cc232f15",
+          "path": "ordinary-source",
+          "profile": "cpp",
+          "receipt": "2e16a23854588435371d1c08f309f9ffc78fe7c9a67d6d1b3446aad2adf95629",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1",
+          "tree": "2ac73a829b76533bd692f340c45e54f729838041c3d67c4ba16ee415bc842d7e"
+        },
+        "selected": {
+          "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+          "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "6cec95a04d78936f6337758e61f0c1220d478e3033ec18df4501f118d919ea16",
+          "binaries": {
+            "config": "5c95a3697edb3e9795716a53c4f0c48174ce673f303beb500ccc3db106cb5f1b",
+            "pkg": "f0805a606624f2ac8bdda8073dd759e748a58b5f0fcaf2a3e7835b29328facd1"
+          },
+          "binding": "8ce0b8a7a0ddd227b7ca6acbee17c80b696bcb8cdb6788d2557ac89a8ca83484",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+              "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+          },
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "manifest": "faf3bb4b898f87e299cb8e60125582c01a77f7fe9684b86e6853bc91cc232f15",
+          "receipt": "2e16a23854588435371d1c08f309f9ffc78fe7c9a67d6d1b3446aad2adf95629",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      },
+      {
+        "root": "618e3b51b1f304e1c8bb40067e961318acf68625777fe37d4cb7717ca9121eae",
+        "row": {
+          "archive": {
+            "bytes": 51773560,
+            "path": "archives/workshop-1.0.0-cpp.tar.gz",
+            "sha256": "fdf4bd3f2a711a9ca2b05b62c94133ec36c98f545cda0511678e87cb22c245a9"
+          },
+          "binding": "071c1fcccee3f49d6137980ac1138ba83a02a3ba039cc0d2e9a9e06aac33f7fe",
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "bbc67cf6226620eb2294dde0776b92d7b3031702c4129679c9c921c637e59cbd",
+          "elaboration": "888fa807d3198ee64298b82a1fa09c752540ace2166f1fc665c5a9559550c8f7",
+          "header": "74388e1f7b41c402c1b793aa5acba1b06bec586fda4bc032ef8909a23ada1f4a",
+          "host": "cpp",
+          "libraries": [
+            "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+            "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+          "manifest": "3d2b6812d1e613e60e8e962e031ef15bb2254fa9363ffe292862dbf0db2b7793",
+          "path": "reviewed-ir",
+          "profile": "cpp",
+          "receipt": "128a34a080794e7f6c51d99398b2b4e4d53f8d54506b4bde467eb1dac25edb9d",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1",
+          "tree": "9411c3426acf1c7a89079e05d9f63c233f816b35e4608d1ef24d6c3bd402e62e"
+        },
+        "selected": {
+          "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+          "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "fdf4bd3f2a711a9ca2b05b62c94133ec36c98f545cda0511678e87cb22c245a9",
+          "binaries": {
+            "config": "b3bb635e93053faff626167b73aed885ced7a89743b9f4737ea992af9686462c",
+            "pkg": "8f3dca3a661e1e600ccab46868263a25599dbec510e147e4d1932af2d91e0d33"
+          },
+          "binding": "071c1fcccee3f49d6137980ac1138ba83a02a3ba039cc0d2e9a9e06aac33f7fe",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+              "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+          },
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "manifest": "3d2b6812d1e613e60e8e962e031ef15bb2254fa9363ffe292862dbf0db2b7793",
+          "receipt": "128a34a080794e7f6c51d99398b2b4e4d53f8d54506b4bde467eb1dac25edb9d",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      }
+    ],
+    "second": [
+      {
+        "root": "d607422908bcb56e671b44486cc50d270afa5bb571bc69793d57ce717e4aa758",
+        "row": {
+          "archive": {
+            "bytes": 51351266,
+            "path": "archives/workshop-1.0.0-c.tar.gz",
+            "sha256": "7971082e222864152032a322bb2962e3e87dd9d0abcf17f3cd0ff6ab1d8db426"
+          },
+          "binding": "2c3eec4ff4b2442f5965e3095c918dbcf0ebb2924efb973459c933a97be2c237",
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "3a2b39ee44315101138e5c13fdb5a156705cc48795a827ef7cce28fe90df5afc",
+          "elaboration": "f8d14efd318bb4a17806e9bebd4f3a20bff123fca43d561cdd3c868225e69b18",
+          "header": "a456c2a6c5d90adac05e204c3a78333b3b054ed809cb60129948f0ad993ea068",
+          "host": "c",
+          "libraries": [
+            "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+            "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+          "manifest": "3fce7d849a4fee2a5c8db0ee90e0699ca8b55c5c8940c982650b28dbf0a5d53c",
+          "path": "ordinary-source",
+          "profile": "c",
+          "receipt": "9df0ac3bc3f127d434e4aa36ced4482b5b276697773debeb4083860343e4c24b",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6",
+          "tree": "7d231b834a0b95d337bff47d12ffbe81cc8273834abd01eda1275028e7f50f36"
+        },
+        "selected": {
+          "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+          "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "7971082e222864152032a322bb2962e3e87dd9d0abcf17f3cd0ff6ab1d8db426",
+          "binaries": {
+            "config": "6b0fb97046a45fc021df2d2acda17c53f6d4b9ef4a462616140555ca7ceeeff8",
+            "pkg": "9daa289c28804373906dfe6daa5a73d242d2ffabdb17a2d846ba8a0b9647d6af"
+          },
+          "binding": "2c3eec4ff4b2442f5965e3095c918dbcf0ebb2924efb973459c933a97be2c237",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+              "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+          },
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "installed sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "manifest": "3fce7d849a4fee2a5c8db0ee90e0699ca8b55c5c8940c982650b28dbf0a5d53c",
+          "receipt": "9df0ac3bc3f127d434e4aa36ced4482b5b276697773debeb4083860343e4c24b",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "moved sdk/lib/liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_01f7a41c4202a34cf8a14bec635910778ae25d1f7d2abb501afecfa5931aa320.so": "ecda943883c12b48759c1e6612f8f643577545e0d886f59d462a59c832376bb4",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      },
+      {
+        "root": "b139b51d08f7630db7d7b3572f419c6554f3bf4a45e33439fba8d55720d43352",
+        "row": {
+          "archive": {
+            "bytes": 51351319,
+            "path": "archives/workshop-1.0.0-c.tar.gz",
+            "sha256": "3c674b3645f828f6b3cd453d761db678f9708e085326a9e7262dbbda873eb321"
+          },
+          "binding": "38e4373b4d419ac761daf80fe357215004ebbcfe59ca9f629b9c6c7149f1eda4",
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "8c3dcde7aefdbb45e0c3d640b80688bfb36b217fdda98a116ef11f5556c3eedd",
+          "elaboration": "b7d4fbfdef261f611f32c17afa8b1ca6fc332b12b67b8bf02ef09dc79166ec16",
+          "header": "e7ddde075388a576ba3b963d60b9718db88d309b108a4cd5e90d1c134672bff0",
+          "host": "c",
+          "libraries": [
+            "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+            "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+          "manifest": "e94e78b11df94691b85e2bccd193b63775760c7991910fef9d718164b749a3bb",
+          "path": "reviewed-ir",
+          "profile": "c",
+          "receipt": "353306c6dcea604180916555022d167e1e007fb2802119b14ea237fe773ee920",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6",
+          "tree": "13613122d968d0247e0195312e52aaec8f93b5b62a26724a1c07ab48dc767b49"
+        },
+        "selected": {
+          "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+          "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "3c674b3645f828f6b3cd453d761db678f9708e085326a9e7262dbbda873eb321",
+          "binaries": {
+            "config": "173de39ee1a4b4e32e4de45c22e0264c049c482a2924f78c2f6f9edd9a66128f",
+            "pkg": "13f3f12064a262000fb02390e5e8d9d496d1ddda3953a3c65439043e0ef5de73"
+          },
+          "binding": "38e4373b4d419ac761daf80fe357215004ebbcfe59ca9f629b9c6c7149f1eda4",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+              "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+              "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+          },
+          "caller": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "installed sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "installed sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "manifest": "e94e78b11df94691b85e2bccd193b63775760c7991910fef9d718164b749a3bb",
+          "receipt": "353306c6dcea604180916555022d167e1e007fb2802119b14ea237fe773ee920",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "moved sdk/lib/liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "moved sdk/lib/liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_c_host_90bdf527ffd31933658b14897a1ba4184634256e1f1ce7dd6344aa2898cf812f.so": "9f266bce7ab605e483007a26c919d7022d27dd74d432be1eee7d3ddb76b2269c",
+                "liblb_c_host_domain_af80a32e579756d4c85a5f44b731cb1170df72b44382aafa3ef59de94d1f4b23.so": "eb7afc66d2786b8e291c92440cbfc3ca9d16b3d4606a971e4177d48a2329d103",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "f44332a62754c3087cd464193c0282626f047842f639ff7ea45637d547a609d6"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      },
+      {
+        "root": "15b2811c4f384f98580f858a6d3bbc835bcb87ae2634d8bb3d28b33bada3ccbc",
+        "row": {
+          "archive": {
+            "bytes": 51773515,
+            "path": "archives/workshop-1.0.0-cpp.tar.gz",
+            "sha256": "6cec95a04d78936f6337758e61f0c1220d478e3033ec18df4501f118d919ea16"
+          },
+          "binding": "8ce0b8a7a0ddd227b7ca6acbee17c80b696bcb8cdb6788d2557ac89a8ca83484",
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "ecc2a2b28fc7058e381c738e17b22fef1687fb31e0dcf9d86204550504febd95",
+          "elaboration": "fb09ef066cd57c5edadddb751ee2852332ba706059584ca101253f171ea48c9d",
+          "header": "d245bf515cade9a23da90def7bf72de4cab9aadd56b1e98e788fcc4cd1f9ec22",
+          "host": "cpp",
+          "libraries": [
+            "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+            "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+          "manifest": "faf3bb4b898f87e299cb8e60125582c01a77f7fe9684b86e6853bc91cc232f15",
+          "path": "ordinary-source",
+          "profile": "cpp",
+          "receipt": "2e16a23854588435371d1c08f309f9ffc78fe7c9a67d6d1b3446aad2adf95629",
+          "route": "ordinary",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1",
+          "tree": "2ac73a829b76533bd692f340c45e54f729838041c3d67c4ba16ee415bc842d7e"
+        },
+        "selected": {
+          "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+          "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "6cec95a04d78936f6337758e61f0c1220d478e3033ec18df4501f118d919ea16",
+          "binaries": {
+            "config": "14821b4285f0aab5ea692bf480f6eca77c34b71a3ba482537b63af4baf2ff6c7",
+            "pkg": "867453c79fce454666ab50cddde48a6acf2597700448f8aee08f6dd0d086b3fa"
+          },
+          "binding": "8ce0b8a7a0ddd227b7ca6acbee17c80b696bcb8cdb6788d2557ac89a8ca83484",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+              "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+          },
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "installed sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "manifest": "faf3bb4b898f87e299cb8e60125582c01a77f7fe9684b86e6853bc91cc232f15",
+          "receipt": "2e16a23854588435371d1c08f309f9ffc78fe7c9a67d6d1b3446aad2adf95629",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "moved sdk/lib/liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_b437536dbe50647a1ccc9c403def3fc1c11b5723ba9a04fd1f0eb900a1edf49a.so": "6d43f63bab2470612b88293d68642a675b8c3ec6679482d82d3d203a7185c41c",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      },
+      {
+        "root": "446c453c93c6b3a7cfc8b188e68557149e830d872b24ac06202e4001828970fe",
+        "row": {
+          "archive": {
+            "bytes": 51773560,
+            "path": "archives/workshop-1.0.0-cpp.tar.gz",
+            "sha256": "fdf4bd3f2a711a9ca2b05b62c94133ec36c98f545cda0511678e87cb22c245a9"
+          },
+          "binding": "071c1fcccee3f49d6137980ac1138ba83a02a3ba039cc0d2e9a9e06aac33f7fe",
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "checks": [
+            "two-original-owners",
+            "copied-payload",
+            "rejected-call",
+            "partial-output-reclaimed",
+            "surviving-owner"
+          ],
+          "document": "bbc67cf6226620eb2294dde0776b92d7b3031702c4129679c9c921c637e59cbd",
+          "elaboration": "888fa807d3198ee64298b82a1fa09c752540ace2166f1fc665c5a9559550c8f7",
+          "header": "74388e1f7b41c402c1b793aa5acba1b06bec586fda4bc032ef8909a23ada1f4a",
+          "host": "cpp",
+          "libraries": [
+            "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+            "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+            "liblean_bridge_native.so",
+            "libleanshared.so"
+          ],
+          "library": "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+          "manifest": "3d2b6812d1e613e60e8e962e031ef15bb2254fa9363ffe292862dbf0db2b7793",
+          "path": "reviewed-ir",
+          "profile": "cpp",
+          "receipt": "128a34a080794e7f6c51d99398b2b4e4d53f8d54506b4bde467eb1dac25edb9d",
+          "route": "reviewed",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1",
+          "tree": "9411c3426acf1c7a89079e05d9f63c233f816b35e4608d1ef24d6c3bd402e62e"
+        },
+        "selected": {
+          "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+          "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "trial": {
+          "archive": "fdf4bd3f2a711a9ca2b05b62c94133ec36c98f545cda0511678e87cb22c245a9",
+          "binaries": {
+            "config": "89645452bc00ff1efcde8e5bbfbd5e0f8823d20583cd9d392a4c2c65044aae32",
+            "pkg": "bf43b0ea9b4a00de931c8244f0c53f6e3d29095ce89eabca307a14ddc871e366"
+          },
+          "binding": "071c1fcccee3f49d6137980ac1138ba83a02a3ba039cc0d2e9a9e06aac33f7fe",
+          "buildTree": {
+            "checks": [
+              "two-original-owners",
+              "copied-payload",
+              "rejected-call",
+              "partial-output-reclaimed",
+              "surviving-owner"
+            ],
+            "componentOrder": [
+              "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+            ],
+            "exit": 0,
+            "initialized": [
+              "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+              "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "installed sdk/lib/liblean_bridge_native.so",
+              "installed sdk/lib/libleanshared.so"
+            ],
+            "providers": {
+              "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+              "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+          },
+          "caller": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+          "installed": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "installed sdk/lib/liblean_bridge_native.so",
+                "installed sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "installed sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "installed sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "manifest": "3d2b6812d1e613e60e8e962e031ef15bb2254fa9363ffe292862dbf0db2b7793",
+          "receipt": "128a34a080794e7f6c51d99398b2b4e4d53f8d54506b4bde467eb1dac25edb9d",
+          "relocated": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            },
+            "pkg": {
+              "checks": [
+                "two-original-owners",
+                "copied-payload",
+                "rejected-call",
+                "partial-output-reclaimed",
+                "surviving-owner"
+              ],
+              "componentOrder": [
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so"
+              ],
+              "exit": 0,
+              "initialized": [
+                "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "moved sdk/lib/liblean_bridge_native.so",
+                "moved sdk/lib/libleanshared.so"
+              ],
+              "providers": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "moved sdk/lib/liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "moved sdk/lib/liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "liblb_cpp_host_36a0151d651f8b8b324ad8533d41938c822051dadbf1bbc041545aee1b88abc3.so": "4705f4e0d54b3994723e3405a701e8edd26fa51e7eb2489733bd24616b507cc5",
+                "liblb_cpp_host_domain_67bc05209281abc794f31902cb0ce9494085b4c539b6c2426f911d55f32cb00f.so": "c200ff67c7158f67428825910581e7cc4f02f574c42054710783a5a2800cf124",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "31d582987dad4b9d1c8c4283946d5a4805c8c6f9e26ae94ec69d8ed6735db2b1"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      }
+    ]
+  },
+  "positions": [
+    "c/host-object/ordinary-source/field",
+    "c/host-object/reviewed-ir/field",
+    "cpp/host-object/ordinary-source/field",
+    "cpp/host-object/reviewed-ir/field"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "successor-installed-host-fields",
+  "verifier": "c0c4249fc6097cb01cc5b1e6bc9887e3382574c0"
+}

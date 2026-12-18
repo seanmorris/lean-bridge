@@ -1,0 +1,133 @@
+{
+  "parent": "6dd74edbfc170525d411c9e588a05eb91455af1bf47841a145e67aab6ee4326a",
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": [
+    {
+      "clients": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "1361129467683753853853498429727072845831\narg0.word was rejected by NestedCheckedRecords.mkWord\narg0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "relocated": "1361129467683753853853498429727072845831\narg0.word was rejected by NestedCheckedRecords.mkWord\narg0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "e6f7143f140348e5f0ccb6e20274c1517e134a3c6ef06acde4115c454bbf9436"
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "1361129467683753853853498429727072845831\narg0.word was rejected by NestedCheckedRecords.mkWord\narg0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "relocated": "1361129467683753853853498429727072845831\narg0.word was rejected by NestedCheckedRecords.mkWord\narg0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "35ff14fd0054592727ffa67e4761198c181ac30864f53fafd1988948e2a9acd1"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "78da08a837c30154c930ee583d0a46fad21b382c9802de4d338435dec4f20a4f"
+        }
+      },
+      "origin": "f37fbf20c42a2687aa54f2cfb4ca13c0d437ad7e93963426ed35024f516ed6b2",
+      "route": "ordinary",
+      "site": {
+        "constructor": "NestedCheckedRecords.mkWord",
+        "enclosing": "NestedCheckedRecords.mkPacket",
+        "field": "word",
+        "record": "NestedCheckedRecords.Packet",
+        "site": "NestedCheckedRecords.first"
+      }
+    },
+    {
+      "clients": {
+        "java": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "1361129467683753853853498429727072845831\nvalue0.word was rejected by NestedCheckedRecords.mkWord\nvalue0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "relocated": "1361129467683753853853498429727072845831\nvalue0.word was rejected by NestedCheckedRecords.mkWord\nvalue0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "ebfd2f21ed6e6e9d5252aa80c236582f24b8332b2d051bf5bc7cc1572781ac6d"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "de94b2d56115e37e3d77aaf2e0c8abebf260fcfc5a17a2563052573bc70c9a7b"
+        },
+        "kotlin": {
+          "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "installed": "1361129467683753853853498429727072845831\nvalue0.word was rejected by NestedCheckedRecords.mkWord\nvalue0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "relocated": "1361129467683753853853498429727072845831\nvalue0.word was rejected by NestedCheckedRecords.mkWord\nvalue0 was rejected by NestedCheckedRecords.mkPacket\n1361129467683753853853498429727072845831\n",
+          "resolution": {
+            "closure": {
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar": "ebfd2f21ed6e6e9d5252aa80c236582f24b8332b2d051bf5bc7cc1572781ac6d"
+            },
+            "consumerPom": "4a65be91277cdb634f71c99301cd9905f751559d34eea4affbe270d30a727005",
+            "direct": [
+              "org.leanbridge:nestedcheckedrecords:1.0.0"
+            ],
+            "installedPom": "ebe7c3a2fe1d4228a68bf6f2344e87961c874331f8b9d86ad5afb61f70fc1f18",
+            "paths": [
+              "org/leanbridge/nestedcheckedrecords/1.0.0/nestedcheckedrecords-1.0.0.jar",
+              "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+              "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+            ],
+            "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+            "seedFiles": 460
+          },
+          "source": "6057cf54210a18a705be028a84b542546dfdb3e8cb98605a1b3f156bc9424ae4"
+        }
+      },
+      "origin": "7627a0293e1f43956791d6b97cc7c5152945daa58868103e4dc79a0562120e00",
+      "route": "reviewed",
+      "site": {
+        "constructor": "NestedCheckedRecords.mkWord",
+        "enclosing": "NestedCheckedRecords.mkPacket",
+        "field": "word",
+        "record": "NestedCheckedRecords.Packet",
+        "site": "NestedCheckedRecords.first"
+      }
+    }
+  ],
+  "scope": "stock-maven-subtype-fields"
+}

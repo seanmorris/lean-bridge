@@ -1,0 +1,792 @@
+{
+  "compiler": "3cce483245a32f2de82ec1a24c068231da684a8b4cb96bf6c01edf0e177d601e",
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "reference": "b206597083ecec1bed14c7d4715bd1cdd4ee1f98e38a8e9f5c5e2b84400759b7",
+  "route": "ordinary-source",
+  "schemaVersion": 1,
+  "scope": "stock-php-wasm-callback-author",
+  "stage": "ea1558905316acf831bf3e7c33a1846b2012b0f9b5dfee94f1aee34ef9bcf429",
+  "stock": {
+    "composer": {
+      "direct": {
+        "lean-bridge-callbacksubtypes/wasm": "1.0.0"
+      },
+      "packages": {
+        "brick/math": {
+          "shasum": "e20e8331979e666b341940339c75f2fb0e9244ea",
+          "version": "1.0.0"
+        },
+        "lean-bridge-callbacksubtypes/wasm": {
+          "shasum": "36ad4eb931bad4bd17257784f2b0c505e57686a8",
+          "version": "1.0.0"
+        }
+      }
+    },
+    "drivers": {
+      "browser.mjs": "131bb94535ea817056a1218fd74a7a77ba21675e3e7abe4bd86ab75057cc4301",
+      "driver.mjs": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+      "node.mjs": "49fb787db69cff257d85dde2275449a0010897c73fc6e928e371859662ec960a"
+    },
+    "installed": {
+      "boundary": {
+        "chromium": "c008d3aaab72eaee5685af17f4356df61160d7e4f2fc51472f99882dc8b0ed29",
+        "executions": [
+          {
+            "at": "chromium/bundled/lazy/strict",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/lazy/weak",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/strict",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/weak",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/strict",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/weak",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/strict",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/weak",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/strict",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/weak",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/strict",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/weak",
+            "observation": {
+              "php": "8.4.1",
+              "probes": [
+                {
+                  "control": "host-reply",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "invalid-recovery",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "actual-reply-rejection",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "later-call-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-host",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "closure-input-refusal",
+                  "outcome": "refused"
+                },
+                {
+                  "control": "closure-input-recovery",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure",
+                  "outcome": "accepted"
+                },
+                {
+                  "control": "mixed-closure-refusal",
+                  "outcome": "refused"
+                }
+              ],
+              "word_bits": 32
+            }
+          }
+        ],
+        "phases": "867cad980a60bf9b7636a660f2e90b60951ddc601d6ef07c70fab01eb1943ad1",
+        "program": "fae09f7c99f47632a0b6f31830410024293ca9f7baf835968d7d16d6d98692f5",
+        "served": "bb3fb4f1da5165808a6caecfb1a8c710248b5418282def0e9c45014ab1edf212"
+      },
+      "original": {
+        "chromium": "c008d3aaab72eaee5685af17f4356df61160d7e4f2fc51472f99882dc8b0ed29",
+        "executions": [
+          {
+            "at": "chromium/bundled/lazy/strict",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/lazy/weak",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/strict",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "chromium/bundled/startup/weak",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/strict",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/lazy/weak",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/strict",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/composer/startup/weak",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/strict",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/lazy/weak",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/strict",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          },
+          {
+            "at": "node/embedded/startup/weak",
+            "observation": {
+              "callback_calls": 8,
+              "checks": 28,
+              "php": "8.4.1",
+              "rejections": 9,
+              "word_bits": 32
+            }
+          }
+        ],
+        "phases": "867cad980a60bf9b7636a660f2e90b60951ddc601d6ef07c70fab01eb1943ad1",
+        "program": "27cd871f5893b08677797e508c347044d5e262cd570a1b65e1a4b552b4cf1355",
+        "served": "a20f308e30df01ba2883477ca0851c33a3b413f932c70c86dc3a7ac8a2d65627"
+      }
+    },
+    "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+    "npm": {
+      "direct": {
+        "lean-bridge-callbacksubtypes-wasm": "1.0.0"
+      },
+      "packages": {
+        "@lean-bridge/php-wasm-copied-runtime": {
+          "archive": "17edc9f7fae09b25a12e61223d5aea486bc065846305e3017741b3a0c3eefa84",
+          "dependencies": {},
+          "files": "6f3af5052e6f975dc27d2ea8ba321cb104c769f4095738a461c372a2093da996",
+          "integrity": "sha512-H8p27aUQEj+3jaGvueejN8ksONluViS9E13CewP7iDXRUgZlomouVrtljiGIaxYhY4U/c4+l8oZO7XWZ2KwPuA==",
+          "version": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+        },
+        "lean-bridge-callbacksubtypes-wasm": {
+          "archive": "c134c3b383e7eaded2ff7978cc89e673c5f7da1fc39368f9f1c067cc16e117c8",
+          "dependencies": {
+            "@lean-bridge/php-wasm-copied-runtime": "0.0.0-copied1.fe57ac3318b8edca719f48efd69d2c24d61a12a26433230773d1b18a09a47302"
+          },
+          "files": "b8c1532b6f3b570eeec1c109112669bced84af0660d3c38e965cc8285346e081",
+          "integrity": "sha512-6OgvcfM/tLrXAI2qhRzRENHlSZ3TKYY3ShMiCiu+2ebTMvOy++If86KJpaNhFJrvX5ZcH0GAFGza2k7kaIIAsw==",
+          "version": "1.0.0"
+        },
+        "php-wasm": {
+          "archive": "b363674a16c557719098484d846a4f192a95226dd19b0e3cb244c81c24a73d9e",
+          "dependencies": {},
+          "files": "a2c620c7d40442ce564ea24b8993936744cefbc4afe741259c3a94e28e447e23",
+          "integrity": "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw==",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "receipt": "1638606053d71b53e050d3590b35ed42f93faa52210eac43c946af63a12d9d78",
+    "relocated": "f1d81ee2e41b965f0605219c61d8a9260f5f508ee2da632b0307fe698d2e911b",
+    "tree": "80ed24e93e5004b7ed9f7e0032177fc5b6c2f99dfad9a4df855ef4feef96a507"
+  },
+  "suite": "subtype"
+}

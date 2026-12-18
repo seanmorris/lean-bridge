@@ -1,0 +1,1058 @@
+{
+  "comparison": "5a8c43152cbf885c3089301520d4d539037f2c332ed288e586feb0b38d90996a",
+  "fresh": {
+    "perl": [
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "36",
+            "archname": "x86_64-linux-thread-multi",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "define",
+            "uselongdouble": "",
+            "usemultiplicity": "define",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.36.3-threaded",
+          "files": "6972132007d11b02b49052cedae340f56ef61a229579b14f853ad1e2f6d74774",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "interpreter": {
+            "configuration": "5.36.3-threaded",
+            "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.36.3"
+            }
+          },
+          "mode": "prebuilt-only",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "prebuilt-xs",
+              "receipt": "f4a8bff562f3a7ea056e5d5b63cfabbfc30d497209ab79c0416a6da27a608562",
+              "trace": "3838874356e937048d488c256fba6ab62f1278304c533173af163e8469118d78"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+              "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      },
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "36",
+            "archname": "x86_64-linux-thread-multi",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "define",
+            "uselongdouble": "",
+            "usemultiplicity": "define",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.36.3-threaded",
+          "files": "bd7bed79be61b3f80f506baf00f64bb4c60bed81e5ac81ad027cffe8348cbf33",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "interpreter": {
+            "configuration": "5.36.3-threaded",
+            "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.36.3"
+            }
+          },
+          "mode": "build-xs",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "generated-xs-only",
+              "receipt": "508fa464e702fc93780ec5b95852419acb9a5e8a912e6a7fee66e8d7298f64d6",
+              "trace": "27a446705a715943e481427be4c93b5f3ad9a17652241cbb24445ac53024d6f5"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "aa1f5f8be6e94b407981c6ed6dbb13ca7b8593ce8eea8f4b94f391d716977606",
+              "trace": "43f7a3d1b900ed06593a137eb2378bcd3d8002c1c31489eb35dccb1c0f497651"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      },
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "36",
+            "archname": "x86_64-linux",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "",
+            "uselongdouble": "",
+            "usemultiplicity": "",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.36.3-unthreaded",
+          "files": "92ceb223418b2a8a2008adfc31168c58b5b1b0463381254a0dce8893b521cc50",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "interpreter": {
+            "configuration": "5.36.3-unthreaded",
+            "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.36.3"
+            }
+          },
+          "mode": "prebuilt-only",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "prebuilt-xs",
+              "receipt": "7ece06107438a02e47baf7af745f4929325a0dd0aaa488640b8d14e4fcf83637",
+              "trace": "c9d0e4b6b41a880d1d2c8c71ddccdc59679dd8a4e6aaee53f36c1b5f3d27ca99"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+              "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      },
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "36",
+            "archname": "x86_64-linux",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "",
+            "uselongdouble": "",
+            "usemultiplicity": "",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.36.3-unthreaded",
+          "files": "3a83b937efe2004e92c3b868b500ca93269ada38577f4d84fca293b04cc16c63",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "interpreter": {
+            "configuration": "5.36.3-unthreaded",
+            "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.36.3"
+            }
+          },
+          "mode": "build-xs",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.36.3"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "generated-xs-only",
+              "receipt": "d008db4f788ccd1ec31bdc0907f970047065818805c65a41e51d9e8361239c19",
+              "trace": "02ec9725bcd8a151a81717782e5e7d92ceff687fc95f08088fe73dbdb7d93be8"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "e0c7659dc1aa3cd4a6fb6b196438a27b938738d5917cc6b105b9c1c7c700cde8",
+              "trace": "2e560636168471e29f7aac170235897ac5daf6e6d3b983779a2cda3fe240395d"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      },
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "38",
+            "archname": "x86_64-linux-thread-multi",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "define",
+            "uselongdouble": "",
+            "usemultiplicity": "define",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.38.2-threaded",
+          "files": "c36b14ea5cf8abe61634d8cf4a1a2bab6986e215be501ce6789e877ea8368844",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "interpreter": {
+            "configuration": "5.38.2-threaded",
+            "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.38.2"
+            }
+          },
+          "mode": "prebuilt-only",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "prebuilt-xs",
+              "receipt": "80210786ec99baa72aa6daf677592335ce875bd5070a0e28d64ad67791740c48",
+              "trace": "45fec7da4b5e6329aa8744fcd7e475ec0cfbd96417390e11c55c27d460441d27"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+              "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      },
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "38",
+            "archname": "x86_64-linux-thread-multi",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "define",
+            "uselongdouble": "",
+            "usemultiplicity": "define",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.38.2-threaded",
+          "files": "40753ddde3fef0a1a8607724d6d92c861ffcce5eeb854e1fb6a5f2acea1a81c3",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "interpreter": {
+            "configuration": "5.38.2-threaded",
+            "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+            "identity": {
+              "archname": "x86_64-linux-thread-multi",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": "define",
+              "usemultiplicity": "define",
+              "version": "5.38.2"
+            }
+          },
+          "mode": "build-xs",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux-thread-multi/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "generated-xs-only",
+              "receipt": "c98b7f06b76ab732ebab4c4b399f99d9acc515b318bbb693aeea6f1f69bdc690",
+              "trace": "c769723a649b7562f8fa73790fb75de61fe1f45153033bbd8a408f4b8ed09425"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "70baa8b62e20f8a5d4c10ba9a12ef7a5974eafe7d630a26dfc39efdb355e637a",
+              "trace": "a9c7ef3f4fac8bef9a808e9feadfcbd46a39e3285f744ee7dbf78d6747c20ee3"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      },
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "38",
+            "archname": "x86_64-linux",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "",
+            "uselongdouble": "",
+            "usemultiplicity": "",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.38.2-unthreaded",
+          "files": "896694b56ad33882fba9e4bc1cea4c623a2b6f934472b17f7a2d7206382a1f97",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "interpreter": {
+            "configuration": "5.38.2-unthreaded",
+            "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.38.2"
+            }
+          },
+          "mode": "prebuilt-only",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "prebuilt-xs",
+              "receipt": "f8574bb4c3912a3362fba533dd0bb0a96e32784bcf15412ab4589c0caceba12f",
+              "trace": "cff20ab2231081ca45f6e76b75b1c6aae39f322b3e7726402a1c0ecc72f79bae"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "prebuilt-xs",
+              "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+              "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      },
+      {
+        "proof": {
+          "entries": [
+            {
+              "dist": "LeanBridge-HostNullDemo-1.000",
+              "file": "L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "module": "LeanBridge::HostNullDemo",
+              "path": "archives/LeanBridge-HostNullDemo-1.000.tar.gz",
+              "role": "component",
+              "sha256": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "version": "1.000"
+            },
+            {
+              "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+              "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "module": "LeanBridge::Runtime",
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "role": "runtime",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+          "index": "7968c9ed099b3ecae79003ad4bf53d14b2ab64fedc444a854843a8cc774ae60e",
+          "installed": [
+            "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+            "LeanBridge-HostNullDemo-1.000"
+          ],
+          "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+          "output": "--> Working on LeanBridge::HostNullDemo\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-HostNullDemo-1.000.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-HostNullDemo-1.000 ... OK\nBuilding and testing LeanBridge-HostNullDemo-1.000 ... OK\nSuccessfully installed LeanBridge-HostNullDemo-1.000\n2 distributions installed\n",
+          "requested": [
+            "LeanBridge::HostNullDemo"
+          ],
+          "source": "6b17d4748bf6cb229f8a9b889489cd65871c33b060f4d3caf0bd9864e6213b23"
+        },
+        "row": {
+          "abi": {
+            "api_revision": "5",
+            "api_subversion": "0",
+            "api_version": "38",
+            "archname": "x86_64-linux",
+            "binary_options": [],
+            "byteorder": "12345678",
+            "ivsize": "8",
+            "longsize": "8",
+            "nvsize": "8",
+            "nvtype": "double",
+            "ptrsize": "8",
+            "quadkind": "2",
+            "use64bitall": "define",
+            "use64bitint": "define",
+            "useithreads": "",
+            "uselongdouble": "",
+            "usemultiplicity": "",
+            "useperlio": "define",
+            "usequadmath": "",
+            "uvsize": "8"
+          },
+          "caller": "29fbabeddb05857f436d4e79484ab58679fa08dfde997cf61ea4cb8d237da3d0",
+          "configuration": "5.38.2-unthreaded",
+          "files": "aeca6601d86260785854a1dc482af3f006f0f8dfb88e9e25bb75236ea47396b1",
+          "first": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "interpreter": {
+            "configuration": "5.38.2-unthreaded",
+            "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+            "identity": {
+              "archname": "x86_64-linux",
+              "ivsize": "8",
+              "ptrsize": "8",
+              "useithreads": null,
+              "usemultiplicity": null,
+              "version": "5.38.2"
+            }
+          },
+          "mode": "build-xs",
+          "relocated": {
+            "api": "installed/lib/perl5/x86_64-linux/LeanBridge/HostNullDemo.pm",
+            "checks": 36,
+            "perl": "v5.38.2"
+          },
+          "resolution": "68d4b9090c6dd890c5192b3e3df0aecf28dfa818828b3c1628ada8ae1887cc15",
+          "traces": {
+            "component": {
+              "archive": "167791c1eed103af4c684669d334e0e81e1b309fa2c79c1094bdc38b270cd94a",
+              "operation": "generated-xs-only",
+              "receipt": "40295fbea8948c74c9c0ef49796b301a7ea62fba225edc33404d53bc4dec9bc0",
+              "trace": "5fccc8e16215dc31bba6f9f4308714f0d07c6cfd8138323e706a1f1b6836d623"
+            },
+            "runtime": {
+              "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+              "operation": "generated-xs-only",
+              "receipt": "a1bead9b22829318efdbb18015e558175cb0b52871c05b2b0af172d3dc969fc0",
+              "trace": "148c4e254b41e4f4e1b9d93d70f49e440d7708fea74a84901f8cb6fafa27045a"
+            }
+          }
+        },
+        "tools": [
+          "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+          "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+        ]
+      }
+    ],
+    "python": [
+      {
+        "archive": "756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544",
+        "caller": "140cb9e325019d811bd4dbfca42805c81e9363742d22ddd211b5f1d762f4b96f",
+        "closure": {
+          "baselineSha256": "541424846b51509e9bfcced5baf944765c5ecffcfbd6b7bb4dbb1e4890da0d05",
+          "environmentSha256": "351b3beec80026eef0800efa1eb593695fd5b4a10b27204226c28d1c3cc4bf2c",
+          "interpreterSha256": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+          "python": "3.11.18"
+        },
+        "first": {
+          "api": "venv/lib/python3.11/site-packages/lean_host_null_demo/__init__.py",
+          "checks": 36,
+          "python": "3.11.18"
+        },
+        "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+        "relocated": {
+          "api": "venv/lib/python3.11/site-packages/lean_host_null_demo/__init__.py",
+          "checks": 36,
+          "python": "3.11.18"
+        },
+        "resolution": {
+          "archive": "756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544",
+          "file": "host_null_demo_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "manager": "pip",
+          "report": {
+            "environment": {
+              "implementation_name": "cpython",
+              "implementation_version": "3.11.18",
+              "os_name": "posix",
+              "platform_machine": "x86_64",
+              "platform_python_implementation": "CPython",
+              "platform_release": "7.2.15+deb14-amd64",
+              "platform_system": "Linux",
+              "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+              "python_full_version": "3.11.18",
+              "python_version": "3.11",
+              "sys_platform": "linux"
+            },
+            "install": [
+              {
+                "download_info": {
+                  "archive_info": {
+                    "hash": "sha256=756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544",
+                    "hashes": {
+                      "sha256": "756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544"
+                    }
+                  },
+                  "url": "file:///wheelhouse/host_null_demo_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                },
+                "is_direct": false,
+                "is_yanked": false,
+                "metadata": {
+                  "description": "# lean_host_null_demo\n\nInstall the prepared platform wheel and import lean_host_null_demo. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_host_null_demo.call_host: lean:HostNullDemo.callHost\n- lean_host_null_demo.echo: lean:HostNullDemo.echo\n- lean_host_null_demo.echo_packet: lean:HostNullDemo.echoPacket\n- lean_host_null_demo.make_closure: lean:HostNullDemo.makeClosure\n- lean_host_null_demo.nullable_option: lean:HostNullDemo.nullableOption\n- lean_host_null_demo.optional_nullable: lean:HostNullDemo.optionalNullable\n\nAt nullable payload sites, only the compiler-authenticated HostNull wrapper uses Python None; Unit remains None only at Unit-typed sites. Option[T] is None_() or Some(value). Some(None) is a present HostNull.null, while None_() is Option.none. HostNull(Option T) uses None for HostNull.null and None_() for its Option.none payload. nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses; payload branches have a value field and None_ has none. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive and acyclic copied structured callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n\nCallback arguments own independent copied values. Callback results use the same input types as exported functions; arrays and Lists may be exact lists or tuples. Returned closures also accept input containers and return owned tuples. Some(None) preserves nested presence. Ok and Err carry domain results, while callback exceptions propagate after native cleanup. Nested callback result buffers stay alive until native copying finishes. Recursive callback payloads and resource-containing aggregates remain unsupported.\n",
+                  "description_content_type": "text/markdown",
+                  "license_file": [
+                    "Lean-LICENSE",
+                    "Lean-LICENSES",
+                    "LeanBridge-LICENSE",
+                    "source-notices.json"
+                  ],
+                  "metadata_version": "2.4",
+                  "name": "host-null-demo-api",
+                  "requires_python": ">=3.11",
+                  "summary": "Compiled Lean API with generated Python copied-value conversions",
+                  "version": "1.0.0"
+                },
+                "requested": true
+              }
+            ],
+            "pip_version": "26.3.1",
+            "version": "1"
+          },
+          "requested": [
+            "host-null-demo-api==1.0.0"
+          ],
+          "selected": "host-null-demo-api",
+          "toolVersion": "26.3.1",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "archive": "756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544",
+        "caller": "140cb9e325019d811bd4dbfca42805c81e9363742d22ddd211b5f1d762f4b96f",
+        "closure": {
+          "baselineSha256": "0457a00b47ab4f64b1d15419f73f5be8b44aa700bdc846aeac1615a1be3704f5",
+          "environmentSha256": "46caf72dd078884e981f416aa4f84c9176936419f8ccb5219459c8e53a5148a6",
+          "interpreterSha256": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+          "python": "3.12.16"
+        },
+        "first": {
+          "api": "venv/lib/python3.12/site-packages/lean_host_null_demo/__init__.py",
+          "checks": 36,
+          "python": "3.12.16"
+        },
+        "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+        "relocated": {
+          "api": "venv/lib/python3.12/site-packages/lean_host_null_demo/__init__.py",
+          "checks": 36,
+          "python": "3.12.16"
+        },
+        "resolution": {
+          "archive": "756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544",
+          "file": "host_null_demo_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "manager": "pip",
+          "report": {
+            "environment": {
+              "implementation_name": "cpython",
+              "implementation_version": "3.12.16",
+              "os_name": "posix",
+              "platform_machine": "x86_64",
+              "platform_python_implementation": "CPython",
+              "platform_release": "7.2.15+deb14-amd64",
+              "platform_system": "Linux",
+              "platform_version": "#1 SMP PREEMPT_DYNAMIC Debian 7.2.15-1 (2026-11-01)",
+              "python_full_version": "3.12.16",
+              "python_version": "3.12",
+              "sys_platform": "linux"
+            },
+            "install": [
+              {
+                "download_info": {
+                  "archive_info": {
+                    "hash": "sha256=756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544",
+                    "hashes": {
+                      "sha256": "756aed6c11fa810c686d04846993a7ef2fcaf1ab1d9237aeed89744a2378b544"
+                    }
+                  },
+                  "url": "file:///wheelhouse/host_null_demo_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+                },
+                "is_direct": false,
+                "is_yanked": false,
+                "metadata": {
+                  "description": "# lean_host_null_demo\n\nInstall the prepared platform wheel and import lean_host_null_demo. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n- lean_host_null_demo.call_host: lean:HostNullDemo.callHost\n- lean_host_null_demo.echo: lean:HostNullDemo.echo\n- lean_host_null_demo.echo_packet: lean:HostNullDemo.echoPacket\n- lean_host_null_demo.make_closure: lean:HostNullDemo.makeClosure\n- lean_host_null_demo.nullable_option: lean:HostNullDemo.nullableOption\n- lean_host_null_demo.optional_nullable: lean:HostNullDemo.optionalNullable\n\nAt nullable payload sites, only the compiler-authenticated HostNull wrapper uses Python None; Unit remains None only at Unit-typed sites. Option[T] is None_() or Some(value). Some(None) is a present HostNull.null, while None_() is Option.none. HostNull(Option T) uses None for HostNull.null and None_() for its Option.none payload. nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses; payload branches have a value field and None_ has none. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive and acyclic copied structured callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n\nCallback arguments own independent copied values. Callback results use the same input types as exported functions; arrays and Lists may be exact lists or tuples. Returned closures also accept input containers and return owned tuples. Some(None) preserves nested presence. Ok and Err carry domain results, while callback exceptions propagate after native cleanup. Nested callback result buffers stay alive until native copying finishes. Recursive callback payloads and resource-containing aggregates remain unsupported.\n",
+                  "description_content_type": "text/markdown",
+                  "license_file": [
+                    "Lean-LICENSE",
+                    "Lean-LICENSES",
+                    "LeanBridge-LICENSE",
+                    "source-notices.json"
+                  ],
+                  "metadata_version": "2.4",
+                  "name": "host-null-demo-api",
+                  "requires_python": ">=3.11",
+                  "summary": "Compiled Lean API with generated Python copied-value conversions",
+                  "version": "1.0.0"
+                },
+                "requested": true
+              }
+            ],
+            "pip_version": "26.3.1",
+            "version": "1"
+          },
+          "requested": [
+            "host-null-demo-api==1.0.0"
+          ],
+          "selected": "host-null-demo-api",
+          "toolVersion": "26.3.1",
+          "version": "1.0.0"
+        }
+      }
+    ],
+    "ruby": [
+      {
+        "archive": "c635a815376808ce84ec952e1c730fd76c9538904ceb9364239baf9d1f9619f9",
+        "caller": "735479168abe67a55bc8dd631a16d5c5b51da45bbf285441e78b1d864d56d92e",
+        "closure": {
+          "environmentSha256": "3781009b41970078b8e833431ab478ab4443355c3175d5e7f1a9a84213fe00e8",
+          "gemspecSha256": "951bd2e288656b328cfa9206c634ce5f4c2332b5d64b6d72bb1a3ccac4ab68ef",
+          "interpreterSha256": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "packageFileSetSha256": "3109b55d8e7c75cdc90186c9cc796a347ce19f6d8dd8b995f4ec50c0d8b79b2b",
+          "receiptSha256": "56407ed405bd0596bf9a54ccac4c2dd42caf8502cf0e360d242e047117b661bb"
+        },
+        "first": {
+          "api": "gems/gems/host-null-demo-api-1.0.0-x86_64-linux/lib/lean_bridge/host_null_demo.rb",
+          "checks": 36,
+          "gem_root": "gems/gems/host-null-demo-api-1.0.0-x86_64-linux",
+          "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+        },
+        "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+        "relocated": {
+          "api": "gems/gems/host-null-demo-api-1.0.0-x86_64-linux/lib/lean_bridge/host_null_demo.rb",
+          "checks": 36,
+          "gem_root": "gems/gems/host-null-demo-api-1.0.0-x86_64-linux",
+          "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+        },
+        "resolution": {
+          "archive": "c635a815376808ce84ec952e1c730fd76c9538904ceb9364239baf9d1f9619f9",
+          "file": "host-null-demo-api-1.0.0-x86_64-linux.gem",
+          "manager": "gem",
+          "requested": [
+            "host-null-demo-api=1.0.0"
+          ],
+          "selected": "host-null-demo-api",
+          "specs": [
+            "host-null-demo-api-1.0.0-x86_64-linux.gemspec"
+          ],
+          "stdout": "Successfully installed host-null-demo-api-1.0.0-x86_64-linux\n1 gem installed\n",
+          "toolVersion": "3.5.22",
+          "version": "1.0.0"
+        }
+      }
+    ]
+  },
+  "parent": "1240934f7863deb905896dc0122e15720db7180f71d1cb73a2dbde991a7b9476",
+  "route": "reviewed",
+  "scope": "historical-stock-scripting-host-null",
+  "upload": {
+    "bytes": 153283234,
+    "digest": "sha256:9ddb80e31f7fc776ab1347d5e8018c29eef192d477d0a58e58375f992fa3685f",
+    "id": 16605554126
+  }
+}

@@ -1,0 +1,778 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "groups": {
+    "dotnet": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "group": "dotnet",
+      "hosted": {
+        "attempt": 1,
+        "conclusion": "success",
+        "job": 147753818820,
+        "run": 48144256863,
+        "uploads": {
+          "ordinary": {
+            "bytes": 51397155,
+            "digest": "sha256:7175c986995783c134f796a2a947e5a15e9fee6741a6511056edff98af88c37a",
+            "id": 16205749263
+          },
+          "reviewed": {
+            "bytes": 51400692,
+            "digest": "sha256:6c921c1cac1735b39e6441729999f0c60f79872e6e06c0ce82bf7fc00a5853b9",
+            "id": 16205694269
+          }
+        }
+      },
+      "log": "a71fed6d085f933d39d103c8e6ffff447c77ca6dda7cd636507726a7af3fc2ae",
+      "rows": [
+        {
+          "archive": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+          "builds": [
+            {
+              "originalCheck": "bb8b4afb49b66f04f82f4fa3ecd2a54f6495970f58ecd6d9adfc9616c857fc66",
+              "pass": "first",
+              "report": "a8e0d00ae266850172b4e1f4ccf17f6fc91066d862c3e33820bb0e1f65fdd4cf",
+              "tap": "fa9b18a1768b4a4f59a8097c20e7bbffe25ee2b999e8e5e956a6133f13d026d1"
+            },
+            {
+              "originalCheck": "bb8b4afb49b66f04f82f4fa3ecd2a54f6495970f58ecd6d9adfc9616c857fc66",
+              "pass": "second",
+              "report": "1d9da2a1c3f5601c3099129ea8127cc449f05a939ed9282288a195aa29566d0d",
+              "tap": "2bd285bcfb4f6af46c1bb97e85b08dd49ada85ba58c5a1a491729cefb8d66656"
+            }
+          ],
+          "comparison": "15e6504806755eecf9e4a61af47d5a1ec7582563f893c4f79b01d94aba87bd73",
+          "embedded": {
+            "apis": {
+              "lib/net8.0/LeanBridge.HostNullDemo.dll": "db5ac433e749aae84ed0bce8bf7f71e5c5f93408e23b9d0d25dc99c46eb36420"
+            },
+            "fileSet": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+            "packageReceipt": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "review": null,
+            "runtime": {
+              "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "runtimes/linux-x64/native/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "facts": {
+            "artifacts": {
+              "archives/HostNullDemo.Api.1.0.0.nupkg": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+              "package-set-receipt.json": "52d4e22800eb82011bfa35ebb9c1f1e68dbf9ff27db6b7b2d0805909967f0974",
+              "package-set-receipt.json.sha256": "3fc26cf6f4c87f40ea3a5c6df45b72b65d778a9f04b894b56e334e2458629bd4"
+            },
+            "binding": "362e9d94970af00d089c4b906c6b5fc2a8da97a5b8e1576c025d9c5687b2fc4a",
+            "model": "2091c9e99d824160ff19203edb21889a70337df1ba01e0e4c9c270957b49dda0",
+            "receipt": "52d4e22800eb82011bfa35ebb9c1f1e68dbf9ff27db6b7b2d0805909967f0974",
+            "tree": "795c65772130c5cfe0ffbf4d8efe4bcddab7ed8dedcd782780709d9d21b9ee20"
+          },
+          "inputs": {
+            "scripts/check-host-null-managed-ci.mjs": "e865c34647435dd3802deb10ef7844e545172697fbfcfde3fdedf8974c14bc3a",
+            "tests/dotnet-host-null-contract.test.mjs": "7b19cc0438df74517768f82002381eda7f221b31c519b3565f030b34744c8b56",
+            "tests/fixtures/host-null-consumers/dotnet.cs": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+            "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+            "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+            "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+            "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+            "tests/helpers/host-null-managed-installed.mjs": "5ac4dcb8d1dbfba319207a19b47f176bfc0e4804da265a277892dad86ea7fbc5"
+          },
+          "local": {
+            "dotnet": {
+              "archive": "905419bd24df34bcfc6f842fd3d6e6e18134f560c94035dd8619620b38b6dc7c",
+              "buildInputsSha256": "b2ea69e245f1259b48078b51da405c8d43e8c1b3069cbc6af8ea8d4ee0242da0",
+              "cacheFilesSha256": "5ce4409a3910f5ddc51252254946575813a1cb1b2873fec959bd62dc64cb81e2",
+              "deployedFilesSha256": "3059a0da36be075df36e84198ff7bb7a87e6c60db294399b3bd1aacd8ee12c79",
+              "first": "host-null-dotnet:22\n",
+              "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+              "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+              "receiptSha256": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76",
+              "relocated": "host-null-dotnet:22\n"
+            }
+          },
+          "observations": [
+            [
+              {
+                "buildInputsSha256": "a02852d1db668cc1ff0cb7f9b4aac2d4a089d538962a7556d96cff1aa414adea",
+                "cacheFilesSha256": "b989bac416b9f1856ca58d9800743cd28667b208e34a3255b40d886fff9b3934",
+                "checks": 22,
+                "compilerFreePath": true,
+                "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+                "deployedFilesSha256": "916f7b4ff8916feda76ec790af7d05b8ae70bd2bed9c67c5a859cabdc37713cb",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "dotnet",
+                "receiptSha256": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76"
+              }
+            ],
+            [
+              {
+                "buildInputsSha256": "620a911e971b65dbc8eca90dffbadd30f227d9a47c4479b894f27f65ef7c6755",
+                "cacheFilesSha256": "28c27065eea7f8ddb1be87882205a67085b6f6c016a9146fabf3fd5c1e257b47",
+                "checks": 22,
+                "compilerFreePath": true,
+                "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+                "deployedFilesSha256": "d5dc219393d9c5b9b0d85160c6f62c2a2f4140e95587dd2e958d455ea3b0617a",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "dotnet",
+                "receiptSha256": "749a4f8e14dae7af69b883c81131d933c232e22ea7269678fd65830708bb9c76"
+              }
+            ]
+          ],
+          "route": "ordinary",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        {
+          "archive": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+          "builds": [
+            {
+              "originalCheck": "bb8b4afb49b66f04f82f4fa3ecd2a54f6495970f58ecd6d9adfc9616c857fc66",
+              "pass": "first",
+              "report": "9dab4f79b84cd56c4b0b45999b4386de46f3367f15c24d74ffac3683ac88f8ab",
+              "tap": "fa9b18a1768b4a4f59a8097c20e7bbffe25ee2b999e8e5e956a6133f13d026d1"
+            },
+            {
+              "originalCheck": "bb8b4afb49b66f04f82f4fa3ecd2a54f6495970f58ecd6d9adfc9616c857fc66",
+              "pass": "second",
+              "report": "fec2beaa31b25a5c0db283b5fda1e082cd7535fed9e9d832a2654802a75b904b",
+              "tap": "2bd285bcfb4f6af46c1bb97e85b08dd49ada85ba58c5a1a491729cefb8d66656"
+            }
+          ],
+          "comparison": "8bacce437208202488d2da797c0762a0acc7f9eb6a50e68a77e46af638335fdf",
+          "embedded": {
+            "apis": {
+              "lib/net8.0/LeanBridge.HostNullDemo.dll": "bfad625c92fc5477d3799bda86e1888c24326e3ac4a14964fd5a91b424f4ee94"
+            },
+            "fileSet": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+            "packageReceipt": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "review": "8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa761a1633",
+            "runtime": {
+              "runtimes/linux-x64/native/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "runtimes/linux-x64/native/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "facts": {
+            "artifacts": {
+              "archives/HostNullDemo.Api.1.0.0.nupkg": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+              "package-set-receipt.json": "d03962862905952f822a2f96136c0eda4bbe9fd534bf40d5c07aab9233c61c27",
+              "package-set-receipt.json.sha256": "8c02b38471ab1f3e212073a83ee886ef2dfd9e944f4ee5632eb5fcafd68dd30b"
+            },
+            "binding": "4a4e221d00e5474325c5e39707da29052b62e2d77faa8e073684d64c0cc199c3",
+            "model": "b92a3b9cb3dbf75ee573ee9cb4f768a47911939c798f108b53e7e651287172d9",
+            "receipt": "d03962862905952f822a2f96136c0eda4bbe9fd534bf40d5c07aab9233c61c27",
+            "tree": "166f9230b1a301950086c966a45e6b854f5ffaeffddb3cc0f93e0ff4a1f85fac"
+          },
+          "inputs": {
+            "scripts/check-host-null-managed-ci.mjs": "e865c34647435dd3802deb10ef7844e545172697fbfcfde3fdedf8974c14bc3a",
+            "tests/dotnet-host-null-contract.test.mjs": "7b19cc0438df74517768f82002381eda7f221b31c519b3565f030b34744c8b56",
+            "tests/fixtures/host-null-consumers/dotnet.cs": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+            "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+            "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+            "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+            "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+            "tests/helpers/host-null-managed-installed.mjs": "5ac4dcb8d1dbfba319207a19b47f176bfc0e4804da265a277892dad86ea7fbc5"
+          },
+          "local": {
+            "dotnet": {
+              "archive": "9d6ef36faec0af1abdadc24c0297399fe8bb20e6ea8e7a494daed275539725dd",
+              "buildInputsSha256": "ddf429761e50c1d5236e773323bee7babec43eff2be85f1e7ea1b679073a6d8d",
+              "cacheFilesSha256": "a8e269599ffc514601268be473ae43c47a3250a687047ff743494b6f3f3253a7",
+              "deployedFilesSha256": "b9d5bbf5a3d8c4f8a178320c483bb49ab0cd335ef4460556075a3e4384303b80",
+              "first": "host-null-dotnet:22\n",
+              "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+              "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+              "receiptSha256": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4",
+              "relocated": "host-null-dotnet:22\n"
+            }
+          },
+          "observations": [
+            [
+              {
+                "buildInputsSha256": "ffb33182b974540e797ac1e4ef85841653531f9876ccec242c4909f36c41288e",
+                "cacheFilesSha256": "8f58f396b90db13febf9098b234e5eebdf957a0b725cc86f23675455e755c6dc",
+                "checks": 22,
+                "compilerFreePath": true,
+                "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+                "deployedFilesSha256": "f298819b3004ee810434698b50aa47f3978808ec3e6375d9476faff5ce16bbdd",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "dotnet",
+                "receiptSha256": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4"
+              }
+            ],
+            [
+              {
+                "buildInputsSha256": "90e6729930d524b081c96ea41fdb4fbdb638d3ef6e66bd5395db1c11f7612dd3",
+                "cacheFilesSha256": "66769fe8328de0bb60c17c329d3ae941e27a38dffcb34597514c2911b458409d",
+                "checks": 22,
+                "compilerFreePath": true,
+                "consumerSha256": "ef9b96bb9e411de930eb74a5e63250c85d903933de1edd7b4675af13ce0d11e0",
+                "deployedFilesSha256": "e26ebc5f13dd5c3cc24a6834aab8a1902577cda25856777d83854019acd3cb0f",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "c74333747814ad5fdf5fe643393922001ff2e9019b53e8c075115ee26c9afef2",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "387420bd788cbadfc2977d17309d94278955f727b88eee3b70dba4151ca42f32",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "dotnet",
+                "receiptSha256": "47c1e4347ad73dc56a228ecf11b45398a24a3211301493914724ae1860fd71e4"
+              }
+            ]
+          ],
+          "route": "reviewed",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "managed-host-null-execute",
+      "verifier": "3191ff7f5997ff20d1165a9edea14904975afa79"
+    },
+    "jvm": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "group": "jvm",
+      "hosted": {
+        "attempt": 1,
+        "conclusion": "success",
+        "job": 147749283086,
+        "run": 48142963232,
+        "uploads": {
+          "ordinary": {
+            "bytes": 51468538,
+            "digest": "sha256:ffeefb274506ce8af746781a22e814da52cdcd9a829766b9649d9b972956f8b6",
+            "id": 16208052139
+          },
+          "reviewed": {
+            "bytes": 51472069,
+            "digest": "sha256:c68410ae588c7cda3d40b333a93536d29b945b5442dd158bcfc915a8466d76c2",
+            "id": 16208691380
+          }
+        }
+      },
+      "log": "115c68524e2db7832f553d3dd6f0231bb1c991f93d10345574ff114e973a1f8d",
+      "rows": [
+        {
+          "archive": "9cdb0ee9ff6615c4717c7680a74fc29af7adbddd9fecf6e27d4542c4c490b823",
+          "builds": [
+            {
+              "originalCheck": "a9d00fe0fe45465c6b19dfbddcd73f98970b9ffd8db14bd9bc87370a6dc5fda3",
+              "pass": "first",
+              "report": "2fc2cfdadc8b107c7add04a29e645557cdddcf43306c6d0bd7b6a24de62784a3",
+              "tap": "099ac1c38fcddc9e60f2056c8e42a525d8ab7636042dae938a1255702cf1763d"
+            },
+            {
+              "originalCheck": "a9d00fe0fe45465c6b19dfbddcd73f98970b9ffd8db14bd9bc87370a6dc5fda3",
+              "pass": "second",
+              "report": "2fc2cfdadc8b107c7add04a29e645557cdddcf43306c6d0bd7b6a24de62784a3",
+              "tap": "0afa6149603a56b88919461aa09b81661316edef754caf6d552f2e7b98e6664c"
+            }
+          ],
+          "comparison": "f6fb0503fbcc6082dab80076d490f6910cf486fd2073c4f43fa083aca96ed804",
+          "embedded": {
+            "apis": {
+              "org/leanbridge/host_null_demo/Api.class": "a5773171103fa3660e28c3432d6d5e17d470e0aa1cb76de6ec5630380333de21",
+              "org/leanbridge/host_null_demo/kotlin/Api.class": "fdadff8273ace601b2d68a15a5bfd10a84dd6973b48852f6b85020169f6088bf"
+            },
+            "fileSet": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+            "packageReceipt": "7472e39afba1b536906484e1471dc7faf0cfc04f703e8d010e1c362c4c48bfa4",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "review": null,
+            "runtime": {
+              "META-INF/lean-bridge/native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "META-INF/lean-bridge/native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "META-INF/lean-bridge/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "META-INF/lean-bridge/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "facts": {
+            "artifacts": {
+              "archives/host-null-demo-1.0.0.jar": "9cdb0ee9ff6615c4717c7680a74fc29af7adbddd9fecf6e27d4542c4c490b823",
+              "archives/host-null-demo-1.0.0.pom": "43ab7f43b77e7c586ec7f4c32cb972ffc28eb6b9d70daf7ce6745e9e424483ef",
+              "package-set-receipt.json": "26f38f3cc6bc3a2a99df3dfcf7ea8025d7bdfc58f84a0f398a49d3fb0e5b76f9",
+              "package-set-receipt.json.sha256": "7d551419b178095a682b5ef9ad934ff44948cfe887d4236b8898e471c2e15acf"
+            },
+            "binding": "b352a96fbc9081543fa191d4c7201d5c04261fe85f5747edc5a4416986d3c1bd",
+            "model": "791785a4393e631762d8daf2dda284f40f97cd8c5e91bcce0d9419eb22edc2bd",
+            "receipt": "26f38f3cc6bc3a2a99df3dfcf7ea8025d7bdfc58f84a0f398a49d3fb0e5b76f9",
+            "tree": "bbaa297146622372b2f2b88e6f199b6c7de401c7185e42c3a24f2de7c4ef914c"
+          },
+          "inputs": {
+            "scripts/check-host-null-managed-ci.mjs": "e865c34647435dd3802deb10ef7844e545172697fbfcfde3fdedf8974c14bc3a",
+            "tests/fixtures/host-null-consumers/java.java": "cd651f2c6f88f504e454de6e50d6e854e1c43c6c651f2f0dd874aeaf786f8e01",
+            "tests/fixtures/host-null-consumers/kotlin.kt": "fd4f890be8b4b0713d9c8b87d1705be3d67092753eed3afb68221a7e213a4c62",
+            "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+            "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+            "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+            "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+            "tests/helpers/host-null-managed-installed.mjs": "5ac4dcb8d1dbfba319207a19b47f176bfc0e4804da265a277892dad86ea7fbc5",
+            "tests/jvm-host-null-contract.test.mjs": "b77801cc7191ff93679c6ee7ec41cd8d138753edbcf9b67cccff88a6b9453420"
+          },
+          "local": {
+            "java": {
+              "archive": "9cdb0ee9ff6615c4717c7680a74fc29af7adbddd9fecf6e27d4542c4c490b823",
+              "classpathFilesSha256": "e6fa5a198412cb1a3393ee6ac3e4e825941806a96977bad651a7112f0df3e673",
+              "first": "host-null-java:22\n",
+              "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+              "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+              "receiptSha256": "7472e39afba1b536906484e1471dc7faf0cfc04f703e8d010e1c362c4c48bfa4",
+              "relocated": "host-null-java:22\n"
+            },
+            "kotlin": {
+              "archive": "9cdb0ee9ff6615c4717c7680a74fc29af7adbddd9fecf6e27d4542c4c490b823",
+              "classpathFilesSha256": "8eba1eb33a4c63cbb5c17df1bb51bbaaf0a5c960e598669b1927e6caf475574a",
+              "first": "host-null-kotlin:22\n",
+              "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+              "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+              "receiptSha256": "7472e39afba1b536906484e1471dc7faf0cfc04f703e8d010e1c362c4c48bfa4",
+              "relocated": "host-null-kotlin:22\n"
+            }
+          },
+          "observations": [
+            [
+              {
+                "checks": 22,
+                "classpathFilesSha256": "e6fa5a198412cb1a3393ee6ac3e4e825941806a96977bad651a7112f0df3e673",
+                "compilerFreePath": true,
+                "consumerSha256": "cd651f2c6f88f504e454de6e50d6e854e1c43c6c651f2f0dd874aeaf786f8e01",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "java",
+                "receiptSha256": "7472e39afba1b536906484e1471dc7faf0cfc04f703e8d010e1c362c4c48bfa4"
+              },
+              {
+                "checks": 22,
+                "classpathFilesSha256": "8eba1eb33a4c63cbb5c17df1bb51bbaaf0a5c960e598669b1927e6caf475574a",
+                "compilerFreePath": true,
+                "consumerSha256": "fd4f890be8b4b0713d9c8b87d1705be3d67092753eed3afb68221a7e213a4c62",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "kotlin",
+                "receiptSha256": "7472e39afba1b536906484e1471dc7faf0cfc04f703e8d010e1c362c4c48bfa4"
+              }
+            ],
+            [
+              {
+                "checks": 22,
+                "classpathFilesSha256": "e6fa5a198412cb1a3393ee6ac3e4e825941806a96977bad651a7112f0df3e673",
+                "compilerFreePath": true,
+                "consumerSha256": "cd651f2c6f88f504e454de6e50d6e854e1c43c6c651f2f0dd874aeaf786f8e01",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "java",
+                "receiptSha256": "7472e39afba1b536906484e1471dc7faf0cfc04f703e8d010e1c362c4c48bfa4"
+              },
+              {
+                "checks": 22,
+                "classpathFilesSha256": "8eba1eb33a4c63cbb5c17df1bb51bbaaf0a5c960e598669b1927e6caf475574a",
+                "compilerFreePath": true,
+                "consumerSha256": "fd4f890be8b4b0713d9c8b87d1705be3d67092753eed3afb68221a7e213a4c62",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "kotlin",
+                "receiptSha256": "7472e39afba1b536906484e1471dc7faf0cfc04f703e8d010e1c362c4c48bfa4"
+              }
+            ]
+          ],
+          "route": "ordinary",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        },
+        {
+          "archive": "c0ff4680356e174f44d7c930b6609cf6357579fe600f010dc42f6abbcd2c55cb",
+          "builds": [
+            {
+              "originalCheck": "a9d00fe0fe45465c6b19dfbddcd73f98970b9ffd8db14bd9bc87370a6dc5fda3",
+              "pass": "first",
+              "report": "60d5fef36be7ff9fee2e4dfca6f740ed8a16e7962e21abf8b90d0bfca6e98817",
+              "tap": "099ac1c38fcddc9e60f2056c8e42a525d8ab7636042dae938a1255702cf1763d"
+            },
+            {
+              "originalCheck": "a9d00fe0fe45465c6b19dfbddcd73f98970b9ffd8db14bd9bc87370a6dc5fda3",
+              "pass": "second",
+              "report": "60d5fef36be7ff9fee2e4dfca6f740ed8a16e7962e21abf8b90d0bfca6e98817",
+              "tap": "0afa6149603a56b88919461aa09b81661316edef754caf6d552f2e7b98e6664c"
+            }
+          ],
+          "comparison": "7a7946f1b049371e1d0f25fcaf3e8a9c712a48e6c375d3ce2da6066da3d0ea05",
+          "embedded": {
+            "apis": {
+              "org/leanbridge/host_null_demo/Api.class": "a5773171103fa3660e28c3432d6d5e17d470e0aa1cb76de6ec5630380333de21",
+              "org/leanbridge/host_null_demo/kotlin/Api.class": "fdadff8273ace601b2d68a15a5bfd10a84dd6973b48852f6b85020169f6088bf"
+            },
+            "fileSet": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+            "packageReceipt": "4ef5d458286daed96bbe50942361f2ad91b1c10a12e2b15e2cd9f9b767c5c6b0",
+            "positions": [
+              "parameter",
+              "result",
+              "field",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "review": "8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa761a1633",
+            "runtime": {
+              "META-INF/lean-bridge/native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+              "META-INF/lean-bridge/native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+              "META-INF/lean-bridge/native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "META-INF/lean-bridge/native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            }
+          },
+          "facts": {
+            "artifacts": {
+              "archives/host-null-demo-1.0.0.jar": "c0ff4680356e174f44d7c930b6609cf6357579fe600f010dc42f6abbcd2c55cb",
+              "archives/host-null-demo-1.0.0.pom": "43ab7f43b77e7c586ec7f4c32cb972ffc28eb6b9d70daf7ce6745e9e424483ef",
+              "package-set-receipt.json": "ab29bea70dc094fc4bc9a430a4e5c4c04e4c5552782ca165ec57064dde43ce97",
+              "package-set-receipt.json.sha256": "973e65ee34d5a5b438c77d689a34d356230e4cf61d1863fcaecf1ccf46082316"
+            },
+            "binding": "5a09077af93e9cba8e8b1b215d9c28f727b5e5dbe96d7494a7d34c1da3dfda7c",
+            "model": "4fd047967d06d88837717bfad9762dc2a888b82f653278042af199f429827969",
+            "receipt": "ab29bea70dc094fc4bc9a430a4e5c4c04e4c5552782ca165ec57064dde43ce97",
+            "tree": "f59ce3c6558a59c27f6a205b298ee28600dbeeb1d1e0ba9503cf4351f18b1667"
+          },
+          "inputs": {
+            "scripts/check-host-null-managed-ci.mjs": "e865c34647435dd3802deb10ef7844e545172697fbfcfde3fdedf8974c14bc3a",
+            "tests/fixtures/host-null-consumers/java.java": "cd651f2c6f88f504e454de6e50d6e854e1c43c6c651f2f0dd874aeaf786f8e01",
+            "tests/fixtures/host-null-consumers/kotlin.kt": "fd4f890be8b4b0713d9c8b87d1705be3d67092753eed3afb68221a7e213a4c62",
+            "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+            "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+            "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+            "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+            "tests/helpers/host-null-managed-installed.mjs": "5ac4dcb8d1dbfba319207a19b47f176bfc0e4804da265a277892dad86ea7fbc5",
+            "tests/jvm-host-null-contract.test.mjs": "b77801cc7191ff93679c6ee7ec41cd8d138753edbcf9b67cccff88a6b9453420"
+          },
+          "local": {
+            "java": {
+              "archive": "c0ff4680356e174f44d7c930b6609cf6357579fe600f010dc42f6abbcd2c55cb",
+              "classpathFilesSha256": "d70694ecc08a9826192dc70f3aebc4a5ada4251207d39b203ff3d9c534eea73c",
+              "first": "host-null-java:22\n",
+              "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+              "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+              "receiptSha256": "4ef5d458286daed96bbe50942361f2ad91b1c10a12e2b15e2cd9f9b767c5c6b0",
+              "relocated": "host-null-java:22\n"
+            },
+            "kotlin": {
+              "archive": "c0ff4680356e174f44d7c930b6609cf6357579fe600f010dc42f6abbcd2c55cb",
+              "classpathFilesSha256": "4fc842be4dc16d1dda3a263bfcce261d60605e38b35b3e48c682432534e76e4e",
+              "first": "host-null-kotlin:22\n",
+              "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+              "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+              "receiptSha256": "4ef5d458286daed96bbe50942361f2ad91b1c10a12e2b15e2cd9f9b767c5c6b0",
+              "relocated": "host-null-kotlin:22\n"
+            }
+          },
+          "observations": [
+            [
+              {
+                "checks": 22,
+                "classpathFilesSha256": "d70694ecc08a9826192dc70f3aebc4a5ada4251207d39b203ff3d9c534eea73c",
+                "compilerFreePath": true,
+                "consumerSha256": "cd651f2c6f88f504e454de6e50d6e854e1c43c6c651f2f0dd874aeaf786f8e01",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "java",
+                "receiptSha256": "4ef5d458286daed96bbe50942361f2ad91b1c10a12e2b15e2cd9f9b767c5c6b0"
+              },
+              {
+                "checks": 22,
+                "classpathFilesSha256": "4fc842be4dc16d1dda3a263bfcce261d60605e38b35b3e48c682432534e76e4e",
+                "compilerFreePath": true,
+                "consumerSha256": "fd4f890be8b4b0713d9c8b87d1705be3d67092753eed3afb68221a7e213a4c62",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "kotlin",
+                "receiptSha256": "4ef5d458286daed96bbe50942361f2ad91b1c10a12e2b15e2cd9f9b767c5c6b0"
+              }
+            ],
+            [
+              {
+                "checks": 22,
+                "classpathFilesSha256": "d70694ecc08a9826192dc70f3aebc4a5ada4251207d39b203ff3d9c534eea73c",
+                "compilerFreePath": true,
+                "consumerSha256": "cd651f2c6f88f504e454de6e50d6e854e1c43c6c651f2f0dd874aeaf786f8e01",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "java",
+                "receiptSha256": "4ef5d458286daed96bbe50942361f2ad91b1c10a12e2b15e2cd9f9b767c5c6b0"
+              },
+              {
+                "checks": 22,
+                "classpathFilesSha256": "4fc842be4dc16d1dda3a263bfcce261d60605e38b35b3e48c682432534e76e4e",
+                "compilerFreePath": true,
+                "consumerSha256": "fd4f890be8b4b0713d9c8b87d1705be3d67092753eed3afb68221a7e213a4c62",
+                "executions": [
+                  {
+                    "checks": 22,
+                    "relocated": false
+                  },
+                  {
+                    "checks": 22,
+                    "relocated": true
+                  }
+                ],
+                "interpreterSha256": "ea70a093b69c865f31ce1179d3a7b8e6f0a128092e3cbf6941f9a5159bc9536e",
+                "nestedOptionDistinct": true,
+                "offlineInstall": true,
+                "packageFileSetSha256": "33650d8a9142af69761c3e382d37b9cdd1cc92b0d5e573826a7d589efcb12a89",
+                "positions": [
+                  "parameter",
+                  "result",
+                  "field",
+                  "callback-parameter",
+                  "callback-result"
+                ],
+                "profile": "kotlin",
+                "receiptSha256": "4ef5d458286daed96bbe50942361f2ad91b1c10a12e2b15e2cd9f9b767c5c6b0"
+              }
+            ]
+          ],
+          "route": "reviewed",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "managed-host-null-execute",
+      "verifier": "3191ff7f5997ff20d1165a9edea14904975afa79"
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 7357,
+    "conclusion": "success",
+    "digest": "sha256:11f41dba83f521d2091941c223bfad51bf6f7880c661ad728b0f2e716110bacb",
+    "job": 147761303671,
+    "run": 48146360679,
+    "upload": 16207213505
+  },
+  "log": "7f6894f7fa5b0348156afa9c2ad7cebcb198c61c8db24abe4cd9614988e8987e",
+  "schemaVersion": 1,
+  "scope": "replayed-managed-host-null",
+  "verifier": "cc659da7df0b60f53f7b3147dfc2f322f29d1c3e"
+}

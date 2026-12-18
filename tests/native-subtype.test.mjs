@@ -228,8 +228,8 @@ const observeDispatch = async (consumer, packages, leanPrefix) => {
 	await saveLakeFile(root, "probe.c", nativeSubtypeDispatchProbe());
 	await runCopied("/usr/bin/cc", [...strict, "-shared", "-fPIC", "interposer.c", "-o", "libdispatch.so"], root, compile);
 	const flags = (await runCopied("/usr/bin/pkg-config", ["--cflags", "--libs", receipt.pkgConfig], root, compile)).stdout.trim().split(/\s+/);
-	await runCopied("/usr/bin/cc", [...strict, "-isystem", join(leanPrefix, "include"), "probe.c", ...flags, "-lleanshared", "-o", "probe"], root, compile);
-	const run = await runCopied(join(root, "probe"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, "libdispatch.so") });
+	await runCopied("/usr/bin/cc", [...strict, "-isystem", join(leanPrefix, "include"), "probe.c", ...flags, "-lleanshared", "-o", "bin/probe"], root, compile);
+	const run = await runCopied(join(root, "bin/probe"), [], root, { ...copiedCleanEnvironment, LD_PRELOAD: join(root, "libdispatch.so") });
 	assert.equal(run.stderr, "");
 	const lines = run.stdout.trim().split("\n");
 	const observed = lines.filter(line => !line.startsWith("heap-rss")).map(line => {

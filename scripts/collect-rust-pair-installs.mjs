@@ -1,0 +1,9 @@
+/** @file Join all authenticated repaired Gauge/Inspector captures with independent named Cargo ownership/lifetime executions. */
+import assert from "node:assert/strict";
+import {readFile,writeFile} from "node:fs/promises";
+import {join,resolve} from "node:path";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {workshopPackageProduct as product} from "./lib/workshop-package-repair.mjs";
+import {pairRoutes} from "./lib/candidate-rust-pair-archives.mjs";
+import {rustPairInstalledScope,repairedRustPairProducer as p,rustPairInstalledCases} from "./lib/rust-pair-installed-keys.mjs";
+const [root,destination,...extra]=process.argv.slice(2);assert.ok(destination&&!extra.length);const read=async p=>{const b=await readFile(p),r=JSON.parse(b);assert.equal(b.toString(),canonicalJson(r));return r;},raw=await readFile(new URL("../docs/evidence/package-repair-f3376a0/rust-pair-control.json",import.meta.url));assert.equal(sha256(raw),"a90702ca6e42487da4202be5881e8aaf8309ad6d03f77a0184a8d2fed413df8a");const control=JSON.parse(raw),origin=await read(join(root,"repair/origin.json")),records={},stock={};assert.deepEqual([origin.schemaVersion,origin.product,origin.verifier],[1,product,p.verifier]);for(const route of pairRoutes)records[route]=await read(join(root,"repair",route,"record.json"));for(const route of ["ordinary","reviewed"])stock[route]=await read(join(root,"stock-"+route+"-repair.json"));const r={schemaVersion: 1,scope: rustPairInstalledScope,product,verifier: p.verifier,sources: origin.sources,registry: origin.registry,provenance: origin.provenance,records,stock};assert.equal(rustPairInstalledCases(control,r,new Set()).length,2);const output=canonicalJson(r);await writeFile(resolve(destination),output,{flag: "wx"});console.log("Verified both repaired Rust host-object field cases "+sha256(output));

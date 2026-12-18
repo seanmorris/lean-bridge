@@ -1,0 +1,420 @@
+{
+  "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+  "comparison": "9fa474d5f25a73affcbb73ae87224e1bb5a5a72f25dc26cca835dc924e6958f1",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 105780978,
+    "conclusion": "success",
+    "digest": "sha256:0920eba351bc481cc1200365651324d81803081fc23d041b92715c2594dd6b68",
+    "job": 150727085929,
+    "run": 49003981595,
+    "upload": 16629424134
+  },
+  "inputs": "bd9b397e90b5aec972c5212d5cc25868443ebe76176fdc43dabff89086c6163b",
+  "log": "12cb758300f0db833052f21a33d2030081762957ca8ddf1b85f66824735de2d3",
+  "named": [
+    [
+      {
+        "archive": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633",
+        "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+        "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+        "requires": [
+          "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+        ],
+        "resolution": {
+          "pip": "26.3.1",
+          "requested": [
+            "collections-api==1.0.0"
+          ],
+          "selected": [
+            {
+              "file": "collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "name": "collections-api",
+              "requested": true,
+              "sha256": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633",
+              "version": "1.0.0"
+            },
+            {
+              "file": "typing_extensions-4.6.0-py3-none-any.whl",
+              "name": "typing-extensions",
+              "requested": false,
+              "sha256": "6ad00b63f849b7dcc313b70b6b304ed67b2b2963b3098a33efe18056b1a9a223",
+              "version": "4.6.0"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": false
+          },
+          {
+            "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": true
+          }
+        ],
+        "tool": "Python 3.11.18",
+        "version": "3.11.18"
+      },
+      {
+        "archive": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633",
+        "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+        "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+        "requires": [
+          "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+        ],
+        "resolution": {
+          "pip": "26.3.1",
+          "requested": [
+            "collections-api==1.0.0"
+          ],
+          "selected": [
+            {
+              "file": "collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "name": "collections-api",
+              "requested": true,
+              "sha256": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633",
+              "version": "1.0.0"
+            },
+            {
+              "file": "typing_extensions-4.16.0-py3-none-any.whl",
+              "name": "typing-extensions",
+              "requested": false,
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": false
+          },
+          {
+            "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": true
+          }
+        ],
+        "tool": "Python 3.11.18",
+        "version": "3.11.18"
+      },
+      {
+        "archive": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633",
+        "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+        "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+        "requires": [
+          "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+        ],
+        "resolution": {
+          "pip": "26.3.1",
+          "requested": [
+            "collections-api==1.0.0"
+          ],
+          "selected": [
+            {
+              "file": "collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "name": "collections-api",
+              "requested": true,
+              "sha256": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": false
+          },
+          {
+            "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": true
+          }
+        ],
+        "tool": "Python 3.12.16",
+        "version": "3.12.16"
+      }
+    ],
+    [
+      {
+        "archive": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8",
+        "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+        "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+        "requires": [
+          "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+        ],
+        "resolution": {
+          "pip": "26.3.1",
+          "requested": [
+            "collections-api==1.0.0"
+          ],
+          "selected": [
+            {
+              "file": "collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "name": "collections-api",
+              "requested": true,
+              "sha256": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8",
+              "version": "1.0.0"
+            },
+            {
+              "file": "typing_extensions-4.6.0-py3-none-any.whl",
+              "name": "typing-extensions",
+              "requested": false,
+              "sha256": "6ad00b63f849b7dcc313b70b6b304ed67b2b2963b3098a33efe18056b1a9a223",
+              "version": "4.6.0"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": false
+          },
+          {
+            "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": true
+          }
+        ],
+        "tool": "Python 3.11.18",
+        "version": "3.11.18"
+      },
+      {
+        "archive": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8",
+        "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+        "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+        "requires": [
+          "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+        ],
+        "resolution": {
+          "pip": "26.3.1",
+          "requested": [
+            "collections-api==1.0.0"
+          ],
+          "selected": [
+            {
+              "file": "collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "name": "collections-api",
+              "requested": true,
+              "sha256": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8",
+              "version": "1.0.0"
+            },
+            {
+              "file": "typing_extensions-4.16.0-py3-none-any.whl",
+              "name": "typing-extensions",
+              "requested": false,
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": false
+          },
+          {
+            "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": true
+          }
+        ],
+        "tool": "Python 3.11.18",
+        "version": "3.11.18"
+      },
+      {
+        "archive": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8",
+        "caller": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+        "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+        "requires": [
+          "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+        ],
+        "resolution": {
+          "pip": "26.3.1",
+          "requested": [
+            "collections-api==1.0.0"
+          ],
+          "selected": [
+            {
+              "file": "collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "name": "collections-api",
+              "requested": true,
+              "sha256": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": false
+          },
+          {
+            "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+            "observation": "65a1a713c2c1056686c334859a9722cd38876f14c756871da05487c9f0ac9fda",
+            "relocated": true
+          }
+        ],
+        "tool": "Python 3.12.16",
+        "version": "3.12.16"
+      }
+    ]
+  ],
+  "originals": {
+    "first": {
+      "report": "2e74b600e17df96f2b1e6d16949881412990444aacc52c319bc7311ce5bc79bf",
+      "tap": "c325795a2e49ceabe70b02ada27849e81340e805ae8e0a83ea97836362f6728a"
+    },
+    "second": {
+      "report": "44b6382795a32d40dbcae895410cf5cea7542efc81db1899db040e2f58011547",
+      "tap": "dcd58dcb6fd41c5708d1b967832448560a2b412ef0a95e44cf7119fa94a5777c"
+    }
+  },
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": [
+    {
+      "archive": {
+        "bytes": 51492781,
+        "path": "archives/collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "4dafb0b8ac6d9ab7591f6960d51990d390e911508485e615ef0ee4b22ca62633"
+      },
+      "binding": "c7dec661a585052231f290c73ccab0d98af110f1ceb5a141dbb1ceb3ddfcc1f6",
+      "calls": [
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.12.16"
+        }
+      ],
+      "facade": "6af833070ab80a59da87f9d0a19853446541498d19036bdb9f059416194253a7",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "ce11e628388ff43d186d8a084c07ecf96a0018a983b3f382f2e6793d40d20d4c",
+      "host": "python",
+      "inner": "0db3209ee35eeb298d6de1112ab98908b71a09ab65a0062d566aafdfd8f91659",
+      "model": "07ec170f2db6565e6f9416b182f1678a19fce76b009faafc60c47bdbc3d486de",
+      "path": "ordinary-source",
+      "receipt": "30145e2c5a31cf4d7cc4c7eebb0c64e21a07e2f30c0732d1f15383b94c0e1568",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "c56863dedb8a942acb8c9256df6f16da4c2a63167a505e722764a3b7334c34f5"
+    },
+    {
+      "archive": {
+        "bytes": 51502849,
+        "path": "archives/collections_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "20a5cdf076e9bf068c7c37e4bf8a0d91096c05024f2953d3d07692222b6223f8"
+      },
+      "binding": "502bcaffb98cad18d4e8889c2d60d3bfeaf5a8c5cb66d8d360df76b855403045",
+      "calls": [
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.11.18"
+        },
+        {
+          "calls": 3225,
+          "checks": 158365,
+          "installedReceipt": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+          "rejected": 119,
+          "source": "febdb93c4353fe94a8b049f7a56ed2f2f438058b681871456eb020ef4705ba0f",
+          "version": "3.12.16"
+        }
+      ],
+      "facade": "138af9f99f49a993ceac380d1dbe9b3342ffcb2fafb981bd5a2320fafc61fb16",
+      "fields": [
+        "unit",
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "nat",
+        "int",
+        "float32",
+        "float64",
+        "string",
+        "bytes",
+        "char",
+        "usize",
+        "isize",
+        "array",
+        "record"
+      ],
+      "fileSet": "e53dd04e833cb7a59408a22c75af41ff383b56518a7a730bc1cf71cd19ba48ef",
+      "host": "python",
+      "inner": "8bf0a8be705889cc646e9c87c66effc92d0f5a5e3bf354225794cf14394d19e4",
+      "model": "c975839c15485a4587123a864e9e8b753268f1a2db70880784545eb16cee3f76",
+      "path": "reviewed-ir",
+      "receipt": "3921c40d33bd790530efc9755d2c768c1b9eb453af4f6bb5d69a0fad1fb9bb98",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "937150021588ce61da803b78fe839c28aab00251ea0416f86185d19ed2931e8e"
+    }
+  ],
+  "scope": "repaired-collection-fields-replay",
+  "suite": "python-collections",
+  "test": "633c40af72834da8072f6dc41770f63dfc53f305ffcfbe0940a76f5dafe9a4b0",
+  "verifier": "281b273167582c036d36a914f88c4e79396d4f71"
+}

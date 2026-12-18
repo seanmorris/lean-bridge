@@ -1,0 +1,101 @@
+name: Exact installed CPAN Subtype releases on all four Perl ABIs
+on: create
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-perl-direct-subtype/{0}', github.sha) }}
+    name: Install both direct Subtype CPAN distributions on all four Perl ABIs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            tests/helpers
+            tests/fixtures
+      - name: Check out the immutable candidate
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check immutable inputs and install pinned Lean
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e docs/evidence
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq perl libperl-dev libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-candidate-perl-direct-fin.mjs "$PWD" --preflight direct-subtype
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Restore the four CPAN interpreters at their original absolute prefix
+        uses: actions/cache/restore@v4
+        with:
+          path: .toolchains/perl
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('candidate/scripts/build-perl-toolchains.mjs') }}
+      - name: Verify or build four version and threading combinations
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          for version in 5.36.3 5.38.2; do
+            for mode in threaded unthreaded; do
+              node scripts/build-perl-toolchains.mjs "$version" "$mode" "$GITHUB_WORKSPACE/.toolchains/perl"
+            done
+          done
+      - name: Run both clean builds with prebuilt and XS-only consumers
+        timeout-minutes: 95
+        run: |
+          set -euo pipefail
+          source scripts/env.sh
+          export LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.38
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          node ../verifier/scripts/run-candidate-perl-direct-fin.mjs "$PWD" "$GITHUB_WORKSPACE/perl-direct-subtype" direct-subtype
+      - name: Retain ordinary-source CPAN packages and all original installations
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-direct-subtype-ordinary-source-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-direct-subtype/ordinary-source/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain reviewed-ir CPAN packages and all original installations
+        uses: actions/upload-artifact@v7
+        with:
+          name: perl-direct-subtype-reviewed-ir-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: perl-direct-subtype/reviewed-ir/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

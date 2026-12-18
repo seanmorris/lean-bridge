@@ -1,0 +1,194 @@
+{
+  "rows": {
+    "ordinary-source": {
+      "api": {
+        "changed": {
+          "composer.json": {
+            "diffs": {
+              "/extra/lean-bridge/componentIdentity": [
+                "21f1da6e858bab17a529034657013deb3fa806e2aec23bd9e15c9ed39f40f13a",
+                "b0f76412c29e42cc300196214a0dfd82e0d76e5012926b443a2a379ae4a3a35d"
+              ]
+            },
+            "pair": [
+              "45cc8ec47d917a6ecec1f65c090f0acf31ceda38709853a9131bd089cb8c1dac",
+              "1db39c86eae327cbd134155a3f13ef83c8a6216426e34a2d425d49208d692193"
+            ]
+          },
+          "lean-bridge/compiled-package.json": {
+            "diffs": {
+              "/identity": [
+                "21f1da6e858bab17a529034657013deb3fa806e2aec23bd9e15c9ed39f40f13a",
+                "b0f76412c29e42cc300196214a0dfd82e0d76e5012926b443a2a379ae4a3a35d"
+              ]
+            },
+            "pair": [
+              "625fa3b148d6c225ebe3d31a69fffbc955fad846cc7e763a08c4ae0cc94f7ed8",
+              "80b0af5401c233d30b2fb7ddc5dfc35c673331f3dc1414c6918ebac21388bb2e"
+            ]
+          }
+        },
+        "unchanged": 14,
+        "unchangedDigest": "46af33a47d4d2684a0e77a9ae4b534168df09eb1debe7ab0b3b16f3a77eb905f"
+      },
+      "component": {
+        "changed": {
+          "compiled/artifacts.json": {
+            "diffs": {
+              "/files/php-wasm-component.json/sha256": [
+                "21f1da6e858bab17a529034657013deb3fa806e2aec23bd9e15c9ed39f40f13a",
+                "b0f76412c29e42cc300196214a0dfd82e0d76e5012926b443a2a379ae4a3a35d"
+              ]
+            },
+            "pair": [
+              "255f9907d112964965a03ae13bd7e3b96612f98be58b8ae979c3059191e9c820",
+              "39691fadd7192d867d08bc7199441fae77c6b3f05069bffc322784f32aa95fb1"
+            ]
+          },
+          "compiled/php-wasm-component.json": {
+            "diffs": {
+              "/phpHeadersSha256": [
+                "d9d8ac0b54c0e140b2d51a1b1ed548c7b52fc13e23a44641e99873448a1097d1",
+                "f7f94f107cd12c2696fb7896a5bde4347be8477d35750dfb4878b2c773e4540b"
+              ]
+            },
+            "pair": [
+              "21f1da6e858bab17a529034657013deb3fa806e2aec23bd9e15c9ed39f40f13a",
+              "b0f76412c29e42cc300196214a0dfd82e0d76e5012926b443a2a379ae4a3a35d"
+            ]
+          },
+          "index.mjs": {
+            "normalized": "f48b419e04fd0c52f95bcfc5f7bfcca9f3430cc3352344297fa1a5c2aba6a437",
+            "pair": [
+              "26c1f47109b2a51a725571cf4e6a0cb97fa55107eaf925631044a42b74b8b11d",
+              "96ec10a6370725fc659b4a47be8679e9edffdcc937d66c124cf57e23de7e4c1a"
+            ]
+          },
+          "package.json": {
+            "diffs": {
+              "/leanBridge/componentIdentity": [
+                "21f1da6e858bab17a529034657013deb3fa806e2aec23bd9e15c9ed39f40f13a",
+                "b0f76412c29e42cc300196214a0dfd82e0d76e5012926b443a2a379ae4a3a35d"
+              ]
+            },
+            "pair": [
+              "eb2567da49f99bf68f3cfbb7087faa0aef037658ccf421d92d14c3e683ff96d1",
+              "cccb93aef7a90621267c58ec96c54217c89a7dc491bbb83561d48b41fce60ac4"
+            ]
+          }
+        },
+        "unchanged": 52,
+        "unchangedDigest": "232c64208acaebfe05b092d8856b687cec3d8c1fa1c6944e42200777a6550884"
+      },
+      "runtime": {
+        "changed": {},
+        "unchanged": 22,
+        "unchangedDigest": "3c4613081f8201f8e38ec78d419afcb7f06c6e7282e0b32ba220ab59634575ac"
+      }
+    },
+    "reviewed-ir": {
+      "api": {
+        "changed": {
+          "composer.json": {
+            "diffs": {
+              "/extra/lean-bridge/componentIdentity": [
+                "df8bb77e5ec2d6b726815e1bf3a19071ad1910128d08a6cde87307ea0080add8",
+                "66a7c8d13bf69688d689579af8bf38026408b95cf3f88eeb03ea920f92e0c538"
+              ]
+            },
+            "pair": [
+              "cb90e3c8728138cb8be49cc0e645d9c8b4f26c38fa8880ca2a6d7217a55a7f8c",
+              "66b3986946eabed1395cfbf0536fcb11eaba2ce77ae768e6bfedc89dbcb4fbe2"
+            ]
+          },
+          "lean-bridge/compiled-package.json": {
+            "diffs": {
+              "/identity": [
+                "df8bb77e5ec2d6b726815e1bf3a19071ad1910128d08a6cde87307ea0080add8",
+                "66a7c8d13bf69688d689579af8bf38026408b95cf3f88eeb03ea920f92e0c538"
+              ]
+            },
+            "pair": [
+              "4ce22e7ee64e24c3a3dd5cefec0d3e0b034678bc28d4a3006e432d04ca3b9c67",
+              "c58a086ad881d82a5142869b7e1cfc8b2bbaa29a23ec94b737c5e495eaca93e6"
+            ]
+          }
+        },
+        "unchanged": 14,
+        "unchangedDigest": "1ff96342fbc434afc152aa8a09f583803d6fabfe570007dbb3545d9d9205665b"
+      },
+      "component": {
+        "changed": {
+          "compiled/artifacts.json": {
+            "diffs": {
+              "/files/php-wasm-component.json/sha256": [
+                "df8bb77e5ec2d6b726815e1bf3a19071ad1910128d08a6cde87307ea0080add8",
+                "66a7c8d13bf69688d689579af8bf38026408b95cf3f88eeb03ea920f92e0c538"
+              ]
+            },
+            "pair": [
+              "54d986f6ce61db8dd359c4b70449824794f371a0d6729a8086218e4ac1338c1d",
+              "4eeb2e13868703d314c5db20662a83f034ac299b450c79fe56c303fee790e7d5"
+            ]
+          },
+          "compiled/php-wasm-component.json": {
+            "diffs": {
+              "/phpHeadersSha256": [
+                "d9d8ac0b54c0e140b2d51a1b1ed548c7b52fc13e23a44641e99873448a1097d1",
+                "f7f94f107cd12c2696fb7896a5bde4347be8477d35750dfb4878b2c773e4540b"
+              ]
+            },
+            "pair": [
+              "df8bb77e5ec2d6b726815e1bf3a19071ad1910128d08a6cde87307ea0080add8",
+              "66a7c8d13bf69688d689579af8bf38026408b95cf3f88eeb03ea920f92e0c538"
+            ]
+          },
+          "index.mjs": {
+            "normalized": "4c2a0683c16bdac70a1a36b5a297e60435a5191112e9dafdf6c866f9a84f28ad",
+            "pair": [
+              "90c424b8c2c01784f81641d0957ffd64d65c94b1c48e44a919dd3918a759d2dc",
+              "1fba84f9ec78e62ca285dbe10ae000afb48a57dc3ca59bae46462dc460fad54a"
+            ]
+          },
+          "package.json": {
+            "diffs": {
+              "/leanBridge/componentIdentity": [
+                "df8bb77e5ec2d6b726815e1bf3a19071ad1910128d08a6cde87307ea0080add8",
+                "66a7c8d13bf69688d689579af8bf38026408b95cf3f88eeb03ea920f92e0c538"
+              ]
+            },
+            "pair": [
+              "68b93b013acc7851c3022e24d1e67ed2ecddf24e3e61a5a9ad228602bdd78f47",
+              "ce6957441d414c281292d2ada630540bfc8a203bd60c2058b03ad1a5939ac171"
+            ]
+          }
+        },
+        "unchanged": 52,
+        "unchangedDigest": "2794c59cd6d442620539339b3b6bd8718a946c4adf00e8f2d3e8ece735b1ce1c"
+      },
+      "runtime": {
+        "changed": {},
+        "unchanged": 22,
+        "unchangedDigest": "3c4613081f8201f8e38ec78d419afcb7f06c6e7282e0b32ba220ab59634575ac"
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "php-null-package-byte-comparison",
+  "uploads": [
+    {
+      "bytes": 4857950,
+      "comparison": "fb3639ada9a3e61e0cef59c6bf408fad7ba9915d0b046c35c2e17c4fe9f4174e",
+      "digest": "sha256:0946a82ff7c99e9fb243b0f5cc2d26504ccf1155d7480076a9f2704f5329a647",
+      "id": 16214773116,
+      "run": 48154452221
+    },
+    {
+      "bytes": 4862018,
+      "comparison": "e609e72da6e177f868261b66cebbc5d4d82f0fac99dad97b4f69b8e355f6aa2d",
+      "digest": "sha256:5ee663bcc0ca25e07f60d6386fe48dca56cf635b0c6496e56cfff9cb5f9c9d61",
+      "id": 16649120928,
+      "run": 49048156323
+    }
+  ]
+}

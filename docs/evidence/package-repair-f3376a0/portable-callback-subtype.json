@@ -1,0 +1,1037 @@
+{
+  "attempt": 1,
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "conclusion": "success",
+  "donorReview": "f668e33a5f9b1ad8ba9033b207701849c013b121626804e92ab78ea8efeb76f2",
+  "job": 150586474639,
+  "log": "1a7225fb8040d6134970ea1e82b0dad2c2f0a187d6969887c026b2f45c220662",
+  "positions": [
+    "python/subtype/ordinary-source/callback-parameter",
+    "python/subtype/ordinary-source/callback-result",
+    "python/subtype/reviewed-ir/callback-parameter",
+    "python/subtype/reviewed-ir/callback-result",
+    "ruby/subtype/ordinary-source/callback-parameter",
+    "ruby/subtype/ordinary-source/callback-result",
+    "ruby/subtype/reviewed-ir/callback-parameter",
+    "ruby/subtype/reviewed-ir/callback-result",
+    "rust/subtype/ordinary-source/callback-parameter",
+    "rust/subtype/ordinary-source/callback-result",
+    "rust/subtype/reviewed-ir/callback-parameter",
+    "rust/subtype/reviewed-ir/callback-result"
+  ],
+  "qualified": [
+    "python",
+    "ruby",
+    "rust"
+  ],
+  "routes": {
+    "ordinary": {
+      "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+      "comparison": "3b87bcd49dbc821a5da13dc1c3f79a4b6800ba54e09021c2a816ad412c438006",
+      "contract": {
+        "constructor": "CallbackSubtypes.checkedPositive",
+        "payload": [
+          "nat"
+        ],
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "subtype"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+                  "version": "1.0.0"
+                },
+                {
+                  "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                  "name": "typing-extensions",
+                  "requested": false,
+                  "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                  "version": "4.16.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": null,
+            "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+          "bounds": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "resolution": {
+            "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+            "file": "callback-subtypes-1.0.0-x86_64-linux.gem",
+            "manager": "gem",
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": "callback-subtypes",
+            "specs": [
+              "callback-subtypes-1.0.0-x86_64-linux.gemspec"
+            ],
+            "stdout": "Successfully installed callback-subtypes-1.0.0-x86_64-linux\n1 gem installed\n",
+            "toolVersion": "3.5.22",
+            "version": "1.0.0"
+          },
+          "source": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+        },
+        "rust": {
+          "archive": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+          "bounds": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "executables": {
+            "bounds": "8aad6ac68eaa2704e696fa5fb05fc60bdd8304f9ca1bb47ffa0e2a660534bc18",
+            "consumer": "d91ad40c5f87f4c771bd361d9b2d8d98dead5c1e403620c8f6d95d14033d1751"
+          },
+          "inner": "72ad57e13d6dab7e3fa38ccbce9d2995b63280e605c0875a29b4c85edce90454",
+          "lock": "86ae9e5637c2f8f22354707c55212205961c6d78a63a94cf4b1c87085817ee46",
+          "manifest": "4a279e02f5cbba1fc934029a2ea03fd9471a892b6946705f9fd7cbc229e95e5c",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "resolution": {
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": {
+              "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "callback-subtypes-1.0.0": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+              "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+            },
+            "source": "registry+https://github.com/rust-lang/crates.io-index"
+          },
+          "source": "12de593929a64b0cdd3313d80ddb44b8c4f21021ee96a227b9ab391f811f309e",
+          "sourceRemoved": true
+        }
+      },
+      "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+      "packages": {
+        "python": {
+          "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+          "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "0fd4ed7295822269e5858317dc3e679e7334d624c493ee40c74dff677d8d23e9",
+          "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+          "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+          "requires": [
+            "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+          "target": "pypi"
+        },
+        "ruby": {
+          "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+          "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "aa1c1982b1d5d92b57d056f2bb366d2a6677c592c718e6da4e938525b4584ed7",
+          "inner": "6a47fba10058200bb7a284f87e885aaa4bbb4eb0ff3c2551f9f48482951fda86",
+          "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+          "target": "rubygems"
+        },
+        "rust": {
+          "archive": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+          "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "3ec13fb9de84c2929117d8a41c45700be615bfe6c37d04cd830b87080df48b4e",
+          "inner": "72ad57e13d6dab7e3fa38ccbce9d2995b63280e605c0875a29b4c85edce90454",
+          "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+          "target": "cargo"
+        }
+      },
+      "receipt": "1d80ef4957e4902134068934dfa5944d43dedd799a101c213d0bd597a6ffbab8",
+      "route": "ordinary",
+      "runs": {
+        "python": [
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "24.0",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+                  "version": "1.0.0"
+                },
+                {
+                  "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                  "name": "typing-extensions",
+                  "requested": false,
+                  "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                  "version": "4.16.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": null,
+            "inner": "38d732aa6b51013724fcf190549c5462121985df5b1f88adbee3656ba366b818",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "25.0.1",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "06a1d4e0764f2b4236d5b1978a13e39994a5d7fb585140746176da8d4aa035fa",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+          "bounds": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "resolution": {
+            "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+            "file": "callback-subtypes-1.0.0-x86_64-linux.gem",
+            "manager": "gem",
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": "callback-subtypes",
+            "specs": [
+              "callback-subtypes-1.0.0-x86_64-linux.gemspec"
+            ],
+            "stdout": "Successfully installed callback-subtypes-1.0.0-x86_64-linux\n1 gem installed\n",
+            "toolVersion": "3.5.22",
+            "version": "1.0.0"
+          },
+          "source": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+        },
+        "rust": {
+          "archive": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+          "bounds": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "executables": {
+            "bounds": "111adbb190530737f701184546bf213c8dbc61c9cdc498f9dfbc81f4d43c74c6",
+            "consumer": "11d79a59c9c84bbb7bfc0187384712fb09461c2edc9012d3b0d6e4ee10986bbd"
+          },
+          "inner": "72ad57e13d6dab7e3fa38ccbce9d2995b63280e605c0875a29b4c85edce90454",
+          "lock": "86ae9e5637c2f8f22354707c55212205961c6d78a63a94cf4b1c87085817ee46",
+          "manifest": "4a279e02f5cbba1fc934029a2ea03fd9471a892b6946705f9fd7cbc229e95e5c",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "resolution": {
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": {
+              "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "callback-subtypes-1.0.0": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+              "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+            },
+            "source": "registry+https://github.com/rust-lang/crates.io-index"
+          },
+          "source": "12de593929a64b0cdd3313d80ddb44b8c4f21021ee96a227b9ab391f811f309e",
+          "sourceRemoved": true
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "50054999aa4002ea2ca107ad87b94990900759d21ba156d819eb211a303000a6",
+      "sourceTree": "59a965be8493fa1e683ce8c691b240499abfd72a640bd6ad86c82535229065ff",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": [],
+      "vendor": {
+        "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "files": 685,
+        "lock": "ba6103310d53a0c9dea61441476788c1161f2d7258ccef4b04791d22b4e482e2",
+        "packages": 14
+      }
+    },
+    "reviewed": {
+      "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+      "comparison": "a903cce457c7a92240dc427123f5d5a8c54b4ffddbefdf14d89116802e0e7959",
+      "contract": {
+        "constructor": "CallbackSubtypes.checkedPositive",
+        "payload": [
+          "nat"
+        ],
+        "positions": [
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "subtype"
+      },
+      "local": {
+        "python": [
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+            "interpreter": "025082389dc66a99b7706012489dddf467106bf3d0ec5d52af5c118ecbd63c0e",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+                  "version": "1.0.0"
+                },
+                {
+                  "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                  "name": "typing-extensions",
+                  "requested": false,
+                  "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                  "version": "4.16.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": null,
+            "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+            "interpreter": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "26.3.1",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+          "bounds": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "resolution": {
+            "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+            "file": "callback-subtypes-1.0.0-x86_64-linux.gem",
+            "manager": "gem",
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": "callback-subtypes",
+            "specs": [
+              "callback-subtypes-1.0.0-x86_64-linux.gemspec"
+            ],
+            "stdout": "Successfully installed callback-subtypes-1.0.0-x86_64-linux\n1 gem installed\n",
+            "toolVersion": "3.5.22",
+            "version": "1.0.0"
+          },
+          "source": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+        },
+        "rust": {
+          "archive": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+          "bounds": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "executables": {
+            "bounds": "c62c3579461d1d052a5f8639b2178465d24c61dcb25dce0f56a36a7559bc81d5",
+            "consumer": "bc38da0e7131e1d88ee6377e86e3ad89934caa93d85dee91e6d3241fe0741eb4"
+          },
+          "inner": "821d69987d08343eab8c2cc327ae566854309305e0c97e7cbdb5aead3cf46f2f",
+          "lock": "40285faa23e7687c7411382a9d3c5ef3644b9900d49d185b1e109bcb807549d0",
+          "manifest": "4a279e02f5cbba1fc934029a2ea03fd9471a892b6946705f9fd7cbc229e95e5c",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "resolution": {
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": {
+              "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "callback-subtypes-1.0.0": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+              "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+            },
+            "source": "registry+https://github.com/rust-lang/crates.io-index"
+          },
+          "source": "12de593929a64b0cdd3313d80ddb44b8c4f21021ee96a227b9ab391f811f309e",
+          "sourceRemoved": true
+        }
+      },
+      "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+      "packages": {
+        "python": {
+          "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+          "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "88fbf9d70cd7c35eb2f3449001fa04737d9fe431e476711afc9910efbb24ce26",
+          "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+          "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+          "requires": [
+            "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+          ],
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+          "target": "pypi"
+        },
+        "ruby": {
+          "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+          "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "3f5800d06a5575e60cb57435713979c6cc32dbf3b1b001b19438550668561b9a",
+          "inner": "1b0958d46dabaa5998102aad6f55a832bfc583cc18c74744f2db65a0d1f35ec3",
+          "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+          "target": "rubygems"
+        },
+        "rust": {
+          "archive": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+          "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+          "contract": {
+            "constructor": "CallbackSubtypes.checkedPositive",
+            "payload": [
+              "nat"
+            ],
+            "positions": [
+              "callback-parameter",
+              "callback-result"
+            ],
+            "shape": "subtype"
+          },
+          "files": "32cdd599d50e91283249cbdfbd387c56bd9024926351e1092cc707de85a49ccb",
+          "inner": "821d69987d08343eab8c2cc327ae566854309305e0c97e7cbdb5aead3cf46f2f",
+          "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+          "target": "cargo"
+        }
+      },
+      "receipt": "08d5bb3929cba7e05b8ba495c480fec73c2eebe6dd795551bdd6e957466f0375",
+      "route": "reviewed",
+      "runs": {
+        "python": [
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": {
+              "archive": "typing_extensions-4.16.0-py3-none-any.whl",
+              "bytes": 45571,
+              "name": "typing_extensions",
+              "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+              "version": "4.16.0"
+            },
+            "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+            "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "24.0",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+                  "version": "1.0.0"
+                },
+                {
+                  "file": "typing_extensions-4.16.0-py3-none-any.whl",
+                  "name": "typing-extensions",
+                  "requested": false,
+                  "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+                  "version": "4.16.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.11.18"
+          },
+          {
+            "archive": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+            "bounds": "7b57112de4d3cc03ff42ba5942383cda820f30442b2cab34274bf117b6393872",
+            "dependency": null,
+            "inner": "72003a5f14f5f44bd643dfc7621f6638dadafc06035c6da194434a5eb1283451",
+            "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+            "observations": [
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": false
+              },
+              {
+                "outputs": [
+                  "callback-subtype-language-ok:15\n",
+                  "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+                ],
+                "relocated": true
+              }
+            ],
+            "requires": [
+              "typing_extensions (<5,>=4.6); python_version < \"3.12\""
+            ],
+            "resolution": {
+              "pip": "25.0.1",
+              "requested": [
+                "callback-subtypes==1.0.0"
+              ],
+              "selected": [
+                {
+                  "file": "callback_subtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                  "name": "callback-subtypes",
+                  "requested": true,
+                  "sha256": "1e2b1a1e19eb6b08ed8a8dec0a026084dd09e66ccdeac819e90d716d83d926a0",
+                  "version": "1.0.0"
+                }
+              ]
+            },
+            "resolvedOffline": true,
+            "source": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b",
+            "version": "3.12.16"
+          }
+        ],
+        "ruby": {
+          "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+          "bounds": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "interpreter": "5705533003a8ca00e6359e2430ddf7a1737eb439983e1e1a4236d0396ec8771e",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:15\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "resolution": {
+            "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+            "file": "callback-subtypes-1.0.0-x86_64-linux.gem",
+            "manager": "gem",
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": "callback-subtypes",
+            "specs": [
+              "callback-subtypes-1.0.0-x86_64-linux.gemspec"
+            ],
+            "stdout": "Successfully installed callback-subtypes-1.0.0-x86_64-linux\n1 gem installed\n",
+            "toolVersion": "3.5.22",
+            "version": "1.0.0"
+          },
+          "source": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+        },
+        "rust": {
+          "archive": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+          "bounds": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "executables": {
+            "bounds": "a8904cb1cd49a9332890b2f0c126c71b9e79a2770a8ce252e4cd29fc6aa3ef46",
+            "consumer": "482457221f4b441603e6db5e662b0b8cf2e5293cf2997d9ff18333eacabfd58d"
+          },
+          "inner": "821d69987d08343eab8c2cc327ae566854309305e0c97e7cbdb5aead3cf46f2f",
+          "lock": "40285faa23e7687c7411382a9d3c5ef3644b9900d49d185b1e109bcb807549d0",
+          "manifest": "4a279e02f5cbba1fc934029a2ea03fd9471a892b6946705f9fd7cbc229e95e5c",
+          "observations": [
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": false
+            },
+            {
+              "outputs": [
+                "callback-subtype-language-ok:17\n",
+                "subtype,1,1361129467683753853853498429727072845831,2,1,3\n"
+              ],
+              "relocated": true
+            }
+          ],
+          "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+          "resolution": {
+            "requested": [
+              "callback-subtypes=1.0.0"
+            ],
+            "selected": {
+              "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+              "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+              "callback-subtypes-1.0.0": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+              "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+              "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+              "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+              "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+              "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+              "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+              "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+              "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+              "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+              "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+              "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+              "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+            },
+            "source": "registry+https://github.com/rust-lang/crates.io-index"
+          },
+          "source": "12de593929a64b0cdd3313d80ddb44b8c4f21021ee96a227b9ab391f811f309e",
+          "sourceRemoved": true
+        }
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceSet": "50054999aa4002ea2ca107ad87b94990900759d21ba156d819eb211a303000a6",
+      "sourceTree": "b2d3d8c2b3421c610e3622c6b23591971318488db75d0c4e4b0652a11607590d",
+      "tools": {
+        "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+        "python": [
+          "Python 3.11.18",
+          "Python 3.12.16"
+        ],
+        "ruby": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "unavailable": [],
+      "vendor": {
+        "archive": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+        "files": 685,
+        "lock": "ba6103310d53a0c9dea61441476788c1161f2d7258ccef4b04791d22b4e482e2",
+        "packages": 14
+      }
+    }
+  },
+  "run": 48959911141,
+  "schemaVersion": 1,
+  "scope": "reinstalled-named-portable-callback-subtype",
+  "uploads": {
+    "ordinary": {
+      "bytes": 154385098,
+      "comparison": "3b87bcd49dbc821a5da13dc1c3f79a4b6800ba54e09021c2a816ad412c438006",
+      "digest": "sha256:d9c2240299c8a06087b19b08a06684c967f17b86fe26a6a1169d184434991140",
+      "id": 16611286150
+    },
+    "reviewed": {
+      "bytes": 154443055,
+      "comparison": "a903cce457c7a92240dc427123f5d5a8c54b4ffddbefdf14d89116802e0e7959",
+      "digest": "sha256:91ffda534d1733bfb4d08c2baccd595ce2c2ec6b6ee0557d17093764099d1745",
+      "id": 16611770099
+    }
+  },
+  "verifier": "f5f5f153ec27188dfac6f1d02554b9b86cd97693"
+}

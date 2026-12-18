@@ -1,0 +1,185 @@
+name: Verify source-free signature consumers
+on: create
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: >-
+      github.event.ref_type == 'tag' &&
+      (github.event.ref == format('ci/vo1224-unified-defaults/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/specialized-wit/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fixed-fin-wit/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fields-wit-aliases/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fields-wit-lists/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/fields-wit-variants/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-subtype/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-fin-field/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-subtype-callback/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-fin-callback/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-fin-reply/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-repaired-sites-wit/values-wit-recursive-field/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-dependent/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-proof-sdk/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-specialized-wit/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fixed-fin-wit/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fields-wit-aliases/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fields-wit-lists/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-subtype/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-fin-field/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-subtype-callback/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-fin-callback/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-fin-reply/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-values-wit-recursive-field/{0}', github.sha) ||
+       github.event.ref == format('ci/vo1224-unified-fields-wit-variants/{0}', github.sha))
+    name: >-
+      ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-sites-wit/') && 'Repaired Wasmtime public signatures and values' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'Dependent Fin in C, C++ and Wasmtime' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'Proof erasure in C, C++ and Wasmtime' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'Closed specializations in Wasmtime' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') && 'Fixed Fin bounds in Wasmtime' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-aliases/') && 'Installed Wasmtime alias record fields' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-lists/') && 'Installed Wasmtime list record fields' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-variants/') && 'Installed Wasmtime variant record fields' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype/') && 'Installed Wasmtime Subtype arguments and results' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-field/') && 'Installed Wasmtime Fin record fields' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype-callback/') && 'Installed Wasmtime Subtype callbacks' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-callback/') && 'Installed Wasmtime Fin callback inputs' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-reply/') && 'Installed Wasmtime optional Fin callback replies' ||
+          startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-recursive-field/') && 'Installed Wasmtime recursive record fields' ||
+          'Optional arguments in C, C++ and Wasmtime' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      REPAIR_WIT: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-sites-wit/') && '1' || '0' }}
+      CANDIDATE: ${{ startsWith(github.event.ref, 'ci/vo1224-repaired-sites-wit/') && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || 'c601940973e36c37c08b118f29538180f435b2ae' }}
+      HARNESS: >-
+        ${{ (startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') || startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-') || startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-')) && '58f235fdb9d5a3a32e79409eaeca43f3424f4fb7' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'ca279e6c8af2bb1809e2b45d90982f3bf760d60f' || '4693134eff4216096c854a40baed22df93003307' }}
+      LEAN_BRIDGE_SIGNATURE_FAMILY: ${{ startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'direct-proof-erasure' || 'optional-parameter' }}
+      QUALIFIER: >-
+        ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'qualify-successor-dependent-sdks.mjs' ||
+            (startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') || startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-') || startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-')) && 'qualify-successor-wit-specializations.mjs' || 'qualify-successor-native-defaults.mjs' }}
+      SUITE: >-
+        ${{ startsWith(github.event.ref, 'ci/vo1224-unified-dependent/') && 'native-dependent' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-proof-sdk/') && 'native-proof-sdk' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-fixed-fin-wit/') && 'fixed-fin-wit' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-aliases/') && 'fields-wit-aliases' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-lists/') && 'fields-wit-lists' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-fields-wit-variants/') && 'fields-wit-variants' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype/') && 'values-wit-subtype' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-field/') && 'values-wit-fin-field' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-subtype-callback/') && 'values-wit-subtype-callback' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-callback/') && 'values-wit-fin-callback' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-fin-reply/') && 'values-wit-fin-reply' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-values-wit-recursive-field/') && 'values-wit-recursive-field' ||
+            startsWith(github.event.ref, 'ci/vo1224-unified-specialized-wit/') && 'specialized-wit' || 'native-defaults' }}
+      LEAN_NUM_THREADS: "1"
+      RAYON_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MAKEFLAGS: -j1
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: "2.38"
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            tests/helpers
+            tests/fixtures
+            schema
+            config
+      - name: Check out maintained consumer harness
+        if: env.REPAIR_WIT != '1'
+        uses: actions/checkout@v6
+        with:
+          path: harness
+          ref: ${{ env.HARNESS }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Check out immutable product
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Select the pinned repaired Wasmtime fixture
+        if: env.REPAIR_WIT == '1'
+        env:
+          WIT_REF: ${{ github.event.ref }}
+        run: |
+          set -euo pipefail
+          selection=${WIT_REF#ci/vo1224-repaired-sites-wit/}
+          suite=${selection%/*}
+          test "$WIT_REF" = "ci/vo1224-repaired-sites-wit/$suite/$GITHUB_SHA"
+          echo "SUITE=$suite" >> "$GITHUB_ENV"
+          echo "QUALIFIER=qualify-successor-wit-specializations.mjs" >> "$GITHUB_ENV"
+      - name: Check pinned authors and install toolchains
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          mode=()
+          kit=../harness
+          if [[ "$REPAIR_WIT" == 1 ]]; then mode=(--repair); kit=.; else ln -s "$PWD/node_modules" ../harness/node_modules; fi
+          suite_args=()
+          if [[ "$QUALIFIER" == qualify-successor-wit-specializations.mjs ]]; then suite_args+=("$SUITE"); fi
+          node "../verifier/scripts/$QUALIFIER" "${mode[@]}" . "$kit" --preflight "${suite_args[@]}"
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake libboost-dev libgmp-dev libuv1-dev m4 pkg-config xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          stage=$(mktemp -d "$RUNNER_TEMP/wasmtime.XXXXXXXX")
+          bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$stage/dist.tar.xz"
+          mkdir "$stage/sdk"
+          tar -xJf "$stage/dist.tar.xz" --strip-components=1 -C "$stage/sdk"
+          test -s "$stage/sdk/lib/libwasmtime.so"
+          echo "LEAN_BRIDGE_WASMTIME_C_API=$stage/sdk" >> "$GITHUB_ENV"
+      - name: Build both author routes twice and exercise the installed consumers after relocation
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX LEAN_BRIDGE_WASM_TOOLS="$PWD/.toolchains/wasm-tools/bin/wasm-tools"
+          suite_args=()
+          if [[ "$QUALIFIER" == qualify-successor-wit-specializations.mjs ]]; then suite_args+=("$SUITE"); fi
+          mode=()
+          kit=../harness
+          if [[ "$REPAIR_WIT" == 1 ]]; then mode=(--repair); kit=.; fi
+          node "../verifier/scripts/$QUALIFIER" "${mode[@]}" . "$kit" "$GITHUB_WORKSPACE/results" "${suite_args[@]}"
+      - name: Retain original SDKs and compiler and consumer records
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.SUITE }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0

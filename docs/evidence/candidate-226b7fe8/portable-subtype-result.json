@@ -1,0 +1,77 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "donor": "37237d039c1103b79fad973c281c5a02b2f6450f14d49c8bf9262419f22fdadb",
+  "rows": {
+    "ordinary": {
+      "binding": "3bcba974f02e654f4a910e8c2933b9bfa2cf22acef2f9776591cf0f863add3c5",
+      "clients": {
+        "ruby": {
+          "archive": "52f7552ab77cd95564deee9c80c213084e86065e250896a9f935b37c24eab736",
+          "caller": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "recovered": "1",
+          "trace": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+          "value": "1361129467683753853853498429727072845831"
+        },
+        "rust": {
+          "archive": "9f82013b9e850715898688db2338c4cd33bc55135b3ca6dc7185b011a4f58f28",
+          "caller": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "recovered": "1",
+          "trace": "a050b71ac350c5d1ed59b376c18b437f3cd350245c7cb35b04c81a3740ac9440",
+          "value": "1361129467683753853853498429727072845831"
+        }
+      },
+      "model": "525b943a72973ec31b88b9e700b15e665261318338885064bbebd9f07f3446a0",
+      "receipt": "1d80ef4957e4902134068934dfa5944d43dedd799a101c213d0bd597a6ffbab8",
+      "site": {
+        "carrier": {
+          "kind": "primitive",
+          "name": "nat"
+        },
+        "declaration": "lean:CallbackSubtypes.callHost",
+        "position": "result",
+        "refinement": {
+          "constructor": null,
+          "kind": "subtype"
+        }
+      },
+      "upload": 16223583876
+    },
+    "reviewed": {
+      "binding": "e1ac2aebe8a9b239c08eb317301f78a893672b2001cca202f58919fd5e392fc0",
+      "clients": {
+        "ruby": {
+          "archive": "9fc97d804c8df77a7a8e618dec6e9560d5a90c08c977e496399845917ac2b921",
+          "caller": "281803eadae53ad78935285da5cc22162a43643199c6ee1dbef8e02a06faa6ae",
+          "recovered": "1",
+          "trace": "88964df9f256b8067bb4f4b2aba43ce950da85a2ab219e42c3950249e32f0de3",
+          "value": "1361129467683753853853498429727072845831"
+        },
+        "rust": {
+          "archive": "e8595a0e97af7ec6aa66472bfa6653f516aaf155eb8437dbffb1b7dcf52fda4a",
+          "caller": "7d1c2dce5d00c0d7d2667cd08f996bf8930a983893a3ce7c048c985da57606c5",
+          "recovered": "1",
+          "trace": "a050b71ac350c5d1ed59b376c18b437f3cd350245c7cb35b04c81a3740ac9440",
+          "value": "1361129467683753853853498429727072845831"
+        }
+      },
+      "model": "b4eafa2d82d1f84186247e092907bcb9de96380ce02a304fd6df28d5fd4d5b81",
+      "receipt": "08d5bb3929cba7e05b8ba495c480fec73c2eebe6dd795551bdd6e957466f0375",
+      "site": {
+        "carrier": {
+          "kind": "primitive",
+          "name": "nat"
+        },
+        "declaration": "lean:CallbackSubtypes.callHost",
+        "position": "result",
+        "refinement": {
+          "constructor": null,
+          "kind": "subtype"
+        }
+      },
+      "upload": 16224516954
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-portable-subtype-export-result",
+  "source": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6"
+}

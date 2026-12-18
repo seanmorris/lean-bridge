@@ -4,9 +4,10 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { assertManagedCiIsolation } from "./helpers/managed-ci-isolation.mjs";
+import { assertManagedCiIsolation, managedCiRecordScript } from "./helpers/managed-ci-isolation.mjs";
 import { disableNominalSubtypeJvmWorkflow, nominalSubtypeJvmCiBlock } from "./helpers/nominal-subtype-jvm-ci-workflow.mjs";
 import "./helpers/managed-nominal-gate-history-tests.mjs";
 
@@ -25,11 +26,46 @@ const checkDirectProof = source => assertManagedCiIsolation(source, null, {
 	, ruby: [{ id: "direct_proof_language", continueOnError: true }
 		, optionalLanguage]
 });
-const checkCurrent = source => assertManagedCiIsolation(source, null, {
+const additional = {
 	dotnet: [directProof, optionalManaged, hostNullManaged]
 	, jvm: ["nominal_jvm", directProof, optionalManaged, hostNullManaged]
 	, ruby: [{ id: "direct_proof_language", continueOnError: true }
 		, optionalLanguage]
+};
+const checkCurrent = source => assertManagedCiIsolation(source, null, additional);
+
+test("managed recording emits exactly the selected row and fails closed on every incomplete outcome", async () => {
+	const source = await workflow();
+	const flags = ["--noprofile", "--norc", "-euo", "pipefail", "-c"];
+	const env = { PATH: "/usr/bin:/bin", JAVA_HOME: "/fixture/jdk" };
+	const run = (script, node) => spawnSync("/bin/bash"
+		, [...flags, "node() { " + node + "; };\n" + script]
+		, { encoding: "utf8", env });
+	for(const [profile, extra] of Object.entries(additional))
+	{
+		const ids = ["consumer", "ordinary_" + profile, "type_corpus_" + profile, ...extra.map(step => step.id ?? step)];
+		const cases = [{}, ...["failure", "skipped", "cancelled"].flatMap(outcome => ids.map(id => ({ [id]: outcome })))];
+		let command;
+		for(const outcomes of cases)
+		{
+			const script = managedCiRecordScript(source, profile, additional, outcomes);
+			const result = run(script, 'printf "%s\\0" "$@"');
+			assert.equal(result.status, 0, result.stderr); assert.equal(result.stderr, "");
+			const args = result.stdout.split("\0"), success = !Object.keys(outcomes).length;
+			command ??= args.at(-2);
+			assert.ok(command.startsWith("npm run test:consumer:managed && "));
+			assert.ok(command.includes("tests/native-" + profile + ".test.mjs"));
+			assert.deepEqual(args, [
+				"scripts/consumer-ci.mjs", "record", "--consumer", profile
+				, "--output", "build/consumer-ci/results/" + profile + ".json"
+				, "--performance", "build/consumer-ci/performance/" + profile + ".json"
+				, "--test-result", success ? "passed" : "failed"
+				, "--package-installation", String(success)
+				, "--real-lean-execution", String(success), "--command", command, ""
+			]);
+		}
+		assert.equal(run(managedCiRecordScript(source, profile, additional), "return 17").status, 17);
+	}
 });
 
 test("managed JVM bootstrap uses the shared pinned Kotlin downloader", async () => {
@@ -74,6 +110,8 @@ test("managed CI rejects dropped gates, shared artifacts and incomplete bootstra
 		, ["timeout-minutes: 360", "timeout-minutes: 240"]
 		, ["if: matrix.profile == 'jvm'", "if: matrix.profile == 'dotnet'"]
 		, ["if: always() && matrix.profile == 'ruby'", "if: always()"]
+		, ["Record Ruby consumer observations\n        if: always() && matrix.profile == 'ruby'", "Record Ruby consumer observations\n        if: always()"]
+		, ["Record Ruby consumer observations", "Missing Ruby recorder"]
 		, ["for consumer in ${{ matrix.profile }}; do", "for consumer in dotnet jvm ruby; do"]
 		, ["name: consumer-results-managed-${{ matrix.profile }}-${{ github.sha }}", "name: consumer-results-managed-${{ github.sha }}"]
 		, ["path: build/consumer-ci/results/${{ matrix.profile }}.json", "path: build/consumer-ci/results/*.json"]

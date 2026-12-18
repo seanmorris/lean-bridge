@@ -1,0 +1,42 @@
+{
+  "positions": "fc7546af5599eb7bf797209c5cdf7e122634f7cbdd8ff6b7578768da48fb143e",
+  "reports": {
+    "c-callables": {
+      "control": "a4b883f2a27fda9f03e52630718c7791a85fedad0110bbc334da29120b48ff56",
+      "installed": 154,
+      "oracle": 64,
+      "repaired": "3955d70a9ee6e5baaf3f51d192650fa3b030c42cea5a9f3c78eed46b6b91689e"
+    },
+    "c-structured-callables": {
+      "control": "c63e208b64ec9036f62459a5bc604df8faa7d46f03941ef308837775a256621c",
+      "installed": 60,
+      "oracle": 8,
+      "repaired": "31fcceaa70df74deec34b918217745f00d80b2f0422a35c4ee8d633cf74199c0"
+    },
+    "cpp-callables": {
+      "control": "5f88a83623fa52d0362a0b3df9ac6a645d17bcc93211ef1c795ab47d3dd3eff4",
+      "installed": 154,
+      "oracle": 64,
+      "repaired": "76c33f1f56cd5332e093ea253d7424053ede8fc78347d8e16948ba18cc73e39a"
+    },
+    "cpp-structured-callables": {
+      "control": "70f0c4a7c7aa5a7282eccc9318014313dd5879b45dae02c6c7c345161bdfd3df",
+      "installed": 60,
+      "oracle": 8,
+      "repaired": "01c2b837a786db8b30069004766453f08fc05eb8e5b26958fc18e964d512e785"
+    },
+    "pypi": {
+      "control": "f449f768402a9219c13b7f88bb3422b1e31fed24f3b1d89ee31272da06c9939d",
+      "installed": 220,
+      "oracle": 74,
+      "repaired": "f6e14670eba46a03c77099130110b105ebba7b9cafaa740c15ccd033f4f4871e"
+    },
+    "rubygems": {
+      "control": "05ecdd2b11b6c1fb5cc16946f1ccaf72cd983f1c1bc309b2bd0b587c10f166ba",
+      "installed": 220,
+      "oracle": 74,
+      "repaired": "342b0a86d10b79406e9c5dd7eb3338b19e3a04f1e862dc01538239e65f9223b8"
+    }
+  },
+  "scope": "stock-native-corpus-process-audit"
+}

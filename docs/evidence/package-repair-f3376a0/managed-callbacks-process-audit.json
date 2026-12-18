@@ -1,0 +1,103 @@
+{
+  "family": "callbacks",
+  "positions": [
+    "dotnet/fin/ordinary-source/callback-parameter",
+    "dotnet/fin/ordinary-source/field",
+    "dotnet/fin/reviewed-ir/callback-parameter",
+    "dotnet/fin/reviewed-ir/field",
+    "java/fin/ordinary-source/callback-parameter",
+    "java/fin/ordinary-source/field",
+    "java/fin/reviewed-ir/callback-parameter",
+    "java/fin/reviewed-ir/field",
+    "kotlin/fin/ordinary-source/callback-parameter",
+    "kotlin/fin/ordinary-source/field",
+    "kotlin/fin/reviewed-ir/callback-parameter",
+    "kotlin/fin/reviewed-ir/field",
+    "php-native/fin/ordinary-source/callback-parameter",
+    "php-native/fin/ordinary-source/field",
+    "php-native/fin/reviewed-ir/callback-parameter",
+    "php-native/fin/reviewed-ir/field",
+    "dotnet/subtype/ordinary-source/callback-parameter",
+    "dotnet/subtype/ordinary-source/callback-result",
+    "dotnet/subtype/ordinary-source/result",
+    "dotnet/subtype/reviewed-ir/callback-parameter",
+    "dotnet/subtype/reviewed-ir/callback-result",
+    "dotnet/subtype/reviewed-ir/result",
+    "java/subtype/ordinary-source/callback-parameter",
+    "java/subtype/ordinary-source/callback-result",
+    "java/subtype/ordinary-source/result",
+    "java/subtype/reviewed-ir/callback-parameter",
+    "java/subtype/reviewed-ir/callback-result",
+    "java/subtype/reviewed-ir/result",
+    "kotlin/subtype/ordinary-source/callback-parameter",
+    "kotlin/subtype/ordinary-source/callback-result",
+    "kotlin/subtype/ordinary-source/result",
+    "kotlin/subtype/reviewed-ir/callback-parameter",
+    "kotlin/subtype/reviewed-ir/callback-result",
+    "kotlin/subtype/reviewed-ir/result",
+    "php-native/subtype/ordinary-source/callback-parameter",
+    "php-native/subtype/ordinary-source/callback-result",
+    "php-native/subtype/ordinary-source/result",
+    "php-native/subtype/reviewed-ir/callback-parameter",
+    "php-native/subtype/reviewed-ir/callback-result",
+    "php-native/subtype/reviewed-ir/result"
+  ],
+  "reports": {
+    "fin-ordinary-maven": {
+      "deployed": [],
+      "parent": "12c66b19f15f2950501d5a816efc46e103fddb907537b62e6c3d60ec1753c3ef",
+      "report": "12c66b19f15f2950501d5a816efc46e103fddb907537b62e6c3d60ec1753c3ef"
+    },
+    "fin-ordinary-php-native": {
+      "deployed": [],
+      "parent": "22d37a379ea6be89473236df28895a6fede45c2e2c2713c07c6b65a309d458e2",
+      "report": "22d37a379ea6be89473236df28895a6fede45c2e2c2713c07c6b65a309d458e2"
+    },
+    "fin-reviewed-maven": {
+      "deployed": [],
+      "parent": "8df24c1843dc0ed7eacb4b21806bf2247cbd2bdb2decd289afe1d00439f2637f",
+      "report": "8df24c1843dc0ed7eacb4b21806bf2247cbd2bdb2decd289afe1d00439f2637f"
+    },
+    "fin-reviewed-php-native": {
+      "deployed": [],
+      "parent": "09c00be0f6bde4cacf5e743eb06de1991829c5703ac5f16e51f10609d8869c66",
+      "report": "09c00be0f6bde4cacf5e743eb06de1991829c5703ac5f16e51f10609d8869c66"
+    },
+    "managed-callback-fin": {
+      "deployed": [
+        "c3691a5aa8d7a592606d1ba74ac557d4fefa4a61e1bb3a0abb1938199e9b5de1",
+        "0056dfe73453997b1094116d4cf87109ae9bbdb36915ecf2c27731301966fcd9"
+      ],
+      "parent": "ee72f3f632b306309c4b36ccfac7a1ff889679d3f5ed4a010d3c087f53741aec",
+      "report": "86b4cf076aa6b3bd8aa960894fea5c716b7d846cfe5fc916ad5bb04390c9b83b"
+    },
+    "managed-callback-subtype": {
+      "deployed": [
+        "52c953a9eb015ca3c2cc62adcdf3cd7f710687314a6e8773301c91aab8fef4d0",
+        "8e6022bf800bef9acbf72d853e2b1dbbfb66ea0b4404e99fa653842ad1e357b5"
+      ],
+      "parent": "d6cebd94ace180720d9f50bc4b05047054b1b3f242ea8c96857f535cfb80f3e6",
+      "report": "1cd728bc21d8def18d6aca4cec44c63cedc87f7251666226b4ebf0e7e8beddc3"
+    },
+    "subtype-ordinary-maven": {
+      "deployed": [],
+      "parent": "d0db10e0eb68459cc662ecddf2e78ff7ea896b670731446fd3f61e7237ac72ec",
+      "report": "d0db10e0eb68459cc662ecddf2e78ff7ea896b670731446fd3f61e7237ac72ec"
+    },
+    "subtype-ordinary-php-native": {
+      "deployed": [],
+      "parent": "7e0f472f5b3c9983c49a0183d0ee12d0d242ca05244099400bf4a2b327084fdb",
+      "report": "7e0f472f5b3c9983c49a0183d0ee12d0d242ca05244099400bf4a2b327084fdb"
+    },
+    "subtype-reviewed-maven": {
+      "deployed": [],
+      "parent": "31ff041ee8e5ec7caaedf576db0f8646adde9c5a5924c0065de2258dd7da7891",
+      "report": "31ff041ee8e5ec7caaedf576db0f8646adde9c5a5924c0065de2258dd7da7891"
+    },
+    "subtype-reviewed-php-native": {
+      "deployed": [],
+      "parent": "9e9d7839ed007a6fc3a75a4dd5f89ea19a7dde49f9b4fd5fd72b3be7d9d46a85",
+      "report": "9e9d7839ed007a6fc3a75a4dd5f89ea19a7dde49f9b4fd5fd72b3be7d9d46a85"
+    }
+  }
+}

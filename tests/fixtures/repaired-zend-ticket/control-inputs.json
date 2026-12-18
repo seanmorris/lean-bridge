@@ -1,0 +1,158 @@
+{
+  "authors": {
+    "ordinary": {
+      "config": {
+        "arities": {
+          "Owned.unpackQuote": 1
+        },
+        "contracts": {
+          "Owned.stagedQuote": {
+            "parameters": [
+              {
+                "callable": {
+                  "parameters": [
+                    {
+                      "lifetime": null,
+                      "ownership": "copy"
+                    }
+                  ],
+                  "result": {
+                    "callable": {
+                      "parameters": [
+                        {
+                          "lifetime": null,
+                          "ownership": "copy"
+                        }
+                      ],
+                      "result": {
+                        "lifetime": null,
+                        "ownership": "copy"
+                      }
+                    },
+                    "lifetime": {
+                      "anchor": null,
+                      "scope": "explicit"
+                    },
+                    "ownership": "lease"
+                  }
+                },
+                "lifetime": {
+                  "anchor": null,
+                  "scope": "call"
+                },
+                "ownership": "borrow"
+              },
+              {
+                "lifetime": null,
+                "ownership": "copy"
+              },
+              {
+                "lifetime": null,
+                "ownership": "copy"
+              }
+            ]
+          }
+        },
+        "exports": [
+          "Owned.newTicket",
+          "Owned.makeTariff",
+          "Owned.echoTariff",
+          "Owned.applyTariff",
+          "Owned.unpackQuote",
+          "Owned.packQuote",
+          "Owned.flatQuote",
+          "Owned.stagedQuote",
+          "Owned.ticketSerial",
+          "Owned.exchangeTicket"
+        ],
+        "modules": [
+          "Owned"
+        ],
+        "ownedAggregates": {
+          "closureFields": [
+            "Owned.Tariff.quote"
+          ],
+          "cycles": "reject",
+          "disposal": "required",
+          "fallback": "queued-finalizer",
+          "ownership": "lease"
+        },
+        "resources": [
+          "Owned.Ticket"
+        ],
+        "schemaVersion": 1,
+        "targets": {
+          "php-wasm": {
+            "composer": {
+              "name": "example/tariff-quotes",
+              "version": "1.0.0"
+            },
+            "npm": {
+              "name": "@example/tariff-quotes",
+              "version": "1.0.0"
+            }
+          }
+        }
+      },
+      "configuration": "b30657e347ad748a8dae97b9ff9e711fee66cf31f88f51cc3fe8fee68cf356a8",
+      "files": {
+        "Owned.lean": "fdb8e52e99f89ccd512c93d60c3d37f1aefe75c66454e55cb6ceb345db655d92",
+        "lakefile.toml": "be3f2a6159aa482a97086c2f6582eaf3d1ace0bafd337f78c4917908b17d20d7",
+        "lean-bridge.exports.json": "b30657e347ad748a8dae97b9ff9e711fee66cf31f88f51cc3fe8fee68cf356a8",
+        "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+      },
+      "review": null,
+      "snapshot": "76ad451508dd29226af33e71588e88949e5023377df7d6b57d1785e31f30abd9",
+      "tree": "f665a78126b9de79ad6c69c552e7ea3c5b2ef4670d72a1f1512556ef639d488f"
+    },
+    "reviewed": {
+      "config": {
+        "modules": [
+          "Owned"
+        ],
+        "schemaVersion": 1,
+        "targets": {
+          "php-wasm": {
+            "composer": {
+              "name": "example/tariff-quotes",
+              "version": "1.0.0"
+            },
+            "npm": {
+              "name": "@example/tariff-quotes",
+              "version": "1.0.0"
+            }
+          }
+        }
+      },
+      "configuration": "3a7e76c625e4e7bf76a37a14a9f2e03cc7fb5f4b368acfcd18a4bf103365a48c",
+      "files": {
+        "Owned.lean": "fdb8e52e99f89ccd512c93d60c3d37f1aefe75c66454e55cb6ceb345db655d92",
+        "api.binding-ir.json": "76a1c0991918e86e8b4d81760a71306c10ace3d322b0af22c6b4290d0e7c2241",
+        "lakefile.toml": "be3f2a6159aa482a97086c2f6582eaf3d1ace0bafd337f78c4917908b17d20d7",
+        "lean-bridge.exports.json": "3a7e76c625e4e7bf76a37a14a9f2e03cc7fb5f4b368acfcd18a4bf103365a48c",
+        "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+      },
+      "review": "76a1c0991918e86e8b4d81760a71306c10ace3d322b0af22c6b4290d0e7c2241",
+      "snapshot": "0b33d38ad5a494d01770ad6581ff0fd958bab0231f170740453f7269fbab79bc",
+      "tree": "7b0733f68de8559e169a1a05d2bd85d98ca35c2f7ba54ed48aaba1cefe0eacc7"
+    }
+  },
+  "codeTree": "50e10499a3878da2b73292dd3802c193c97fecfca9c2952850ebcd8321dabbb2",
+  "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "review": "76a1c0991918e86e8b4d81760a71306c10ace3d322b0af22c6b4290d0e7c2241",
+  "sources": {
+    "tests/fixtures/onboarding/leased-closure-fields/Owned.lean": "5b680e098c29f9c6e26969503ada0f568ab974b4569bedcf8fecd7523a1e150b",
+    "tests/fixtures/onboarding/leased-closure-fields/lakefile.toml": "be3f2a6159aa482a97086c2f6582eaf3d1ace0bafd337f78c4917908b17d20d7",
+    "tests/fixtures/onboarding/leased-closure-fields/lean-bridge.exports.json": "d3c14338c125a9f2819db06e281f68320a9ec04769c312ca2d950f330d4a7bb0",
+    "tests/fixtures/onboarding/leased-closure-fields/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/php-wasm-sync-io-probe/installed-node.mjs": "53e707c60e849803a4edfdebed16befaebdf7cf24365dc874dafb1d86940c1e6",
+    "tests/fixtures/structured-types/exchange-ticket.lean": "adc2f1fe763a04d4c7bc3585b67374e88aef72aa24a0645550adf2a972cce99a",
+    "tests/fixtures/structured-types/tariff-staged-contract.json": "25f68631bfa61283a12e1655b432cde29fd95174012bfe00b0f28e14f49dde8b",
+    "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+    "tests/helpers/owned-aggregate-fixture.mjs": "dc85bd5666a08b271ad1e4c9cb1a5ff66d3d8811f0964f2b4928e7700702a5b9",
+    "tests/helpers/staged-quote-project.mjs": "4f0baf4c315580b84475b5dde375e0f7df14a77c1476509ee25cd40f850c4d64",
+    "tests/helpers/type-corpus-reviewed-ir.mjs": "621813a636c435e89184359b349227f98710bb7c0c6a15a921cbfc40e78274f7",
+    "verifier:consumer.php": "58b44ddb7b5cf7d60633c02df2f78cfc3a044c54374a3d8e2c8f392cd7f81522",
+    "verifier:installed.mjs": "7402be450f7d819d81b45f7587cdfda3f8a10cd172770da95ebd393919092ca4"
+  }
+}

@@ -8,7 +8,7 @@ import { assertJsonEqual } from "./bounded-json-equality.mjs";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { beforeWitCallbackAcceptance } from "./wit-callback-acceptance-history.mjs";
+import { sourceAtFinHistoryRecordSource } from "./source-at-fin-history-milestone.mjs";
 import { assertPhpCallbackAcceptanceHistory, beforePhpCallbackAcceptance
 	, phpCallbackAcceptanceHistoryPath, phpCallbackAcceptanceHistorySha256
 	, phpCallbackAcceptanceIntegrationModifiedPaths, phpCallbackAcceptanceReaderPaths
@@ -58,10 +58,12 @@ test("PHP callback acceptance history reverses exact sources and preserves unkno
 	let rejected = 0;
 	for(const category of ["readerUpdates", "updates"]) for(const update of history[category])
 	{
-		const current = await readFile(update.path);
-		const source = category === "readerUpdates"
-			? Buffer.from(beforeWitCallbackAcceptance(update.path, current, update.currentSha256))
-			: Buffer.from(beforePhpCallbackAcceptance(update.path, current, update.currentSha256));
+		const latest = history.readerUpdates.find(value => value.path === update.path)
+			?? history.updates.find(value => value.path === update.path);
+		const milestone = await sourceAtFinHistoryRecordSource(
+			phpCallbackAcceptanceHistoryPath, update.path, latest.currentSha256);
+		const source = category === "readerUpdates" ? Buffer.from(milestone)
+			: Buffer.from(beforePhpCallbackAcceptance(update.path, milestone, update.currentSha256));
 		const previous = beforePhpCallbackAcceptance(update.path, source, update.previousSha256);
 		assert.equal(sha256(source), update.currentSha256, update.path);
 		assert.equal(sha256(previous), update.previousSha256, update.path);
@@ -91,8 +93,8 @@ test("PHP callback acceptance history preserves the receipt without promoting su
 		, producerRerun: true, registryPublication: false, supportPromotions: 0 });
 	for(const [path, identity] of Object.entries(history.introducedSources))
 	{
-		const source = beforePhpCallbackAcceptance(path
-			, await readFile(path), identity.currentSha256);
+		const source = await sourceAtFinHistoryRecordSource(
+			phpCallbackAcceptanceHistoryPath, path, identity.currentSha256);
 		assert.equal(sha256(source), identity.currentSha256, path);
 		const sourceUpdate = [...history.readerUpdates, ...history.updates]
 			.find(value => value.path === path);
@@ -100,8 +102,11 @@ test("PHP callback acceptance history preserves the receipt without promoting su
 			, sourceUpdate?.previousSha256 ?? identity.currentSha256, path);
 	}
 	const update = history.updates.find(value => value.path === "docs/type-surface.v1.json");
+	const latest = history.readerUpdates.find(value => value.path === update.path) ?? update;
+	const milestone = await sourceAtFinHistoryRecordSource(
+		phpCallbackAcceptanceHistoryPath, update.path, latest.currentSha256);
 	const currentSource = beforePhpCallbackAcceptance(update.path
-		, await readFile(update.path, "utf8"), update.currentSha256);
+		, milestone, update.currentSha256);
 	const current = JSON.parse(currentSource);
 	const previous = JSON.parse(beforePhpCallbackAcceptance(update.path
 		, currentSource, update.previousSha256));

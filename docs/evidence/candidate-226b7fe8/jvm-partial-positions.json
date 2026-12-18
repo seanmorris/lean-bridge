@@ -1,0 +1,282 @@
+{
+  "base": "e8870e21898541dcd390e59f637b5cf3dc17acbe4c4c5ad1db271fee66c68b79",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "results": {
+    "callables": {
+      "facts": [
+        {
+          "export": "lean:Callables.callUnit",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-result"
+          ],
+          "shape": "unit"
+        },
+        {
+          "export": "lean:Callables.callBool",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "bool"
+        },
+        {
+          "export": "lean:Callables.callUInt8",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint8"
+        },
+        {
+          "export": "lean:Callables.callUInt16",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint16"
+        },
+        {
+          "export": "lean:Callables.callUInt32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint32"
+        },
+        {
+          "export": "lean:Callables.callUInt64",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "uint64"
+        },
+        {
+          "export": "lean:Callables.callInt8",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int8"
+        },
+        {
+          "export": "lean:Callables.callInt16",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int16"
+        },
+        {
+          "export": "lean:Callables.callInt32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int32"
+        },
+        {
+          "export": "lean:Callables.callInt64",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int64"
+        },
+        {
+          "export": "lean:Callables.callNat",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "nat"
+        },
+        {
+          "export": "lean:Callables.callInt",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "int"
+        },
+        {
+          "export": "lean:Callables.callFloat32",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "float32"
+        },
+        {
+          "export": "lean:Callables.callFloat",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "float64"
+        },
+        {
+          "export": "lean:Callables.callString",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "string"
+        },
+        {
+          "export": "lean:Callables.callBytes",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "bytes"
+        },
+        {
+          "export": "lean:Callables.callChar",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "char"
+        },
+        {
+          "export": "lean:Callables.callUSize",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "usize"
+        },
+        {
+          "export": "lean:Callables.callISize",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "isize"
+        }
+      ],
+      "routes": [
+        {
+          "bindingIr": "6e3c034686143c3f782ada98cc19b71de21a15e9b37ae0245315283a2f6db4e9",
+          "callers": [
+            "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381",
+            "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+          ],
+          "model": "a6c6848491777c96a5f2c4e479e0ea0caec0c653e80ce1c42aae4e90d36d2d05",
+          "path": "ordinary-source",
+          "receipt": "f815ed60c6448ca0507e0398d128ce90e338ad58ac3989f13833e72759f4daef"
+        },
+        {
+          "bindingIr": "4144eea1f6d1460587184d06ffb93f351432cb3f8c754d88e95b9dd1c6437630",
+          "callers": [
+            "9584f68b742b3f5914401b22fa88cdff68b438047158dbdd5ebf38ed523b7381",
+            "b1ae5ef7810c80895e81a88272489941a3202d2538879a09b1392ff15b1d692d"
+          ],
+          "model": "6ef0cbb97c9dd3e46cf52988c39d8efb088d60a7d1bf75dd53b3c1179d68f657",
+          "path": "reviewed-ir",
+          "receipt": "5234c3cf6351e3676cf4a34928d62c68d0d2dd32c5b024f1556b842087e5093b"
+        }
+      ]
+    },
+    "compounds": {
+      "facts": [
+        {
+          "export": "lean:Compounds.option_uint32",
+          "field": "choice",
+          "positions": [
+            "parameter",
+            "result",
+            "field"
+          ],
+          "record": "lean:Compounds.Packet",
+          "shape": "option"
+        },
+        {
+          "export": "lean:Compounds.result_uint32",
+          "field": "nested",
+          "positions": [
+            "parameter",
+            "result",
+            "field"
+          ],
+          "record": "lean:Compounds.Packet",
+          "shape": "result"
+        },
+        {
+          "export": "lean:Compounds.tuple_uint32",
+          "field": "products",
+          "positions": [
+            "parameter",
+            "result",
+            "field"
+          ],
+          "record": "lean:Compounds.Packet",
+          "shape": "tuple"
+        }
+      ],
+      "routes": [
+        {
+          "bindingIr": "627831a2fa6823b4de755b307d32e07a384528f64432cd90ea07da74d6fadc4b",
+          "callers": [
+            "97ff928ee4c5ccd490323f975ffd1668cc970d979c91e0a51307614c2e9de036",
+            "e8bbbd726d3052ca88831d158509573b730434f3df5d46e321971154b71a88e4"
+          ],
+          "model": "4f17d657858f13a881bdc702d70967f77ac154e4b37b8aeb5e20ea4543335bf6",
+          "path": "ordinary-source",
+          "receipt": "7a1b6977ef6b374a65d5c6225033b87a8a87f61fa573d5b54bb30bde5d762d39"
+        },
+        {
+          "bindingIr": "c1b944cfdb273a80082c84e0151f2476ff37227fbe20c6f5da4427f5b27079e3",
+          "callers": [
+            "97ff928ee4c5ccd490323f975ffd1668cc970d979c91e0a51307614c2e9de036",
+            "e8bbbd726d3052ca88831d158509573b730434f3df5d46e321971154b71a88e4"
+          ],
+          "model": "c0d7f9b7c15418e71b30171385d24973da0b82938fe1c95b26fd0c4a6291f42d",
+          "path": "reviewed-ir",
+          "receipt": "3e76618aa583f3ae41d41823808f38cfee304e644bdaa102f9e7511b9b500abe"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "jvm-direct-positions"
+}

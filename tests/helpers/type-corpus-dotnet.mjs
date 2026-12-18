@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { cp, mkdir, readFile, readdir, realpath, rename, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -173,7 +174,7 @@ export const installedDotnetCorpus = async ({ library, consumer, handoff, pkg, e
 	const runtimeHost = join(runtimeRoot, "dotnet");
 	assert.equal((await run(runtimeHost, ["--list-sdks"], deployment, runtimeEnv)).stdout.trim(), "");
 	const observations = [];
-	for(let i = 0; i < 2; ++i) observations.push(JSON.parse((await run(runtimeHost, ["Consumer.dll"], deployment, runtimeEnv)).stdout));
+	for(let i = 0; i < 2; ++i) observations.push(JSON.parse((await runCorpusApplication(runtimeHost, ["Consumer.dll"], deployment, runtimeEnv)).stdout));
 	assert.deepEqual(observations[0], observations[1]);
 	assert.equal(observations[0].assembly, join(deployment, `${library.dotnetModule}.dll`));
 	assert.deepEqual(observations[0].nativeLibraries, native.map(path => join(deployment, path)).sort());

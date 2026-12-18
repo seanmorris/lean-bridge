@@ -1,0 +1,1696 @@
+{
+  "comparison": "309ffef3c31e169af1651145aad666c520a02faa2786d90468088f96c97341f1",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 317396947,
+    "digest": "sha256:fa9c9495cc3859b6cea4117df54fb76a90fb14657ff32a71a1c4ff775b7ebeb1",
+    "id": 16597932582,
+    "job": 150488809134,
+    "log": "f4cb22535d71af42cd170ed8fb7c91d03fa0da378eb16147c0e2b4548d76b699",
+    "run": 48929744331
+  },
+  "inputs": {
+    "callables": {
+      "callers": {
+        "python.py": "d0d2a54a230dac528999465904577b06fe3c5151476d376fd939c4463299d517"
+      },
+      "test": "ef0eb5296cbddf465a3508f6d212503146a4dd7e9af13ff2515c8ec104824d6d"
+    },
+    "compounds": {
+      "callers": {
+        "python.py": "ee22f21aff24f6007023b7231a964e083eb4915dbeb14900625830ad632ef44c"
+      },
+      "test": "b0a607b672117e9d93ca6316fc9dd8a6e4bfcf535e41373a1568f763f6eb39ec"
+    },
+    "structured-callables": {
+      "callers": {
+        "python-faults.py": "269e3d2784de7023048c30cb31771edb53c18e4d94552b72a40a58a81dfd231a",
+        "python-typed.py": "6f69140b00472c5b12c9b0218f6c319cf52dbc70f2fb3d8630197b66bdae88bf",
+        "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037",
+        "python.py": "3ad60a34f2edada6391d6acb6e31052c9227967d8b43a05383aed68cb03cd551"
+      },
+      "example": "9ecf898c74f92cd77eedc019b59dab752600c3be2e5853420a87bc4962412e0f",
+      "test": "60504f2ba352693b2dee0bb73fcc096fab65c70d92e8a7c19b52a7d45c2d14b6"
+    }
+  },
+  "originals": {
+    "callables": {
+      "first": {
+        "report": "c982a7b92e3026aae0db52d13bcb4617222ba89b0963c81d065f433cfb155cc5",
+        "tap": "abba86909253a053ad2c52c4fac71332508486b8724e1dcdc733d794e84803e9",
+        "test": "ef0eb5296cbddf465a3508f6d212503146a4dd7e9af13ff2515c8ec104824d6d"
+      },
+      "second": {
+        "report": "c982a7b92e3026aae0db52d13bcb4617222ba89b0963c81d065f433cfb155cc5",
+        "tap": "b5056ce6363a8ad78a40b3e744b2605da5aa05d195fea46a7c63b0262f427a12",
+        "test": "ef0eb5296cbddf465a3508f6d212503146a4dd7e9af13ff2515c8ec104824d6d"
+      }
+    },
+    "compounds": {
+      "first": {
+        "report": "3e9bd10ba11e9037856fca213b9c49cbc2a65f6ef6a67f7551d16546869da0d6",
+        "tap": "986469b55704faf15a6944e73ce13f2a1f8680592d4461b680bcaa1c6c2a1aab",
+        "test": "b0a607b672117e9d93ca6316fc9dd8a6e4bfcf535e41373a1568f763f6eb39ec"
+      },
+      "second": {
+        "report": "3e9bd10ba11e9037856fca213b9c49cbc2a65f6ef6a67f7551d16546869da0d6",
+        "tap": "ed086532a3ffd30e76008cea2bcab5aab3a471362c34dbf81dade7edf9b8c37d",
+        "test": "b0a607b672117e9d93ca6316fc9dd8a6e4bfcf535e41373a1568f763f6eb39ec"
+      }
+    },
+    "structured-callables": {
+      "first": {
+        "report": "e37461bd1629ac69a40aa9d7f107648397b782c6a3c7f9341fa5fea2f2f27aa5",
+        "tap": "a7ebeac27896cc430dca1e1677982575fa995338c5ab9bb24aaf1427000d5262",
+        "test": "60504f2ba352693b2dee0bb73fcc096fab65c70d92e8a7c19b52a7d45c2d14b6"
+      },
+      "second": {
+        "report": "e37461bd1629ac69a40aa9d7f107648397b782c6a3c7f9341fa5fea2f2f27aa5",
+        "tap": "0485c0312a15397763e8ff796ff642302d8295c98e5aee3787c756322e0695e1",
+        "test": "60504f2ba352693b2dee0bb73fcc096fab65c70d92e8a7c19b52a7d45c2d14b6"
+      }
+    }
+  },
+  "positions": [
+    "python/alias/ordinary-source/parameter",
+    "python/alias/ordinary-source/result",
+    "python/alias/reviewed-ir/parameter",
+    "python/alias/reviewed-ir/result",
+    "python/array/ordinary-source/callback-parameter",
+    "python/array/ordinary-source/callback-result",
+    "python/array/ordinary-source/field",
+    "python/array/ordinary-source/parameter",
+    "python/array/ordinary-source/result",
+    "python/array/reviewed-ir/callback-parameter",
+    "python/array/reviewed-ir/callback-result",
+    "python/array/reviewed-ir/field",
+    "python/array/reviewed-ir/parameter",
+    "python/array/reviewed-ir/result",
+    "python/bool/ordinary-source/callback-parameter",
+    "python/bool/ordinary-source/callback-result",
+    "python/bool/ordinary-source/parameter",
+    "python/bool/ordinary-source/result",
+    "python/bool/reviewed-ir/callback-parameter",
+    "python/bool/reviewed-ir/callback-result",
+    "python/bool/reviewed-ir/parameter",
+    "python/bool/reviewed-ir/result",
+    "python/bytes/ordinary-source/callback-parameter",
+    "python/bytes/ordinary-source/callback-result",
+    "python/bytes/ordinary-source/parameter",
+    "python/bytes/ordinary-source/result",
+    "python/bytes/reviewed-ir/callback-parameter",
+    "python/bytes/reviewed-ir/callback-result",
+    "python/bytes/reviewed-ir/parameter",
+    "python/bytes/reviewed-ir/result",
+    "python/char/ordinary-source/callback-parameter",
+    "python/char/ordinary-source/callback-result",
+    "python/char/ordinary-source/parameter",
+    "python/char/ordinary-source/result",
+    "python/char/reviewed-ir/callback-parameter",
+    "python/char/reviewed-ir/callback-result",
+    "python/char/reviewed-ir/parameter",
+    "python/char/reviewed-ir/result",
+    "python/float32/ordinary-source/callback-parameter",
+    "python/float32/ordinary-source/callback-result",
+    "python/float32/ordinary-source/parameter",
+    "python/float32/ordinary-source/result",
+    "python/float32/reviewed-ir/callback-parameter",
+    "python/float32/reviewed-ir/callback-result",
+    "python/float32/reviewed-ir/parameter",
+    "python/float32/reviewed-ir/result",
+    "python/float64/ordinary-source/callback-parameter",
+    "python/float64/ordinary-source/callback-result",
+    "python/float64/ordinary-source/parameter",
+    "python/float64/ordinary-source/result",
+    "python/float64/reviewed-ir/callback-parameter",
+    "python/float64/reviewed-ir/callback-result",
+    "python/float64/reviewed-ir/parameter",
+    "python/float64/reviewed-ir/result",
+    "python/int/ordinary-source/callback-parameter",
+    "python/int/ordinary-source/callback-result",
+    "python/int/ordinary-source/parameter",
+    "python/int/ordinary-source/result",
+    "python/int/reviewed-ir/callback-parameter",
+    "python/int/reviewed-ir/callback-result",
+    "python/int/reviewed-ir/parameter",
+    "python/int/reviewed-ir/result",
+    "python/int16/ordinary-source/callback-parameter",
+    "python/int16/ordinary-source/callback-result",
+    "python/int16/ordinary-source/parameter",
+    "python/int16/ordinary-source/result",
+    "python/int16/reviewed-ir/callback-parameter",
+    "python/int16/reviewed-ir/callback-result",
+    "python/int16/reviewed-ir/parameter",
+    "python/int16/reviewed-ir/result",
+    "python/int32/ordinary-source/callback-parameter",
+    "python/int32/ordinary-source/callback-result",
+    "python/int32/ordinary-source/parameter",
+    "python/int32/ordinary-source/result",
+    "python/int32/reviewed-ir/callback-parameter",
+    "python/int32/reviewed-ir/callback-result",
+    "python/int32/reviewed-ir/parameter",
+    "python/int32/reviewed-ir/result",
+    "python/int64/ordinary-source/callback-parameter",
+    "python/int64/ordinary-source/callback-result",
+    "python/int64/ordinary-source/parameter",
+    "python/int64/ordinary-source/result",
+    "python/int64/reviewed-ir/callback-parameter",
+    "python/int64/reviewed-ir/callback-result",
+    "python/int64/reviewed-ir/parameter",
+    "python/int64/reviewed-ir/result",
+    "python/int8/ordinary-source/callback-parameter",
+    "python/int8/ordinary-source/callback-result",
+    "python/int8/ordinary-source/parameter",
+    "python/int8/ordinary-source/result",
+    "python/int8/reviewed-ir/callback-parameter",
+    "python/int8/reviewed-ir/callback-result",
+    "python/int8/reviewed-ir/parameter",
+    "python/int8/reviewed-ir/result",
+    "python/isize/ordinary-source/callback-parameter",
+    "python/isize/ordinary-source/callback-result",
+    "python/isize/ordinary-source/parameter",
+    "python/isize/ordinary-source/result",
+    "python/isize/reviewed-ir/callback-parameter",
+    "python/isize/reviewed-ir/callback-result",
+    "python/isize/reviewed-ir/parameter",
+    "python/isize/reviewed-ir/result",
+    "python/list/ordinary-source/callback-parameter",
+    "python/list/ordinary-source/callback-result",
+    "python/list/ordinary-source/parameter",
+    "python/list/ordinary-source/result",
+    "python/list/reviewed-ir/callback-parameter",
+    "python/list/reviewed-ir/callback-result",
+    "python/list/reviewed-ir/parameter",
+    "python/list/reviewed-ir/result",
+    "python/nat/ordinary-source/callback-parameter",
+    "python/nat/ordinary-source/callback-result",
+    "python/nat/ordinary-source/parameter",
+    "python/nat/ordinary-source/result",
+    "python/nat/reviewed-ir/callback-parameter",
+    "python/nat/reviewed-ir/callback-result",
+    "python/nat/reviewed-ir/parameter",
+    "python/nat/reviewed-ir/result",
+    "python/option/ordinary-source/callback-parameter",
+    "python/option/ordinary-source/callback-result",
+    "python/option/ordinary-source/field",
+    "python/option/ordinary-source/parameter",
+    "python/option/ordinary-source/result",
+    "python/option/reviewed-ir/callback-parameter",
+    "python/option/reviewed-ir/callback-result",
+    "python/option/reviewed-ir/field",
+    "python/option/reviewed-ir/parameter",
+    "python/option/reviewed-ir/result",
+    "python/record/ordinary-source/callback-parameter",
+    "python/record/ordinary-source/callback-result",
+    "python/record/ordinary-source/parameter",
+    "python/record/ordinary-source/result",
+    "python/record/reviewed-ir/callback-parameter",
+    "python/record/reviewed-ir/callback-result",
+    "python/record/reviewed-ir/parameter",
+    "python/record/reviewed-ir/result",
+    "python/result/ordinary-source/callback-parameter",
+    "python/result/ordinary-source/callback-result",
+    "python/result/ordinary-source/field",
+    "python/result/ordinary-source/parameter",
+    "python/result/ordinary-source/result",
+    "python/result/reviewed-ir/callback-parameter",
+    "python/result/reviewed-ir/callback-result",
+    "python/result/reviewed-ir/field",
+    "python/result/reviewed-ir/parameter",
+    "python/result/reviewed-ir/result",
+    "python/string/ordinary-source/callback-parameter",
+    "python/string/ordinary-source/callback-result",
+    "python/string/ordinary-source/parameter",
+    "python/string/ordinary-source/result",
+    "python/string/reviewed-ir/callback-parameter",
+    "python/string/reviewed-ir/callback-result",
+    "python/string/reviewed-ir/parameter",
+    "python/string/reviewed-ir/result",
+    "python/tuple/ordinary-source/callback-parameter",
+    "python/tuple/ordinary-source/callback-result",
+    "python/tuple/ordinary-source/field",
+    "python/tuple/ordinary-source/parameter",
+    "python/tuple/ordinary-source/result",
+    "python/tuple/reviewed-ir/callback-parameter",
+    "python/tuple/reviewed-ir/callback-result",
+    "python/tuple/reviewed-ir/field",
+    "python/tuple/reviewed-ir/parameter",
+    "python/tuple/reviewed-ir/result",
+    "python/uint16/ordinary-source/callback-parameter",
+    "python/uint16/ordinary-source/callback-result",
+    "python/uint16/ordinary-source/parameter",
+    "python/uint16/ordinary-source/result",
+    "python/uint16/reviewed-ir/callback-parameter",
+    "python/uint16/reviewed-ir/callback-result",
+    "python/uint16/reviewed-ir/parameter",
+    "python/uint16/reviewed-ir/result",
+    "python/uint32/ordinary-source/callback-parameter",
+    "python/uint32/ordinary-source/callback-result",
+    "python/uint32/ordinary-source/parameter",
+    "python/uint32/ordinary-source/result",
+    "python/uint32/reviewed-ir/callback-parameter",
+    "python/uint32/reviewed-ir/callback-result",
+    "python/uint32/reviewed-ir/parameter",
+    "python/uint32/reviewed-ir/result",
+    "python/uint64/ordinary-source/callback-parameter",
+    "python/uint64/ordinary-source/callback-result",
+    "python/uint64/ordinary-source/parameter",
+    "python/uint64/ordinary-source/result",
+    "python/uint64/reviewed-ir/callback-parameter",
+    "python/uint64/reviewed-ir/callback-result",
+    "python/uint64/reviewed-ir/parameter",
+    "python/uint64/reviewed-ir/result",
+    "python/uint8/ordinary-source/callback-parameter",
+    "python/uint8/ordinary-source/callback-result",
+    "python/uint8/ordinary-source/parameter",
+    "python/uint8/ordinary-source/result",
+    "python/uint8/reviewed-ir/callback-parameter",
+    "python/uint8/reviewed-ir/callback-result",
+    "python/uint8/reviewed-ir/parameter",
+    "python/uint8/reviewed-ir/result",
+    "python/unit/ordinary-source/callback-parameter",
+    "python/unit/ordinary-source/callback-result",
+    "python/unit/ordinary-source/parameter",
+    "python/unit/ordinary-source/result",
+    "python/unit/reviewed-ir/callback-parameter",
+    "python/unit/reviewed-ir/callback-result",
+    "python/unit/reviewed-ir/parameter",
+    "python/unit/reviewed-ir/result",
+    "python/usize/ordinary-source/callback-parameter",
+    "python/usize/ordinary-source/callback-result",
+    "python/usize/ordinary-source/parameter",
+    "python/usize/ordinary-source/result",
+    "python/usize/reviewed-ir/callback-parameter",
+    "python/usize/reviewed-ir/callback-result",
+    "python/usize/reviewed-ir/parameter",
+    "python/usize/reviewed-ir/result",
+    "python/variant/ordinary-source/callback-parameter",
+    "python/variant/ordinary-source/callback-result",
+    "python/variant/ordinary-source/parameter",
+    "python/variant/ordinary-source/result",
+    "python/variant/reviewed-ir/callback-parameter",
+    "python/variant/reviewed-ir/callback-result",
+    "python/variant/reviewed-ir/parameter",
+    "python/variant/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "profile": "python",
+  "relocations": {
+    "callables/first/ordinary-source": "fc646713feda336c2369ddb528e6344b99ad9efbc4347cb72b9235c7a7cf12f2",
+    "callables/first/reviewed-ir": "18e21bbb2d888c3a94a1b368266cbd7b00ac208aec9372fff599523c5996251f",
+    "callables/second/ordinary-source": "d7fdd0a715207da54b2682acee0af813d72c8ff30d765394dd141ef9ad4e04f8",
+    "callables/second/reviewed-ir": "4090f8457bb1e85da329204de16749e2e58cf9640b038c8b987e103b398617e3",
+    "compounds/first/ordinary-source": "c362d7461f501e3dc01a40210ca4b880ffbaabf07b7e1e500f6767b8b8aeb059",
+    "compounds/first/reviewed-ir": "17a08159af48f73b00e2ece9f6993fe14cef6fe8a16ffeff89c88e1169338e31",
+    "compounds/second/ordinary-source": "14ac8556d046e31658ea07bc415c8905ece6c55f1c72edfa4675d38b364dabc0",
+    "compounds/second/reviewed-ir": "9072bed7d9b8e414abcdfee380755977a7f720870b113281c150fb8bcbfbd03f"
+  },
+  "results": {
+    "callables": [
+      {
+        "archive": {
+          "bytes": 51495527,
+          "path": "archives/callables_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "a2dc770380f8d09d102a55bf84bc7bb2f29775e73fb3bc440a15418c3e0a21b4"
+        },
+        "bindingIr": "f735ce00b5e28fd358635831493738e66060747991bc337caa86474645ffec41",
+        "facts": {
+          "caller": "d0d2a54a230dac528999465904577b06fe3c5151476d376fd939c4463299d517",
+          "checks": 49937,
+          "floors": [
+            {
+              "inner": "c301ca727c1e0ac118c2903ea7f7e28c23a8be8052a1b237edb4689d6583267c",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "callable-python-ok:49937\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "callable-python-ok:49937\n"
+                }
+              ],
+              "version": "3.11.18"
+            },
+            {
+              "inner": "c301ca727c1e0ac118c2903ea7f7e28c23a8be8052a1b237edb4689d6583267c",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "callable-python-ok:49939\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "callable-python-ok:49939\n"
+                }
+              ],
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "inner": "c301ca727c1e0ac118c2903ea7f7e28c23a8be8052a1b237edb4689d6583267c",
+        "model": "bd567781f0c836a3a992a4bca13ccd4ac37f3bf1ecd51a487389dbb27503a9c8",
+        "path": "ordinary-source",
+        "receipt": "51550f8235ada1ed26ec751417e70e643579dc2159b30fc917be81fbdaee1363",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "9b113e305b1192719c354075b5a6237d7e5488ac456c0dff9c7d88ab6b3ee93d"
+      },
+      {
+        "archive": {
+          "bytes": 51509583,
+          "path": "archives/callables_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "35218100fdd3960c08b45d483bdcecce91c29c834a455f22d4b3d57186d8b23a"
+        },
+        "bindingIr": "6bed1fdf3624d970c8a770e7da58035047494ea1a7183e69716dd234855b8d1f",
+        "facts": {
+          "caller": "d0d2a54a230dac528999465904577b06fe3c5151476d376fd939c4463299d517",
+          "checks": 49937,
+          "floors": [
+            {
+              "inner": "ba1bb9dd4c2acf431a917c67779205b76218e900bf0b6a38786d6503ec8b988e",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "callable-python-ok:49937\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "callable-python-ok:49937\n"
+                }
+              ],
+              "version": "3.11.18"
+            },
+            {
+              "inner": "ba1bb9dd4c2acf431a917c67779205b76218e900bf0b6a38786d6503ec8b988e",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "callable-python-ok:49939\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "callable-python-ok:49939\n"
+                }
+              ],
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "inner": "ba1bb9dd4c2acf431a917c67779205b76218e900bf0b6a38786d6503ec8b988e",
+        "model": "1c88fdba8a89829ac779eb276d3e463432bb58e2a4af7dc5e9a5c496f02da630",
+        "path": "reviewed-ir",
+        "receipt": "7b27e13c4358348f8503b2c59154c963663ef9cab2ed0e26f275c152ec02c91c",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "778cb30011bcd734195d53d85e069a0738857670d6226b73c72c1cabc7769d68"
+      }
+    ],
+    "compounds": [
+      {
+        "archive": {
+          "bytes": 51539736,
+          "path": "archives/compounds_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "cc6b2c4251c824dfdfaaeed39c2aa6cbbe24ace7ceb0b3baac8df7767ff46239"
+        },
+        "bindingIr": "48135a21d32f9241f27ae0b34f436417eb6cdee21ad4d42185f6a4b460cbb1fc",
+        "facts": {
+          "caller": "ee22f21aff24f6007023b7231a964e083eb4915dbeb14900625830ad632ef44c",
+          "checks": 11295,
+          "floors": [
+            {
+              "inner": "8e2ef813aed1d920baf2e6a95a07c4f4da56303a5c3eb12bdab4559a7d57d0e0",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "compound-python-ok:11295\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "compound-python-ok:11295\n"
+                }
+              ],
+              "version": "3.11.18"
+            },
+            {
+              "inner": "8e2ef813aed1d920baf2e6a95a07c4f4da56303a5c3eb12bdab4559a7d57d0e0",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "compound-python-ok:11295\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "compound-python-ok:11295\n"
+                }
+              ],
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "inner": "8e2ef813aed1d920baf2e6a95a07c4f4da56303a5c3eb12bdab4559a7d57d0e0",
+        "model": "4d532232cbacd2240f26254fc565b1db1045e4384e8b85dce83f79bb8a2b5b05",
+        "path": "ordinary-source",
+        "receipt": "a0da54c7dd98cc00f5f212762167a5d28699a174d46a0857f07b2e3e428cfb08",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "00c20715d5635da033e119bb1d527cf553fe619c8ee7e08d97c0ce95bd8df640"
+      },
+      {
+        "archive": {
+          "bytes": 51550110,
+          "path": "archives/compounds_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "5a5e278c65d840f05feb92fddf26fab93987d903336cddab3a460481abb9f3fb"
+        },
+        "bindingIr": "68866b9ad0dd1390d77062c82c28aff5295b838996f8b467de6c53557a337087",
+        "facts": {
+          "caller": "ee22f21aff24f6007023b7231a964e083eb4915dbeb14900625830ad632ef44c",
+          "checks": 11295,
+          "floors": [
+            {
+              "inner": "69e2e73b880910670d4d5df7898d8c49f5eb370ce90b9b12a5d3e7912c64e489",
+              "interpreter": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "compound-python-ok:11295\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "compound-python-ok:11295\n"
+                }
+              ],
+              "version": "3.11.18"
+            },
+            {
+              "inner": "69e2e73b880910670d4d5df7898d8c49f5eb370ce90b9b12a5d3e7912c64e489",
+              "interpreter": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+              "runs": [
+                {
+                  "relocated": false,
+                  "stdout": "compound-python-ok:11295\n"
+                },
+                {
+                  "relocated": true,
+                  "stdout": "compound-python-ok:11295\n"
+                }
+              ],
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "inner": "69e2e73b880910670d4d5df7898d8c49f5eb370ce90b9b12a5d3e7912c64e489",
+        "model": "045028b5501bb5c5214d3cd2e0d8edfe073378c792fa9b0e0860f3c155b32c96",
+        "path": "reviewed-ir",
+        "receipt": "5c15dbc3166ae0ccd869168bdcceaa623b2d94d6edce5ce5745e44918a5da18c",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "9477404a11da143a5bdd55a99e1d1c34f284d0791bf78dc15b7799f714b17e54"
+      }
+    ],
+    "structured-callables": [
+      {
+        "archive": {
+          "bytes": 51468673,
+          "path": "archives/structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "1cd57963c5c43837aef67457f41024a225acc4aed8b94bc62c81d0ead0257834"
+        },
+        "bindingIr": "99565c799e7bd53cf46aaf988712b65d536af88ac69c7f81dbb57a5ac418096e",
+        "facts": {
+          "caller": "3ad60a34f2edada6391d6acb6e31052c9227967d8b43a05383aed68cb03cd551",
+          "checker": "mypy 2.3.1 (compiled: yes)",
+          "checks": 32236,
+          "floors": [
+            {
+              "dependency": null,
+              "documentation": {
+                "checked": true,
+                "executed": true,
+                "sourceSha256": "9ecf898c74f92cd77eedc019b59dab752600c3be2e5853420a87bc4962412e0f"
+              },
+              "faults": {
+                "checks": 47491,
+                "clears": 7768,
+                "closes": 6280,
+                "faults": 5488,
+                "malformed": 23,
+                "shapes": [
+                  {
+                    "faults": 672,
+                    "paths": {
+                      "callback": 80,
+                      "create": 26,
+                      "create-call": 68,
+                      "held-call": 42,
+                      "repeated": 120
+                    },
+                    "shape": "array"
+                  },
+                  {
+                    "faults": 1028,
+                    "paths": {
+                      "callback": 124,
+                      "create": 38,
+                      "create-call": 102,
+                      "held-call": 64,
+                      "repeated": 186
+                    },
+                    "shape": "list"
+                  },
+                  {
+                    "faults": 208,
+                    "paths": {
+                      "callback": 24,
+                      "create": 8,
+                      "create-call": 22,
+                      "held-call": 14,
+                      "repeated": 36
+                    },
+                    "shape": "option"
+                  },
+                  {
+                    "faults": 368,
+                    "paths": {
+                      "callback": 40,
+                      "create": 20,
+                      "create-call": 38,
+                      "held-call": 18,
+                      "repeated": 68
+                    },
+                    "shape": "result"
+                  },
+                  {
+                    "faults": 444,
+                    "paths": {
+                      "callback": 52,
+                      "create": 18,
+                      "create-call": 46,
+                      "held-call": 28,
+                      "repeated": 78
+                    },
+                    "shape": "tuple"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "record"
+                  },
+                  {
+                    "faults": 376,
+                    "paths": {
+                      "callback": 54,
+                      "create": 4,
+                      "create-call": 38,
+                      "held-call": 34,
+                      "repeated": 58
+                    },
+                    "shape": "variant"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "alias"
+                  }
+                ]
+              },
+              "negatives": [
+                {
+                  "errors": 1,
+                  "name": "argument",
+                  "sourceSha256": "8ebc73d9ffbfeeb6a61711a2e38a5b5aa6915f990da9161f72c756151329033e"
+                },
+                {
+                  "errors": 1,
+                  "name": "callback-argument",
+                  "sourceSha256": "ca0d04353e792f0fafae14b4397292fb1082ea6d23b9c8a93b7a85dbac210704"
+                },
+                {
+                  "errors": 2,
+                  "name": "callback-result",
+                  "sourceSha256": "1630811ba20b3f7c36fc6f4d0ed10a6c8d16156ebcbac848c6d13e92aa11466b"
+                },
+                {
+                  "errors": 1,
+                  "name": "nested-option",
+                  "sourceSha256": "d61aac3c76bfd9e8ac967d21f4540321f2edff173d8b4892702ddc2b6a6288a1"
+                },
+                {
+                  "errors": 1,
+                  "name": "list-payload",
+                  "sourceSha256": "4fc184e793b449d6f5b77d1775976aa609e69b3517fa5f9f3d8a64e260861c67"
+                },
+                {
+                  "errors": 1,
+                  "name": "result-payload",
+                  "sourceSha256": "eda3aa0058b3a3ccebc7c1910bb671756aadd6b9695c154f7bef686b565d2c4d"
+                },
+                {
+                  "errors": 1,
+                  "name": "tuple-payload",
+                  "sourceSha256": "a54991798420749887339e0eede9224fa3a630a66056641e4adb80a2f48cdf7f"
+                },
+                {
+                  "errors": 1,
+                  "name": "record-payload",
+                  "sourceSha256": "7634ef6e7b0a4a4acdd861d97baeb7518a3138e2edcd63e2e5e3c48e029e3d7e"
+                },
+                {
+                  "errors": 1,
+                  "name": "variant-payload",
+                  "sourceSha256": "a6ed9051a9c42196fa3ae71da3397d0237f49713ff0ae1a20fe9b99e2357ba2a"
+                },
+                {
+                  "errors": 1,
+                  "name": "alias-payload",
+                  "sourceSha256": "989cd38541386e03509298643f1793e625a2edb15810820c00137e7e86183b58"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-argument",
+                  "sourceSha256": "8128acb61cbfa1ec00bb1943319205bce6dd75fb5a110f26cecb1afef6c63e8e"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-result",
+                  "sourceSha256": "1c1c1845c1190b2432a5000816801c7cb45c7126ba51e7cffeb81b7f5b957b9b"
+                },
+                {
+                  "errors": 1,
+                  "name": "async-callback",
+                  "sourceSha256": "74c27a4ccbb81367ae3fee6dbe69a61433e45e1e85966c6f3c23aebb464a3fd2"
+                }
+              ],
+              "public": {
+                "calls": 1536,
+                "checks": 32236,
+                "rejected": 367,
+                "shapes": [
+                  "array",
+                  "list",
+                  "option",
+                  "result",
+                  "tuple",
+                  "record",
+                  "variant",
+                  "alias"
+                ]
+              },
+              "requires": [],
+              "sources": {
+                "python-faults.py": "269e3d2784de7023048c30cb31771edb53c18e4d94552b72a40a58a81dfd231a",
+                "python-typed.py": "6f69140b00472c5b12c9b0218f6c319cf52dbc70f2fb3d8630197b66bdae88bf",
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037",
+                "python.py": "3ad60a34f2edada6391d6acb6e31052c9227967d8b43a05383aed68cb03cd551"
+              },
+              "version": "3.11.18"
+            },
+            {
+              "dependency": null,
+              "documentation": {
+                "checked": true,
+                "executed": true,
+                "sourceSha256": "9ecf898c74f92cd77eedc019b59dab752600c3be2e5853420a87bc4962412e0f"
+              },
+              "faults": {
+                "checks": 47491,
+                "clears": 7768,
+                "closes": 6280,
+                "faults": 5488,
+                "malformed": 23,
+                "shapes": [
+                  {
+                    "faults": 672,
+                    "paths": {
+                      "callback": 80,
+                      "create": 26,
+                      "create-call": 68,
+                      "held-call": 42,
+                      "repeated": 120
+                    },
+                    "shape": "array"
+                  },
+                  {
+                    "faults": 1028,
+                    "paths": {
+                      "callback": 124,
+                      "create": 38,
+                      "create-call": 102,
+                      "held-call": 64,
+                      "repeated": 186
+                    },
+                    "shape": "list"
+                  },
+                  {
+                    "faults": 208,
+                    "paths": {
+                      "callback": 24,
+                      "create": 8,
+                      "create-call": 22,
+                      "held-call": 14,
+                      "repeated": 36
+                    },
+                    "shape": "option"
+                  },
+                  {
+                    "faults": 368,
+                    "paths": {
+                      "callback": 40,
+                      "create": 20,
+                      "create-call": 38,
+                      "held-call": 18,
+                      "repeated": 68
+                    },
+                    "shape": "result"
+                  },
+                  {
+                    "faults": 444,
+                    "paths": {
+                      "callback": 52,
+                      "create": 18,
+                      "create-call": 46,
+                      "held-call": 28,
+                      "repeated": 78
+                    },
+                    "shape": "tuple"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "record"
+                  },
+                  {
+                    "faults": 376,
+                    "paths": {
+                      "callback": 54,
+                      "create": 4,
+                      "create-call": 38,
+                      "held-call": 34,
+                      "repeated": 58
+                    },
+                    "shape": "variant"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "alias"
+                  }
+                ]
+              },
+              "negatives": [
+                {
+                  "errors": 1,
+                  "name": "argument",
+                  "sourceSha256": "8ebc73d9ffbfeeb6a61711a2e38a5b5aa6915f990da9161f72c756151329033e"
+                },
+                {
+                  "errors": 1,
+                  "name": "callback-argument",
+                  "sourceSha256": "ca0d04353e792f0fafae14b4397292fb1082ea6d23b9c8a93b7a85dbac210704"
+                },
+                {
+                  "errors": 2,
+                  "name": "callback-result",
+                  "sourceSha256": "1630811ba20b3f7c36fc6f4d0ed10a6c8d16156ebcbac848c6d13e92aa11466b"
+                },
+                {
+                  "errors": 1,
+                  "name": "nested-option",
+                  "sourceSha256": "d61aac3c76bfd9e8ac967d21f4540321f2edff173d8b4892702ddc2b6a6288a1"
+                },
+                {
+                  "errors": 1,
+                  "name": "list-payload",
+                  "sourceSha256": "4fc184e793b449d6f5b77d1775976aa609e69b3517fa5f9f3d8a64e260861c67"
+                },
+                {
+                  "errors": 1,
+                  "name": "result-payload",
+                  "sourceSha256": "eda3aa0058b3a3ccebc7c1910bb671756aadd6b9695c154f7bef686b565d2c4d"
+                },
+                {
+                  "errors": 1,
+                  "name": "tuple-payload",
+                  "sourceSha256": "a54991798420749887339e0eede9224fa3a630a66056641e4adb80a2f48cdf7f"
+                },
+                {
+                  "errors": 1,
+                  "name": "record-payload",
+                  "sourceSha256": "7634ef6e7b0a4a4acdd861d97baeb7518a3138e2edcd63e2e5e3c48e029e3d7e"
+                },
+                {
+                  "errors": 1,
+                  "name": "variant-payload",
+                  "sourceSha256": "a6ed9051a9c42196fa3ae71da3397d0237f49713ff0ae1a20fe9b99e2357ba2a"
+                },
+                {
+                  "errors": 1,
+                  "name": "alias-payload",
+                  "sourceSha256": "989cd38541386e03509298643f1793e625a2edb15810820c00137e7e86183b58"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-argument",
+                  "sourceSha256": "8128acb61cbfa1ec00bb1943319205bce6dd75fb5a110f26cecb1afef6c63e8e"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-result",
+                  "sourceSha256": "1c1c1845c1190b2432a5000816801c7cb45c7126ba51e7cffeb81b7f5b957b9b"
+                },
+                {
+                  "errors": 1,
+                  "name": "async-callback",
+                  "sourceSha256": "74c27a4ccbb81367ae3fee6dbe69a61433e45e1e85966c6f3c23aebb464a3fd2"
+                }
+              ],
+              "public": {
+                "calls": 1536,
+                "checks": 32236,
+                "rejected": 367,
+                "shapes": [
+                  "array",
+                  "list",
+                  "option",
+                  "result",
+                  "tuple",
+                  "record",
+                  "variant",
+                  "alias"
+                ]
+              },
+              "requires": [],
+              "sources": {
+                "python-faults.py": "269e3d2784de7023048c30cb31771edb53c18e4d94552b72a40a58a81dfd231a",
+                "python-typed.py": "6f69140b00472c5b12c9b0218f6c319cf52dbc70f2fb3d8630197b66bdae88bf",
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037",
+                "python.py": "3ad60a34f2edada6391d6acb6e31052c9227967d8b43a05383aed68cb03cd551"
+              },
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "inner": "5feede3e489e3d2181926614378f4da04af8bfbfb3e86a923d518297837400aa",
+        "model": "5d24f5e5c3291da500a735175e35a019ffb50a8adba6689ce0a6716e9b6e8852",
+        "path": "ordinary-source",
+        "receipt": "cbc2bda00301861d455ff5f350266860d04c8b3870ac8a33156f06a4e8439fb8",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "53a21d6f0601e641a0a7e5add36fef1a91330ffa3fa16133ab6c32b199755be1"
+      },
+      {
+        "archive": {
+          "bytes": 51479507,
+          "path": "archives/structured_api-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "82196b5fdecc9c8d1b88c31934df741f53c352e706ed297251a726687542cf32"
+        },
+        "bindingIr": "b9f778fd4565aa501990ca9c7104bc83980f2dcd2ea85da3c3dede38ba058337",
+        "facts": {
+          "caller": "3ad60a34f2edada6391d6acb6e31052c9227967d8b43a05383aed68cb03cd551",
+          "checker": "mypy 2.3.1 (compiled: yes)",
+          "checks": 32236,
+          "floors": [
+            {
+              "dependency": null,
+              "documentation": {
+                "checked": true,
+                "executed": true,
+                "sourceSha256": "9ecf898c74f92cd77eedc019b59dab752600c3be2e5853420a87bc4962412e0f"
+              },
+              "faults": {
+                "checks": 47491,
+                "clears": 7768,
+                "closes": 6280,
+                "faults": 5488,
+                "malformed": 23,
+                "shapes": [
+                  {
+                    "faults": 672,
+                    "paths": {
+                      "callback": 80,
+                      "create": 26,
+                      "create-call": 68,
+                      "held-call": 42,
+                      "repeated": 120
+                    },
+                    "shape": "array"
+                  },
+                  {
+                    "faults": 1028,
+                    "paths": {
+                      "callback": 124,
+                      "create": 38,
+                      "create-call": 102,
+                      "held-call": 64,
+                      "repeated": 186
+                    },
+                    "shape": "list"
+                  },
+                  {
+                    "faults": 208,
+                    "paths": {
+                      "callback": 24,
+                      "create": 8,
+                      "create-call": 22,
+                      "held-call": 14,
+                      "repeated": 36
+                    },
+                    "shape": "option"
+                  },
+                  {
+                    "faults": 368,
+                    "paths": {
+                      "callback": 40,
+                      "create": 20,
+                      "create-call": 38,
+                      "held-call": 18,
+                      "repeated": 68
+                    },
+                    "shape": "result"
+                  },
+                  {
+                    "faults": 444,
+                    "paths": {
+                      "callback": 52,
+                      "create": 18,
+                      "create-call": 46,
+                      "held-call": 28,
+                      "repeated": 78
+                    },
+                    "shape": "tuple"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "record"
+                  },
+                  {
+                    "faults": 376,
+                    "paths": {
+                      "callback": 54,
+                      "create": 4,
+                      "create-call": 38,
+                      "held-call": 34,
+                      "repeated": 58
+                    },
+                    "shape": "variant"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "alias"
+                  }
+                ]
+              },
+              "negatives": [
+                {
+                  "errors": 1,
+                  "name": "argument",
+                  "sourceSha256": "8ebc73d9ffbfeeb6a61711a2e38a5b5aa6915f990da9161f72c756151329033e"
+                },
+                {
+                  "errors": 1,
+                  "name": "callback-argument",
+                  "sourceSha256": "ca0d04353e792f0fafae14b4397292fb1082ea6d23b9c8a93b7a85dbac210704"
+                },
+                {
+                  "errors": 2,
+                  "name": "callback-result",
+                  "sourceSha256": "1630811ba20b3f7c36fc6f4d0ed10a6c8d16156ebcbac848c6d13e92aa11466b"
+                },
+                {
+                  "errors": 1,
+                  "name": "nested-option",
+                  "sourceSha256": "d61aac3c76bfd9e8ac967d21f4540321f2edff173d8b4892702ddc2b6a6288a1"
+                },
+                {
+                  "errors": 1,
+                  "name": "list-payload",
+                  "sourceSha256": "4fc184e793b449d6f5b77d1775976aa609e69b3517fa5f9f3d8a64e260861c67"
+                },
+                {
+                  "errors": 1,
+                  "name": "result-payload",
+                  "sourceSha256": "eda3aa0058b3a3ccebc7c1910bb671756aadd6b9695c154f7bef686b565d2c4d"
+                },
+                {
+                  "errors": 1,
+                  "name": "tuple-payload",
+                  "sourceSha256": "a54991798420749887339e0eede9224fa3a630a66056641e4adb80a2f48cdf7f"
+                },
+                {
+                  "errors": 1,
+                  "name": "record-payload",
+                  "sourceSha256": "7634ef6e7b0a4a4acdd861d97baeb7518a3138e2edcd63e2e5e3c48e029e3d7e"
+                },
+                {
+                  "errors": 1,
+                  "name": "variant-payload",
+                  "sourceSha256": "a6ed9051a9c42196fa3ae71da3397d0237f49713ff0ae1a20fe9b99e2357ba2a"
+                },
+                {
+                  "errors": 1,
+                  "name": "alias-payload",
+                  "sourceSha256": "989cd38541386e03509298643f1793e625a2edb15810820c00137e7e86183b58"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-argument",
+                  "sourceSha256": "8128acb61cbfa1ec00bb1943319205bce6dd75fb5a110f26cecb1afef6c63e8e"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-result",
+                  "sourceSha256": "1c1c1845c1190b2432a5000816801c7cb45c7126ba51e7cffeb81b7f5b957b9b"
+                },
+                {
+                  "errors": 1,
+                  "name": "async-callback",
+                  "sourceSha256": "74c27a4ccbb81367ae3fee6dbe69a61433e45e1e85966c6f3c23aebb464a3fd2"
+                }
+              ],
+              "public": {
+                "calls": 1536,
+                "checks": 32236,
+                "rejected": 367,
+                "shapes": [
+                  "array",
+                  "list",
+                  "option",
+                  "result",
+                  "tuple",
+                  "record",
+                  "variant",
+                  "alias"
+                ]
+              },
+              "requires": [],
+              "sources": {
+                "python-faults.py": "269e3d2784de7023048c30cb31771edb53c18e4d94552b72a40a58a81dfd231a",
+                "python-typed.py": "6f69140b00472c5b12c9b0218f6c319cf52dbc70f2fb3d8630197b66bdae88bf",
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037",
+                "python.py": "3ad60a34f2edada6391d6acb6e31052c9227967d8b43a05383aed68cb03cd551"
+              },
+              "version": "3.11.18"
+            },
+            {
+              "dependency": null,
+              "documentation": {
+                "checked": true,
+                "executed": true,
+                "sourceSha256": "9ecf898c74f92cd77eedc019b59dab752600c3be2e5853420a87bc4962412e0f"
+              },
+              "faults": {
+                "checks": 47491,
+                "clears": 7768,
+                "closes": 6280,
+                "faults": 5488,
+                "malformed": 23,
+                "shapes": [
+                  {
+                    "faults": 672,
+                    "paths": {
+                      "callback": 80,
+                      "create": 26,
+                      "create-call": 68,
+                      "held-call": 42,
+                      "repeated": 120
+                    },
+                    "shape": "array"
+                  },
+                  {
+                    "faults": 1028,
+                    "paths": {
+                      "callback": 124,
+                      "create": 38,
+                      "create-call": 102,
+                      "held-call": 64,
+                      "repeated": 186
+                    },
+                    "shape": "list"
+                  },
+                  {
+                    "faults": 208,
+                    "paths": {
+                      "callback": 24,
+                      "create": 8,
+                      "create-call": 22,
+                      "held-call": 14,
+                      "repeated": 36
+                    },
+                    "shape": "option"
+                  },
+                  {
+                    "faults": 368,
+                    "paths": {
+                      "callback": 40,
+                      "create": 20,
+                      "create-call": 38,
+                      "held-call": 18,
+                      "repeated": 68
+                    },
+                    "shape": "result"
+                  },
+                  {
+                    "faults": 444,
+                    "paths": {
+                      "callback": 52,
+                      "create": 18,
+                      "create-call": 46,
+                      "held-call": 28,
+                      "repeated": 78
+                    },
+                    "shape": "tuple"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "record"
+                  },
+                  {
+                    "faults": 376,
+                    "paths": {
+                      "callback": 54,
+                      "create": 4,
+                      "create-call": 38,
+                      "held-call": 34,
+                      "repeated": 58
+                    },
+                    "shape": "variant"
+                  },
+                  {
+                    "faults": 1196,
+                    "paths": {
+                      "callback": 146,
+                      "create": 44,
+                      "create-call": 118,
+                      "held-call": 74,
+                      "repeated": 216
+                    },
+                    "shape": "alias"
+                  }
+                ]
+              },
+              "negatives": [
+                {
+                  "errors": 1,
+                  "name": "argument",
+                  "sourceSha256": "8ebc73d9ffbfeeb6a61711a2e38a5b5aa6915f990da9161f72c756151329033e"
+                },
+                {
+                  "errors": 1,
+                  "name": "callback-argument",
+                  "sourceSha256": "ca0d04353e792f0fafae14b4397292fb1082ea6d23b9c8a93b7a85dbac210704"
+                },
+                {
+                  "errors": 2,
+                  "name": "callback-result",
+                  "sourceSha256": "1630811ba20b3f7c36fc6f4d0ed10a6c8d16156ebcbac848c6d13e92aa11466b"
+                },
+                {
+                  "errors": 1,
+                  "name": "nested-option",
+                  "sourceSha256": "d61aac3c76bfd9e8ac967d21f4540321f2edff173d8b4892702ddc2b6a6288a1"
+                },
+                {
+                  "errors": 1,
+                  "name": "list-payload",
+                  "sourceSha256": "4fc184e793b449d6f5b77d1775976aa609e69b3517fa5f9f3d8a64e260861c67"
+                },
+                {
+                  "errors": 1,
+                  "name": "result-payload",
+                  "sourceSha256": "eda3aa0058b3a3ccebc7c1910bb671756aadd6b9695c154f7bef686b565d2c4d"
+                },
+                {
+                  "errors": 1,
+                  "name": "tuple-payload",
+                  "sourceSha256": "a54991798420749887339e0eede9224fa3a630a66056641e4adb80a2f48cdf7f"
+                },
+                {
+                  "errors": 1,
+                  "name": "record-payload",
+                  "sourceSha256": "7634ef6e7b0a4a4acdd861d97baeb7518a3138e2edcd63e2e5e3c48e029e3d7e"
+                },
+                {
+                  "errors": 1,
+                  "name": "variant-payload",
+                  "sourceSha256": "a6ed9051a9c42196fa3ae71da3397d0237f49713ff0ae1a20fe9b99e2357ba2a"
+                },
+                {
+                  "errors": 1,
+                  "name": "alias-payload",
+                  "sourceSha256": "989cd38541386e03509298643f1793e625a2edb15810820c00137e7e86183b58"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-argument",
+                  "sourceSha256": "8128acb61cbfa1ec00bb1943319205bce6dd75fb5a110f26cecb1afef6c63e8e"
+                },
+                {
+                  "errors": 1,
+                  "name": "closure-result",
+                  "sourceSha256": "1c1c1845c1190b2432a5000816801c7cb45c7126ba51e7cffeb81b7f5b957b9b"
+                },
+                {
+                  "errors": 1,
+                  "name": "async-callback",
+                  "sourceSha256": "74c27a4ccbb81367ae3fee6dbe69a61433e45e1e85966c6f3c23aebb464a3fd2"
+                }
+              ],
+              "public": {
+                "calls": 1536,
+                "checks": 32236,
+                "rejected": 367,
+                "shapes": [
+                  "array",
+                  "list",
+                  "option",
+                  "result",
+                  "tuple",
+                  "record",
+                  "variant",
+                  "alias"
+                ]
+              },
+              "requires": [],
+              "sources": {
+                "python-faults.py": "269e3d2784de7023048c30cb31771edb53c18e4d94552b72a40a58a81dfd231a",
+                "python-typed.py": "6f69140b00472c5b12c9b0218f6c319cf52dbc70f2fb3d8630197b66bdae88bf",
+                "python-values.py": "72b5d367d4dd00b3b1a27b78e9729c37bc1e17127411dd91a7d0bc4010d8d037",
+                "python.py": "3ad60a34f2edada6391d6acb6e31052c9227967d8b43a05383aed68cb03cd551"
+              },
+              "version": "3.12.16"
+            }
+          ]
+        },
+        "inner": "a7dfc32515a98ae30d484f38f7d3d64b2fa969b6e65da13756a6c781c8f77c96",
+        "model": "51a8b21747057c9643861124732a986043e4318bf3c19adc26104e9ab3f28abf",
+        "path": "reviewed-ir",
+        "receipt": "7e71841d61165ce061dd8c65fe6e2bb6824fddbaa7b70d8263af2b523c5269e5",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sourceTree": "ff2af27278f025294d357098aca678c49bc4a7fb6e9f82679d25154e4da1e750"
+      }
+    ]
+  },
+  "scope": "successor-installed-scripted-corpus",
+  "scopes": {
+    "callables": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ],
+    "compounds": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ],
+    "structured-callables": [
+      {
+        "callback": "bridge:Callback0d5702fb527140b985f2",
+        "export": "lean:Structured.callArray",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "array"
+      },
+      {
+        "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+        "export": "lean:Structured.callList",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "list"
+      },
+      {
+        "callback": "bridge:Callback66003fa3e74b7a3e871d",
+        "export": "lean:Structured.callOption",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "option"
+      },
+      {
+        "callback": "bridge:Callbackac730f95379041fc59fe",
+        "export": "lean:Structured.callResult",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "result"
+      },
+      {
+        "callback": "bridge:Callback408e3ae09cf3321a10a0",
+        "export": "lean:Structured.callTuple",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "tuple"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callRecord",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "record"
+      },
+      {
+        "callback": "bridge:Callbackc09a6857b525111d0a7d",
+        "export": "lean:Structured.callVariant",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "variant"
+      },
+      {
+        "callback": "bridge:Callback496663587973650f6f39",
+        "export": "lean:Structured.callAlias",
+        "positions": [
+          "parameter",
+          "result"
+        ],
+        "shape": "alias"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "path": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+      "sha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+      "version": "3.11.18"
+    },
+    {
+      "path": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+      "sha256": "a9daa2903823e8bc0ce562bcf07be5a9ae27cf5d9d6dccf492438f0a310c0982",
+      "version": "3.12.16"
+    }
+  ],
+  "verifier": "ddd0eb682ab1ab09c6757a7fab40181c38c0aa28"
+}

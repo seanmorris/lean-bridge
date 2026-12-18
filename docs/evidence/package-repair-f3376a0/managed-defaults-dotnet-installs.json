@@ -1,0 +1,599 @@
+{
+  "control": "77e779072e6c17953bb6c0a9911cc39b0306d9678b7d36fc06cd7d1a04708a62",
+  "group": "dotnet",
+  "positions": [
+    "dotnet/optional-parameter/ordinary-source/signature",
+    "dotnet/optional-parameter/reviewed-ir/signature"
+  ],
+  "repaired": {
+    "application": {
+      "group": "dotnet",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51360497,
+              "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+              "sha256": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "negative": {
+                "count": 4,
+                "exit": 1,
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "results": [
+                {
+                  "api": "4399a9751a5a83317aadd1500da83a1ff18fc6f80d0a8cf98af269cb8c8e727a",
+                  "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+                  "caller": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+                  "deployed": "7dcceeb0df9a50ac256efce0a65111522b34b38e5e35463a3a554537282a59af",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "optional-parameter-dotnet:21\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "resolved": {
+                    "archiveSha512": "hYFuP0saV/Rr/lCFfFU0WmtC7lx2AyFjx02yAVktGt5ENaL4zBC7bhL5OgbTynV9z47dx2e/38ex8o3ifqDNjQ==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "4399a9751a5a83317aadd1500da83a1ff18fc6f80d0a8cf98af269cb8c8e727a",
+                  "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+                  "caller": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+                  "deployed": "e8311e0fd27c1d2fc01846c0ddbe25b93439a44b52e8bf8ea9d546f070ed5cf0",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolved": {
+                    "archiveSha512": "hYFuP0saV/Rr/lCFfFU0WmtC7lx2AyFjx02yAVktGt5ENaL4zBC7bhL5OgbTynV9z47dx2e/38ex8o3ifqDNjQ==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+          "route": "ordinary"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51363179,
+              "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+              "sha256": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "negative": {
+                "count": 4,
+                "exit": 1,
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "results": [
+                {
+                  "api": "16f963eb3e936f1e500fa469b0be2bd6b1ee28b7682c41f0d14e286d81dec544",
+                  "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+                  "caller": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+                  "deployed": "a9facba1deb78ca767c69d6a80c5f1f2b7564786502bbfbdda15c22f8bdc2a5b",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "optional-parameter-dotnet:21\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "resolved": {
+                    "archiveSha512": "9S6FzQxRRNOwmgxo8lS0vnskcZSYjJrnqcdBQZo/xPOQdY1H06e1bVU7njeGKmaIhv3MnL7Ffh/6B1K9bnEb+Q==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "16f963eb3e936f1e500fa469b0be2bd6b1ee28b7682c41f0d14e286d81dec544",
+                  "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+                  "caller": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+                  "deployed": "ba746cbf96014b744fc5adfaa97743897d433a5094c085ff83bf0ca48fd62d93",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolved": {
+                    "archiveSha512": "9S6FzQxRRNOwmgxo8lS0vnskcZSYjJrnqcdBQZo/xPOQdY1H06e1bVU7njeGKmaIhv3MnL7Ffh/6B1K9bnEb+Q==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+          "route": "reviewed"
+        }
+      ],
+      "producer": "56ab977831ade7eb291a5564bbf5e984146ea801f6fa99ec64eee245add3a150",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "scope": "independent-managed-signature-install",
+      "suite": "defaults"
+    },
+    "producer": {
+      "comparison": "20f1f0ed228175e29fc38d2050ffdc1bb353f48aac5920e0686a982d12cd515d",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 205783286,
+        "digest": "sha256:091a611f2f8eb58c62e609e7bf7f44d4df66e5110ca6365baf7060f9ff36969f",
+        "job": 150934119373,
+        "log": "f3c921e94741279c15fd9e1b7e40fac94656d5d982b4266aeb8ed2dc55cb4d76",
+        "run": 49067801521,
+        "upload": 16657732387
+      },
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "rows": [
+        {
+          "builds": [
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51408105,
+                    "path": "archives/optionalparameters-1.0.0.jar",
+                    "sha256": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/optionalparameters-1.0.0.pom",
+                    "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51360497,
+                    "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                    "sha256": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e"
+                  }
+                ]
+              },
+              "author": "93f6e15d73a8f75c5c8378a6a0198dd2bead6368648d3b7d9bc9c6f0fdbcf2eb",
+              "binding": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "ef8cc713418b1a1e57dface5f002a28f49953aef9be0f1df13716b0f14133f3d",
+              "model": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523",
+              "output": "9cee1f888ff74695c11004673751bb0a88885b943780a717a70bb0841112055e",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+              "review": null,
+              "route": "ordinary",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "33dbdbdbcb0084d30cae224119953f43091d5688841695e98b9f93e25a0beef4"
+            },
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51408105,
+                    "path": "archives/optionalparameters-1.0.0.jar",
+                    "sha256": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/optionalparameters-1.0.0.pom",
+                    "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51360497,
+                    "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                    "sha256": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e"
+                  }
+                ]
+              },
+              "author": "75cf889dd7744afee4b8051c3f1ae35154405713093420509db8af1cf04bb807",
+              "binding": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "ef8cc713418b1a1e57dface5f002a28f49953aef9be0f1df13716b0f14133f3d",
+              "model": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523",
+              "output": "ddc1d632fc18119b1ec5a92197b135e14d837bd66bd447f069a97d3b901457c4",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+              "review": null,
+              "route": "ordinary",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "33dbdbdbcb0084d30cae224119953f43091d5688841695e98b9f93e25a0beef4"
+            }
+          ],
+          "group": "295036e5f96339902c9fd22a3f2195e19dd64268954c91bed09f673420d5bb7e",
+          "programs": {
+            "dotnet": {
+              "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+              "boundary": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+              "checks": 21,
+              "invalid": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104",
+              "original": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+              "outputs": [
+                [
+                  "optional-parameter-dotnet:21\n",
+                  "optional-parameter-dotnet:21\n"
+                ],
+                [
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                ]
+              ]
+            },
+            "java": {
+              "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+              "boundary": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184",
+              "checks": 21,
+              "invalid": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775",
+              "original": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752",
+              "outputs": [
+                [
+                  "optional-parameter-java:21\n",
+                  "optional-parameter-java:21\n"
+                ],
+                [
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                ]
+              ]
+            },
+            "kotlin": {
+              "archive": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83",
+              "boundary": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff",
+              "checks": 21,
+              "invalid": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be",
+              "original": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66",
+              "outputs": [
+                [
+                  "optional-parameter-kotlin:21\n",
+                  "optional-parameter-kotlin:21\n"
+                ],
+                [
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                ]
+              ]
+            }
+          },
+          "route": "ordinary",
+          "tools": {
+            "dotnet": "8.0.424",
+            "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+            "javac": "javac 22.0.2"
+          },
+          "tree": "33dbdbdbcb0084d30cae224119953f43091d5688841695e98b9f93e25a0beef4",
+          "trials": [
+            {
+              "original": "023f70e0ffe254a0fa926d3ad56b3db70fa9f089c523c693e0873e171efcf648",
+              "semantic": "5abd63c2e8ed44c0c2a8fdfebeb778b8a51e111534409380c257575085998cc5"
+            },
+            {
+              "original": "8e872cd95c9134fa50ab63dd1383a14a5ffc48d185b98b4fb410b0091597b0c0",
+              "semantic": "5abd63c2e8ed44c0c2a8fdfebeb778b8a51e111534409380c257575085998cc5"
+            }
+          ]
+        },
+        {
+          "builds": [
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51410826,
+                    "path": "archives/optionalparameters-1.0.0.jar",
+                    "sha256": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/optionalparameters-1.0.0.pom",
+                    "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51363179,
+                    "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                    "sha256": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7"
+                  }
+                ]
+              },
+              "author": "176db5362557284ae317b0108e4eddf55f97d5f27483c7a1310c112c84de4384",
+              "binding": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "4fac5ff56e37806a687fa7d33a373a2915e9c724070a7994b4f9284b40e02c3a",
+              "model": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215",
+              "output": "9529a3ab29275f266b1f8ecfe973f8a3edb94453f5867d5e03ba7b9b5292b05c",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+              "review": "354a10f1a218add83d620d1e747c79c9ddaa580d6ff988f58f87c1716d3bce48",
+              "route": "reviewed",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "aa995919a0466fdb29ac44cbc790558535e45b082d08372e21edd54681095da5"
+            },
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51410826,
+                    "path": "archives/optionalparameters-1.0.0.jar",
+                    "sha256": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                  },
+                  {
+                    "bytes": 628,
+                    "path": "archives/optionalparameters-1.0.0.pom",
+                    "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51363179,
+                    "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                    "sha256": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7"
+                  }
+                ]
+              },
+              "author": "18e527ac261cd7c772392a7e8bdca37bf516b0b9bbc8bb705139e006fd13ee7d",
+              "binding": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "4fac5ff56e37806a687fa7d33a373a2915e9c724070a7994b4f9284b40e02c3a",
+              "model": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215",
+              "output": "4ac0892975bca999a477e27b9657569fd423c0cd9d11bfbc6ecfd40513b69581",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+              "review": "354a10f1a218add83d620d1e747c79c9ddaa580d6ff988f58f87c1716d3bce48",
+              "route": "reviewed",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "aa995919a0466fdb29ac44cbc790558535e45b082d08372e21edd54681095da5"
+            }
+          ],
+          "group": "fc018d9a9c8c8e84fb827f093d8b65946c80f34e3024d2c4b72d7378870a68f9",
+          "programs": {
+            "dotnet": {
+              "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+              "boundary": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+              "checks": 21,
+              "invalid": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104",
+              "original": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+              "outputs": [
+                [
+                  "optional-parameter-dotnet:21\n",
+                  "optional-parameter-dotnet:21\n"
+                ],
+                [
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                ]
+              ]
+            },
+            "java": {
+              "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+              "boundary": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184",
+              "checks": 21,
+              "invalid": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775",
+              "original": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752",
+              "outputs": [
+                [
+                  "optional-parameter-java:21\n",
+                  "optional-parameter-java:21\n"
+                ],
+                [
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                ]
+              ]
+            },
+            "kotlin": {
+              "archive": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1",
+              "boundary": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff",
+              "checks": 21,
+              "invalid": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be",
+              "original": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66",
+              "outputs": [
+                [
+                  "optional-parameter-kotlin:21\n",
+                  "optional-parameter-kotlin:21\n"
+                ],
+                [
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n"
+                ]
+              ]
+            }
+          },
+          "route": "reviewed",
+          "tools": {
+            "dotnet": "8.0.424",
+            "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+            "javac": "javac 22.0.2"
+          },
+          "tree": "aa995919a0466fdb29ac44cbc790558535e45b082d08372e21edd54681095da5",
+          "trials": [
+            {
+              "original": "4eca1218fea24d27a222eb76aeb6bad2bab69c64264b61c12c7d328764eaad42",
+              "semantic": "658c24c83303c6ffd8d6feadb9be9f0dd69596a1903d50510bbe382010170a79"
+            },
+            {
+              "original": "7e1a8049347ed67cb873e3f3df2bb23e13127e450a0bf85df23ebcc2714c0a1c",
+              "semantic": "658c24c83303c6ffd8d6feadb9be9f0dd69596a1903d50510bbe382010170a79"
+            }
+          ]
+        }
+      ],
+      "suite": "defaults",
+      "verifier": "c9b7c7983f5bcdb23ddedac992a3836237b78bf0"
+    }
+  },
+  "suite": "defaults"
+}

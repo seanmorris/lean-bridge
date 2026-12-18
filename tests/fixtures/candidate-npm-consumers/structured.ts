@@ -1,0 +1,14 @@
+import * as api from "structured";
+import { exercise, observations } from "./callback-check.js";
+const empty: api.Payload = {text:"",rows:[],count:0n,nested:{tag:"none"}};
+const full: api.Payload = {text:"\uFEFF\0🌱",rows:[{tag:"none"},{tag:"some",value:"end"}],count:1n<<200n,nested:{tag:"some",value:{ok:[3n,undefined]}}};
+exercise("array", api.callArray, [[],[{tag:"none"},{tag:"some",value:"🌱"}]]);
+exercise("list", api.callList, [[],[{ok:[42,"list"]},{error:"failure"}]]);
+exercise("option", api.callOption, [{tag:"none"},{tag:"some",value:{tag:"some",value:undefined}}]);
+exercise("result", api.callResult, [{ok:{tag:"none"}},{error:[]},{error:["\0🌱"]}]);
+exercise("tuple", api.callTuple, [["",[new Uint8Array(),0n]],["🌱",[new Uint8Array([0,255]),7n]]]);
+exercise("record", api.callRecord, [empty,full]);
+exercise("alias", api.callAlias, [empty,full]);
+exercise("variant", api.callVariant, [{kind:"empty"},{kind:"counts",positive:1n<<200n,negative:-(1n<<200n)}]);
+exercise("recursive", api.callRecursive, [{kind:"branch",children:[]},{kind:"branch",children:[{kind:"leaf",value:19n}]}]);
+console.log(JSON.stringify(observations));

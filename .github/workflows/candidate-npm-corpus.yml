@@ -1,0 +1,363 @@
+name: Exact candidate npm primitive and collection packages
+
+on:
+  create:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-npm-corpus:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'create' && ((github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-ledger/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha))) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha)) || (github.event.ref_type == 'tag' && (github.event.ref == format('ci/vo1224-npm-corpus/{0}', github.sha) || (github.event.ref == format('ci/vo1224-unified-npm-corpus/{0}', github.sha) || github.event.ref == format('ci/vo1224-repaired-npm-corpus/{0}', github.sha)))) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha)) || (github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha)))) }}
+    name: ${{ github.event.ref == format('ci/vo1224-repaired-npm-corpus/{0}', github.sha) && 'Installed repaired corpus in five npm hosts' || github.event.ref == format('ci/vo1224-unified-npm-corpus/{0}', github.sha) && 'Installed successor corpus in five npm hosts' || github.event.ref == format('ci/vo1224-npm-ledger/{0}', github.sha) && 'Installed synchronous Ledger IO and errors in five npm hosts' || github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) && 'Installed bounded values and callback replies in five npm hosts' || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) && 'Installed host callback forwarding in five npm hosts' || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) && 'Installed finite Lean specializations in five npm hosts' || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) && 'Installed Ticket and incoming functions in five npm hosts' || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'Installed borrowed and leased Tariff functions in five npm hosts' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'Installed dependent two-argument signature in five npm hosts' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'Installed Subtype and checked-record callbacks in five npm hosts' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'Four nested checked-record selections from the sparse candidate' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'Installed list, compound, alias, variant and recursive fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'Installed nullable values and optional arguments in five npm hosts' || 'Installed primitive callbacks, structured callbacks and record fields' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CANDIDATE: ${{ github.event.ref == format('ci/vo1224-repaired-npm-corpus/{0}', github.sha) && 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' || github.event.ref == format('ci/vo1224-unified-npm-corpus/{0}', github.sha) && 'c601940973e36c37c08b118f29538180f435b2ae' || '226b7fe8db2bfef130b0587bcfabd9b218e1f759' }}
+      EMCC_CORES: "2"
+      LEAN_NUM_THREADS: "1"
+      NPM_LANE: ${{ github.event.ref == format('ci/vo1224-npm-ledger/{0}', github.sha) && 'npm-ledger' || github.event.ref == format('ci/vo1224-npm-fin-callbacks/{0}', github.sha) && 'npm-fin-callbacks' || github.event.ref == format('ci/vo1224-npm-application-callbacks/{0}', github.sha) && 'npm-application-callbacks' || github.event.ref == format('ci/vo1224-npm-specializations/{0}', github.sha) && 'npm-specializations' || github.event.ref == format('ci/vo1224-npm-ticket/{0}', github.sha) && 'npm-ticket' || github.event.ref == format('ci/vo1224-npm-tariff/{0}', github.sha) && 'npm-tariff' || github.event.ref == format('ci/vo1224-npm-direct-dependent/{0}', github.sha) && 'npm-direct-dependent' || github.event.ref == format('ci/vo1224-npm-checked/{0}', github.sha) && 'npm-checked' || github.event.ref == format('ci/vo1224-npm-nested-records/{0}', github.sha) && 'npm-nested-records' || github.event.ref == format('ci/vo1224-npm-fields/{0}', github.sha) && 'npm-fields' || github.event.ref == format('ci/vo1224-npm-contracts/{0}', github.sha) && 'npm-contracts' || 'npm-corpus' }}
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out verifier without retained packages
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            ${{ (env.NPM_LANE == 'npm-ledger' || env.NPM_LANE == 'npm-fin-callbacks' || env.NPM_LANE == 'npm-specializations' || env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked' || env.NPM_LANE == 'npm-direct-dependent') && 'tests/helpers' || '' }}
+            ${{ (env.NPM_LANE == 'npm-ledger' || env.NPM_LANE == 'npm-fin-callbacks' || env.NPM_LANE == 'npm-specializations' || env.NPM_LANE == 'npm-contracts' || env.NPM_LANE == 'npm-checked' || env.NPM_LANE == 'npm-direct-dependent') && 'tests/fixtures' || '' }}
+      - name: Check out the immutable PR candidate separately
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: cachix/install-nix-action@v31
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the candidate's pinned build and browser tools
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test ! -e docs/evidence
+          df -h "$PWD" /nix
+          apt_sources=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae || "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then
+            test -s /etc/apt/sources.list.d/ubuntu.sources
+            apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          fi
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          if [[ "$NPM_LANE" == npm-ticket ]]; then
+            node ../verifier/scripts/run-candidate-npm-ticket.mjs "$PWD" --preflight
+          fi
+          if [[ "$NPM_LANE" == npm-application-callbacks ]]; then
+            node ../verifier/scripts/run-candidate-npm-tariff.mjs "$PWD" --preflight application-callbacks
+          fi
+          if [[ "$NPM_LANE" == npm-tariff ]]; then
+            node ../verifier/scripts/run-candidate-npm-tariff.mjs "$PWD" --preflight
+          fi
+          if [[ "$NPM_LANE" == npm-checked ]]; then
+            node ../verifier/scripts/preflight-candidate-checked-registration.mjs --prepare "$PWD"
+          fi
+          if [[ "$NPM_LANE" == npm-ledger || "$NPM_LANE" == npm-fin-callbacks || "$NPM_LANE" == npm-specializations || "$NPM_LANE" == npm-contracts || "$NPM_LANE" == npm-checked || "$NPM_LANE" == npm-direct-dependent ]]; then ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"; fi
+          if [[ "$NPM_LANE" == npm-ledger ]]; then
+            node ../verifier/scripts/run-candidate-npm-ledger.mjs "$PWD" --preflight
+          fi
+          if [[ "$NPM_LANE" == npm-fin-callbacks ]]; then
+            LEAN_BRIDGE_TYPE_CORPUS_BROWSERS=chromium,firefox,webkit node ../verifier/scripts/run-candidate-direct-signature.mjs "$PWD" --preflight fin-callbacks
+          fi
+          if [[ "$NPM_LANE" == npm-specializations ]]; then
+            LEAN_BRIDGE_TYPE_CORPUS_BROWSERS=chromium,firefox,webkit node ../verifier/scripts/run-candidate-direct-signature.mjs "$PWD" --preflight specializations
+          fi
+          bash scripts/bootstrap-toolchains.sh
+          bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Build the locked engine and shared Wasm runtime once
+        id: engine
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          df -h "$PWD" /nix
+          if [[ "$NPM_LANE" != npm-ledger && "$NPM_LANE" != npm-application-callbacks && "$NPM_LANE" != npm-tariff && "$NPM_LANE" != npm-ticket ]]; then
+            nix build .#component-build-engine --out-link build/locked-lake-engine
+            test -x build/locked-lake-engine/bin/lean-bridge-component-engine
+          fi
+          bash scripts/build-lean-link-spike.sh
+          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Build and execute both Ledger authors and five downstream clients
+        if: env.NPM_LANE == 'npm-ledger'
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          source scripts/lean-runtime-config.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_JS_TARGET_RUNTIME="$PWD/build/lean-runtime/$LEAN_WASM_RUNTIME_BUILD_ID"
+          export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/lean-link-spike/lazy"
+          node ../verifier/scripts/run-candidate-npm-ledger.mjs "$PWD" "$GITHUB_WORKSPACE/ledger"
+      - name: Retain original Ledger archives and downstream results
+        if: always() && env.NPM_LANE == 'npm-ledger'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-ledger-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ledger/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build and execute installed Ticket and incoming functions
+        if: env.NPM_LANE == 'npm-ticket'
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          source scripts/lean-runtime-config.sh
+          export PATH="$node_bin:$PATH"
+          LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)
+          export LEAN_BRIDGE_LEAN_PREFIX
+          export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+          export LEAN_BRIDGE_JS_TARGET_RUNTIME="$PWD/build/lean-runtime/$LEAN_WASM_RUNTIME_BUILD_ID"
+          export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/lean-link-spike/lazy"
+          node ../verifier/scripts/run-candidate-npm-ticket.mjs "$PWD" "$GITHUB_WORKSPACE/ticket"
+      - name: Retain original Ticket handoffs and both installed clients
+        if: always() && env.NPM_LANE == 'npm-ticket'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-ticket-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: ticket/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build and execute installed Tariff functions on both routes
+        if: env.NPM_LANE == 'npm-tariff' || env.NPM_LANE == 'npm-application-callbacks'
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          suite_args=()
+          if [[ "$NPM_LANE" == npm-application-callbacks ]]; then suite_args+=(application-callbacks); fi
+          node ../verifier/scripts/run-candidate-npm-tariff.mjs "$PWD" "$GITHUB_WORKSPACE/tariff" "${suite_args[@]}"
+      - name: Retain original Tariff handoffs and installed calls
+        if: always() && (env.NPM_LANE == 'npm-tariff' || env.NPM_LANE == 'npm-application-callbacks')
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ env.NPM_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: tariff/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run the unmodified candidate consumers twice in fresh directories
+        if: env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-application-callbacks' && env.NPM_LANE != 'npm-tariff' && env.NPM_LANE != 'npm-ticket' && env.NPM_LANE != 'npm-specializations' && env.NPM_LANE != 'npm-fin-callbacks' && env.NPM_LANE != 'npm-ledger'
+        env:
+          LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          args=()
+          if [[ "$CANDIDATE" == c601940973e36c37c08b118f29538180f435b2ae ]]; then args+=(--successor); fi
+          if [[ "$CANDIDATE" == f3376a057d6bef9e0a88ea157d7e21c4245dfcf9 ]]; then args+=(--repair); fi
+          node ../verifier/scripts/run-candidate-npm-corpus.mjs "$PWD" "$GITHUB_WORKSPACE/npm-corpus" "$NPM_LANE" "${args[@]}"
+      - name: Retain only original handoffs, TAP and installed reports
+        if: always() && env.NPM_LANE != 'npm-nested-records' && env.NPM_LANE != 'npm-contracts' && env.NPM_LANE != 'npm-checked' && env.NPM_LANE != 'npm-direct-dependent' && env.NPM_LANE != 'npm-application-callbacks' && env.NPM_LANE != 'npm-tariff' && env.NPM_LANE != 'npm-ticket' && env.NPM_LANE != 'npm-specializations' && env.NPM_LANE != 'npm-fin-callbacks' && env.NPM_LANE != 'npm-ledger'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ env.NPM_LANE }}-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: |
+            npm-corpus/comparison.json
+            npm-corpus/*/*/run.tap
+            npm-corpus/*/*/npm/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run all four original nested checked-record selections
+        if: env.NPM_LANE == 'npm-nested-records'
+        env:
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          df -h "$PWD" /nix
+          source scripts/env.sh
+          bash scripts/run-nested-checked-record-browser-ci.sh "$PWD/build/lean-link-spike/lazy"
+      - name: Build and execute the finite specialization signatures
+        if: env.NPM_LANE == 'npm-specializations'
+        timeout-minutes: 85
+        env:
+          LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-direct-signature.mjs "$PWD" "$GITHUB_WORKSPACE/specializations" specializations
+          sha256sum "$GITHUB_WORKSPACE/specializations/comparison.json"
+      - name: Retain original specialization packages and installed calls
+        if: always() && env.NPM_LANE == 'npm-specializations'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-specializations-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: specializations/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build and execute bounded values and callback replies
+        if: env.NPM_LANE == 'npm-fin-callbacks'
+        timeout-minutes: 85
+        env:
+          LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-direct-signature.mjs "$PWD" "$GITHUB_WORKSPACE/fin-callbacks" fin-callbacks
+          sha256sum "$GITHUB_WORKSPACE/fin-callbacks/comparison.json"
+      - name: Retain original bounded callback packages and installed calls
+        if: always() && env.NPM_LANE == 'npm-fin-callbacks'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-fin-callbacks-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: fin-callbacks/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build and execute the direct dependent signature
+        if: env.NPM_LANE == 'npm-direct-dependent'
+        timeout-minutes: 85
+        env:
+          LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-direct-signature.mjs "$PWD" "$GITHUB_WORKSPACE/direct-dependent"
+          sha256sum "$GITHUB_WORKSPACE/direct-dependent/comparison.json"
+      - name: Retain direct dependent package pairs and observed calls
+        if: always() && env.NPM_LANE == 'npm-direct-dependent'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-direct-dependent-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: direct-dependent/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Check installed HostNull on two clean builds
+        if: ${{ !cancelled() && env.NPM_LANE == 'npm-contracts' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 60
+        env:
+          LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-npm-contract.mjs "$PWD" "$GITHUB_WORKSPACE/contracts/host-null" host-null
+      - name: Retain host-null originals
+        if: always() && env.NPM_LANE == 'npm-contracts'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-host-null-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: contracts/host-null/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Check installed optional arguments on two clean builds
+        if: ${{ !cancelled() && env.NPM_LANE == 'npm-contracts' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 60
+        env:
+          LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-npm-contract.mjs "$PWD" "$GITHUB_WORKSPACE/contracts/optional-parameter" optional-parameter
+      - name: Retain optional-parameter originals
+        if: always() && env.NPM_LANE == 'npm-contracts'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-optional-parameter-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: contracts/optional-parameter/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Identify installed tooling for the checked npm suites
+        id: checked_tools
+        if: env.NPM_LANE == 'npm-checked'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          node --version
+          sha256sum "$(command -v node)" node_modules/typescript/lib/_tsc.js
+          ./node_modules/.bin/tsc --version
+      - name: Check callback-subtype in five installed npm hosts
+        if: ${{ !cancelled() && env.NPM_LANE == 'npm-checked' && steps.checked_tools.outcome == 'success' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 65
+        env:
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-npm-checked.mjs "$PWD" "$GITHUB_WORKSPACE/checked/callback-subtype" callback-subtype
+      - name: Retain callback-subtype originals
+        if: always() && env.NPM_LANE == 'npm-checked'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-callback-subtype-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: checked/callback-subtype/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Check callback-checked-record in five installed npm hosts
+        if: ${{ !cancelled() && env.NPM_LANE == 'npm-checked' && steps.checked_tools.outcome == 'success' && steps.engine.outcome == 'success' }}
+        timeout-minutes: 65
+        env:
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/run-candidate-npm-checked.mjs "$PWD" "$GITHUB_WORKSPACE/checked/callback-checked-record" callback-checked-record
+      - name: Retain callback-checked-record originals
+        if: always() && env.NPM_LANE == 'npm-checked'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-callback-checked-record-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: checked/callback-checked-record/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain nested packages, controls and installed reports
+        if: always() && env.NPM_LANE == 'npm-nested-records'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-nested-records-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: candidate/build/nested-checked-record-browser-ci/
+          if-no-files-found: error
+          retention-days: 30

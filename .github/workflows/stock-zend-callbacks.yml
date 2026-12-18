@@ -1,0 +1,156 @@
+name: Finish exact PHP-Wasm callback stock installations
+on: create
+permissions:
+  actions: read
+  contents: read
+jobs:
+  stock:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-stock-zend-callbacks/{0}', github.sha) }}
+    name: Finish five source-free callback author installations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      ORIGINAL: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      REPAIRED: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      UV_THREADPOOL_SIZE: '1'
+    defaults:
+      run:
+        working-directory: verifier
+        shell: bash
+    steps:
+      - name: Check out the exact verifier and retained compiler evidence
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/stock-zend-callbacks.yml
+            /package.json
+            /package-lock.json
+            /scripts/
+            /src/
+            /schemas/
+            /config/
+            /tests/helpers/
+            /tests/fixtures/
+            /tests/stock-zend-callback-compilers.test.mjs
+            /docs/evidence/candidate-226b7fe8/zend-callback-fin.json
+            /docs/evidence/candidate-226b7fe8/zend-callback-subtype.json
+            /docs/evidence/candidate-226b7fe8/zend-callback-reinstall.json
+            /docs/evidence/package-repair-f3376a0/zend-callback-compilers-control.json
+            /docs/evidence/package-repair-f3376a0/zend-callback-compilers-repair.json
+            /docs/evidence/php-wasm-entry-hosted-20261025/artifacts/0014/output/php-wasm-callback-entry-ci/callback-subtype/reviewed/api.binding-ir.json
+      - name: Check out immutable original sources for authentication only
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.ORIGINAL }}
+          path: original
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/bounded-apt
+            scripts
+            src
+            schemas
+            config
+            tests/helpers
+            tests/fixtures
+      - name: Check out immutable repaired sources for authentication only
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REPAIRED }}
+          path: repaired
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schemas
+            config
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: verifier/package-lock.json
+      - uses: ./original/.github/actions/bounded-apt
+      - name: Prepare downstream npm Composer and Chromium tools only
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/stock-callbacks"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../original rev-parse HEAD)" = "$ORIGINAL"
+          test "$(git -C ../repaired rev-parse HEAD)" = "$REPAIRED"
+          cmp package-lock.json ../original/package-lock.json
+          cmp package-lock.json ../repaired/package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../original/node_modules
+          ln -s "$PWD/node_modules" ../repaired/node_modules
+          sudo apt-get update
+          sudo apt-get install -y php-cli php-common php-zip php-mbstring composer unzip
+          if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
+          bash scripts/install-playwright-browsers.sh chromium
+          npm pack php-wasm@0.1.0 --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          node --test --test-concurrency=1 tests/stock-zend-callback-compilers.test.mjs | tee "$RUNNER_TEMP/stock-callbacks/compiler-tests.tap"
+      - name: Reauthenticate original and repaired archives without compiling
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd ../original
+          test ! -e .toolchains
+          test ! -e docs/evidence
+          node ../verifier/scripts/stage-zend-callbacks.mjs --control "$PWD" "$RUNNER_TEMP/stock-callbacks/control"
+          cd ../repaired
+          test ! -e .toolchains
+          test ! -e docs/evidence
+          node ../verifier/scripts/stage-zend-callbacks.mjs --repair "$PWD" "$RUNNER_TEMP/stock-callbacks/repair"
+          cd ../verifier
+          node scripts/retain-stock-zend-callback-controls.mjs "$RUNNER_TEMP/stock-callbacks"
+      - name: Finish the remaining original Subtype author installation
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          export CHROMIUM_PATH
+          CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+          node scripts/run-stock-zend-callbacks.mjs --control "$GITHUB_WORKSPACE/original" "$RUNNER_TEMP/stock-callbacks/control" subtype reviewed-ir "$RUNNER_TEMP/php-wasm-0.1.0.tgz" "$RUNNER_TEMP/stock-callbacks/subtype-reviewed-control.json"
+      - name: Install both repaired Fin authors and qualify six exact sites
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export CHROMIUM_PATH
+          CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+          for author in ordinary reviewed; do
+            if [[ "$author" == ordinary ]]; then route=ordinary-source; else route=reviewed-ir; fi
+            node scripts/run-stock-zend-callbacks.mjs --repair "$GITHUB_WORKSPACE/repaired" "$RUNNER_TEMP/stock-callbacks/repair" fin "$route" "$RUNNER_TEMP/php-wasm-0.1.0.tgz" "$RUNNER_TEMP/stock-callbacks/fin-$author-repair.json"
+          done
+          node scripts/collect-stock-zend-callbacks.mjs "$RUNNER_TEMP/stock-callbacks" fin "$RUNNER_TEMP/stock-callbacks/fin.json"
+      - name: Install both repaired Subtype authors and qualify four exact sites
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export CHROMIUM_PATH
+          CHROMIUM_PATH=$(node -p 'require("playwright").chromium.executablePath()')
+          for author in ordinary reviewed; do
+            if [[ "$author" == ordinary ]]; then route=ordinary-source; else route=reviewed-ir; fi
+            node scripts/run-stock-zend-callbacks.mjs --repair "$GITHUB_WORKSPACE/repaired" "$RUNNER_TEMP/stock-callbacks/repair" subtype "$route" "$RUNNER_TEMP/php-wasm-0.1.0.tgz" "$RUNNER_TEMP/stock-callbacks/subtype-$author-repair.json"
+          done
+          node scripts/collect-stock-zend-callbacks.mjs "$RUNNER_TEMP/stock-callbacks" subtype "$RUNNER_TEMP/stock-callbacks/subtype.json"
+          test ! -e ../original/.toolchains
+          test ! -e ../repaired/.toolchains
+      - name: Retain complete and partial source-free installed callback evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: stock-zend-callbacks-${{ github.sha }}
+          path: ${{ runner.temp }}/stock-callbacks/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

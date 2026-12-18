@@ -1,0 +1,122 @@
+{
+  "parents": {
+    "native-oracle-controls": "6d9ea8709ea8b85d6da0d6adb71433068c013ce4d4eece837f13d5553e844739",
+    "native-oracles": "4bb278ad37cc19a41f40fc592f70ae2c9047203d8e7dec74aa27fdda410533ec",
+    "scripted-oracle-install-controls": "2ddeeb934c10c22a764a58e251cf3bf558b2ff63e71c5ed9dbff232f5ad39ea9"
+  },
+  "rows": {
+    "shop/ordinary-source": {
+      "control": "fc0b8b610d683ea43a02e590cdfc7cc91a3bae9cb562d758f4e6a00140a9755a",
+      "fixed": "c781ec0bc71bcec5677a501aa9fcdb7b71b2e83f82a3571d8e2037e3293c7482",
+      "fixedBinaries": {
+        "c": {
+          "config": "10257b16ef15ced56b5695613e537dd48015a022f9e57a7ef89a34fe8c4fb660",
+          "pkg": "d3b84d66dc990d05e31479ccc192b40f0fff28cbb429f7328787534c09f24aad"
+        },
+        "cpp": {
+          "config": "4ba32da48267d797cda5d1a20736963461f11e3fbe45cd2ed4e1286c5f7a7949",
+          "pkg": "19301c2cb8665b1c3b6930ee32dcfb9e272af38b59a8ae7513ef7dd764252464"
+        }
+      },
+      "randomBinaries": {
+        "c": {
+          "config": "387b98d0c16cfda00dc211865fb9b3ad3cff94be41a90b25f0dfad4dc4214090",
+          "pkg": "d3b84d66dc990d05e31479ccc192b40f0fff28cbb429f7328787534c09f24aad"
+        },
+        "cpp": {
+          "config": "d371d651927baf34f9c6e0eb5a072962715048b22840b0d63fe0cd894cefa404",
+          "pkg": "2b4d8dac59d441c8709a312d3bd5bb9bfc111732f6147e8f7e01759cc4a034e6"
+        }
+      },
+      "repair": "337ed746170582dc5d531c0f4844f54757bf1deae3a1228413a7b0a63f6635b4"
+    },
+    "shop/reviewed-ir": {
+      "control": "b46670e209ee067bf9f0ea70f03d4b161af70c8b1dc537660baf1abb2e8a8ff3",
+      "fixed": "c8bff6a844ae1c09c3ad827227f6804d29a841c077eeece810e7d063ca5fa7f4",
+      "fixedBinaries": {
+        "c": {
+          "config": "10257b16ef15ced56b5695613e537dd48015a022f9e57a7ef89a34fe8c4fb660",
+          "pkg": "d3b84d66dc990d05e31479ccc192b40f0fff28cbb429f7328787534c09f24aad"
+        },
+        "cpp": {
+          "config": "4ba32da48267d797cda5d1a20736963461f11e3fbe45cd2ed4e1286c5f7a7949",
+          "pkg": "19301c2cb8665b1c3b6930ee32dcfb9e272af38b59a8ae7513ef7dd764252464"
+        }
+      },
+      "randomBinaries": {
+        "c": {
+          "config": "9e84720ead6863cf83ed1c3f9f015039666b91aa04be533433587ada18430523",
+          "pkg": "d3b84d66dc990d05e31479ccc192b40f0fff28cbb429f7328787534c09f24aad"
+        },
+        "cpp": {
+          "config": "022ca54fa743716fa37e7be7b3c19f12fd2a58b94e3c81a3ece545a2c20e0ee8",
+          "pkg": "165f12aa736432fe8c7bdb6f704ef378e244fc0d47502f921401878ae9eb2817"
+        }
+      },
+      "repair": "597e512274150e3a8260f460acebfec8bd5d5ef7544c654f78083551edd925ad"
+    },
+    "telemetry/ordinary-source": {
+      "control": "1e615067058180252a3eb261f24135d6571cd7f2da7c198c524db08c9c6bd3bf",
+      "fixed": "1eed39c619393a19389635d68f7e434a26df8d999b796fadbd1c0158bc329a14",
+      "fixedBinaries": {
+        "c": {
+          "config": "e487abe1b67041660518616acd744779979685dd591f65a97c26985168f2816d",
+          "pkg": "da54a20362bba8588412fddfa11f08019226c0956f6e6b261e9fae0257db3907"
+        },
+        "cpp": {
+          "config": "5130823189fd1661b26a3747723b4af5f03de88de26d781a9233aefe104c5171",
+          "pkg": "39512bfb3b599f2ee07ab188476fbe70899b56cf3833980d1c9ce52ee289c54d"
+        }
+      },
+      "randomBinaries": {
+        "c": {
+          "config": "a80eb2d5578b098d042a5b9b7bd9be209aca13a91df3f1cde34d3f63724a94c0",
+          "pkg": "da54a20362bba8588412fddfa11f08019226c0956f6e6b261e9fae0257db3907"
+        },
+        "cpp": {
+          "config": "2449f22da9d8fe04d44bc0fa6353b9a28b7dfa08663d736280d2043a7fe26dc3",
+          "pkg": "9205eb2f3fb6bfa9e9200acf76145bb6805a2c88103e0c5764c0dc5c7ae0a1c3"
+        }
+      },
+      "repair": "8052e0cfcabcf77019e00d7f53f5347b15f31e1c52504e8113cdcfaa150f32d0"
+    },
+    "telemetry/reviewed-ir": {
+      "control": "9e948803b9198e6f6af4c1422db8fb0ece39a8ed6093fddeadaf0e78b0fe79d6",
+      "fixed": "14dd1fcfda58c0cefd307526b9eae14ae8a514ff77dc59ab181a3af4ab875443",
+      "fixedBinaries": {
+        "c": {
+          "config": "e487abe1b67041660518616acd744779979685dd591f65a97c26985168f2816d",
+          "pkg": "da54a20362bba8588412fddfa11f08019226c0956f6e6b261e9fae0257db3907"
+        },
+        "cpp": {
+          "config": "5130823189fd1661b26a3747723b4af5f03de88de26d781a9233aefe104c5171",
+          "pkg": "39512bfb3b599f2ee07ab188476fbe70899b56cf3833980d1c9ce52ee289c54d"
+        }
+      },
+      "randomBinaries": {
+        "c": {
+          "config": "19842c27b52c6e50dddc070ca2e66ad3d85eb22072003a3ecfbca4f211548789",
+          "pkg": "da54a20362bba8588412fddfa11f08019226c0956f6e6b261e9fae0257db3907"
+        },
+        "cpp": {
+          "config": "556f5cf539af8d5df446a1461abd28083d4d2e44296b7b8b004e864eae327289",
+          "pkg": "7ea6c0fc96fc97add7c60d25d0c7ebea5bb1a7f0090320daae80b1b4a72996f3"
+        }
+      },
+      "repair": "a8b1aea214119e3b490a2596e1e165f773ebf5ee82ef89a12e69ff3952305e96"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "strict-stock-oracle-runtime-replays",
+  "sourceCommit": "5cf399da57430cac1664117e05b1a86516bf1676",
+  "sources": {
+    "scripts/check-successor-native-oracle-upload.mjs": "c0ea6795a7d661699e37de08db112c8972315e4178bc26af5203ca89fc9d2cb9",
+    "scripts/lib/candidate-callback-sdk-move.mjs": "0c73e1b273dc122a57245353ef20b1514a215855ad5e4ef354b958079892ca21",
+    "scripts/lib/repaired-callback-sdk-install.mjs": "bc1ec5aebfab2417c80f16e9c54e94e4f53860245073e46e34172ae7f1a93541",
+    "scripts/lib/repaired-oracle-scripted-installs.mjs": "ba110fcd2a2a937e58cdc060e723098b86f6af192fa9297cfe8b918655dcd758",
+    "scripts/lib/stock-clean-exec.mjs": "7397283f0a4451a9488ca2ef06da57b10bab361015ef6c20ac1856dd650cd52c",
+    "scripts/reinstall-callback-sdk.mjs": "81dc5f88c9d3d2db8b62de285662bc412b1aea9401be68dd351c8a842c3d4dec",
+    "scripts/reinstall-scripted-oracle-host.mjs": "ecc30e107e3a91a81df69225e7cfaee68102ba8f4c47697bef7f8a18fc13dbfa",
+    "scripts/replay-stock-oracle-native-clients.mjs": "cbea6c01c41061c0a7f2554bdf8fbb9c53e6b50c4e669d53e860a47e41348294"
+  }
+}

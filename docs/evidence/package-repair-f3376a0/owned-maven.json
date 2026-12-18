@@ -1,0 +1,814 @@
+{
+  "builds": [
+    "7204c78cbca84b6defb4ea50b46ef1b0adf8226b3f018543d3edbb698b40f68d",
+    "7204c78cbca84b6defb4ea50b46ef1b0adf8226b3f018543d3edbb698b40f68d"
+  ],
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "captures": [
+    {
+      "0d0f893976d40824411bb94fcf215d054e213c740521034e468e7bd4c42ff8fa": {
+        "author": "778d8b48dc72049fdfca24c9eaabe5939b2c4c94496a6fa4937efeb801e0074f",
+        "binding": "dc0e8bbf589f05a33399196aab3fe2c4e3128eeb3c01189fe9105f89c8874954",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "593bbf564aa265d2eed5a67a1b8e230552a0c9d204a4c41a207389dd10b7eb90",
+        "receipt": "b2200d263475a02063f2eddfce555845f9c0230ae4b4cf0146c3c88dcc7b847d",
+        "targets": [
+          "maven"
+        ],
+        "tree": "0d0f893976d40824411bb94fcf215d054e213c740521034e468e7bd4c42ff8fa"
+      },
+      "69df67fb7fd91aa9c894c47ea1f39dac3110a9452733b5d50658c9b0602ded37": {
+        "author": "fca47c96da3f95c7ace03161167ce7e19eaf7536bcf12825e1d50439b0f5715d",
+        "binding": "112b4dd1701307bd864e616720e33f572877d0d0111ac04653bee700f60f59e7",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "88af6c9cb9b1cc1a0ca25ff4225bf119eeae2f901ccb9beb9516529eea2ca351",
+        "receipt": "2ac1a81617d565f1abbbe5a011fdb294a3a25cc2d381cf3d372166581e774086",
+        "targets": [
+          "maven"
+        ],
+        "tree": "69df67fb7fd91aa9c894c47ea1f39dac3110a9452733b5d50658c9b0602ded37"
+      },
+      "6a1abf3f9e8f3366eb9727bd0d7944af5ca81eb967035f6bde9a0e09a7e74e2d": {
+        "author": "6a6f7cacd68012d8ff52d93fa417404b781c2f5245d6aee6355c4133cc7e77c9",
+        "binding": "050475b23a506b60d440b14d87a8a7613881428250f913cdc7ff1dab09e7c987",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "15e22e411336ece957ac9e4f77ccc6a6a2c7225be29eb9eb8b87682a1ee3815c",
+        "receipt": "80b21ad44913dc917619a8e5ce6c333d6720b925fd8e91a4ea619346001bab66",
+        "targets": [
+          "maven"
+        ],
+        "tree": "6a1abf3f9e8f3366eb9727bd0d7944af5ca81eb967035f6bde9a0e09a7e74e2d"
+      },
+      "b6775dc465126d6f3a5a8536012ebe7fba92c4a43763ccfca699104145587dfe": {
+        "author": "85676d0013a2bac333f774f7efd8a37bc4176106a18be21ebca1f339d7367a99",
+        "binding": "8e2fbf4af3d9b1849def7660ecc2454dd5a607b0595ee1a42661418a6302c726",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "0a2e273041c44923c9aae551427cc0b91e3cdf1edac4dba30810855dcfcd71e7",
+        "receipt": "2535b58ec1e5ab0a63667cd26fe58925e16a41d806fa72fab215f477cb2d541a",
+        "targets": [
+          "maven"
+        ],
+        "tree": "b6775dc465126d6f3a5a8536012ebe7fba92c4a43763ccfca699104145587dfe"
+      }
+    },
+    {
+      "0d0f893976d40824411bb94fcf215d054e213c740521034e468e7bd4c42ff8fa": {
+        "author": "66036f65193cc43e2fa155e9fd2bfcc1597611df998031a773f1d74d8e3c8b3c",
+        "binding": "dc0e8bbf589f05a33399196aab3fe2c4e3128eeb3c01189fe9105f89c8874954",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "d0fd51b1d7ed0c2b3a5719beb93b2bcc2897dd99ff26a8f0184fe18e82ff21e8",
+        "receipt": "b2200d263475a02063f2eddfce555845f9c0230ae4b4cf0146c3c88dcc7b847d",
+        "targets": [
+          "maven"
+        ],
+        "tree": "0d0f893976d40824411bb94fcf215d054e213c740521034e468e7bd4c42ff8fa"
+      },
+      "69df67fb7fd91aa9c894c47ea1f39dac3110a9452733b5d50658c9b0602ded37": {
+        "author": "390a69ace05f590315ea21450841638d0c61830f8e4a82b539d48dba33b3ea0a",
+        "binding": "112b4dd1701307bd864e616720e33f572877d0d0111ac04653bee700f60f59e7",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "95477a379f360097c17434ffec67cef4f45f1b134a03a6abe7d4bcaf3695c578",
+        "receipt": "2ac1a81617d565f1abbbe5a011fdb294a3a25cc2d381cf3d372166581e774086",
+        "targets": [
+          "maven"
+        ],
+        "tree": "69df67fb7fd91aa9c894c47ea1f39dac3110a9452733b5d50658c9b0602ded37"
+      },
+      "6a1abf3f9e8f3366eb9727bd0d7944af5ca81eb967035f6bde9a0e09a7e74e2d": {
+        "author": "4c6de08a21dabc9b0b27f28b0c0c8bbd182651b15abfb558d28099d840e7d492",
+        "binding": "050475b23a506b60d440b14d87a8a7613881428250f913cdc7ff1dab09e7c987",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "3a8f98a79e5fadaefd1d3cc6194365708825f4438360565c16cdb2635372d458",
+        "receipt": "80b21ad44913dc917619a8e5ce6c333d6720b925fd8e91a4ea619346001bab66",
+        "targets": [
+          "maven"
+        ],
+        "tree": "6a1abf3f9e8f3366eb9727bd0d7944af5ca81eb967035f6bde9a0e09a7e74e2d"
+      },
+      "b6775dc465126d6f3a5a8536012ebe7fba92c4a43763ccfca699104145587dfe": {
+        "author": "6539665de2d6129d171be44817f471c9c47c94d756b8ea36b6610c8ea37a1e1c",
+        "binding": "8e2fbf4af3d9b1849def7660ecc2454dd5a607b0595ee1a42661418a6302c726",
+        "cache": {
+          "directory": null,
+          "policy": "off"
+        },
+        "output": "56dff0341634fe8beb92b27c75cf078352c8b2ca113f9c875170b38ce76a75a0",
+        "receipt": "2535b58ec1e5ab0a63667cd26fe58925e16a41d806fa72fab215f477cb2d541a",
+        "targets": [
+          "maven"
+        ],
+        "tree": "b6775dc465126d6f3a5a8536012ebe7fba92c4a43763ccfca699104145587dfe"
+      }
+    }
+  ],
+  "comparison": "a2ac2dfb8e09f53957356ad7c61e4cc63eb01d267397b47834eceef601032bf6",
+  "group": "jvm",
+  "hosted": {
+    "attempt": 1,
+    "job": 150851243255,
+    "run": 49042264206,
+    "uploads": {
+      "observations": {
+        "bytes": 16024,
+        "digest": "sha256:862e6d796c73761f7c3b873bdb04e7ebcf76b6f0373a49be49954cd86e59a049",
+        "id": 16646267602
+      },
+      "ordinary-full": {
+        "bytes": 54200214,
+        "digest": "sha256:4a17324c1b2b3245949ce7338728e53830ee34a2b438f8ab697d05e09a0972bc",
+        "id": 16645878946
+      },
+      "ordinary-result-only": {
+        "bytes": 54028879,
+        "digest": "sha256:4e9eecaccab1b7e9ce72977306bfde53bf22df26f9326e96319f27a9da34a64f",
+        "id": 16646745586
+      },
+      "reviewed-full": {
+        "bytes": 54204188,
+        "digest": "sha256:5c3b353911f57ee0076a4580524dc3016c38e379e5cba795e2c4ce833f75dff7",
+        "id": 16645933596
+      },
+      "reviewed-result-only": {
+        "bytes": 54032155,
+        "digest": "sha256:91507a4b905cdb96f67f343dd19cac9083ced3d2c26c190c524a5842888a4322",
+        "id": 16646571317
+      }
+    }
+  },
+  "log": "4d18ae90ddda140e0590c912dce88b4a2136cdc5308ca6b783ba29273998c0b7",
+  "observations": [
+    {
+      "acceptanceLogSha256": "a929fe7e02fdb60febd8af7b36d2d88f53b5b59a6335744d377c9fb5e8a3442d",
+      "kind": "owned-checked-record-hosted-replay",
+      "lane": "jvm",
+      "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "reportSha256": "6fd6056e2a7d00291759a1591d0077d1b2c940ba92bd29dea78e21a3f05c8652",
+      "routes": [
+        {
+          "archiveBytes": 54198111,
+          "archives": 2,
+          "checks": {
+            "java": 181,
+            "kotlin": 177
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/ordinary-full/handoff",
+          "receiptSha256": "2535b58ec1e5ab0a63667cd26fe58925e16a41d806fa72fab215f477cb2d541a",
+          "route": "ordinary-full"
+        },
+        {
+          "archiveBytes": 54026692,
+          "archives": 2,
+          "checks": {
+            "java": 4,
+            "kotlin": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records-result-only",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/ordinary-result-only/handoff",
+          "receiptSha256": "b2200d263475a02063f2eddfce555845f9c0230ae4b4cf0146c3c88dcc7b847d",
+          "route": "ordinary-result-only"
+        },
+        {
+          "archiveBytes": 54202085,
+          "archives": 2,
+          "checks": {
+            "java": 181,
+            "kotlin": 177
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/reviewed-full/handoff",
+          "receiptSha256": "80b21ad44913dc917619a8e5ce6c333d6720b925fd8e91a4ea619346001bab66",
+          "route": "reviewed-full"
+        },
+        {
+          "archiveBytes": 54029968,
+          "archives": 2,
+          "checks": {
+            "java": 4,
+            "kotlin": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records-result-only",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/reviewed-result-only/handoff",
+          "receiptSha256": "2ac1a81617d565f1abbbe5a011fdb294a3a25cc2d381cf3d372166581e774086",
+          "route": "reviewed-result-only"
+        }
+      ],
+      "schemaVersion": 1,
+      "tests": 6
+    },
+    {
+      "acceptanceLogSha256": "bed63e15ca28cb9273cef54f9ad864dc513da9815593c5b1168952e420908e57",
+      "kind": "owned-checked-record-hosted-replay",
+      "lane": "jvm",
+      "producerCommit": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "reportSha256": "6fd6056e2a7d00291759a1591d0077d1b2c940ba92bd29dea78e21a3f05c8652",
+      "routes": [
+        {
+          "archiveBytes": 54198111,
+          "archives": 2,
+          "checks": {
+            "java": 181,
+            "kotlin": 177
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/ordinary-full/handoff",
+          "receiptSha256": "2535b58ec1e5ab0a63667cd26fe58925e16a41d806fa72fab215f477cb2d541a",
+          "route": "ordinary-full"
+        },
+        {
+          "archiveBytes": 54026692,
+          "archives": 2,
+          "checks": {
+            "java": 4,
+            "kotlin": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records-result-only",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/ordinary-result-only/handoff",
+          "receiptSha256": "b2200d263475a02063f2eddfce555845f9c0230ae4b4cf0146c3c88dcc7b847d",
+          "route": "ordinary-result-only"
+        },
+        {
+          "archiveBytes": 54202085,
+          "archives": 2,
+          "checks": {
+            "java": 181,
+            "kotlin": 177
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/reviewed-full/handoff",
+          "receiptSha256": "80b21ad44913dc917619a8e5ce6c333d6720b925fd8e91a4ea619346001bab66",
+          "route": "reviewed-full"
+        },
+        {
+          "archiveBytes": 54029968,
+          "archives": 2,
+          "checks": {
+            "java": 4,
+            "kotlin": 4
+          },
+          "packages": [
+            {
+              "ecosystem": "maven",
+              "name": "org.leanbridge:owned-checked-records-result-only",
+              "target": "maven",
+              "version": "1.0.0"
+            }
+          ],
+          "path": "evidence/jvm/reviewed-result-only/handoff",
+          "receiptSha256": "2ac1a81617d565f1abbbe5a011fdb294a3a25cc2d381cf3d372166581e774086",
+          "route": "reviewed-result-only"
+        }
+      ],
+      "schemaVersion": 1,
+      "tests": 6
+    }
+  ],
+  "routes": [
+    {
+      "checks": {
+        "java": 181,
+        "kotlin": 177
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54197514,
+              "path": "archives/owned-checked-records-1.0.0.jar",
+              "sha256": "9958f04e082677db94ddbec131e097fff9ecf60fbc3e266df9eba7f13922e95d"
+            },
+            {
+              "bytes": 597,
+              "path": "archives/owned-checked-records-1.0.0.pom",
+              "sha256": "5d51fa437372d63161a44500d61f6d177e164f0008a21d00d818082914b2cc2f"
+            }
+          ],
+          "ecosystem": "maven",
+          "name": "org.leanbridge:owned-checked-records",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "maven",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "2535b58ec1e5ab0a63667cd26fe58925e16a41d806fa72fab215f477cb2d541a",
+      "route": "ordinary-full",
+      "selection": {
+        "config": "5a719ec899946bc88c1ce4988e9e4ae0a631b096dd8cae084041a7f6cde8f04d",
+        "ir": "8f6bb1d448ee28e42376f72d162acb25cb7e0f7e37e3a16ea1a50eaa73b8cae2",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "b6775dc465126d6f3a5a8536012ebe7fba92c4a43763ccfca699104145587dfe"
+      },
+      "tree": "b6775dc465126d6f3a5a8536012ebe7fba92c4a43763ccfca699104145587dfe"
+    },
+    {
+      "checks": {
+        "java": 4,
+        "kotlin": 4
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54026069,
+              "path": "archives/owned-checked-records-result-only-1.0.0.jar",
+              "sha256": "ce698208954af4129d786a58de9c578cdb947c4557bb4e6fe41b9b2dfd7b0652"
+            },
+            {
+              "bytes": 623,
+              "path": "archives/owned-checked-records-result-only-1.0.0.pom",
+              "sha256": "e9185b5d9bdd08bd039ae81486e816ff65e0295dca018ce5eab5cff73cfa8479"
+            }
+          ],
+          "ecosystem": "maven",
+          "name": "org.leanbridge:owned-checked-records-result-only",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "maven",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "b2200d263475a02063f2eddfce555845f9c0230ae4b4cf0146c3c88dcc7b847d",
+      "route": "ordinary-result-only",
+      "selection": {
+        "config": "cc1313684ee080f6c8534bf2c93dc09a9f72031a9dea274fa8aeaeef416a34f0",
+        "ir": "2b788dc047c67a7d13bbefffe9d507356bc83263544d832f59a88c66bad5f832",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "0d0f893976d40824411bb94fcf215d054e213c740521034e468e7bd4c42ff8fa"
+      },
+      "tree": "0d0f893976d40824411bb94fcf215d054e213c740521034e468e7bd4c42ff8fa"
+    },
+    {
+      "checks": {
+        "java": 181,
+        "kotlin": 177
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54201454,
+              "path": "archives/owned-checked-records-1.0.0.jar",
+              "sha256": "1bd5980590435dd62883b11bfc3e314b05d1bc4fa8cc9270f9228158d2f76aa0"
+            },
+            {
+              "bytes": 631,
+              "path": "archives/owned-checked-records-1.0.0.pom",
+              "sha256": "b2b1301c6bbb5ec2c9306aaf152484c75d1ebcaa7f8521b7dc9165aee475e2b2"
+            }
+          ],
+          "ecosystem": "maven",
+          "name": "org.leanbridge:owned-checked-records",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "maven",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "80b21ad44913dc917619a8e5ce6c333d6720b925fd8e91a4ea619346001bab66",
+      "route": "reviewed-full",
+      "selection": {
+        "config": "e7a46e5cdb661b5710ef7a384deb15b65c86743efac27fdf1ee72e4efacde934",
+        "ir": "8f6bb1d448ee28e42376f72d162acb25cb7e0f7e37e3a16ea1a50eaa73b8cae2",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "6a1abf3f9e8f3366eb9727bd0d7944af5ca81eb967035f6bde9a0e09a7e74e2d"
+      },
+      "tree": "6a1abf3f9e8f3366eb9727bd0d7944af5ca81eb967035f6bde9a0e09a7e74e2d"
+    },
+    {
+      "checks": {
+        "java": 4,
+        "kotlin": 4
+      },
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54029325,
+              "path": "archives/owned-checked-records-result-only-1.0.0.jar",
+              "sha256": "c24ac113e42294c81dcb4a2025e5b20aaf4e55859c3b6cd57e1638355bba7c24"
+            },
+            {
+              "bytes": 643,
+              "path": "archives/owned-checked-records-result-only-1.0.0.pom",
+              "sha256": "7df89732e291ee89f3b99c305838666e1ae5a854c4bdd4751e6f67761aa8fe54"
+            }
+          ],
+          "ecosystem": "maven",
+          "name": "org.leanbridge:owned-checked-records-result-only",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "maven",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "2ac1a81617d565f1abbbe5a011fdb294a3a25cc2d381cf3d372166581e774086",
+      "route": "reviewed-result-only",
+      "selection": {
+        "config": "5f482fbc5587ed758becaaa606ad18a089e74abb62094dd5bfede54544a2a4d5",
+        "ir": "2b788dc047c67a7d13bbefffe9d507356bc83263544d832f59a88c66bad5f832",
+        "src": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "69df67fb7fd91aa9c894c47ea1f39dac3110a9452733b5d50658c9b0602ded37"
+      },
+      "tree": "69df67fb7fd91aa9c894c47ea1f39dac3110a9452733b5d50658c9b0602ded37"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "repaired-managed-owned-checked-records",
+  "sites": {
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "reports": [
+      "6fd6056e2a7d00291759a1591d0077d1b2c940ba92bd29dea78e21a3f05c8652",
+      "6fd6056e2a7d00291759a1591d0077d1b2c940ba92bd29dea78e21a3f05c8652"
+    ],
+    "rows": [
+      {
+        "archives": [
+          {
+            "bytes": 54197514,
+            "path": "archives/owned-checked-records-1.0.0.jar",
+            "sha256": "9958f04e082677db94ddbec131e097fff9ecf60fbc3e266df9eba7f13922e95d"
+          },
+          {
+            "bytes": 597,
+            "path": "archives/owned-checked-records-1.0.0.pom",
+            "sha256": "5d51fa437372d63161a44500d61f6d177e164f0008a21d00d818082914b2cc2f"
+          }
+        ],
+        "binding": "8e2fbf4af3d9b1849def7660ecc2454dd5a607b0595ee1a42661418a6302c726",
+        "clients": {
+          "java": {
+            "api": {
+              "callback": "Lorg/leanbridge/owned_checked_records/TransferWithClaimCallbackArgument1ClosureCallback;",
+              "claim": "Lorg/leanbridge/owned_checked_records/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.Api": "5232224c7c0c754814c38135a226c1d3fcd1200dd1967c21dc21a9035609a641",
+                "org.leanbridge.owned_checked_records.Claim": "0cbd07e153b7c2ec8cfa2653e730787b84d2ed441899cf8ac5b4d4ee8dd71906",
+                "org.leanbridge.owned_checked_records.TransferWithClaimCallbackArgument1ClosureCallback": "98bee0c85e07dac1915553708ef2084b21e737770374c2ead46316e6ce82b228"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/Ticket;"
+            },
+            "caller": "e1166b8845d6d9f3218b669002875aef4b89d44a26849faa9938ada31c6399d3",
+            "checks": 181
+          },
+          "kotlin": {
+            "api": {
+              "callback": "Lorg/leanbridge/owned_checked_records/kotlin/TransferWithClaimCallbackArgument1ClosureCallback;",
+              "claim": "Lorg/leanbridge/owned_checked_records/kotlin/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.kotlin.Api": "3f0642ec2f8836597a593f21b2f1523b1f0ae8b8fe1d1651da549422149127d8",
+                "org.leanbridge.owned_checked_records.kotlin.Claim": "9e2c4134032990c5d2ed0af363cedc5907d09e7c6e5b83d5264ff48852dd3dd8",
+                "org.leanbridge.owned_checked_records.kotlin.TransferWithClaimCallbackArgument1ClosureCallback": "0643d09f54338b16442d80bf328954e86dc48098d01d4ec395a31a98c8693bad"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/_OwnedKotlinTicket;"
+            },
+            "caller": "5bf43b83c92beecc356d2e14c872a2f9ab64bb1881d74fa94003055749f73d63",
+            "checks": 177
+          }
+        },
+        "contract": {
+          "callback": {
+            "argument": "proved Claim",
+            "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+            "export": "lean:OwnedCheckedRecords.withClaimCallback",
+            "reply": "OwnedCheckedRecords.mkClaim"
+          },
+          "constructor": "OwnedCheckedRecords.mkClaim",
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "b608e03c285dc50cddc73afca4202ab3956e03b9b21ff7deb93ffab94a1a1f82",
+        "receipt": "2535b58ec1e5ab0a63667cd26fe58925e16a41d806fa72fab215f477cb2d541a",
+        "route": "ordinary-full",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "b6775dc465126d6f3a5a8536012ebe7fba92c4a43763ccfca699104145587dfe"
+      },
+      {
+        "archives": [
+          {
+            "bytes": 54026069,
+            "path": "archives/owned-checked-records-result-only-1.0.0.jar",
+            "sha256": "ce698208954af4129d786a58de9c578cdb947c4557bb4e6fe41b9b2dfd7b0652"
+          },
+          {
+            "bytes": 623,
+            "path": "archives/owned-checked-records-result-only-1.0.0.pom",
+            "sha256": "e9185b5d9bdd08bd039ae81486e816ff65e0295dca018ce5eab5cff73cfa8479"
+          }
+        ],
+        "binding": "dc0e8bbf589f05a33399196aab3fe2c4e3128eeb3c01189fe9105f89c8874954",
+        "clients": {
+          "java": {
+            "api": {
+              "callback": null,
+              "claim": "Lorg/leanbridge/owned_checked_records/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.Api": "6b3cee42f616dc6b1077eb8da3f08cb66559997e878d800506223c43d5a7e04b",
+                "org.leanbridge.owned_checked_records.Claim": "0cbd07e153b7c2ec8cfa2653e730787b84d2ed441899cf8ac5b4d4ee8dd71906"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/Ticket;"
+            },
+            "caller": "e6c60a630d3b1f8a34af86278c6ce33d90bb0d542c3e0f18291baa77987d15f5",
+            "checks": 4
+          },
+          "kotlin": {
+            "api": {
+              "callback": null,
+              "claim": "Lorg/leanbridge/owned_checked_records/kotlin/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.kotlin.Api": "57adc5210244636fd3516a7318d7ae1ec60f95e2f93fa22bbc8db1c8d4028d34",
+                "org.leanbridge.owned_checked_records.kotlin.Claim": "9e2c4134032990c5d2ed0af363cedc5907d09e7c6e5b83d5264ff48852dd3dd8"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/_OwnedKotlinTicket;"
+            },
+            "caller": "a8d9668b5c41009adfe3660b12da37f064f714b4a2f4e6ccdde77f95b860e296",
+            "checks": 4
+          }
+        },
+        "contract": {
+          "callback": null,
+          "constructor": null,
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "5c5695548304d5406c51f6f4745501cef6806f5131a263ea71951cf3ca20dd14",
+        "receipt": "b2200d263475a02063f2eddfce555845f9c0230ae4b4cf0146c3c88dcc7b847d",
+        "route": "ordinary-result-only",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "0d0f893976d40824411bb94fcf215d054e213c740521034e468e7bd4c42ff8fa"
+      },
+      {
+        "archives": [
+          {
+            "bytes": 54201454,
+            "path": "archives/owned-checked-records-1.0.0.jar",
+            "sha256": "1bd5980590435dd62883b11bfc3e314b05d1bc4fa8cc9270f9228158d2f76aa0"
+          },
+          {
+            "bytes": 631,
+            "path": "archives/owned-checked-records-1.0.0.pom",
+            "sha256": "b2b1301c6bbb5ec2c9306aaf152484c75d1ebcaa7f8521b7dc9165aee475e2b2"
+          }
+        ],
+        "binding": "050475b23a506b60d440b14d87a8a7613881428250f913cdc7ff1dab09e7c987",
+        "clients": {
+          "java": {
+            "api": {
+              "callback": "Lorg/leanbridge/owned_checked_records/TransferWithClaimCallbackArgument1ClosureCallback;",
+              "claim": "Lorg/leanbridge/owned_checked_records/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.Api": "5232224c7c0c754814c38135a226c1d3fcd1200dd1967c21dc21a9035609a641",
+                "org.leanbridge.owned_checked_records.Claim": "0cbd07e153b7c2ec8cfa2653e730787b84d2ed441899cf8ac5b4d4ee8dd71906",
+                "org.leanbridge.owned_checked_records.TransferWithClaimCallbackArgument1ClosureCallback": "98bee0c85e07dac1915553708ef2084b21e737770374c2ead46316e6ce82b228"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/Ticket;"
+            },
+            "caller": "e1166b8845d6d9f3218b669002875aef4b89d44a26849faa9938ada31c6399d3",
+            "checks": 181
+          },
+          "kotlin": {
+            "api": {
+              "callback": "Lorg/leanbridge/owned_checked_records/kotlin/TransferWithClaimCallbackArgument1ClosureCallback;",
+              "claim": "Lorg/leanbridge/owned_checked_records/kotlin/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.kotlin.Api": "3f0642ec2f8836597a593f21b2f1523b1f0ae8b8fe1d1651da549422149127d8",
+                "org.leanbridge.owned_checked_records.kotlin.Claim": "9e2c4134032990c5d2ed0af363cedc5907d09e7c6e5b83d5264ff48852dd3dd8",
+                "org.leanbridge.owned_checked_records.kotlin.TransferWithClaimCallbackArgument1ClosureCallback": "0643d09f54338b16442d80bf328954e86dc48098d01d4ec395a31a98c8693bad"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/_OwnedKotlinTicket;"
+            },
+            "caller": "5bf43b83c92beecc356d2e14c872a2f9ab64bb1881d74fa94003055749f73d63",
+            "checks": 177
+          }
+        },
+        "contract": {
+          "callback": {
+            "argument": "proved Claim",
+            "callback": "bridge:Callbackb2d3d6fd4e031785f278",
+            "export": "lean:OwnedCheckedRecords.withClaimCallback",
+            "reply": "OwnedCheckedRecords.mkClaim"
+          },
+          "constructor": "OwnedCheckedRecords.mkClaim",
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "c6b97232e29cbc84905e9f68ebb0ce7dd40f6ba71020822e69ce329bcca14bfe",
+        "receipt": "80b21ad44913dc917619a8e5ce6c333d6720b925fd8e91a4ea619346001bab66",
+        "route": "reviewed-full",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "resourceField": "Claim.holder",
+          "result": "newTicket/result",
+          "subtypeField": "Grant.weight"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "6a1abf3f9e8f3366eb9727bd0d7944af5ca81eb967035f6bde9a0e09a7e74e2d"
+      },
+      {
+        "archives": [
+          {
+            "bytes": 54029325,
+            "path": "archives/owned-checked-records-result-only-1.0.0.jar",
+            "sha256": "c24ac113e42294c81dcb4a2025e5b20aaf4e55859c3b6cd57e1638355bba7c24"
+          },
+          {
+            "bytes": 643,
+            "path": "archives/owned-checked-records-result-only-1.0.0.pom",
+            "sha256": "7df89732e291ee89f3b99c305838666e1ae5a854c4bdd4751e6f67761aa8fe54"
+          }
+        ],
+        "binding": "112b4dd1701307bd864e616720e33f572877d0d0111ac04653bee700f60f59e7",
+        "clients": {
+          "java": {
+            "api": {
+              "callback": null,
+              "claim": "Lorg/leanbridge/owned_checked_records/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.Api": "6b3cee42f616dc6b1077eb8da3f08cb66559997e878d800506223c43d5a7e04b",
+                "org.leanbridge.owned_checked_records.Claim": "0cbd07e153b7c2ec8cfa2653e730787b84d2ed441899cf8ac5b4d4ee8dd71906"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/Ticket;"
+            },
+            "caller": "e6c60a630d3b1f8a34af86278c6ce33d90bb0d542c3e0f18291baa77987d15f5",
+            "checks": 4
+          },
+          "kotlin": {
+            "api": {
+              "callback": null,
+              "claim": "Lorg/leanbridge/owned_checked_records/kotlin/Claim;",
+              "classes": {
+                "org.leanbridge.owned_checked_records.kotlin.Api": "57adc5210244636fd3516a7318d7ae1ec60f95e2f93fa22bbc8db1c8d4028d34",
+                "org.leanbridge.owned_checked_records.kotlin.Claim": "9e2c4134032990c5d2ed0af363cedc5907d09e7c6e5b83d5264ff48852dd3dd8"
+              },
+              "fields": [
+                "holder",
+                "quota"
+              ],
+              "ticket": "Lorg/leanbridge/owned_checked_records/_OwnedKotlinTicket;"
+            },
+            "caller": "a8d9668b5c41009adfe3660b12da37f064f714b4a2f4e6ccdde77f95b860e296",
+            "checks": 4
+          }
+        },
+        "contract": {
+          "callback": null,
+          "constructor": null,
+          "erased": "bounded",
+          "fields": [
+            "holder",
+            "quota"
+          ],
+          "record": "lean:OwnedCheckedRecords.Claim"
+        },
+        "model": "af5d64b039cdefea23cfb58225572136abc684da006fa4237ec5485a1b34567b",
+        "receipt": "2ac1a81617d565f1abbbe5a011fdb294a3a25cc2d381cf3d372166581e774086",
+        "route": "reviewed-result-only",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sites": {
+          "parameter": "serial/0",
+          "result": "newTicket/result"
+        },
+        "source": "65226b9f8cafb1ff9e5c54dd680efc2939158fd9c4be1da2aaf8c069c1e1eb89",
+        "tree": "69df67fb7fd91aa9c894c47ea1f39dac3110a9452733b5d50658c9b0602ded37"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "owned-maven-installed-sites"
+  },
+  "verifier": "f25c0c1536e9aeca9154213b004ddb6b5dd9857e"
+}

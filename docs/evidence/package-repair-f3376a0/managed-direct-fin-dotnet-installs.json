@@ -1,0 +1,573 @@
+{
+  "control": "abd70dfec379659ecb58e80822afd4c89a6592acaa700a7bd1475d90d7273534",
+  "group": "dotnet",
+  "positions": [
+    "dotnet/fin/ordinary-source/parameter",
+    "dotnet/fin/ordinary-source/result",
+    "dotnet/fin/reviewed-ir/parameter",
+    "dotnet/fin/reviewed-ir/result"
+  ],
+  "repaired": {
+    "application": {
+      "group": "dotnet",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51358461,
+              "path": "archives/native-fin.1.0.0.nupkg",
+              "sha256": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "c6eb25f157784c74b2a96d1faa4a8817d1c2c0951305fb4ddc293a0dc7b3d363",
+                  "archive": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b",
+                  "caller": "458bc71a4a12a0f68c930113be8df89764fab78d33c4017b1568fa766278ef76",
+                  "deployed": "5054d0725530a5993a74dd9f5b4a5c161c6c0c700b41b9c40eca64ef69f3c95b",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "dotnet-fin-ok:2022\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "229b9bf0021516890baa4782d868382bca3edc4db4df417a1457c51fc2c66e46",
+                  "relocated": "dotnet-fin-ok:2022\n",
+                  "resolved": {
+                    "archiveSha512": "WIuYde047PhiKRqh24CszsEs0rECm7fXGLlTKwWv8ljDNDuv6sUT/FtVM//ykLF+TI8a/qk0+vOuSs1YquU3nw==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "c6eb25f157784c74b2a96d1faa4a8817d1c2c0951305fb4ddc293a0dc7b3d363",
+                  "archive": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b",
+                  "caller": "bcaf83382bf4fc5b64f5f5f92a3dde31d2c9cdba4eadbdb4d40bc7fec1555369",
+                  "deployed": "2dbc79837e5a3cc3df1ff570e171c007d8b5c643227801a5191c607f3030f0c3",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "229b9bf0021516890baa4782d868382bca3edc4db4df417a1457c51fc2c66e46",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolved": {
+                    "archiveSha512": "WIuYde047PhiKRqh24CszsEs0rECm7fXGLlTKwWv8ljDNDuv6sUT/FtVM//ykLF+TI8a/qk0+vOuSs1YquU3nw==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "8f17a83b9a8a6c4fcb5c7094b36cf2b8e9ad09a25516bafc928ad3d542645c7f",
+          "route": "ordinary-source"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51361357,
+              "path": "archives/native-fin.1.0.0.nupkg",
+              "sha256": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "results": [
+                {
+                  "api": "f95714278db7c43a35614acb3aee5765821d70947adb1e7f9ef7f363eb101034",
+                  "archive": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4",
+                  "caller": "458bc71a4a12a0f68c930113be8df89764fab78d33c4017b1568fa766278ef76",
+                  "deployed": "ca4766c43c92efae352c8c48c3e0f538b0ec2e25ef654929d23f249926080c7f",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "dotnet-fin-ok:2022\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "127c04bc304e2165bab94a447364985e98f4f1b67b6edf6edb1906a73415fb21",
+                  "relocated": "dotnet-fin-ok:2022\n",
+                  "resolved": {
+                    "archiveSha512": "k3r6d6f++uULkwG0waREHUE1LmYp93Fv0XpaHpU4mXlenSm1w1z5RuqNQ38SthovJtV5UfGakIq/glajAZphrA==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "f95714278db7c43a35614acb3aee5765821d70947adb1e7f9ef7f363eb101034",
+                  "archive": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4",
+                  "caller": "bcaf83382bf4fc5b64f5f5f92a3dde31d2c9cdba4eadbdb4d40bc7fec1555369",
+                  "deployed": "7fd891b978f3b450d9654cd4d5ae0e26a07120464780dbead057de24142a7309",
+                  "files": "58542fec2e8afaf20638d1d1ed89a7aa3d0e55a2bfda326602a4847e792d48a5",
+                  "first": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3f006a55a2dafabb9196.so": {
+                      "bytes": 26824,
+                      "sha256": "89c17555ebadc79b514639bd4d489062e818a0278383fd725e7557a2009905b2"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "runtimes/linux-x64/native/libnative_fin.so": {
+                      "bytes": 30320,
+                      "sha256": "427b642dab894cb3ec5b8b390fc93cec3eed2e9fb47a5c6c4dbd79817ce753ce"
+                    }
+                  },
+                  "receipt": "127c04bc304e2165bab94a447364985e98f4f1b67b6edf6edb1906a73415fb21",
+                  "relocated": "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "resolved": {
+                    "archiveSha512": "k3r6d6f++uULkwG0waREHUE1LmYp93Fv0XpaHpU4mXlenSm1w1z5RuqNQ38SthovJtV5UfGakIq/glajAZphrA==",
+                    "compile": "lib/net8.0/LeanBridge.NativeFin.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "native-fin": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "native-fin/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.NativeFin.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "0596271f12f40aa5d683ca2411326d1c55aa72d76e821e22be78c9f7ea1474e1",
+          "route": "reviewed-ir"
+        }
+      ],
+      "producer": "508a6ee861614dbd93f85ca5168245b9fce0c8f0f144c0f2615f495026d39c72",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "scope": "independent-managed-signature-install",
+      "suite": "direct-fin"
+    },
+    "producer": {
+      "comparison": "243af003aae86fea770dcbab274c9ffdccb74d87106ef31c6116e8e0c56d24cf",
+      "hosted": {
+        "attempt": 1,
+        "bytes": 205717046,
+        "digest": "sha256:22f6fb6176565f0d19e8d1c26acd752dfb54ea5eb3fdbf153b68edd0685dc157",
+        "job": 150934119373,
+        "log": "f3c921e94741279c15fd9e1b7e40fac94656d5d982b4266aeb8ed2dc55cb4d76",
+        "run": 49067801521,
+        "upload": 16656149865
+      },
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "rows": [
+        {
+          "builds": [
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51383152,
+                    "path": "archives/native-fin-1.0.0.jar",
+                    "sha256": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+                  },
+                  {
+                    "bytes": 620,
+                    "path": "archives/native-fin-1.0.0.pom",
+                    "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51358461,
+                    "path": "archives/native-fin.1.0.0.nupkg",
+                    "sha256": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b"
+                  }
+                ]
+              },
+              "author": "531ba291a215c5236cc6bda4d16c81551386ee49d5b24a3cffc546a36aa55b73",
+              "binding": "4b6df29d27846ea365702af0406336687841e135277b6abe055bbe5a2958b9e0",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "984f46b9c33c7bdc37b1ef07644d4822f6dec5ac1cf7bfe29dc985fd04577949",
+              "model": "e5d25a351705b71fc71324c9dc9138b9175f13bb92ace093ff9b371f8ec1c8c2",
+              "output": "98edd32f01bd1f66836a1f6b2f36e32e2b7a83af47aaf8b87f3f110bd3084627",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "8f17a83b9a8a6c4fcb5c7094b36cf2b8e9ad09a25516bafc928ad3d542645c7f",
+              "review": null,
+              "route": "ordinary-source",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "413df53f7fc5c974dcdc7084db1354c48cff7f2dd03c28315d3c4e02e21f2c44"
+            },
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51383152,
+                    "path": "archives/native-fin-1.0.0.jar",
+                    "sha256": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2"
+                  },
+                  {
+                    "bytes": 620,
+                    "path": "archives/native-fin-1.0.0.pom",
+                    "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51358461,
+                    "path": "archives/native-fin.1.0.0.nupkg",
+                    "sha256": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b"
+                  }
+                ]
+              },
+              "author": "666750ced1c0d4977f2ec7bbfb9e1ea2d4164601bd56f8ad4194b1c6961e7d92",
+              "binding": "4b6df29d27846ea365702af0406336687841e135277b6abe055bbe5a2958b9e0",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "984f46b9c33c7bdc37b1ef07644d4822f6dec5ac1cf7bfe29dc985fd04577949",
+              "model": "e5d25a351705b71fc71324c9dc9138b9175f13bb92ace093ff9b371f8ec1c8c2",
+              "output": "74e8223bf17eca9c4ca06489b2c5982368df80c044f4d7d96e6d7147b2a76034",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "8f17a83b9a8a6c4fcb5c7094b36cf2b8e9ad09a25516bafc928ad3d542645c7f",
+              "review": null,
+              "route": "ordinary-source",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "413df53f7fc5c974dcdc7084db1354c48cff7f2dd03c28315d3c4e02e21f2c44"
+            }
+          ],
+          "group": "b28377199782c905aa1deb5cb2fbb2425ad1787920d41d9b011d1f854a419d8e",
+          "programs": {
+            "dotnet": {
+              "archive": "ca578db1dacb039e47bb2e166367d42498554347a2b1daf7b912de2cf98cfe0b",
+              "checks": 2022,
+              "outputs": [
+                [
+                  "dotnet-fin-ok:2022\n",
+                  "dotnet-fin-ok:2022\n"
+                ],
+                [
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                ]
+              ]
+            },
+            "java": {
+              "archive": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2",
+              "checks": 2023,
+              "outputs": [
+                [
+                  "java-fin-ok:2023\n",
+                  "java-fin-ok:2023\n"
+                ],
+                [
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                ]
+              ]
+            },
+            "kotlin": {
+              "archive": "6c3ace0a8a93f5ffc5351f4132bdda5382355fde022c8c7b8cbf414aded15ef2",
+              "checks": 2022,
+              "outputs": [
+                [
+                  "kotlin-fin-ok:2022\n",
+                  "kotlin-fin-ok:2022\n"
+                ],
+                [
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                ]
+              ]
+            }
+          },
+          "route": "ordinary-source",
+          "tools": {
+            "dotnet": [
+              "8.0.424",
+              "8.0.428"
+            ],
+            "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+            "javac": "javac 22.0.2",
+            "kotlinc": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)"
+          },
+          "tree": "413df53f7fc5c974dcdc7084db1354c48cff7f2dd03c28315d3c4e02e21f2c44",
+          "trials": [
+            {
+              "original": "ef00b99156f1b2dc8cff09ccecb9f6a21be974e9c7285774a849cdd1c0202aed",
+              "semantic": "d23dfca48ade84d942891e123f4119c889611074db0d1db6585fd794fc3d96b6"
+            },
+            {
+              "original": "653b2a3b232498e2f1c33d1c31c2e24d4d2820df2660d34a52161c7ff86ba56f",
+              "semantic": "d23dfca48ade84d942891e123f4119c889611074db0d1db6585fd794fc3d96b6"
+            }
+          ]
+        },
+        {
+          "builds": [
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51386063,
+                    "path": "archives/native-fin-1.0.0.jar",
+                    "sha256": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+                  },
+                  {
+                    "bytes": 620,
+                    "path": "archives/native-fin-1.0.0.pom",
+                    "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51361357,
+                    "path": "archives/native-fin.1.0.0.nupkg",
+                    "sha256": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4"
+                  }
+                ]
+              },
+              "author": "5b9c2c281d3dc0058701eef58530ce340ba4b3536257975a31159a92bf7b10b1",
+              "binding": "3c4a50b7ab10241947d7b4fda709e9beba64c5af5cfcc1dd5eead54b529d40db",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "984f46b9c33c7bdc37b1ef07644d4822f6dec5ac1cf7bfe29dc985fd04577949",
+              "model": "6833565542a5dfbf7083091d8bfb9cb0136cb9b64c2733c17bfeab5db88fff29",
+              "output": "5a6d25aa7a5d4de2fa90fa71ddc2fd9a75b9e100ace3f0dfaf2acdeb950ef9f8",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "0596271f12f40aa5d683ca2411326d1c55aa72d76e821e22be78c9f7ea1474e1",
+              "review": "95c70a9b79f4f4cce574b9d7ce8a3f1dcb32519448820cd52b40a371fd1ecd4c",
+              "route": "reviewed-ir",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "1f7fd2af6c04094c863786089721f9bd003994c121949adb03dece671d3d4fff"
+            },
+            {
+              "archives": {
+                "maven": [
+                  {
+                    "bytes": 51386063,
+                    "path": "archives/native-fin-1.0.0.jar",
+                    "sha256": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211"
+                  },
+                  {
+                    "bytes": 620,
+                    "path": "archives/native-fin-1.0.0.pom",
+                    "sha256": "518be6a0ff402b5d23e937bd883909caf02fd09e523deef3df546cc5cdb4265f"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51361357,
+                    "path": "archives/native-fin.1.0.0.nupkg",
+                    "sha256": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4"
+                  }
+                ]
+              },
+              "author": "5f5f74fbe9eb405fd0fa39b74d7e41577aa7024efb5ec52ed0a9e8a303fba2ff",
+              "binding": "3c4a50b7ab10241947d7b4fda709e9beba64c5af5cfcc1dd5eead54b529d40db",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "984f46b9c33c7bdc37b1ef07644d4822f6dec5ac1cf7bfe29dc985fd04577949",
+              "model": "6833565542a5dfbf7083091d8bfb9cb0136cb9b64c2733c17bfeab5db88fff29",
+              "output": "0790708904f67f4c9f6fb0dedd6a6322cb1e55025e3d1708ac86403c7422db65",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "0596271f12f40aa5d683ca2411326d1c55aa72d76e821e22be78c9f7ea1474e1",
+              "review": "95c70a9b79f4f4cce574b9d7ce8a3f1dcb32519448820cd52b40a371fd1ecd4c",
+              "route": "reviewed-ir",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "maven",
+                "nuget"
+              ],
+              "tree": "1f7fd2af6c04094c863786089721f9bd003994c121949adb03dece671d3d4fff"
+            }
+          ],
+          "group": "bcffc165afbbc40f8bd43ae4f2f6fe01527dd73ae390cc366ec7bb0d4e1af097",
+          "programs": {
+            "dotnet": {
+              "archive": "016cf87027697c3327a742c91d4fd3579752b5030cd9bab9f6dac5c738ea72a4",
+              "checks": 2022,
+              "outputs": [
+                [
+                  "dotnet-fin-ok:2022\n",
+                  "dotnet-fin-ok:2022\n"
+                ],
+                [
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                ]
+              ]
+            },
+            "java": {
+              "archive": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211",
+              "checks": 2023,
+              "outputs": [
+                [
+                  "java-fin-ok:2023\n",
+                  "java-fin-ok:2023\n"
+                ],
+                [
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                ]
+              ]
+            },
+            "kotlin": {
+              "archive": "27815e8b2dd2a0876c91f249b263b33d2f381f251e772611b632c8059acba211",
+              "checks": 2022,
+              "outputs": [
+                [
+                  "kotlin-fin-ok:2022\n",
+                  "kotlin-fin-ok:2022\n"
+                ],
+                [
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n",
+                  "direct-fin: 7 0 1180591620717411303423 slot:14\n"
+                ]
+              ]
+            }
+          },
+          "route": "reviewed-ir",
+          "tools": {
+            "dotnet": [
+              "8.0.424",
+              "8.0.428"
+            ],
+            "java": "openjdk 22.0.2 2024-07-16\nOpenJDK Runtime Environment Temurin-22.0.2+9 (build 22.0.2+9)\nOpenJDK 64-Bit Server VM Temurin-22.0.2+9 (build 22.0.2+9, mixed mode, sharing)",
+            "javac": "javac 22.0.2",
+            "kotlinc": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)"
+          },
+          "tree": "1f7fd2af6c04094c863786089721f9bd003994c121949adb03dece671d3d4fff",
+          "trials": [
+            {
+              "original": "e1732eeaf5a1e48bbf757f4e278aac3f589d7960c49229f6800a97d65eb1a595",
+              "semantic": "805c61a14853d4f0805ce3c91c99464320890de7d51db2f1a84f5b21b095dbfc"
+            },
+            {
+              "original": "9ea617f1e4aee58e0ff3f30c878b5c5f726cd9bb5bb3002f2503d70ea82cc4d2",
+              "semantic": "805c61a14853d4f0805ce3c91c99464320890de7d51db2f1a84f5b21b095dbfc"
+            }
+          ]
+        }
+      ],
+      "suite": "direct-fin",
+      "verifier": "c9b7c7983f5bcdb23ddedac992a3836237b78bf0"
+    }
+  },
+  "suite": "direct-fin"
+}

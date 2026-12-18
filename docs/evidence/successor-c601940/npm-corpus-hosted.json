@@ -1,0 +1,3461 @@
+{
+  "documents": {
+    "npm-direct-corpus": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "failures": [],
+      "hosted": {
+        "artifact": {
+          "apiDigest": "sha256:47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218",
+          "bytes": 20607905,
+          "id": 16597085438,
+          "name": "candidate-npm-corpus-c601940973e36c37c08b118f29538180f435b2ae-42aaaeaf9c8af05f0e195d83246fc540f3407367",
+          "sha256": "47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218"
+        },
+        "job": {
+          "id": 150468416310,
+          "name": "Installed successor corpus in five npm hosts"
+        },
+        "log": "5531861c421db758721bf4d4548fd13f5ab2c8b09841aff55fb98f088bee4a3d",
+        "runAttempt": 1,
+        "runId": 48923570644,
+        "workflow": ".github/workflows/candidate-npm-corpus.yml"
+      },
+      "originals": {
+        "callables": {
+          "first": {
+            "report": "7a36dff032e82be8547a61479a141cfe78fc7d008f3b31781ef025f7ab4e3f9c",
+            "tap": "6a6ca7454f64c5a20ac3bf89b7a662639f73731f7d8cb0e82d6de43d7efb8d1c"
+          },
+          "second": {
+            "report": "7a36dff032e82be8547a61479a141cfe78fc7d008f3b31781ef025f7ab4e3f9c",
+            "tap": "ebfa6233e430f4e571633514bcb581933dfb40dc2e7e37d045fa6fa375bd6eaf"
+          }
+        },
+        "records": {
+          "first": {
+            "report": "553143ebf8772778c11d86b276fdc98f319280e1efaa9edf26291b294fdc634c",
+            "tap": "a680346c17bdf55cdbc4be101834bf78d04df593c28205d7e0735e87f0a5769a"
+          },
+          "second": {
+            "report": "553143ebf8772778c11d86b276fdc98f319280e1efaa9edf26291b294fdc634c",
+            "tap": "3f04e0071e11a3ab78a7fb0f8ec00e22dc9586a8b64e8a9811d94723e9475807"
+          }
+        },
+        "structured-callables": {
+          "first": {
+            "report": "8116650486049ee6ae9e43101de974416390a5489774509c229409d4abf3b795",
+            "tap": "b440d4bb0d64cba2363a3ee65b90d6006b5a304e9611dc693284653f4c270aac"
+          },
+          "second": {
+            "report": "8116650486049ee6ae9e43101de974416390a5489774509c229409d4abf3b795",
+            "tap": "c422ddfd09dadc8c66d766002c76d38eae2a8aca2efd84ba1f31852a29e1e8a8"
+          }
+        }
+      },
+      "results": {
+        "callables": [
+          {
+            "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+            "consumerSha256": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+            "path": "ordinary-source",
+            "receipt": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+            "result": {
+              "checks": 8084,
+              "primitives": 19,
+              "wordBits": 32
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "13a1a675fa5bdb06f562bf6d5f3cfd79a86684569a2be8840d52d63f65b5f269"
+          },
+          {
+            "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+            "consumerSha256": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+            "path": "reviewed-ir",
+            "receipt": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+            "result": {
+              "checks": 8084,
+              "primitives": 19,
+              "wordBits": 32
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "13a1a675fa5bdb06f562bf6d5f3cfd79a86684569a2be8840d52d63f65b5f269"
+          }
+        ],
+        "records": [
+          {
+            "component": "da5929ebfd12dbe02df66b094072cc304dee6b6d7fac4f8c032e825ed1bfe4d6",
+            "consumerSha256": "28de4e0f266392879de720536971a9761cf92dc52504fa21053503c33e5f7383",
+            "path": "ordinary-source",
+            "receipt": "8e0e4a87ba1a9f3c2b81281a520d7534c411ec61aa9e540f22d8b06d72e0e848",
+            "result": {
+              "checks": 4257,
+              "primitives": 19,
+              "records": 7
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "18f30510a58c2ff9cf030cbf0c976816390ba9845826316f99e0a86e72fa0540"
+          },
+          {
+            "component": "ee0395a004fb869d0bf520257627d14d927d6e0d9498f67b0b9f408648297e5d",
+            "consumerSha256": "28de4e0f266392879de720536971a9761cf92dc52504fa21053503c33e5f7383",
+            "path": "reviewed-ir",
+            "receipt": "437beb2764d4913dfc3e1eb3f548538d5285a41cfe601e435e9930f1975a953b",
+            "result": {
+              "checks": 4257,
+              "primitives": 19,
+              "records": 7
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "18f30510a58c2ff9cf030cbf0c976816390ba9845826316f99e0a86e72fa0540"
+          }
+        ],
+        "structured-callables": [
+          {
+            "component": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc",
+            "consumerSha256": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+            "path": "ordinary-source",
+            "receipt": "29b03b01315c1e4664f7ca1916e1ff1636191131cba8982e72c82e1085cfe4ee",
+            "result": {
+              "checks": 133120,
+              "primitive": {
+                "checks": 8084,
+                "primitives": 19,
+                "wordBits": 32
+              },
+              "rejections": 53,
+              "shapes": 9
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "184800f362307abdf7bbe5e4bb5c521310de496e6447536456828c968144f9cb"
+          },
+          {
+            "component": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0",
+            "consumerSha256": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+            "path": "reviewed-ir",
+            "receipt": "970f4a89b4eaec32ae95cfdf5e58296bdbf495bc6b325fa17600c984c98b75cb",
+            "result": {
+              "checks": 133120,
+              "primitive": {
+                "checks": 8084,
+                "primitives": 19,
+                "wordBits": 32
+              },
+              "rejections": 53,
+              "shapes": 9
+            },
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "184800f362307abdf7bbe5e4bb5c521310de496e6447536456828c968144f9cb"
+          }
+        ]
+      },
+      "schemaVersion": 1,
+      "scope": "npm-primitive-collection-first-batch",
+      "verifier": "42aaaeaf9c8af05f0e195d83246fc540f3407367"
+    },
+    "npm-export-positions": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "hostedZip": "47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218",
+      "results": {
+        "callables": [
+          {
+            "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+            "declarations": "30c5e367a23f513ff3ff7fcdbd1e3fa4359f237a03afcfc1cc08c13e470d746e",
+            "exports": [
+              {
+                "argument": {
+                  "kind": "primitive",
+                  "name": "char"
+                },
+                "method": "callChar",
+                "shape": "char",
+                "signature": "export declare function callChar(arg0: string, arg1: Callback53a7f8917cce30ed3920): string;"
+              },
+              {
+                "argument": {
+                  "kind": "primitive",
+                  "name": "usize"
+                },
+                "method": "callUSize",
+                "shape": "usize",
+                "signature": "export declare function callUSize(arg0: number, arg1: Callbackd172d8f83cabecfa7b7e): number;"
+              },
+              {
+                "argument": {
+                  "kind": "primitive",
+                  "name": "isize"
+                },
+                "method": "callISize",
+                "shape": "isize",
+                "signature": "export declare function callISize(arg0: number, arg1: Callback4b25d1908a51a79d16bb): number;"
+              }
+            ],
+            "ir": "39ce670f50e3caadab6a6b6bd428748811d82f6abc43c75851ceb2b393ba10ee",
+            "jsConsumer": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+            "path": "ordinary-source",
+            "tsConsumer": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64"
+          },
+          {
+            "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+            "declarations": "2d2970c31e31afb61e158a58512b94bd276c292e31f8992c7e3df06a86d696d7",
+            "exports": [
+              {
+                "argument": {
+                  "kind": "primitive",
+                  "name": "char"
+                },
+                "method": "callChar",
+                "shape": "char",
+                "signature": "export declare function callChar(value0: string, value1: Callback53a7f8917cce30ed3920): string;"
+              },
+              {
+                "argument": {
+                  "kind": "primitive",
+                  "name": "usize"
+                },
+                "method": "callUSize",
+                "shape": "usize",
+                "signature": "export declare function callUSize(value0: number, value1: Callbackd172d8f83cabecfa7b7e): number;"
+              },
+              {
+                "argument": {
+                  "kind": "primitive",
+                  "name": "isize"
+                },
+                "method": "callISize",
+                "shape": "isize",
+                "signature": "export declare function callISize(value0: number, value1: Callback4b25d1908a51a79d16bb): number;"
+              }
+            ],
+            "ir": "af3c4109199369d3b98203127cc96293a98e1e818cf56654199cb03ccc8ce08a",
+            "jsConsumer": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+            "path": "reviewed-ir",
+            "tsConsumer": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64"
+          }
+        ],
+        "structured-callables": [
+          {
+            "component": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc",
+            "declarations": "75061da0c0eb30f97b45a9329bba557d45d5230da4092e9977be6f2b4403c601",
+            "exports": [
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "kind": "primitive",
+                              "name": "uint32"
+                            },
+                            {
+                              "kind": "primitive",
+                              "name": "string"
+                            }
+                          ],
+                          "constructor": "tuple",
+                          "kind": "apply"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "result",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "list",
+                  "kind": "apply"
+                },
+                "method": "callList",
+                "shape": "list",
+                "signature": "export declare function callList(arg0: ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>, arg1: Callbackb4736cac7a6dc3d5616b): ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>;"
+              },
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "option",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                },
+                "method": "callOption",
+                "shape": "option",
+                "signature": "export declare function callOption(arg0: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>, arg1: Callback66003fa3e74b7a3e871d): Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>;"
+              },
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint32"
+                        }
+                      ],
+                      "constructor": "option",
+                      "kind": "apply"
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "array",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                },
+                "method": "callResult",
+                "shape": "result",
+                "signature": "export declare function callResult(arg0: Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>, arg1: Callbackac730f95379041fc59fe): Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>;"
+              },
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "bytes"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "nat"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                },
+                "method": "callTuple",
+                "shape": "tuple",
+                "signature": "export declare function callTuple(arg0: readonly [string, readonly [Uint8Array, bigint]], arg1: Callback408e3ae09cf3321a10a0): readonly [string, readonly [Uint8Array, bigint]];"
+              },
+              {
+                "argument": {
+                  "id": "lean:Structured.Alias",
+                  "kind": "named"
+                },
+                "method": "callAlias",
+                "shape": "alias",
+                "signature": "export declare function callAlias(arg0: Alias, arg1: Callback496663587973650f6f39): Alias;"
+              },
+              {
+                "argument": {
+                  "id": "lean:Structured.Packet",
+                  "kind": "named"
+                },
+                "method": "callVariant",
+                "shape": "variant",
+                "signature": "export declare function callVariant(arg0: Packet, arg1: Callbackc09a6857b525111d0a7d): Packet;"
+              },
+              {
+                "argument": {
+                  "id": "lean:Structured.Tree",
+                  "kind": "named"
+                },
+                "method": "callRecursive",
+                "shape": "recursive",
+                "signature": "export declare function callRecursive(arg0: Tree, arg1: Callbackf4488fe53adb351ea5ca): Tree;"
+              }
+            ],
+            "ir": "9510c56e1a8b88595fe9e252ad804b720e9d9a5dcda9e4d34c688a5b64598f9b",
+            "jsConsumer": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+            "path": "ordinary-source",
+            "tsConsumer": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc"
+          },
+          {
+            "component": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0",
+            "declarations": "84f2c3d03e8de92f0ce4625b256e3a536bd4f2e1c1611f5c13a2b6611fb73e93",
+            "exports": [
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "kind": "primitive",
+                              "name": "uint32"
+                            },
+                            {
+                              "kind": "primitive",
+                              "name": "string"
+                            }
+                          ],
+                          "constructor": "tuple",
+                          "kind": "apply"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "result",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "list",
+                  "kind": "apply"
+                },
+                "method": "callList",
+                "shape": "list",
+                "signature": "export declare function callList(value0: ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>, value1: Callbackb4736cac7a6dc3d5616b): ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>;"
+              },
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "option",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                },
+                "method": "callOption",
+                "shape": "option",
+                "signature": "export declare function callOption(value0: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>, value1: Callback66003fa3e74b7a3e871d): Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>;"
+              },
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint32"
+                        }
+                      ],
+                      "constructor": "option",
+                      "kind": "apply"
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "array",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                },
+                "method": "callResult",
+                "shape": "result",
+                "signature": "export declare function callResult(value0: Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>, value1: Callbackac730f95379041fc59fe): Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>;"
+              },
+              {
+                "argument": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "bytes"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "nat"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                },
+                "method": "callTuple",
+                "shape": "tuple",
+                "signature": "export declare function callTuple(value0: readonly [string, readonly [Uint8Array, bigint]], value1: Callback408e3ae09cf3321a10a0): readonly [string, readonly [Uint8Array, bigint]];"
+              },
+              {
+                "argument": {
+                  "id": "lean:Structured.Alias",
+                  "kind": "named"
+                },
+                "method": "callAlias",
+                "shape": "alias",
+                "signature": "export declare function callAlias(value0: Alias, value1: Callback496663587973650f6f39): Alias;"
+              },
+              {
+                "argument": {
+                  "id": "lean:Structured.Packet",
+                  "kind": "named"
+                },
+                "method": "callVariant",
+                "shape": "variant",
+                "signature": "export declare function callVariant(value0: Packet, value1: Callbackc09a6857b525111d0a7d): Packet;"
+              },
+              {
+                "argument": {
+                  "id": "lean:Structured.Tree",
+                  "kind": "named"
+                },
+                "method": "callRecursive",
+                "shape": "recursive",
+                "signature": "export declare function callRecursive(value0: Tree, value1: Callbackf4488fe53adb351ea5ca): Tree;"
+              }
+            ],
+            "ir": "f36b4bf0f238627ad40cc3cf7f254da1ca189483630127bb1470a19c924cd3cd",
+            "jsConsumer": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+            "path": "reviewed-ir",
+            "tsConsumer": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc"
+          }
+        ]
+      },
+      "schemaVersion": 1,
+      "scope": "npm-export-positions"
+    },
+    "npm-report-callables": {
+      "runs": [
+        {
+          "browsers": [
+            {
+              "engine": "chromium",
+              "result": {
+                "page": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "react": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "worker": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            {
+              "engine": "firefox",
+              "result": {
+                "page": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "react": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "worker": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                }
+              },
+              "version": "153.0"
+            },
+            {
+              "engine": "webkit",
+              "result": {
+                "page": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "react": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "worker": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                }
+              },
+              "version": "26.5"
+            }
+          ],
+          "compilerFreePath": true,
+          "consumerSha256": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+          "node": "v22.23.5",
+          "offlineInstall": true,
+          "path": "ordinary-source",
+          "receipt": {
+            "bindingIrSha256": "f901d6053ea05e723900cea9f0880c4e8daa48a0f053e4d75043dd1d68a7b9b2",
+            "component": {
+              "id": "callables@1.0.0",
+              "name": "callables",
+              "version": "1.0.0"
+            },
+            "componentArtifactSha256": "dc5ddce22c71d1dbe51f651b7bffd3c4967d1c5d0772c127325b2f5994bc3216",
+            "componentBundleSha256": "dcfe05ed2f0b5051d0a77c97eba7a9996f91707a7be47e6ca0758476b8ff1aac",
+            "componentIdentitySha256": "a3a95355c7ad1b5d8ac0a1111eeb1e19a5a60d1481933aeeb2cc9a1171a9d54b",
+            "kind": "lean-bridge-component-package-receipt",
+            "package": {
+              "archive": "callables-1.0.0.tgz",
+              "package": "callables@1.0.0",
+              "sha256": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19"
+            },
+            "policies": {
+              "componentCompiledOnce": true,
+              "nativeCallablesOnly": true,
+              "runtimeBinaryInComponent": false,
+              "runtimeShared": true
+            },
+            "provenanceSha256": "1077e76bbb55de05385f253a612b01210b6bab4843bd2cf7a58046fa112250b4",
+            "runtime": {
+              "archive": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "package": "@lean-bridge/runtime@0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeRequirementSha256": "b3df4a35c4c5b68c496f066bf4bab0bbc6307a760420d02ae275cc94a6c0e4b9",
+            "schemaVersion": 1,
+            "source": {
+              "treeSha256": "76fa135153a4dcbfd6317b72ebbf99899fae68949c471168ccfa73e19082e356"
+            },
+            "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+          },
+          "result": {
+            "checks": 8084,
+            "primitives": 19,
+            "wordBits": 32
+          },
+          "sourceRelocatedBeforeInstallation": true,
+          "sourceSha256": "13a1a675fa5bdb06f562bf6d5f3cfd79a86684569a2be8840d52d63f65b5f269",
+          "typescript": {
+            "executed": true,
+            "strict": true
+          }
+        },
+        {
+          "browsers": [
+            {
+              "engine": "chromium",
+              "result": {
+                "page": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "react": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "worker": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            {
+              "engine": "firefox",
+              "result": {
+                "page": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "react": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "worker": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                }
+              },
+              "version": "153.0"
+            },
+            {
+              "engine": "webkit",
+              "result": {
+                "page": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "react": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                },
+                "worker": {
+                  "checks": 8084,
+                  "primitives": 19,
+                  "wordBits": 32
+                }
+              },
+              "version": "26.5"
+            }
+          ],
+          "compilerFreePath": true,
+          "consumerSha256": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+          "node": "v22.23.5",
+          "offlineInstall": true,
+          "path": "reviewed-ir",
+          "receipt": {
+            "bindingIrSha256": "0702efc374bd1459d44652f26a24fbd9d7b5cd169623165384ffce1513f62497",
+            "component": {
+              "id": "callables@1.0.0",
+              "name": "callables",
+              "version": "1.0.0"
+            },
+            "componentArtifactSha256": "dc5ddce22c71d1dbe51f651b7bffd3c4967d1c5d0772c127325b2f5994bc3216",
+            "componentBundleSha256": "677ebd30a5c1f86e7bfa2ff8bef80986cf9aa4dcc10996e715732ccd4fe16035",
+            "componentIdentitySha256": "e1f925b79a20e0c655d726dc21a667d64175d1b3d691c576bcc5de13c0169c73",
+            "kind": "lean-bridge-component-package-receipt",
+            "package": {
+              "archive": "callables-1.0.0.tgz",
+              "package": "callables@1.0.0",
+              "sha256": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac"
+            },
+            "policies": {
+              "componentCompiledOnce": true,
+              "nativeCallablesOnly": true,
+              "runtimeBinaryInComponent": false,
+              "runtimeShared": true
+            },
+            "provenanceSha256": "a181b7fcc49a340909c0caa9af45855021408eb184cdb1fce5f12b1ae012fa42",
+            "runtime": {
+              "archive": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "package": "@lean-bridge/runtime@0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeRequirementSha256": "b3df4a35c4c5b68c496f066bf4bab0bbc6307a760420d02ae275cc94a6c0e4b9",
+            "schemaVersion": 1,
+            "source": {
+              "treeSha256": "67300b998df6fa54e966759117d671d289d5c446a8d2a64d043dac429a659568"
+            },
+            "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+          },
+          "result": {
+            "checks": 8084,
+            "primitives": 19,
+            "wordBits": 32
+          },
+          "sourceRelocatedBeforeInstallation": true,
+          "sourceSha256": "13a1a675fa5bdb06f562bf6d5f3cfd79a86684569a2be8840d52d63f65b5f269",
+          "typescript": {
+            "executed": true,
+            "strict": true
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "npm-report-records": {
+      "runs": [
+        {
+          "browsers": [
+            {
+              "engine": "chromium",
+              "result": {
+                "page": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "react": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "worker": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            {
+              "engine": "firefox",
+              "result": {
+                "page": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "react": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "worker": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                }
+              },
+              "version": "153.0"
+            },
+            {
+              "engine": "webkit",
+              "result": {
+                "page": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "react": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "worker": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                }
+              },
+              "version": "26.5"
+            }
+          ],
+          "compilerFreePath": true,
+          "consumerSha256": "28de4e0f266392879de720536971a9761cf92dc52504fa21053503c33e5f7383",
+          "node": "v22.23.5",
+          "offlineInstall": true,
+          "path": "ordinary-source",
+          "receipt": {
+            "bindingIrSha256": "cc1e7f6128f5e0886c9c46477d4ffb5e0134157864ec8139a18043a637f711ee",
+            "component": {
+              "id": "records@1.0.0",
+              "name": "records",
+              "version": "1.0.0"
+            },
+            "componentArtifactSha256": "9525980f5740d6e1e9f801efe84e4ce7861c10153534580157b2bbe7727fdfaa",
+            "componentBundleSha256": "aa6524ccd3c8d2b3a907012bfac692cc3e8960c677bc462fd85f34b1feb9b93d",
+            "componentIdentitySha256": "5134faaa417c29871e02ace025d03c76dad0597a3f842189774e5fc43d977da6",
+            "kind": "lean-bridge-component-package-receipt",
+            "package": {
+              "archive": "records-1.0.0.tgz",
+              "package": "records@1.0.0",
+              "sha256": "da5929ebfd12dbe02df66b094072cc304dee6b6d7fac4f8c032e825ed1bfe4d6"
+            },
+            "policies": {
+              "componentCompiledOnce": true,
+              "nativeCallablesOnly": true,
+              "runtimeBinaryInComponent": false,
+              "runtimeShared": true
+            },
+            "provenanceSha256": "974506595b38d6df5fa22705044a03244190a00dc189cd05e3ffccd7265e80b5",
+            "runtime": {
+              "archive": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "package": "@lean-bridge/runtime@0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeRequirementSha256": "b3df4a35c4c5b68c496f066bf4bab0bbc6307a760420d02ae275cc94a6c0e4b9",
+            "schemaVersion": 1,
+            "source": {
+              "treeSha256": "61f05731e1a07b8f9f552077ea7d2fe34e50f730aac8eda733ff7a3c180244d3"
+            },
+            "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+          },
+          "result": {
+            "checks": 4257,
+            "primitives": 19,
+            "records": 7
+          },
+          "sourceRelocatedBeforeInstallation": true,
+          "sourceSha256": "18f30510a58c2ff9cf030cbf0c976816390ba9845826316f99e0a86e72fa0540",
+          "typescript": {
+            "executed": true,
+            "strict": true
+          }
+        },
+        {
+          "browsers": [
+            {
+              "engine": "chromium",
+              "result": {
+                "page": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "react": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "worker": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            {
+              "engine": "firefox",
+              "result": {
+                "page": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "react": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "worker": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                }
+              },
+              "version": "153.0"
+            },
+            {
+              "engine": "webkit",
+              "result": {
+                "page": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "react": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                },
+                "worker": {
+                  "checks": 4257,
+                  "primitives": 19,
+                  "records": 7
+                }
+              },
+              "version": "26.5"
+            }
+          ],
+          "compilerFreePath": true,
+          "consumerSha256": "28de4e0f266392879de720536971a9761cf92dc52504fa21053503c33e5f7383",
+          "node": "v22.23.5",
+          "offlineInstall": true,
+          "path": "reviewed-ir",
+          "receipt": {
+            "bindingIrSha256": "45391e87fbf843905599899ae0535b055334db4036cea0fe802f2cd42e229afa",
+            "component": {
+              "id": "records@1.0.0",
+              "name": "records",
+              "version": "1.0.0"
+            },
+            "componentArtifactSha256": "9525980f5740d6e1e9f801efe84e4ce7861c10153534580157b2bbe7727fdfaa",
+            "componentBundleSha256": "8c708f0f7f4453d3a59179214993c0dd2e0d20e5f69e5d261a6a8c7758921496",
+            "componentIdentitySha256": "c24bd33a4213abb47090bf6ccc0d7c6e75ed6958631f53bf7a2d93952c3cd6eb",
+            "kind": "lean-bridge-component-package-receipt",
+            "package": {
+              "archive": "records-1.0.0.tgz",
+              "package": "records@1.0.0",
+              "sha256": "ee0395a004fb869d0bf520257627d14d927d6e0d9498f67b0b9f408648297e5d"
+            },
+            "policies": {
+              "componentCompiledOnce": true,
+              "nativeCallablesOnly": true,
+              "runtimeBinaryInComponent": false,
+              "runtimeShared": true
+            },
+            "provenanceSha256": "fa8c56b976eee13d9ae4623997f4f536941722532daa2bb4b1f31aaf21fbfea9",
+            "runtime": {
+              "archive": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "package": "@lean-bridge/runtime@0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeRequirementSha256": "b3df4a35c4c5b68c496f066bf4bab0bbc6307a760420d02ae275cc94a6c0e4b9",
+            "schemaVersion": 1,
+            "source": {
+              "treeSha256": "30ccc9030e680af1e9d2bf8f8720a3f39a850e7849a2d26551bf66784761beb9"
+            },
+            "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+          },
+          "result": {
+            "checks": 4257,
+            "primitives": 19,
+            "records": 7
+          },
+          "sourceRelocatedBeforeInstallation": true,
+          "sourceSha256": "18f30510a58c2ff9cf030cbf0c976816390ba9845826316f99e0a86e72fa0540",
+          "typescript": {
+            "executed": true,
+            "strict": true
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "npm-report-structured-callables": {
+      "runs": [
+        {
+          "browsers": [
+            {
+              "engine": "chromium",
+              "result": {
+                "page": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "react": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "worker": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            {
+              "engine": "firefox",
+              "result": {
+                "page": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "react": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "worker": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                }
+              },
+              "version": "153.0"
+            },
+            {
+              "engine": "webkit",
+              "result": {
+                "page": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "react": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "worker": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                }
+              },
+              "version": "26.5"
+            }
+          ],
+          "compilerFreePath": true,
+          "consumerSha256": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+          "documentation": {
+            "executions": 2,
+            "installedPublicApi": true,
+            "path": "docs/javascript-typescript.md",
+            "sourceSha256": "65afa40fd5323b20dc43b41cd8e12b75041cc1ef6024c1c7d5c83c6645af7594",
+            "stderr": "",
+            "stdout": "copied\n2\nleaf\n"
+          },
+          "node": "v22.23.5",
+          "offlineInstall": true,
+          "packagesRelocatedBeforeInstallation": true,
+          "path": "ordinary-source",
+          "producerBuildsRemovedBeforeInstallation": true,
+          "receipt": {
+            "bindingIrSha256": "b90543b8b63584cddd3926298cecd4efe2663ff37e03a4e2ed50306a38dfe3b6",
+            "component": {
+              "id": "structured@1.0.0",
+              "name": "structured",
+              "version": "1.0.0"
+            },
+            "componentArtifactSha256": "6a3823996f96b37bdfd3503b97933edd9d1dfdc5aab3ee2b64344f291c554bf4",
+            "componentBundleSha256": "b67c6e812fc2c3cc1c890927690882bc3226c904823abe3b913bd9bbe4ba174b",
+            "componentIdentitySha256": "d4e44688ef2b42a542f899230f85f6a22b8b18673784864766e5f4138318845b",
+            "kind": "lean-bridge-component-package-receipt",
+            "package": {
+              "archive": "structured-1.0.0.tgz",
+              "package": "structured@1.0.0",
+              "sha256": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc"
+            },
+            "policies": {
+              "componentCompiledOnce": true,
+              "nativeCallablesOnly": true,
+              "runtimeBinaryInComponent": false,
+              "runtimeShared": true
+            },
+            "provenanceSha256": "96b3a901739605b717168c2147ad52d65484718fabe5e5feaa442caad7240384",
+            "runtime": {
+              "archive": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "package": "@lean-bridge/runtime@0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeRequirementSha256": "b3df4a35c4c5b68c496f066bf4bab0bbc6307a760420d02ae275cc94a6c0e4b9",
+            "schemaVersion": 1,
+            "source": {
+              "treeSha256": "604cc6aa838d9a532990497e55a2fc110bb8db07e73c99495273f31147644133"
+            },
+            "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+          },
+          "result": {
+            "checks": 133120,
+            "primitive": {
+              "checks": 8084,
+              "primitives": 19,
+              "wordBits": 32
+            },
+            "rejections": 53,
+            "shapes": 9
+          },
+          "sourceRelocatedBeforeInstallation": true,
+          "sourceRemovedBeforeInstallation": true,
+          "sourceSha256": "184800f362307abdf7bbe5e4bb5c521310de496e6447536456828c968144f9cb",
+          "typescript": {
+            "executed": true,
+            "strict": true
+          }
+        },
+        {
+          "browsers": [
+            {
+              "engine": "chromium",
+              "result": {
+                "page": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "react": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "worker": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            {
+              "engine": "firefox",
+              "result": {
+                "page": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "react": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "worker": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                }
+              },
+              "version": "153.0"
+            },
+            {
+              "engine": "webkit",
+              "result": {
+                "page": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "react": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                },
+                "worker": {
+                  "checks": 133120,
+                  "primitive": {
+                    "checks": 8084,
+                    "primitives": 19,
+                    "wordBits": 32
+                  },
+                  "rejections": 53,
+                  "shapes": 9
+                }
+              },
+              "version": "26.5"
+            }
+          ],
+          "compilerFreePath": true,
+          "consumerSha256": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+          "documentation": {
+            "executions": 2,
+            "installedPublicApi": true,
+            "path": "docs/javascript-typescript.md",
+            "sourceSha256": "65afa40fd5323b20dc43b41cd8e12b75041cc1ef6024c1c7d5c83c6645af7594",
+            "stderr": "",
+            "stdout": "copied\n2\nleaf\n"
+          },
+          "node": "v22.23.5",
+          "offlineInstall": true,
+          "packagesRelocatedBeforeInstallation": true,
+          "path": "reviewed-ir",
+          "producerBuildsRemovedBeforeInstallation": true,
+          "receipt": {
+            "bindingIrSha256": "4827107ba525311ba578f1f693eaf77a2189e89fee92632055c93e668654b4bd",
+            "component": {
+              "id": "structured@1.0.0",
+              "name": "structured",
+              "version": "1.0.0"
+            },
+            "componentArtifactSha256": "6a3823996f96b37bdfd3503b97933edd9d1dfdc5aab3ee2b64344f291c554bf4",
+            "componentBundleSha256": "a5b9635b6dd01919502e28bd8e6c83adabbaf06595a181e677631d093821991e",
+            "componentIdentitySha256": "90eb4de244d4a4a9909622879e2c6a65a85ebd20879390bb7caf1e4a174441f5",
+            "kind": "lean-bridge-component-package-receipt",
+            "package": {
+              "archive": "structured-1.0.0.tgz",
+              "package": "structured@1.0.0",
+              "sha256": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0"
+            },
+            "policies": {
+              "componentCompiledOnce": true,
+              "nativeCallablesOnly": true,
+              "runtimeBinaryInComponent": false,
+              "runtimeShared": true
+            },
+            "provenanceSha256": "d405327bb41a5df62d70f364ea581b3ba48c5426221a174432efad14d4f0ef4d",
+            "runtime": {
+              "archive": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+              "package": "@lean-bridge/runtime@0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+              "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+            },
+            "runtimeRequirementSha256": "b3df4a35c4c5b68c496f066bf4bab0bbc6307a760420d02ae275cc94a6c0e4b9",
+            "schemaVersion": 1,
+            "source": {
+              "treeSha256": "ad52137b4c858e4c43320bc120d92bcd6030c70546afcf516afa61a3028fdf04"
+            },
+            "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+          },
+          "result": {
+            "checks": 133120,
+            "primitive": {
+              "checks": 8084,
+              "primitives": 19,
+              "wordBits": 32
+            },
+            "rejections": 53,
+            "shapes": 9
+          },
+          "sourceRelocatedBeforeInstallation": true,
+          "sourceRemovedBeforeInstallation": true,
+          "sourceSha256": "184800f362307abdf7bbe5e4bb5c521310de496e6447536456828c968144f9cb",
+          "typescript": {
+            "executed": true,
+            "strict": true
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "npm-strict-callbacks": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "hosted": {
+        "artifact": {
+          "apiDigest": "sha256:47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218",
+          "bytes": 20607905,
+          "id": 16597085438,
+          "name": "candidate-npm-corpus-c601940973e36c37c08b118f29538180f435b2ae-42aaaeaf9c8af05f0e195d83246fc540f3407367",
+          "sha256": "47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218"
+        },
+        "job": {
+          "id": 150468416310,
+          "name": "Installed successor corpus in five npm hosts"
+        },
+        "log": "5531861c421db758721bf4d4548fd13f5ab2c8b09841aff55fb98f088bee4a3d",
+        "runAttempt": 1,
+        "runId": 48923570644,
+        "workflow": ".github/workflows/candidate-npm-corpus.yml"
+      },
+      "results": {
+        "callables": [
+          {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+            "declarationsSha256": "30c5e367a23f513ff3ff7fcdbd1e3fa4359f237a03afcfc1cc08c13e470d746e",
+            "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+            "emittedSha256": "686db8c6ea8c030ac87fde6a04aed4158e73d8245dd0a8f0cd62f630bdbddd8f",
+            "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+            "node": "v22.23.5",
+            "path": "ordinary-source",
+            "receiptSha256": "ce44674c13b0188cd09812b1b72fa23b93cda9f5f8093ab525e90ae85d5b6bdf",
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "callables": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "callables": {
+                  "archive": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "e6a79b6cb2af272b728db6d19fc47c4a659d335045f235630c87a29f5a966281",
+                  "integrity": "sha512-Mz94LuAfn1riYNO9FUMdDFHJ2vUIg7W6BtZFgrPalQWYlgq6DDvdrXX3tMQdyFomg8pKkgRZq0/1XS7/5f9JDg==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "result": [
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "unit",
+                "valid": 1
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "bool",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint8",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint16",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint32",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint64",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int8",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int16",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int32",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int64",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "nat",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "float32",
+                "valid": 5
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "float64",
+                "valid": 5
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "string",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "bytes",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "char",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "usize",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "isize",
+                "valid": 2
+              }
+            ],
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64",
+            "tsc": "Version 5.9.3"
+          },
+          {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+            "declarationsSha256": "2d2970c31e31afb61e158a58512b94bd276c292e31f8992c7e3df06a86d696d7",
+            "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+            "emittedSha256": "686db8c6ea8c030ac87fde6a04aed4158e73d8245dd0a8f0cd62f630bdbddd8f",
+            "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+            "node": "v22.23.5",
+            "path": "reviewed-ir",
+            "receiptSha256": "4e8f3a506f5776a16ded3cd528ca28cdc12fa9cacbd9b1354ccb5dd079857984",
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "callables": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "callables": {
+                  "archive": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "762df349c87cc34b43899c3e38c965a0ebdccb11b657630bd40d3688884f7f94",
+                  "integrity": "sha512-YZKzTKq+w9pDFjArKHUXnL1LNMKI99kNlS3u5tBgwJvyOXSr/4sqvEtzVS9Yf0+GwOeYWGJ49k08Nd2x606yhQ==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "result": [
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "unit",
+                "valid": 1
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "bool",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint8",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint16",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint32",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "uint64",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int8",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int16",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int32",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int64",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "nat",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "int",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "float32",
+                "valid": 5
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "float64",
+                "valid": 5
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "string",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "bytes",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "char",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "usize",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "isize",
+                "valid": 2
+              }
+            ],
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64",
+            "tsc": "Version 5.9.3"
+          }
+        ],
+        "structured-callables": [
+          {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc",
+            "declarationsSha256": "75061da0c0eb30f97b45a9329bba557d45d5230da4092e9977be6f2b4403c601",
+            "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+            "emittedSha256": "4ee89687f0cdbbae6581ace530d30dbc2b2f52f589d76b950a0cc91cf1f44d5f",
+            "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+            "node": "v22.23.5",
+            "path": "ordinary-source",
+            "receiptSha256": "29b03b01315c1e4664f7ca1916e1ff1636191131cba8982e72c82e1085cfe4ee",
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "structured": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "structured": {
+                  "archive": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "79cc4707f5e620d62816ac2867b5dbf2da759cdf1e30642691f3b827be883947",
+                  "integrity": "sha512-ZvpEsrV5M4tS6lMFFBMjYPhItRiCG0Q9HNZsXo0bGtvemd3wToTPcLsLb4nTXBpF/B5WqChD8wY9hfl81KoRmw==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "result": [
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "array",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "list",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "option",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "result",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "tuple",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "record",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "alias",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "variant",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "recursive",
+                "valid": 2
+              }
+            ],
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc",
+            "tsc": "Version 5.9.3"
+          },
+          {
+            "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+            "component": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0",
+            "declarationsSha256": "84f2c3d03e8de92f0ce4625b256e3a536bd4f2e1c1611f5c13a2b6611fb73e93",
+            "emittedHelper": "e30f7b14dddf4f53f149df04cb84d5bc575fc31979a5b05b3fc711b38986af78",
+            "emittedSha256": "4ee89687f0cdbbae6581ace530d30dbc2b2f52f589d76b950a0cc91cf1f44d5f",
+            "helper": "08e6712f838ad9b4df103af15869d306906ffb77b25c9a2a9d879a42e8c32c6c",
+            "node": "v22.23.5",
+            "path": "reviewed-ir",
+            "receiptSha256": "970f4a89b4eaec32ae95cfdf5e58296bdbf495bc6b325fa17600c984c98b75cb",
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "structured": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "structured": {
+                  "archive": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "b99df430de64c22475873ac522005bf05b9dda04f62421cb02b9806baf346631",
+                  "integrity": "sha512-V4V8QIYSp6vg/3O/bAu3aME6ldmurqjo9hS31wItRqXN5Oo5pzvXWaPjJ72eCis4IEVCZgLN9WrBLwOh8kpZrA==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "result": [
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "array",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "list",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "option",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "result",
+                "valid": 3
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "tuple",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "record",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "alias",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "variant",
+                "valid": 2
+              },
+              {
+                "invalidInput": true,
+                "invalidReply": true,
+                "name": "recursive",
+                "valid": 2
+              }
+            ],
+            "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+            "sourceSha256": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc",
+            "tsc": "Version 5.9.3"
+          }
+        ]
+      },
+      "schemaVersion": 1,
+      "scope": "installed-strict-typescript-callbacks",
+      "verifier": "42aaaeaf9c8af05f0e195d83246fc540f3407367"
+    },
+    "npm-strict-records": {
+      "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+      "hosted": {
+        "artifact": {
+          "apiDigest": "sha256:47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218",
+          "bytes": 20607905,
+          "id": 16597085438,
+          "name": "candidate-npm-corpus-c601940973e36c37c08b118f29538180f435b2ae-42aaaeaf9c8af05f0e195d83246fc540f3407367",
+          "sha256": "47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218"
+        },
+        "job": {
+          "id": 150468416310,
+          "name": "Installed successor corpus in five npm hosts"
+        },
+        "log": "5531861c421db758721bf4d4548fd13f5ab2c8b09841aff55fb98f088bee4a3d",
+        "runAttempt": 1,
+        "runId": 48923570644,
+        "workflow": ".github/workflows/candidate-npm-corpus.yml"
+      },
+      "routes": [
+        {
+          "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "component": "da5929ebfd12dbe02df66b094072cc304dee6b6d7fac4f8c032e825ed1bfe4d6",
+          "declarationsSha256": "240777cabcf36cb81d6ccc0f89f03d446e2700497175e6026745f76a684e3682",
+          "emittedSha256": "dc3e99ff2197454493be9becf76447b450ce5f45e07f203203d21f46611dcb8c",
+          "node": "v22.23.5",
+          "path": "ordinary-source",
+          "receiptSha256": "8e0e4a87ba1a9f3c2b81281a520d7534c411ec61aa9e540f22d8b06d72e0e848",
+          "relocated": true,
+          "resolved": {
+            "direct": {
+              "records": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                "dependencies": {},
+                "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              },
+              "records": {
+                "archive": "da5929ebfd12dbe02df66b094072cc304dee6b6d7fac4f8c032e825ed1bfe4d6",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "files": "18b7b0d4b5c1d814dc48f61c5ce7851b0b980cb44d06eb595e8573dd29c5cf9d",
+                "integrity": "sha512-6nADgy0MmHY4FqiospKJV6oyKu+pJR+lOJELqWcTJVtXJ4CDZsPbWob2VzblBcSKT4nWUWI6I8O3w9ZrvfZrew==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "result": {
+            "emptyArray": true,
+            "fields": [
+              "unit",
+              "flag",
+              "u8",
+              "u16",
+              "u32",
+              "u64",
+              "i8",
+              "i16",
+              "i32",
+              "i64",
+              "natural",
+              "integer",
+              "f32",
+              "f64",
+              "text",
+              "bytes",
+              "char",
+              "usize",
+              "isize"
+            ],
+            "independentCopies": true,
+            "nestedArrays": true,
+            "rejectedFields": [
+              "unit",
+              "flag",
+              "u8",
+              "u16",
+              "u32",
+              "u64",
+              "i8",
+              "i16",
+              "i32",
+              "i64",
+              "natural",
+              "integer",
+              "f32",
+              "f64",
+              "text",
+              "bytes",
+              "char",
+              "usize",
+              "isize"
+            ]
+          },
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+          "sourceSha256": "e96c2452ec72753f09c0e05b749b13b2b4fae0e3362b9b6484dffa1b175b1d8a",
+          "tsc": "Version 5.9.3"
+        },
+        {
+          "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+          "component": "ee0395a004fb869d0bf520257627d14d927d6e0d9498f67b0b9f408648297e5d",
+          "declarationsSha256": "9cdea7367546a108608a596613ee8fd8f439d1a1930038c6cbc1734abf8f4753",
+          "emittedSha256": "dc3e99ff2197454493be9becf76447b450ce5f45e07f203203d21f46611dcb8c",
+          "node": "v22.23.5",
+          "path": "reviewed-ir",
+          "receiptSha256": "437beb2764d4913dfc3e1eb3f548538d5285a41cfe601e435e9930f1975a953b",
+          "relocated": true,
+          "resolved": {
+            "direct": {
+              "records": "1.0.0"
+            },
+            "packages": {
+              "@lean-bridge/runtime": {
+                "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                "dependencies": {},
+                "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+              },
+              "records": {
+                "archive": "ee0395a004fb869d0bf520257627d14d927d6e0d9498f67b0b9f408648297e5d",
+                "dependencies": {
+                  "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "files": "f443855305df9769fe2ac294556b04823312ad79cbcfe6caaeb0e6f25c5a0705",
+                "integrity": "sha512-I5VUUshdS/nqWoBi8I/3eRU98jv/lP9as4yZ5bi/0gu7JJG1Cs1dHR97j62dtcBT9O9E9O5N4A2chMw7g//VWg==",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "result": {
+            "emptyArray": true,
+            "fields": [
+              "unit",
+              "flag",
+              "u8",
+              "u16",
+              "u32",
+              "u64",
+              "i8",
+              "i16",
+              "i32",
+              "i64",
+              "natural",
+              "integer",
+              "f32",
+              "f64",
+              "text",
+              "bytes",
+              "char",
+              "usize",
+              "isize"
+            ],
+            "independentCopies": true,
+            "nestedArrays": true,
+            "rejectedFields": [
+              "unit",
+              "flag",
+              "u8",
+              "u16",
+              "u32",
+              "u64",
+              "i8",
+              "i16",
+              "i32",
+              "i64",
+              "natural",
+              "integer",
+              "f32",
+              "f64",
+              "text",
+              "bytes",
+              "char",
+              "usize",
+              "isize"
+            ]
+          },
+          "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+          "sourceSha256": "e96c2452ec72753f09c0e05b749b13b2b4fae0e3362b9b6484dffa1b175b1d8a",
+          "tsc": "Version 5.9.3"
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "installed-strict-typescript-records",
+      "verifier": "42aaaeaf9c8af05f0e195d83246fc540f3407367"
+    }
+  },
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218",
+      "bytes": 20607905,
+      "id": 16597085438,
+      "name": "candidate-npm-corpus-c601940973e36c37c08b118f29538180f435b2ae-42aaaeaf9c8af05f0e195d83246fc540f3407367",
+      "sha256": "47f12500a47c49345658b1e039f2088a992245d62e912ff61573e9a11382f218"
+    },
+    "job": {
+      "id": 150468416310,
+      "name": "Installed successor corpus in five npm hosts"
+    },
+    "log": "5531861c421db758721bf4d4548fd13f5ab2c8b09841aff55fb98f088bee4a3d",
+    "runAttempt": 1,
+    "runId": 48923570644,
+    "workflow": ".github/workflows/candidate-npm-corpus.yml"
+  },
+  "positions": [
+    "browser-javascript/alias/ordinary-source/callback-parameter",
+    "browser-javascript/alias/ordinary-source/callback-result",
+    "browser-javascript/alias/ordinary-source/parameter",
+    "browser-javascript/alias/ordinary-source/result",
+    "browser-javascript/alias/reviewed-ir/callback-parameter",
+    "browser-javascript/alias/reviewed-ir/callback-result",
+    "browser-javascript/alias/reviewed-ir/parameter",
+    "browser-javascript/alias/reviewed-ir/result",
+    "browser-javascript/array/ordinary-source/callback-parameter",
+    "browser-javascript/array/ordinary-source/callback-result",
+    "browser-javascript/array/ordinary-source/field",
+    "browser-javascript/array/ordinary-source/parameter",
+    "browser-javascript/array/ordinary-source/result",
+    "browser-javascript/array/reviewed-ir/callback-parameter",
+    "browser-javascript/array/reviewed-ir/callback-result",
+    "browser-javascript/array/reviewed-ir/field",
+    "browser-javascript/array/reviewed-ir/parameter",
+    "browser-javascript/array/reviewed-ir/result",
+    "browser-javascript/bool/ordinary-source/callback-parameter",
+    "browser-javascript/bool/ordinary-source/callback-result",
+    "browser-javascript/bool/ordinary-source/field",
+    "browser-javascript/bool/ordinary-source/parameter",
+    "browser-javascript/bool/ordinary-source/result",
+    "browser-javascript/bool/reviewed-ir/callback-parameter",
+    "browser-javascript/bool/reviewed-ir/callback-result",
+    "browser-javascript/bool/reviewed-ir/field",
+    "browser-javascript/bool/reviewed-ir/parameter",
+    "browser-javascript/bool/reviewed-ir/result",
+    "browser-javascript/bytes/ordinary-source/callback-parameter",
+    "browser-javascript/bytes/ordinary-source/callback-result",
+    "browser-javascript/bytes/ordinary-source/field",
+    "browser-javascript/bytes/ordinary-source/parameter",
+    "browser-javascript/bytes/ordinary-source/result",
+    "browser-javascript/bytes/reviewed-ir/callback-parameter",
+    "browser-javascript/bytes/reviewed-ir/callback-result",
+    "browser-javascript/bytes/reviewed-ir/field",
+    "browser-javascript/bytes/reviewed-ir/parameter",
+    "browser-javascript/bytes/reviewed-ir/result",
+    "browser-javascript/char/ordinary-source/callback-parameter",
+    "browser-javascript/char/ordinary-source/callback-result",
+    "browser-javascript/char/ordinary-source/field",
+    "browser-javascript/char/ordinary-source/parameter",
+    "browser-javascript/char/ordinary-source/result",
+    "browser-javascript/char/reviewed-ir/callback-parameter",
+    "browser-javascript/char/reviewed-ir/callback-result",
+    "browser-javascript/char/reviewed-ir/field",
+    "browser-javascript/char/reviewed-ir/parameter",
+    "browser-javascript/char/reviewed-ir/result",
+    "browser-javascript/float32/ordinary-source/callback-parameter",
+    "browser-javascript/float32/ordinary-source/callback-result",
+    "browser-javascript/float32/ordinary-source/field",
+    "browser-javascript/float32/ordinary-source/parameter",
+    "browser-javascript/float32/ordinary-source/result",
+    "browser-javascript/float32/reviewed-ir/callback-parameter",
+    "browser-javascript/float32/reviewed-ir/callback-result",
+    "browser-javascript/float32/reviewed-ir/field",
+    "browser-javascript/float32/reviewed-ir/parameter",
+    "browser-javascript/float32/reviewed-ir/result",
+    "browser-javascript/float64/ordinary-source/callback-parameter",
+    "browser-javascript/float64/ordinary-source/callback-result",
+    "browser-javascript/float64/ordinary-source/field",
+    "browser-javascript/float64/ordinary-source/parameter",
+    "browser-javascript/float64/ordinary-source/result",
+    "browser-javascript/float64/reviewed-ir/callback-parameter",
+    "browser-javascript/float64/reviewed-ir/callback-result",
+    "browser-javascript/float64/reviewed-ir/field",
+    "browser-javascript/float64/reviewed-ir/parameter",
+    "browser-javascript/float64/reviewed-ir/result",
+    "browser-javascript/int/ordinary-source/callback-parameter",
+    "browser-javascript/int/ordinary-source/callback-result",
+    "browser-javascript/int/ordinary-source/field",
+    "browser-javascript/int/ordinary-source/parameter",
+    "browser-javascript/int/ordinary-source/result",
+    "browser-javascript/int/reviewed-ir/callback-parameter",
+    "browser-javascript/int/reviewed-ir/callback-result",
+    "browser-javascript/int/reviewed-ir/field",
+    "browser-javascript/int/reviewed-ir/parameter",
+    "browser-javascript/int/reviewed-ir/result",
+    "browser-javascript/int16/ordinary-source/callback-parameter",
+    "browser-javascript/int16/ordinary-source/callback-result",
+    "browser-javascript/int16/ordinary-source/field",
+    "browser-javascript/int16/ordinary-source/parameter",
+    "browser-javascript/int16/ordinary-source/result",
+    "browser-javascript/int16/reviewed-ir/callback-parameter",
+    "browser-javascript/int16/reviewed-ir/callback-result",
+    "browser-javascript/int16/reviewed-ir/field",
+    "browser-javascript/int16/reviewed-ir/parameter",
+    "browser-javascript/int16/reviewed-ir/result",
+    "browser-javascript/int32/ordinary-source/callback-parameter",
+    "browser-javascript/int32/ordinary-source/callback-result",
+    "browser-javascript/int32/ordinary-source/field",
+    "browser-javascript/int32/ordinary-source/parameter",
+    "browser-javascript/int32/ordinary-source/result",
+    "browser-javascript/int32/reviewed-ir/callback-parameter",
+    "browser-javascript/int32/reviewed-ir/callback-result",
+    "browser-javascript/int32/reviewed-ir/field",
+    "browser-javascript/int32/reviewed-ir/parameter",
+    "browser-javascript/int32/reviewed-ir/result",
+    "browser-javascript/int64/ordinary-source/callback-parameter",
+    "browser-javascript/int64/ordinary-source/callback-result",
+    "browser-javascript/int64/ordinary-source/field",
+    "browser-javascript/int64/ordinary-source/parameter",
+    "browser-javascript/int64/ordinary-source/result",
+    "browser-javascript/int64/reviewed-ir/callback-parameter",
+    "browser-javascript/int64/reviewed-ir/callback-result",
+    "browser-javascript/int64/reviewed-ir/field",
+    "browser-javascript/int64/reviewed-ir/parameter",
+    "browser-javascript/int64/reviewed-ir/result",
+    "browser-javascript/int8/ordinary-source/callback-parameter",
+    "browser-javascript/int8/ordinary-source/callback-result",
+    "browser-javascript/int8/ordinary-source/field",
+    "browser-javascript/int8/ordinary-source/parameter",
+    "browser-javascript/int8/ordinary-source/result",
+    "browser-javascript/int8/reviewed-ir/callback-parameter",
+    "browser-javascript/int8/reviewed-ir/callback-result",
+    "browser-javascript/int8/reviewed-ir/field",
+    "browser-javascript/int8/reviewed-ir/parameter",
+    "browser-javascript/int8/reviewed-ir/result",
+    "browser-javascript/isize/ordinary-source/callback-parameter",
+    "browser-javascript/isize/ordinary-source/callback-result",
+    "browser-javascript/isize/ordinary-source/field",
+    "browser-javascript/isize/ordinary-source/parameter",
+    "browser-javascript/isize/ordinary-source/result",
+    "browser-javascript/isize/reviewed-ir/callback-parameter",
+    "browser-javascript/isize/reviewed-ir/callback-result",
+    "browser-javascript/isize/reviewed-ir/field",
+    "browser-javascript/isize/reviewed-ir/parameter",
+    "browser-javascript/isize/reviewed-ir/result",
+    "browser-javascript/list/ordinary-source/callback-parameter",
+    "browser-javascript/list/ordinary-source/callback-result",
+    "browser-javascript/list/ordinary-source/parameter",
+    "browser-javascript/list/ordinary-source/result",
+    "browser-javascript/list/reviewed-ir/callback-parameter",
+    "browser-javascript/list/reviewed-ir/callback-result",
+    "browser-javascript/list/reviewed-ir/parameter",
+    "browser-javascript/list/reviewed-ir/result",
+    "browser-javascript/nat/ordinary-source/callback-parameter",
+    "browser-javascript/nat/ordinary-source/callback-result",
+    "browser-javascript/nat/ordinary-source/field",
+    "browser-javascript/nat/ordinary-source/parameter",
+    "browser-javascript/nat/ordinary-source/result",
+    "browser-javascript/nat/reviewed-ir/callback-parameter",
+    "browser-javascript/nat/reviewed-ir/callback-result",
+    "browser-javascript/nat/reviewed-ir/field",
+    "browser-javascript/nat/reviewed-ir/parameter",
+    "browser-javascript/nat/reviewed-ir/result",
+    "browser-javascript/option/ordinary-source/callback-parameter",
+    "browser-javascript/option/ordinary-source/callback-result",
+    "browser-javascript/option/ordinary-source/parameter",
+    "browser-javascript/option/ordinary-source/result",
+    "browser-javascript/option/reviewed-ir/callback-parameter",
+    "browser-javascript/option/reviewed-ir/callback-result",
+    "browser-javascript/option/reviewed-ir/parameter",
+    "browser-javascript/option/reviewed-ir/result",
+    "browser-javascript/record/ordinary-source/callback-parameter",
+    "browser-javascript/record/ordinary-source/callback-result",
+    "browser-javascript/record/ordinary-source/field",
+    "browser-javascript/record/ordinary-source/parameter",
+    "browser-javascript/record/ordinary-source/result",
+    "browser-javascript/record/reviewed-ir/callback-parameter",
+    "browser-javascript/record/reviewed-ir/callback-result",
+    "browser-javascript/record/reviewed-ir/field",
+    "browser-javascript/record/reviewed-ir/parameter",
+    "browser-javascript/record/reviewed-ir/result",
+    "browser-javascript/recursive/ordinary-source/callback-parameter",
+    "browser-javascript/recursive/ordinary-source/callback-result",
+    "browser-javascript/recursive/ordinary-source/parameter",
+    "browser-javascript/recursive/ordinary-source/result",
+    "browser-javascript/recursive/reviewed-ir/callback-parameter",
+    "browser-javascript/recursive/reviewed-ir/callback-result",
+    "browser-javascript/recursive/reviewed-ir/parameter",
+    "browser-javascript/recursive/reviewed-ir/result",
+    "browser-javascript/result/ordinary-source/callback-parameter",
+    "browser-javascript/result/ordinary-source/callback-result",
+    "browser-javascript/result/ordinary-source/parameter",
+    "browser-javascript/result/ordinary-source/result",
+    "browser-javascript/result/reviewed-ir/callback-parameter",
+    "browser-javascript/result/reviewed-ir/callback-result",
+    "browser-javascript/result/reviewed-ir/parameter",
+    "browser-javascript/result/reviewed-ir/result",
+    "browser-javascript/string/ordinary-source/callback-parameter",
+    "browser-javascript/string/ordinary-source/callback-result",
+    "browser-javascript/string/ordinary-source/field",
+    "browser-javascript/string/ordinary-source/parameter",
+    "browser-javascript/string/ordinary-source/result",
+    "browser-javascript/string/reviewed-ir/callback-parameter",
+    "browser-javascript/string/reviewed-ir/callback-result",
+    "browser-javascript/string/reviewed-ir/field",
+    "browser-javascript/string/reviewed-ir/parameter",
+    "browser-javascript/string/reviewed-ir/result",
+    "browser-javascript/tuple/ordinary-source/callback-parameter",
+    "browser-javascript/tuple/ordinary-source/callback-result",
+    "browser-javascript/tuple/ordinary-source/parameter",
+    "browser-javascript/tuple/ordinary-source/result",
+    "browser-javascript/tuple/reviewed-ir/callback-parameter",
+    "browser-javascript/tuple/reviewed-ir/callback-result",
+    "browser-javascript/tuple/reviewed-ir/parameter",
+    "browser-javascript/tuple/reviewed-ir/result",
+    "browser-javascript/uint16/ordinary-source/callback-parameter",
+    "browser-javascript/uint16/ordinary-source/callback-result",
+    "browser-javascript/uint16/ordinary-source/field",
+    "browser-javascript/uint16/ordinary-source/parameter",
+    "browser-javascript/uint16/ordinary-source/result",
+    "browser-javascript/uint16/reviewed-ir/callback-parameter",
+    "browser-javascript/uint16/reviewed-ir/callback-result",
+    "browser-javascript/uint16/reviewed-ir/field",
+    "browser-javascript/uint16/reviewed-ir/parameter",
+    "browser-javascript/uint16/reviewed-ir/result",
+    "browser-javascript/uint32/ordinary-source/callback-parameter",
+    "browser-javascript/uint32/ordinary-source/callback-result",
+    "browser-javascript/uint32/ordinary-source/field",
+    "browser-javascript/uint32/ordinary-source/parameter",
+    "browser-javascript/uint32/ordinary-source/result",
+    "browser-javascript/uint32/reviewed-ir/callback-parameter",
+    "browser-javascript/uint32/reviewed-ir/callback-result",
+    "browser-javascript/uint32/reviewed-ir/field",
+    "browser-javascript/uint32/reviewed-ir/parameter",
+    "browser-javascript/uint32/reviewed-ir/result",
+    "browser-javascript/uint64/ordinary-source/callback-parameter",
+    "browser-javascript/uint64/ordinary-source/callback-result",
+    "browser-javascript/uint64/ordinary-source/field",
+    "browser-javascript/uint64/ordinary-source/parameter",
+    "browser-javascript/uint64/ordinary-source/result",
+    "browser-javascript/uint64/reviewed-ir/callback-parameter",
+    "browser-javascript/uint64/reviewed-ir/callback-result",
+    "browser-javascript/uint64/reviewed-ir/field",
+    "browser-javascript/uint64/reviewed-ir/parameter",
+    "browser-javascript/uint64/reviewed-ir/result",
+    "browser-javascript/uint8/ordinary-source/callback-parameter",
+    "browser-javascript/uint8/ordinary-source/callback-result",
+    "browser-javascript/uint8/ordinary-source/field",
+    "browser-javascript/uint8/ordinary-source/parameter",
+    "browser-javascript/uint8/ordinary-source/result",
+    "browser-javascript/uint8/reviewed-ir/callback-parameter",
+    "browser-javascript/uint8/reviewed-ir/callback-result",
+    "browser-javascript/uint8/reviewed-ir/field",
+    "browser-javascript/uint8/reviewed-ir/parameter",
+    "browser-javascript/uint8/reviewed-ir/result",
+    "browser-javascript/unit/ordinary-source/callback-parameter",
+    "browser-javascript/unit/ordinary-source/callback-result",
+    "browser-javascript/unit/ordinary-source/field",
+    "browser-javascript/unit/ordinary-source/parameter",
+    "browser-javascript/unit/ordinary-source/result",
+    "browser-javascript/unit/reviewed-ir/callback-parameter",
+    "browser-javascript/unit/reviewed-ir/callback-result",
+    "browser-javascript/unit/reviewed-ir/field",
+    "browser-javascript/unit/reviewed-ir/parameter",
+    "browser-javascript/unit/reviewed-ir/result",
+    "browser-javascript/usize/ordinary-source/callback-parameter",
+    "browser-javascript/usize/ordinary-source/callback-result",
+    "browser-javascript/usize/ordinary-source/field",
+    "browser-javascript/usize/ordinary-source/parameter",
+    "browser-javascript/usize/ordinary-source/result",
+    "browser-javascript/usize/reviewed-ir/callback-parameter",
+    "browser-javascript/usize/reviewed-ir/callback-result",
+    "browser-javascript/usize/reviewed-ir/field",
+    "browser-javascript/usize/reviewed-ir/parameter",
+    "browser-javascript/usize/reviewed-ir/result",
+    "browser-javascript/variant/ordinary-source/callback-parameter",
+    "browser-javascript/variant/ordinary-source/callback-result",
+    "browser-javascript/variant/ordinary-source/parameter",
+    "browser-javascript/variant/ordinary-source/result",
+    "browser-javascript/variant/reviewed-ir/callback-parameter",
+    "browser-javascript/variant/reviewed-ir/callback-result",
+    "browser-javascript/variant/reviewed-ir/parameter",
+    "browser-javascript/variant/reviewed-ir/result",
+    "browser-react/alias/ordinary-source/callback-parameter",
+    "browser-react/alias/ordinary-source/callback-result",
+    "browser-react/alias/ordinary-source/parameter",
+    "browser-react/alias/ordinary-source/result",
+    "browser-react/alias/reviewed-ir/callback-parameter",
+    "browser-react/alias/reviewed-ir/callback-result",
+    "browser-react/alias/reviewed-ir/parameter",
+    "browser-react/alias/reviewed-ir/result",
+    "browser-react/array/ordinary-source/callback-parameter",
+    "browser-react/array/ordinary-source/callback-result",
+    "browser-react/array/ordinary-source/field",
+    "browser-react/array/ordinary-source/parameter",
+    "browser-react/array/ordinary-source/result",
+    "browser-react/array/reviewed-ir/callback-parameter",
+    "browser-react/array/reviewed-ir/callback-result",
+    "browser-react/array/reviewed-ir/field",
+    "browser-react/array/reviewed-ir/parameter",
+    "browser-react/array/reviewed-ir/result",
+    "browser-react/bool/ordinary-source/callback-parameter",
+    "browser-react/bool/ordinary-source/callback-result",
+    "browser-react/bool/ordinary-source/field",
+    "browser-react/bool/ordinary-source/parameter",
+    "browser-react/bool/ordinary-source/result",
+    "browser-react/bool/reviewed-ir/callback-parameter",
+    "browser-react/bool/reviewed-ir/callback-result",
+    "browser-react/bool/reviewed-ir/field",
+    "browser-react/bool/reviewed-ir/parameter",
+    "browser-react/bool/reviewed-ir/result",
+    "browser-react/bytes/ordinary-source/callback-parameter",
+    "browser-react/bytes/ordinary-source/callback-result",
+    "browser-react/bytes/ordinary-source/field",
+    "browser-react/bytes/ordinary-source/parameter",
+    "browser-react/bytes/ordinary-source/result",
+    "browser-react/bytes/reviewed-ir/callback-parameter",
+    "browser-react/bytes/reviewed-ir/callback-result",
+    "browser-react/bytes/reviewed-ir/field",
+    "browser-react/bytes/reviewed-ir/parameter",
+    "browser-react/bytes/reviewed-ir/result",
+    "browser-react/char/ordinary-source/callback-parameter",
+    "browser-react/char/ordinary-source/callback-result",
+    "browser-react/char/ordinary-source/field",
+    "browser-react/char/ordinary-source/parameter",
+    "browser-react/char/ordinary-source/result",
+    "browser-react/char/reviewed-ir/callback-parameter",
+    "browser-react/char/reviewed-ir/callback-result",
+    "browser-react/char/reviewed-ir/field",
+    "browser-react/char/reviewed-ir/parameter",
+    "browser-react/char/reviewed-ir/result",
+    "browser-react/float32/ordinary-source/callback-parameter",
+    "browser-react/float32/ordinary-source/callback-result",
+    "browser-react/float32/ordinary-source/field",
+    "browser-react/float32/ordinary-source/parameter",
+    "browser-react/float32/ordinary-source/result",
+    "browser-react/float32/reviewed-ir/callback-parameter",
+    "browser-react/float32/reviewed-ir/callback-result",
+    "browser-react/float32/reviewed-ir/field",
+    "browser-react/float32/reviewed-ir/parameter",
+    "browser-react/float32/reviewed-ir/result",
+    "browser-react/float64/ordinary-source/callback-parameter",
+    "browser-react/float64/ordinary-source/callback-result",
+    "browser-react/float64/ordinary-source/field",
+    "browser-react/float64/ordinary-source/parameter",
+    "browser-react/float64/ordinary-source/result",
+    "browser-react/float64/reviewed-ir/callback-parameter",
+    "browser-react/float64/reviewed-ir/callback-result",
+    "browser-react/float64/reviewed-ir/field",
+    "browser-react/float64/reviewed-ir/parameter",
+    "browser-react/float64/reviewed-ir/result",
+    "browser-react/int/ordinary-source/callback-parameter",
+    "browser-react/int/ordinary-source/callback-result",
+    "browser-react/int/ordinary-source/field",
+    "browser-react/int/ordinary-source/parameter",
+    "browser-react/int/ordinary-source/result",
+    "browser-react/int/reviewed-ir/callback-parameter",
+    "browser-react/int/reviewed-ir/callback-result",
+    "browser-react/int/reviewed-ir/field",
+    "browser-react/int/reviewed-ir/parameter",
+    "browser-react/int/reviewed-ir/result",
+    "browser-react/int16/ordinary-source/callback-parameter",
+    "browser-react/int16/ordinary-source/callback-result",
+    "browser-react/int16/ordinary-source/field",
+    "browser-react/int16/ordinary-source/parameter",
+    "browser-react/int16/ordinary-source/result",
+    "browser-react/int16/reviewed-ir/callback-parameter",
+    "browser-react/int16/reviewed-ir/callback-result",
+    "browser-react/int16/reviewed-ir/field",
+    "browser-react/int16/reviewed-ir/parameter",
+    "browser-react/int16/reviewed-ir/result",
+    "browser-react/int32/ordinary-source/callback-parameter",
+    "browser-react/int32/ordinary-source/callback-result",
+    "browser-react/int32/ordinary-source/field",
+    "browser-react/int32/ordinary-source/parameter",
+    "browser-react/int32/ordinary-source/result",
+    "browser-react/int32/reviewed-ir/callback-parameter",
+    "browser-react/int32/reviewed-ir/callback-result",
+    "browser-react/int32/reviewed-ir/field",
+    "browser-react/int32/reviewed-ir/parameter",
+    "browser-react/int32/reviewed-ir/result",
+    "browser-react/int64/ordinary-source/callback-parameter",
+    "browser-react/int64/ordinary-source/callback-result",
+    "browser-react/int64/ordinary-source/field",
+    "browser-react/int64/ordinary-source/parameter",
+    "browser-react/int64/ordinary-source/result",
+    "browser-react/int64/reviewed-ir/callback-parameter",
+    "browser-react/int64/reviewed-ir/callback-result",
+    "browser-react/int64/reviewed-ir/field",
+    "browser-react/int64/reviewed-ir/parameter",
+    "browser-react/int64/reviewed-ir/result",
+    "browser-react/int8/ordinary-source/callback-parameter",
+    "browser-react/int8/ordinary-source/callback-result",
+    "browser-react/int8/ordinary-source/field",
+    "browser-react/int8/ordinary-source/parameter",
+    "browser-react/int8/ordinary-source/result",
+    "browser-react/int8/reviewed-ir/callback-parameter",
+    "browser-react/int8/reviewed-ir/callback-result",
+    "browser-react/int8/reviewed-ir/field",
+    "browser-react/int8/reviewed-ir/parameter",
+    "browser-react/int8/reviewed-ir/result",
+    "browser-react/isize/ordinary-source/callback-parameter",
+    "browser-react/isize/ordinary-source/callback-result",
+    "browser-react/isize/ordinary-source/field",
+    "browser-react/isize/ordinary-source/parameter",
+    "browser-react/isize/ordinary-source/result",
+    "browser-react/isize/reviewed-ir/callback-parameter",
+    "browser-react/isize/reviewed-ir/callback-result",
+    "browser-react/isize/reviewed-ir/field",
+    "browser-react/isize/reviewed-ir/parameter",
+    "browser-react/isize/reviewed-ir/result",
+    "browser-react/list/ordinary-source/callback-parameter",
+    "browser-react/list/ordinary-source/callback-result",
+    "browser-react/list/ordinary-source/parameter",
+    "browser-react/list/ordinary-source/result",
+    "browser-react/list/reviewed-ir/callback-parameter",
+    "browser-react/list/reviewed-ir/callback-result",
+    "browser-react/list/reviewed-ir/parameter",
+    "browser-react/list/reviewed-ir/result",
+    "browser-react/nat/ordinary-source/callback-parameter",
+    "browser-react/nat/ordinary-source/callback-result",
+    "browser-react/nat/ordinary-source/field",
+    "browser-react/nat/ordinary-source/parameter",
+    "browser-react/nat/ordinary-source/result",
+    "browser-react/nat/reviewed-ir/callback-parameter",
+    "browser-react/nat/reviewed-ir/callback-result",
+    "browser-react/nat/reviewed-ir/field",
+    "browser-react/nat/reviewed-ir/parameter",
+    "browser-react/nat/reviewed-ir/result",
+    "browser-react/option/ordinary-source/callback-parameter",
+    "browser-react/option/ordinary-source/callback-result",
+    "browser-react/option/ordinary-source/parameter",
+    "browser-react/option/ordinary-source/result",
+    "browser-react/option/reviewed-ir/callback-parameter",
+    "browser-react/option/reviewed-ir/callback-result",
+    "browser-react/option/reviewed-ir/parameter",
+    "browser-react/option/reviewed-ir/result",
+    "browser-react/record/ordinary-source/callback-parameter",
+    "browser-react/record/ordinary-source/callback-result",
+    "browser-react/record/ordinary-source/field",
+    "browser-react/record/ordinary-source/parameter",
+    "browser-react/record/ordinary-source/result",
+    "browser-react/record/reviewed-ir/callback-parameter",
+    "browser-react/record/reviewed-ir/callback-result",
+    "browser-react/record/reviewed-ir/field",
+    "browser-react/record/reviewed-ir/parameter",
+    "browser-react/record/reviewed-ir/result",
+    "browser-react/recursive/ordinary-source/callback-parameter",
+    "browser-react/recursive/ordinary-source/callback-result",
+    "browser-react/recursive/ordinary-source/parameter",
+    "browser-react/recursive/ordinary-source/result",
+    "browser-react/recursive/reviewed-ir/callback-parameter",
+    "browser-react/recursive/reviewed-ir/callback-result",
+    "browser-react/recursive/reviewed-ir/parameter",
+    "browser-react/recursive/reviewed-ir/result",
+    "browser-react/result/ordinary-source/callback-parameter",
+    "browser-react/result/ordinary-source/callback-result",
+    "browser-react/result/ordinary-source/parameter",
+    "browser-react/result/ordinary-source/result",
+    "browser-react/result/reviewed-ir/callback-parameter",
+    "browser-react/result/reviewed-ir/callback-result",
+    "browser-react/result/reviewed-ir/parameter",
+    "browser-react/result/reviewed-ir/result",
+    "browser-react/string/ordinary-source/callback-parameter",
+    "browser-react/string/ordinary-source/callback-result",
+    "browser-react/string/ordinary-source/field",
+    "browser-react/string/ordinary-source/parameter",
+    "browser-react/string/ordinary-source/result",
+    "browser-react/string/reviewed-ir/callback-parameter",
+    "browser-react/string/reviewed-ir/callback-result",
+    "browser-react/string/reviewed-ir/field",
+    "browser-react/string/reviewed-ir/parameter",
+    "browser-react/string/reviewed-ir/result",
+    "browser-react/tuple/ordinary-source/callback-parameter",
+    "browser-react/tuple/ordinary-source/callback-result",
+    "browser-react/tuple/ordinary-source/parameter",
+    "browser-react/tuple/ordinary-source/result",
+    "browser-react/tuple/reviewed-ir/callback-parameter",
+    "browser-react/tuple/reviewed-ir/callback-result",
+    "browser-react/tuple/reviewed-ir/parameter",
+    "browser-react/tuple/reviewed-ir/result",
+    "browser-react/uint16/ordinary-source/callback-parameter",
+    "browser-react/uint16/ordinary-source/callback-result",
+    "browser-react/uint16/ordinary-source/field",
+    "browser-react/uint16/ordinary-source/parameter",
+    "browser-react/uint16/ordinary-source/result",
+    "browser-react/uint16/reviewed-ir/callback-parameter",
+    "browser-react/uint16/reviewed-ir/callback-result",
+    "browser-react/uint16/reviewed-ir/field",
+    "browser-react/uint16/reviewed-ir/parameter",
+    "browser-react/uint16/reviewed-ir/result",
+    "browser-react/uint32/ordinary-source/callback-parameter",
+    "browser-react/uint32/ordinary-source/callback-result",
+    "browser-react/uint32/ordinary-source/field",
+    "browser-react/uint32/ordinary-source/parameter",
+    "browser-react/uint32/ordinary-source/result",
+    "browser-react/uint32/reviewed-ir/callback-parameter",
+    "browser-react/uint32/reviewed-ir/callback-result",
+    "browser-react/uint32/reviewed-ir/field",
+    "browser-react/uint32/reviewed-ir/parameter",
+    "browser-react/uint32/reviewed-ir/result",
+    "browser-react/uint64/ordinary-source/callback-parameter",
+    "browser-react/uint64/ordinary-source/callback-result",
+    "browser-react/uint64/ordinary-source/field",
+    "browser-react/uint64/ordinary-source/parameter",
+    "browser-react/uint64/ordinary-source/result",
+    "browser-react/uint64/reviewed-ir/callback-parameter",
+    "browser-react/uint64/reviewed-ir/callback-result",
+    "browser-react/uint64/reviewed-ir/field",
+    "browser-react/uint64/reviewed-ir/parameter",
+    "browser-react/uint64/reviewed-ir/result",
+    "browser-react/uint8/ordinary-source/callback-parameter",
+    "browser-react/uint8/ordinary-source/callback-result",
+    "browser-react/uint8/ordinary-source/field",
+    "browser-react/uint8/ordinary-source/parameter",
+    "browser-react/uint8/ordinary-source/result",
+    "browser-react/uint8/reviewed-ir/callback-parameter",
+    "browser-react/uint8/reviewed-ir/callback-result",
+    "browser-react/uint8/reviewed-ir/field",
+    "browser-react/uint8/reviewed-ir/parameter",
+    "browser-react/uint8/reviewed-ir/result",
+    "browser-react/unit/ordinary-source/callback-parameter",
+    "browser-react/unit/ordinary-source/callback-result",
+    "browser-react/unit/ordinary-source/field",
+    "browser-react/unit/ordinary-source/parameter",
+    "browser-react/unit/ordinary-source/result",
+    "browser-react/unit/reviewed-ir/callback-parameter",
+    "browser-react/unit/reviewed-ir/callback-result",
+    "browser-react/unit/reviewed-ir/field",
+    "browser-react/unit/reviewed-ir/parameter",
+    "browser-react/unit/reviewed-ir/result",
+    "browser-react/usize/ordinary-source/callback-parameter",
+    "browser-react/usize/ordinary-source/callback-result",
+    "browser-react/usize/ordinary-source/field",
+    "browser-react/usize/ordinary-source/parameter",
+    "browser-react/usize/ordinary-source/result",
+    "browser-react/usize/reviewed-ir/callback-parameter",
+    "browser-react/usize/reviewed-ir/callback-result",
+    "browser-react/usize/reviewed-ir/field",
+    "browser-react/usize/reviewed-ir/parameter",
+    "browser-react/usize/reviewed-ir/result",
+    "browser-react/variant/ordinary-source/callback-parameter",
+    "browser-react/variant/ordinary-source/callback-result",
+    "browser-react/variant/ordinary-source/parameter",
+    "browser-react/variant/ordinary-source/result",
+    "browser-react/variant/reviewed-ir/callback-parameter",
+    "browser-react/variant/reviewed-ir/callback-result",
+    "browser-react/variant/reviewed-ir/parameter",
+    "browser-react/variant/reviewed-ir/result",
+    "browser-worker/alias/ordinary-source/callback-parameter",
+    "browser-worker/alias/ordinary-source/callback-result",
+    "browser-worker/alias/ordinary-source/parameter",
+    "browser-worker/alias/ordinary-source/result",
+    "browser-worker/alias/reviewed-ir/callback-parameter",
+    "browser-worker/alias/reviewed-ir/callback-result",
+    "browser-worker/alias/reviewed-ir/parameter",
+    "browser-worker/alias/reviewed-ir/result",
+    "browser-worker/array/ordinary-source/callback-parameter",
+    "browser-worker/array/ordinary-source/callback-result",
+    "browser-worker/array/ordinary-source/field",
+    "browser-worker/array/ordinary-source/parameter",
+    "browser-worker/array/ordinary-source/result",
+    "browser-worker/array/reviewed-ir/callback-parameter",
+    "browser-worker/array/reviewed-ir/callback-result",
+    "browser-worker/array/reviewed-ir/field",
+    "browser-worker/array/reviewed-ir/parameter",
+    "browser-worker/array/reviewed-ir/result",
+    "browser-worker/bool/ordinary-source/callback-parameter",
+    "browser-worker/bool/ordinary-source/callback-result",
+    "browser-worker/bool/ordinary-source/field",
+    "browser-worker/bool/ordinary-source/parameter",
+    "browser-worker/bool/ordinary-source/result",
+    "browser-worker/bool/reviewed-ir/callback-parameter",
+    "browser-worker/bool/reviewed-ir/callback-result",
+    "browser-worker/bool/reviewed-ir/field",
+    "browser-worker/bool/reviewed-ir/parameter",
+    "browser-worker/bool/reviewed-ir/result",
+    "browser-worker/bytes/ordinary-source/callback-parameter",
+    "browser-worker/bytes/ordinary-source/callback-result",
+    "browser-worker/bytes/ordinary-source/field",
+    "browser-worker/bytes/ordinary-source/parameter",
+    "browser-worker/bytes/ordinary-source/result",
+    "browser-worker/bytes/reviewed-ir/callback-parameter",
+    "browser-worker/bytes/reviewed-ir/callback-result",
+    "browser-worker/bytes/reviewed-ir/field",
+    "browser-worker/bytes/reviewed-ir/parameter",
+    "browser-worker/bytes/reviewed-ir/result",
+    "browser-worker/char/ordinary-source/callback-parameter",
+    "browser-worker/char/ordinary-source/callback-result",
+    "browser-worker/char/ordinary-source/field",
+    "browser-worker/char/ordinary-source/parameter",
+    "browser-worker/char/ordinary-source/result",
+    "browser-worker/char/reviewed-ir/callback-parameter",
+    "browser-worker/char/reviewed-ir/callback-result",
+    "browser-worker/char/reviewed-ir/field",
+    "browser-worker/char/reviewed-ir/parameter",
+    "browser-worker/char/reviewed-ir/result",
+    "browser-worker/float32/ordinary-source/callback-parameter",
+    "browser-worker/float32/ordinary-source/callback-result",
+    "browser-worker/float32/ordinary-source/field",
+    "browser-worker/float32/ordinary-source/parameter",
+    "browser-worker/float32/ordinary-source/result",
+    "browser-worker/float32/reviewed-ir/callback-parameter",
+    "browser-worker/float32/reviewed-ir/callback-result",
+    "browser-worker/float32/reviewed-ir/field",
+    "browser-worker/float32/reviewed-ir/parameter",
+    "browser-worker/float32/reviewed-ir/result",
+    "browser-worker/float64/ordinary-source/callback-parameter",
+    "browser-worker/float64/ordinary-source/callback-result",
+    "browser-worker/float64/ordinary-source/field",
+    "browser-worker/float64/ordinary-source/parameter",
+    "browser-worker/float64/ordinary-source/result",
+    "browser-worker/float64/reviewed-ir/callback-parameter",
+    "browser-worker/float64/reviewed-ir/callback-result",
+    "browser-worker/float64/reviewed-ir/field",
+    "browser-worker/float64/reviewed-ir/parameter",
+    "browser-worker/float64/reviewed-ir/result",
+    "browser-worker/int/ordinary-source/callback-parameter",
+    "browser-worker/int/ordinary-source/callback-result",
+    "browser-worker/int/ordinary-source/field",
+    "browser-worker/int/ordinary-source/parameter",
+    "browser-worker/int/ordinary-source/result",
+    "browser-worker/int/reviewed-ir/callback-parameter",
+    "browser-worker/int/reviewed-ir/callback-result",
+    "browser-worker/int/reviewed-ir/field",
+    "browser-worker/int/reviewed-ir/parameter",
+    "browser-worker/int/reviewed-ir/result",
+    "browser-worker/int16/ordinary-source/callback-parameter",
+    "browser-worker/int16/ordinary-source/callback-result",
+    "browser-worker/int16/ordinary-source/field",
+    "browser-worker/int16/ordinary-source/parameter",
+    "browser-worker/int16/ordinary-source/result",
+    "browser-worker/int16/reviewed-ir/callback-parameter",
+    "browser-worker/int16/reviewed-ir/callback-result",
+    "browser-worker/int16/reviewed-ir/field",
+    "browser-worker/int16/reviewed-ir/parameter",
+    "browser-worker/int16/reviewed-ir/result",
+    "browser-worker/int32/ordinary-source/callback-parameter",
+    "browser-worker/int32/ordinary-source/callback-result",
+    "browser-worker/int32/ordinary-source/field",
+    "browser-worker/int32/ordinary-source/parameter",
+    "browser-worker/int32/ordinary-source/result",
+    "browser-worker/int32/reviewed-ir/callback-parameter",
+    "browser-worker/int32/reviewed-ir/callback-result",
+    "browser-worker/int32/reviewed-ir/field",
+    "browser-worker/int32/reviewed-ir/parameter",
+    "browser-worker/int32/reviewed-ir/result",
+    "browser-worker/int64/ordinary-source/callback-parameter",
+    "browser-worker/int64/ordinary-source/callback-result",
+    "browser-worker/int64/ordinary-source/field",
+    "browser-worker/int64/ordinary-source/parameter",
+    "browser-worker/int64/ordinary-source/result",
+    "browser-worker/int64/reviewed-ir/callback-parameter",
+    "browser-worker/int64/reviewed-ir/callback-result",
+    "browser-worker/int64/reviewed-ir/field",
+    "browser-worker/int64/reviewed-ir/parameter",
+    "browser-worker/int64/reviewed-ir/result",
+    "browser-worker/int8/ordinary-source/callback-parameter",
+    "browser-worker/int8/ordinary-source/callback-result",
+    "browser-worker/int8/ordinary-source/field",
+    "browser-worker/int8/ordinary-source/parameter",
+    "browser-worker/int8/ordinary-source/result",
+    "browser-worker/int8/reviewed-ir/callback-parameter",
+    "browser-worker/int8/reviewed-ir/callback-result",
+    "browser-worker/int8/reviewed-ir/field",
+    "browser-worker/int8/reviewed-ir/parameter",
+    "browser-worker/int8/reviewed-ir/result",
+    "browser-worker/isize/ordinary-source/callback-parameter",
+    "browser-worker/isize/ordinary-source/callback-result",
+    "browser-worker/isize/ordinary-source/field",
+    "browser-worker/isize/ordinary-source/parameter",
+    "browser-worker/isize/ordinary-source/result",
+    "browser-worker/isize/reviewed-ir/callback-parameter",
+    "browser-worker/isize/reviewed-ir/callback-result",
+    "browser-worker/isize/reviewed-ir/field",
+    "browser-worker/isize/reviewed-ir/parameter",
+    "browser-worker/isize/reviewed-ir/result",
+    "browser-worker/list/ordinary-source/callback-parameter",
+    "browser-worker/list/ordinary-source/callback-result",
+    "browser-worker/list/ordinary-source/parameter",
+    "browser-worker/list/ordinary-source/result",
+    "browser-worker/list/reviewed-ir/callback-parameter",
+    "browser-worker/list/reviewed-ir/callback-result",
+    "browser-worker/list/reviewed-ir/parameter",
+    "browser-worker/list/reviewed-ir/result",
+    "browser-worker/nat/ordinary-source/callback-parameter",
+    "browser-worker/nat/ordinary-source/callback-result",
+    "browser-worker/nat/ordinary-source/field",
+    "browser-worker/nat/ordinary-source/parameter",
+    "browser-worker/nat/ordinary-source/result",
+    "browser-worker/nat/reviewed-ir/callback-parameter",
+    "browser-worker/nat/reviewed-ir/callback-result",
+    "browser-worker/nat/reviewed-ir/field",
+    "browser-worker/nat/reviewed-ir/parameter",
+    "browser-worker/nat/reviewed-ir/result",
+    "browser-worker/option/ordinary-source/callback-parameter",
+    "browser-worker/option/ordinary-source/callback-result",
+    "browser-worker/option/ordinary-source/parameter",
+    "browser-worker/option/ordinary-source/result",
+    "browser-worker/option/reviewed-ir/callback-parameter",
+    "browser-worker/option/reviewed-ir/callback-result",
+    "browser-worker/option/reviewed-ir/parameter",
+    "browser-worker/option/reviewed-ir/result",
+    "browser-worker/record/ordinary-source/callback-parameter",
+    "browser-worker/record/ordinary-source/callback-result",
+    "browser-worker/record/ordinary-source/field",
+    "browser-worker/record/ordinary-source/parameter",
+    "browser-worker/record/ordinary-source/result",
+    "browser-worker/record/reviewed-ir/callback-parameter",
+    "browser-worker/record/reviewed-ir/callback-result",
+    "browser-worker/record/reviewed-ir/field",
+    "browser-worker/record/reviewed-ir/parameter",
+    "browser-worker/record/reviewed-ir/result",
+    "browser-worker/recursive/ordinary-source/callback-parameter",
+    "browser-worker/recursive/ordinary-source/callback-result",
+    "browser-worker/recursive/ordinary-source/parameter",
+    "browser-worker/recursive/ordinary-source/result",
+    "browser-worker/recursive/reviewed-ir/callback-parameter",
+    "browser-worker/recursive/reviewed-ir/callback-result",
+    "browser-worker/recursive/reviewed-ir/parameter",
+    "browser-worker/recursive/reviewed-ir/result",
+    "browser-worker/result/ordinary-source/callback-parameter",
+    "browser-worker/result/ordinary-source/callback-result",
+    "browser-worker/result/ordinary-source/parameter",
+    "browser-worker/result/ordinary-source/result",
+    "browser-worker/result/reviewed-ir/callback-parameter",
+    "browser-worker/result/reviewed-ir/callback-result",
+    "browser-worker/result/reviewed-ir/parameter",
+    "browser-worker/result/reviewed-ir/result",
+    "browser-worker/string/ordinary-source/callback-parameter",
+    "browser-worker/string/ordinary-source/callback-result",
+    "browser-worker/string/ordinary-source/field",
+    "browser-worker/string/ordinary-source/parameter",
+    "browser-worker/string/ordinary-source/result",
+    "browser-worker/string/reviewed-ir/callback-parameter",
+    "browser-worker/string/reviewed-ir/callback-result",
+    "browser-worker/string/reviewed-ir/field",
+    "browser-worker/string/reviewed-ir/parameter",
+    "browser-worker/string/reviewed-ir/result",
+    "browser-worker/tuple/ordinary-source/callback-parameter",
+    "browser-worker/tuple/ordinary-source/callback-result",
+    "browser-worker/tuple/ordinary-source/parameter",
+    "browser-worker/tuple/ordinary-source/result",
+    "browser-worker/tuple/reviewed-ir/callback-parameter",
+    "browser-worker/tuple/reviewed-ir/callback-result",
+    "browser-worker/tuple/reviewed-ir/parameter",
+    "browser-worker/tuple/reviewed-ir/result",
+    "browser-worker/uint16/ordinary-source/callback-parameter",
+    "browser-worker/uint16/ordinary-source/callback-result",
+    "browser-worker/uint16/ordinary-source/field",
+    "browser-worker/uint16/ordinary-source/parameter",
+    "browser-worker/uint16/ordinary-source/result",
+    "browser-worker/uint16/reviewed-ir/callback-parameter",
+    "browser-worker/uint16/reviewed-ir/callback-result",
+    "browser-worker/uint16/reviewed-ir/field",
+    "browser-worker/uint16/reviewed-ir/parameter",
+    "browser-worker/uint16/reviewed-ir/result",
+    "browser-worker/uint32/ordinary-source/callback-parameter",
+    "browser-worker/uint32/ordinary-source/callback-result",
+    "browser-worker/uint32/ordinary-source/field",
+    "browser-worker/uint32/ordinary-source/parameter",
+    "browser-worker/uint32/ordinary-source/result",
+    "browser-worker/uint32/reviewed-ir/callback-parameter",
+    "browser-worker/uint32/reviewed-ir/callback-result",
+    "browser-worker/uint32/reviewed-ir/field",
+    "browser-worker/uint32/reviewed-ir/parameter",
+    "browser-worker/uint32/reviewed-ir/result",
+    "browser-worker/uint64/ordinary-source/callback-parameter",
+    "browser-worker/uint64/ordinary-source/callback-result",
+    "browser-worker/uint64/ordinary-source/field",
+    "browser-worker/uint64/ordinary-source/parameter",
+    "browser-worker/uint64/ordinary-source/result",
+    "browser-worker/uint64/reviewed-ir/callback-parameter",
+    "browser-worker/uint64/reviewed-ir/callback-result",
+    "browser-worker/uint64/reviewed-ir/field",
+    "browser-worker/uint64/reviewed-ir/parameter",
+    "browser-worker/uint64/reviewed-ir/result",
+    "browser-worker/uint8/ordinary-source/callback-parameter",
+    "browser-worker/uint8/ordinary-source/callback-result",
+    "browser-worker/uint8/ordinary-source/field",
+    "browser-worker/uint8/ordinary-source/parameter",
+    "browser-worker/uint8/ordinary-source/result",
+    "browser-worker/uint8/reviewed-ir/callback-parameter",
+    "browser-worker/uint8/reviewed-ir/callback-result",
+    "browser-worker/uint8/reviewed-ir/field",
+    "browser-worker/uint8/reviewed-ir/parameter",
+    "browser-worker/uint8/reviewed-ir/result",
+    "browser-worker/unit/ordinary-source/callback-parameter",
+    "browser-worker/unit/ordinary-source/callback-result",
+    "browser-worker/unit/ordinary-source/field",
+    "browser-worker/unit/ordinary-source/parameter",
+    "browser-worker/unit/ordinary-source/result",
+    "browser-worker/unit/reviewed-ir/callback-parameter",
+    "browser-worker/unit/reviewed-ir/callback-result",
+    "browser-worker/unit/reviewed-ir/field",
+    "browser-worker/unit/reviewed-ir/parameter",
+    "browser-worker/unit/reviewed-ir/result",
+    "browser-worker/usize/ordinary-source/callback-parameter",
+    "browser-worker/usize/ordinary-source/callback-result",
+    "browser-worker/usize/ordinary-source/field",
+    "browser-worker/usize/ordinary-source/parameter",
+    "browser-worker/usize/ordinary-source/result",
+    "browser-worker/usize/reviewed-ir/callback-parameter",
+    "browser-worker/usize/reviewed-ir/callback-result",
+    "browser-worker/usize/reviewed-ir/field",
+    "browser-worker/usize/reviewed-ir/parameter",
+    "browser-worker/usize/reviewed-ir/result",
+    "browser-worker/variant/ordinary-source/callback-parameter",
+    "browser-worker/variant/ordinary-source/callback-result",
+    "browser-worker/variant/ordinary-source/parameter",
+    "browser-worker/variant/ordinary-source/result",
+    "browser-worker/variant/reviewed-ir/callback-parameter",
+    "browser-worker/variant/reviewed-ir/callback-result",
+    "browser-worker/variant/reviewed-ir/parameter",
+    "browser-worker/variant/reviewed-ir/result",
+    "node-javascript/alias/ordinary-source/callback-parameter",
+    "node-javascript/alias/ordinary-source/callback-result",
+    "node-javascript/alias/ordinary-source/parameter",
+    "node-javascript/alias/ordinary-source/result",
+    "node-javascript/alias/reviewed-ir/callback-parameter",
+    "node-javascript/alias/reviewed-ir/callback-result",
+    "node-javascript/alias/reviewed-ir/parameter",
+    "node-javascript/alias/reviewed-ir/result",
+    "node-javascript/array/ordinary-source/callback-parameter",
+    "node-javascript/array/ordinary-source/callback-result",
+    "node-javascript/array/ordinary-source/field",
+    "node-javascript/array/ordinary-source/parameter",
+    "node-javascript/array/ordinary-source/result",
+    "node-javascript/array/reviewed-ir/callback-parameter",
+    "node-javascript/array/reviewed-ir/callback-result",
+    "node-javascript/array/reviewed-ir/field",
+    "node-javascript/array/reviewed-ir/parameter",
+    "node-javascript/array/reviewed-ir/result",
+    "node-javascript/bool/ordinary-source/callback-parameter",
+    "node-javascript/bool/ordinary-source/callback-result",
+    "node-javascript/bool/ordinary-source/field",
+    "node-javascript/bool/ordinary-source/parameter",
+    "node-javascript/bool/ordinary-source/result",
+    "node-javascript/bool/reviewed-ir/callback-parameter",
+    "node-javascript/bool/reviewed-ir/callback-result",
+    "node-javascript/bool/reviewed-ir/field",
+    "node-javascript/bool/reviewed-ir/parameter",
+    "node-javascript/bool/reviewed-ir/result",
+    "node-javascript/bytes/ordinary-source/callback-parameter",
+    "node-javascript/bytes/ordinary-source/callback-result",
+    "node-javascript/bytes/ordinary-source/field",
+    "node-javascript/bytes/ordinary-source/parameter",
+    "node-javascript/bytes/ordinary-source/result",
+    "node-javascript/bytes/reviewed-ir/callback-parameter",
+    "node-javascript/bytes/reviewed-ir/callback-result",
+    "node-javascript/bytes/reviewed-ir/field",
+    "node-javascript/bytes/reviewed-ir/parameter",
+    "node-javascript/bytes/reviewed-ir/result",
+    "node-javascript/char/ordinary-source/callback-parameter",
+    "node-javascript/char/ordinary-source/callback-result",
+    "node-javascript/char/ordinary-source/field",
+    "node-javascript/char/ordinary-source/parameter",
+    "node-javascript/char/ordinary-source/result",
+    "node-javascript/char/reviewed-ir/callback-parameter",
+    "node-javascript/char/reviewed-ir/callback-result",
+    "node-javascript/char/reviewed-ir/field",
+    "node-javascript/char/reviewed-ir/parameter",
+    "node-javascript/char/reviewed-ir/result",
+    "node-javascript/float32/ordinary-source/callback-parameter",
+    "node-javascript/float32/ordinary-source/callback-result",
+    "node-javascript/float32/ordinary-source/field",
+    "node-javascript/float32/ordinary-source/parameter",
+    "node-javascript/float32/ordinary-source/result",
+    "node-javascript/float32/reviewed-ir/callback-parameter",
+    "node-javascript/float32/reviewed-ir/callback-result",
+    "node-javascript/float32/reviewed-ir/field",
+    "node-javascript/float32/reviewed-ir/parameter",
+    "node-javascript/float32/reviewed-ir/result",
+    "node-javascript/float64/ordinary-source/callback-parameter",
+    "node-javascript/float64/ordinary-source/callback-result",
+    "node-javascript/float64/ordinary-source/field",
+    "node-javascript/float64/ordinary-source/parameter",
+    "node-javascript/float64/ordinary-source/result",
+    "node-javascript/float64/reviewed-ir/callback-parameter",
+    "node-javascript/float64/reviewed-ir/callback-result",
+    "node-javascript/float64/reviewed-ir/field",
+    "node-javascript/float64/reviewed-ir/parameter",
+    "node-javascript/float64/reviewed-ir/result",
+    "node-javascript/int/ordinary-source/callback-parameter",
+    "node-javascript/int/ordinary-source/callback-result",
+    "node-javascript/int/ordinary-source/field",
+    "node-javascript/int/ordinary-source/parameter",
+    "node-javascript/int/ordinary-source/result",
+    "node-javascript/int/reviewed-ir/callback-parameter",
+    "node-javascript/int/reviewed-ir/callback-result",
+    "node-javascript/int/reviewed-ir/field",
+    "node-javascript/int/reviewed-ir/parameter",
+    "node-javascript/int/reviewed-ir/result",
+    "node-javascript/int16/ordinary-source/callback-parameter",
+    "node-javascript/int16/ordinary-source/callback-result",
+    "node-javascript/int16/ordinary-source/field",
+    "node-javascript/int16/ordinary-source/parameter",
+    "node-javascript/int16/ordinary-source/result",
+    "node-javascript/int16/reviewed-ir/callback-parameter",
+    "node-javascript/int16/reviewed-ir/callback-result",
+    "node-javascript/int16/reviewed-ir/field",
+    "node-javascript/int16/reviewed-ir/parameter",
+    "node-javascript/int16/reviewed-ir/result",
+    "node-javascript/int32/ordinary-source/callback-parameter",
+    "node-javascript/int32/ordinary-source/callback-result",
+    "node-javascript/int32/ordinary-source/field",
+    "node-javascript/int32/ordinary-source/parameter",
+    "node-javascript/int32/ordinary-source/result",
+    "node-javascript/int32/reviewed-ir/callback-parameter",
+    "node-javascript/int32/reviewed-ir/callback-result",
+    "node-javascript/int32/reviewed-ir/field",
+    "node-javascript/int32/reviewed-ir/parameter",
+    "node-javascript/int32/reviewed-ir/result",
+    "node-javascript/int64/ordinary-source/callback-parameter",
+    "node-javascript/int64/ordinary-source/callback-result",
+    "node-javascript/int64/ordinary-source/field",
+    "node-javascript/int64/ordinary-source/parameter",
+    "node-javascript/int64/ordinary-source/result",
+    "node-javascript/int64/reviewed-ir/callback-parameter",
+    "node-javascript/int64/reviewed-ir/callback-result",
+    "node-javascript/int64/reviewed-ir/field",
+    "node-javascript/int64/reviewed-ir/parameter",
+    "node-javascript/int64/reviewed-ir/result",
+    "node-javascript/int8/ordinary-source/callback-parameter",
+    "node-javascript/int8/ordinary-source/callback-result",
+    "node-javascript/int8/ordinary-source/field",
+    "node-javascript/int8/ordinary-source/parameter",
+    "node-javascript/int8/ordinary-source/result",
+    "node-javascript/int8/reviewed-ir/callback-parameter",
+    "node-javascript/int8/reviewed-ir/callback-result",
+    "node-javascript/int8/reviewed-ir/field",
+    "node-javascript/int8/reviewed-ir/parameter",
+    "node-javascript/int8/reviewed-ir/result",
+    "node-javascript/isize/ordinary-source/callback-parameter",
+    "node-javascript/isize/ordinary-source/callback-result",
+    "node-javascript/isize/ordinary-source/field",
+    "node-javascript/isize/ordinary-source/parameter",
+    "node-javascript/isize/ordinary-source/result",
+    "node-javascript/isize/reviewed-ir/callback-parameter",
+    "node-javascript/isize/reviewed-ir/callback-result",
+    "node-javascript/isize/reviewed-ir/field",
+    "node-javascript/isize/reviewed-ir/parameter",
+    "node-javascript/isize/reviewed-ir/result",
+    "node-javascript/list/ordinary-source/callback-parameter",
+    "node-javascript/list/ordinary-source/callback-result",
+    "node-javascript/list/ordinary-source/parameter",
+    "node-javascript/list/ordinary-source/result",
+    "node-javascript/list/reviewed-ir/callback-parameter",
+    "node-javascript/list/reviewed-ir/callback-result",
+    "node-javascript/list/reviewed-ir/parameter",
+    "node-javascript/list/reviewed-ir/result",
+    "node-javascript/nat/ordinary-source/callback-parameter",
+    "node-javascript/nat/ordinary-source/callback-result",
+    "node-javascript/nat/ordinary-source/field",
+    "node-javascript/nat/ordinary-source/parameter",
+    "node-javascript/nat/ordinary-source/result",
+    "node-javascript/nat/reviewed-ir/callback-parameter",
+    "node-javascript/nat/reviewed-ir/callback-result",
+    "node-javascript/nat/reviewed-ir/field",
+    "node-javascript/nat/reviewed-ir/parameter",
+    "node-javascript/nat/reviewed-ir/result",
+    "node-javascript/option/ordinary-source/callback-parameter",
+    "node-javascript/option/ordinary-source/callback-result",
+    "node-javascript/option/ordinary-source/parameter",
+    "node-javascript/option/ordinary-source/result",
+    "node-javascript/option/reviewed-ir/callback-parameter",
+    "node-javascript/option/reviewed-ir/callback-result",
+    "node-javascript/option/reviewed-ir/parameter",
+    "node-javascript/option/reviewed-ir/result",
+    "node-javascript/record/ordinary-source/callback-parameter",
+    "node-javascript/record/ordinary-source/callback-result",
+    "node-javascript/record/ordinary-source/field",
+    "node-javascript/record/ordinary-source/parameter",
+    "node-javascript/record/ordinary-source/result",
+    "node-javascript/record/reviewed-ir/callback-parameter",
+    "node-javascript/record/reviewed-ir/callback-result",
+    "node-javascript/record/reviewed-ir/field",
+    "node-javascript/record/reviewed-ir/parameter",
+    "node-javascript/record/reviewed-ir/result",
+    "node-javascript/recursive/ordinary-source/callback-parameter",
+    "node-javascript/recursive/ordinary-source/callback-result",
+    "node-javascript/recursive/ordinary-source/parameter",
+    "node-javascript/recursive/ordinary-source/result",
+    "node-javascript/recursive/reviewed-ir/callback-parameter",
+    "node-javascript/recursive/reviewed-ir/callback-result",
+    "node-javascript/recursive/reviewed-ir/parameter",
+    "node-javascript/recursive/reviewed-ir/result",
+    "node-javascript/result/ordinary-source/callback-parameter",
+    "node-javascript/result/ordinary-source/callback-result",
+    "node-javascript/result/ordinary-source/parameter",
+    "node-javascript/result/ordinary-source/result",
+    "node-javascript/result/reviewed-ir/callback-parameter",
+    "node-javascript/result/reviewed-ir/callback-result",
+    "node-javascript/result/reviewed-ir/parameter",
+    "node-javascript/result/reviewed-ir/result",
+    "node-javascript/string/ordinary-source/callback-parameter",
+    "node-javascript/string/ordinary-source/callback-result",
+    "node-javascript/string/ordinary-source/field",
+    "node-javascript/string/ordinary-source/parameter",
+    "node-javascript/string/ordinary-source/result",
+    "node-javascript/string/reviewed-ir/callback-parameter",
+    "node-javascript/string/reviewed-ir/callback-result",
+    "node-javascript/string/reviewed-ir/field",
+    "node-javascript/string/reviewed-ir/parameter",
+    "node-javascript/string/reviewed-ir/result",
+    "node-javascript/tuple/ordinary-source/callback-parameter",
+    "node-javascript/tuple/ordinary-source/callback-result",
+    "node-javascript/tuple/ordinary-source/parameter",
+    "node-javascript/tuple/ordinary-source/result",
+    "node-javascript/tuple/reviewed-ir/callback-parameter",
+    "node-javascript/tuple/reviewed-ir/callback-result",
+    "node-javascript/tuple/reviewed-ir/parameter",
+    "node-javascript/tuple/reviewed-ir/result",
+    "node-javascript/uint16/ordinary-source/callback-parameter",
+    "node-javascript/uint16/ordinary-source/callback-result",
+    "node-javascript/uint16/ordinary-source/field",
+    "node-javascript/uint16/ordinary-source/parameter",
+    "node-javascript/uint16/ordinary-source/result",
+    "node-javascript/uint16/reviewed-ir/callback-parameter",
+    "node-javascript/uint16/reviewed-ir/callback-result",
+    "node-javascript/uint16/reviewed-ir/field",
+    "node-javascript/uint16/reviewed-ir/parameter",
+    "node-javascript/uint16/reviewed-ir/result",
+    "node-javascript/uint32/ordinary-source/callback-parameter",
+    "node-javascript/uint32/ordinary-source/callback-result",
+    "node-javascript/uint32/ordinary-source/field",
+    "node-javascript/uint32/ordinary-source/parameter",
+    "node-javascript/uint32/ordinary-source/result",
+    "node-javascript/uint32/reviewed-ir/callback-parameter",
+    "node-javascript/uint32/reviewed-ir/callback-result",
+    "node-javascript/uint32/reviewed-ir/field",
+    "node-javascript/uint32/reviewed-ir/parameter",
+    "node-javascript/uint32/reviewed-ir/result",
+    "node-javascript/uint64/ordinary-source/callback-parameter",
+    "node-javascript/uint64/ordinary-source/callback-result",
+    "node-javascript/uint64/ordinary-source/field",
+    "node-javascript/uint64/ordinary-source/parameter",
+    "node-javascript/uint64/ordinary-source/result",
+    "node-javascript/uint64/reviewed-ir/callback-parameter",
+    "node-javascript/uint64/reviewed-ir/callback-result",
+    "node-javascript/uint64/reviewed-ir/field",
+    "node-javascript/uint64/reviewed-ir/parameter",
+    "node-javascript/uint64/reviewed-ir/result",
+    "node-javascript/uint8/ordinary-source/callback-parameter",
+    "node-javascript/uint8/ordinary-source/callback-result",
+    "node-javascript/uint8/ordinary-source/field",
+    "node-javascript/uint8/ordinary-source/parameter",
+    "node-javascript/uint8/ordinary-source/result",
+    "node-javascript/uint8/reviewed-ir/callback-parameter",
+    "node-javascript/uint8/reviewed-ir/callback-result",
+    "node-javascript/uint8/reviewed-ir/field",
+    "node-javascript/uint8/reviewed-ir/parameter",
+    "node-javascript/uint8/reviewed-ir/result",
+    "node-javascript/unit/ordinary-source/callback-parameter",
+    "node-javascript/unit/ordinary-source/callback-result",
+    "node-javascript/unit/ordinary-source/field",
+    "node-javascript/unit/ordinary-source/parameter",
+    "node-javascript/unit/ordinary-source/result",
+    "node-javascript/unit/reviewed-ir/callback-parameter",
+    "node-javascript/unit/reviewed-ir/callback-result",
+    "node-javascript/unit/reviewed-ir/field",
+    "node-javascript/unit/reviewed-ir/parameter",
+    "node-javascript/unit/reviewed-ir/result",
+    "node-javascript/usize/ordinary-source/callback-parameter",
+    "node-javascript/usize/ordinary-source/callback-result",
+    "node-javascript/usize/ordinary-source/field",
+    "node-javascript/usize/ordinary-source/parameter",
+    "node-javascript/usize/ordinary-source/result",
+    "node-javascript/usize/reviewed-ir/callback-parameter",
+    "node-javascript/usize/reviewed-ir/callback-result",
+    "node-javascript/usize/reviewed-ir/field",
+    "node-javascript/usize/reviewed-ir/parameter",
+    "node-javascript/usize/reviewed-ir/result",
+    "node-javascript/variant/ordinary-source/callback-parameter",
+    "node-javascript/variant/ordinary-source/callback-result",
+    "node-javascript/variant/ordinary-source/parameter",
+    "node-javascript/variant/ordinary-source/result",
+    "node-javascript/variant/reviewed-ir/callback-parameter",
+    "node-javascript/variant/reviewed-ir/callback-result",
+    "node-javascript/variant/reviewed-ir/parameter",
+    "node-javascript/variant/reviewed-ir/result",
+    "node-typescript/alias/ordinary-source/callback-parameter",
+    "node-typescript/alias/ordinary-source/callback-result",
+    "node-typescript/alias/ordinary-source/parameter",
+    "node-typescript/alias/ordinary-source/result",
+    "node-typescript/alias/reviewed-ir/callback-parameter",
+    "node-typescript/alias/reviewed-ir/callback-result",
+    "node-typescript/alias/reviewed-ir/parameter",
+    "node-typescript/alias/reviewed-ir/result",
+    "node-typescript/array/ordinary-source/callback-parameter",
+    "node-typescript/array/ordinary-source/callback-result",
+    "node-typescript/array/ordinary-source/field",
+    "node-typescript/array/ordinary-source/parameter",
+    "node-typescript/array/ordinary-source/result",
+    "node-typescript/array/reviewed-ir/callback-parameter",
+    "node-typescript/array/reviewed-ir/callback-result",
+    "node-typescript/array/reviewed-ir/field",
+    "node-typescript/array/reviewed-ir/parameter",
+    "node-typescript/array/reviewed-ir/result",
+    "node-typescript/bool/ordinary-source/callback-parameter",
+    "node-typescript/bool/ordinary-source/callback-result",
+    "node-typescript/bool/ordinary-source/field",
+    "node-typescript/bool/ordinary-source/parameter",
+    "node-typescript/bool/ordinary-source/result",
+    "node-typescript/bool/reviewed-ir/callback-parameter",
+    "node-typescript/bool/reviewed-ir/callback-result",
+    "node-typescript/bool/reviewed-ir/field",
+    "node-typescript/bool/reviewed-ir/parameter",
+    "node-typescript/bool/reviewed-ir/result",
+    "node-typescript/bytes/ordinary-source/callback-parameter",
+    "node-typescript/bytes/ordinary-source/callback-result",
+    "node-typescript/bytes/ordinary-source/field",
+    "node-typescript/bytes/ordinary-source/parameter",
+    "node-typescript/bytes/ordinary-source/result",
+    "node-typescript/bytes/reviewed-ir/callback-parameter",
+    "node-typescript/bytes/reviewed-ir/callback-result",
+    "node-typescript/bytes/reviewed-ir/field",
+    "node-typescript/bytes/reviewed-ir/parameter",
+    "node-typescript/bytes/reviewed-ir/result",
+    "node-typescript/char/ordinary-source/callback-parameter",
+    "node-typescript/char/ordinary-source/callback-result",
+    "node-typescript/char/ordinary-source/field",
+    "node-typescript/char/ordinary-source/parameter",
+    "node-typescript/char/ordinary-source/result",
+    "node-typescript/char/reviewed-ir/callback-parameter",
+    "node-typescript/char/reviewed-ir/callback-result",
+    "node-typescript/char/reviewed-ir/field",
+    "node-typescript/char/reviewed-ir/parameter",
+    "node-typescript/char/reviewed-ir/result",
+    "node-typescript/float32/ordinary-source/callback-parameter",
+    "node-typescript/float32/ordinary-source/callback-result",
+    "node-typescript/float32/ordinary-source/field",
+    "node-typescript/float32/ordinary-source/parameter",
+    "node-typescript/float32/ordinary-source/result",
+    "node-typescript/float32/reviewed-ir/callback-parameter",
+    "node-typescript/float32/reviewed-ir/callback-result",
+    "node-typescript/float32/reviewed-ir/field",
+    "node-typescript/float32/reviewed-ir/parameter",
+    "node-typescript/float32/reviewed-ir/result",
+    "node-typescript/float64/ordinary-source/callback-parameter",
+    "node-typescript/float64/ordinary-source/callback-result",
+    "node-typescript/float64/ordinary-source/field",
+    "node-typescript/float64/ordinary-source/parameter",
+    "node-typescript/float64/ordinary-source/result",
+    "node-typescript/float64/reviewed-ir/callback-parameter",
+    "node-typescript/float64/reviewed-ir/callback-result",
+    "node-typescript/float64/reviewed-ir/field",
+    "node-typescript/float64/reviewed-ir/parameter",
+    "node-typescript/float64/reviewed-ir/result",
+    "node-typescript/int/ordinary-source/callback-parameter",
+    "node-typescript/int/ordinary-source/callback-result",
+    "node-typescript/int/ordinary-source/field",
+    "node-typescript/int/ordinary-source/parameter",
+    "node-typescript/int/ordinary-source/result",
+    "node-typescript/int/reviewed-ir/callback-parameter",
+    "node-typescript/int/reviewed-ir/callback-result",
+    "node-typescript/int/reviewed-ir/field",
+    "node-typescript/int/reviewed-ir/parameter",
+    "node-typescript/int/reviewed-ir/result",
+    "node-typescript/int16/ordinary-source/callback-parameter",
+    "node-typescript/int16/ordinary-source/callback-result",
+    "node-typescript/int16/ordinary-source/field",
+    "node-typescript/int16/ordinary-source/parameter",
+    "node-typescript/int16/ordinary-source/result",
+    "node-typescript/int16/reviewed-ir/callback-parameter",
+    "node-typescript/int16/reviewed-ir/callback-result",
+    "node-typescript/int16/reviewed-ir/field",
+    "node-typescript/int16/reviewed-ir/parameter",
+    "node-typescript/int16/reviewed-ir/result",
+    "node-typescript/int32/ordinary-source/callback-parameter",
+    "node-typescript/int32/ordinary-source/callback-result",
+    "node-typescript/int32/ordinary-source/field",
+    "node-typescript/int32/ordinary-source/parameter",
+    "node-typescript/int32/ordinary-source/result",
+    "node-typescript/int32/reviewed-ir/callback-parameter",
+    "node-typescript/int32/reviewed-ir/callback-result",
+    "node-typescript/int32/reviewed-ir/field",
+    "node-typescript/int32/reviewed-ir/parameter",
+    "node-typescript/int32/reviewed-ir/result",
+    "node-typescript/int64/ordinary-source/callback-parameter",
+    "node-typescript/int64/ordinary-source/callback-result",
+    "node-typescript/int64/ordinary-source/field",
+    "node-typescript/int64/ordinary-source/parameter",
+    "node-typescript/int64/ordinary-source/result",
+    "node-typescript/int64/reviewed-ir/callback-parameter",
+    "node-typescript/int64/reviewed-ir/callback-result",
+    "node-typescript/int64/reviewed-ir/field",
+    "node-typescript/int64/reviewed-ir/parameter",
+    "node-typescript/int64/reviewed-ir/result",
+    "node-typescript/int8/ordinary-source/callback-parameter",
+    "node-typescript/int8/ordinary-source/callback-result",
+    "node-typescript/int8/ordinary-source/field",
+    "node-typescript/int8/ordinary-source/parameter",
+    "node-typescript/int8/ordinary-source/result",
+    "node-typescript/int8/reviewed-ir/callback-parameter",
+    "node-typescript/int8/reviewed-ir/callback-result",
+    "node-typescript/int8/reviewed-ir/field",
+    "node-typescript/int8/reviewed-ir/parameter",
+    "node-typescript/int8/reviewed-ir/result",
+    "node-typescript/isize/ordinary-source/callback-parameter",
+    "node-typescript/isize/ordinary-source/callback-result",
+    "node-typescript/isize/ordinary-source/field",
+    "node-typescript/isize/ordinary-source/parameter",
+    "node-typescript/isize/ordinary-source/result",
+    "node-typescript/isize/reviewed-ir/callback-parameter",
+    "node-typescript/isize/reviewed-ir/callback-result",
+    "node-typescript/isize/reviewed-ir/field",
+    "node-typescript/isize/reviewed-ir/parameter",
+    "node-typescript/isize/reviewed-ir/result",
+    "node-typescript/list/ordinary-source/callback-parameter",
+    "node-typescript/list/ordinary-source/callback-result",
+    "node-typescript/list/ordinary-source/parameter",
+    "node-typescript/list/ordinary-source/result",
+    "node-typescript/list/reviewed-ir/callback-parameter",
+    "node-typescript/list/reviewed-ir/callback-result",
+    "node-typescript/list/reviewed-ir/parameter",
+    "node-typescript/list/reviewed-ir/result",
+    "node-typescript/nat/ordinary-source/callback-parameter",
+    "node-typescript/nat/ordinary-source/callback-result",
+    "node-typescript/nat/ordinary-source/field",
+    "node-typescript/nat/ordinary-source/parameter",
+    "node-typescript/nat/ordinary-source/result",
+    "node-typescript/nat/reviewed-ir/callback-parameter",
+    "node-typescript/nat/reviewed-ir/callback-result",
+    "node-typescript/nat/reviewed-ir/field",
+    "node-typescript/nat/reviewed-ir/parameter",
+    "node-typescript/nat/reviewed-ir/result",
+    "node-typescript/option/ordinary-source/callback-parameter",
+    "node-typescript/option/ordinary-source/callback-result",
+    "node-typescript/option/ordinary-source/parameter",
+    "node-typescript/option/ordinary-source/result",
+    "node-typescript/option/reviewed-ir/callback-parameter",
+    "node-typescript/option/reviewed-ir/callback-result",
+    "node-typescript/option/reviewed-ir/parameter",
+    "node-typescript/option/reviewed-ir/result",
+    "node-typescript/record/ordinary-source/callback-parameter",
+    "node-typescript/record/ordinary-source/callback-result",
+    "node-typescript/record/ordinary-source/field",
+    "node-typescript/record/ordinary-source/parameter",
+    "node-typescript/record/ordinary-source/result",
+    "node-typescript/record/reviewed-ir/callback-parameter",
+    "node-typescript/record/reviewed-ir/callback-result",
+    "node-typescript/record/reviewed-ir/field",
+    "node-typescript/record/reviewed-ir/parameter",
+    "node-typescript/record/reviewed-ir/result",
+    "node-typescript/recursive/ordinary-source/callback-parameter",
+    "node-typescript/recursive/ordinary-source/callback-result",
+    "node-typescript/recursive/ordinary-source/parameter",
+    "node-typescript/recursive/ordinary-source/result",
+    "node-typescript/recursive/reviewed-ir/callback-parameter",
+    "node-typescript/recursive/reviewed-ir/callback-result",
+    "node-typescript/recursive/reviewed-ir/parameter",
+    "node-typescript/recursive/reviewed-ir/result",
+    "node-typescript/result/ordinary-source/callback-parameter",
+    "node-typescript/result/ordinary-source/callback-result",
+    "node-typescript/result/ordinary-source/parameter",
+    "node-typescript/result/ordinary-source/result",
+    "node-typescript/result/reviewed-ir/callback-parameter",
+    "node-typescript/result/reviewed-ir/callback-result",
+    "node-typescript/result/reviewed-ir/parameter",
+    "node-typescript/result/reviewed-ir/result",
+    "node-typescript/string/ordinary-source/callback-parameter",
+    "node-typescript/string/ordinary-source/callback-result",
+    "node-typescript/string/ordinary-source/field",
+    "node-typescript/string/ordinary-source/parameter",
+    "node-typescript/string/ordinary-source/result",
+    "node-typescript/string/reviewed-ir/callback-parameter",
+    "node-typescript/string/reviewed-ir/callback-result",
+    "node-typescript/string/reviewed-ir/field",
+    "node-typescript/string/reviewed-ir/parameter",
+    "node-typescript/string/reviewed-ir/result",
+    "node-typescript/tuple/ordinary-source/callback-parameter",
+    "node-typescript/tuple/ordinary-source/callback-result",
+    "node-typescript/tuple/ordinary-source/parameter",
+    "node-typescript/tuple/ordinary-source/result",
+    "node-typescript/tuple/reviewed-ir/callback-parameter",
+    "node-typescript/tuple/reviewed-ir/callback-result",
+    "node-typescript/tuple/reviewed-ir/parameter",
+    "node-typescript/tuple/reviewed-ir/result",
+    "node-typescript/uint16/ordinary-source/callback-parameter",
+    "node-typescript/uint16/ordinary-source/callback-result",
+    "node-typescript/uint16/ordinary-source/field",
+    "node-typescript/uint16/ordinary-source/parameter",
+    "node-typescript/uint16/ordinary-source/result",
+    "node-typescript/uint16/reviewed-ir/callback-parameter",
+    "node-typescript/uint16/reviewed-ir/callback-result",
+    "node-typescript/uint16/reviewed-ir/field",
+    "node-typescript/uint16/reviewed-ir/parameter",
+    "node-typescript/uint16/reviewed-ir/result",
+    "node-typescript/uint32/ordinary-source/callback-parameter",
+    "node-typescript/uint32/ordinary-source/callback-result",
+    "node-typescript/uint32/ordinary-source/field",
+    "node-typescript/uint32/ordinary-source/parameter",
+    "node-typescript/uint32/ordinary-source/result",
+    "node-typescript/uint32/reviewed-ir/callback-parameter",
+    "node-typescript/uint32/reviewed-ir/callback-result",
+    "node-typescript/uint32/reviewed-ir/field",
+    "node-typescript/uint32/reviewed-ir/parameter",
+    "node-typescript/uint32/reviewed-ir/result",
+    "node-typescript/uint64/ordinary-source/callback-parameter",
+    "node-typescript/uint64/ordinary-source/callback-result",
+    "node-typescript/uint64/ordinary-source/field",
+    "node-typescript/uint64/ordinary-source/parameter",
+    "node-typescript/uint64/ordinary-source/result",
+    "node-typescript/uint64/reviewed-ir/callback-parameter",
+    "node-typescript/uint64/reviewed-ir/callback-result",
+    "node-typescript/uint64/reviewed-ir/field",
+    "node-typescript/uint64/reviewed-ir/parameter",
+    "node-typescript/uint64/reviewed-ir/result",
+    "node-typescript/uint8/ordinary-source/callback-parameter",
+    "node-typescript/uint8/ordinary-source/callback-result",
+    "node-typescript/uint8/ordinary-source/field",
+    "node-typescript/uint8/ordinary-source/parameter",
+    "node-typescript/uint8/ordinary-source/result",
+    "node-typescript/uint8/reviewed-ir/callback-parameter",
+    "node-typescript/uint8/reviewed-ir/callback-result",
+    "node-typescript/uint8/reviewed-ir/field",
+    "node-typescript/uint8/reviewed-ir/parameter",
+    "node-typescript/uint8/reviewed-ir/result",
+    "node-typescript/unit/ordinary-source/callback-parameter",
+    "node-typescript/unit/ordinary-source/callback-result",
+    "node-typescript/unit/ordinary-source/field",
+    "node-typescript/unit/ordinary-source/parameter",
+    "node-typescript/unit/ordinary-source/result",
+    "node-typescript/unit/reviewed-ir/callback-parameter",
+    "node-typescript/unit/reviewed-ir/callback-result",
+    "node-typescript/unit/reviewed-ir/field",
+    "node-typescript/unit/reviewed-ir/parameter",
+    "node-typescript/unit/reviewed-ir/result",
+    "node-typescript/usize/ordinary-source/callback-parameter",
+    "node-typescript/usize/ordinary-source/callback-result",
+    "node-typescript/usize/ordinary-source/field",
+    "node-typescript/usize/ordinary-source/parameter",
+    "node-typescript/usize/ordinary-source/result",
+    "node-typescript/usize/reviewed-ir/callback-parameter",
+    "node-typescript/usize/reviewed-ir/callback-result",
+    "node-typescript/usize/reviewed-ir/field",
+    "node-typescript/usize/reviewed-ir/parameter",
+    "node-typescript/usize/reviewed-ir/result",
+    "node-typescript/variant/ordinary-source/callback-parameter",
+    "node-typescript/variant/ordinary-source/callback-result",
+    "node-typescript/variant/ordinary-source/parameter",
+    "node-typescript/variant/ordinary-source/result",
+    "node-typescript/variant/reviewed-ir/callback-parameter",
+    "node-typescript/variant/reviewed-ir/callback-result",
+    "node-typescript/variant/reviewed-ir/parameter",
+    "node-typescript/variant/reviewed-ir/result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "successor-npm-installed-corpus",
+  "verifier": "42aaaeaf9c8af05f0e195d83246fc540f3407367"
+}

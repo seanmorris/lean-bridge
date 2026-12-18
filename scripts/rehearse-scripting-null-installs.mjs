@@ -1,0 +1,24 @@
+/** @file Install an authenticated historical scripting release set by name on all supported interpreter floors. */
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {readFile,realpath,writeFile} from "node:fs/promises";
+import {canonicalJson,sha256} from "../src/capsule/node.mjs";
+import {withBoundedCandidateArchive} from "./lib/candidate-bounded-archive.mjs";
+import {corpusApi} from "./lib/candidate-corpus-upload.mjs";
+import {successorScriptingNullPositions} from "./lib/successor-scripting-null-positions.mjs";
+import {checkScriptingNullInputs} from "./lib/repaired-scripting-null-inputs.mjs";
+import {reinstallScriptingNullClients} from "./lib/repaired-scripting-null-installs.mjs";
+import {workshopPackageProduct} from "./lib/workshop-package-repair.mjs";
+const [checkout,route,out,saved,...extra]=process.argv.slice(2);assert.ok(["ordinary","reviewed"].includes(route)&&out&&!extra.length);
+const cwd=await realpath(checkout),git=(...args)=>execFileSync("git",args,{cwd});assert.equal(git("rev-parse","HEAD").toString().trim(),workshopPackageProduct);
+assert.equal(git("status","--porcelain","--untracked-files=no").length,0);
+const raw=await readFile(new URL("../docs/evidence/successor-c601940/scripting-host-null-hosted.json",import.meta.url)),parent=sha256(raw);
+assert.equal(parent,"1240934f7863deb905896dc0122e15720db7180f71d1cb73a2dbde991a7b9476");const old=JSON.parse(raw);
+successorScriptingNullPositions(old);const row=old.rows.find(r=>r.route===route),h=old.hosted.uploads[route];
+const inputs=Object.fromEntries(Object.keys(row.inputs).map(p=>[p,sha256(git("show",workshopPackageProduct+":"+p))]));assert.deepEqual(inputs,row.inputs);
+checkScriptingNullInputs(inputs,Object.fromEntries(old.rows.map(r=>[r.route,r.builds[0].tree])),row.reviewSha);
+const a=JSON.parse(corpusApi("artifacts/"+h.id));
+assert.deepEqual([a.id,a.size_in_bytes,a.digest,a.expired,a.workflow_run.id],[h.id,h.bytes,h.digest,false,old.hosted.run]);
+const fresh=await withBoundedCandidateArchive(a,saved,240,root=>reinstallScriptingNullClients(cwd,root,row));
+const receipt=canonicalJson({scope: "historical-stock-scripting-host-null",route,parent,upload: h,comparison: row.comparison,fresh});
+await writeFile(out,receipt,{flag: "wx"});console.log(route+" historical scripting control "+sha256(receipt));

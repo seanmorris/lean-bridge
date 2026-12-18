@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { cp, mkdtemp, readFile, realpath, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -38,7 +38,10 @@ const checkRuntimeOnly = async ({ consumer, handoff, packages, observed }) => {
 		, LSAN_OPTIONS: "exitcode=0", UBSAN_OPTIONS: "halt_on_error=1" };
 	const startup = await runCopied(executable, ["--startup-only"], root, environment);
 	const executed = await runCopied(executable, [], root, environment);
+	// Only normalize the application's library alias after verifying its target.
+	assert.equal(await realpath(join(root, "lib")), await realpath(join(installed, "lib")));
 	const normalize = text => text.replace(/==\d+==/gu, "==PID==").replace(/0x[0-9a-f]+/gu, "ADDRESS")
+		.replaceAll(`${root}/lib/`, "<libraries>/")
 		.replaceAll(`${installed}/lib/pkgconfig/../../lib/`, "<libraries>/")
 		.replaceAll(`${installed}/lib/`, "<libraries>/").replaceAll(`${deployment}/lib/`, "<libraries>/");
 	assert.equal(normalize(executed.stderr), normalize(startup.stderr), "C/GMP callbacks changed the startup leak report");

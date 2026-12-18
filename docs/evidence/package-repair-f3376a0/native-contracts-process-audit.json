@@ -1,0 +1,128 @@
+{
+  "binaries": {
+    "fields/ordinary/c": {
+      "config": "966f4f6258250a1d0dbfbb669765100b755fa6bf7a488370927ddff386bd2ee1",
+      "pkg": "6bfc46b0da634a1a85d809742b64e67251b58b8795f81a71203dad7a60d78194"
+    },
+    "fields/ordinary/cpp": {
+      "config": "164f0f1cba35d9d17b83dc950c38c3eae047852f5865b5a7a761d4700a6b29bf",
+      "pkg": "202dbf97ebfc953e1630e4d658cd18deca2b859885df91dda631e09de4a2652c"
+    },
+    "fields/ordinary/wit-wasi": {
+      "config": "c73d3d0a434b40869fe3eb71e0d263b0d6298be67793de0afec5a1ca62ebdb6b",
+      "pkg": "a6d4b5a6a5ab72e844cd7722bf4d9d78c3bbae3bee9840e2ba1a3e67d13abf70"
+    },
+    "fields/reviewed/c": {
+      "config": "966f4f6258250a1d0dbfbb669765100b755fa6bf7a488370927ddff386bd2ee1",
+      "pkg": "6bfc46b0da634a1a85d809742b64e67251b58b8795f81a71203dad7a60d78194"
+    },
+    "fields/reviewed/cpp": {
+      "config": "164f0f1cba35d9d17b83dc950c38c3eae047852f5865b5a7a761d4700a6b29bf",
+      "pkg": "202dbf97ebfc953e1630e4d658cd18deca2b859885df91dda631e09de4a2652c"
+    },
+    "fields/reviewed/wit-wasi": {
+      "config": "c73d3d0a434b40869fe3eb71e0d263b0d6298be67793de0afec5a1ca62ebdb6b",
+      "pkg": "a6d4b5a6a5ab72e844cd7722bf4d9d78c3bbae3bee9840e2ba1a3e67d13abf70"
+    },
+    "functions/ordinary/c": {
+      "config": "44bc960fff884b006c870e671d977c9df3295ff1d1937e2e9541595bd0a26081",
+      "pkg": "cb4319bc46a0e4800a81ce29da0db21b75bb721f42ad4967a5a520e606361b09"
+    },
+    "functions/ordinary/cpp": {
+      "config": "1dd8a5945a491b1ab06275ead19945d4e4defb10505f7c117d66ae00a9795e11",
+      "pkg": "812a47c13f39c72de0f34d3a25200818b9d9bb585e5f7a3e6068d58fd9108636"
+    },
+    "functions/ordinary/wit-wasi": {
+      "config": "441220d8e5158c6863b5ff6a23ee552cddc0c76686b1c17428ffd5d4a3d1e963",
+      "pkg": "b2de93e936418083f09120855f4271eff5dd58bcf56295312d4561b7cc4d1aa9"
+    },
+    "functions/reviewed/c": {
+      "config": "44bc960fff884b006c870e671d977c9df3295ff1d1937e2e9541595bd0a26081",
+      "pkg": "cb4319bc46a0e4800a81ce29da0db21b75bb721f42ad4967a5a520e606361b09"
+    },
+    "functions/reviewed/cpp": {
+      "config": "1dd8a5945a491b1ab06275ead19945d4e4defb10505f7c117d66ae00a9795e11",
+      "pkg": "812a47c13f39c72de0f34d3a25200818b9d9bb585e5f7a3e6068d58fd9108636"
+    },
+    "functions/reviewed/wit-wasi": {
+      "config": "441220d8e5158c6863b5ff6a23ee552cddc0c76686b1c17428ffd5d4a3d1e963",
+      "pkg": "b2de93e936418083f09120855f4271eff5dd58bcf56295312d4561b7cc4d1aa9"
+    },
+    "owner/ordinary-full/c": {
+      "config": "eae728d44642eb1d33cfef7510ce9005929a2c0cdb96e610908f4d602612fa60",
+      "pkg": "fe6c3a47c56684a2daf2964ad20f43c80310898b23240f98b6750e0c66039734"
+    },
+    "owner/ordinary-full/cpp": {
+      "config": "a7e6a0767bd4a20aa062242e156eb377fc96f79bb596d504467abae5339d103f",
+      "pkg": "a31ea53a7d30bc7480517f5d4abf31a74d93e4d1730071984782c63bbd42bd1e",
+      "sanitizer": "0c70528c78f46fa42e27322d2f326c37b58e538f183e8023543cf5df5a7c8f15"
+    },
+    "owner/ordinary-result-only/c": {
+      "config": "b5bac9aaa6b9e91cd73612a12591913f91e85d84646eee2cf78bde0196d85067",
+      "pkg": "075de82d726e12003067f99ab4e9b33d170cefb04c8c99a6f94e676ae7030f76"
+    },
+    "owner/ordinary-result-only/cpp": {
+      "config": "fc02c967ec657033493a897fe2f6baee7e5e2e44c7aa93e41db0ec1a6956cb4a",
+      "pkg": "f7e529c223782c14598e455c758a0ea4042c89a2ec7414b20bf03be4a948dc54"
+    },
+    "owner/reviewed-full/c": {
+      "config": "eae728d44642eb1d33cfef7510ce9005929a2c0cdb96e610908f4d602612fa60",
+      "pkg": "fe6c3a47c56684a2daf2964ad20f43c80310898b23240f98b6750e0c66039734"
+    },
+    "owner/reviewed-full/cpp": {
+      "config": "a7e6a0767bd4a20aa062242e156eb377fc96f79bb596d504467abae5339d103f",
+      "pkg": "a31ea53a7d30bc7480517f5d4abf31a74d93e4d1730071984782c63bbd42bd1e",
+      "sanitizer": "0c70528c78f46fa42e27322d2f326c37b58e538f183e8023543cf5df5a7c8f15"
+    },
+    "owner/reviewed-result-only/c": {
+      "config": "b5bac9aaa6b9e91cd73612a12591913f91e85d84646eee2cf78bde0196d85067",
+      "pkg": "075de82d726e12003067f99ab4e9b33d170cefb04c8c99a6f94e676ae7030f76"
+    },
+    "owner/reviewed-result-only/cpp": {
+      "config": "fc02c967ec657033493a897fe2f6baee7e5e2e44c7aa93e41db0ec1a6956cb4a",
+      "pkg": "f7e529c223782c14598e455c758a0ea4042c89a2ec7414b20bf03be4a948dc54"
+    },
+    "wit/ordinary-full/wit-wasi": {
+      "config": "307956c79f11acbc43fef9b6fac526aea2f1c8884c7d379a45fda55f941f5bd9",
+      "pkg": "5603f9d93e6447087d7625e5898ebab6c2e10241ca5b875454258b7838330c28"
+    },
+    "wit/ordinary-result-only/wit-wasi": {
+      "config": "a1bfe132df0a6846d3a2d37b6ee4397a613360870166975c2c57a81944ae0b65",
+      "pkg": "4a1793592b60fe70150ce290bc772f3dab627a2dfe29ac7c60909529fd858a93"
+    },
+    "wit/reviewed-full/wit-wasi": {
+      "config": "307956c79f11acbc43fef9b6fac526aea2f1c8884c7d379a45fda55f941f5bd9",
+      "pkg": "5603f9d93e6447087d7625e5898ebab6c2e10241ca5b875454258b7838330c28"
+    },
+    "wit/reviewed-result-only/wit-wasi": {
+      "config": "a1bfe132df0a6846d3a2d37b6ee4397a613360870166975c2c57a81944ae0b65",
+      "pkg": "4a1793592b60fe70150ce290bc772f3dab627a2dfe29ac7c60909529fd858a93"
+    }
+  },
+  "clientBuildDirectory": "/tmp/callback-sdk-repro/app",
+  "compilers": {
+    "c": {
+      "command": "/usr/bin/cc",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "version": "13.3.0"
+    },
+    "cpp": {
+      "command": "/usr/bin/c++",
+      "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+      "version": "13.3.0"
+    }
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "positions": "0525d175f8ca3e3a5199ebfec74c5fefd543035306d06db816b4a9193d1a08f3",
+  "reports": {
+    "control-fields": "6aab153d4e7b0fd2061d607064fdf82cb423b5faef30b1b8677bdc074a9ea74b",
+    "control-functions": "0b544af189eecebd3b79a608a722f01d15935942418169fa865ceffb9912f98d",
+    "control-owner": "89851d46b68ac6ed3de436611b9fc4a5fe821b6cf78e6fbd7ae9bd44f3c612c7",
+    "control-wit": "39c03a5f46e123f78a0da182b3d6dad03c2ee1c976bba18b194f127c25488a51",
+    "repair-fields": "a39c0019b8a832d8a89d0ace7705a5d08fb7b0229854da294da84f93f708dc85",
+    "repair-functions": "38df014c77a70beb6a6e902bb563a7eb574f31d936da50b1e712383bf37df562",
+    "repair-owner": "98123cb8ddda4a28d1c1a2ca9ad36e7caa6577fe5f9db0f8bdb51e2d9e5fe0a5",
+    "repair-wit": "b24d7cc4b90e04ae3ece9449fa6aae093aee69585f2a484479c636008f633676"
+  },
+  "scope": "stock-native-contracts-process-audit"
+}

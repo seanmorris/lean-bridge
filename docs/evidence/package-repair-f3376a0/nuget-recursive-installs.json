@@ -1,0 +1,618 @@
+{
+  "attempt": 1,
+  "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "conclusion": "success",
+  "inputs": "2b596dad54988f6cefeba949ebdb22277d7fd8b9f813204bc1ad618f645c500f",
+  "installs": [
+    {
+      "route": "ordinary-source",
+      "run": {
+        "api": "371a7a68692f266efb5f1d9bc99ee3878832baa1f113f9b0be4bf0e7524da646",
+        "archive": "d50e71ca3ac0a3b51b43a7f31792d8895b4e457e3c5212569129f215a048eb6f",
+        "callers": {
+          "acyclic": "e86c8311c4d4eb2dbf1807b9089cb1bc9b97797e9620d124634d5cbb8ee0237d",
+          "originalAcyclic": "bb192591e04adf62bb81deeffb969e44ebff534c7874ddb167e5557263afc8af",
+          "public": "9833a15a63a2a5e07affbf6df6df4b32d5dc4247237384e1084864725139aec9",
+          "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+        },
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+          "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "runtimes/linux-x64/native/libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0"
+        },
+        "observations": {
+          "first": [
+            {
+              "checks": 15,
+              "mode": "public"
+            },
+            {
+              "checks": 5,
+              "mode": "cold"
+            },
+            {
+              "calls": 3072,
+              "checks": 274237,
+              "rejected": 937,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            }
+          ],
+          "relocated": [
+            {
+              "checks": 15,
+              "mode": "public"
+            },
+            {
+              "checks": 5,
+              "mode": "cold"
+            },
+            {
+              "calls": 3072,
+              "checks": 274237,
+              "rejected": 937,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            }
+          ]
+        },
+        "resolved": {
+          "archiveSha512": "SsBqIvrzs7kkG/Uzk4hUDXD4vrWYALTq+Alc0KHN1gJTM4PTSXR68iEf1je1a96U/ZpjDRZTE8bZd6LvGaRFHg==",
+          "compile": "lib/net8.0/LeanBridge.Structured.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "Lean.Structured": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "Lean.Structured/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.Structured.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": "8.0.424",
+        "version": "8.0.30"
+      }
+    },
+    {
+      "route": "reviewed-ir",
+      "run": {
+        "api": "ed4f948ac8c22299313bb6e39acd28ba50b4e26ea4664e564a316c0e6817a0d5",
+        "archive": "b808a2c490068a9d883ab28cfc7920a6c9c3e3eb1c984f556c5035ec24ad1d58",
+        "callers": {
+          "acyclic": "e86c8311c4d4eb2dbf1807b9089cb1bc9b97797e9620d124634d5cbb8ee0237d",
+          "originalAcyclic": "bb192591e04adf62bb81deeffb969e44ebff534c7874ddb167e5557263afc8af",
+          "public": "9833a15a63a2a5e07affbf6df6df4b32d5dc4247237384e1084864725139aec9",
+          "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+        },
+        "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+        "native": {
+          "runtimes/linux-x64/native/libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+          "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "runtimes/linux-x64/native/libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0"
+        },
+        "observations": {
+          "first": [
+            {
+              "checks": 15,
+              "mode": "public"
+            },
+            {
+              "checks": 5,
+              "mode": "cold"
+            },
+            {
+              "calls": 3072,
+              "checks": 274237,
+              "rejected": 937,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            }
+          ],
+          "relocated": [
+            {
+              "checks": 15,
+              "mode": "public"
+            },
+            {
+              "checks": 5,
+              "mode": "cold"
+            },
+            {
+              "calls": 3072,
+              "checks": 274237,
+              "rejected": 937,
+              "shapes": [
+                "array",
+                "list",
+                "option",
+                "result",
+                "tuple",
+                "record",
+                "variant",
+                "alias"
+              ]
+            }
+          ]
+        },
+        "resolved": {
+          "archiveSha512": "eaBS1/QdoXyemGp25e1fN3YYGEAlxtra3lPmMqrMYU5CZ7bk00fB1ClBEEGxHVYEel5Ah1hJSEBql0/S8eJ97A==",
+          "compile": "lib/net8.0/LeanBridge.Structured.dll",
+          "feed": "prepared-only",
+          "requested": {
+            "Lean.Structured": "[1.0.0, 1.0.0]"
+          },
+          "resolved": "Lean.Structured/1.0.0",
+          "runtime": "lib/net8.0/LeanBridge.Structured.dll"
+        },
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "sdk": "8.0.424",
+        "version": "8.0.30"
+      }
+    }
+  ],
+  "job": 150875617735,
+  "log": "2b2ca0044281b3e09da660854243d2863a078d44472b718ef9a95cebe183867a",
+  "routes": [
+    {
+      "builds": [
+        {
+          "capture": {
+            "archive": "d50e71ca3ac0a3b51b43a7f31792d8895b4e457e3c5212569129f215a048eb6f",
+            "author": "258b427d2f84025b9b57660fb31b30b0fcdb6e955162fee2c39581eded8513fe",
+            "binding": "2bd1c31cd281974891efdfee3f5868c101556064efbb71187dcda66dda125960",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "8474e684cea37a754f2c85fe7d3e392cad8f1f260278eed38031dbd49a26d857",
+            "model": "76829c68234f3b977ac62bdac3c603f5534e04f46975a85cba5d43e82fa04957",
+            "output": "80cb5ef2d4504fe78350dd07b8f197b2ae9b2d0c196f1babcf3aa34da81915b3",
+            "receipt": "f219f3df42cf7253e66544acde9cc8de3bd15a3794ba5021c02214b4a3a37e62",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "ff53a12761e645ce6c76f7a2e06a19ad73e2c5cd9f6fdc3a672614ddd15c960d"
+          },
+          "pass": "first",
+          "report": "df1bf55e84673f3b5d37ed009976fb36048b33e6c138a91e371cfa3400f939f5"
+        },
+        {
+          "capture": {
+            "archive": "d50e71ca3ac0a3b51b43a7f31792d8895b4e457e3c5212569129f215a048eb6f",
+            "author": "b42f0ce4ff208609dbc8745fc27c75c1d8fc82ae2597735c1e1570db46205e56",
+            "binding": "2bd1c31cd281974891efdfee3f5868c101556064efbb71187dcda66dda125960",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "8474e684cea37a754f2c85fe7d3e392cad8f1f260278eed38031dbd49a26d857",
+            "model": "76829c68234f3b977ac62bdac3c603f5534e04f46975a85cba5d43e82fa04957",
+            "output": "735d08fdaf48b1b79d22f3909faaa276f422baf44b9d35ac4444024a683ba96c",
+            "receipt": "f219f3df42cf7253e66544acde9cc8de3bd15a3794ba5021c02214b4a3a37e62",
+            "review": null,
+            "route": "ordinary-source",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "ff53a12761e645ce6c76f7a2e06a19ad73e2c5cd9f6fdc3a672614ddd15c960d"
+          },
+          "pass": "second",
+          "report": "b8363a258b85cc7399c27e88f5e71c38b9fcada3297371847a5078b6771d06cc"
+        }
+      ],
+      "bytes": 52888211,
+      "comparison": "6bc26f74e9d61c39acf6fb41b486f389afa63d127ab51cddacdc2cd8bb9ec47f",
+      "digest": "sha256:c51df7f74326dd6a1480524aabd838fef73ddb6e57a606bf62b06ebe7aad9637",
+      "facts": {
+        "archive": "d50e71ca3ac0a3b51b43a7f31792d8895b4e457e3c5212569129f215a048eb6f",
+        "assembly": "371a7a68692f266efb5f1d9bc99ee3878832baa1f113f9b0be4bf0e7524da646",
+        "binding": "2bd1c31cd281974891efdfee3f5868c101556064efbb71187dcda66dda125960",
+        "doc": {
+          "authorSha256": "2e7a4017d6aec1597d03607c2fe40c58b2c4fcdbc9c5bb83c28e2f99c359860b",
+          "configurationSha256": "1723efe9dc6fc49ca7568ab3ab42e80c62756c29aa8e8dd910b98ed469d4b92d",
+          "consumerSha256": "9f8106d90cadec507c34dfc3504a7421b4e44f743cf39bdd4644cb159924fb15"
+        },
+        "inner": "620e29a68f53efe73b8c173913979133e8e066c2a3e1ea44bb830138ded0f141",
+        "libraries": {
+          "runtimes/linux-x64/native/libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+          "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "runtimes/linux-x64/native/libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0"
+        },
+        "lifetimes": {
+          "capacity": 4096,
+          "checks": 19,
+          "finalized": true,
+          "identities": 0
+        },
+        "model": "76829c68234f3b977ac62bdac3c603f5534e04f46975a85cba5d43e82fa04957",
+        "negative": [
+          {
+            "codes": [
+              "CS1503"
+            ],
+            "name": "leaf-payload",
+            "source": "6bcc892e8a987d308abb2612061e46b529cba76e5fc6eb72e10bbc81d318ec7a"
+          },
+          {
+            "codes": [
+              "CS1503"
+            ],
+            "name": "branch-collection",
+            "source": "c8da5781b54940d1034437b37e31dd59a8f1b2a0278654dea87d494afc2300e2"
+          },
+          {
+            "codes": [
+              "CS0029",
+              "CS1662"
+            ],
+            "name": "recursive-result",
+            "source": "5946695b1999a53aa89ee1f8311bfc84cc548e025470c7e57a0a279e6bac4f7a"
+          },
+          {
+            "codes": [
+              "CS8625"
+            ],
+            "name": "nullable-tree",
+            "source": "c89bae2bec3785ee2688e96ca4b745aedcf01ec8516af0456c4e7540b087d593"
+          },
+          {
+            "codes": [
+              "CS8625"
+            ],
+            "name": "nullable-callback",
+            "source": "eede7fab919ad398f85d2e59d030d79bab60650c824600521f1a97ea77a942f1"
+          },
+          {
+            "codes": [
+              "CS4010"
+            ],
+            "name": "async-callback",
+            "source": "5bbf67b258d9097b9a99c884c62817291b4d7f91709ac3db33010a6e3aff3bb3"
+          },
+          {
+            "codes": [
+              "CS1503"
+            ],
+            "name": "closure-input",
+            "source": "761b3f9d09e1857d7119ebdf386adfd6d984355082b775865e961e399159cb05"
+          },
+          {
+            "codes": [
+              "CS0029"
+            ],
+            "name": "closure-result",
+            "source": "baada48aef4de1bd1f116bdc18b9713b7bb907e4b87c3131f0e75b0955db222c"
+          },
+          {
+            "codes": [
+              "CS0029",
+              "CS1662"
+            ],
+            "name": "nested-alias-callback",
+            "source": "88b3ca7e177230f881b63330a149dc776d9d82ddb3296e27e63fb7637358dcce"
+          },
+          {
+            "codes": [
+              "CS1729"
+            ],
+            "name": "closure-factory",
+            "source": "f0185c98c99f906e72b322771b7741bae40ececd079d3e972f4fd012de864d48"
+          }
+        ],
+        "original": {
+          "checks": 15,
+          "mode": "public"
+        },
+        "receipt": "f219f3df42cf7253e66544acde9cc8de3bd15a3794ba5021c02214b4a3a37e62",
+        "recursive": {
+          "checks": 8808,
+          "layout": 170,
+          "nesting": 64
+        },
+        "sites": {
+          "contract": {
+            "aliases": {
+              "Alias": "bridge:Callback4eeec1e3a5319027259b",
+              "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+            },
+            "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+            "recursive": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "tree": "lean:Structured.Tree"
+          },
+          "public": "9833a15a63a2a5e07affbf6df6df4b32d5dc4247237384e1084864725139aec9",
+          "recursive": "b4218b1ab179b4dbd084a45ccb8ab71a1ae269dca7b6af3604787890abc45f75",
+          "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+        },
+        "tree": "ff53a12761e645ce6c76f7a2e06a19ad73e2c5cd9f6fdc3a672614ddd15c960d"
+      },
+      "inputs": {
+        "docs/consume/dotnet.md": "126db2e440519d79aa4eee278a7a919b816401e4a8b0c5bbd8b289317afbfed4",
+        "docs/publish/nuget.md": "78e6bd05bc6c496260de3fcff581927c62918a792f961be6153d7c39da339e94",
+        "tests/fixtures/onboarding/structured-callables/Structured.lean": "1c51c2ed7683ad33163af74d27ce8a4f1dbdda7e7c3951a49c390e560b9afbc7",
+        "tests/fixtures/structured-callable-consumers/dotnet-recursive-installed.cs": "9833a15a63a2a5e07affbf6df6df4b32d5dc4247237384e1084864725139aec9",
+        "tests/fixtures/structured-callable-consumers/dotnet-recursive.cs": "b4218b1ab179b4dbd084a45ccb8ab71a1ae269dca7b6af3604787890abc45f75",
+        "tests/fixtures/structured-callable-consumers/dotnet-values.cs": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095",
+        "tests/fixtures/structured-callable-consumers/wit-aliases.lean": "51c6527ad88b174427c5c9a667632c7f73fc424b933d431997a5f8edde3976b1",
+        "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+        "tests/helpers/dotnet-recursive-callable-acceptance.mjs": "ac2a4da7a1c4d97b957b257b02f2d45653191b1641c829e34ab17d39f8468797",
+        "tests/helpers/dotnet-recursive-callable-consumer.mjs": "2ed146558497920d1f82cd003f740f12d3f8a7c12fe404826c3f439529f31c9d",
+        "tests/helpers/dotnet-recursive-callable-docs.mjs": "d1d69fd35861e457033932bd9088c77361ba28abaac3c75afe540e10c2dcb3a0",
+        "tests/helpers/dotnet-recursive-callable-faults.mjs": "c52faf15aaeff75e8607920a603374cd62ad3211e54c65f6da4d1b08b926690d",
+        "tests/helpers/dotnet-recursive-callable-mixed.mjs": "84535895ef4da8b2b3d42752eff8f5371d70bf085867c9c5d8d44011d9dcab10",
+        "tests/helpers/dotnet-recursive-callable-probes.mjs": "9041700bb68bcbb742436da0e9bc65fde7639a75adbc532db8a0070e5708dc90",
+        "tests/helpers/dotnet-recursive-callable-types.mjs": "9eb95fc4dda35cd7e7c0240059cdbb3a26ece17f447a815b4c16d28198adc781",
+        "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+        "tests/helpers/native-recursive-callable-fixture.mjs": "2250cd0ea57b4a1263e024eefc97aa2bf1cc09c017247f7124b5a498923b4948",
+        "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0"
+      },
+      "package": {
+        "api": {
+          "lib/net8.0/LeanBridge.Structured.dll": "371a7a68692f266efb5f1d9bc99ee3878832baa1f113f9b0be4bf0e7524da646"
+        },
+        "archive": "d50e71ca3ac0a3b51b43a7f31792d8895b4e457e3c5212569129f215a048eb6f",
+        "component": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+        "fileSet": "2dd5c68edcde36485bdb1f0a90f0cfd7528ba7844dc2b4528d33b3ded6b62f0e",
+        "manifest": "620e29a68f53efe73b8c173913979133e8e066c2a3e1ea44bb830138ded0f141",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+      },
+      "route": "ordinary-source",
+      "tree": "ff53a12761e645ce6c76f7a2e06a19ad73e2c5cd9f6fdc3a672614ddd15c960d",
+      "trials": [
+        "94a76ca1cc62dda67c7f100a4d60f1428d46fbf6a6069056ac1e9c4c814cc481",
+        "3ec245828c2e3233bea27439f72ff52aea853d83458a508c1afcb3d29bb40db0"
+      ],
+      "upload": 16649232004
+    },
+    {
+      "builds": [
+        {
+          "capture": {
+            "archive": "b808a2c490068a9d883ab28cfc7920a6c9c3e3eb1c984f556c5035ec24ad1d58",
+            "author": "76ba11dc78ac4029c6e20b9b1181decce596b7923c04b3ba3e3b0937fd052203",
+            "binding": "cb5e9b2e8168165da64a87930d6e5d5b1b4e0e23504534b0174c944f69302849",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "8930a50a9b3bf299639d14d24ec632ab33b488747a0c908aa3a71650ddf890f4",
+            "model": "1d849ad6ea6d005fafabbcbd884d353e1c921e58b8d06303c2beedc729005806",
+            "output": "bab5f1315006b36e051b0c9ff9aa05a1218db08f28c757f98787168b76a3b2f4",
+            "receipt": "a012faf1bfa6a5cdcaea4a93bbd4ab54ad39212a853c975baa45f07e6d5a17fe",
+            "review": "c7a1d9cafa867da2e298c9a42b4c351790d7f1c118fc5c51507ce95aa3f8d72d",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "535d4b77f3cb3e68bba3c83f6f9f2c403623fc691074a48f860dcdfcf9a2feab"
+          },
+          "pass": "first",
+          "report": "8769dbce9e4685d13f5b332d86191c032ca5e101892db854895458e0e78f74f9"
+        },
+        {
+          "capture": {
+            "archive": "b808a2c490068a9d883ab28cfc7920a6c9c3e3eb1c984f556c5035ec24ad1d58",
+            "author": "878074b8b76a2234d573f020c48cf8bbddff8ae54a3b84040df26ed10e2446ee",
+            "binding": "cb5e9b2e8168165da64a87930d6e5d5b1b4e0e23504534b0174c944f69302849",
+            "cache": {
+              "directory": null,
+              "policy": "off"
+            },
+            "config": "8930a50a9b3bf299639d14d24ec632ab33b488747a0c908aa3a71650ddf890f4",
+            "model": "1d849ad6ea6d005fafabbcbd884d353e1c921e58b8d06303c2beedc729005806",
+            "output": "e2e7f4c0d14298b3a93924e9f5685d73f647006912c8ef60d64e6c8de17cbc5e",
+            "receipt": "a012faf1bfa6a5cdcaea4a93bbd4ab54ad39212a853c975baa45f07e6d5a17fe",
+            "review": "c7a1d9cafa867da2e298c9a42b4c351790d7f1c118fc5c51507ce95aa3f8d72d",
+            "route": "reviewed-ir",
+            "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "tree": "535d4b77f3cb3e68bba3c83f6f9f2c403623fc691074a48f860dcdfcf9a2feab"
+          },
+          "pass": "second",
+          "report": "f165362e93547c97722a14f971fbb5e9c9a0a457945f9bc947e5a92407ca5e38"
+        }
+      ],
+      "bytes": 53651170,
+      "comparison": "5a331953afe4ba4c8b18b254cde499532d6a6aff9381301e1df7a572c2409f01",
+      "digest": "sha256:acc0d8c0a04cd048ad0f6a7b3f4129717443d4254e479d76fb993618432a2e6e",
+      "facts": {
+        "archive": "b808a2c490068a9d883ab28cfc7920a6c9c3e3eb1c984f556c5035ec24ad1d58",
+        "assembly": "ed4f948ac8c22299313bb6e39acd28ba50b4e26ea4664e564a316c0e6817a0d5",
+        "binding": "cb5e9b2e8168165da64a87930d6e5d5b1b4e0e23504534b0174c944f69302849",
+        "doc": {
+          "authorSha256": "2e7a4017d6aec1597d03607c2fe40c58b2c4fcdbc9c5bb83c28e2f99c359860b",
+          "configurationSha256": "1723efe9dc6fc49ca7568ab3ab42e80c62756c29aa8e8dd910b98ed469d4b92d",
+          "consumerSha256": "9f8106d90cadec507c34dfc3504a7421b4e44f743cf39bdd4644cb159924fb15"
+        },
+        "inner": "87be8c06347ce7bacba23387e710b58a68e50c6609f1f043ceea8602149cdf0d",
+        "libraries": {
+          "runtimes/linux-x64/native/libcomponent_9f41b5a8721b21ce0371.so": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+          "runtimes/linux-x64/native/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "runtimes/linux-x64/native/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "runtimes/linux-x64/native/libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0"
+        },
+        "lifetimes": {
+          "capacity": 4096,
+          "checks": 19,
+          "finalized": true,
+          "identities": 0
+        },
+        "model": "1d849ad6ea6d005fafabbcbd884d353e1c921e58b8d06303c2beedc729005806",
+        "negative": [
+          {
+            "codes": [
+              "CS1503"
+            ],
+            "name": "leaf-payload",
+            "source": "6bcc892e8a987d308abb2612061e46b529cba76e5fc6eb72e10bbc81d318ec7a"
+          },
+          {
+            "codes": [
+              "CS1503"
+            ],
+            "name": "branch-collection",
+            "source": "c8da5781b54940d1034437b37e31dd59a8f1b2a0278654dea87d494afc2300e2"
+          },
+          {
+            "codes": [
+              "CS0029",
+              "CS1662"
+            ],
+            "name": "recursive-result",
+            "source": "5946695b1999a53aa89ee1f8311bfc84cc548e025470c7e57a0a279e6bac4f7a"
+          },
+          {
+            "codes": [
+              "CS8625"
+            ],
+            "name": "nullable-tree",
+            "source": "c89bae2bec3785ee2688e96ca4b745aedcf01ec8516af0456c4e7540b087d593"
+          },
+          {
+            "codes": [
+              "CS8625"
+            ],
+            "name": "nullable-callback",
+            "source": "eede7fab919ad398f85d2e59d030d79bab60650c824600521f1a97ea77a942f1"
+          },
+          {
+            "codes": [
+              "CS4010"
+            ],
+            "name": "async-callback",
+            "source": "5bbf67b258d9097b9a99c884c62817291b4d7f91709ac3db33010a6e3aff3bb3"
+          },
+          {
+            "codes": [
+              "CS1503"
+            ],
+            "name": "closure-input",
+            "source": "761b3f9d09e1857d7119ebdf386adfd6d984355082b775865e961e399159cb05"
+          },
+          {
+            "codes": [
+              "CS0029"
+            ],
+            "name": "closure-result",
+            "source": "baada48aef4de1bd1f116bdc18b9713b7bb907e4b87c3131f0e75b0955db222c"
+          },
+          {
+            "codes": [
+              "CS0029",
+              "CS1662"
+            ],
+            "name": "nested-alias-callback",
+            "source": "88b3ca7e177230f881b63330a149dc776d9d82ddb3296e27e63fb7637358dcce"
+          },
+          {
+            "codes": [
+              "CS1729"
+            ],
+            "name": "closure-factory",
+            "source": "f0185c98c99f906e72b322771b7741bae40ececd079d3e972f4fd012de864d48"
+          }
+        ],
+        "original": {
+          "checks": 15,
+          "mode": "public"
+        },
+        "receipt": "a012faf1bfa6a5cdcaea4a93bbd4ab54ad39212a853c975baa45f07e6d5a17fe",
+        "recursive": {
+          "checks": 8808,
+          "layout": 170,
+          "nesting": 64
+        },
+        "sites": {
+          "contract": {
+            "aliases": {
+              "Alias": "bridge:Callback4eeec1e3a5319027259b",
+              "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+            },
+            "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+            "recursive": [
+              "parameter",
+              "result",
+              "callback-parameter",
+              "callback-result"
+            ],
+            "tree": "lean:Structured.Tree"
+          },
+          "public": "9833a15a63a2a5e07affbf6df6df4b32d5dc4247237384e1084864725139aec9",
+          "recursive": "b4218b1ab179b4dbd084a45ccb8ab71a1ae269dca7b6af3604787890abc45f75",
+          "values": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095"
+        },
+        "tree": "535d4b77f3cb3e68bba3c83f6f9f2c403623fc691074a48f860dcdfcf9a2feab"
+      },
+      "inputs": {
+        "docs/consume/dotnet.md": "126db2e440519d79aa4eee278a7a919b816401e4a8b0c5bbd8b289317afbfed4",
+        "docs/publish/nuget.md": "78e6bd05bc6c496260de3fcff581927c62918a792f961be6153d7c39da339e94",
+        "tests/fixtures/onboarding/structured-callables/Structured.lean": "1c51c2ed7683ad33163af74d27ce8a4f1dbdda7e7c3951a49c390e560b9afbc7",
+        "tests/fixtures/structured-callable-consumers/dotnet-recursive-installed.cs": "9833a15a63a2a5e07affbf6df6df4b32d5dc4247237384e1084864725139aec9",
+        "tests/fixtures/structured-callable-consumers/dotnet-recursive.cs": "b4218b1ab179b4dbd084a45ccb8ab71a1ae269dca7b6af3604787890abc45f75",
+        "tests/fixtures/structured-callable-consumers/dotnet-values.cs": "e7a5a08e0bc40f44216d2e3b09d85eb7cf252253f65d476dafd3dd68f9b46095",
+        "tests/fixtures/structured-callable-consumers/wit-aliases.lean": "51c6527ad88b174427c5c9a667632c7f73fc424b933d431997a5f8edde3976b1",
+        "tests/helpers/copied-fixture-install.mjs": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707",
+        "tests/helpers/dotnet-recursive-callable-acceptance.mjs": "ac2a4da7a1c4d97b957b257b02f2d45653191b1641c829e34ab17d39f8468797",
+        "tests/helpers/dotnet-recursive-callable-consumer.mjs": "2ed146558497920d1f82cd003f740f12d3f8a7c12fe404826c3f439529f31c9d",
+        "tests/helpers/dotnet-recursive-callable-docs.mjs": "d1d69fd35861e457033932bd9088c77361ba28abaac3c75afe540e10c2dcb3a0",
+        "tests/helpers/dotnet-recursive-callable-faults.mjs": "c52faf15aaeff75e8607920a603374cd62ad3211e54c65f6da4d1b08b926690d",
+        "tests/helpers/dotnet-recursive-callable-mixed.mjs": "84535895ef4da8b2b3d42752eff8f5371d70bf085867c9c5d8d44011d9dcab10",
+        "tests/helpers/dotnet-recursive-callable-probes.mjs": "9041700bb68bcbb742436da0e9bc65fde7639a75adbc532db8a0070e5708dc90",
+        "tests/helpers/dotnet-recursive-callable-types.mjs": "9eb95fc4dda35cd7e7c0240059cdbb3a26ece17f447a815b4c16d28198adc781",
+        "tests/helpers/lake-workspace.mjs": "56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082",
+        "tests/helpers/native-recursive-callable-fixture.mjs": "2250cd0ea57b4a1263e024eefc97aa2bf1cc09c017247f7124b5a498923b4948",
+        "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0"
+      },
+      "package": {
+        "api": {
+          "lib/net8.0/LeanBridge.Structured.dll": "ed4f948ac8c22299313bb6e39acd28ba50b4e26ea4664e564a316c0e6817a0d5"
+        },
+        "archive": "b808a2c490068a9d883ab28cfc7920a6c9c3e3eb1c984f556c5035ec24ad1d58",
+        "component": "5fa5fccef9ea05c2c1f696787bf4b283ce0fac99ba781343f343d4732940c465",
+        "fileSet": "2dd5c68edcde36485bdb1f0a90f0cfd7528ba7844dc2b4528d33b3ded6b62f0e",
+        "manifest": "87be8c06347ce7bacba23387e710b58a68e50c6609f1f043ceea8602149cdf0d",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2"
+      },
+      "route": "reviewed-ir",
+      "tree": "535d4b77f3cb3e68bba3c83f6f9f2c403623fc691074a48f860dcdfcf9a2feab",
+      "trials": [
+        "4ad691e153b3203897bfd5eca39855deefa0b7f8bf29dc5328c915d318a4d46d",
+        "2c79361df1c982e4eaae1a8a7691137d39659706fe167cc19974ecffe5fbf65c"
+      ],
+      "upload": 16649581398
+    }
+  ],
+  "run": 49049728309,
+  "schemaVersion": 1,
+  "scope": "repaired-installed-nuget-recursive",
+  "tools": {
+    "dotnet": "288647045e707e5f1bdb1123049f41bbbe676431ecfbcd42fe9ae7a6ec4e9faf",
+    "sdk": "8.0.424"
+  },
+  "verifier": "716de5963abe80a60b5ca8d4a8f6617e4f578669"
+}

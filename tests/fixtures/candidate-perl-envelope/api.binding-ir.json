@@ -1,0 +1,4913 @@
+{
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "recursive@1.0.0",
+    "name": "recursive",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.tree",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "tree",
+      "overloadKey": "Recursive.tree",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Tree",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Tree",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.tree",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.forest",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "forest",
+      "overloadKey": "Recursive.forest",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Forest",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Forest",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.forest",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.envelope",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "envelope",
+      "overloadKey": "Recursive.envelope",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Envelope",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Envelope",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.envelope",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.scalars",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "scalars",
+      "overloadKey": "Recursive.scalars",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Scalars",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Scalars",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.scalars",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.left",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "left",
+      "overloadKey": "Recursive.left",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.LeftTree",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.LeftTree",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.left",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.right",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "right",
+      "overloadKey": "Recursive.right",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.RightTree",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.RightTree",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.right",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.never",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "never",
+      "overloadKey": "Recursive.never",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Never",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Never",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.never",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.spine",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "spine",
+      "overloadKey": "Recursive.spine",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Spine",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Spine",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.spine",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.grow",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "grow",
+      "overloadKey": "Recursive.grow",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Spine",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Spine",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.grow",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.empty",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "empty",
+      "overloadKey": "Recursive.empty",
+      "owner": null,
+      "parameters": [],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Tree",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.empty",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.joinTrees",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "joinTrees",
+      "overloadKey": "Recursive.joinTrees",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Tree",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value1",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Tree",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Tree",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.joinTrees",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.inspect",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "inspect",
+      "overloadKey": "Recursive.inspect",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Scalars",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "bool"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.inspect",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.wide",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "wide",
+      "overloadKey": "Recursive.wide",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Wide",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Wide",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.wide",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.units",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "units",
+      "overloadKey": "Recursive.units",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "arguments": [
+              {
+                "kind": "primitive",
+                "name": "unit"
+              }
+            ],
+            "constructor": "array",
+            "kind": "apply"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "unit"
+            }
+          ],
+          "constructor": "array",
+          "kind": "apply"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.units",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.wordMax",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "wordMax",
+      "overloadKey": "Recursive.wordMax",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "usize"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "bool"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.wordMax",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.signedMin",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "signedMin",
+      "overloadKey": "Recursive.signedMin",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "isize"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "bool"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.signedMin",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.marker",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "marker",
+      "overloadKey": "Recursive.marker",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.Marker",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.Marker",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.marker",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent corpus contract."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Recursive.emptyRecord",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "emptyRecord",
+      "overloadKey": "Recursive.emptyRecord",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "value0",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Recursive.EmptyRecord",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "id": "lean:Recursive.EmptyRecord",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Recursive.emptyRecord",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Independent corpus contract."
+  },
+  "errors": [],
+  "producers": [
+    {
+      "adapter": "independent-corpus-contract",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "corpusReview",
+      "tool": "Corpus contract review",
+      "toolVersion": "1"
+    }
+  ],
+  "schemaVersion": 3,
+  "types": [
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "tree",
+          "type": {
+            "id": "lean:Recursive.TreeAlias",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "alternatives",
+          "type": {
+            "arguments": [
+              {
+                "id": "lean:Recursive.Forest",
+                "kind": "named"
+              }
+            ],
+            "constructor": "array",
+            "kind": "apply"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "fallback",
+          "type": {
+            "arguments": [
+              {
+                "id": "lean:Recursive.Tree",
+                "kind": "named"
+              }
+            ],
+            "constructor": "option",
+            "kind": "apply"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "outcome",
+          "type": {
+            "arguments": [
+              {
+                "arguments": [
+                  {
+                    "id": "lean:Recursive.Tree",
+                    "kind": "named"
+                  },
+                  {
+                    "id": "lean:Recursive.Tree",
+                    "kind": "named"
+                  }
+                ],
+                "constructor": "tuple",
+                "kind": "apply"
+              },
+              {
+                "kind": "primitive",
+                "name": "string"
+              }
+            ],
+            "constructor": "result",
+            "kind": "apply"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "marker",
+          "type": {
+            "arguments": [
+              {
+                "arguments": [
+                  {
+                    "kind": "primitive",
+                    "name": "unit"
+                  }
+                ],
+                "constructor": "option",
+                "kind": "apply"
+              }
+            ],
+            "constructor": "option",
+            "kind": "apply"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Recursive.Envelope",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Envelope",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Envelope",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.Forest",
+      "kind": "alias",
+      "mutability": "immutable",
+      "name": "Forest",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Forest",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": {
+        "arguments": [
+          {
+            "id": "lean:Recursive.Tree",
+            "kind": "named"
+          }
+        ],
+        "constructor": "list",
+        "kind": "apply"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "right",
+              "type": {
+                "id": "lean:Recursive.RightTree",
+                "kind": "named"
+              }
+            }
+          ],
+          "name": "next"
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "value",
+              "type": {
+                "kind": "primitive",
+                "name": "uint32"
+              }
+            }
+          ],
+          "name": "leaf"
+        }
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.LeftTree",
+      "kind": "variant",
+      "mutability": "immutable",
+      "name": "LeftTree",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.LeftTree",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "value",
+              "type": {
+                "id": "lean:Recursive.Never",
+                "kind": "named"
+              }
+            }
+          ],
+          "name": "again"
+        }
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.Never",
+      "kind": "variant",
+      "mutability": "immutable",
+      "name": "Never",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Never",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "lefts",
+              "type": {
+                "arguments": [
+                  {
+                    "id": "lean:Recursive.LeftTree",
+                    "kind": "named"
+                  }
+                ],
+                "constructor": "array",
+                "kind": "apply"
+              }
+            }
+          ],
+          "name": "many"
+        }
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.RightTree",
+      "kind": "variant",
+      "mutability": "immutable",
+      "name": "RightTree",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.RightTree",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "unit",
+          "type": {
+            "kind": "primitive",
+            "name": "unit"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "bool",
+          "type": {
+            "kind": "primitive",
+            "name": "bool"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "u8",
+          "type": {
+            "kind": "primitive",
+            "name": "uint8"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "u16",
+          "type": {
+            "kind": "primitive",
+            "name": "uint16"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "u32",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "u64",
+          "type": {
+            "kind": "primitive",
+            "name": "uint64"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "i8",
+          "type": {
+            "kind": "primitive",
+            "name": "int8"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "i16",
+          "type": {
+            "kind": "primitive",
+            "name": "int16"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "i32",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "i64",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "natural",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "integer",
+          "type": {
+            "kind": "primitive",
+            "name": "int"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "f32",
+          "type": {
+            "kind": "primitive",
+            "name": "float32"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "f64",
+          "type": {
+            "kind": "primitive",
+            "name": "float64"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "text",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "bytes",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "char",
+          "type": {
+            "kind": "primitive",
+            "name": "char"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "word",
+          "type": {
+            "kind": "primitive",
+            "name": "usize"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "mutability": "immutable",
+          "name": "signedWord",
+          "type": {
+            "kind": "primitive",
+            "name": "isize"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Recursive.Scalars",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Scalars",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Scalars",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "value",
+              "type": {
+                "id": "lean:Recursive.Spine",
+                "kind": "named"
+              }
+            }
+          ],
+          "name": "next"
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "value",
+              "type": {
+                "kind": "primitive",
+                "name": "uint32"
+              }
+            }
+          ],
+          "name": "leaf"
+        }
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.Spine",
+      "kind": "variant",
+      "mutability": "immutable",
+      "name": "Spine",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Spine",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "children",
+              "type": {
+                "arguments": [
+                  {
+                    "id": "lean:Recursive.Tree",
+                    "kind": "named"
+                  }
+                ],
+                "constructor": "list",
+                "kind": "apply"
+              }
+            }
+          ],
+          "name": "branch"
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "payload",
+              "type": {
+                "id": "lean:Recursive.Scalars",
+                "kind": "named"
+              }
+            }
+          ],
+          "name": "leaf"
+        }
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.Tree",
+      "kind": "variant",
+      "mutability": "immutable",
+      "name": "Tree",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Tree",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.TreeAlias",
+      "kind": "alias",
+      "mutability": "immutable",
+      "name": "TreeAlias",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.TreeAlias",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": {
+        "id": "lean:Recursive.Tree",
+        "kind": "named"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field0",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field1",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field2",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field3",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field4",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field5",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field6",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field7",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field8",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field9",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field10",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field11",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field12",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field13",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field14",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field15",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field16",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field17",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field18",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field19",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field20",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field21",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field22",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field23",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field24",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field25",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field26",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field27",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field28",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field29",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field30",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field31",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field32",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field33",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field34",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field35",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field36",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field37",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field38",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field39",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field40",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field41",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field42",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field43",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field44",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field45",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field46",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field47",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field48",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field49",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field50",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field51",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field52",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field53",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field54",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field55",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field56",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field57",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field58",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field59",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field60",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field61",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field62",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field63",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field64",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field65",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field66",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field67",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field68",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field69",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field70",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field71",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field72",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field73",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field74",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field75",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field76",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field77",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field78",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field79",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field80",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field81",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field82",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field83",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field84",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field85",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field86",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field87",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field88",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field89",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field90",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field91",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field92",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field93",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field94",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field95",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field96",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field97",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field98",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field99",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field100",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field101",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field102",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field103",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field104",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field105",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field106",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field107",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field108",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field109",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field110",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field111",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field112",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field113",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field114",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field115",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field116",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field117",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field118",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field119",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field120",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field121",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field122",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field123",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field124",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field125",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field126",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field127",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field128",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field129",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field130",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field131",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field132",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field133",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field134",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field135",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field136",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field137",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field138",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field139",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field140",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field141",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field142",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field143",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field144",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field145",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field146",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field147",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field148",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field149",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field150",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field151",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field152",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field153",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field154",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field155",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field156",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field157",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field158",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field159",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field160",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field161",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field162",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field163",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field164",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field165",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field166",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field167",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field168",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field169",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field170",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field171",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field172",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field173",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field174",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field175",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field176",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field177",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field178",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field179",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field180",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field181",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field182",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field183",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field184",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field185",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field186",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field187",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field188",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field189",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field190",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field191",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field192",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field193",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field194",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field195",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field196",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field197",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field198",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field199",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field200",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field201",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field202",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field203",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field204",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field205",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field206",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field207",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field208",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field209",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field210",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field211",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field212",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field213",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field214",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field215",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field216",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field217",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field218",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field219",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field220",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field221",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field222",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field223",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field224",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field225",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field226",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field227",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field228",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field229",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field230",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field231",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field232",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field233",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field234",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field235",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field236",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field237",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field238",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field239",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field240",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field241",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field242",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field243",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field244",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field245",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field246",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field247",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field248",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field249",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field250",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field251",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field252",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field253",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "field254",
+              "type": {
+                "kind": "primitive",
+                "name": "uint16"
+              }
+            },
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "child",
+              "type": {
+                "id": "lean:Recursive.Wide",
+                "kind": "named"
+              }
+            }
+          ],
+          "name": "next"
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "value",
+              "type": {
+                "kind": "primitive",
+                "name": "uint32"
+              }
+            }
+          ],
+          "name": "leaf"
+        }
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.Wide",
+      "kind": "variant",
+      "mutability": "immutable",
+      "name": "Wide",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Wide",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [],
+          "name": "empty"
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "value",
+              "type": {
+                "kind": "primitive",
+                "name": "unit"
+              }
+            }
+          ],
+          "name": "unit"
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Independent recursive contract."
+          },
+          "fields": [
+            {
+              "documentation": {
+                "details": "",
+                "summary": "Independent recursive contract."
+              },
+              "mutability": "immutable",
+              "name": "value",
+              "type": {
+                "id": "lean:Recursive.Marker",
+                "kind": "named"
+              }
+            }
+          ],
+          "name": "next"
+        }
+      ],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.Marker",
+      "kind": "variant",
+      "mutability": "immutable",
+      "name": "Marker",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.Marker",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Independent recursive contract."
+      },
+      "fields": [],
+      "host": null,
+      "id": "lean:Recursive.EmptyRecord",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "EmptyRecord",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Recursive.EmptyRecord",
+        "extensions": {},
+        "producer": "corpusReview"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}

@@ -83,6 +83,11 @@
       "minutes": 0.25,
       "sampledInShard": 12
     },
+    "tests/c-host-member-bindings.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/c-structured-callable-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259161,
@@ -440,6 +445,111 @@
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 12
+    },
+    "tests/candidate-direct-fin-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-direct-subtype.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-envelope-replay.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-managed-fin-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-direct-fin-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-direct-subtype.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-envelope.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-immediate.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-packet-fields.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-packet-replay.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-pair-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-pair-project.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-perl-pair-replay.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-php-direct-fin-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-recursive-envelope.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-rust-pair.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-station-fields.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-station-originals.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-wit-direct-fin-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-zend-direct-fin-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/candidate-zend-refined-callbacks.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/canonical-package-manifest.test.mjs": {
       "basis": "sampler-max-etime",
@@ -1550,6 +1660,11 @@
       "minutes": 0.25,
       "sampledInShard": 3
     },
+    "tests/dotnet-host-worker-wire.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/dotnet-list-contract.test.mjs": {
       "basis": "unobserved-shard-4-no-completed-run",
       "measured": false,
@@ -2146,6 +2261,131 @@
       "minutes": 0.25,
       "sampledInShard": 7
     },
+    "tests/installed-cursor-pressure.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-language-proof.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-managed-signature-origin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-perl-checked.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-perl-cursor.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-perl-direct-subtype.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-perl-envelope.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-perl-pair.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-perl-proof.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-php-dials.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-php-proof.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-python-counting.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-python-journal.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-python-nominal.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-python-rack.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-ruby-dials.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-rust-dials.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-rust-journal.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-rust-pair.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-station-fields.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-stock-zend-callbacks.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-stock-zend-envelope.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-stock-zend-gauge.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-stock-zend-subtype.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/installed-stock-zend-ticket.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/internal/abi/error-envelope.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259207,
@@ -2229,12 +2469,37 @@
       "minutes": 0.25,
       "sampledInShard": 7
     },
+    "tests/javascript-host-functions.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/javascript-host-members.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/javascript-task-runtime-imports.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/javascript-wasm-compiler-inputs.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259207,
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 8
+    },
+    "tests/javascript-wasm-sync-io.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/javascript-wasm-task-wire.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/javascript-wasm-toolchain.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -2476,6 +2741,26 @@
       "minutes": 0.25,
       "sampledInShard": 4
     },
+    "tests/leased-closure-fields-c-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/leased-closure-fields-cpp-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/leased-closure-fields-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/leased-closure-fields-rust-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/managed-ci-isolation-evidence.test.mjs": {
       "basis": "sampler-max-etime",
       "etimeSeconds": 1336,
@@ -2509,6 +2794,21 @@
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 8
+    },
+    "tests/managed-proof-stock-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/managed-signature-controls.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/managed-ticket-resolution.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/multi-profile-project.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -2640,6 +2940,11 @@
       "minutes": 0.25,
       "sampledInShard": 1
     },
+    "tests/native-callback-budget.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/native-char-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259348,
@@ -2723,6 +3028,16 @@
       "minutes": 14.88,
       "peakRssGb": 2,
       "sampledInShard": 5
+    },
+    "tests/native-host-build-receipt.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/native-host-nominal-contract.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/native-jvm.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -3042,6 +3357,11 @@
       "minutes": 0.8,
       "peakRssGb": 0.2,
       "sampledInShard": 5
+    },
+    "tests/npm-incoming-function-contract.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/npm-registry-adapter.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -6183,6 +6503,16 @@
       "minutes": 0.25,
       "sampledInShard": 7
     },
+    "tests/perl-cursor-control.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/perl-envelope-control.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/perl-graph-package.test.mjs": {
       "basis": "sampler-max-etime",
       "etimeSeconds": 6,
@@ -6192,12 +6522,22 @@
       "peakRssGb": 0.7,
       "sampledInShard": 8
     },
+    "tests/perl-host-worker-wire.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/perl-list-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259239,
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 9
+    },
+    "tests/perl-pair-control.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/perl-recursive-callable-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -6415,6 +6755,11 @@
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 2
+    },
+    "tests/php-host-task-wire.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/php-list-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -6665,6 +7010,11 @@
       "peakRssGb": 2.6,
       "sampledInShard": 12
     },
+    "tests/php-wasm-task-wire.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/php-wasm-variant-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259161,
@@ -6685,6 +7035,21 @@
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 3
+    },
+    "tests/php-wasm-zend-objects.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/portable-owner-controls.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/portable-owner-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/production-deployment-profile.test.mjs": {
       "basis": "unobserved-shard-4-no-completed-run",
@@ -6740,6 +7105,11 @@
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 11
+    },
+    "tests/python-callback-budget.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/python-collection-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -7027,6 +7397,741 @@
       "minutes": 0.25,
       "sampledInShard": 12
     },
+    "tests/repair-evidence-worklist.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-callback-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-cargo-corpus.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-clr-worker-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-clr-worker-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-collection-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-collection-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-composer-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-composer-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-composer-signature-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-composer-signature-origin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-cpan-deliveries.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-cpan-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-cpan-worker-receipts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-cpan-worker-resolution.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-direct-subtype-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-direct-subtype-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-field-sdk-receipts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-gauge-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-gauge-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-installed-composer-signatures.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-iterator-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-jvm-field-controls.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-jvm-field-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-jvm-packages.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-jvm-recursive-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-jvm-recursive-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-jvm-resolution.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-jvm-worker-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-language-proof-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-host-null.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-option-fin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-owned-composer-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-owned-nuget-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-owner-roots.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-proof-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-refinement-deliveries.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-refinement-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-signature-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-signature-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-ticket-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-managed-unit-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-effect-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-oracle-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-site-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-site-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-subtype-controls.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-subtype-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-unit-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-value-deliveries.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-value-run.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-native-worker-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-nested-maven-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-checked-receipts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-checked-replay.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-client-observations.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-corpus-parity.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-exchange.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-named-receipt.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-record-clients.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-record-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-refinement-sites.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-signature-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-npm-sync-gap.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-nuget-recursive.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-nuget-resolution.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-owned-maven-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-owned-wit-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-owner-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-packet-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-paired-worker-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-checked.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-cursor.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-direct-subtype.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-envelope.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-fin-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-owned-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-owned-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-packet-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-pair.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-proof.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-recursive-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-recursive-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-perl-tariff-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-php-dials.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-php-null-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-php-proof.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-php-recursive-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-php-wasm-corpus.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-php-wasm-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-php-worker-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-alias.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-checked-receipts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-direct-fin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-nested-receipt.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-nested.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-owner-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-recursive-receipt.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-result.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-signature-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-signature-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-ticket-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-portable-ticket-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-pulls-failures.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-python-corpus.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-python-counting.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-python-journal.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-python-nominal.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-python-rack.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-python-worker-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-recursive-composer-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-recursive-packet.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-recursive-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-recursive-wit-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-recursive-wit-consumer.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-ruby-corpus.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-ruby-dials.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-ruby-worker-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-rust-dials.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-rust-journal.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-rust-pair.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-rust-worker-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-scripting-null-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-signature-applications.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-specialization-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-specialization-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-station-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-stock-signature-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-structural-npm-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-ticket-field.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-variant-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-wit-object-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-wit-object-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-wit-sdk-deliveries.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-wit-site-consumers.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-workshop-hosts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-workshop-io.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-callback-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-envelope-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-gauge-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-owner-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-price-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-pulls-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-recursive-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-subtype-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-ticket-builds.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/repaired-zend-worker-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/reproducibility-gate.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259161,
@@ -7042,6 +8147,11 @@
       "minutes": 0.18,
       "peakRssGb": 0.4,
       "sampledInShard": 2
+    },
+    "tests/retained-npm-suite.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/reviewed-callables.test.mjs": {
       "basis": "sampler-max-etime",
@@ -7245,6 +8355,16 @@
       "minutes": 6,
       "peakRssGb": 3.1,
       "sampledInShard": 5
+    },
+    "tests/ruby-host-input-records.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/ruby-host-task-wire.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/ruby-list-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -7500,6 +8620,226 @@
       "minutes": 0.25,
       "sampledInShard": 3
     },
+    "tests/stock-browser-diagnostics.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-composer-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-composer-signatures.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-cpan-pair-resolver.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-cpan-worker-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-cpan-worker-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-managed-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-native-php-fin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-nested-maven-evidence.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-npm-corpus-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-npm-exchange-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-npm-field-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-npm-record-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-npm-signature-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-nuget-path-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-option-reply-installs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-oracle-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-perl-cursor.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-perl-direct-fin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-perl-envelope.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-perl-fin-evidence.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-perl-packet-evidence.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-perl-packet-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-perl-pair.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-portable-fin-reviews.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-portable-owner.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-portable-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-portable-signature-callers.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-process-harness-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-recursive-envelope-evidence.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-rust-process.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-rust-stderr-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-variant-evidence.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-wit-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-workshop-evidence.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-callback-compilers.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-direct-fin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-envelope-compilers.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-gauge-compilers.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-owner-evidence.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-process-audit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-signatures.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-subtype-compilers.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/stock-zend-ticket-compilers.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/structural-subtype-entry-evidence.test.mjs": {
       "basis": "unobserved-shard-4-no-completed-run",
       "measured": false,
@@ -7567,6 +8907,331 @@
       "minutes": 8.53,
       "peakRssGb": 0.5,
       "sampledInShard": 2
+    },
+    "tests/successor-collection-receipts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-component-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-cpan-resolver.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-dependent-sdks.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-direct-call-sites.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-exchange-observations.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-fixed-fin-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-gauge-contract.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-host-null.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-journal-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-jvm-archive.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-jvm-field-origin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-jvm-fields.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-managed-exchange.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-managed-field-witnesses.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-managed-null-maven.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-managed-null-nuget.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-container-sites.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-defaults.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-fin-callbacks.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-functions.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-nested.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-php-corpus.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-specializations.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-subtype-sites.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-values.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-native-worker-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-checked-receipts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-checked.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-exchange.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-field-receipts.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-fields.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-records.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-signature-claims.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-signature-inventory.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-npm-signature-origin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-owned-wit.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-perl-fin-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-perl-observations.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-perl-tariff.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-php-wasm-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-php-wasm-observations.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-php-wasm-origin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-portable-checked.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-portable-exchange.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-proof-control.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-proof-sdks.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-pulse-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-scripted-corpus.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-scripted-oracle.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-scripting-null-install.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-system-corpus.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-tariff-fields.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-unit-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-checked-callbacks.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-container-fields.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-direct-subtype.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-fin-field.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-fin.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-object-reports.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-recursive-field.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-wit-specializations.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-workshop-objects.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-workshop-sdk.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/successor-workshop-settlement.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/systems-host-null-ci.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
@@ -7775,6 +9440,16 @@
       "minutes": 0.25,
       "sampledInShard": 3
     },
+    "tests/wasm-task-notifications.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/wasm-task-session.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/wasm32-recursive-transport.test.mjs": {
       "basis": "unobserved-shard-4-no-completed-run",
       "measured": false,
@@ -7927,6 +9602,11 @@
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 12
+    },
+    "tests/wit-host-functions.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/wit-host-isolation-evidence.test.mjs": {
       "basis": "sampler-max-etime",
@@ -8264,6 +9944,16 @@
       "peakRssGb": 2.4,
       "sampledInShard": 12
     },
+    "tests/wit-task-callback-world.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
+    "tests/wit-task-wire.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/wit-variant-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259239,
@@ -8298,6 +9988,11 @@
       "measured": false,
       "minutes": 0.25,
       "sampledInShard": 1
+    },
+    "tests/zend-envelope-inputs.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
     },
     "tests/zero-payload-checked-record-browser-evidence.test.mjs": {
       "basis": "sampler-max-etime",
@@ -8544,10 +10239,10 @@
   "partition": "capacity-balanced-lpt-v2",
   "provenance": {
     "attempt": 1,
-    "extractedAt": "2026-11-10T13:37:02Z",
-    "extractedBy": "Codex (conservative high-water refresh from all exact-candidate Core shard logs)",
-    "floorRows": 754,
-    "headSha": "0d5103880ec0c998224cd141ca682722222d2c9b",
+    "extractedAt": "2026-12-14T00:38:18Z",
+    "extractedBy": "Codex (closed-profile repair; unobserved tests retain conservative default floor)",
+    "floorRows": 1093,
+    "headSha": "cbe7c6c5da156fb999660b65c883891b73438ef2",
     "jobs": {
       "1": 129651120931,
       "2": 129651120950,
@@ -8563,12 +10258,351 @@
       "12": 129651120975
     },
     "measuredRows": 369,
-    "method": "The 30 s core-memory sampler from every one of the twelve exact-candidate Core shard jobs was parsed for child `node --test-concurrency=<n> tests/<file>.test.mjs` processes. Each observed file contributes its maximum ps etime and peak RSS. A prior authenticated measurement is retained when it is higher, making this manifest a conservative high-water union rather than treating runner variance as a speedup. The three TAP-attributed split roots and their sampler-minus-attribution source retain their exact allocation. Files never visible in either sampler retain the declared floor. Worker capacity and the serial-only root are authenticated by the capacity-balanced-lpt-v2 planner, not inferred from these costs.",
+    "method": "The 30 s core-memory sampler from every one of the twelve exact-candidate Core shard jobs was parsed for child `node --test-concurrency=<n> tests/<file>.test.mjs` processes. Each observed file contributes its maximum ps etime and peak RSS. A prior authenticated measurement is retained when it is higher, making this manifest a conservative high-water union rather than treating runner variance as a speedup. The three TAP-attributed split roots and their sampler-minus-attribution source retain their exact allocation. Files never visible in either sampler retain the declared floor. Worker capacity and the serial-only root are authenticated by the capacity-balanced-lpt-v2 planner, not inferred from these costs. Newly registered tests not observed in the authenticated sampling runs retain the declared conservative default floor until hosted measurements become available.",
     "previousContract": {
       "added": [
+        "tests/c-host-member-bindings.test.mjs",
+        "tests/candidate-direct-fin-inputs.test.mjs",
+        "tests/candidate-direct-subtype.test.mjs",
+        "tests/candidate-envelope-replay.test.mjs",
+        "tests/candidate-managed-fin-inputs.test.mjs",
+        "tests/candidate-perl-direct-fin-inputs.test.mjs",
+        "tests/candidate-perl-direct-subtype.test.mjs",
+        "tests/candidate-perl-envelope.test.mjs",
+        "tests/candidate-perl-immediate.test.mjs",
+        "tests/candidate-perl-packet-fields.test.mjs",
+        "tests/candidate-perl-packet-replay.test.mjs",
+        "tests/candidate-perl-pair-install.test.mjs",
+        "tests/candidate-perl-pair-project.test.mjs",
+        "tests/candidate-perl-pair-replay.test.mjs",
+        "tests/candidate-php-direct-fin-inputs.test.mjs",
+        "tests/candidate-recursive-envelope.test.mjs",
+        "tests/candidate-rust-pair.test.mjs",
+        "tests/candidate-station-fields.test.mjs",
+        "tests/candidate-station-originals.test.mjs",
+        "tests/candidate-wit-direct-fin-inputs.test.mjs",
+        "tests/candidate-zend-direct-fin-inputs.test.mjs",
+        "tests/candidate-zend-refined-callbacks.test.mjs",
         "tests/component-nominal-subtype-history.test.mjs",
         "tests/component-nominal-subtype.test.mjs",
-        "tests/nominal-primitive-subtype.test.mjs"
+        "tests/dotnet-host-worker-wire.test.mjs",
+        "tests/installed-cursor-pressure.test.mjs",
+        "tests/installed-language-proof.test.mjs",
+        "tests/installed-managed-signature-origin.test.mjs",
+        "tests/installed-perl-checked.test.mjs",
+        "tests/installed-perl-cursor.test.mjs",
+        "tests/installed-perl-direct-subtype.test.mjs",
+        "tests/installed-perl-envelope.test.mjs",
+        "tests/installed-perl-pair.test.mjs",
+        "tests/installed-perl-proof.test.mjs",
+        "tests/installed-php-dials.test.mjs",
+        "tests/installed-php-proof.test.mjs",
+        "tests/installed-python-counting.test.mjs",
+        "tests/installed-python-journal.test.mjs",
+        "tests/installed-python-nominal.test.mjs",
+        "tests/installed-python-rack.test.mjs",
+        "tests/installed-ruby-dials.test.mjs",
+        "tests/installed-rust-dials.test.mjs",
+        "tests/installed-rust-journal.test.mjs",
+        "tests/installed-rust-pair.test.mjs",
+        "tests/installed-station-fields.test.mjs",
+        "tests/installed-stock-zend-callbacks.test.mjs",
+        "tests/installed-stock-zend-envelope.test.mjs",
+        "tests/installed-stock-zend-gauge.test.mjs",
+        "tests/installed-stock-zend-subtype.test.mjs",
+        "tests/installed-stock-zend-ticket.test.mjs",
+        "tests/javascript-host-functions.test.mjs",
+        "tests/javascript-host-members.test.mjs",
+        "tests/javascript-task-runtime-imports.test.mjs",
+        "tests/javascript-wasm-sync-io.test.mjs",
+        "tests/javascript-wasm-task-wire.test.mjs",
+        "tests/leased-closure-fields-c-install.test.mjs",
+        "tests/leased-closure-fields-cpp-install.test.mjs",
+        "tests/leased-closure-fields-install.test.mjs",
+        "tests/leased-closure-fields-rust-install.test.mjs",
+        "tests/managed-proof-stock-inputs.test.mjs",
+        "tests/managed-signature-controls.test.mjs",
+        "tests/managed-ticket-resolution.test.mjs",
+        "tests/native-callback-budget.test.mjs",
+        "tests/native-host-build-receipt.test.mjs",
+        "tests/native-host-nominal-contract.test.mjs",
+        "tests/nominal-primitive-subtype.test.mjs",
+        "tests/npm-incoming-function-contract.test.mjs",
+        "tests/perl-cursor-control.test.mjs",
+        "tests/perl-envelope-control.test.mjs",
+        "tests/perl-host-worker-wire.test.mjs",
+        "tests/perl-pair-control.test.mjs",
+        "tests/php-host-task-wire.test.mjs",
+        "tests/php-wasm-task-wire.test.mjs",
+        "tests/php-wasm-zend-objects.test.mjs",
+        "tests/portable-owner-controls.test.mjs",
+        "tests/portable-owner-installs.test.mjs",
+        "tests/python-callback-budget.test.mjs",
+        "tests/repair-evidence-worklist.test.mjs",
+        "tests/repaired-callback-sdk.test.mjs",
+        "tests/repaired-cargo-corpus.test.mjs",
+        "tests/repaired-clr-worker-builds.test.mjs",
+        "tests/repaired-clr-worker-inventory.test.mjs",
+        "tests/repaired-collection-inputs.test.mjs",
+        "tests/repaired-collection-installs.test.mjs",
+        "tests/repaired-composer-inputs.test.mjs",
+        "tests/repaired-composer-install.test.mjs",
+        "tests/repaired-composer-signature-builds.test.mjs",
+        "tests/repaired-composer-signature-origin.test.mjs",
+        "tests/repaired-cpan-deliveries.test.mjs",
+        "tests/repaired-cpan-inputs.test.mjs",
+        "tests/repaired-cpan-worker-receipts.test.mjs",
+        "tests/repaired-cpan-worker-resolution.test.mjs",
+        "tests/repaired-direct-subtype-builds.test.mjs",
+        "tests/repaired-direct-subtype-installs.test.mjs",
+        "tests/repaired-field-sdk-receipts.test.mjs",
+        "tests/repaired-gauge-builds.test.mjs",
+        "tests/repaired-gauge-installs.test.mjs",
+        "tests/repaired-installed-composer-signatures.test.mjs",
+        "tests/repaired-iterator-inventory.test.mjs",
+        "tests/repaired-jvm-field-controls.test.mjs",
+        "tests/repaired-jvm-field-inventory.test.mjs",
+        "tests/repaired-jvm-packages.test.mjs",
+        "tests/repaired-jvm-recursive-builds.test.mjs",
+        "tests/repaired-jvm-recursive-installs.test.mjs",
+        "tests/repaired-jvm-resolution.test.mjs",
+        "tests/repaired-jvm-worker-inventory.test.mjs",
+        "tests/repaired-language-proof-inventory.test.mjs",
+        "tests/repaired-managed-host-null.test.mjs",
+        "tests/repaired-managed-option-fin.test.mjs",
+        "tests/repaired-managed-owned-composer-installs.test.mjs",
+        "tests/repaired-managed-owned-nuget-installs.test.mjs",
+        "tests/repaired-managed-owner-roots.test.mjs",
+        "tests/repaired-managed-proof-inventory.test.mjs",
+        "tests/repaired-managed-refinement-deliveries.test.mjs",
+        "tests/repaired-managed-refinement-inputs.test.mjs",
+        "tests/repaired-managed-signature-builds.test.mjs",
+        "tests/repaired-managed-signature-inventory.test.mjs",
+        "tests/repaired-managed-ticket-inventory.test.mjs",
+        "tests/repaired-managed-unit-inventory.test.mjs",
+        "tests/repaired-native-effect-builds.test.mjs",
+        "tests/repaired-native-oracle-install.test.mjs",
+        "tests/repaired-native-site-builds.test.mjs",
+        "tests/repaired-native-site-inventory.test.mjs",
+        "tests/repaired-native-subtype-controls.test.mjs",
+        "tests/repaired-native-subtype-installs.test.mjs",
+        "tests/repaired-native-unit-installs.test.mjs",
+        "tests/repaired-native-value-deliveries.test.mjs",
+        "tests/repaired-native-value-run.test.mjs",
+        "tests/repaired-native-worker-builds.test.mjs",
+        "tests/repaired-nested-maven-builds.test.mjs",
+        "tests/repaired-npm-checked-receipts.test.mjs",
+        "tests/repaired-npm-checked-replay.test.mjs",
+        "tests/repaired-npm-client-observations.test.mjs",
+        "tests/repaired-npm-corpus-parity.test.mjs",
+        "tests/repaired-npm-exchange.test.mjs",
+        "tests/repaired-npm-named-receipt.test.mjs",
+        "tests/repaired-npm-record-clients.test.mjs",
+        "tests/repaired-npm-record-inputs.test.mjs",
+        "tests/repaired-npm-refinement-sites.test.mjs",
+        "tests/repaired-npm-signature-inputs.test.mjs",
+        "tests/repaired-npm-sync-gap.test.mjs",
+        "tests/repaired-nuget-recursive.test.mjs",
+        "tests/repaired-nuget-resolution.test.mjs",
+        "tests/repaired-owned-maven-installs.test.mjs",
+        "tests/repaired-owned-wit-installs.test.mjs",
+        "tests/repaired-owner-installs.test.mjs",
+        "tests/repaired-packet-installs.test.mjs",
+        "tests/repaired-paired-worker-installs.test.mjs",
+        "tests/repaired-perl-checked.test.mjs",
+        "tests/repaired-perl-cursor.test.mjs",
+        "tests/repaired-perl-direct-subtype.test.mjs",
+        "tests/repaired-perl-envelope.test.mjs",
+        "tests/repaired-perl-fin-builds.test.mjs",
+        "tests/repaired-perl-owned-installs.test.mjs",
+        "tests/repaired-perl-owned-inventory.test.mjs",
+        "tests/repaired-perl-packet-builds.test.mjs",
+        "tests/repaired-perl-pair.test.mjs",
+        "tests/repaired-perl-proof.test.mjs",
+        "tests/repaired-perl-recursive-builds.test.mjs",
+        "tests/repaired-perl-recursive-installs.test.mjs",
+        "tests/repaired-perl-tariff-builds.test.mjs",
+        "tests/repaired-php-dials.test.mjs",
+        "tests/repaired-php-null-builds.test.mjs",
+        "tests/repaired-php-proof.test.mjs",
+        "tests/repaired-php-recursive-builds.test.mjs",
+        "tests/repaired-php-wasm-corpus.test.mjs",
+        "tests/repaired-php-wasm-inputs.test.mjs",
+        "tests/repaired-php-worker-install.test.mjs",
+        "tests/repaired-portable-alias.test.mjs",
+        "tests/repaired-portable-checked-receipts.test.mjs",
+        "tests/repaired-portable-direct-fin.test.mjs",
+        "tests/repaired-portable-nested-receipt.test.mjs",
+        "tests/repaired-portable-nested.test.mjs",
+        "tests/repaired-portable-owner-builds.test.mjs",
+        "tests/repaired-portable-recursive-receipt.test.mjs",
+        "tests/repaired-portable-result.test.mjs",
+        "tests/repaired-portable-signature-builds.test.mjs",
+        "tests/repaired-portable-signature-installs.test.mjs",
+        "tests/repaired-portable-ticket-inputs.test.mjs",
+        "tests/repaired-portable-ticket-installs.test.mjs",
+        "tests/repaired-pulls-failures.test.mjs",
+        "tests/repaired-python-corpus.test.mjs",
+        "tests/repaired-python-counting.test.mjs",
+        "tests/repaired-python-journal.test.mjs",
+        "tests/repaired-python-nominal.test.mjs",
+        "tests/repaired-python-rack.test.mjs",
+        "tests/repaired-python-worker-builds.test.mjs",
+        "tests/repaired-recursive-composer-installs.test.mjs",
+        "tests/repaired-recursive-packet.test.mjs",
+        "tests/repaired-recursive-sdk.test.mjs",
+        "tests/repaired-recursive-wit-builds.test.mjs",
+        "tests/repaired-recursive-wit-consumer.test.mjs",
+        "tests/repaired-ruby-corpus.test.mjs",
+        "tests/repaired-ruby-dials.test.mjs",
+        "tests/repaired-ruby-worker-builds.test.mjs",
+        "tests/repaired-rust-dials.test.mjs",
+        "tests/repaired-rust-journal.test.mjs",
+        "tests/repaired-rust-pair.test.mjs",
+        "tests/repaired-rust-worker-builds.test.mjs",
+        "tests/repaired-scripting-null-inventory.test.mjs",
+        "tests/repaired-signature-applications.test.mjs",
+        "tests/repaired-specialization-builds.test.mjs",
+        "tests/repaired-specialization-installs.test.mjs",
+        "tests/repaired-station-builds.test.mjs",
+        "tests/repaired-stock-signature-inventory.test.mjs",
+        "tests/repaired-structural-npm-inventory.test.mjs",
+        "tests/repaired-ticket-field.test.mjs",
+        "tests/repaired-variant-builds.test.mjs",
+        "tests/repaired-wit-object-builds.test.mjs",
+        "tests/repaired-wit-object-installs.test.mjs",
+        "tests/repaired-wit-sdk-deliveries.test.mjs",
+        "tests/repaired-wit-site-consumers.test.mjs",
+        "tests/repaired-workshop-hosts.test.mjs",
+        "tests/repaired-workshop-io.test.mjs",
+        "tests/repaired-zend-callback-builds.test.mjs",
+        "tests/repaired-zend-envelope-builds.test.mjs",
+        "tests/repaired-zend-gauge-builds.test.mjs",
+        "tests/repaired-zend-owner-builds.test.mjs",
+        "tests/repaired-zend-price-installs.test.mjs",
+        "tests/repaired-zend-pulls-builds.test.mjs",
+        "tests/repaired-zend-recursive-installs.test.mjs",
+        "tests/repaired-zend-subtype-builds.test.mjs",
+        "tests/repaired-zend-ticket-builds.test.mjs",
+        "tests/repaired-zend-worker-install.test.mjs",
+        "tests/retained-npm-suite.test.mjs",
+        "tests/ruby-host-input-records.test.mjs",
+        "tests/ruby-host-task-wire.test.mjs",
+        "tests/stock-browser-diagnostics.test.mjs",
+        "tests/stock-composer-process-audit.test.mjs",
+        "tests/stock-composer-signatures.test.mjs",
+        "tests/stock-cpan-pair-resolver.test.mjs",
+        "tests/stock-cpan-worker-inventory.test.mjs",
+        "tests/stock-cpan-worker-process-audit.test.mjs",
+        "tests/stock-managed-process-audit.test.mjs",
+        "tests/stock-native-php-fin.test.mjs",
+        "tests/stock-nested-maven-evidence.test.mjs",
+        "tests/stock-npm-corpus-audit.test.mjs",
+        "tests/stock-npm-exchange-audit.test.mjs",
+        "tests/stock-npm-field-audit.test.mjs",
+        "tests/stock-npm-record-audit.test.mjs",
+        "tests/stock-npm-signature-audit.test.mjs",
+        "tests/stock-nuget-path-audit.test.mjs",
+        "tests/stock-option-reply-installs.test.mjs",
+        "tests/stock-oracle-process-audit.test.mjs",
+        "tests/stock-perl-cursor.test.mjs",
+        "tests/stock-perl-direct-fin.test.mjs",
+        "tests/stock-perl-envelope.test.mjs",
+        "tests/stock-perl-fin-evidence.test.mjs",
+        "tests/stock-perl-packet-evidence.test.mjs",
+        "tests/stock-perl-packet-process-audit.test.mjs",
+        "tests/stock-perl-pair.test.mjs",
+        "tests/stock-portable-fin-reviews.test.mjs",
+        "tests/stock-portable-owner.test.mjs",
+        "tests/stock-portable-process-audit.test.mjs",
+        "tests/stock-portable-signature-callers.test.mjs",
+        "tests/stock-process-harness-audit.test.mjs",
+        "tests/stock-recursive-envelope-evidence.test.mjs",
+        "tests/stock-rust-process.test.mjs",
+        "tests/stock-rust-stderr-audit.test.mjs",
+        "tests/stock-variant-evidence.test.mjs",
+        "tests/stock-wit-process-audit.test.mjs",
+        "tests/stock-workshop-evidence.test.mjs",
+        "tests/stock-zend-callback-compilers.test.mjs",
+        "tests/stock-zend-direct-fin.test.mjs",
+        "tests/stock-zend-envelope-compilers.test.mjs",
+        "tests/stock-zend-gauge-compilers.test.mjs",
+        "tests/stock-zend-owner-evidence.test.mjs",
+        "tests/stock-zend-process-audit.test.mjs",
+        "tests/stock-zend-signatures.test.mjs",
+        "tests/stock-zend-subtype-compilers.test.mjs",
+        "tests/stock-zend-ticket-compilers.test.mjs",
+        "tests/successor-collection-receipts.test.mjs",
+        "tests/successor-component-sdk.test.mjs",
+        "tests/successor-cpan-resolver.test.mjs",
+        "tests/successor-dependent-sdks.test.mjs",
+        "tests/successor-direct-call-sites.test.mjs",
+        "tests/successor-exchange-observations.test.mjs",
+        "tests/successor-fixed-fin-sdk.test.mjs",
+        "tests/successor-gauge-contract.test.mjs",
+        "tests/successor-host-null.test.mjs",
+        "tests/successor-journal-sdk.test.mjs",
+        "tests/successor-jvm-archive.test.mjs",
+        "tests/successor-jvm-field-origin.test.mjs",
+        "tests/successor-jvm-fields.test.mjs",
+        "tests/successor-managed-exchange.test.mjs",
+        "tests/successor-managed-field-witnesses.test.mjs",
+        "tests/successor-managed-null-maven.test.mjs",
+        "tests/successor-managed-null-nuget.test.mjs",
+        "tests/successor-native-container-sites.test.mjs",
+        "tests/successor-native-defaults.test.mjs",
+        "tests/successor-native-fin-callbacks.test.mjs",
+        "tests/successor-native-functions.test.mjs",
+        "tests/successor-native-nested.test.mjs",
+        "tests/successor-native-php-corpus.test.mjs",
+        "tests/successor-native-specializations.test.mjs",
+        "tests/successor-native-subtype-sites.test.mjs",
+        "tests/successor-native-values.test.mjs",
+        "tests/successor-native-worker-sdk.test.mjs",
+        "tests/successor-npm-checked-receipts.test.mjs",
+        "tests/successor-npm-checked.test.mjs",
+        "tests/successor-npm-exchange.test.mjs",
+        "tests/successor-npm-field-receipts.test.mjs",
+        "tests/successor-npm-fields.test.mjs",
+        "tests/successor-npm-records.test.mjs",
+        "tests/successor-npm-signature-claims.test.mjs",
+        "tests/successor-npm-signature-inventory.test.mjs",
+        "tests/successor-npm-signature-origin.test.mjs",
+        "tests/successor-owned-wit.test.mjs",
+        "tests/successor-perl-fin-install.test.mjs",
+        "tests/successor-perl-observations.test.mjs",
+        "tests/successor-perl-tariff.test.mjs",
+        "tests/successor-php-wasm-install.test.mjs",
+        "tests/successor-php-wasm-observations.test.mjs",
+        "tests/successor-php-wasm-origin.test.mjs",
+        "tests/successor-portable-checked.test.mjs",
+        "tests/successor-portable-exchange.test.mjs",
+        "tests/successor-proof-control.test.mjs",
+        "tests/successor-proof-sdks.test.mjs",
+        "tests/successor-pulse-sdk.test.mjs",
+        "tests/successor-scripted-corpus.test.mjs",
+        "tests/successor-scripted-oracle.test.mjs",
+        "tests/successor-scripting-null-install.test.mjs",
+        "tests/successor-system-corpus.test.mjs",
+        "tests/successor-tariff-fields.test.mjs",
+        "tests/successor-unit-sdk.test.mjs",
+        "tests/successor-wit-checked-callbacks.test.mjs",
+        "tests/successor-wit-container-fields.test.mjs",
+        "tests/successor-wit-direct-subtype.test.mjs",
+        "tests/successor-wit-fin-field.test.mjs",
+        "tests/successor-wit-fin.test.mjs",
+        "tests/successor-wit-object-reports.test.mjs",
+        "tests/successor-wit-recursive-field.test.mjs",
+        "tests/successor-wit-specializations.test.mjs",
+        "tests/successor-workshop-objects.test.mjs",
+        "tests/successor-workshop-sdk.test.mjs",
+        "tests/successor-workshop-settlement.test.mjs",
+        "tests/wasm-task-notifications.test.mjs",
+        "tests/wasm-task-session.test.mjs",
+        "tests/wit-host-functions.test.mjs",
+        "tests/wit-task-callback-world.test.mjs",
+        "tests/wit-task-wire.test.mjs",
+        "tests/zend-envelope-inputs.test.mjs"
       ],
       "count": 1120,
       "removed": [],
@@ -8576,9 +10610,9 @@
     },
     "previousCostManifest": {
       "attempt": 1,
-      "headSha": "39af98acc76410d47c65f0f85baf3c7f443fb6b3",
-      "run": 42574824120,
-      "sha256": "7a44754b45d5438ba7cc77942cf9f9db4b8e35a048161f631be3659ac697638f"
+      "headSha": "0d5103880ec0c998224cd141ca682722222d2c9b",
+      "run": 42760203921,
+      "sha256": "e2573d5660e967afd8530cd2211a7b5035af14b566ac2e8c864e7179f87c6276"
     },
     "run": 42760203921,
     "samplingIntervalSeconds": 30,

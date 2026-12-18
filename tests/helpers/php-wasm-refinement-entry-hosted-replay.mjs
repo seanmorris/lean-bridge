@@ -24,7 +24,7 @@ import {
 
 // Retain code and non-module assets together. Do not infer assets from imports:
 // callers, Lean fixtures, templates, lockfiles and workflows are read as data.
-export const phpWasmEntryReplayBuildInputScopes = Object.freeze([
+const originalBuildInputs = Object.freeze([
 	"LICENSE"
 	, "notices/runtime"
 	, "notices/php-wasm.txt"
@@ -37,13 +37,26 @@ export const phpWasmEntryReplayBuildInputScopes = Object.freeze([
 	, "docs/evidence/owned-php-wasm-transfers-20260930.json"
 	, "docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json"
 ]);
-export const phpWasmEntryReplaySourceScopes = Object.freeze([
+const additionalBuildInputs = [
+	"patches/lean4-4.32.2-task-io-world.patch"
+	, "poc/lean-link-spike/component_scalar.h"
+];
+export const phpWasmEntryReplayBuildInputScopes = Object.freeze([
+	...originalBuildInputs, ...additionalBuildInputs
+]);
+const originalScopes = Object.freeze([
 	"src", "tests", "scripts", "config", "schema", ".github"
 	, "package.json", "package-lock.json", "lean-toolchain"
 	, "flake.nix", "flake.lock", "docs/consumer-support.v1.json"
 	, "site/paths.mjs", "site/serve.mjs"
-	, ...phpWasmEntryReplayBuildInputScopes
+	, ...originalBuildInputs
 ]);
+export const phpWasmEntryReplaySourceScopes = Object.freeze([
+	...originalScopes, ...additionalBuildInputs
+]);
+// Only the three immutable captures predate the task patch and scalar dependency.
+const sourceScopesAt = revision => phpWasmEntryReplayBuildInputSupplement.snapshots
+	.some(snapshot => snapshot.revision === revision) ? originalScopes : phpWasmEntryReplaySourceScopes;
 export const phpWasmEntryReplaySourceSupplementPath
 	= "docs/evidence/php-wasm-entry-source-supplement-20261025.json";
 export const phpWasmEntryReplaySourceSupplementSha256
@@ -77,7 +90,8 @@ const completion = child => {
  */
 export const phpWasmEntryReplaySourceManifest = async revision => {
 	assert.match(revision, /^[a-f0-9]{40}$/u);
-	const source = git(["ls-tree", "-r", "-l", "-z", revision, "--", ...phpWasmEntryReplaySourceScopes]);
+	const scopes = sourceScopesAt(revision);
+	const source = git(["ls-tree", "-r", "-l", "-z", revision, "--", ...scopes]);
 	const files = source.split("\0").filter(Boolean).map(line => {
 		const match = line.match(/^(100644|100755) blob ([a-f0-9]{40})\s+([0-9]+)\t(.+)$/u);
 		assert.ok(match, "Replay sources must be regular Git files");
@@ -88,7 +102,7 @@ export const phpWasmEntryReplaySourceManifest = async revision => {
 	}).sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
 	assert.ok(files.length > 0 && files.length <= 20_000);
 	assert.ok(files.reduce((sum, file) => sum + file.bytes, 0) <= sourceLimit);
-	for(const scope of phpWasmEntryReplaySourceScopes)
+	for(const scope of scopes)
 		assert.ok(files.some(file => file.path === scope || file.path.startsWith(scope + "/")), scope);
 	const child = spawn("git", ["cat-file", "--batch"]
 		, { env: environment(), stdio: ["pipe", "pipe", "pipe"] });
@@ -263,7 +277,7 @@ export const writePhpWasmEntryReplaySourceSnapshot = async (revision, destinatio
 	assert.ok(isAbsolute(destination) && resolve(destination) === destination);
 	await canonicalRoot(dirname(destination));
 	const files = await phpWasmEntryReplaySourceManifest(revision);
-	const child = spawn("git", ["archive", "--format=zip", "-1", revision, "--", ...phpWasmEntryReplaySourceScopes]
+	const child = spawn("git", ["archive", "--format=zip", "-1", revision, "--", ...sourceScopesAt(revision)]
 		, { env: environment(), stdio: ["ignore", "pipe", "pipe"] });
 	const done = completion(child);
 	try

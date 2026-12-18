@@ -1,0 +1,89 @@
+{
+  "named": [
+    {
+      "api": "7f969901a9b1e71d5dc4cd5ab53c866473858155ca4cc3814f211792bdc0582b",
+      "archive": "e13d7add8a7da19538fd2ba9c80e3f839cb9f673ad2dbe7ca3b8425219541879",
+      "caller": "eff9e13ec16524c0b265cf405850876d00124aa1f68ee898a81d02411b462250",
+      "deployed": "870f764b7523627b87d9dbe02ced4b1d10cd230bec8ab8b02953b69f6c347f3b",
+      "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "inner": "04b798686002b3eba9c96f666a627d0137e88a589026dd10c493f330d8525061",
+      "installed": "collections-dotnet-ok:660970:3364:57",
+      "native": {
+        "runtimes/linux-x64/native/libcollections.so": {
+          "bytes": 187848,
+          "sha256": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219"
+        },
+        "runtimes/linux-x64/native/libcomponent_4b14a94f6762b3de9a61.so": {
+          "bytes": 147480,
+          "sha256": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab"
+        },
+        "runtimes/linux-x64/native/liblean_bridge_native.so": {
+          "bytes": 22112,
+          "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+        },
+        "runtimes/linux-x64/native/libleanshared.so": {
+          "bytes": 158401256,
+          "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "relocated": "collections-dotnet-ok:660970:3364:57",
+      "resolved": {
+        "archiveSha512": "1iIlI8+bn+Vv8Bx1VJFJ0gB+EOm8gW0J/P/dGyrICRM/gNMOZP3RSzhfMyi2pSLAWlzl4Y1VYrHo0/cCvMiI/Q==",
+        "compile": "lib/net8.0/LeanBridge.Collections.dll",
+        "feed": "prepared-only",
+        "requested": {
+          "Lean.Collections": "[1.0.0, 1.0.0]"
+        },
+        "resolved": "Lean.Collections/1.0.0",
+        "runtime": "lib/net8.0/LeanBridge.Collections.dll"
+      },
+      "sdk": "8.0.424",
+      "version": "8.0.30"
+    },
+    {
+      "api": "fb1360f3b1751f9a4f454107b1960aeb7466122561d19c889f9327d7b05f3931",
+      "archive": "85176848d0b02bff0df75e61c38c81380168a45294a630841e177dc53f2dae8f",
+      "caller": "eff9e13ec16524c0b265cf405850876d00124aa1f68ee898a81d02411b462250",
+      "deployed": "3deee34abf48d211aae3589176034a504251a32efe1536702cac068bbf65abf4",
+      "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+      "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+      "inner": "9b1140ab6f19a6477591292bf14aed32eb4bd2bcfc6f4bea415cbd68ddc51df2",
+      "installed": "collections-dotnet-ok:660970:3364:57",
+      "native": {
+        "runtimes/linux-x64/native/libcollections.so": {
+          "bytes": 187848,
+          "sha256": "b02660179c0a0ac23edb0cefba8815fd2ccdc8875dae694970c32aa184219219"
+        },
+        "runtimes/linux-x64/native/libcomponent_4b14a94f6762b3de9a61.so": {
+          "bytes": 147480,
+          "sha256": "f8ff6cf84a1a54153c226e3407ce1dc47b923648628d7d6f7971be7238019eab"
+        },
+        "runtimes/linux-x64/native/liblean_bridge_native.so": {
+          "bytes": 22112,
+          "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+        },
+        "runtimes/linux-x64/native/libleanshared.so": {
+          "bytes": 158401256,
+          "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        }
+      },
+      "relocated": "collections-dotnet-ok:660970:3364:57",
+      "resolved": {
+        "archiveSha512": "PTEuGPMWnuRSsp8xfqLocw5wwz74gPSn4C/OhC/x9rtj3IhsB4UPrzLN0A6+mY5XDQ6id+HVKva9jl/gttddOQ==",
+        "compile": "lib/net8.0/LeanBridge.Collections.dll",
+        "feed": "prepared-only",
+        "requested": {
+          "Lean.Collections": "[1.0.0, 1.0.0]"
+        },
+        "resolved": "Lean.Collections/1.0.0",
+        "runtime": "lib/net8.0/LeanBridge.Collections.dll"
+      },
+      "sdk": "8.0.424",
+      "version": "8.0.30"
+    }
+  ],
+  "parent": "812b2de8ef97a105b00778b4f4f6bf06f8af72ee5fe6e6f12a5f932dc40d3157",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "historical-collection-dotnet-installs"
+}

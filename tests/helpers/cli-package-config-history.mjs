@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { sha256 } from "./source-history-digest.mjs";
-import { beforeCliImportRepairSource, cliImportRepairHistoryPath } from "./cli-import-repair-history.mjs";
+import { beforeCliImportRepairSource, cliImportRepairHistoryPath, reverseCliImportRepairUpdate } from "./cli-import-repair-history.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
 import { beforeFinDistributionSource, finDistributionHistoryPath } from "./fin-distribution-source-history.mjs";
 import { beforeNpmFinDiagnosticsSource, npmFinDiagnosticsHistoryPath } from "./npm-fin-diagnostics-source-history.mjs";
@@ -30,8 +30,21 @@ const lineage = [
  * @param readSource - Current or authenticated historical source reader.
  */
 export const authenticatedCliPackageConfigs = async (readSource = readFile) => {
-	const text = (await readSource(cliPackageConfigPath)).toString();
+	let text = (await readSource(cliPackageConfigPath)).toString();
 	const candidates = new Map([[sha256(text), text]]);
+	// A shallow consumer checkout has neither release commit. Walk only
+	// consecutive, authenticated transitions from the supplied source.
+	const releaseHistory = await readFile("docs/evidence/vo1224-cli-configuration-source-history-20261215.json", "utf8");
+	assert.equal(sha256(releaseHistory), "e939d3e01094d2f95fe4f84068616f3c3b0d7f5bf9325677d6a99ca76e55fdc1");
+	const { repairUpdate, candidateUpdate } = JSON.parse(releaseHistory);
+	assert.equal(repairUpdate.previousSha256, candidateUpdate.currentSha256);
+	for(const update of [repairUpdate, candidateUpdate])
+	{
+		assert.equal(update.path, cliPackageConfigPath);
+		if(sha256(text) !== update.currentSha256) continue;
+		text = reverseCliImportRepairUpdate(text, update);
+		candidates.set(update.previousSha256, text);
+	}
 	for(const [step, historyPath] of lineage)
 	{
 		const history = JSON.parse(await readFile(historyPath, "utf8"));

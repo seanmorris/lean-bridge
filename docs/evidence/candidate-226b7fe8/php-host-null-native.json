@@ -1,0 +1,140 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "9252d5145406d39a0c172e037d10f1783fb1f26757f341c69fc8f8f3fc13bec1",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 103200714,
+    "conclusion": "success",
+    "digest": "sha256:68f87a0f9c85d434464fcb7aa22f363ace5a3e217d72bcddb57d51f5eeeb9601",
+    "job": 147789953477,
+    "run": 48154452221,
+    "upload": 16210974863
+  },
+  "inputs": {
+    "scripts/check-host-null-php-reports.mjs": "6ac8da0b36d106e3c3f4146a54b67f7d6df47348692e56ac563b60ae16efff43",
+    "tests/fixtures/host-null-consumers/php.php": "f6d84cfebf39e59bddc81bafa10297b62aeb23fb426e488975b603b35b0b12ad",
+    "tests/fixtures/onboarding/host-null/HostNullDemo.lean": "9b94317d925cfa33cd7eacf457c0dd151af5bfda787a2e1c420e94c523fd1ff2",
+    "tests/fixtures/onboarding/host-null/lakefile.toml": "a2afcf4212b2f8dbd9c059ecb74763d21c2b92a5118c72397fc1bbd609e34b42",
+    "tests/fixtures/onboarding/host-null/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/onboarding/host-null/package.json": "5cc22d79abdabc921844ba9b7a0f08d1452bb66bc9c8317a0698db2c6daf0392",
+    "tests/helpers/brick-math.mjs": "49a4fa58b1140141bb82bf77e767e45b5e996d706827c2936be081413e05a0c2",
+    "tests/helpers/copied-fixture-install.mjs": "d67d9777dced7529581838840a2e7f48ac9a1896bdf09d42da749839476050c5",
+    "tests/helpers/host-null-fixture.mjs": "96d919c251a02fda5e4297e1eddbe522aff7658b7554e22a8cede5cca0564469",
+    "tests/helpers/host-null-php-report.mjs": "2a94cfbde6d88c0e96bb84b05a331c90d6c2df0ef0820db83863e32e3912c8fd",
+    "tests/helpers/php-host-null-fixture.mjs": "928f2f1f7e897f790f6deda1923bfd9a4c0d26fcc3b46e86051126f9927a5d5f",
+    "tests/helpers/type-corpus-php.mjs": "46f9428900f9a81c536f3d46accb633838d2778e43e62b5f78f84dafeeecc502",
+    "tests/php-host-null.test.mjs": "2dc0ed8dbb8da46dd7acde0087e1f9b8bcf5889de58476d34dfeed1d41b4f9ab"
+  },
+  "log": "18cbf0657d61a1cd74b6dc49b6c0181d14d7c08557e87ad3ad090121d2858553",
+  "profile": "php-native",
+  "records": [
+    {
+      "comparison": "f506f6d7b52d94c7cbaedbfbb07f0622a16e5f79a01e4ce326989c8ccc842863",
+      "pass": "first",
+      "report": "07b869bd122f30b8d5f5d19beb9bf77fe45f5d1a45d6dab503563c8d44d2c304",
+      "tap": "55994287c429566b634f94c382f05e8e921f999e8d00d6839b148265cb9c7b5f"
+    },
+    {
+      "comparison": "96ab5dc8a80eb538601f62588117abb2ab7833f8afa74fafdda571d51539d1aa",
+      "pass": "second",
+      "report": "f5315a94952fd9de0fbff580ddb43e0755b89c59d0669e35a990bc892b9b2c11",
+      "tap": "37016a0b253e04dc9fe8dbcfb6429af3b4b3b586b0acca71cc7ee9128d3b9862"
+    }
+  ],
+  "reviewSha": "8c2a0e3ee491b744ac7f209816b02ddda7f65049f2897bf70f28acfa761a1633",
+  "rows": [
+    {
+      "binding": "256cf275f9609a957c17e30fb26aa56395cfd517c87c78a2070cc7dc8602ba1d",
+      "checks": 215,
+      "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+      "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+      "inner": "2206cb15b3a835ebe818973ff28918ea26a81fb06a903f30ce480a205b6341d4",
+      "libraries": {
+        "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+        "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+        "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "model": "b9383588210db458f29b7e36534ae51257ca388484749bbf02f194ce44fc8816",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51362594,
+              "path": "archives/host-null-demo-api-1.0.0-linux-x86_64.zip",
+              "sha256": "248671ef1ee454272bc3913b3a1f649f492bbd5cb3f78a477ad37bfc90abff3c"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "host-null-demo/api",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "php-native",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "edcb4c5aebaa50271b93e02e7d0c20f0595c6b1d46d91dbe906bc90618cbeb5c",
+      "rejections": 30,
+      "request": "8dbc5a026840f4ae88fc17dcce366f0d5b275053603c6f584254e0aba0597ac4",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sources": {
+        "strict": "dca6c1dcd581d143f04274fdea62a34996763076d1a95a6da3bda35922bdf2b6",
+        "weak": "78c7980437512e777ee5f61eb616b0c2771fa9e02c202cbc818b71a9a929317b"
+      },
+      "tree": "303bafbbb6263049db661c8f2041da6ad45e2bfae2e09af80a2d2919e030c1a1",
+      "version": "8.3.6"
+    },
+    {
+      "binding": "b2ad779074e115b6e04f4799d3e749defda63fe0e7c6bb698aec95e9449c9c72",
+      "checks": 215,
+      "composer": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+      "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+      "inner": "b0ba881901d8db964519b5d2fff2cda63e21f78d92c56025f76c63af48dcf583",
+      "libraries": {
+        "native/linux-x64/libcomponent_67ab891ce5944b59bd05.so": "52c30a96ed6d125863487b13c94da41e3bc2d223c04f5783f2779df1c2652f38",
+        "native/linux-x64/libhost_null_demo.so": "aa652636a1ca9765b100ef029a0848f63085b1b3461b97b6d9b4bf34e3190bdc",
+        "native/linux-x64/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "native/linux-x64/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+      },
+      "model": "577cb84bfcd700187bb926082440b577402290e9df8f696a6661e01754b51964",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51366623,
+              "path": "archives/host-null-demo-api-1.0.0-linux-x86_64.zip",
+              "sha256": "0ba498b126e82cdb24c10b8f698dfb70cf93c1ea620efdced83106d93e63ece2"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "host-null-demo/api",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "php-native",
+          "version": "1.0.0"
+        }
+      ],
+      "receipt": "96e0e215a7ab72ffe6c7537a2c882ca7f19474bdffd290fe1464067ad25fceb6",
+      "rejections": 30,
+      "request": "277d9f94319eeaf8033f3c8b1a6047c4b4b3cf2f66813224f087cd47a53aa3f0",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sources": {
+        "strict": "fcbd50ab156f3e4244fe5836c8977d8bdccb19e34624e43db5aee74c3ae8c32f",
+        "weak": "e1497c15a7ef0b5beb3cee1b74052e2807f766c431eb8250430ccbd3131a7c78"
+      },
+      "tree": "ffdddcdf8405da969187f5d0ac95281eebe240dc57f488beab745c22c91336a8",
+      "version": "8.3.6"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "php-host-null-native",
+  "verifier": "fbf97b6105ffeb749fbd6269cc648913ee89f8bb"
+}

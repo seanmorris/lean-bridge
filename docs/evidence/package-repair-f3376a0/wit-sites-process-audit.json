@@ -1,0 +1,36 @@
+{
+  "positions": "476c03da84785c02cf33f07cd8fee57d47e2e61daf23bd0de9d762a82ecc2c9b",
+  "reports": {
+    "control-aliases": "f27c08ee9d9a46cb25c18340b5726381291776f1324b13e2b75707684fe8695f",
+    "control-fin-callback": "3b6e3fb5f1d92ad9576acc674e60f4a10e6e651aac3c4108fa0367051f20e321",
+    "control-fin-field": "36997dca089260e4e9d25c52d57e14820eef343fb6292a863669e3f0a6e49071",
+    "control-fin-reply": "e86a1e6ea5b6ef422666a267e57ce45d8c2c518261a4fa3aa76402e72b0d47ba",
+    "control-fixed-fin": "eb23cfd76163ee51cd672c62345fb871755cd94351ff5d721b43a02db8af4571",
+    "control-lists": "32b9b063155063ed0cf30236daea214bc22648d6e9442c73befbca7cc1181055",
+    "control-recursive-field": "2b23cb951e956ac7cf79671709ed887005e9b4db5b2b6512b96b706da75766f3",
+    "control-specialized": "394c1bd6cb45dc0a835a9ede453dc382e97d1c178e1665ce88325a3c9e5ca747",
+    "control-subtype": "5d3318fa53e9194c73a389f9dcca857a483eed6d22a17352a9dd2fc5c8043b3f",
+    "control-subtype-callback": "bff919802f92ef99d380cb29dffa189acf60c1e392c886f252bfdb803bfe1aad",
+    "control-variants": "ebce687dfa48cb8a273be36557c05ef1bf7325c0b3c72b3a9292f700663f484a",
+    "repair-aliases": "94456599599073da220305c40cde255952cb59cb98b64a9f7e627ce8cd8968e1",
+    "repair-fin-callback": "ec1e47fde12396e1198d9c24afc9667b664232afef292dfeafbbaad065921687",
+    "repair-fin-field": "993ad5a7315ec97805ab92c11c9e07b5f222610a703bbe739ea79d6a9a893612",
+    "repair-fin-reply": "b2317645384a00cf4dfc4b3ed6ab7a056891c8a6f6ab2ac85200d0babd6d6113",
+    "repair-fixed-fin": "f3c42388087f53a65ae9381b450d96384b965d155bd8140c4cf0f4ca84c1f136",
+    "repair-lists": "7816ff3dcfbd04dd6be70af8536ca74d98d036bb2bf91fd843fe529084fd5d6e",
+    "repair-recursive-field": "42c77e95d20016471db56a0465ece03af6d542c8dc7840437a06fa7894b944f4",
+    "repair-specialized": "f765dd87d3ee579d816cb534664422ca178c9b052f8d393bfe0b9d1abb9f469d",
+    "repair-subtype": "d1fd1d0c512c5a6a4ebe81d33e7408a812aa03d5df2faa52de56b6cc5baffb62",
+    "repair-subtype-callback": "928770b0eb2ed670f8b9f6690c260ce89a61919be3a8a3b1918797a7d0459e73",
+    "repair-variants": "78996f347ae2d0576a22bbb326780ead91c75a0678aa9221810f61f5c32cf718"
+  },
+  "scope": "stock-wit-sites-process-audit",
+  "sources": {
+    "scripts/check-repaired-wit-site-upload.mjs": "634fade20090094d66bf64dbb8b07bf28adfba7785d9199c7152b07d47d02863",
+    "scripts/lib/candidate-deployment-digest.mjs": "a52ece605da0471bca8ea58f29250a191f012cc1b5f1bfedec0db8d051d61039",
+    "scripts/lib/repaired-wit-sdk-consumer.mjs": "ebcfaea347981f0dc665f44aea6d919f57813fd838678b5ca95a141e58b93c48",
+    "scripts/lib/repaired-wit-site-consumers.mjs": "b71e0eb4ab69847b4821d657c33ff27cd8e98ad89fe3a24cf1bc3409175fac0e",
+    "scripts/lib/stock-clean-exec.mjs": "7397283f0a4451a9488ca2ef06da57b10bab361015ef6c20ac1856dd650cd52c",
+    "scripts/reinstall-wit-sdk.mjs": "e4c6351afba52fcd0f3b4dbe98f6622aa3c352b683f756aa824c4dd937616ac7"
+  }
+}

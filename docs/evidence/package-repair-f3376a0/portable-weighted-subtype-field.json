@@ -1,0 +1,106 @@
+{
+  "parent": "751a2fe49b4f3ea7ebae327dd7be920555368ff4572d248ddeb8720b6ad45441",
+  "positions": [
+    "python/subtype/ordinary-source/field",
+    "python/subtype/reviewed-ir/field",
+    "ruby/subtype/ordinary-source/field",
+    "ruby/subtype/reviewed-ir/field",
+    "rust/subtype/ordinary-source/field",
+    "rust/subtype/reviewed-ir/field"
+  ],
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "routes": {
+    "ordinary": {
+      "binding": "9ec0ad83bd5b655c350a1b2ddff37f4e79d4a50e06232af118f1eaa6289e2d2e",
+      "clients": {
+        "python": [
+          {
+            "archive": "02ebc8fc47bfbe33d48142db0b7d9142a1bd976984b395adc0793e68cc6c6a87",
+            "floor": "3.11.18",
+            "observations": "1e9a9550e5d91c8d11264b091cc9794645e9c91ab33195300e8ce2bdde7a9e4e",
+            "probe": "29b88e49216fc7d4c7ed3d5bea4b131f4defb9963ed39ad7e9db0dc326200ed5"
+          },
+          {
+            "archive": "02ebc8fc47bfbe33d48142db0b7d9142a1bd976984b395adc0793e68cc6c6a87",
+            "floor": "3.12.16",
+            "observations": "1e9a9550e5d91c8d11264b091cc9794645e9c91ab33195300e8ce2bdde7a9e4e",
+            "probe": "29b88e49216fc7d4c7ed3d5bea4b131f4defb9963ed39ad7e9db0dc326200ed5"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "05cf84ee68a21b0307d603a9389a76c63f39f4b3ac36b7deb50ca2fdc5c63f96",
+            "floor": "ruby",
+            "observations": "1e9a9550e5d91c8d11264b091cc9794645e9c91ab33195300e8ce2bdde7a9e4e",
+            "probe": "5e1b62ce79e43043b340a74484db574e1899d37b6e9c5987ce842c23bc5bb569"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "6a7511add8be6283fac26b5ec8191e84650733b46d4c896fd906f973ec813997",
+            "floor": "rust",
+            "observations": "e2e52ab9464a85c8232da8899775a09c33222ceaa425e857166b56d10051b7d5",
+            "probe": "baf0297108f993e34272f32adc1e18f9b26dac4b19c5a317e90b8f2b0f2bd367"
+          }
+        ]
+      },
+      "model": "b12af88bce8586a1e80775658a54057dc80eb28aa891eef81669fe28b24b6fa7",
+      "receipt": "ccf8dd68aa2756701acf26d9df98de9a45e8aa518233aac400b19b08a9a16719",
+      "site": {
+        "constructor": "CallbackCheckedRecords.checkedPositive",
+        "enclosing": "CallbackCheckedRecords.mkWeighted",
+        "field": "weight",
+        "record": "CallbackCheckedRecords.Weighted",
+        "type": "subtype"
+      },
+      "upload": 16610752988
+    },
+    "reviewed": {
+      "binding": "fe7f56f06eb6abd671e1ecde5f6959cade322b3c0578dd89db0520c3eed0ec49",
+      "clients": {
+        "python": [
+          {
+            "archive": "3ac3cdc65cbb71bcdc32cda5433f86dfd3fd011cf418bc7fcb9d0313fe09e651",
+            "floor": "3.11.18",
+            "observations": "1e9a9550e5d91c8d11264b091cc9794645e9c91ab33195300e8ce2bdde7a9e4e",
+            "probe": "29b88e49216fc7d4c7ed3d5bea4b131f4defb9963ed39ad7e9db0dc326200ed5"
+          },
+          {
+            "archive": "3ac3cdc65cbb71bcdc32cda5433f86dfd3fd011cf418bc7fcb9d0313fe09e651",
+            "floor": "3.12.16",
+            "observations": "1e9a9550e5d91c8d11264b091cc9794645e9c91ab33195300e8ce2bdde7a9e4e",
+            "probe": "29b88e49216fc7d4c7ed3d5bea4b131f4defb9963ed39ad7e9db0dc326200ed5"
+          }
+        ],
+        "ruby": [
+          {
+            "archive": "a15a32625a67a3580274af0c09c66fff8bb20ff0d89c8a0555f7e488b8b65517",
+            "floor": "ruby",
+            "observations": "1e9a9550e5d91c8d11264b091cc9794645e9c91ab33195300e8ce2bdde7a9e4e",
+            "probe": "5e1b62ce79e43043b340a74484db574e1899d37b6e9c5987ce842c23bc5bb569"
+          }
+        ],
+        "rust": [
+          {
+            "archive": "d71dbda42a33cee168dbf83b3032256e90b191ce43d3245b5b8b0f1a4074a962",
+            "floor": "rust",
+            "observations": "e2e52ab9464a85c8232da8899775a09c33222ceaa425e857166b56d10051b7d5",
+            "probe": "baf0297108f993e34272f32adc1e18f9b26dac4b19c5a317e90b8f2b0f2bd367"
+          }
+        ]
+      },
+      "model": "6484646c9fbcef7a070edb49401cfe6bd2e32bbae63b3beb590312abcba296c3",
+      "receipt": "7173c9c985a15ac0c4f2edebdff376950b6084761f00baaee0fe49222e8e6f7f",
+      "site": {
+        "constructor": "CallbackCheckedRecords.checkedPositive",
+        "enclosing": "CallbackCheckedRecords.mkWeighted",
+        "field": "weight",
+        "record": "CallbackCheckedRecords.Weighted",
+        "type": "subtype"
+      },
+      "upload": 16611067690
+    }
+  },
+  "scope": "repaired-positive-subtype-field",
+  "source": "8e6babb2f13a48d39de6158814b75f54c59173780e1310f2fa521cdd110909b7"
+}

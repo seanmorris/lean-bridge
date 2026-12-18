@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { checkGraphSources } from "./graph-receipt-pass.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
@@ -27,7 +28,7 @@ export const assertNativeGraphJvmRegression = async (lineage, original) => {
 	assert.deepEqual(regression.baseline, { path: "docs/evidence/kotlin-collections-20260922.json", sha256: lineage.receiptSha256 });
 	assert.equal(regression.log.sha256, sha256(regression.log.text));
 	assert.match(regression.log.text, /# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0/);
-	for(const [path, hash] of Object.entries(regression.sourceHashes)) await assertCargoGraphSourceUpdate(path, hash);
+	await checkGraphSources(regression.sourceHashes, assertCargoGraphSourceUpdate);
 	for(const path of ["src/build/native-project.mjs", "src/build/native-c-projection.mjs"])
 		assert.equal(sha256(beforeWitPackageIntegration(path, await readFile(path, "utf8"), lineage.sources[path].currentSha256)), lineage.sources[path].currentSha256);
 	assert.equal(regression.sourceHashes["tests/jvm-collections.test.mjs"], original.sourceHashes["tests/jvm-collections.test.mjs"]);

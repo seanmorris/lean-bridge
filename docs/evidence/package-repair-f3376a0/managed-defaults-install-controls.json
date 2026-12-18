@@ -1,0 +1,651 @@
+{
+  "applications": {
+    "dotnet": {
+      "group": "dotnet",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51360497,
+              "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+              "sha256": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "negative": {
+                "count": 4,
+                "exit": 1,
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "results": [
+                {
+                  "api": "4399a9751a5a83317aadd1500da83a1ff18fc6f80d0a8cf98af269cb8c8e727a",
+                  "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+                  "caller": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+                  "deployed": "2fb252f3464247facb101a9d51cd7f58a97a60870ac29bf76b96c53948d68da6",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "optional-parameter-dotnet:21\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "resolved": {
+                    "archiveSha512": "hYFuP0saV/Rr/lCFfFU0WmtC7lx2AyFjx02yAVktGt5ENaL4zBC7bhL5OgbTynV9z47dx2e/38ex8o3ifqDNjQ==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "4399a9751a5a83317aadd1500da83a1ff18fc6f80d0a8cf98af269cb8c8e727a",
+                  "archive": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e",
+                  "caller": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+                  "deployed": "9b0a2bc2b8f2f4b35f4fa74c7348fb9c3d74e70600a358e01ecab77a03a324da",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "ead7765499ad5b764b95f5d757ce6bfb5a2fef38413a48e589eb5f08579e81a6",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolved": {
+                    "archiveSha512": "hYFuP0saV/Rr/lCFfFU0WmtC7lx2AyFjx02yAVktGt5ENaL4zBC7bhL5OgbTynV9z47dx2e/38ex8o3ifqDNjQ==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+          "route": "ordinary"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51363179,
+              "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+              "sha256": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7"
+            }
+          ],
+          "clients": {
+            "dotnet": {
+              "negative": {
+                "count": 4,
+                "exit": 1,
+                "lines": [
+                  7,
+                  8
+                ],
+                "source": "cbf2bf8c580ab755e0b43e6a47a15ba6d4e4e3f9f1fdadb27361de40e21c8104"
+              },
+              "results": [
+                {
+                  "api": "16f963eb3e936f1e500fa469b0be2bd6b1ee28b7682c41f0d14e286d81dec544",
+                  "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+                  "caller": "c78eebe43b5a62aa5a2960c330c04fc052b03b14b9e10fa855a4e84969159c14",
+                  "deployed": "f3cacf4f423c621e3c5672650760e1de2b7eeef41af9cc5629ecb2726881b25e",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "optional-parameter-dotnet:21\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054",
+                  "relocated": "optional-parameter-dotnet:21\n",
+                  "resolved": {
+                    "archiveSha512": "9S6FzQxRRNOwmgxo8lS0vnskcZSYjJrnqcdBQZo/xPOQdY1H06e1bVU7njeGKmaIhv3MnL7Ffh/6B1K9bnEb+Q==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                },
+                {
+                  "api": "16f963eb3e936f1e500fa469b0be2bd6b1ee28b7682c41f0d14e286d81dec544",
+                  "archive": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7",
+                  "caller": "d7d0b595362a50e2fcf3b44a9d0fdb07b6dd2501506dda7232fd8f369bdd81d5",
+                  "deployed": "391d345b3209942b0356d85cecc70cb6ddc56936a3fa17ecdc7616c7f87289c9",
+                  "files": "1b1a72a15bafc136e839ce9a87c9f718ac34e376af6d1f6a19f34ab45fd11e8c",
+                  "first": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                  "native": {
+                    "runtimes/linux-x64/native/libcomponent_3516af00f0b32d438aa6.so": {
+                      "bytes": 26568,
+                      "sha256": "fb2a8ef1dd73c9b3ef1764fd5165b5c581912c4f0cc56445216447738c4a304f"
+                    },
+                    "runtimes/linux-x64/native/libdefaults.so": {
+                      "bytes": 30592,
+                      "sha256": "148f919923ec9b58d57a08d027aa19558fce48c659c6713e551da0fd522339cc"
+                    },
+                    "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                      "bytes": 22112,
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "runtimes/linux-x64/native/libleanshared.so": {
+                      "bytes": 158401256,
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    }
+                  },
+                  "receipt": "9f52d4884ad10d0f5117c5ceb7db8c16f396050704396a43439a0bcb3f838054",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolved": {
+                    "archiveSha512": "9S6FzQxRRNOwmgxo8lS0vnskcZSYjJrnqcdBQZo/xPOQdY1H06e1bVU7njeGKmaIhv3MnL7Ffh/6B1K9bnEb+Q==",
+                    "compile": "lib/net8.0/LeanBridge.Defaults.dll",
+                    "feed": "prepared-only",
+                    "requested": {
+                      "OptionalParameters.Api": "[1.0.0, 1.0.0]"
+                    },
+                    "resolved": "OptionalParameters.Api/1.0.0",
+                    "runtime": "lib/net8.0/LeanBridge.Defaults.dll"
+                  },
+                  "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                  "sdk": {
+                    "allowPrerelease": false,
+                    "rollForward": "disable",
+                    "version": "8.0.424"
+                  },
+                  "version": "8.0.30"
+                }
+              ]
+            }
+          },
+          "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+          "route": "reviewed"
+        }
+      ],
+      "producer": "b979a2b4dc34deebd4140167fe024f7109aa316c5f2c6295b588f9a72cf8a3a4",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "scope": "independent-managed-signature-install",
+      "suite": "defaults"
+    },
+    "jvm": {
+      "group": "jvm",
+      "installs": [
+        {
+          "archives": [
+            {
+              "bytes": 51408105,
+              "path": "archives/optionalparameters-1.0.0.jar",
+              "sha256": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+            },
+            {
+              "bytes": 628,
+              "path": "archives/optionalparameters-1.0.0.pom",
+              "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+            }
+          ],
+          "clients": {
+            "java": {
+              "negative": {
+                "count": 2,
+                "exit": 1,
+                "lines": [
+                  6,
+                  7
+                ],
+                "source": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775"
+              },
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "optional-parameter-java:21\n",
+                  "relocated": "optional-parameter-java:21\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184"
+                }
+              ]
+            },
+            "kotlin": {
+              "negative": {
+                "count": 2,
+                "exit": 1,
+                "lines": [
+                  4,
+                  5
+                ],
+                "source": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be"
+              },
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "optional-parameter-kotlin:21\n",
+                  "relocated": "optional-parameter-kotlin:21\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+                }
+              ]
+            }
+          },
+          "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+          "route": "ordinary"
+        },
+        {
+          "archives": [
+            {
+              "bytes": 51410826,
+              "path": "archives/optionalparameters-1.0.0.jar",
+              "sha256": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+            },
+            {
+              "bytes": 628,
+              "path": "archives/optionalparameters-1.0.0.pom",
+              "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+            }
+          ],
+          "clients": {
+            "java": {
+              "negative": {
+                "count": 2,
+                "exit": 1,
+                "lines": [
+                  6,
+                  7
+                ],
+                "source": "207395caf810ad56c260d4c36096e6b6773aba340a3fe596ed6e7774f773d775"
+              },
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "optional-parameter-java:21\n",
+                  "relocated": "optional-parameter-java:21\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "977f9e0e203520b65fb8ed3fd169a7b629a54d96eed7ac896ebf46cebbf91752"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "b71038724c46aedb575d86c3381d07c799f92e6fe14cb365ad988d6b8a5c3184"
+                }
+              ]
+            },
+            "kotlin": {
+              "negative": {
+                "count": 2,
+                "exit": 1,
+                "lines": [
+                  4,
+                  5
+                ],
+                "source": "f479c9aee1034ec0947660832a0c23d8bf1de183c16bbb9a11a3ae40df8e69be"
+              },
+              "results": [
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "optional-parameter-kotlin:21\n",
+                  "relocated": "optional-parameter-kotlin:21\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "d6c7f68548bbd5b58fc8675a5a34b13015fa38f4c542b52bd33a7be6c7209b66"
+                },
+                {
+                  "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+                  "installed": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "relocated": "184467440737095516160\n1461501637330902918203684832716283019655932542977\n7\n",
+                  "resolution": {
+                    "closure": {
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+                    },
+                    "consumerPom": "a85d04131f9e2b144b3c963468beadfce71b255a6859538ba6d59c499476b424",
+                    "direct": [
+                      "org.leanbridge:optionalparameters:1.0.0"
+                    ],
+                    "installedPom": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed",
+                    "paths": [
+                      "org/leanbridge/optionalparameters/1.0.0/optionalparameters-1.0.0.jar",
+                      "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar",
+                      "org/jetbrains/annotations/13.0/annotations-13.0.jar"
+                    ],
+                    "seed": "c6ab7a5e304bf7aa69323cb5efc8aacb64b3c2a99b631bf321bba3e153c49807",
+                    "seedFiles": 460
+                  },
+                  "source": "b66452c6fb0ae51dd895526dab3aa11c86744fdc0d0c9bc046eb9601da5d2cff"
+                }
+              ]
+            }
+          },
+          "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+          "route": "reviewed"
+        }
+      ],
+      "producer": "b979a2b4dc34deebd4140167fe024f7109aa316c5f2c6295b588f9a72cf8a3a4",
+      "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "scope": "independent-managed-signature-install",
+      "suite": "defaults"
+    }
+  },
+  "producer": {
+    "attempt": 1,
+    "certificate": "d732ce0b91f2fc6cb821177954c1075f85a85440956e2cfc8c7aa28c6d88416d",
+    "job": 148202820480,
+    "log": "28c8e7f5e7a35abfd53e4b250979c24521010c483d29f0cc2f072e10199cbf0e",
+    "product": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "rows": [
+      {
+        "group": "7ae08492292c4a247e9ae9bbe15dcd901bb4e74c080983ec3da7159f6bba90dc",
+        "id": 16270751231,
+        "release": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51408105,
+                "path": "archives/optionalparameters-1.0.0.jar",
+                "sha256": "ec4d2d92a9aa1ebd5e0a1aa206b00dcbb593a401693272a6ef7fe109c78beb83"
+              },
+              {
+                "bytes": 628,
+                "path": "archives/optionalparameters-1.0.0.pom",
+                "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+              }
+            ],
+            "nuget": [
+              {
+                "bytes": 51360497,
+                "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                "sha256": "257dda3db9fbb8bf833e9ce9213e286710ff2efb4d796281129879a00c55978e"
+              }
+            ]
+          },
+          "binding": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+          "component": {
+            "artifactsSha256": "f48736f032b845461952d5704ca6ee41c46ce882b9afc5c1c5d5a4c116bf5434",
+            "authenticatedDefaults": 7,
+            "bindingIrFileSha256": "1d1e802194c065d0efe4fae0cad21bdb6ffe99fcb4d7c0a234f3932d427fb2e6",
+            "bindingIrSha256": "bf55bd2f070ccd2e79fa09c840ea37f416aba068fd3d43c58677fbe83eba4209",
+            "componentReceiptSha256": "c78dcca6fd617226868667528a44c75ccb5887b2f8539b86c34169a80733a429",
+            "declarations": 7,
+            "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+            "metadataSha256": "4c887a8ef0e25c0f23686c87eddf8857821aece09422921f5361e6134cb7bf1b",
+            "modelSha256": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523"
+          },
+          "model": "892937c3aa17a0d7f7d4bce664f6589e6aa49d4c4b0515f5b5df1dc27bb11523",
+          "receipt": "abf0630b29c0d2296070d1eefde53c5ee9a6380273967d0f5867a1bc551d3f8f",
+          "sites": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+          "tree": "33dbdbdbcb0084d30cae224119953f43091d5688841695e98b9f93e25a0beef4"
+        },
+        "route": "ordinary"
+      },
+      {
+        "group": "2061401d447160eb922f07b092a77d759853840fd4567313487341b10c88c0aa",
+        "id": 16269532652,
+        "release": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51410826,
+                "path": "archives/optionalparameters-1.0.0.jar",
+                "sha256": "486f3f4e3954424e1234c1c3d6ab52c2eaf0e152288bd3432a7c1bc7744104a1"
+              },
+              {
+                "bytes": 628,
+                "path": "archives/optionalparameters-1.0.0.pom",
+                "sha256": "ff0230f2427c7435419a8c8511fa50f8059b7c54057d993a40173384992e96ed"
+              }
+            ],
+            "nuget": [
+              {
+                "bytes": 51363179,
+                "path": "archives/OptionalParameters.Api.1.0.0.nupkg",
+                "sha256": "b229c5e4666972bc8ca1f85294ea36f7bbb261ba2a78847d3282980d2951f5f7"
+              }
+            ]
+          },
+          "binding": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+          "component": {
+            "artifactsSha256": "cb8df50b5722bf4b8f672d765a67c21f8766233fd343effe6f799775705348cf",
+            "authenticatedDefaults": 7,
+            "bindingIrFileSha256": "d03a6c32e0903be564246a0a53a3937fb66673902edb2745f782c15bcfb7ab8b",
+            "bindingIrSha256": "815b87422143d4c5780bc4f83113f1385c9bfbba437784f559323e5782277cd0",
+            "componentReceiptSha256": "685b2331aab9816c7f7b1833c51d826ed966ac7e00221abe7d8f0973623a867b",
+            "declarations": 7,
+            "generatedLeanSha256": "ca52cdcaa44e4575105a759ad2846c387fd0a8aecfe468e9756e94a6a8da5544",
+            "metadataSha256": "1d42db6442cb8e85310754124eb763960e826714c0202e13b8e7fa1f9f45a467",
+            "modelSha256": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215"
+          },
+          "model": "1e65aa9d8775bfc2bfc923e3a72af4f2728b8b94e6fe78b1c8d037f95318d215",
+          "receipt": "f9cf14919d145e4aaaa2bad558f8104722299f7cb4d4cba2d2cadbf7701c9b3f",
+          "sites": "da870f2dfdbbf4fabb7b128d004635567f6018759c6201813e4ca77187046ac9",
+          "tree": "aa995919a0466fdb29ac44cbc790558535e45b082d08372e21edd54681095da5"
+        },
+        "route": "reviewed"
+      }
+    ],
+    "run": 48275136953,
+    "scope": "archived-managed-signature-control",
+    "suite": "defaults"
+  },
+  "suite": "defaults"
+}

@@ -1,0 +1,104 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "9d2cf8eeeeecc44b92d451b7fd36d0791a8f17018f77976a93715fbdea3f81fa",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 102797829,
+    "conclusion": "success",
+    "digest": "sha256:f7e66dde3b9b62ead85cba06877265a17bd0283b25a01292b7136f1350da714b",
+    "job": 147500129486,
+    "run": 48072888639,
+    "upload": 16173466300
+  },
+  "log": "eb21785dbc4c91faa102149dcf4d42bcfec4743ca8949688aadc9eb3dcbc666e",
+  "observations": "e5b28263e4c332f860731dca53529df370c76fbe1f3a091c5dbb1ecba3e8ab81",
+  "originals": {
+    "first": {
+      "observations": "e5b28263e4c332f860731dca53529df370c76fbe1f3a091c5dbb1ecba3e8ab81"
+    },
+    "second": {
+      "observations": "e5b28263e4c332f860731dca53529df370c76fbe1f3a091c5dbb1ecba3e8ab81"
+    }
+  },
+  "packages": [
+    {
+      "archive": "f977cd4fc538f507b2dbdfb096bc73eb458ccbd455473ac86f70fb90b817e3a2",
+      "component": "8cfe88d8d18f0e14376aeb50d640985c5599f601449334a6b8994994559b5fb2",
+      "elaboration": "9583961931cf90cfbd654618d00c4434f1e662df469462b028b436e6164cb453",
+      "manifest": "b6eeaeec81568b443239282f89727be72ddd7fe767775c88a214676fdee4e973",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "ordinary"
+    },
+    {
+      "archive": "116de24655d58574a28ceb6526b039edd78f460f0b48817f032f5ec410854cfa",
+      "component": "d8ebde176a0da8b95882d1812bbab91e6c9ecd2996ad1ae6e11295921cb75136",
+      "elaboration": "8be29e4f957a4434d60638b4a0fb28d3404d765dea67826d1ec7269e4c3475ae",
+      "manifest": "1523579e6cf96eb51d9fa66c2ae4f5c57ffc7f4338376500d08f2cc2cdcc3315",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed"
+    }
+  ],
+  "routes": [
+    {
+      "artifacts": [
+        {
+          "bytes": 21673,
+          "path": "archives/journal-rs-1.0.0.crate",
+          "sha256": "f977cd4fc538f507b2dbdfb096bc73eb458ccbd455473ac86f70fb90b817e3a2"
+        },
+        {
+          "bytes": 51323666,
+          "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+          "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "bceacf3c4d9b9f8f72627c4b56c56f56d253a463ec625e5f9ea38f4a022fed9f",
+      "profile": "native-rust-io-v1",
+      "receipt": "7e5dc642f37055d3c38c5f8d79b0cf0c8fd48fbbc727a826ac249a1b4d455164",
+      "review": null,
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "5622e17de5d82ffc1f473141f213b202ae99839cc04b5d511abfe141be990c62"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 21674,
+          "path": "archives/journal-rs-1.0.0.crate",
+          "sha256": "116de24655d58574a28ceb6526b039edd78f460f0b48817f032f5ec410854cfa"
+        },
+        {
+          "bytes": 51323666,
+          "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+          "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "8b4b50a90a311084464240731964f163e64ed421ca6069a972a7cb175f92f67c",
+      "profile": "native-rust-io-v1",
+      "receipt": "2c7638e901707dfdabebde1befefed03019a104ba8f9470eab9f9375d34a8373",
+      "review": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "4b4814aa352c9e9247241512e918d41d6aa86d402d04218523217cce442021c0"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-io",
+  "source": "4cd067ea2b0a387b7a5e114bef05398c152d72b8965b4ebd64bf57acc2cc5330",
+  "suite": "journal-rust",
+  "target": "cargo",
+  "toolchain": "5c93863c57f2ace00c1b10a0a976a750d51c00146eacbca9cbb35978712e59c1",
+  "verifier": "c749349659d92772c670017390df1b70c1f4dd21",
+  "versions": {
+    "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "cmake": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "cxx": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "glibc": "glibc 2.39",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5",
+    "rust": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+  }
+}

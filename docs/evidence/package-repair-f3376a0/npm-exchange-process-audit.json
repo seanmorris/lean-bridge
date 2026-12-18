@@ -1,0 +1,117 @@
+{
+  "Gauge": {
+    "hosted": {
+      "bytes": 12401,
+      "digest": "sha256:afcade432107d24affa1b65b7186d6d7f37e145faa5ca143ac48276e19a84c6e",
+      "job": 152273435761,
+      "log": "ec8a1522ad97b4f2e6fe05fa87221581d0ed3194b50daca964903f2fd7b5adc7",
+      "run": 49465691700,
+      "upload": 16845031497,
+      "verifier": "674d011bfc85b723f7fa5b67485907c0243746da"
+    },
+    "records": {
+      "browser-control.json": "38415a5c4af3f8d9bf58243105102820f3e5f9d5a5d94e201ad2720f82885dfa",
+      "control.json": "828e150c26f8963d219c8f8184d842829547fbe94d8f730224dbf08efe7e6cff",
+      "repair.json": "c8336f45452f99a25acce23d7827ac22aa69a3197c7d0ddb8d9bb7aa9d621cad"
+    },
+    "suite": "Gauge"
+  },
+  "Pulls": {
+    "hosted": {
+      "bytes": 10360,
+      "digest": "sha256:a42076d07b65c462dcd91db9a63ac674207bc6cdc94c98de8a7137dbf6cc9e5e",
+      "job": 152273435676,
+      "log": "db703f02cd37739401859082a3c1902a8c080fc8519edfb528c162fec0dfda75",
+      "run": 49465691700,
+      "upload": 16845401449,
+      "verifier": "674d011bfc85b723f7fa5b67485907c0243746da"
+    },
+    "records": {
+      "browser-control.json": "97d740b8a89b7a6d38c337c70784b241a2c2bcf4aceedb4eb39495a996bdfb73",
+      "control.json": "a7b5803e6b05167a9fe745f306e4c4e200495b9d9cc939223ca48668b5bed8c6",
+      "repair.json": "7c7bf956be44c52915a3f1fcf63d65b016a07b80a4eed4e6d0e33ca3ba4ac18b"
+    },
+    "suite": "Pulls"
+  },
+  "application-callbacks": {
+    "hosted": {
+      "bytes": 5559,
+      "digest": "sha256:c4f6a2d6b17ee4c283a23150c23a39f463b9ee7d86db3de88d656da8511eee11",
+      "job": 152273435223,
+      "log": "49dc508d8a270f63460ddeedc49c93e8328d8b1a929e7b1f2e394cf675e26f15",
+      "run": 49465691700,
+      "upload": 16843894738,
+      "verifier": "674d011bfc85b723f7fa5b67485907c0243746da"
+    },
+    "records": {
+      "control.json": "b34fdb96e4a56150bf83337678d6d301691ac5d98b8dc02b3007646a24a1be71",
+      "repair.json": "2f2027cf060d3a7ca5b212d75563f7a4d5b11d0f0d9942ce43a248bd1ab2911a"
+    },
+    "suite": "application-callbacks"
+  },
+  "cursor": {
+    "hosted": {
+      "bytes": 10744,
+      "digest": "sha256:cc1bd3e0f3a28b971fb12f837500fe637507f54a55065057a023f9ad02628f35",
+      "job": 152278977145,
+      "log": "6f92c641f78b3a74a45d7262908a3785c61bc355ef962d335331332b6b05b30e",
+      "run": 49467357819,
+      "upload": 16847080089,
+      "verifier": "2f85b23ba57537c5a6685c9cf716f877a8fef03e"
+    },
+    "records": {
+      "control.json": "b0ab0a93c00e50bad6c784bdc86c61d8c66748fc450020a6b835cbb4148a2fb3",
+      "repair.json": "25c2afaa491bf4990a3c3f7cfb8773a2fbd54be512c3fe3874b7c43f01e6e291"
+    },
+    "suite": "cursor"
+  },
+  "tariff": {
+    "hosted": {
+      "bytes": 6490,
+      "digest": "sha256:db83bae0b54f719d913cc4c3d2f61c7147b4ac4c0af32f7a94cff394312b9acf",
+      "job": 152273435380,
+      "log": "5cf689725fb677a969e6d97f43fb931c0a7264be453b97d81d3f12044f5a4e58",
+      "run": 49465691700,
+      "upload": 16845850086,
+      "verifier": "674d011bfc85b723f7fa5b67485907c0243746da"
+    },
+    "records": {
+      "control.json": "c0c2786d810e8ffda047492d5ed33af39e93cae7d3a3fb5b0c00aab0ed4c9cfc",
+      "repair.json": "329ccd1bbc9d854f6656810b81bad51b3a9e151c0eef4750c325f28cd2b34b19"
+    },
+    "suite": "tariff"
+  },
+  "ticket": {
+    "hosted": {
+      "bytes": 14877,
+      "digest": "sha256:e383c0bd4a0da6e773ced88331bb5822fa70e670f1985c0e0cbeaea2927941fc",
+      "job": 152273434907,
+      "log": "65c42bd8572c9a39815cdc9e67ce54cb75002b4659220b8d6c24257ecf08484b",
+      "run": 49465691700,
+      "upload": 16845267268,
+      "verifier": "674d011bfc85b723f7fa5b67485907c0243746da"
+    },
+    "records": {
+      "control.json": "ab79b9a2096fb30f8f64954dd55c4c9eb9dac3e95d874e4c74b9f3aaecb8b0a5",
+      "field-control.json": "d1bea2a2703337feb180100290c36237b8220e4051d0f4dcba8c2fa54a04cc38",
+      "field-repair.json": "7ba11f77d12898f20bb057cc92eb5f5d562d93e2e0a62ddb2bbb831f81c61fbc",
+      "repair.json": "a3124deef4f3a456a42da442eaa49ea31bd24a777943f9817258abdbdbb45590"
+    },
+    "suite": "ticket"
+  },
+  "workshop-io": {
+    "hosted": {
+      "bytes": 5006,
+      "digest": "sha256:c49455969110ab3cfd598500057b4aad34d194e2a52a22a1859984ede2d4eff0",
+      "job": 152278976723,
+      "log": "5a3b7b168c139cfaba530f9b237fb7ef725d72194da0130ae87708e7e48ffeb1",
+      "run": 49467357819,
+      "upload": 16845447689,
+      "verifier": "2f85b23ba57537c5a6685c9cf716f877a8fef03e"
+    },
+    "records": {
+      "repair.json": "ab94929a6e8f0bdf38bb768c6af81c13287320413cd2cc56d1e04bc331bc97d6"
+    },
+    "suite": "workshop-io"
+  }
+}

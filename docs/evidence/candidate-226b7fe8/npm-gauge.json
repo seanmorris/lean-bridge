@@ -1,0 +1,849 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 147930403145,
+    "run": 48194443562,
+    "upload": {
+      "bytes": 2858,
+      "digest": "sha256:c9d8628f5df5b0fabc80094738299f48d0071ff186bceb5764e3f045facff4a1",
+      "id": 16232589594
+    }
+  },
+  "local": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "module": "Gauge",
+    "original": {
+      "attempt": 1,
+      "builds": [
+        {
+          "binding": "c5d4018b02b23e62161455eb2962ca546ab8142ed46333a2e37e0c2c6b74d93a",
+          "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 12363,
+            "path": "@example-record-peer-1.0.0.tgz",
+            "sha256": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2"
+          },
+          "declarations": "4325b169daaea24722b255d97603317749ae6e89d46354cf21cf5acbf8efc25d",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "e58cf5c48f25b8304b9012014f07d2d21153a70363dd55558c3ef0c5403713a0",
+          "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "module": "Inspector",
+          "receipt": "5e1bc215b299c30d7560eb68efc4ac85adc6b805a25dba8d5aad121034d1a789",
+          "review": null,
+          "route": "ordinary",
+          "runtime": {
+            "bytes": 1676845,
+            "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+            "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          },
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "side": "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+          "tree": "7e057389f4908cdcc205b7281693974096e963eab0f1df41adc327521b871d95"
+        },
+        {
+          "binding": "946bff67308b0fc025219a0e42d178f2f31675aa550b09178cbc2445fd47f928",
+          "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 18878,
+            "path": "@example-gauge-records-1.0.0.tgz",
+            "sha256": "60597b95d4cc19f9b7dcf2e9f54f94d2babd052bd298176f6407c0cb2d87a7bd"
+          },
+          "declarations": "b610a1342ac60be513ad6b72242b64e0d2b0d4a1e32532b96ccf87ad9bf17fbc",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "6ec6a51549f1666d6b2e1d4ace2c109489a53f371244aa37a6f01b1e021d584e",
+          "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "module": "Gauge",
+          "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+          "review": null,
+          "route": "ordinary",
+          "runtime": {
+            "bytes": 1676845,
+            "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+            "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          },
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "side": "f02d96198bf83720466ce18c5935a65c3a630154cdccbb641aab19ca58f5f5fc",
+          "tree": "fbd3f2e44dd11fa2958968f59b8b8d2893c3b35cb86168fc73c086f4272fe2b6"
+        },
+        {
+          "binding": "5be03ac5328529af50658c3f370ebf3e44e0e9bd0bcb7a4bab248ed08629c5ca",
+          "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 20566,
+            "path": "@example-gauge-records-1.0.0.tgz",
+            "sha256": "e94f15f60693fe1520aeda65764559806c0bc8efe9b0bec40ae742b32be3b23c"
+          },
+          "declarations": "b610a1342ac60be513ad6b72242b64e0d2b0d4a1e32532b96ccf87ad9bf17fbc",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "893001a7bc05a28b0c751e6866ff1ab96eec9a70544251562abb5c80cfd70fac",
+          "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "module": "Gauge",
+          "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+          "review": "893001a7bc05a28b0c751e6866ff1ab96eec9a70544251562abb5c80cfd70fac",
+          "route": "reviewed",
+          "runtime": {
+            "bytes": 1676845,
+            "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+            "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          },
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "side": "fb327ffd565ff58058c6a9e794eb60ea0ca9cfa15af4644cbfba39539ef1f22f",
+          "tree": "2fc47ec1e5dd343966f75f45cc4388c6e887b8825dcac09f32eef5f9401c1e64"
+        }
+      ],
+      "bytes": 10127749,
+      "conclusion": "success",
+      "digest": "sha256:68d28f829727730c28d0bc493744fc1fd033b817e25436b5de92163b4d8f16fe",
+      "job": 147921725425,
+      "log": "30cd9d4f181290fb31324cf95ed6e379828f65c6ff0d4b92b64e2cf1b7118d12",
+      "report": "84cda87bd1bdca31e2291cc59af738b5438debd4143443f94205db4166c39358",
+      "run": 48191923111,
+      "upload": 16233575974,
+      "verifier": "697cab5287f7f327ecc9274177b119bfd60861d1"
+    },
+    "rows": [
+      {
+        "after": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "before": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+        "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+        "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+        "route": "ordinary",
+        "sources": {
+          "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+          "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+          "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+          "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+          "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+          "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+          "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+        },
+        "tsc": "5.9.3"
+      },
+      {
+        "after": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "before": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+        "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+        "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+        "route": "reviewed",
+        "sources": {
+          "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+          "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+          "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+          "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+          "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+          "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+          "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+        },
+        "tsc": "5.9.3"
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "node-only-npm-gap",
+    "verifier": null
+  },
+  "log": "a99eefb5f98567c87bc1f71d81246184388b11b7cbee35341d4d1cdbc79fb3a1",
+  "module": "Gauge",
+  "report": {
+    "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+    "module": "Gauge",
+    "original": {
+      "attempt": 1,
+      "builds": [
+        {
+          "binding": "c5d4018b02b23e62161455eb2962ca546ab8142ed46333a2e37e0c2c6b74d93a",
+          "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 12363,
+            "path": "@example-record-peer-1.0.0.tgz",
+            "sha256": "54d0aeb9fa5ab02dd908de63540eb3a181cc15bc2be7b8e6eac47326d072eeb2"
+          },
+          "declarations": "4325b169daaea24722b255d97603317749ae6e89d46354cf21cf5acbf8efc25d",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "e58cf5c48f25b8304b9012014f07d2d21153a70363dd55558c3ef0c5403713a0",
+          "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "module": "Inspector",
+          "receipt": "5e1bc215b299c30d7560eb68efc4ac85adc6b805a25dba8d5aad121034d1a789",
+          "review": null,
+          "route": "ordinary",
+          "runtime": {
+            "bytes": 1676845,
+            "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+            "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          },
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "side": "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+          "tree": "7e057389f4908cdcc205b7281693974096e963eab0f1df41adc327521b871d95"
+        },
+        {
+          "binding": "946bff67308b0fc025219a0e42d178f2f31675aa550b09178cbc2445fd47f928",
+          "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 18878,
+            "path": "@example-gauge-records-1.0.0.tgz",
+            "sha256": "60597b95d4cc19f9b7dcf2e9f54f94d2babd052bd298176f6407c0cb2d87a7bd"
+          },
+          "declarations": "b610a1342ac60be513ad6b72242b64e0d2b0d4a1e32532b96ccf87ad9bf17fbc",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "6ec6a51549f1666d6b2e1d4ace2c109489a53f371244aa37a6f01b1e021d584e",
+          "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "module": "Gauge",
+          "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+          "review": null,
+          "route": "ordinary",
+          "runtime": {
+            "bytes": 1676845,
+            "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+            "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          },
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "side": "f02d96198bf83720466ce18c5935a65c3a630154cdccbb641aab19ca58f5f5fc",
+          "tree": "fbd3f2e44dd11fa2958968f59b8b8d2893c3b35cb86168fc73c086f4272fe2b6"
+        },
+        {
+          "binding": "5be03ac5328529af50658c3f370ebf3e44e0e9bd0bcb7a4bab248ed08629c5ca",
+          "broker": "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 20566,
+            "path": "@example-gauge-records-1.0.0.tgz",
+            "sha256": "e94f15f60693fe1520aeda65764559806c0bc8efe9b0bec40ae742b32be3b23c"
+          },
+          "declarations": "b610a1342ac60be513ad6b72242b64e0d2b0d4a1e32532b96ccf87ad9bf17fbc",
+          "extractor": "ca53122953d431ad8bd77c35bdc568c7d4ea8ea539a9efe6fa744cbbd25da29d",
+          "ir": "893001a7bc05a28b0c751e6866ff1ab96eec9a70544251562abb5c80cfd70fac",
+          "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "module": "Gauge",
+          "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+          "review": "893001a7bc05a28b0c751e6866ff1ab96eec9a70544251562abb5c80cfd70fac",
+          "route": "reviewed",
+          "runtime": {
+            "bytes": 1676845,
+            "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+            "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+          },
+          "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+          "side": "fb327ffd565ff58058c6a9e794eb60ea0ca9cfa15af4644cbfba39539ef1f22f",
+          "tree": "2fc47ec1e5dd343966f75f45cc4388c6e887b8825dcac09f32eef5f9401c1e64"
+        }
+      ],
+      "bytes": 10127749,
+      "conclusion": "success",
+      "digest": "sha256:68d28f829727730c28d0bc493744fc1fd033b817e25436b5de92163b4d8f16fe",
+      "job": 147921725425,
+      "log": "30cd9d4f181290fb31324cf95ed6e379828f65c6ff0d4b92b64e2cf1b7118d12",
+      "report": "84cda87bd1bdca31e2291cc59af738b5438debd4143443f94205db4166c39358",
+      "run": 48191923111,
+      "upload": 16233575974,
+      "verifier": "697cab5287f7f327ecc9274177b119bfd60861d1"
+    },
+    "rows": [
+      {
+        "after": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "before": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+        "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+        "engines": {
+          "chromium": {
+            "observations": {
+              "page": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": false,
+                  "peerLevel": 24
+                },
+                "recovered": 6,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "react": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "worker": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              }
+            },
+            "version": "151.0.7922.34"
+          },
+          "firefox": {
+            "observations": {
+              "page": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": false,
+                  "peerLevel": 24
+                },
+                "recovered": 6,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "react": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "worker": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              }
+            },
+            "version": "153.0"
+          },
+          "webkit": {
+            "observations": {
+              "page": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": false,
+                  "peerLevel": 24
+                },
+                "recovered": 6,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "react": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "worker": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              }
+            },
+            "version": "26.5"
+          }
+        },
+        "receipt": "bd9243419316cb2c00066a8026a554106ef37cee66026035c4c884aa6afd84c6",
+        "route": "ordinary",
+        "sources": {
+          "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+          "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+          "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+          "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+          "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+          "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+          "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+        },
+        "tsc": "5.9.3",
+        "wasm": [
+          "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+          "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "f02d96198bf83720466ce18c5935a65c3a630154cdccbb641aab19ca58f5f5fc"
+        ]
+      },
+      {
+        "after": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "before": {
+          "js": {
+            "baseline": {
+              "copy": true,
+              "originalError": true,
+              "partialResultRejected": true,
+              "peerFirst": false,
+              "peerLevel": 24
+            },
+            "recovered": 6,
+            "rejected": [
+              "lookalike",
+              "wrong-class"
+            ]
+          },
+          "typed": {
+            "observed": {
+              "baseline": {
+                "copy": true,
+                "originalError": true,
+                "partialResultRejected": true,
+                "peerFirst": false,
+                "peerLevel": 24
+              },
+              "recovered": 6,
+              "rejected": [
+                "lookalike",
+                "wrong-class"
+              ]
+            },
+            "typedLevel": 11
+          }
+        },
+        "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "driver": "92a2557503c6bd1438f980b705815ff02be8fc0443675fe7e831e950bb4d3bd3",
+        "emitted": "b69bd40d34e0bac1089f1abf74023f5080077b25504bbbfb446cdfff5e373a88",
+        "engines": {
+          "chromium": {
+            "observations": {
+              "page": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": false,
+                  "peerLevel": 24
+                },
+                "recovered": 6,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "react": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "worker": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              }
+            },
+            "version": "151.0.7922.34"
+          },
+          "firefox": {
+            "observations": {
+              "page": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": false,
+                  "peerLevel": 24
+                },
+                "recovered": 6,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "react": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "worker": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              }
+            },
+            "version": "153.0"
+          },
+          "webkit": {
+            "observations": {
+              "page": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": false,
+                  "peerLevel": 24
+                },
+                "recovered": 6,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "react": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              },
+              "worker": {
+                "baseline": {
+                  "copy": true,
+                  "originalError": true,
+                  "partialResultRejected": true,
+                  "peerFirst": true,
+                  "peerLevel": 24
+                },
+                "recovered": 18,
+                "rejected": [
+                  "lookalike",
+                  "wrong-class"
+                ]
+              }
+            },
+            "version": "26.5"
+          }
+        },
+        "receipt": "5048b98bc9b7d78b7621c98af9268336aeacaaa79d10e80298e1157cc59b6afd",
+        "route": "reviewed",
+        "sources": {
+          "calls.d.mts": "5e83e25d30ac101f184831952c996ecf247a71e42a3514740a436d36eafe8fca",
+          "calls.mjs": "3c17d82d9cc13ea89eca5a533a32bd463cd7f0106cd7a77a72cc9aa88147b4f1",
+          "original-typed.mts": "24a5ccfa755630d7b3447758976f89012aa106b6d6284a90e34ead60b5a4a86b",
+          "original.mjs": "7752d9b0f04bad0dcd9a7e975327fe7b3ce7f1cd56263c34b2125af31fab5348",
+          "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+          "typed.mts": "9b79d7b38140c6ef330b022e74d35c8dae2950fdc3c3d3f19c0ef83505ef4d86",
+          "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+        },
+        "tsc": "5.9.3",
+        "wasm": [
+          "53ce1f132266a0b6fb1f1e100b019aab83301c13e5ac4344c630d623f2ee4d9f",
+          "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+          "cc09c226fc84cc01102943ad4df99ac059661d373ac4ba875424a3bc1a4a588d",
+          "fb327ffd565ff58058c6a9e794eb60ea0ca9cfa15af4644cbfba39539ef1f22f"
+        ]
+      }
+    ],
+    "schemaVersion": 1,
+    "scope": "installed-npm-gap",
+    "verifier": "aad2cdf974aab2919d05ee1ff627064ee6d52c23"
+  },
+  "schemaVersion": 1,
+  "scope": "replayed-npm-gap"
+}

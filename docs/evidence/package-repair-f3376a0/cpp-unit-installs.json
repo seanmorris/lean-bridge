@@ -1,0 +1,917 @@
+{
+  "compiler": {
+    "command": "/usr/bin/c++",
+    "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+    "version": "13.3.0"
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106060957,
+    "digest": "sha256:f0a8765df2e25afcbf3a6906b72bfb07cf670bcb99a6a4181d7c7c09ca990bcc",
+    "job": 150629466823,
+    "run": 48973497496,
+    "upload": 16616975075
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "parent": "76c33f1f56cd5332e093ea253d7424053ede8fc78347d8e16948ba18cc73e39a",
+  "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "rows": [
+    {
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "route": "ordinary-source",
+      "row": {
+        "archive": {
+          "bytes": 51902391,
+          "path": "archives/callables-api-1.0.0-cpp.tar.gz",
+          "sha256": "82837a8c7d3470921759d2964d85864a8694f2edb854792cd859915f4fd3ee6b"
+        },
+        "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+        "caller": "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762",
+        "checks": 5,
+        "header": "6b2bd52e6254fce008002e6a2f32c37743fc7aa4ec0229e26a0fb2cebe005252",
+        "libraries": [
+          "libcallables.so",
+          "libcomponent_70529187269721ee540b.so",
+          "liblean_bridge_native.so",
+          "libleanshared.so"
+        ],
+        "manifest": "85cb7c6a0c465b9df1a806a36ee076c68da39eb27335edb2caf4fe17cf8775e8",
+        "model": "12cdffe9e140835199cbbc34139de92091f0a0826c4242ff6830389e70ec948e",
+        "path": "ordinary-source",
+        "profile": "cpp",
+        "receipt": "8e7ac2b9c2164cf9210dba10cfeb47f7c46459402a7f20de8dbbf29037af7a1d",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "selected": {
+          "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+          "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+      },
+      "trials": {
+        "first": {
+          "archive": "82837a8c7d3470921759d2964d85864a8694f2edb854792cd859915f4fd3ee6b",
+          "binaries": {
+            "config": "3d5649bc1a7eccfa10c2dadb8a0404bbf04229a16fa6951fa95251e4c64174ed",
+            "pkg": "4385369f91c66ba9b113a25debbc344b63f5b2af1074ffb82627c68b0cd89966"
+          },
+          "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+          "buildTree": {
+            "checks": 5,
+            "exit": 0,
+            "providers": {
+              "libcallables.so": "installed sdk/lib/libcallables.so",
+              "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+          },
+          "caller": "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762",
+          "installed": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "manifest": "85cb7c6a0c465b9df1a806a36ee076c68da39eb27335edb2caf4fe17cf8775e8",
+          "receipt": "8e7ac2b9c2164cf9210dba10cfeb47f7c46459402a7f20de8dbbf29037af7a1d",
+          "relocated": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "second": {
+          "archive": "82837a8c7d3470921759d2964d85864a8694f2edb854792cd859915f4fd3ee6b",
+          "binaries": {
+            "config": "92b96bd61c2bfb6169d945a2357f6ce97307be9c75dad9544bda9fccefbcbcc7",
+            "pkg": "4385369f91c66ba9b113a25debbc344b63f5b2af1074ffb82627c68b0cd89966"
+          },
+          "binding": "faa84d55b45a5c18aa1a01dc6507f581dbef770e14d5c69d215c060cabcafc8a",
+          "buildTree": {
+            "checks": 5,
+            "exit": 0,
+            "providers": {
+              "libcallables.so": "installed sdk/lib/libcallables.so",
+              "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+          },
+          "caller": "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762",
+          "installed": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "manifest": "85cb7c6a0c465b9df1a806a36ee076c68da39eb27335edb2caf4fe17cf8775e8",
+          "receipt": "8e7ac2b9c2164cf9210dba10cfeb47f7c46459402a7f20de8dbbf29037af7a1d",
+          "relocated": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      }
+    },
+    {
+      "contract": {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "exports": [
+          "lean:Callables.callUnit",
+          "lean:Callables.twiceUnit"
+        ],
+        "position": "callback-parameter",
+        "shape": "unit"
+      },
+      "route": "reviewed-ir",
+      "row": {
+        "archive": {
+          "bytes": 51910041,
+          "path": "archives/callables-api-1.0.0-cpp.tar.gz",
+          "sha256": "184327fd4a24143b7a96a41598a92e938baeb74131f95a678d9aee4edad08e26"
+        },
+        "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+        "caller": "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762",
+        "checks": 5,
+        "header": "b05b8f64f27d4f149ce732f55ae93c58e02921960dbde59c0be6933364d15781",
+        "libraries": [
+          "libcallables.so",
+          "libcomponent_70529187269721ee540b.so",
+          "liblean_bridge_native.so",
+          "libleanshared.so"
+        ],
+        "manifest": "b2b9efde42fbf0aeb65a02b1b5caf3c08a46163c9ed2fa88fe3d84baaac5e238",
+        "model": "d6ec9f53da0ee1b1bdc813d4fceb7cbf01559059da5eb285aa16d2b88dbd73ee",
+        "path": "reviewed-ir",
+        "profile": "cpp",
+        "receipt": "118eca5150316141960e56b7128a7173934325ae740430c93ec8f143089c1fa6",
+        "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+        "selected": {
+          "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+          "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+          "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+        },
+        "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+      },
+      "trials": {
+        "first": {
+          "archive": "184327fd4a24143b7a96a41598a92e938baeb74131f95a678d9aee4edad08e26",
+          "binaries": {
+            "config": "970d5cd092afbfec3322fe7ca126716434157a195b5d4a9de3d1afd0f2b0a304",
+            "pkg": "4385369f91c66ba9b113a25debbc344b63f5b2af1074ffb82627c68b0cd89966"
+          },
+          "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+          "buildTree": {
+            "checks": 5,
+            "exit": 0,
+            "providers": {
+              "libcallables.so": "installed sdk/lib/libcallables.so",
+              "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+          },
+          "caller": "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762",
+          "installed": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "manifest": "b2b9efde42fbf0aeb65a02b1b5caf3c08a46163c9ed2fa88fe3d84baaac5e238",
+          "receipt": "118eca5150316141960e56b7128a7173934325ae740430c93ec8f143089c1fa6",
+          "relocated": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "unchangedExecutables": true
+        },
+        "second": {
+          "archive": "184327fd4a24143b7a96a41598a92e938baeb74131f95a678d9aee4edad08e26",
+          "binaries": {
+            "config": "a4660c0063c031d71ba7d73f4910f0254e88cd26f70b55bc6b0ee1b1def4e042",
+            "pkg": "4385369f91c66ba9b113a25debbc344b63f5b2af1074ffb82627c68b0cd89966"
+          },
+          "binding": "626689e933fc94ba4484202e49f378899a36773abd374da5d9f1c7bdefcba948",
+          "buildTree": {
+            "checks": 5,
+            "exit": 0,
+            "providers": {
+              "libcallables.so": "installed sdk/lib/libcallables.so",
+              "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+              "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+              "libleanshared.so": "installed sdk/lib/libleanshared.so"
+            },
+            "search": [
+              {
+                "paths": [
+                  "$ORIGIN/../lib",
+                  "<trial>/installed sdk/lib",
+                  ""
+                ],
+                "tag": "RUNPATH"
+              }
+            ],
+            "selected": {
+              "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+              "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+              "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+              "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+            },
+            "status": "passed",
+            "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+          },
+          "caller": "cccaa024c66c0a5e5608a56931ecec2556215f067440342bd4d74a6cf1245762",
+          "installed": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "installed sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "installed sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "installed sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "installed sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "manifest": "b2b9efde42fbf0aeb65a02b1b5caf3c08a46163c9ed2fa88fe3d84baaac5e238",
+          "receipt": "118eca5150316141960e56b7128a7173934325ae740430c93ec8f143089c1fa6",
+          "relocated": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "reoccupied": {
+            "config": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            },
+            "pkg": {
+              "checks": 5,
+              "exit": 0,
+              "providers": {
+                "libcallables.so": "moved sdk/lib/libcallables.so",
+                "libcomponent_70529187269721ee540b.so": "moved sdk/lib/libcomponent_70529187269721ee540b.so",
+                "liblean_bridge_native.so": "moved sdk/lib/liblean_bridge_native.so",
+                "libleanshared.so": "moved sdk/lib/libleanshared.so"
+              },
+              "search": [
+                {
+                  "paths": [
+                    "$ORIGIN/../lib"
+                  ],
+                  "tag": "RUNPATH"
+                }
+              ],
+              "selected": {
+                "libcallables.so": "81c832dbe8fae89cc9c0f54c75acdb11b7cb72f0b5703d8d1f243d8642dcb563",
+                "libcomponent_70529187269721ee540b.so": "f99df0136a2d0a8cd425ecbeebfd8acae5710db19959f2d34bfb471392084b75",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+              },
+              "status": "passed",
+              "stdout": "1f4e50d4f7a08d720ad3caf470af660c523a155034a85c5eb3d0737f72f7c830"
+            }
+          },
+          "unchangedExecutables": true
+        }
+      }
+    }
+  ],
+  "scope": "installed-repaired-native-unit"
+}

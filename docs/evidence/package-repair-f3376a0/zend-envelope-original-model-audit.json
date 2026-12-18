@@ -1,0 +1,88 @@
+{
+  "hosted": {
+    "job": 148883545524,
+    "run": 48467619020,
+    "verifier": "840afcb1321711fb77b22df533b08139f7787ff8"
+  },
+  "log": "a8e254f6606564cb1fc652b8a90d3249d4a3337c42d945907401ac0d096057d7",
+  "models": [
+    {
+      "contract": {
+        "sites": [
+          {
+            "declaration": "lean:Recursive.envelope",
+            "member": "tree",
+            "position": "field",
+            "record": "lean:Recursive.Envelope",
+            "shape": "recursive"
+          }
+        ],
+        "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+      },
+      "model": "305c80f6e8d1461e439c947300eaa805a1f30be1a4806b8808c518b2377cf6a6",
+      "pass": "first",
+      "receipt": "617106bb2b50a005a5d6429c15c894bb0f3c7c99a19779df596b88f570844abd",
+      "route": "ordinary-source"
+    },
+    {
+      "contract": {
+        "sites": [
+          {
+            "declaration": "lean:Recursive.envelope",
+            "member": "tree",
+            "position": "field",
+            "record": "lean:Recursive.Envelope",
+            "shape": "recursive"
+          }
+        ],
+        "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+      },
+      "model": "2ac24e2537baaf7b0d87c979a6e3a5782844b44bd3490f6116e309c2a970ce5d",
+      "pass": "first",
+      "receipt": "14c1c227fd409df300912cd6327df730bb7ff59893d2318cb56173796de545c1",
+      "route": "reviewed-ir"
+    },
+    {
+      "contract": {
+        "sites": [
+          {
+            "declaration": "lean:Recursive.envelope",
+            "member": "tree",
+            "position": "field",
+            "record": "lean:Recursive.Envelope",
+            "shape": "recursive"
+          }
+        ],
+        "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+      },
+      "model": "305c80f6e8d1461e439c947300eaa805a1f30be1a4806b8808c518b2377cf6a6",
+      "pass": "second",
+      "receipt": "617106bb2b50a005a5d6429c15c894bb0f3c7c99a19779df596b88f570844abd",
+      "route": "ordinary-source"
+    },
+    {
+      "contract": {
+        "sites": [
+          {
+            "declaration": "lean:Recursive.envelope",
+            "member": "tree",
+            "position": "field",
+            "record": "lean:Recursive.Envelope",
+            "shape": "recursive"
+          }
+        ],
+        "symbol": "lean_bridge_b6bf6b530c58cbf8954e5d8e_lean"
+      },
+      "model": "2ac24e2537baaf7b0d87c979a6e3a5782844b44bd3490f6116e309c2a970ce5d",
+      "pass": "second",
+      "receipt": "14c1c227fd409df300912cd6327df730bb7ff59893d2318cb56173796de545c1",
+      "route": "reviewed-ir"
+    }
+  ],
+  "scope": "original-full-envelope-model-preaudit-not-installed-credit",
+  "upload": {
+    "bytes": 8522280,
+    "digest": "sha256:6cd34d07b6be2671a5038e45faad4f17c7c721321637a500002ae75c624099bb",
+    "id": 16365313988
+  }
+}

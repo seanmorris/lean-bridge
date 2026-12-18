@@ -1,0 +1,234 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "4a030d50bf64cc18d7f05d43afc76c53e5fe0090f792b5c6fd4f1d1d493e973f",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 215260891,
+    "digest": "sha256:f4d6628f78a15187ec62754c8d2889bd34c86b73eb6a197cbc8aab0e7f6bb99c",
+    "job": 148092992274,
+    "run": 48242569201,
+    "upload": 16256330989
+  },
+  "log": "ac0b22eeaebe6466346c3d2addb1521de1e56ea32d81734e1dd624a1d6c178b4",
+  "originals": {
+    "first": {
+      "report": "ec370672ca140cc330db45d5191cb2be7390aaf3c539103187e431f9e7850ed2",
+      "runs": {
+        "ordinary-source/c": "5395e92b35cdb4396b8bfd36d3088c2ed7e9840929c4612e6502df2525360dff",
+        "ordinary-source/cpp": "7eca851d564c54fe785a95e75626f8c3f92071b6bdba8d89f07aa39efb4e6f48",
+        "reviewed-ir/c": "c9e22f431f8ee7951ce19ee69b1175c306c4e38d6a037672da8ef11e2aa5d805",
+        "reviewed-ir/cpp": "24fa1cbe7af6fc3ea850d3d631a3380020ca6efc0b7975cff0f76bec8c130800"
+      },
+      "tap": "e2f759fa424053b754bb35dcde73364f4621bbb63f0b7d6028a6b89ae3e499fd"
+    },
+    "second": {
+      "report": "3b0631629b5295e9692d3056f8a69816a321dffc53f91cb1bf2dd9620764233b",
+      "runs": {
+        "ordinary-source/c": "5395e92b35cdb4396b8bfd36d3088c2ed7e9840929c4612e6502df2525360dff",
+        "ordinary-source/cpp": "7b6ffc370a969c2970ce38e50901d7751617b3e66fde0d24d57a011505c2de20",
+        "reviewed-ir/c": "c9e22f431f8ee7951ce19ee69b1175c306c4e38d6a037672da8ef11e2aa5d805",
+        "reviewed-ir/cpp": "9695b3dab41d3fc94431205ce54eee46f940415e532a8acbe2473eade74f4a93"
+      },
+      "tap": "b304cbda7db8e36a2ffee03d4baa53577a967860d6cb425af5606a8be73603ab"
+    }
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 54029625,
+        "path": "archives/structured-1.0.0-c.tar.gz",
+        "sha256": "144cca875f98fdfc3b4460e24b0cf9c57c9f664122dff872c4b670a393f0a609"
+      },
+      "binding": "d8007a1ab2812e25053d958112845392a15638ee19de753a5983e8d767b0342b",
+      "checks": 10207,
+      "compiler": {
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "version": "13.3.0"
+      },
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "files": "1cc62cf83eaf307e39e434a681b5a56bfe3317f4c0a82e3f8d316d2d1585b234",
+      "header": "bb02a732401d19b06ff216358c2da10de87f8014ad0883463c9af34c31ac08bf",
+      "libraries": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "54292631213b1f8c7d256fd106f98890426630989567a9ba4f17fddb32116fde",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0",
+        "libstructured_gmp.so": "414c9ef03404c9cd711d324ce0f98257fc3d5af8aeb9e53dc5cd054fbafe7f69"
+      },
+      "manifest": "c78c65c5adfbfb96cca578bd62efc18432df2dc40c628c75eb0cfcf0c3ea745c",
+      "model": "69facf9df357fd907011170da9f2a55f4a34fd291a316726e91ea014e256b0f4",
+      "path": "ordinary-source",
+      "profile": "c",
+      "receipt": "3ece4029f67a5800aca4924e18f902291206a28c89a6ac8ebce80a337d4eee60",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "6326378d4806070281cbd1f2dd412b35ca78ae2d2eef7882fcc5d0fd86ed0f99",
+      "stdout": "bc287ceaef6b567f414905a48360f2a192d42bd6b1afc7ccdad1a1f6a7dfce0d",
+      "tree": "99b14da7a97fcec0cfb8dda140107ce9cba32fcdba57b3c85e1806ece7fffce9"
+    },
+    {
+      "archive": {
+        "bytes": 51917159,
+        "path": "archives/structured-1.0.0-cpp.tar.gz",
+        "sha256": "b12d29a1185d0e2a9d2c2d58a3f6e369b7f0f18f788e2827e6d8192a977ff7bb"
+      },
+      "binding": "d8007a1ab2812e25053d958112845392a15638ee19de753a5983e8d767b0342b",
+      "checks": 14073,
+      "compiler": {
+        "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+        "version": "13.3.0"
+      },
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "files": "8a2ab2dc6d044cd60830a3971bed752ec8b62fb78fe3890f69f4cb7ac5cba226",
+      "header": "b3f679cddbcd89745fb51371b622a2ed73dbeb202321286c0effdb937a4fe4f1",
+      "libraries": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "54292631213b1f8c7d256fd106f98890426630989567a9ba4f17fddb32116fde",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0",
+        "libstructured_gmp.so": "414c9ef03404c9cd711d324ce0f98257fc3d5af8aeb9e53dc5cd054fbafe7f69"
+      },
+      "manifest": "17a53f02a41cd1318b0a66c388e613da5eb63fd1057408a4c0dfabfff3a3c441",
+      "model": "69facf9df357fd907011170da9f2a55f4a34fd291a316726e91ea014e256b0f4",
+      "path": "ordinary-source",
+      "profile": "cpp",
+      "receipt": "3ece4029f67a5800aca4924e18f902291206a28c89a6ac8ebce80a337d4eee60",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "79a8f19100733d6b46e5aa668144bcfe386625f2f79b22c2c01291048a7070bb",
+      "stdout": "3db0e6c8f4b998840115f9af3a639e08244971a75029ba6bd15475c52839e56b",
+      "tree": "99b14da7a97fcec0cfb8dda140107ce9cba32fcdba57b3c85e1806ece7fffce9"
+    },
+    {
+      "archive": {
+        "bytes": 54038502,
+        "path": "archives/structured-1.0.0-c.tar.gz",
+        "sha256": "738527e3d83c63f2f53d3cded56dde4fb65f2ed7acc85f81d546d452c228b4b1"
+      },
+      "binding": "6904b088711abae90adee48d2b57a6a69597e21da9557711a98c669ccc7e7358",
+      "checks": 10207,
+      "compiler": {
+        "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "version": "13.3.0"
+      },
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "files": "04e8ed731f871f30f6d326ddf983ead82e4243e07bdb8f8c9d1153c37ec324b3",
+      "header": "bb02a732401d19b06ff216358c2da10de87f8014ad0883463c9af34c31ac08bf",
+      "libraries": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "54292631213b1f8c7d256fd106f98890426630989567a9ba4f17fddb32116fde",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0",
+        "libstructured_gmp.so": "414c9ef03404c9cd711d324ce0f98257fc3d5af8aeb9e53dc5cd054fbafe7f69"
+      },
+      "manifest": "5321079607a761fa5cc8e528b5e87b26d87018e5ff44f4905ec6c854139279fc",
+      "model": "e9f9670b7a45cff27bbd52e45e5e5fbae13427b0a4108e0de74775bfdcc3d6d7",
+      "path": "reviewed-ir",
+      "profile": "c",
+      "receipt": "bb1519aa196c0ce1154bea0c51c520360be48192fd4a996e69b1b699c58485e7",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "6326378d4806070281cbd1f2dd412b35ca78ae2d2eef7882fcc5d0fd86ed0f99",
+      "stdout": "bc287ceaef6b567f414905a48360f2a192d42bd6b1afc7ccdad1a1f6a7dfce0d",
+      "tree": "4c7d94db73b8debbf42a545f84a86371b9c8440ba1e811831e83b4bbc1aa0682"
+    },
+    {
+      "archive": {
+        "bytes": 51924244,
+        "path": "archives/structured-1.0.0-cpp.tar.gz",
+        "sha256": "1489178d6756a4f6dddeb7889cc8b5bb62fe3847e70c3349a7d8f495c7960cd7"
+      },
+      "binding": "6904b088711abae90adee48d2b57a6a69597e21da9557711a98c669ccc7e7358",
+      "checks": 14073,
+      "compiler": {
+        "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+        "version": "13.3.0"
+      },
+      "contract": {
+        "aliases": {
+          "Alias": "bridge:Callback4eeec1e3a5319027259b",
+          "Plain": "bridge:Callbackf4617cd4d8f7946c4202"
+        },
+        "borrowed": "bridge:Callbackf4488fe53adb351ea5ca",
+        "recursive": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "tree": "lean:Structured.Tree"
+      },
+      "files": "bede837e7dc1e0439505ecd331f8c3d70d04c2aa2b340bfe5e8d8ad4c3b06e67",
+      "header": "b3f679cddbcd89745fb51371b622a2ed73dbeb202321286c0effdb937a4fe4f1",
+      "libraries": {
+        "libcomponent_9f41b5a8721b21ce0371.so": "54292631213b1f8c7d256fd106f98890426630989567a9ba4f17fddb32116fde",
+        "libgmp.so.10": "1980c7331f830ab5291a3ec606e03fdc4d00ce7b8a93da6c64da10806ea36cd7",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libstructured.so": "fdd10685d291af481dcf95820d4de8260652f37393dca845bf2062119721f1c0",
+        "libstructured_gmp.so": "414c9ef03404c9cd711d324ce0f98257fc3d5af8aeb9e53dc5cd054fbafe7f69"
+      },
+      "manifest": "02c380470300af72b89902267911b2c86bb3cde7a4ed5bba8991de3506fbdc38",
+      "model": "e9f9670b7a45cff27bbd52e45e5e5fbae13427b0a4108e0de74775bfdcc3d6d7",
+      "path": "reviewed-ir",
+      "profile": "cpp",
+      "receipt": "bb1519aa196c0ce1154bea0c51c520360be48192fd4a996e69b1b699c58485e7",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "source": "79a8f19100733d6b46e5aa668144bcfe386625f2f79b22c2c01291048a7070bb",
+      "stdout": "3db0e6c8f4b998840115f9af3a639e08244971a75029ba6bd15475c52839e56b",
+      "tree": "4c7d94db73b8debbf42a545f84a86371b9c8440ba1e811831e83b4bbc1aa0682"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-recursive-and-nested-alias",
+  "sources": {
+    "c": "6326378d4806070281cbd1f2dd412b35ca78ae2d2eef7882fcc5d0fd86ed0f99",
+    "cpp": "79a8f19100733d6b46e5aa668144bcfe386625f2f79b22c2c01291048a7070bb"
+  },
+  "suite": "cpp-recursive-callable-package",
+  "test": "14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25",
+  "trees": {
+    "ordinary-source": "99b14da7a97fcec0cfb8dda140107ce9cba32fcdba57b3c85e1806ece7fffce9",
+    "reviewed-ir": "4c7d94db73b8debbf42a545f84a86371b9c8440ba1e811831e83b4bbc1aa0682"
+  },
+  "verifier": "1815812c01aebebae57d866f8144ead8fcbc2cb9"
+}

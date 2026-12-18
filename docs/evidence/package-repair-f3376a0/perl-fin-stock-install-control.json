@@ -1,0 +1,2717 @@
+{
+  "groups": [
+    {
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 113403,
+              "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+              "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-FinReplies",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.001"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "receipt": "efe7b9ab56304f224662ded7c1ed57190f5d3097987c3e0e47cd375a01275a6d",
+      "route": "ordinary",
+      "runs": [
+        {
+          "abi": "5.36.3-threaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-threaded",
+                "files": "9ab7b1148478346bd610989d44aa3bfb2e32edd885889778930cea3e76c8cb9a",
+                "interpreter": {
+                  "configuration": "5.36.3-threaded",
+                  "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "prebuilt-xs",
+                    "receipt": "82733ba80e065125929fae5dfa9ee97e3e556c824eef2881d596a7e678b7df47",
+                    "trace": "e021c6b95cc58bc8a5826beb59d9282b8a37e7a5942b74ac49c7a6ce02a5bfd6"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                    "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-threaded",
+                "files": "ccd68e2f52a7bea3148b34e4598f2a781708db778786a39c858f73978d2d36d4",
+                "interpreter": {
+                  "configuration": "5.36.3-threaded",
+                  "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "generated-xs-only",
+                    "receipt": "bbd40ae95012690994edaacf9619a9e0e8b6388659f715ee872aa1a1c9f17ec2",
+                    "trace": "af0f12e6bcdb7893c809d3549a1525c201b19a25b37c0e2442fe7011f8ca8d7c"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "779266cd4e77e1a8b7de5b61709caa8e74b94dc62fd44f58d2eec00df30127a4",
+                    "trace": "3debce827b632eef72a9cfb262826aec66fc565ec4536cbc6f14e31e1cc92db7"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        },
+        {
+          "abi": "5.36.3-unthreaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-unthreaded",
+                "files": "b338ab9edb9f0011c7dd3c5d7cf35223882816902810cc977ff714b05d5a9431",
+                "interpreter": {
+                  "configuration": "5.36.3-unthreaded",
+                  "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "prebuilt-xs",
+                    "receipt": "4751f7bd5512a331e0d4f9c10219092583cbab1607bf918893cbc57b326ca12e",
+                    "trace": "9498a347775e2468487c956eecd708f3220d61ea23f02b2cad44f4efc8c43873"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                    "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-unthreaded",
+                "files": "e187a1080ae4930adb7a8b29a4f0b696243175d691d666160b6e91527f6cf8f3",
+                "interpreter": {
+                  "configuration": "5.36.3-unthreaded",
+                  "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "generated-xs-only",
+                    "receipt": "7361c81488325d2ff00532257456de5dac3963f26a798b8baa09fdd4f165dfab",
+                    "trace": "93275e6177694e43b9f20aa14528af9654a3e01288b0d36c3a2aa244e16ba74d"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "74ecb9bf76d00c7ec33fd5690ff4f897aab4a2c3f81e0f30999893770289a0d8",
+                    "trace": "19a5224b33f78c08fe6f5a216daa734bd4078eb4394350ae5ebddeb25ccfe967"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        },
+        {
+          "abi": "5.38.2-threaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-threaded",
+                "files": "7547f53575dd8c07ed3e2dcbcfb2f2ce489d7873abee992c8947783b975ee49e",
+                "interpreter": {
+                  "configuration": "5.38.2-threaded",
+                  "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "prebuilt-xs",
+                    "receipt": "9ac6909749b3f3510e9d6770fa4d389de5270d2786fa8860506a3336a2d3cf95",
+                    "trace": "dec4616299386f59ee87494602970fe1c117958d73fa5972ef984dfedcb5d85b"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                    "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-threaded",
+                "files": "ecb7e88985d0f2fdbfac97a5086b037137b42ddd2e9b719c446d624011e04ff8",
+                "interpreter": {
+                  "configuration": "5.38.2-threaded",
+                  "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "generated-xs-only",
+                    "receipt": "c5a84bf68da863351c8e01600c7fbcbb624068b52285d5d44758a123f9345909",
+                    "trace": "61a34a39fd248554051eed4598b46b76b5ba21714ee2ae473a1680e7404133bd"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "eb712c8eba38095318035a5178a775ac7c4d627e53c8dfa4efb84111ec57bafb",
+                    "trace": "15cff2d07f6f7249851d2934018f5b43b5807fe9b047cff821186f8fae3481f7"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        },
+        {
+          "abi": "5.38.2-unthreaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-unthreaded",
+                "files": "c4f15e251d661dd270beedd54a34717ec1d51b4241ad4033cf7f0be473e23418",
+                "interpreter": {
+                  "configuration": "5.38.2-unthreaded",
+                  "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "prebuilt-xs",
+                    "receipt": "cdb4214eaf6abc59e6d8901b131de2acd680b2b73429077789794ad066b1d9cd",
+                    "trace": "fdd99a4a964d959ba7df20bc6129b22c763eecb47812adb18d777d589585cdf7"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                    "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "2dbd21f0e05d7c7180e5668291e0399fb6b338ec0f9f2cd3a18217aa2e3da47f"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-unthreaded",
+                "files": "c9b9a49339083627491a001350af8272f51b64a2c287897ae3ae03092b6957cf",
+                "interpreter": {
+                  "configuration": "5.38.2-unthreaded",
+                  "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "16f857a3f39285280fbd1b31309eb566d59fa6f93ec66977ed17e0b69adec468",
+                "traces": {
+                  "component": {
+                    "archive": "e37a07eb937fa8045a7d5094a0f08b70bada43805332bf1ad1daed7b716d1abf",
+                    "operation": "generated-xs-only",
+                    "receipt": "8984755d1685e4d665ed5d1424cf4c273a86af92fb9a53fd553b519429bc46ae",
+                    "trace": "3379fd9101299ef7aa8621d800d9aa92dd2b669b96aa4a12b205a58125cc6917"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "ebc5cb156a1d13dda531e572cba12e32ab15435dc6844149cf600dc050b211d4",
+                    "trace": "cbfe1b5148a6544f8a00f5c55e5e538068136abe22dc1edfcdee36b4512a1416"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        }
+      ]
+    },
+    {
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 114893,
+              "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+              "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-FinReplies",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.001"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51423155,
+              "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+              "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      ],
+      "receipt": "4214d4276a4c859404a7f6e22ef78c12ef2e4629a9f89b8448c8e0160888a0dc",
+      "route": "reviewed",
+      "runs": [
+        {
+          "abi": "5.36.3-threaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-threaded",
+                "files": "53a59b41bf773aff0f523f124a960fca5bfde36e6c7dcb7dcba7a5cc933a96f1",
+                "interpreter": {
+                  "configuration": "5.36.3-threaded",
+                  "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "prebuilt-xs",
+                    "receipt": "82733ba80e065125929fae5dfa9ee97e3e556c824eef2881d596a7e678b7df47",
+                    "trace": "e021c6b95cc58bc8a5826beb59d9282b8a37e7a5942b74ac49c7a6ce02a5bfd6"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "b9b6e9c91dfcb5efd0e9f7ba4f510c2a65e7dba2294b2fdc2c3508fa67af4d9a",
+                    "trace": "fa648ef147d714f74b6fa10a494597b08f1515ea5da9788b6faaa80b4cd37ba0"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-threaded",
+                "files": "53587528ef3e2d92c9e77582e5c2f271f7b13371852110ac22dd60aa495bdab1",
+                "interpreter": {
+                  "configuration": "5.36.3-threaded",
+                  "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "generated-xs-only",
+                    "receipt": "bbd40ae95012690994edaacf9619a9e0e8b6388659f715ee872aa1a1c9f17ec2",
+                    "trace": "af0f12e6bcdb7893c809d3549a1525c201b19a25b37c0e2442fe7011f8ca8d7c"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "779266cd4e77e1a8b7de5b61709caa8e74b94dc62fd44f58d2eec00df30127a4",
+                    "trace": "3debce827b632eef72a9cfb262826aec66fc565ec4536cbc6f14e31e1cc92db7"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        },
+        {
+          "abi": "5.36.3-unthreaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-unthreaded",
+                "files": "53d49fd38518056a0fb33d1e28559adb881d31147fa81e6a5b4e0cdc3e768a5d",
+                "interpreter": {
+                  "configuration": "5.36.3-unthreaded",
+                  "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "prebuilt-xs",
+                    "receipt": "4751f7bd5512a331e0d4f9c10219092583cbab1607bf918893cbc57b326ca12e",
+                    "trace": "9498a347775e2468487c956eecd708f3220d61ea23f02b2cad44f4efc8c43873"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "07c4d815627aaadafa70c8a11058550138152fcb960688d7ba0495c6f45b91dc",
+                    "trace": "12fc219339909aae6f00e6c067bc9c2d367cd44026222fee27882bf3a088db7a"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.36.3-unthreaded",
+                "files": "9743b628799e81cf1bbf035804ace2510784cffbde7a3b2b229f180d4ad1617d",
+                "interpreter": {
+                  "configuration": "5.36.3-unthreaded",
+                  "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.36.3"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "generated-xs-only",
+                    "receipt": "7361c81488325d2ff00532257456de5dac3963f26a798b8baa09fdd4f165dfab",
+                    "trace": "93275e6177694e43b9f20aa14528af9654a3e01288b0d36c3a2aa244e16ba74d"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "74ecb9bf76d00c7ec33fd5690ff4f897aab4a2c3f81e0f30999893770289a0d8",
+                    "trace": "19a5224b33f78c08fe6f5a216daa734bd4078eb4394350ae5ebddeb25ccfe967"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        },
+        {
+          "abi": "5.38.2-threaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-threaded",
+                "files": "aa2f409b747dd98d1eb859fac7d9c4456288f362d37425331aa404ba0ae627a5",
+                "interpreter": {
+                  "configuration": "5.38.2-threaded",
+                  "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "prebuilt-xs",
+                    "receipt": "9ac6909749b3f3510e9d6770fa4d389de5270d2786fa8860506a3336a2d3cf95",
+                    "trace": "dec4616299386f59ee87494602970fe1c117958d73fa5972ef984dfedcb5d85b"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "c789c323d7b1f5b3cd741c5e60c213acbddde529adf41481e0d1b9e722e94912",
+                    "trace": "b565eb7b27d58dc7592db3d7144e0ac6c54a20d2774ad01cc5b694604c336760"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-threaded",
+                "files": "61ff1e4fae867989951c13bf1bfebeab39ca81d57ea973f0fc19709a4a734a13",
+                "interpreter": {
+                  "configuration": "5.38.2-threaded",
+                  "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+                  "identity": {
+                    "archname": "x86_64-linux-thread-multi",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": "define",
+                    "usemultiplicity": "define",
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "generated-xs-only",
+                    "receipt": "c5a84bf68da863351c8e01600c7fbcbb624068b52285d5d44758a123f9345909",
+                    "trace": "61a34a39fd248554051eed4598b46b76b5ba21714ee2ae473a1680e7404133bd"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "eb712c8eba38095318035a5178a775ac7c4d627e53c8dfa4efb84111ec57bafb",
+                    "trace": "15cff2d07f6f7249851d2934018f5b43b5807fe9b047cff821186f8fae3481f7"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        },
+        {
+          "abi": "5.38.2-unthreaded",
+          "calls": [
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-unthreaded",
+                "files": "50eb1cfcfdb635450f92f546bac2092309ca6a2273063a3e46fdc2592ca402d5",
+                "interpreter": {
+                  "configuration": "5.38.2-unthreaded",
+                  "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "prebuilt-only",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "prebuilt-xs",
+                    "receipt": "cdb4214eaf6abc59e6d8901b131de2acd680b2b73429077789794ad066b1d9cd",
+                    "trace": "fdd99a4a964d959ba7df20bc6129b22c763eecb47812adb18d777d589585cdf7"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "prebuilt-xs",
+                    "receipt": "a24527420ac34cd703fb5632fa5b6afac37519b1a1286863b5b5a1c20a249d09",
+                    "trace": "6cbb03640f9abb62a42e7f2bc108820863893b6df3d50f6e5bf5f9b5b91ee0b7"
+                  }
+                },
+                "validChecks": 9
+              }
+            },
+            {
+              "resolution": {
+                "entries": [
+                  {
+                    "dist": "LeanBridge-FinReplies-0.001",
+                    "file": "L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz",
+                    "module": "LeanBridge::FinReplies",
+                    "path": "archives/LeanBridge-FinReplies-0.001.tar.gz",
+                    "role": "component",
+                    "sha256": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "version": "0.001"
+                  },
+                  {
+                    "dist": "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                    "file": "L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "module": "LeanBridge::Runtime",
+                    "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+                    "role": "runtime",
+                    "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+                  }
+                ],
+                "frontend": "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88",
+                "index": "ed16d0db0f6801b099248638abf5bf1e47f82029e9a0000fd3558551b54ebede",
+                "installed": [
+                  "LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971",
+                  "LeanBridge-FinReplies-0.001"
+                ],
+                "installer": "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0",
+                "output": "--> Working on LeanBridge::FinReplies\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-FinReplies-0.001.tar.gz ... OK\n==> Found dependencies: LeanBridge::Runtime\n--> Working on LeanBridge::Runtime\nFetching file://<offline-mirror>/authors/id/L/LB/LBRIDGE/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz ... OK\nConfiguring LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nBuilding and testing LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971 ... OK\nSuccessfully installed LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971\nConfiguring LeanBridge-FinReplies-0.001 ... OK\nBuilding and testing LeanBridge-FinReplies-0.001 ... OK\nSuccessfully installed LeanBridge-FinReplies-0.001\n2 distributions installed\n",
+                "requested": [
+                  "LeanBridge::FinReplies"
+                ],
+                "source": "ef539fa4f854b81654ba47c8c245db7f4583fe2af3cdb72dfbabd42f6071200d"
+              },
+              "row": {
+                "caller": "23a93425a638d2d21ca8189f84a5211a9d2f23c407d404d1cf7fce3f99332ee7",
+                "configuration": "5.38.2-unthreaded",
+                "files": "e4042d8209fba1d91058608a68ff0e9bcff6c49f47ce4c78631bfafbb81acfdb",
+                "interpreter": {
+                  "configuration": "5.38.2-unthreaded",
+                  "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+                  "identity": {
+                    "archname": "x86_64-linux",
+                    "ivsize": "8",
+                    "ptrsize": "8",
+                    "useithreads": null,
+                    "usemultiplicity": null,
+                    "version": "5.38.2"
+                  }
+                },
+                "locations": [
+                  "initial",
+                  "relocated"
+                ],
+                "mode": "build-xs",
+                "observations": [
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "at-bound",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "0",
+                      "1",
+                      "2"
+                    ],
+                    "case": "large-number",
+                    "continued": [],
+                    "input": "1606938044258990275541962092341162602522202993782792835301376",
+                    "nextValid": "200",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "0",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "empty-bound",
+                    "continued": [],
+                    "input": "0",
+                    "nextValid": "11",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-bound",
+                    "continued": [],
+                    "input": "184467440737095516170",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "184467440737095516170",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "wide-above",
+                    "continued": [],
+                    "input": "184467440737095516171",
+                    "nextValid": "184467440737095516170",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  },
+                  {
+                    "bound": "5",
+                    "calls": [
+                      "1"
+                    ],
+                    "case": "continuation",
+                    "continued": [],
+                    "input": "5",
+                    "nextValid": "101",
+                    "observed": {
+                      "error": "Lean rejected a host callback result outside its Fin bound"
+                    }
+                  }
+                ],
+                "resolution": "321be83340ff85dd3a4b93b7322c2559e74cb248a079bd6af85268f390feafa2",
+                "traces": {
+                  "component": {
+                    "archive": "85aea9d271f29e01735990e46bf40490314c40d27f8288b2116add1b3d084326",
+                    "operation": "generated-xs-only",
+                    "receipt": "8984755d1685e4d665ed5d1424cf4c273a86af92fb9a53fd553b519429bc46ae",
+                    "trace": "3379fd9101299ef7aa8621d800d9aa92dd2b669b96aa4a12b205a58125cc6917"
+                  },
+                  "runtime": {
+                    "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+                    "operation": "generated-xs-only",
+                    "receipt": "ebc5cb156a1d13dda531e572cba12e32ab15435dc6844149cf600dc050b211d4",
+                    "trace": "cbfe1b5148a6544f8a00f5c55e5e538068136abe22dc1edfcdee36b4512a1416"
+                  }
+                },
+                "validChecks": 9
+              }
+            }
+          ],
+          "tools": [
+            "7d0e65169f38591e6c71b57a55c64dc98a60c72500f4faeec84988b7ffe2aec0  /usr/bin/cpanm",
+            "280e898bba947ae792834624ff719e91a22dcef6fde08c98a7e4a4f0f5c18c88  /usr/share/perl5/App/cpanminus/script.pm"
+          ]
+        }
+      ]
+    }
+  ],
+  "hosted": {
+    "attempt": 1,
+    "bytes": 103686902,
+    "digest": "sha256:4c4c5cd28e6ec4e9e62a4b4bddaf440155d1bc04cb6651ded398f21e10be0829",
+    "job": 150345802816,
+    "log": "ef2708951b65ce499c3fb33e84e28ae3c8831d7939b67550558fd48e607ddddf",
+    "run": 48887707813,
+    "upload": 16576545118
+  },
+  "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+  "producer": "4230114330eef6e737fba880e62fd68767671848cecfb921d2bfe69754f6bcbd",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "scope": "stock-installed-cpan-optional-fin-replies"
+}

@@ -1,0 +1,822 @@
+{
+    "assurance": [],
+    "capabilities": [],
+    "component": {
+        "id": "workshop@1.0.0",
+        "name": "workshop",
+        "version": "1.0.0"
+    },
+    "declarations": [
+        {
+            "assurance": [],
+            "capabilities": [],
+            "documentation": {
+                "details": "",
+                "summary": "Synchronous IO entry Workshop.identity."
+            },
+            "effects": [
+                "fails",
+                "host-call",
+                "nondeterministic",
+                "reads-resource"
+            ],
+            "failure": {
+                "errors": [
+                    "error:IO.Error",
+                    "error:JavaScriptHostException"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+            },
+            "id": "lean:Workshop.identity",
+            "kind": "function",
+            "mutability": "immutable",
+            "name": "identity",
+            "overloadKey": "Workshop.identity",
+            "owner": null,
+            "parameters": [
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "write",
+                    "name": "b",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "host:meter.Box",
+                        "kind": "named"
+                    }
+                }
+            ],
+            "receiver": null,
+            "result": {
+                "lifetime": {
+                    "anchor": null,
+                    "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                    "id": "host:meter.Box",
+                    "kind": "named"
+                }
+            },
+            "resultMode": "value",
+            "source": {
+                "declaration": "Workshop.identity",
+                "extensions": {
+                    "lean-bridge.dev/host-imports-sha256": "39509be9f0b2f2fcc95ce250438950314851a32552439b09e0e4376f80684173",
+                    "lean-bridge.dev/host-member-phases": {
+                        "call": [
+                            "LeanBridge.Host.Javascript.Box.identity"
+                        ]
+                    },
+                    "lean-bridge.dev/host-members": [
+                        "LeanBridge.Host.Javascript.Box.identity"
+                    ],
+                    "lean-lang.org/effect": "IO"
+                },
+                "producer": "lean"
+            },
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "capabilities": [],
+            "documentation": {
+                "details": "",
+                "summary": "Await the Lean task returned by Workshop.mapBox."
+            },
+            "effects": [
+                "async",
+                "fails",
+                "host-call",
+                "nondeterministic"
+            ],
+            "failure": {
+                "errors": [
+                    "error:TaskIO.Error",
+                    "error:JavaScriptCallbackError"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+            },
+            "id": "lean:Workshop.mapBox",
+            "kind": "function",
+            "mutability": "immutable",
+            "name": "map_box",
+            "overloadKey": "Workshop.mapBox",
+            "owner": null,
+            "parameters": [
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "write",
+                    "name": "b",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "host:meter.Box",
+                        "kind": "named"
+                    }
+                },
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "immutable",
+                    "name": "f",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "bridge:Retained_host3_Box_to_host3_Box",
+                        "kind": "named"
+                    }
+                }
+            ],
+            "receiver": null,
+            "result": {
+                "lifetime": {
+                    "anchor": null,
+                    "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                    "id": "host:meter.Box",
+                    "kind": "named"
+                }
+            },
+            "resultMode": "promise",
+            "source": {
+                "declaration": "Workshop.mapBox",
+                "extensions": {
+                    "lean-bridge.dev/host-imports-sha256": "39509be9f0b2f2fcc95ce250438950314851a32552439b09e0e4376f80684173",
+                    "lean-bridge.dev/host-member-phases": {
+                        "call": []
+                    },
+                    "lean-bridge.dev/host-members": [],
+                    "lean-bridge.dev/task-failure": "IO.Error",
+                    "lean-lang.org/delivery": "Task",
+                    "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+            },
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "capabilities": [],
+            "documentation": {
+                "details": "",
+                "summary": "Await the Lean task returned by Workshop.projectBox."
+            },
+            "effects": [
+                "async",
+                "fails",
+                "host-call",
+                "nondeterministic"
+            ],
+            "failure": {
+                "errors": [
+                    "error:TaskIO.Error",
+                    "error:JavaScriptCallbackError"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+            },
+            "id": "lean:Workshop.projectBox",
+            "kind": "function",
+            "mutability": "immutable",
+            "name": "project_box",
+            "overloadKey": "Workshop.projectBox",
+            "owner": null,
+            "parameters": [
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "write",
+                    "name": "b",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "host:meter.Box",
+                        "kind": "named"
+                    }
+                },
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "immutable",
+                    "name": "f",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "bridge:Retained_host3_Box_to_uint32",
+                        "kind": "named"
+                    }
+                }
+            ],
+            "receiver": null,
+            "result": {
+                "lifetime": null,
+                "ownership": "copy",
+                "type": {
+                    "kind": "primitive",
+                    "name": "uint32"
+                }
+            },
+            "resultMode": "promise",
+            "source": {
+                "declaration": "Workshop.projectBox",
+                "extensions": {
+                    "lean-bridge.dev/host-imports-sha256": "39509be9f0b2f2fcc95ce250438950314851a32552439b09e0e4376f80684173",
+                    "lean-bridge.dev/host-member-phases": {
+                        "call": []
+                    },
+                    "lean-bridge.dev/host-members": [],
+                    "lean-bridge.dev/task-failure": "IO.Error",
+                    "lean-lang.org/delivery": "Task",
+                    "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+            },
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "capabilities": [],
+            "documentation": {
+                "details": "",
+                "summary": "Await the Lean task returned by Workshop.relayBox."
+            },
+            "effects": [
+                "async",
+                "fails",
+                "host-call",
+                "nondeterministic"
+            ],
+            "failure": {
+                "errors": [
+                    "error:TaskIO.Error",
+                    "error:JavaScriptCallbackError"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+            },
+            "id": "lean:Workshop.relayBox",
+            "kind": "function",
+            "mutability": "immutable",
+            "name": "relay_box",
+            "overloadKey": "Workshop.relayBox",
+            "owner": null,
+            "parameters": [
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "write",
+                    "name": "b",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "host:meter.Box",
+                        "kind": "named"
+                    }
+                },
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "immutable",
+                    "name": "first",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "bridge:Retained_host3_Box_to_host3_Box",
+                        "kind": "named"
+                    }
+                },
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "immutable",
+                    "name": "second",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "bridge:Retained_host3_Box_to_host3_Box",
+                        "kind": "named"
+                    }
+                }
+            ],
+            "receiver": null,
+            "result": {
+                "lifetime": {
+                    "anchor": null,
+                    "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                    "id": "host:meter.Box",
+                    "kind": "named"
+                }
+            },
+            "resultMode": "promise",
+            "source": {
+                "declaration": "Workshop.relayBox",
+                "extensions": {
+                    "lean-bridge.dev/host-imports-sha256": "39509be9f0b2f2fcc95ce250438950314851a32552439b09e0e4376f80684173",
+                    "lean-bridge.dev/host-member-phases": {
+                        "call": []
+                    },
+                    "lean-bridge.dev/host-members": [],
+                    "lean-bridge.dev/task-failure": "IO.Error",
+                    "lean-lang.org/delivery": "Task",
+                    "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+            },
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "capabilities": [],
+            "documentation": {
+                "details": "",
+                "summary": "Await the Lean task returned by Workshop.selectBox."
+            },
+            "effects": [
+                "async",
+                "fails",
+                "host-call",
+                "nondeterministic"
+            ],
+            "failure": {
+                "errors": [
+                    "error:TaskIO.Error",
+                    "error:JavaScriptCallbackError"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+            },
+            "id": "lean:Workshop.selectBox",
+            "kind": "function",
+            "mutability": "immutable",
+            "name": "select_box",
+            "overloadKey": "Workshop.selectBox",
+            "owner": null,
+            "parameters": [
+                {
+                    "default": null,
+                    "lifetime": null,
+                    "mutability": "immutable",
+                    "name": "n",
+                    "optional": false,
+                    "ownership": "copy",
+                    "type": {
+                        "kind": "primitive",
+                        "name": "uint32"
+                    }
+                },
+                {
+                    "default": null,
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "mutability": "immutable",
+                    "name": "f",
+                    "optional": false,
+                    "ownership": "lease",
+                    "type": {
+                        "id": "bridge:Retained_uint32_to_host3_Box",
+                        "kind": "named"
+                    }
+                }
+            ],
+            "receiver": null,
+            "result": {
+                "lifetime": {
+                    "anchor": null,
+                    "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                    "id": "host:meter.Box",
+                    "kind": "named"
+                }
+            },
+            "resultMode": "promise",
+            "source": {
+                "declaration": "Workshop.selectBox",
+                "extensions": {
+                    "lean-bridge.dev/host-imports-sha256": "39509be9f0b2f2fcc95ce250438950314851a32552439b09e0e4376f80684173",
+                    "lean-bridge.dev/host-member-phases": {
+                        "call": []
+                    },
+                    "lean-bridge.dev/host-members": [],
+                    "lean-bridge.dev/task-failure": "IO.Error",
+                    "lean-lang.org/delivery": "Task",
+                    "lean-lang.org/effect": "BaseIO"
+                },
+                "producer": "lean"
+            },
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "capabilities": [],
+            "documentation": {
+                "details": "",
+                "summary": "Await the Lean task returned by Workshop.start."
+            },
+            "effects": [
+                "allocates",
+                "async",
+                "fails",
+                "host-call",
+                "nondeterministic"
+            ],
+            "failure": {
+                "errors": [
+                    "error:IO.Error",
+                    "error:JavaScriptHostException"
+                ],
+                "mode": "declared",
+                "unexpected": "poison-runtime"
+            },
+            "id": "lean:Workshop.start",
+            "kind": "function",
+            "mutability": "immutable",
+            "name": "start",
+            "overloadKey": "Workshop.start",
+            "owner": null,
+            "parameters": [
+                {
+                    "default": null,
+                    "lifetime": null,
+                    "mutability": "immutable",
+                    "name": "n",
+                    "optional": false,
+                    "ownership": "copy",
+                    "type": {
+                        "kind": "primitive",
+                        "name": "uint32"
+                    }
+                }
+            ],
+            "receiver": null,
+            "result": {
+                "lifetime": {
+                    "anchor": null,
+                    "scope": "explicit"
+                },
+                "ownership": "lease",
+                "type": {
+                    "id": "host:meter.Box",
+                    "kind": "named"
+                }
+            },
+            "resultMode": "promise",
+            "source": {
+                "declaration": "Workshop.start",
+                "extensions": {
+                    "lean-bridge.dev/host-imports-sha256": "39509be9f0b2f2fcc95ce250438950314851a32552439b09e0e4376f80684173",
+                    "lean-bridge.dev/host-member-phases": {
+                        "call": [
+                            "LeanBridge.Host.Javascript.Box.create"
+                        ]
+                    },
+                    "lean-bridge.dev/host-members": [
+                        "LeanBridge.Host.Javascript.Box.create"
+                    ],
+                    "lean-lang.org/delivery": "Task",
+                    "lean-lang.org/effect": "IO"
+                },
+                "producer": "lean"
+            },
+            "typeParameters": []
+        }
+    ],
+    "documentation": {
+        "details": "",
+        "summary": "Reviewed application-owned task objects."
+    },
+    "errors": [
+        {
+            "category": "domain",
+            "documentation": {
+                "details": "",
+                "summary": "A synchronous Lean IO failure."
+            },
+            "id": "error:IO.Error",
+            "name": "IOError",
+            "payload": null
+        },
+        {
+            "category": "domain",
+            "documentation": {
+                "details": "",
+                "summary": "A terminal IO failure from the selected Lean task."
+            },
+            "id": "error:TaskIO.Error",
+            "name": "TaskIOError",
+            "payload": null
+        },
+        {
+            "category": "domain",
+            "documentation": {
+                "details": "",
+                "summary": "A retained JavaScript callback failed with the original thrown value."
+            },
+            "id": "error:JavaScriptCallbackError",
+            "name": "JavaScriptCallbackError",
+            "payload": null
+        },
+        {
+            "category": "domain",
+            "documentation": {
+                "details": "",
+                "summary": "An exception raised by a bound JavaScript object and propagated through the original Lean IO error."
+            },
+            "id": "error:JavaScriptHostException",
+            "name": "JavaScriptHostException",
+            "payload": null
+        }
+    ],
+    "producers": [
+        {
+            "adapter": "lean-bridge-host-exports",
+            "adapterVersion": 1,
+            "extensions": {},
+            "id": "lean",
+            "tool": "Lean",
+            "toolVersion": "4.32.2"
+        }
+    ],
+    "schemaVersion": 3,
+    "types": [
+        {
+            "assurance": [],
+            "callable": {
+                "effects": [
+                    "async",
+                    "fails",
+                    "host-call"
+                ],
+                "failure": {
+                    "errors": [
+                        "error:JavaScriptCallbackError"
+                    ],
+                    "mode": "declared",
+                    "unexpected": "poison-runtime"
+                },
+                "invocation": "many",
+                "parameters": [
+                    {
+                        "default": null,
+                        "lifetime": {
+                            "anchor": null,
+                            "scope": "explicit"
+                        },
+                        "mutability": "write",
+                        "name": "value",
+                        "optional": false,
+                        "ownership": "lease",
+                        "type": {
+                            "id": "host:meter.Box",
+                            "kind": "named"
+                        }
+                    }
+                ],
+                "reentry": "same-agent",
+                "result": {
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "ownership": "lease",
+                    "type": {
+                        "id": "host:meter.Box",
+                        "kind": "named"
+                    }
+                },
+                "resultMode": "promise",
+                "selfDisposal": "defer"
+            },
+            "cases": [],
+            "documentation": {
+                "details": "",
+                "summary": "A callable on the JavaScript owner that may return a value or a promise; released on task settlement or cancellation."
+            },
+            "fields": [],
+            "host": null,
+            "id": "bridge:Retained_host3_Box_to_host3_Box",
+            "kind": "callback",
+            "mutability": "immutable",
+            "name": "Retained_host3_Box_to_host3_Box",
+            "representation": "identity",
+            "resource": null,
+            "source": {
+                "declaration": "Retained_host3_Box_to_host3_Box",
+                "extensions": {
+                    "lean-bridge.dev/callback-scheduler": "javascript-owner-agent"
+                },
+                "producer": "lean"
+            },
+            "target": null,
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "callable": {
+                "effects": [
+                    "async",
+                    "fails",
+                    "host-call"
+                ],
+                "failure": {
+                    "errors": [
+                        "error:JavaScriptCallbackError"
+                    ],
+                    "mode": "declared",
+                    "unexpected": "poison-runtime"
+                },
+                "invocation": "many",
+                "parameters": [
+                    {
+                        "default": null,
+                        "lifetime": {
+                            "anchor": null,
+                            "scope": "explicit"
+                        },
+                        "mutability": "write",
+                        "name": "value",
+                        "optional": false,
+                        "ownership": "lease",
+                        "type": {
+                            "id": "host:meter.Box",
+                            "kind": "named"
+                        }
+                    }
+                ],
+                "reentry": "same-agent",
+                "result": {
+                    "lifetime": null,
+                    "ownership": "copy",
+                    "type": {
+                        "kind": "primitive",
+                        "name": "uint32"
+                    }
+                },
+                "resultMode": "promise",
+                "selfDisposal": "defer"
+            },
+            "cases": [],
+            "documentation": {
+                "details": "",
+                "summary": "A callable on the JavaScript owner that may return a value or a promise; released on task settlement or cancellation."
+            },
+            "fields": [],
+            "host": null,
+            "id": "bridge:Retained_host3_Box_to_uint32",
+            "kind": "callback",
+            "mutability": "immutable",
+            "name": "Retained_host3_Box_to_uint32",
+            "representation": "identity",
+            "resource": null,
+            "source": {
+                "declaration": "Retained_host3_Box_to_uint32",
+                "extensions": {
+                    "lean-bridge.dev/callback-scheduler": "javascript-owner-agent"
+                },
+                "producer": "lean"
+            },
+            "target": null,
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "callable": {
+                "effects": [
+                    "async",
+                    "fails",
+                    "host-call"
+                ],
+                "failure": {
+                    "errors": [
+                        "error:JavaScriptCallbackError"
+                    ],
+                    "mode": "declared",
+                    "unexpected": "poison-runtime"
+                },
+                "invocation": "many",
+                "parameters": [
+                    {
+                        "default": null,
+                        "lifetime": null,
+                        "mutability": "immutable",
+                        "name": "value",
+                        "optional": false,
+                        "ownership": "copy",
+                        "type": {
+                            "kind": "primitive",
+                            "name": "uint32"
+                        }
+                    }
+                ],
+                "reentry": "same-agent",
+                "result": {
+                    "lifetime": {
+                        "anchor": null,
+                        "scope": "explicit"
+                    },
+                    "ownership": "lease",
+                    "type": {
+                        "id": "host:meter.Box",
+                        "kind": "named"
+                    }
+                },
+                "resultMode": "promise",
+                "selfDisposal": "defer"
+            },
+            "cases": [],
+            "documentation": {
+                "details": "",
+                "summary": "A callable on the JavaScript owner that may return a value or a promise; released on task settlement or cancellation."
+            },
+            "fields": [],
+            "host": null,
+            "id": "bridge:Retained_uint32_to_host3_Box",
+            "kind": "callback",
+            "mutability": "immutable",
+            "name": "Retained_uint32_to_host3_Box",
+            "representation": "identity",
+            "resource": null,
+            "source": {
+                "declaration": "Retained_uint32_to_host3_Box",
+                "extensions": {
+                    "lean-bridge.dev/callback-scheduler": "javascript-owner-agent"
+                },
+                "producer": "lean"
+            },
+            "target": null,
+            "typeParameters": []
+        },
+        {
+            "assurance": [],
+            "callable": null,
+            "cases": [],
+            "documentation": {
+                "details": "",
+                "summary": "A JavaScript object with a read method."
+            },
+            "fields": [],
+            "host": {
+                "dynamic": false,
+                "identity": "weak-canonical",
+                "targets": [
+                    "javascript"
+                ]
+            },
+            "id": "host:meter.Box",
+            "kind": "resource",
+            "mutability": "write",
+            "name": "Box",
+            "representation": "identity",
+            "resource": {
+                "cycles": "explicit-cut",
+                "disposal": "required",
+                "fallback": "queued-finalizer",
+                "kindId": "resource:meter.Box"
+            },
+            "source": {
+                "declaration": "LeanBridge.Host.Javascript.Box",
+                "extensions": {},
+                "producer": "lean"
+            },
+            "target": null,
+            "typeParameters": []
+        }
+    ]
+}

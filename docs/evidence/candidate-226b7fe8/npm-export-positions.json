@@ -1,0 +1,392 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hostedZip": "a634fd9f93bf9b12a6e49f159e84726acbc8576cfbd3ef6a082b519c7660df91",
+  "results": {
+    "callables": [
+      {
+        "component": "c2e0a8e9342d80c8073c92cdc2d6a2761eb554fb6227db157fa973af6524ad19",
+        "declarations": "30c5e367a23f513ff3ff7fcdbd1e3fa4359f237a03afcfc1cc08c13e470d746e",
+        "exports": [
+          {
+            "argument": {
+              "kind": "primitive",
+              "name": "char"
+            },
+            "method": "callChar",
+            "shape": "char",
+            "signature": "export declare function callChar(arg0: string, arg1: Callback53a7f8917cce30ed3920): string;"
+          },
+          {
+            "argument": {
+              "kind": "primitive",
+              "name": "usize"
+            },
+            "method": "callUSize",
+            "shape": "usize",
+            "signature": "export declare function callUSize(arg0: number, arg1: Callbackd172d8f83cabecfa7b7e): number;"
+          },
+          {
+            "argument": {
+              "kind": "primitive",
+              "name": "isize"
+            },
+            "method": "callISize",
+            "shape": "isize",
+            "signature": "export declare function callISize(arg0: number, arg1: Callback4b25d1908a51a79d16bb): number;"
+          }
+        ],
+        "ir": "39ce670f50e3caadab6a6b6bd428748811d82f6abc43c75851ceb2b393ba10ee",
+        "jsConsumer": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+        "path": "ordinary-source",
+        "tsConsumer": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64"
+      },
+      {
+        "component": "4793cced77c45f42e08dc1af63b9df0f70fd036892c63cd100144d2f8c6184ac",
+        "declarations": "2d2970c31e31afb61e158a58512b94bd276c292e31f8992c7e3df06a86d696d7",
+        "exports": [
+          {
+            "argument": {
+              "kind": "primitive",
+              "name": "char"
+            },
+            "method": "callChar",
+            "shape": "char",
+            "signature": "export declare function callChar(value0: string, value1: Callback53a7f8917cce30ed3920): string;"
+          },
+          {
+            "argument": {
+              "kind": "primitive",
+              "name": "usize"
+            },
+            "method": "callUSize",
+            "shape": "usize",
+            "signature": "export declare function callUSize(value0: number, value1: Callbackd172d8f83cabecfa7b7e): number;"
+          },
+          {
+            "argument": {
+              "kind": "primitive",
+              "name": "isize"
+            },
+            "method": "callISize",
+            "shape": "isize",
+            "signature": "export declare function callISize(value0: number, value1: Callback4b25d1908a51a79d16bb): number;"
+          }
+        ],
+        "ir": "af3c4109199369d3b98203127cc96293a98e1e818cf56654199cb03ccc8ce08a",
+        "jsConsumer": "8dd3920f70bd419788114323e28c4d3fb99a104668224a4d92752079513d1c05",
+        "path": "reviewed-ir",
+        "tsConsumer": "f516fb9cec7f05e985ee2f05bdbf7866097eb869991e90db043983c5ab8fcc64"
+      }
+    ],
+    "structured-callables": [
+      {
+        "component": "cc2a83a3ee421e87952f584994024c00a71eb479a15e5ac650f840cac82524cc",
+        "declarations": "75061da0c0eb30f97b45a9329bba557d45d5230da4092e9977be6f2b4403c601",
+        "exports": [
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint32"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "list",
+              "kind": "apply"
+            },
+            "method": "callList",
+            "shape": "list",
+            "signature": "export declare function callList(arg0: ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>, arg1: Callbackb4736cac7a6dc3d5616b): ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>;"
+          },
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "unit"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            },
+            "method": "callOption",
+            "shape": "option",
+            "signature": "export declare function callOption(arg0: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>, arg1: Callback66003fa3e74b7a3e871d): Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>;"
+          },
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "array",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "result",
+              "kind": "apply"
+            },
+            "method": "callResult",
+            "shape": "result",
+            "signature": "export declare function callResult(arg0: Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>, arg1: Callbackac730f95379041fc59fe): Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>;"
+          },
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "string"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "bytes"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "nat"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "tuple",
+              "kind": "apply"
+            },
+            "method": "callTuple",
+            "shape": "tuple",
+            "signature": "export declare function callTuple(arg0: readonly [string, readonly [Uint8Array, bigint]], arg1: Callback408e3ae09cf3321a10a0): readonly [string, readonly [Uint8Array, bigint]];"
+          },
+          {
+            "argument": {
+              "id": "lean:Structured.Alias",
+              "kind": "named"
+            },
+            "method": "callAlias",
+            "shape": "alias",
+            "signature": "export declare function callAlias(arg0: Alias, arg1: Callback496663587973650f6f39): Alias;"
+          },
+          {
+            "argument": {
+              "id": "lean:Structured.Packet",
+              "kind": "named"
+            },
+            "method": "callVariant",
+            "shape": "variant",
+            "signature": "export declare function callVariant(arg0: Packet, arg1: Callbackc09a6857b525111d0a7d): Packet;"
+          },
+          {
+            "argument": {
+              "id": "lean:Structured.Tree",
+              "kind": "named"
+            },
+            "method": "callRecursive",
+            "shape": "recursive",
+            "signature": "export declare function callRecursive(arg0: Tree, arg1: Callbackf4488fe53adb351ea5ca): Tree;"
+          }
+        ],
+        "ir": "9510c56e1a8b88595fe9e252ad804b720e9d9a5dcda9e4d34c688a5b64598f9b",
+        "jsConsumer": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+        "path": "ordinary-source",
+        "tsConsumer": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc"
+      },
+      {
+        "component": "b6d40cd61df8eed85816db3df91a5f0659526ec084d9ffbc64a284bc36d867e0",
+        "declarations": "84f2c3d03e8de92f0ce4625b256e3a536bd4f2e1c1611f5c13a2b6611fb73e93",
+        "exports": [
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "uint32"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "list",
+              "kind": "apply"
+            },
+            "method": "callList",
+            "shape": "list",
+            "signature": "export declare function callList(value0: ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>, value1: Callbackb4736cac7a6dc3d5616b): ReadonlyArray<Readonly<{ ok: readonly [number, string] }> | Readonly<{ error: string }>>;"
+          },
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "unit"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            },
+            "method": "callOption",
+            "shape": "option",
+            "signature": "export declare function callOption(value0: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>, value1: Callback66003fa3e74b7a3e871d): Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: void }> }>;"
+          },
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "array",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "result",
+              "kind": "apply"
+            },
+            "method": "callResult",
+            "shape": "result",
+            "signature": "export declare function callResult(value0: Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>, value1: Callbackac730f95379041fc59fe): Readonly<{ ok: Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: number }> }> | Readonly<{ error: ReadonlyArray<string> }>;"
+          },
+          {
+            "argument": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "string"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "bytes"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "nat"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "tuple",
+              "kind": "apply"
+            },
+            "method": "callTuple",
+            "shape": "tuple",
+            "signature": "export declare function callTuple(value0: readonly [string, readonly [Uint8Array, bigint]], value1: Callback408e3ae09cf3321a10a0): readonly [string, readonly [Uint8Array, bigint]];"
+          },
+          {
+            "argument": {
+              "id": "lean:Structured.Alias",
+              "kind": "named"
+            },
+            "method": "callAlias",
+            "shape": "alias",
+            "signature": "export declare function callAlias(value0: Alias, value1: Callback496663587973650f6f39): Alias;"
+          },
+          {
+            "argument": {
+              "id": "lean:Structured.Packet",
+              "kind": "named"
+            },
+            "method": "callVariant",
+            "shape": "variant",
+            "signature": "export declare function callVariant(value0: Packet, value1: Callbackc09a6857b525111d0a7d): Packet;"
+          },
+          {
+            "argument": {
+              "id": "lean:Structured.Tree",
+              "kind": "named"
+            },
+            "method": "callRecursive",
+            "shape": "recursive",
+            "signature": "export declare function callRecursive(value0: Tree, value1: Callbackf4488fe53adb351ea5ca): Tree;"
+          }
+        ],
+        "ir": "f36b4bf0f238627ad40cc3cf7f254da1ca189483630127bb1470a19c924cd3cd",
+        "jsConsumer": "12f54ecb825b9a07ba2cce4631bda36af34426b375dd0903a8d5c2ab3dc12fce",
+        "path": "reviewed-ir",
+        "tsConsumer": "6b4bd2639f6f9ee160ff25e55a0896564f083749406f769295f8fce785d639fc"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "npm-export-positions"
+}

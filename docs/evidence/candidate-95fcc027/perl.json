@@ -1,0 +1,136 @@
+{
+  "builds": [
+    {
+      "acceptanceSha256": "5cb4c626ef03261aa2a088871e45e2b454bd7aeab8196cd56dc99f6da36d8123",
+      "artifactId": 16033953175,
+      "attempt": 1,
+      "jobId": 146422552538,
+      "runId": 47757008040,
+      "runner": "GitHub Actions 1000085143",
+      "zipSha256": "ef74899442445843ced9de1fcd1add53145430e2693bd39965fca2c3a1e14870"
+    },
+    {
+      "acceptanceSha256": "8ab7bf788ecff7b6444a7161752bc113c1eba85775ec31ee561908232143c71c",
+      "artifactId": 16034814945,
+      "attempt": 1,
+      "jobId": 146438326912,
+      "runId": 47761980377,
+      "runner": "GitHub Actions 1000085193",
+      "zipSha256": "9f3d8dcdf1117dc60ef62be7bce4350892348a2179d1e79c74bbf924e53f6abd"
+    }
+  ],
+  "candidate": "95fcc027f5b7941499d9330eaa47421b88a88175",
+  "routes": [
+    {
+      "archives": [
+        {
+          "bytes": 3262364,
+          "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+          "sha256": "0963841e2addef2a8640cc8cee2fee90ee0f9123bc2bb1130c4773d623c50adc"
+        },
+        {
+          "bytes": 51423140,
+          "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+          "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+        }
+      ],
+      "checks": {
+        "5.36.3-threaded/bin/perl/build-xs": 202,
+        "5.36.3-threaded/bin/perl/prebuilt-only": 202,
+        "5.36.3-unthreaded/bin/perl/build-xs": 202,
+        "5.36.3-unthreaded/bin/perl/prebuilt-only": 202,
+        "5.38.2-threaded/bin/perl/build-xs": 202,
+        "5.38.2-threaded/bin/perl/prebuilt-only": 202,
+        "5.38.2-unthreaded/bin/perl/build-xs": 202,
+        "5.38.2-unthreaded/bin/perl/prebuilt-only": 202
+      },
+      "differences": [],
+      "receiptSha256": "62d112812e9c2fc1996b625ccf0f3a7a18b59d3a61491eb645c50d8fd30dca05",
+      "route": "ordinary-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 3029774,
+          "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+          "sha256": "21b99b3a82309842ff3dce654f7328e93b75d9635c5f8e5ae464f702bc03cbae"
+        },
+        {
+          "bytes": 51423140,
+          "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+          "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+        }
+      ],
+      "checks": {
+        "5.36.3-threaded/bin/perl/build-xs": 9,
+        "5.36.3-threaded/bin/perl/prebuilt-only": 9,
+        "5.36.3-unthreaded/bin/perl/build-xs": 9,
+        "5.36.3-unthreaded/bin/perl/prebuilt-only": 9,
+        "5.38.2-threaded/bin/perl/build-xs": 9,
+        "5.38.2-threaded/bin/perl/prebuilt-only": 9,
+        "5.38.2-unthreaded/bin/perl/build-xs": 9,
+        "5.38.2-unthreaded/bin/perl/prebuilt-only": 9
+      },
+      "differences": [],
+      "receiptSha256": "90aa3fdd5dfc12553d0c102e99a65301f3973e38ad747baa4a52d5800320e18f",
+      "route": "ordinary-result-only"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 3263849,
+          "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+          "sha256": "db115a67a44ae33ac4b1dbfc279a995e79ba458a24ecbf5e25ccbd8e0b9fc889"
+        },
+        {
+          "bytes": 51423140,
+          "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+          "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+        }
+      ],
+      "checks": {
+        "5.36.3-threaded/bin/perl/build-xs": 202,
+        "5.36.3-threaded/bin/perl/prebuilt-only": 202,
+        "5.36.3-unthreaded/bin/perl/build-xs": 202,
+        "5.36.3-unthreaded/bin/perl/prebuilt-only": 202,
+        "5.38.2-threaded/bin/perl/build-xs": 202,
+        "5.38.2-threaded/bin/perl/prebuilt-only": 202,
+        "5.38.2-unthreaded/bin/perl/build-xs": 202,
+        "5.38.2-unthreaded/bin/perl/prebuilt-only": 202
+      },
+      "differences": [],
+      "receiptSha256": "5cb34e451dcfcfd449ecddd962ac755a1c3192a5dfd93ffaa3e1d5df3fafc4d0",
+      "route": "reviewed-full"
+    },
+    {
+      "archives": [
+        {
+          "bytes": 3030915,
+          "path": "archives/LeanBridge-OwnedCheckedRecords-1.000.tar.gz",
+          "sha256": "5130e348497096547b81679847eb5ee19f6401890f922a0454ce3f138285bfd8"
+        },
+        {
+          "bytes": 51423140,
+          "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+          "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+        }
+      ],
+      "checks": {
+        "5.36.3-threaded/bin/perl/build-xs": 9,
+        "5.36.3-threaded/bin/perl/prebuilt-only": 9,
+        "5.36.3-unthreaded/bin/perl/build-xs": 9,
+        "5.36.3-unthreaded/bin/perl/prebuilt-only": 9,
+        "5.38.2-threaded/bin/perl/build-xs": 9,
+        "5.38.2-threaded/bin/perl/prebuilt-only": 9,
+        "5.38.2-unthreaded/bin/perl/build-xs": 9,
+        "5.38.2-unthreaded/bin/perl/prebuilt-only": 9
+      },
+      "differences": [],
+      "receiptSha256": "82d8183c589916d0c30896eb4c7cffefce1fbf5bbbd662ba1a0102a6476c12e5",
+      "route": "reviewed-result-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "perl-owned-checked-records-clean-builds",
+  "status": "identical"
+}

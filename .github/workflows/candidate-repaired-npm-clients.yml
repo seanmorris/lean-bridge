@@ -1,0 +1,285 @@
+name: Reinstall repaired npm corpus by public name
+on: create
+permissions:
+  contents: read
+  actions: read
+jobs:
+  clients:
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-repaired-npm-clients/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-corpus/{0}', github.sha))
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        product: ${{ fromJSON(startsWith(github.event.ref, 'ci/vo1224-stock-npm-corpus/') && '["historical","repaired"]' || '["repaired"]') }}
+    name: Reinstall six ${{ matrix.product }} npm releases across five hosts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PRODUCT: ${{ matrix.product == 'historical' && 'c601940973e36c37c08b118f29538180f435b2ae' || 'f3376a057d6bef9e0a88ea157d7e21c4245dfcf9' }}
+      AUDIT: ${{ matrix.product == 'historical' && '--audit-control' || '' }}
+      LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+    steps:
+      - name: Check out the named-install verifier
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /site/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/successor-c601940/npm-corpus-hosted.json
+      - name: Check out the exact downstream fixtures
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.PRODUCT }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/bounded-apt
+            scripts
+            src
+            schema
+            site
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install the pinned downstream tools
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          node ../verifier/scripts/run-repaired-npm-corpus-clients.mjs ${AUDIT:+"$AUDIT"} "$PWD" --preflight
+          bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Verify original packages and run the relocated named clients
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ../verifier/scripts/run-repaired-npm-corpus-clients.mjs ${AUDIT:+"$AUDIT"} "$PWD" "$GITHUB_WORKSPACE/named.json"
+      - name: Retain the named-client results
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-npm-corpus-clients-${{ env.PRODUCT }}-${{ github.sha }}
+          path: named.json
+          if-no-files-found: error
+          retention-days: 30
+  signature-process-audit:
+    if: >-
+      github.event.ref_type == 'tag' && (
+      github.event.ref == format('ci/vo1224-stock-npm-signatures/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-records/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-exchanges/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-threaded/{0}', github.sha) ||
+      github.event.ref == format('ci/vo1224-stock-npm-fields/{0}', github.sha))
+    name: Guard installed signature clients / ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        suite: >-
+          ${{ fromJSON(
+            startsWith(github.event.ref, 'ci/vo1224-stock-npm-records/') && '["direct-proof","nested-records"]' ||
+            startsWith(github.event.ref, 'ci/vo1224-stock-npm-exchanges/') && '["ticket","cursor","Gauge","Pulls","tariff","application-callbacks","workshop-io"]' ||
+            startsWith(github.event.ref, 'ci/vo1224-stock-npm-threaded/') && '["cursor","workshop-io"]' ||
+            startsWith(github.event.ref, 'ci/vo1224-stock-npm-fields/') && '["callback-checked-record","recursive","callback-subtype","compounds","variants","aliases","lists"]' ||
+            '["host-null","optional-parameter","direct-dependent","fin-callbacks","specializations","structural-subtype"]') }}
+    env:
+      PRODUCT: f3376a057d6bef9e0a88ea157d7e21c4245dfcf9
+      LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
+      SUITE: ${{ matrix.suite }}
+      SIGNATURES: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-signatures/') }}
+      EXCHANGES: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-exchanges/') || startsWith(github.event.ref, 'ci/vo1224-stock-npm-threaded/') }}
+      RECORDS: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-records/') }}
+      FIELDS: ${{ startsWith(github.event.ref, 'ci/vo1224-stock-npm-fields/') }}
+    steps:
+      - name: Check out the diagnostic guard and the two pinned receipts
+        uses: actions/checkout@v6
+        with:
+          path: verifier
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /scripts/
+            /src/
+            /schema/
+            /site/
+            /tests/helpers/
+            /tests/fixtures/
+            /docs/evidence/package-repair-f3376a0/npm-signatures.json
+            /docs/evidence/package-repair-f3376a0/npm-original-corpus.json
+            /docs/evidence/successor-c601940/npm-signatures-hosted.json
+            /docs/evidence/successor-c601940/npm-*-fields-hosted.json
+            /docs/evidence/successor-c601940/npm-callback-*-hosted.json
+            /docs/evidence/package-repair-f3376a0/npm-*-fields.json
+            /docs/evidence/package-repair-f3376a0/npm-callback-*.json
+            /docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json
+            /docs/evidence/successor-c601940/npm-*-exchange-hosted.json
+            /docs/evidence/candidate-226b7fe8/npm-ticket-field.json
+            /docs/evidence/candidate-226b7fe8/npm-pulls.json
+            /docs/evidence/candidate-226b7fe8/npm-gauge.json
+            /docs/evidence/candidate-226b7fe8/npm-workshop-cursor.json
+      - name: Read the original exchange entry without fetching full history
+        if: env.EXCHANGES == 'true' && contains(fromJSON('["ticket","tariff","application-callbacks"]'), matrix.suite)
+        uses: actions/checkout@v6
+        with:
+          path: historical
+          ref: 78c4b504c90faadbcc1af50bb1d4864c943c1b1a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/fixtures/npm-exchange-plain.mjs
+      - name: Read the historical record sources without fetching full history
+        if: env.RECORDS == 'true'
+        uses: actions/checkout@v6
+        with:
+          path: historical
+          ref: c601940973e36c37c08b118f29538180f435b2ae
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests/fixtures
+            tests/helpers
+      - name: Check out the immutable downstream fixture kit
+        uses: actions/checkout@v6
+        with:
+          path: candidate
+          ref: ${{ env.PRODUCT }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/bounded-apt
+            scripts
+            src
+            schema
+            site
+            tests/helpers
+            tests/fixtures
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.suite == 'workshop-io' && '22.23.5' || '22' }}
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Install only the locked consumer tools and browsers
+        id: tools
+        working-directory: candidate
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" "$GITHUB_WORKSPACE/verifier/node_modules"
+          bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Reinstall both original authors
+        if: env.SIGNATURES == 'true' && matrix.suite != 'structural-subtype'
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/replay-stock-npm-signature-clients.mjs ../candidate control "$SUITE" "$GITHUB_WORKSPACE/control.json"
+      - name: Reinstall both repaired authors
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.SIGNATURES == 'true' && matrix.suite != 'structural-subtype' }}
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/replay-stock-npm-signature-clients.mjs ../candidate repair "$SUITE" "$GITHUB_WORKSPACE/repair.json"
+      - name: Exercise both structural Subtype author packages
+        if: matrix.suite == 'structural-subtype'
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/reinstall-repaired-structural-npm.mjs ../candidate "$GITHUB_WORKSPACE/structural.json"
+      - name: Reinstall historical record clients
+        if: env.RECORDS == 'true'
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_ALTERNATE_OBJECT_DIRECTORIES: ${{ github.workspace }}/historical/.git/objects
+        run: node scripts/replay-successor-npm-records.mjs --repair-controls "$SUITE" 48952548856 150562959123 ../candidate "$GITHUB_WORKSPACE/control.json"
+      - name: Reinstall repaired record clients
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.RECORDS == 'true' }}
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/replay-successor-npm-records.mjs --repair "$SUITE" 49004822731 150729815292 ../candidate "$GITHUB_WORKSPACE/repair.json"
+      - name: Reinstall historical field and callback clients
+        if: env.FIELDS == 'true'
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/replay-stock-npm-fields.mjs ../candidate control "$SUITE" "$GITHUB_WORKSPACE/control.json"
+      - name: Reinstall repaired field and callback clients
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.FIELDS == 'true' }}
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/replay-stock-npm-fields.mjs ../candidate repair "$SUITE" "$GITHUB_WORKSPACE/repair.json"
+      - name: Reinstall historical exchange and iterator clients
+        if: env.EXCHANGES == 'true' && matrix.suite != 'workshop-io'
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$SUITE" in
+            ticket|tariff|application-callbacks)
+              node scripts/rehearse-npm-exchange-installs.mjs "$SUITE" ../candidate ../control.json
+              if [[ "$SUITE" == ticket ]]; then
+                node scripts/replay-installed-ticket-field.mjs --controls ../candidate ../field-control.json
+              fi ;;
+            Pulls|Gauge)
+              node scripts/run-candidate-npm-gap-clients.mjs ../candidate "$SUITE" ../control.json --rehearse-named
+              node scripts/run-candidate-npm-gap-clients.mjs ../candidate "$SUITE" ../browser-control.json --rehearse-named-browsers ;;
+            cursor) node scripts/run-installed-cursor-pressure.mjs --historical ../candidate ../control.json ;;
+            *) exit 1 ;;
+          esac
+      - name: Reinstall repaired exchange and iterator clients
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && env.EXCHANGES == 'true' }}
+        working-directory: verifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$SUITE" in
+            ticket|tariff|application-callbacks)
+              GIT_ALTERNATE_OBJECT_DIRECTORIES="$GITHUB_WORKSPACE/historical/.git/objects" \
+                node scripts/replay-successor-npm-exchange.mjs --repair "$SUITE" 49000746039 150716655605 ../candidate ../repair.json
+              if [[ "$SUITE" == ticket ]]; then
+                node scripts/replay-installed-ticket-field.mjs --repair ../candidate ../field-repair.json ../repair.json
+              fi ;;
+            Pulls|Gauge) node scripts/replay-repaired-npm-sync-gap.mjs "$SUITE" 48993220268 150692326387 ../candidate ../repair.json ;;
+            cursor) node scripts/replay-repaired-cursor-pressure.mjs 49004820021 150729804464 ../candidate ../repair.json ;;
+            workshop-io) node scripts/replay-repaired-workshop-io.mjs ../candidate ../repair.json ;;
+            *) exit 1 ;;
+          esac
+      - name: Retain completed observations even when a sibling fails
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: stock-npm-signatures-${{ matrix.suite }}-${{ github.sha }}
+          path: |
+            control.json
+            repair.json
+            structural.json
+            field-control.json
+            field-repair.json
+            browser-control.json
+          if-no-files-found: error
+          retention-days: 30

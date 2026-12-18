@@ -1,0 +1,578 @@
+{
+  "comparison": "3453f8b00f83f6c0a971e12b311e35867ffc052a846d26daa97e05aac1f90b8b",
+  "harness": "58f235fdb9d5a3a32e79409eaeca43f3424f4fb7",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 118737780,
+    "digest": "sha256:0f7a65ea934ebff9406fd4eb0b9ced91abd288922fd1c8b05c0660e90ce2f6e5",
+    "job": 150457003890,
+    "log": "b87b7e020514e165e7b97f10d56bfe3ef4c15172dbe7c7c02ec5c785cec9fee6",
+    "run": 48920138233,
+    "upload": 16592294264
+  },
+  "positions": [
+    "wit-wasi/fin/ordinary-source/callback-result",
+    "wit-wasi/fin/reviewed-ir/callback-result"
+  ],
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "rows": [
+    {
+      "archive": {
+        "bytes": 59251747,
+        "path": "archives/finreplies-1.0.0-wit-wasi.tar.gz",
+        "sha256": "7a398b7bab020ceefa0192813649c7143f3593a927d504ddd6a9e00e5ad1c817"
+      },
+      "binding": "3b559d9774dff65f55a902b86d896e3f1160086d9f4188598fb8c67aec9e8198",
+      "component": "629dd02fcad77a327e938767afc506c9c6c84d73635825a5773a7dc329ce5a8c",
+      "contract": "5b4dd8d98fc32f4e969db6051fdcd1fb703d6d66d525bd97480b5f687cd0e8c3",
+      "manifest": "f87613c1b532b701479c84294fe9925beae50047a275bc1dc7fb3d22cbdeaa64",
+      "model": "34e355a8addfdf098cb3db12ba7836ce0d08d328a89c17b8eb60d6b5e7ff1ac4",
+      "providers": {
+        "libcomponent_afd9fb9efe01a80ce3d8.so": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+        "libfinreplies.so": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5",
+        "libfinreplies_wasmtime.so": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "4b272f59029b8bb80f4070a8eb40062d9ea453b4d0dea81885ee1de1697242db",
+      "route": "ordinary-source",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "bf10f9342bfcd6c692a8f5fe1083904880ece830ff3391e177ff7e0cf2e4618a",
+      "trials": [
+        {
+          "author": "1cf8f4eabde2689fac8febe2ad427fa6a16b068a2b8414a86582df6d3a5cfbd9",
+          "clients": {
+            "original": {
+              "binary": "a3ab4bb0c689c63650646252b594e9fd8a7a86dbdcde42458f69e71917d4eb1d",
+              "source": "10422f9cd079e2d025dc280490967011bd2ace02d054e8de112bdd5064565e14",
+              "stages": {
+                "installed": {
+                  "binary": "a3ab4bb0c689c63650646252b594e9fd8a7a86dbdcde42458f69e71917d4eb1d",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "installed/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "installed/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "installed/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "moved": {
+                  "binary": "a3ab4bb0c689c63650646252b594e9fd8a7a86dbdcde42458f69e71917d4eb1d",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "reoccupied": {
+                  "binary": "a3ab4bb0c689c63650646252b594e9fd8a7a86dbdcde42458f69e71917d4eb1d",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "4c8c2f04d1238ee8c19cf150960c7f6e6c9ab9b674fbb3f67ccfe454a745278d"
+        },
+        {
+          "author": "cd4ed8fcaa2398d16ddaa078af0c0b0878ae0a8647318fa4af49fefa8fd1339b",
+          "clients": {
+            "original": {
+              "binary": "1050cbfdf9809c2064c66db6f9a66590a54339a9c6eb94beffbe9749b20399f2",
+              "source": "10422f9cd079e2d025dc280490967011bd2ace02d054e8de112bdd5064565e14",
+              "stages": {
+                "installed": {
+                  "binary": "1050cbfdf9809c2064c66db6f9a66590a54339a9c6eb94beffbe9749b20399f2",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "installed/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "installed/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "installed/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "moved": {
+                  "binary": "1050cbfdf9809c2064c66db6f9a66590a54339a9c6eb94beffbe9749b20399f2",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "reoccupied": {
+                  "binary": "1050cbfdf9809c2064c66db6f9a66590a54339a9c6eb94beffbe9749b20399f2",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "be83c68a14c1dc6c9eab44c48bdf90e736b221d3b85219536c2f16479f54c073"
+        }
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 59254264,
+        "path": "archives/finreplies-1.0.0-wit-wasi.tar.gz",
+        "sha256": "d8030a287b1b8a290c461372b7f77f8c33e6e17a9c0f857063d53bffd0783cad"
+      },
+      "binding": "e83f09e77ad8ad86298aded27760a3b6f72c8f8bcf390cfb39e47855ae382c82",
+      "component": "629dd02fcad77a327e938767afc506c9c6c84d73635825a5773a7dc329ce5a8c",
+      "contract": "5b4dd8d98fc32f4e969db6051fdcd1fb703d6d66d525bd97480b5f687cd0e8c3",
+      "manifest": "06dc5bc18c9a095a1ae37d515ea9c7bc35d849e31c1959972445b6a1f5b739d0",
+      "model": "55f0b6a8375eef702b493c67071df848c6a0892888e56d282fc52634bf06ae4e",
+      "providers": {
+        "libcomponent_afd9fb9efe01a80ce3d8.so": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76",
+        "libfinreplies.so": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5",
+        "libfinreplies_wasmtime.so": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622",
+        "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+        "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+        "libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+      },
+      "receipt": "2ed2a290463437173dc49997fb3cc494d56d934dbce87c9e6a21e8ea8d22ec1e",
+      "route": "reviewed-ir",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "tree": "6da787d2c9046dfe9b9829975d3d1f4770fcbbb3be80c5282127cf2c7dc85946",
+      "trials": [
+        {
+          "author": "b8b66249e9a8a326c6b49beca7adac8614f2613f4cd7db3580f65fe0f651fed7",
+          "clients": {
+            "original": {
+              "binary": "176b1ec5ba69c972134851d4b1c131d1a1b22815d79a67596d42cec366b1b6a0",
+              "source": "10422f9cd079e2d025dc280490967011bd2ace02d054e8de112bdd5064565e14",
+              "stages": {
+                "installed": {
+                  "binary": "176b1ec5ba69c972134851d4b1c131d1a1b22815d79a67596d42cec366b1b6a0",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "installed/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "installed/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "installed/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "moved": {
+                  "binary": "176b1ec5ba69c972134851d4b1c131d1a1b22815d79a67596d42cec366b1b6a0",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "reoccupied": {
+                  "binary": "176b1ec5ba69c972134851d4b1c131d1a1b22815d79a67596d42cec366b1b6a0",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "b77654958b346ace421398e170a274acc72eff659c0e01c19d35df02965c21d0"
+        },
+        {
+          "author": "46ce25ef55d1efbed13f58e6f6f5bdcae3ad4e0c0e62adb62ff1625aba38fa7d",
+          "clients": {
+            "original": {
+              "binary": "d5e50aa91eda0b4c962f22a3a67777fe1d3b77abc43ab5538b53d5f588b804dd",
+              "source": "10422f9cd079e2d025dc280490967011bd2ace02d054e8de112bdd5064565e14",
+              "stages": {
+                "installed": {
+                  "binary": "d5e50aa91eda0b4c962f22a3a67777fe1d3b77abc43ab5538b53d5f588b804dd",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "installed/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "installed/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "installed/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "installed/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "installed/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "installed/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "moved": {
+                  "binary": "d5e50aa91eda0b4c962f22a3a67777fe1d3b77abc43ab5538b53d5f588b804dd",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                },
+                "reoccupied": {
+                  "binary": "d5e50aa91eda0b4c962f22a3a67777fe1d3b77abc43ab5538b53d5f588b804dd",
+                  "providers": {
+                    "libcomponent_afd9fb9efe01a80ce3d8.so": {
+                      "file": "moved/lib/libcomponent_afd9fb9efe01a80ce3d8.so",
+                      "sha256": "0017aae5cc9fc68784c7122b5d925ffcf419ec3bd0ea01772988d39451b99c76"
+                    },
+                    "libfinreplies.so": {
+                      "file": "moved/lib/libfinreplies.so",
+                      "sha256": "0a75aa6729362fdd0d146bfd1e7d04cee5175599afc357c636a92174f561c6f5"
+                    },
+                    "libfinreplies_wasmtime.so": {
+                      "file": "moved/lib/libfinreplies_wasmtime.so",
+                      "sha256": "b5e24c9d0df576369be2f66b52196f3ee6a7dbece5daeba125acf905bbf20622"
+                    },
+                    "liblean_bridge_native.so": {
+                      "file": "moved/lib/liblean_bridge_native.so",
+                      "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                    },
+                    "libleanshared.so": {
+                      "file": "moved/lib/libleanshared.so",
+                      "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                    },
+                    "libwasmtime.so": {
+                      "file": "moved/lib/libwasmtime.so",
+                      "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+                    }
+                  },
+                  "value": {
+                    "initial": 100,
+                    "recovered": 200,
+                    "wide": [
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "consumer": "1616b6c13570fa512427e07eb3e4a5161056c6c684f5132a066b7b9dbdb9e554"
+        }
+      ]
+    }
+  ],
+  "scope": "successor-wit-fin-replies",
+  "verifier": "62771f5426d3333c56b91efed1bd561676ef2367"
+}

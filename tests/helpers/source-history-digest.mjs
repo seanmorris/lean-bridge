@@ -40,4 +40,28 @@ export const createSourceHistoryDigest = (digest = uncachedSha256, { maxEntries 
 	};
 };
 
-export const sha256 = createSourceHistoryDigest();
+const ordinaryDigest = createSourceHistoryDigest();
+let inventoryDigest;
+/**
+ * Hash exact source bytes, using the replay-local slot only for large text.
+ *
+ * @param input - Immutable source text or mutable bytes.
+ */
+export const sha256 = input => inventoryDigest && typeof input === "string" && input.length >= 32 * 1024 * 1024
+	? inventoryDigest(input) : ordinaryDigest(input);
+
+/**
+ * During a synchronous inventory replay, reuse the last large immutable
+ * string across stages. Never evict the ordinary small-source cache, retain
+ * the inventory after the replay or cache a mutable buffer.
+ *
+ * @param replay - Synchronous reader, including any nested predecessor steps.
+ */
+export const withInventoryDigest = replay => {
+	if(inventoryDigest) return replay();
+	inventoryDigest = createSourceHistoryDigest(uncachedSha256, { maxEntries: 1, maxBytes: 256 * 1024 * 1024 });
+	try
+	{ return replay(); }
+	finally
+	{ inventoryDigest = undefined; }
+};

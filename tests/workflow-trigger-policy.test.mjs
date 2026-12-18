@@ -38,7 +38,10 @@ const pathScopedAutomaticWorkflows = new Set([
 ]);
 
 const nonSweepWorkflows = new Set([
-	"checked-record-value-index-matrix.yml"
+	"candidate-jvm-corpus.yml"
+	, "candidate-native-delivery.yml"
+	, "candidate-npm-corpus.yml"
+	, "checked-record-value-index-matrix.yml"
 	, "consumer-matrix.yml"
 	, "demos-pages.yml"
 	, "dependent-checked-record-matrix.yml"
@@ -122,20 +125,44 @@ const assertWorkflowTriggerPolicy = (name, source) => {
 	}
 };
 
-test("all workflows obey the reviewed automatic-trigger budget", async () => {
+// Candidate producers are deliberately not dispatchable or scheduled. Every job
+// must select a specific VO1224 tag containing the exact commit being tested.
+const candidateOnly = source => /^on:(?: create|\n {2}create:)\n+(?=permissions:)/mu.test(source);
+const assertCandidateJobs = (name, source) => {
+	assert.equal(source.match(/^on:/gmu)?.length, 1, name);
+	const jobs = source.split("\njobs:\n")[1]?.split(/^ {2}[\w-]+:\n/gmu).slice(1);
+	assert.ok(jobs?.length, name);
+	for(const job of jobs)
+	{
+		const guards = [...job.matchAll(/^ {4}if: (.*(?:\n {6}.*)*)/gmu)];
+		assert.equal(guards.length, 1, name);
+		const condition = guards[0][1].replace(/^>-/u, "").trim().replace(/\s+/gu, " ")
+			.replace(/^\$\{\{ (.*) \}\}$/u, "$1")
+			.replaceAll(/github\.event\.ref == format\('ci\/vo1224-[\w./-]+\/\{0\}', github\.sha\)/gu, "@");
+		assert.match(condition, /^(?:github\.event_name == 'create' && )?github\.event\.ref_type == 'tag' && (?:@|\( ?@(?: \|\| @)+\))$/u, name);
+	}
+};
+
+const readWorkflows = async () => {
 	const names = (await readdir(workflowDirectory))
 		.filter(name => name.endsWith(".yml"))
 		.sort();
-	assert.equal(names.length, 127, "review every workflow added to the repository");
 	const sources = new Map();
-
 	for(const name of names)
 	{
 		const source = await readFile(`${workflowDirectory}/${name}`, "utf8");
-		sources.set(name, source);
-		assertWorkflowTriggerPolicy(name, source);
+		if(candidateOnly(source)) assertCandidateJobs(name, source);
+		else sources.set(name, source);
 	}
-	const sweep = names.filter(name => !nonSweepWorkflows.has(name));
+	assert.equal(names.length - sources.size, 187, "review new tag-only candidate producers");
+	assert.equal(sources.size, 130, "review every dispatchable workflow");
+	return sources;
+};
+
+test("all workflows obey the reviewed automatic-trigger budget", async () => {
+	const sources = await readWorkflows();
+	for(const [name, source] of sources) assertWorkflowTriggerPolicy(name, source);
+	const sweep = [...sources.keys()].filter(name => !nonSweepWorkflows.has(name));
 	assert.equal(sweep.length, 112);
 	const crons = sweep.map((name, index) =>
 		assertSweepSlot(name, sources.get(name), index));
@@ -144,7 +171,20 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 
 	assert.equal(approvedAutomaticEvents.size, 12);
 	assert.equal(pathScopedAutomaticWorkflows.size, 7);
-	assert.equal(nonSweepWorkflows.size, 15);
+	assert.equal(nonSweepWorkflows.size, 18);
+});
+
+test("candidate producers reject branch creation, arbitrary tags and bypassed jobs", async () => {
+	const name = "candidate-clr-host-fields.yml";
+	const source = await readFile(`${workflowDirectory}/${name}`, "utf8");
+	assert.ok(candidateOnly(source));
+	assertCandidateJobs(name, source);
+	for(const change of [
+		source.replace("ref_type == 'tag'", "ref_type == 'branch'")
+		, source.replace("github.sha", "github.ref")
+		, source.replace("    if: ", "    if: true || ")
+		, source + "\n  extra:\n    runs-on: ubuntu-24.04\n"
+	]) assert.throws(() => assertCandidateJobs(name, change), assert.AssertionError);
 });
 
 test("the trigger policy fails closed on accidental dedicated-workflow fan-out", async () => {
@@ -160,12 +200,11 @@ test("the trigger policy fails closed on accidental dedicated-workflow fan-out",
 });
 
 test("the recurring sweep fails closed on a removed or duplicate slot", async () => {
-	const names = (await readdir(workflowDirectory))
-		.filter(name => name.endsWith(".yml") && !nonSweepWorkflows.has(name))
-		.sort();
+	const sources = await readWorkflows();
+	const names = [...sources.keys()].filter(name => !nonSweepWorkflows.has(name));
 	assert.equal(names.length, 112);
-	const first = await readFile(`${workflowDirectory}/${names[0]}`, "utf8");
-	const second = await readFile(`${workflowDirectory}/${names[1]}`, "utf8");
+	const first = sources.get(names[0]);
+	const second = sources.get(names[1]);
 	const removed = first.replace(
 		/ {2}# One lane in the bounded weekly default-branch acceptance sweep\.\n {2}schedule:\n {4}- cron: [^\n]+\n/u, "");
 	assert.throws(() => assertSweepSlot(names[0], removed, 0));

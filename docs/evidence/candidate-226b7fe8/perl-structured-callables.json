@@ -1,0 +1,519 @@
+{
+  "caller": "74dcbf42b03b7e87d817ea771f624d4f97f0f09a0b3c1c902bf62e61f1bf8c00",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "f0452817f151a5481f0eb22081088aa73b5b79e4b8405c5768ca90389c59647c",
+  "evidence": {
+    "first": {
+      "ordinary-source": [
+        "da15517a205f992645920b971c857ccef6b922d0d102abde1c6dc9941ab61e3c",
+        "1c49610b9bde60c50af4f01191ff3503ceee19110c79ad8cdf3b456420a05f02",
+        "bdbf9193c3f0a3fe9467faee983cfa9d2b81f3f52223de802f540ed70ecfe3ce",
+        "0ecd0a0ddb9f0bc5a6d7fb8a1d74c201f60fa2a5d51d5aa548565bc014337e5d",
+        "e963eedf3f53b600deb66d435720538e24a5980746f83f8cc42bdf703cb0fd02",
+        "6cd2088c9e689ac7274e5ead6d59c3c09f5f0ef04988a22dbc6d2aa1787d4257",
+        "3a16674966ac7ff4f613d90c91d5141717d63153b6acd9e8435768252a287b8b",
+        "e21d638e6b90f6cc90b35278e64fe4a3330f8bb85f2960a980d7412b9a90fb32"
+      ],
+      "reviewed-ir": [
+        "5a553472dc75b44c6d1bab191201458c008b63ab22e06d153c1b48c8a9ca1cbe",
+        "13d35a0290fad052d5070648f746d4b82ea8aac8be4bbfdfc19c4a4e0df8f155",
+        "b4aed5e691fbbad9e6b7191a9c91a7e64551a62a60ab759f8fa9fa7b665a40c9",
+        "fdb139432d8f774b1356b30b8f348d775268a733a40cafe575f1fa1197f3cb3f",
+        "dfbb7357476075ede9de48a1546aab0cb5a4097487b4f74c2b436a1b2aef3157",
+        "ac451ad5fdc71a4e4cf4293cd06a121a1244b47642e5f0661018ae233f9346fa",
+        "789057a04cde9c0b472197cef0d920330bdd1de3cb103f6705b5189f3b66221c",
+        "21628d0173eb0fc5f5451f1c7436c2eb0eea5b63e4472bba940210fad4c1697b"
+      ]
+    },
+    "second": {
+      "ordinary-source": [
+        "b88ae3ac045391d83182df8556aca29383dc9cb37d1de324cadb71571cc7248c",
+        "1d7d7d54bc86572e6bde16ff796ae69eba84478b148008d9f763b11b25ea5392",
+        "18e5e7c61e502757e497252a2502c8af969d249cdb5408d4006e044c2dd2533b",
+        "266a89aafda604ccb7e289fba03f2759cfdb269f6996698ef7334bf07bc1e344",
+        "ba1d7c0fb0b47558bc6db14398a53dbeb29674e56d4bd67c31c93acc579616ef",
+        "68b801aeb7f21e89b11c1d8aa37fde6b01f2c2a6796df40afd6e958ac9ea4169",
+        "c6522685fbe2f825a09a0f59c2adf222a42eccba27dfdf934d5de9400209d3ea",
+        "d04942984b2738cf06aa5649a49cb1c0d743acedbcc76d78acd805fbc9651f1b"
+      ],
+      "reviewed-ir": [
+        "8517b7f66ebcd7f8df9a433164ac60ae34d9ee091c62dbc028240495638ada7a",
+        "c0f0dc6a2f613c4b942574f999c3e5fdf53b78903ed79ab6c6899fab79eb72f3",
+        "df144db77da5fec69f2eb07a262b40c598465092441cba76863611463347280a",
+        "556cd9914d6b230eb0a556a2be02119593032e4640e490efd6b9e9a1b276b8f6",
+        "421406910a6256f6506a22dfc43dc7a3ed398fff3ffaf9fcb4f861570a994160",
+        "50be5432f1adb2fc16286fa72fb1159b7236ca1d14a07833be1fdae51cf59b39",
+        "f5cac39797522757dcc0094ea7b077f0ecb6c0954504fbd17cc0ca90706d1428",
+        "dadf698e98207c8dcc1b1059351969df87c5ab96df60826b6abeef04d017d959"
+      ]
+    }
+  },
+  "hosted": {
+    "attempt": 1,
+    "bytes": 213348762,
+    "conclusion": "success",
+    "digest": "sha256:aba1741bb32e3105b5278d5f7f6e9db284808ab9c93b14238c039f55f128ac68",
+    "job": 147602034645,
+    "run": 48101585950,
+    "upload": 16188936126
+  },
+  "log": "c98d64348a1f5954d721dfafda75a453964cfb62194db0ea72988866ff13d930",
+  "originals": {
+    "first": {
+      "report": "52f18bbe83b4054113481192140d60a83e7519a656d9f3d4b1b88440aa76e5af",
+      "tap": "eea8958bf61dc83d34b3316f7a1bdddee28573d535c40c3cc1cd2bde7faa2294"
+    },
+    "second": {
+      "report": "f9100b13b582a7ba1fae1e748aa4e94f9e11d44969d9a4d3cbf27ffdf24e9c09",
+      "tap": "ee713c12e335bb0be97bf9b4e6f50137b12823f955fe456e049e3404beeeb31d"
+    }
+  },
+  "rows": [
+    {
+      "binding": "da72c84f589298c9ad633a1d4beb8e03867a630c2b4dcafe3ada934585f35249",
+      "installs": [
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "9642917e8e4ec63a9515d54675c3a0f6d216fd111e8901118bfa831c7183ede1",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "2806e63cb83f6bc978c2abae9f09e4889e4c5861602b52d46f768e81655886ee"
+        },
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "9642917e8e4ec63a9515d54675c3a0f6d216fd111e8901118bfa831c7183ede1",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "2806e63cb83f6bc978c2abae9f09e4889e4c5861602b52d46f768e81655886ee"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "d30cd87ae05fa8ab316df5a2109935bb60abab33437f3777e9801c4c43cb933e",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "1df35693d03b3e76958bfb31245329ad8742eeaae51ebdbcccb2b8b8fb2cb205"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "d30cd87ae05fa8ab316df5a2109935bb60abab33437f3777e9801c4c43cb933e",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "1df35693d03b3e76958bfb31245329ad8742eeaae51ebdbcccb2b8b8fb2cb205"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "8abaa2f5644b2d074cb8e6827089272db7434121a9382614571e64b281009ebf",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "f8fabff33e4cc403defa16a6a5c211fba5826e5f11ece1ef59f1a3419bdf8580"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "8abaa2f5644b2d074cb8e6827089272db7434121a9382614571e64b281009ebf",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "f8fabff33e4cc403defa16a6a5c211fba5826e5f11ece1ef59f1a3419bdf8580"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "fe275060b135860b38b2c01fa94e3365394f9c123a53dea6603fb8e784fbe8d4",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "879a5b7ca063a3136d0c7a3e95a35c77b2a7431f988b4a78c934103e7dce9dd1"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "fe275060b135860b38b2c01fa94e3365394f9c123a53dea6603fb8e784fbe8d4",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "879a5b7ca063a3136d0c7a3e95a35c77b2a7431f988b4a78c934103e7dce9dd1"
+        }
+      ],
+      "model": "b01119a6d78dd58c9bc8cda1b72f2573c11a6244dd0a5b5fa558d965cb906a83",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51423140,
+              "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+              "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 271868,
+              "path": "archives/LeanBridge-Structured-1.000.tar.gz",
+              "sha256": "cb4db68f974236867f624c885f22d0c3dfad769614beb3c515a1f5e06dfd2976"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Structured",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "1.000"
+        }
+      ],
+      "path": "ordinary-source",
+      "positions": [
+        {
+          "callback": "bridge:Callback0d5702fb527140b985f2",
+          "export": "lean:Structured.callArray",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "array"
+        },
+        {
+          "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+          "export": "lean:Structured.callList",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "list"
+        },
+        {
+          "callback": "bridge:Callback66003fa3e74b7a3e871d",
+          "export": "lean:Structured.callOption",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "option"
+        },
+        {
+          "callback": "bridge:Callbackac730f95379041fc59fe",
+          "export": "lean:Structured.callResult",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "result"
+        },
+        {
+          "callback": "bridge:Callback408e3ae09cf3321a10a0",
+          "export": "lean:Structured.callTuple",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "tuple"
+        },
+        {
+          "callback": "bridge:Callback496663587973650f6f39",
+          "export": "lean:Structured.callRecord",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "record"
+        },
+        {
+          "callback": "bridge:Callbackc09a6857b525111d0a7d",
+          "export": "lean:Structured.callVariant",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "variant"
+        },
+        {
+          "callback": "bridge:Callback496663587973650f6f39",
+          "export": "lean:Structured.callAlias",
+          "positions": [
+            "parameter",
+            "result"
+          ],
+          "shape": "alias"
+        }
+      ],
+      "receipt": "33d5629258d4f6e5b4fdf2169e0abfa3384a4c9ae001d06c4c938365467e7dbb",
+      "sourceTree": "c9a6a20e4502283045d8cdc8256309aecff1f040a6f5166f8b52482614a9a2ef"
+    },
+    {
+      "binding": "885ef369931a790406ca663d9996416ba8f2148e1171b7ea98809269a72b1aa1",
+      "installs": [
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "9642917e8e4ec63a9515d54675c3a0f6d216fd111e8901118bfa831c7183ede1",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "2806e63cb83f6bc978c2abae9f09e4889e4c5861602b52d46f768e81655886ee"
+        },
+        {
+          "configuration": "5.36.3-threaded",
+          "interpreter": "9642917e8e4ec63a9515d54675c3a0f6d216fd111e8901118bfa831c7183ede1",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "2806e63cb83f6bc978c2abae9f09e4889e4c5861602b52d46f768e81655886ee"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "d30cd87ae05fa8ab316df5a2109935bb60abab33437f3777e9801c4c43cb933e",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "1df35693d03b3e76958bfb31245329ad8742eeaae51ebdbcccb2b8b8fb2cb205"
+        },
+        {
+          "configuration": "5.36.3-unthreaded",
+          "interpreter": "d30cd87ae05fa8ab316df5a2109935bb60abab33437f3777e9801c4c43cb933e",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "1df35693d03b3e76958bfb31245329ad8742eeaae51ebdbcccb2b8b8fb2cb205"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "8abaa2f5644b2d074cb8e6827089272db7434121a9382614571e64b281009ebf",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "f8fabff33e4cc403defa16a6a5c211fba5826e5f11ece1ef59f1a3419bdf8580"
+        },
+        {
+          "configuration": "5.38.2-threaded",
+          "interpreter": "8abaa2f5644b2d074cb8e6827089272db7434121a9382614571e64b281009ebf",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "f8fabff33e4cc403defa16a6a5c211fba5826e5f11ece1ef59f1a3419bdf8580"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "fe275060b135860b38b2c01fa94e3365394f9c123a53dea6603fb8e784fbe8d4",
+          "mode": "prebuilt-only",
+          "operations": [
+            "prebuilt-xs",
+            "prebuilt-xs"
+          ],
+          "semantic": "879a5b7ca063a3136d0c7a3e95a35c77b2a7431f988b4a78c934103e7dce9dd1"
+        },
+        {
+          "configuration": "5.38.2-unthreaded",
+          "interpreter": "fe275060b135860b38b2c01fa94e3365394f9c123a53dea6603fb8e784fbe8d4",
+          "mode": "build-xs",
+          "operations": [
+            "generated-xs-only",
+            "generated-xs-only"
+          ],
+          "semantic": "879a5b7ca063a3136d0c7a3e95a35c77b2a7431f988b4a78c934103e7dce9dd1"
+        }
+      ],
+      "model": "ed0cf352a9840e2526a4b3597c7fb7a80a9c51d22457c2124dda882260dbf885",
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 51423140,
+              "path": "archives/LeanBridge-Runtime-0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711.tar.gz",
+              "sha256": "18e4d80c2222cd7746e716442cf1aab87a77b33f705776d20982ae9324e4487e"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Runtime",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 279920,
+              "path": "archives/LeanBridge-Structured-1.000.tar.gz",
+              "sha256": "8bbb3f06dd96671782877c250c942d55035d2a75b0ab0c5efd82a76a5bb92751"
+            }
+          ],
+          "ecosystem": "cpan",
+          "name": "LeanBridge-Structured",
+          "profile": "native-library-v1",
+          "requires": [
+            {
+              "ecosystem": "cpan",
+              "name": "LeanBridge-Runtime",
+              "version": "0.0020996028365928562242171253931085009692820382894911738219104027520794609140245711"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "target": "cpan",
+          "version": "1.000"
+        }
+      ],
+      "path": "reviewed-ir",
+      "positions": [
+        {
+          "callback": "bridge:Callback0d5702fb527140b985f2",
+          "export": "lean:Structured.callArray",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "array"
+        },
+        {
+          "callback": "bridge:Callbackb4736cac7a6dc3d5616b",
+          "export": "lean:Structured.callList",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "list"
+        },
+        {
+          "callback": "bridge:Callback66003fa3e74b7a3e871d",
+          "export": "lean:Structured.callOption",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "option"
+        },
+        {
+          "callback": "bridge:Callbackac730f95379041fc59fe",
+          "export": "lean:Structured.callResult",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "result"
+        },
+        {
+          "callback": "bridge:Callback408e3ae09cf3321a10a0",
+          "export": "lean:Structured.callTuple",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "tuple"
+        },
+        {
+          "callback": "bridge:Callback496663587973650f6f39",
+          "export": "lean:Structured.callRecord",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "record"
+        },
+        {
+          "callback": "bridge:Callbackc09a6857b525111d0a7d",
+          "export": "lean:Structured.callVariant",
+          "positions": [
+            "parameter",
+            "result",
+            "callback-parameter",
+            "callback-result"
+          ],
+          "shape": "variant"
+        },
+        {
+          "callback": "bridge:Callback496663587973650f6f39",
+          "export": "lean:Structured.callAlias",
+          "positions": [
+            "parameter",
+            "result"
+          ],
+          "shape": "alias"
+        }
+      ],
+      "receipt": "dc22ab499bb6651908acb613ba365f9885fba87ab35f3a0af6ba2a3be3f28418",
+      "sourceTree": "ae229a56134dbbf65db689f35e42ffd56dd863819e503013687bb417f55a10cc"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-four-abi-perl-structured-callbacks",
+  "test": "923d8b10907e4d07e59f63a4dd0f1d36f4051ac46ef89bede5ee5d968242e791",
+  "verifier": "ee9a6c39aa81680853236c37fd47da0f0bbe63c7"
+}

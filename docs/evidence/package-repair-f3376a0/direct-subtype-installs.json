@@ -1,0 +1,1083 @@
+{
+  "apps": {
+    "dotnet": {
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "profile": "dotnet",
+      "rows": [
+        {
+          "app": {
+            "applications": [
+              {
+                "api": "ef851fa104337a1c60c46b0242d27bd4f45eab3edf872c5721b1b18d88d09e17",
+                "archive": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100",
+                "caller": "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410",
+                "deployed": "32c739db77850c44efb943d875bfcaa70745d193afa4108b5f0f5bda4023cc13",
+                "files": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "first": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_85dc6ef3dd30a6b68269.so": {
+                    "bytes": 122496,
+                    "sha256": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "runtimes/linux-x64/native/libstructuralsubtypes.so": {
+                    "bytes": 77944,
+                    "sha256": "ca622e7f75e4e450d8da88b6b69660937585ec95fd61a756a1e4046956d3be49"
+                  }
+                },
+                "receipt": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4",
+                "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "resolved": {
+                  "archiveSha512": "NT4afX/Fqx50ZgoYJvI31OFTIfwIwi4vLHn7wV2CsLsoS+qDScywed3LUO3Z8ZrY7fLNceth2/vgPmPlVtbW+A==",
+                  "compile": "lib/net8.0/LeanBridge.Structuralsubtypes.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "StructuralSubtypes.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "StructuralSubtypes.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Structuralsubtypes.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              },
+              {
+                "api": "ef851fa104337a1c60c46b0242d27bd4f45eab3edf872c5721b1b18d88d09e17",
+                "archive": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100",
+                "caller": "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec",
+                "deployed": "e853520a44d4822fe7ae958ad20f6eaf60277d30c24fe3beb4f466dfc0e83965",
+                "files": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "first": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_85dc6ef3dd30a6b68269.so": {
+                    "bytes": 122496,
+                    "sha256": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "runtimes/linux-x64/native/libstructuralsubtypes.so": {
+                    "bytes": 77944,
+                    "sha256": "ca622e7f75e4e450d8da88b6b69660937585ec95fd61a756a1e4046956d3be49"
+                  }
+                },
+                "receipt": "6bf80519abbb02d7539e4382e92df8bdeeb1ed8f9faefedd89fef2ac9db1cdc4",
+                "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "resolved": {
+                  "archiveSha512": "NT4afX/Fqx50ZgoYJvI31OFTIfwIwi4vLHn7wV2CsLsoS+qDScywed3LUO3Z8ZrY7fLNceth2/vgPmPlVtbW+A==",
+                  "compile": "lib/net8.0/LeanBridge.Structuralsubtypes.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "StructuralSubtypes.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "StructuralSubtypes.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Structuralsubtypes.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              }
+            ],
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6"
+          },
+          "archive": {
+            "bytes": 51428822,
+            "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+            "sha256": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100"
+          },
+          "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+          "route": "ordinary-source",
+          "sources": [
+            "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410",
+            "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec"
+          ]
+        },
+        {
+          "app": {
+            "applications": [
+              {
+                "api": "b89b52a01903a91de3c9668641d750910d64a6c58b075e60e2e6b20d2e03be6b",
+                "archive": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc",
+                "caller": "b7a297d24bf8ba81864f10037544d5035bdf988b3308562e59ba8a41a84a8716",
+                "deployed": "819ef4e9e05598eb89b9baeb068a5d04006461e33f0e70fad35ca05e1cd28c8b",
+                "files": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "first": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_85dc6ef3dd30a6b68269.so": {
+                    "bytes": 122496,
+                    "sha256": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "runtimes/linux-x64/native/libstructuralsubtypes.so": {
+                    "bytes": 77944,
+                    "sha256": "6523717a92f28a0552a5b297f33b3ee42279e795cc2b7d24c62ab760a0d2df8f"
+                  }
+                },
+                "receipt": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa",
+                "relocated": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                "resolved": {
+                  "archiveSha512": "y8PWhfD+WM0Yt5jbI6rltozqH92BQvp/958ZYTHIen69a6zeXvUWHTg4rgMn1vSZ/D0YuO8Y4rPzeIhWvAeXXw==",
+                  "compile": "lib/net8.0/LeanBridge.Structuralsubtypes.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "StructuralSubtypes.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "StructuralSubtypes.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Structuralsubtypes.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              },
+              {
+                "api": "b89b52a01903a91de3c9668641d750910d64a6c58b075e60e2e6b20d2e03be6b",
+                "archive": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc",
+                "caller": "25023d17a4e7c958a448c7c74e5e0a25d22a56a69f627d8d04136640cc3f2b22",
+                "deployed": "28e49f0563c7ca80ccf7143b37ca6ccefc1c1105babbde9ef900cfc35366023a",
+                "files": "54d4d9e6d6fbe3df4b1e43cde1aa7c8e568f79a054198f0d607cdbd03fd6bc65",
+                "first": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "host": "c61ff7f8665688b95ad0f34e780daaa67b978d26115b82797c07ea6044c566ed",
+                "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+                "native": {
+                  "runtimes/linux-x64/native/libcomponent_85dc6ef3dd30a6b68269.so": {
+                    "bytes": 122496,
+                    "sha256": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6"
+                  },
+                  "runtimes/linux-x64/native/liblean_bridge_native.so": {
+                    "bytes": 22112,
+                    "sha256": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0"
+                  },
+                  "runtimes/linux-x64/native/libleanshared.so": {
+                    "bytes": 158401256,
+                    "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+                  },
+                  "runtimes/linux-x64/native/libstructuralsubtypes.so": {
+                    "bytes": 77944,
+                    "sha256": "6523717a92f28a0552a5b297f33b3ee42279e795cc2b7d24c62ab760a0d2df8f"
+                  }
+                },
+                "receipt": "c392eebbd5f4bcbdb8baf2009057f281c7ea8243666c027f6470f561c1bed7fa",
+                "relocated": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n",
+                "resolved": {
+                  "archiveSha512": "y8PWhfD+WM0Yt5jbI6rltozqH92BQvp/958ZYTHIen69a6zeXvUWHTg4rgMn1vSZ/D0YuO8Y4rPzeIhWvAeXXw==",
+                  "compile": "lib/net8.0/LeanBridge.Structuralsubtypes.dll",
+                  "feed": "prepared-only",
+                  "requested": {
+                    "StructuralSubtypes.Api": "[1.0.0, 1.0.0]"
+                  },
+                  "resolved": "StructuralSubtypes.Api/1.0.0",
+                  "runtime": "lib/net8.0/LeanBridge.Structuralsubtypes.dll"
+                },
+                "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+                "sdk": {
+                  "allowPrerelease": false,
+                  "rollForward": "disable",
+                  "version": "8.0.424"
+                },
+                "version": "8.0.30"
+              }
+            ],
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6"
+          },
+          "archive": {
+            "bytes": 51432722,
+            "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+            "sha256": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc"
+          },
+          "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+          "route": "reviewed-ir",
+          "sources": [
+            "b7a297d24bf8ba81864f10037544d5035bdf988b3308562e59ba8a41a84a8716",
+            "25023d17a4e7c958a448c7c74e5e0a25d22a56a69f627d8d04136640cc3f2b22"
+          ]
+        }
+      ],
+      "scope": "stock-direct-subtype-applications",
+      "stage": "ef3eafe63ace0ca484e2928fd634aab12693f1df2a108f387dfccd3b256c54f5"
+    },
+    "php-native": {
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "profile": "php-native",
+      "rows": [
+        {
+          "app": {
+            "applications": [
+              {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/structuralsubtypes": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    },
+                    "weak": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    },
+                    "weak": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/structuralsubtypes": "1.0.0"
+                }
+              },
+              {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/structuralsubtypes": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    },
+                    "weak": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    },
+                    "weak": {
+                      "api": "933cd9242a2a61a7e341568df488ad7d28c41de7068d8d26a8707a4f598b1749",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/structuralsubtypes": "1.0.0"
+                }
+              }
+            ],
+            "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3"
+          },
+          "archive": {
+            "bytes": 51414390,
+            "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+            "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+          },
+          "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+          "route": "ordinary-source",
+          "sources": [
+            "c94a3ee22954956a266f237a5bf55b72bb2273d83c00b59f6fb581deca550ffb",
+            "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710"
+          ]
+        },
+        {
+          "app": {
+            "applications": [
+              {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/structuralsubtypes": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    },
+                    "weak": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    },
+                    "weak": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/structuralsubtypes": "1.0.0"
+                }
+              },
+              {
+                "composerSha256": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2",
+                "direct": {
+                  "example/structuralsubtypes": "1.0.0"
+                },
+                "observations": {
+                  "installed": {
+                    "strict": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    },
+                    "weak": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    }
+                  },
+                  "relocated": {
+                    "strict": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    },
+                    "weak": {
+                      "api": "9872a314b67e6bfef05b2d32d02a2b609723600eff2ddab72e4a56b114e5e1f0",
+                      "component": "eecfce4e4879c04dd1d28e1b2177be2318f0fb2e47951f758704076b741641f6",
+                      "stdout": "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                    }
+                  }
+                },
+                "php": "8.3.6",
+                "phpSha256": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+                "resolved": {
+                  "brick/math": "1.0.0",
+                  "example/structuralsubtypes": "1.0.0"
+                }
+              }
+            ],
+            "image": "sha256:1cff38a0bd745acc90176ba40549ef3523855a60a374a9bbabd6af8ed7fd7df3"
+          },
+          "archive": {
+            "bytes": 51418273,
+            "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+            "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+          },
+          "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+          "route": "reviewed-ir",
+          "sources": [
+            "cdb125125c9ec0a36cb86424b8fcc33d15e1e33b3a31865c587d23fd0c8b6e82",
+            "8d14e8be4a4785d391601102cee453cad133557f1d2dd7dd5625ac9ef3acda63"
+          ]
+        }
+      ],
+      "scope": "stock-direct-subtype-applications",
+      "stage": "ef3eafe63ace0ca484e2928fd634aab12693f1df2a108f387dfccd3b256c54f5"
+    },
+    "ruby": {
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "profile": "ruby",
+      "rows": [
+        {
+          "app": {
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "witness": {
+              "archive": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a",
+              "files": "2909dda14ec7853489a79e7e15be354f323f1ecbee394b6741518eea59b7f579",
+              "inner": "1b131f8282b37fe2997e95c42b41b6b30f5da5e9ed6ebcad21dd8db06b97d633",
+              "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+              "resolution": {
+                "archive": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a",
+                "file": "structuralsubtypes-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "structuralsubtypes=1.0.0"
+                ],
+                "selected": "structuralsubtypes",
+                "specs": [
+                  "structuralsubtypes-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed structuralsubtypes-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "rubyGemsLibyaml": "8ec1a697056e210011fb1a78dcaad321e2c42ba83154343df56bba1be92371c7",
+              "runs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "sources": [
+                "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee",
+                "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b"
+              ],
+              "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+            }
+          },
+          "archive": {
+            "bytes": 50148352,
+            "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+            "sha256": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a"
+          },
+          "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+          "route": "ordinary-source",
+          "sources": [
+            "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee",
+            "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b"
+          ]
+        },
+        {
+          "app": {
+            "image": "sha256:a6f988fdb1c1e546579f3a8166b7cb5c664c7c1e67f43b82fe888d427ad3d3c6",
+            "witness": {
+              "archive": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0",
+              "files": "5d6408276bfa612d4fa50a2eb60f84742ef077c027cdaeeabbea8ee52a6d7097",
+              "inner": "e6e3daf9964d11f9e72a1bc3db51354eb46ee8321387a0165dd91b9d35153029",
+              "interpreter": "28eea9e1f4c7eef2f6812b0535409dce29f71ca86bbbddeccb6df6d3279bf6bb",
+              "resolution": {
+                "archive": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0",
+                "file": "structuralsubtypes-1.0.0-x86_64-linux.gem",
+                "manager": "gem",
+                "requested": [
+                  "structuralsubtypes=1.0.0"
+                ],
+                "selected": "structuralsubtypes",
+                "specs": [
+                  "structuralsubtypes-1.0.0-x86_64-linux.gemspec"
+                ],
+                "stdout": "Successfully installed structuralsubtypes-1.0.0-x86_64-linux\n1 gem installed\n",
+                "toolVersion": "3.5.22",
+                "version": "1.0.0"
+              },
+              "rubyGemsLibyaml": "8ec1a697056e210011fb1a78dcaad321e2c42ba83154343df56bba1be92371c7",
+              "runs": [
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ],
+                [
+                  "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                  "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                ]
+              ],
+              "sources": [
+                "a89bc95af16f082fce3a411b5231eb685728bd85222f74761fe40f2e5fc5112e",
+                "722a5d4b93982282579218d03339893c899a3ed321903ace36f2262ceaf1e844"
+              ],
+              "version": "ruby 3.3.12 (2026-07-16 revision 0581089df9) [x86_64-linux]"
+            }
+          },
+          "archive": {
+            "bytes": 50151936,
+            "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+            "sha256": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0"
+          },
+          "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+          "route": "reviewed-ir",
+          "sources": [
+            "a89bc95af16f082fce3a411b5231eb685728bd85222f74761fe40f2e5fc5112e",
+            "722a5d4b93982282579218d03339893c899a3ed321903ace36f2262ceaf1e844"
+          ]
+        }
+      ],
+      "scope": "stock-direct-subtype-applications",
+      "stage": "ef3eafe63ace0ca484e2928fd634aab12693f1df2a108f387dfccd3b256c54f5"
+    },
+    "rust": {
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "profile": "rust",
+      "rows": [
+        {
+          "app": {
+            "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+            "witness": {
+              "archive": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a",
+              "bounds": "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2",
+              "executables": {
+                "bounds": "3aaca1a7fd770a635144d834d398664eec365550bcd22261ab42dab534f04a27",
+                "consumer": "d636ed30b496dcfeab1074fa9927d0068f85ad9e397d7d774e7d56c14d4df53d"
+              },
+              "inner": "66ba0d5d3b547dc2ae4ccf54be03190ab0ecb777f8e0bb87da9df0cb7c35f03f",
+              "lock": "6f9c976fcb18ebfa2365618fc31122c7a906322ac5b01abede70f75555088eb0",
+              "manifest": "358cd91a434a5e7fb165cbd350f026ec8a62eac3f5f141073fc503be2d24a8e4",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                    "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                    "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "resolution": {
+                "requested": [
+                  "structuralsubtypes=1.0.0"
+                ],
+                "selected": {
+                  "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "structuralsubtypes-1.0.0": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a",
+                  "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                },
+                "source": "registry+https://github.com/rust-lang/crates.io-index"
+              },
+              "source": "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+              "sourceRemoved": true
+            }
+          },
+          "archive": {
+            "bytes": 51404952,
+            "path": "archives/structuralsubtypes-1.0.0.crate",
+            "sha256": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a"
+          },
+          "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+          "route": "ordinary-source",
+          "sources": [
+            "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+            "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2"
+          ]
+        },
+        {
+          "app": {
+            "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+            "image": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+            "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+            "witness": {
+              "archive": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f",
+              "bounds": "c5fae0956235f19287f616579bad04b4e84aa2ff9ce43d721bfb36081802d938",
+              "executables": {
+                "bounds": "ca66788dd562775423db974170eb0e894bbbb2f09a734e6ed1bcbe82613fed90",
+                "consumer": "8c3a38c5049a96d59efabb9fc040e977308e0b038cdd1d461026cb760ecae4b7"
+              },
+              "inner": "2a2d7e8e07021cbb7c0c2fd7cb709aaeb55dc1e309edf1e557279b80784c36fd",
+              "lock": "e26daaee01c95946b25362024a1a3364e758d5d498793d3ae9ba0779c0d16b10",
+              "manifest": "358cd91a434a5e7fb165cbd350f026ec8a62eac3f5f141073fc503be2d24a8e4",
+              "observations": [
+                {
+                  "outputs": [
+                    "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                    "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                  ],
+                  "relocated": false
+                },
+                {
+                  "outputs": [
+                    "{\"checks\":4119,\"rejections\":1042,\"snapshotControls\":6}\n",
+                    "1361129467683753853853498429727072845831\ncheckedPositive rejected zero\n1\n"
+                  ],
+                  "relocated": true
+                }
+              ],
+              "registry": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd",
+              "resolution": {
+                "requested": [
+                  "structuralsubtypes=1.0.0"
+                ],
+                "selected": {
+                  "autocfg-1.5.1": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+                  "block-buffer-0.10.4": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+                  "cfg-if-1.0.4": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+                  "cpufeatures-0.2.17": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+                  "crypto-common-0.1.7": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+                  "digest-0.10.7": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+                  "generic-array-0.14.7": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+                  "libc-0.2.189": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+                  "num-bigint-0.4.6": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+                  "num-integer-0.1.47": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+                  "num-traits-0.2.19": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+                  "sha2-0.10.9": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+                  "structuralsubtypes-1.0.0": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f",
+                  "typenum-1.20.1": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+                  "version_check-0.9.5": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+                },
+                "source": "registry+https://github.com/rust-lang/crates.io-index"
+              },
+              "source": "e5cb9192629c62f5f54b9ac17ab59d7315fc60fa77ef776b09b91e745bde1661",
+              "sourceRemoved": true
+            }
+          },
+          "archive": {
+            "bytes": 51410738,
+            "path": "archives/structuralsubtypes-1.0.0.crate",
+            "sha256": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f"
+          },
+          "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+          "route": "reviewed-ir",
+          "sources": [
+            "e5cb9192629c62f5f54b9ac17ab59d7315fc60fa77ef776b09b91e745bde1661",
+            "c5fae0956235f19287f616579bad04b4e84aa2ff9ce43d721bfb36081802d938"
+          ]
+        }
+      ],
+      "scope": "stock-direct-subtype-applications",
+      "stage": "ef3eafe63ace0ca484e2928fd634aab12693f1df2a108f387dfccd3b256c54f5"
+    }
+  },
+  "stage": {
+    "builds": {
+      "history": "06f9c782406b1b3326985670876947f79a0b2e1680d90df6c97dd736d5ddb29b",
+      "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "rows": [
+        {
+          "builds": [
+            {
+              "archives": {
+                "cargo": [
+                  {
+                    "bytes": 51404952,
+                    "path": "archives/structuralsubtypes-1.0.0.crate",
+                    "sha256": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51428822,
+                    "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+                    "sha256": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100"
+                  }
+                ],
+                "php-native": [
+                  {
+                    "bytes": 51414390,
+                    "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+                    "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                  }
+                ],
+                "rubygems": [
+                  {
+                    "bytes": 50148352,
+                    "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+                    "sha256": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a"
+                  }
+                ]
+              },
+              "author": "0c7b29f128cce1f19ac50e9781cf35061c5013aec412aaf2565cfea7e74c4fcf",
+              "binding": "2bf01219a3502998ae109e877a466ca0f60ceac39ee9ca241020ac0ab5f5dc00",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "428fc52f8e9d17a7a5e7d097a6f3563561f4c97dfcab9710490be8b3e84e49e7",
+              "model": "0a3c2597230c44be4c64fcfe0345d2b512404ad6dacdaff8f091c6598d443547",
+              "output": "f353758dfc90538cb04a3182bc17d604c15e3b8dc8ad101bc1958a63da391369",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+              "review": null,
+              "route": "ordinary-source",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "cargo",
+                "nuget",
+                "php-native",
+                "rubygems"
+              ],
+              "tree": "9098d0671d80a8913f52131b9ec1c5f182c07c366fb9a47aedafa12284d46c92"
+            },
+            {
+              "archives": {
+                "cargo": [
+                  {
+                    "bytes": 51404952,
+                    "path": "archives/structuralsubtypes-1.0.0.crate",
+                    "sha256": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51428822,
+                    "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+                    "sha256": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100"
+                  }
+                ],
+                "php-native": [
+                  {
+                    "bytes": 51414390,
+                    "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+                    "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+                  }
+                ],
+                "rubygems": [
+                  {
+                    "bytes": 50148352,
+                    "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+                    "sha256": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a"
+                  }
+                ]
+              },
+              "author": "47154bd6bc4778e4dfb5936b8cb6abfa526e835f0f8b0c4f0aa126296cfab3b1",
+              "binding": "2bf01219a3502998ae109e877a466ca0f60ceac39ee9ca241020ac0ab5f5dc00",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "428fc52f8e9d17a7a5e7d097a6f3563561f4c97dfcab9710490be8b3e84e49e7",
+              "model": "0a3c2597230c44be4c64fcfe0345d2b512404ad6dacdaff8f091c6598d443547",
+              "output": "761c0f29f0b6d0329b6a89d4e8941c67f971ea2362d8a43de267526b2b1a3979",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+              "review": null,
+              "route": "ordinary-source",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "cargo",
+                "nuget",
+                "php-native",
+                "rubygems"
+              ],
+              "tree": "9098d0671d80a8913f52131b9ec1c5f182c07c366fb9a47aedafa12284d46c92"
+            }
+          ],
+          "group": "e4d8944f5a6414dada787b93e73f30357d73ce88db8a3f2ea6e434b41289c431",
+          "route": "ordinary-source",
+          "trials": [
+            {
+              "original": "14f3973180c40bf65e9c38cd1d0afb1461bc26de2d991ce600d975222ac39edc",
+              "semantic": "4e37a066854de7458936eb7f6cd691ffbbd45590a6c83b08787744b93d51c0b2"
+            },
+            {
+              "original": "d0ce36be7599263d5a23d6cc8f684e49a52f473c3a65fcb93a2aa2ea6940b279",
+              "semantic": "4e37a066854de7458936eb7f6cd691ffbbd45590a6c83b08787744b93d51c0b2"
+            }
+          ]
+        },
+        {
+          "builds": [
+            {
+              "archives": {
+                "cargo": [
+                  {
+                    "bytes": 51410738,
+                    "path": "archives/structuralsubtypes-1.0.0.crate",
+                    "sha256": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51432722,
+                    "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+                    "sha256": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc"
+                  }
+                ],
+                "php-native": [
+                  {
+                    "bytes": 51418273,
+                    "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+                    "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                  }
+                ],
+                "rubygems": [
+                  {
+                    "bytes": 50151936,
+                    "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+                    "sha256": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0"
+                  }
+                ]
+              },
+              "author": "4f3bb008ed7fcaf7ac8719094cfc3ac10dec747562da86eb2bc6c74801d3bc6f",
+              "binding": "a01f35f7f05d40040a575e3fdd25a6eeeb20826bc6f6bbfc7b5162936accaa53",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "c9e958274bde90b657be07056c03a24af5d5a875cafbcae485ba85356a626ee9",
+              "model": "7a7e454e61aa603b7451d656662c16193ba10446714e520f78175849beea027a",
+              "output": "5c196db621aa3f260df861ed17f713d76839184007323095540de525bd8594c7",
+              "pass": "first",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+              "review": "5ad938bfe31c7a98ac28a2d2b9e5c8fcc855e0886618cbbf4fa9f288a0e78f74",
+              "route": "reviewed-ir",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "cargo",
+                "nuget",
+                "php-native",
+                "rubygems"
+              ],
+              "tree": "707fca263bd1aefed48cfa3b122f2b3a5dea318e7cd8d79e0315fcd4b15fe578"
+            },
+            {
+              "archives": {
+                "cargo": [
+                  {
+                    "bytes": 51410738,
+                    "path": "archives/structuralsubtypes-1.0.0.crate",
+                    "sha256": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f"
+                  }
+                ],
+                "nuget": [
+                  {
+                    "bytes": 51432722,
+                    "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+                    "sha256": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc"
+                  }
+                ],
+                "php-native": [
+                  {
+                    "bytes": 51418273,
+                    "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+                    "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+                  }
+                ],
+                "rubygems": [
+                  {
+                    "bytes": 50151936,
+                    "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+                    "sha256": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0"
+                  }
+                ]
+              },
+              "author": "acfd112a0c47cf923e201e9c3c38a476accb8cbe53e49cae00771efeca29c291",
+              "binding": "a01f35f7f05d40040a575e3fdd25a6eeeb20826bc6f6bbfc7b5162936accaa53",
+              "cache": {
+                "directory": null,
+                "policy": "off"
+              },
+              "config": "c9e958274bde90b657be07056c03a24af5d5a875cafbcae485ba85356a626ee9",
+              "model": "7a7e454e61aa603b7451d656662c16193ba10446714e520f78175849beea027a",
+              "output": "f9788f9bc39e3d74bc507f670fa7aaf316338a8f29ad8522d408b38dc7fcf286",
+              "pass": "second",
+              "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+              "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+              "review": "5ad938bfe31c7a98ac28a2d2b9e5c8fcc855e0886618cbbf4fa9f288a0e78f74",
+              "route": "reviewed-ir",
+              "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "targets": [
+                "cargo",
+                "nuget",
+                "php-native",
+                "rubygems"
+              ],
+              "tree": "707fca263bd1aefed48cfa3b122f2b3a5dea318e7cd8d79e0315fcd4b15fe578"
+            }
+          ],
+          "group": "043a712625ad29209a157560c6d60a42e01c0e48b273cfede5375989fca61e9d",
+          "route": "reviewed-ir",
+          "trials": [
+            {
+              "original": "4fe104057cfc3f676269592b89a6b4ec6be164c99063a3c5f88070b7696377ee",
+              "semantic": "0fc3bada8232b77bdbdec9fbce812707281b1f39662b5e92c97f6607b7cda0b6"
+            },
+            {
+              "original": "3d2baabec85d779e0c775dec84fc9b51baacd7d7632803c6c94502b74419c5fd",
+              "semantic": "0fc3bada8232b77bdbdec9fbce812707281b1f39662b5e92c97f6607b7cda0b6"
+            }
+          ]
+        }
+      ],
+      "verifier": "cb9785c55ea4fd7e8b2dbe21664481615521cf04"
+    },
+    "comparison": "f3f93bd3edd4531c1071c676894ec6d23206765dd5e96ffb047f3639f1dcd0aa",
+    "origin": {
+      "attempt": 1,
+      "job": 150950412244,
+      "log": "fb6cbb6685b997a010f4f1ad4b70784b5d852f4c5089dbb3edc1bd22b386ff30",
+      "run": 49072932193,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 206038417,
+          "digest": "sha256:3c1e6379072a3a7fec72a9b503b1570bbb0b1f64794d2a37eb770cebdaecd6a0",
+          "id": 16659456934
+        },
+        "reviewed-ir": {
+          "bytes": 206166146,
+          "digest": "sha256:d126102e90f6d191b383f174631f6b56d3f653d15ac848c833275c3c1f4edf8d",
+          "id": 16659077967
+        }
+      }
+    },
+    "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "routes": {
+      "ordinary-source": {
+        "archives": {
+          "cargo": [
+            {
+              "bytes": 51404952,
+              "path": "archives/structuralsubtypes-1.0.0.crate",
+              "sha256": "02b6896d12ee9c15d08d00ac7b73a2586266c2072f2f44f55927c00a54a2833a"
+            }
+          ],
+          "nuget": [
+            {
+              "bytes": 51428822,
+              "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+              "sha256": "4e8c64980d31f4997a77e2c5bf163794569fc2f377b3b64770b18e1c90115100"
+            }
+          ],
+          "php-native": [
+            {
+              "bytes": 51414390,
+              "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+              "sha256": "b226fe0338b924e2e09f53c006a1158edbcf90d52019ff1257e3581323973cd9"
+            }
+          ],
+          "rubygems": [
+            {
+              "bytes": 50148352,
+              "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+              "sha256": "f7b1d54b59a7778a5fb22deeb6bb9fd1b0cda60971eb11c35d3cae08703d265a"
+            }
+          ]
+        },
+        "group": "e4d8944f5a6414dada787b93e73f30357d73ce88db8a3f2ea6e434b41289c431",
+        "programs": {
+          "dotnet": [
+            "99126506ee190944b6edc52720016b9398c35830ddb8a1e24e3ea89629f8d410",
+            "025f5bddf59160425c25048ffae0900efca6c1a86f9cf1d219543967a32c45ec"
+          ],
+          "php-native": [
+            "c94a3ee22954956a266f237a5bf55b72bb2273d83c00b59f6fb581deca550ffb",
+            "09a9c96d1b95bbd4710a2645de1daa1a7792b500499bd61135736b1ed06de710"
+          ],
+          "ruby": [
+            "322bcbe977f9e8ffb18f9005c2456e7aab87c2bb12446dd0058c6aad9a0702ee",
+            "399ee52774e35ea40e905c0f2d8e81022c278c52c6de89486a3d017a62b9dc4b"
+          ],
+          "rust": [
+            "34314b30000eb6b593c71e8ad05e0fe497ea04b017e94c69ff08d345c834a7c9",
+            "e9e67d40be0a8b3e3ef83db96dde1514d8ef79233cf4a0b76a3a950868ed28c2"
+          ]
+        },
+        "receipt": "bd1524a7719bea0d68ae3249c652a9b7bad11581750a88320c4ea4274d9d889f",
+        "tree": "9098d0671d80a8913f52131b9ec1c5f182c07c366fb9a47aedafa12284d46c92"
+      },
+      "reviewed-ir": {
+        "archives": {
+          "cargo": [
+            {
+              "bytes": 51410738,
+              "path": "archives/structuralsubtypes-1.0.0.crate",
+              "sha256": "1b901166a5e8b00ecd5e1d15b943c42ca08e43e4aa13a744f52f7cfd56dcf97f"
+            }
+          ],
+          "nuget": [
+            {
+              "bytes": 51432722,
+              "path": "archives/StructuralSubtypes.Api.1.0.0.nupkg",
+              "sha256": "86edbd13d4c1dbb5bfdecb9772fec59513de205445e48e2407f9dc5403de82fc"
+            }
+          ],
+          "php-native": [
+            {
+              "bytes": 51418273,
+              "path": "archives/example-structuralsubtypes-1.0.0-linux-x86_64.zip",
+              "sha256": "71fb1b3659842564a46f4002e92d3fa804f7f6adb259e9ee857eaf7d1d3f2cf1"
+            }
+          ],
+          "rubygems": [
+            {
+              "bytes": 50151936,
+              "path": "archives/structuralsubtypes-1.0.0-x86_64-linux.gem",
+              "sha256": "7dd9a9dae45e6ee4304c95d988fa8eb44fc47b32f302dd383c29e84aeb2a77b0"
+            }
+          ]
+        },
+        "group": "043a712625ad29209a157560c6d60a42e01c0e48b273cfede5375989fca61e9d",
+        "programs": {
+          "dotnet": [
+            "b7a297d24bf8ba81864f10037544d5035bdf988b3308562e59ba8a41a84a8716",
+            "25023d17a4e7c958a448c7c74e5e0a25d22a56a69f627d8d04136640cc3f2b22"
+          ],
+          "php-native": [
+            "cdb125125c9ec0a36cb86424b8fcc33d15e1e33b3a31865c587d23fd0c8b6e82",
+            "8d14e8be4a4785d391601102cee453cad133557f1d2dd7dd5625ac9ef3acda63"
+          ],
+          "ruby": [
+            "a89bc95af16f082fce3a411b5231eb685728bd85222f74761fe40f2e5fc5112e",
+            "722a5d4b93982282579218d03339893c899a3ed321903ace36f2262ceaf1e844"
+          ],
+          "rust": [
+            "e5cb9192629c62f5f54b9ac17ab59d7315fc60fa77ef776b09b91e745bde1661",
+            "c5fae0956235f19287f616579bad04b4e84aa2ff9ce43d721bfb36081802d938"
+          ]
+        },
+        "receipt": "4542e020d2d8c818634da5a3a91e75aa0ce845d084e76cc5746e4ebfb66086fa",
+        "tree": "707fca263bd1aefed48cfa3b122f2b3a5dea318e7cd8d79e0315fcd4b15fe578"
+      }
+    },
+    "scope": "direct-subtype-stock-handoffs",
+    "source": "06f9c782406b1b3326985670876947f79a0b2e1680d90df6c97dd736d5ddb29b"
+  }
+}

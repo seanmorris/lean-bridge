@@ -1,0 +1,152 @@
+{
+  "artifact": {
+    "bytes": 105106532,
+    "digest": "sha256:6c3a0dcb77b000bce1646265d499b27e7700e3ba2cc75c041512958ff478b5f0",
+    "id": 16148003748,
+    "name": "direct-proof-erasure-language-rust-226b7fe8db2bfef130b0587bcfabd9b218e1f759"
+  },
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "attempt": 1,
+    "completed": "2026-12-08T08:12:05Z",
+    "job": 147305159954,
+    "name": "Python, Ruby and Rust producers / Ordinary and reviewed generic Subtypes on Rust 1.90",
+    "run": 48010228804,
+    "started": "2026-12-08T08:03:39Z",
+    "workflow": ".github/workflows/direct-proof-erasure-complete.yml"
+  },
+  "jobSha256": "4ceff5e083e16cfdd063491146c526049d61a3dee12a72fc8a3b975098739471",
+  "key": "language-rust",
+  "logSha256": "81917d284ddc1dfe78573752a845a4d28991e7af81947df0298eb170c386ea84",
+  "profiles": [
+    "rust"
+  ],
+  "routes": [
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0.crate": "11c56d306d269149a24bc200eb945492e8d54780d11a86021fe35b1a35ff24d8"
+        },
+        "artifactsSha256": "dafe8a210bd6b4dbb96546a6802b9829640dd86644b11198f1dc96ea262164b8",
+        "bindingIrFileSha256": "43935cf75b15fc16002d4f73ffabe9e7b8fcc64d8e115364a44b9489776d04ce",
+        "bindingIrSha256": "f400b2c631192c93354b48b23bdebbd5134ffb0e1528900409b7060188468009",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "8f3a383c5c34fa3b078151876190f5e094c68def2802908fe08bca607a56c045",
+        "modelSha256": "efc27a771b29197d7e9e956b12815b36344cb6bf8c01e055838c14d87449bfc8",
+        "nativeComponentReceiptSha256": "75da273332c93cbd5093dc7b5a62e2c03c8b4e9f4eb800b13cf073b48791cab5",
+        "packageSetReceiptSha256": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "language": {
+        "archive": "archives/directprooferasure-1.0.0.crate",
+        "caller": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+        "closure": {
+          "cargoSha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+          "compilerSha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+          "executableSha256": "08e3a16d7877269d52bf4b3f562bd4ff4120a978b7f4d476dbc78cb042849e8c",
+          "packageFileSetSha256": "8fa8c12055cc0652d6ff244bd70f87b5697e0c366370ae7cd6e95a1ab73828b5",
+          "receiptSha256": "4fe47770888ef80809652782262997cc0bb2f5f93c35ce8bc768e7d38792d763"
+        },
+        "executions": [
+          {
+            "checks": 1005,
+            "relocated": false
+          },
+          {
+            "checks": 1005,
+            "relocated": true
+          }
+        ],
+        "negative": {
+          "diagnostic": "     Locking 15 packages to latest compatible versions\n   Compiling version_check v0.9.5\n   Compiling autocfg v1.5.1\n   Compiling typenum v1.20.1\n   Compiling cpufeatures v0.2.17\n   Compiling cfg-if v1.0.4\n   Compiling generic-array v0.14.7\n   Compiling num-traits v0.2.19\n   Compiling num-integer v0.1.47\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling num-bigint v0.4.6\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling directprooferasure v1.0.0 (<suite>/negative-rust/rust/directprooferasure-1.0.0)\n   Compiling consumer v0.0.0 (<suite>/negative-rust/rust)\nerror[E0061]: this function takes 1 argument but 3 arguments were supplied\n  --> consumer.rs:1:21\n   |\n 1 | fn main() { let _ = directprooferasure::keep(true, 0, true); }\n   |                     ^^^^^^^^^^^^^^^^^^^^^^^^ ----     ---- unexpected argument #3 of type `bool`\n   |                                              |\n   |                                              unexpected argument #1 of type `bool`\n   |\nnote: function defined here\n  --> <suite>/negative-rust/rust/directprooferasure-1.0.0/src/lib.rs:33:8\n   |\n33 | pub fn keep(arg0: u32) -> Result<u32, Error> {\n   |        ^^^^\nhelp: remove the extra arguments\n   |\n 1 - fn main() { let _ = directprooferasure::keep(true, 0, true); }\n 1 + fn main() { let _ = directprooferasure::keep(0); }\n   |\n\nFor more information about this error, try `rustc --explain E0061`.\nerror: could not compile `consumer` (bin \"consumer\") due to 1 previous error\n",
+          "rejected": true,
+          "relocated": false
+        },
+        "vendor": {
+          "lock": "d0c99a95005e75cdf3e90167af44d33020596cbc7ca60fcaa562dbc45eedb81e",
+          "packages": 14,
+          "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+        },
+        "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "receipt": "51d15118ce518bda29170b27f723820a743d03f45059af57bbf0b3bdf56348f9",
+      "report": "a8723d4c843222f677be372dabb8a0b689b5d8178ab32d0d23ec70ba264a246e",
+      "route": "ordinary",
+      "tap": "596a2a67f1815de25e69e76ed7db5eac4a378a23a0d43bab5f3639928e793718",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "rust",
+        "rejectedProofArguments": 1,
+        "route": "ordinary"
+      }
+    },
+    {
+      "build": {
+        "archives": {
+          "archives/directprooferasure-1.0.0.crate": "d9426a08ff9a1a41021c8becdf347826ec6f47de6d1b5ebc8e0092c5da2e564c"
+        },
+        "artifactsSha256": "8325775d0c9cdaf7ae771e3b613cae8b350b2c94455848bdd5d791e7817d16b4",
+        "bindingIrFileSha256": "7d6dec7d5495b2c638b699beab8a28e671cbab783537c069df7e7c07daf4b4c6",
+        "bindingIrSha256": "f82bd1d18443a23d33db08d591cd3849a46969a59d9f41f45381bba4473165d7",
+        "erasedProofs": 2,
+        "generatedLeanSha256": "d058879140ee2582d754675a8d8cf712a62781ec4863cc2aa2b5dbccc86f5cca",
+        "metadataSha256": "6f798b05b8f29f48ea73510fc63423cc654fbb837cc0098e01ff1e637313c84c",
+        "modelSha256": "c995759187372636fee38ad85b465b6a7863f40de9c347abf51737dab1ac1057",
+        "nativeComponentReceiptSha256": "46423432c8cb5a30b9156fe462efa42ae1ee9f8c04d8ad0bea9219c133324834",
+        "packageSetReceiptSha256": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+        "runtimeParameters": 1
+      },
+      "checker": "4625cf85d003c99cc21633973530a9aa4084a86b3076afa947bf3e73a73998d2",
+      "language": {
+        "archive": "archives/directprooferasure-1.0.0.crate",
+        "caller": "2e50e8d9209f86d0ecc3cb7fa020ed4a8007fe614e00832a106db67af76207d0",
+        "closure": {
+          "cargoSha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+          "compilerSha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+          "executableSha256": "4cd33e2172929a20454c138910c9e13c17aabd179724a660a9d2c9747909dc20",
+          "packageFileSetSha256": "8fa8c12055cc0652d6ff244bd70f87b5697e0c366370ae7cd6e95a1ab73828b5",
+          "receiptSha256": "065fbd0b12a9b3a1db858b7ad103a558c7476dbf280eda7408a58c09ce67df09"
+        },
+        "executions": [
+          {
+            "checks": 1005,
+            "relocated": false
+          },
+          {
+            "checks": 1005,
+            "relocated": true
+          }
+        ],
+        "negative": {
+          "diagnostic": "     Locking 15 packages to latest compatible versions\n   Compiling version_check v0.9.5\n   Compiling autocfg v1.5.1\n   Compiling typenum v1.20.1\n   Compiling cfg-if v1.0.4\n   Compiling cpufeatures v0.2.17\n   Compiling generic-array v0.14.7\n   Compiling num-traits v0.2.19\n   Compiling num-integer v0.1.47\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling digest v0.10.7\n   Compiling num-bigint v0.4.6\n   Compiling sha2 v0.10.9\n   Compiling directprooferasure v1.0.0 (<suite>/negative-rust/rust/directprooferasure-1.0.0)\n   Compiling consumer v0.0.0 (<suite>/negative-rust/rust)\nerror[E0061]: this function takes 1 argument but 3 arguments were supplied\n  --> consumer.rs:1:21\n   |\n 1 | fn main() { let _ = directprooferasure::keep(true, 0, true); }\n   |                     ^^^^^^^^^^^^^^^^^^^^^^^^ ----     ---- unexpected argument #3 of type `bool`\n   |                                              |\n   |                                              unexpected argument #1 of type `bool`\n   |\nnote: function defined here\n  --> <suite>/negative-rust/rust/directprooferasure-1.0.0/src/lib.rs:33:8\n   |\n33 | pub fn keep(value: u32) -> Result<u32, Error> {\n   |        ^^^^\nhelp: remove the extra arguments\n   |\n 1 - fn main() { let _ = directprooferasure::keep(true, 0, true); }\n 1 + fn main() { let _ = directprooferasure::keep(0); }\n   |\n\nFor more information about this error, try `rustc --explain E0061`.\nerror: could not compile `consumer` (bin \"consumer\") due to 1 previous error\n",
+          "rejected": true,
+          "relocated": false
+        },
+        "vendor": {
+          "lock": "d0c99a95005e75cdf3e90167af44d33020596cbc7ca60fcaa562dbc45eedb81e",
+          "packages": 14,
+          "sha256": "48229987e373402555e4398ebc03073472b74d3f74e13f97c928af53e59be8dd"
+        },
+        "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+      },
+      "receipt": "206df186379e7b54c4e424991124980463b0edb1b5308e6535dfac07ce568d9c",
+      "report": "2931ef3a855b52f6e5d06532e9d558ab9587d5baab3dcba6487a2eb851d92118",
+      "route": "reviewed",
+      "tap": "1da1df673e79be55c025561fffbb856f9e6d73e865012b32e681ac83bd5b869e",
+      "verified": {
+        "checks": 1005,
+        "executions": 2,
+        "producerCommit": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "profile": "rust",
+        "rejectedProofArguments": 1,
+        "route": "reviewed"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-direct-proof-parameter-and-signature"
+}

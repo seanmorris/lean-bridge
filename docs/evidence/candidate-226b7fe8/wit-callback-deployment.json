@@ -1,0 +1,73 @@
+{
+  "baseline": "f945019e9fb594a293797f124f4927aa5e056bbcae67d535bb2b02497ce33b04",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "routes": {
+    "ordinary": {
+      "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+      "cases": {
+        "echo": {
+          "adapter": "64d5e1b1eb4519539dda29c72047bcac4076c31a22947be95b97abb92d50dfa9",
+          "consumer": "d4c1e9a0399d6ecb2b126a8e3488e07f710108bbaac15e1e8e3f3d341e99f246",
+          "output": "101"
+        },
+        "swap": {
+          "adapter": "cb443935197f061fad93779a7f787af3cf7edab0b9bd3d0bbd520b7e326e4f7b",
+          "consumer": "ce93fe7cde19fd0222ed8320fc29adb7ec0c53ba8918d8a461d292fe7b9fe483",
+          "output": "202"
+        },
+        "wrong-count": {
+          "adapter": "64d5e1b1eb4519539dda29c72047bcac4076c31a22947be95b97abb92d50dfa9",
+          "consumer": "57f50c5a2e2b43380800f0d61217c5e88e159b35e0b464a441a98d209567c84f",
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1f8ec - code!verify-observations\n    1:  0x1fa2e - code!<wasm function 25>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1
+        },
+        "wrong-type": {
+          "adapter": "64d5e1b1eb4519539dda29c72047bcac4076c31a22947be95b97abb92d50dfa9",
+          "consumer": "5a4e6bdcfd1121e1588880d1ab40f3e739ebcae63df0c1921ed8049f06ebac1f",
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/object-tasks@1.0.0`\ntype mismatch in instance export `relay`\ntype mismatch in function parameter `f`\nresource types are not the same (at offset 0x1fd51)\n\nWIT application failed",
+          "exit": 1
+        }
+      },
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36"
+    },
+    "reviewed": {
+      "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+      "cases": {
+        "echo": {
+          "adapter": "64d5e1b1eb4519539dda29c72047bcac4076c31a22947be95b97abb92d50dfa9",
+          "consumer": "d4c1e9a0399d6ecb2b126a8e3488e07f710108bbaac15e1e8e3f3d341e99f246",
+          "output": "101"
+        },
+        "swap": {
+          "adapter": "cb443935197f061fad93779a7f787af3cf7edab0b9bd3d0bbd520b7e326e4f7b",
+          "consumer": "ce93fe7cde19fd0222ed8320fc29adb7ec0c53ba8918d8a461d292fe7b9fe483",
+          "output": "202"
+        },
+        "wrong-count": {
+          "adapter": "64d5e1b1eb4519539dda29c72047bcac4076c31a22947be95b97abb92d50dfa9",
+          "consumer": "57f50c5a2e2b43380800f0d61217c5e88e159b35e0b464a441a98d209567c84f",
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1f8ec - code!verify-observations\n    1:  0x1fa2e - code!<wasm function 25>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1
+        },
+        "wrong-type": {
+          "adapter": "64d5e1b1eb4519539dda29c72047bcac4076c31a22947be95b97abb92d50dfa9",
+          "consumer": "5a4e6bdcfd1121e1588880d1ab40f3e739ebcae63df0c1921ed8049f06ebac1f",
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/object-tasks@1.0.0`\ntype mismatch in instance export `relay`\ntype mismatch in function parameter `f`\nresource types are not the same (at offset 0x1fd51)\n\nWIT application failed",
+          "exit": 1
+        }
+      },
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "relocated-wit-host-callback-parameter",
+  "sources": {
+    "scripts/lib/candidate-wit-callback-client.mjs": "3559d8c508d67315c6f4be0910bf15cc72e14345dfd299bb1da60290895be71a",
+    "tests/fixtures/candidate-wit-exchange/application.wat.in": "ff7ea3c4a56cac1dad0ebc0f0ef38f8e57eeaea5579c946ad99e14205843b654",
+    "tests/fixtures/candidate-wit-exchange/reentrant-provider.wat.in": "0454c7bfdae79714b56059c1180b1f7928d4789ff8bcf1c27a09e11936146fe9"
+  },
+  "upload": "sha256:54ecd729c34e553f6e012c753002cc54e3fd58c6253805a3ac3eb0a0523983d5",
+  "wasmTools": "wasm-tools 1.245.1 (76927bf4b 2026-02-12)"
+}

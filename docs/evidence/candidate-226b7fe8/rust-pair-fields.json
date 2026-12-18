@@ -1,0 +1,361 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "af95abba5c9e0730fe0d0753c86a69762f87fe320a032d5adf8803e068909708",
+  "hosted": {
+    "attempt": 1,
+    "job": 148691215833,
+    "run": 48412390619
+  },
+  "log": "f49c76bc3145c72c242e9547a6c90e715b2c70adc39d60a884180d0fae5297f0",
+  "producer": "c2e6fdd4b1c215606a86827692fd6b5445dd834a",
+  "records": {
+    "comparison": {
+      "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+      "inputs": {
+        "clients": {
+          "rust": {
+            "path": "tests/fixtures/rust-host-record/consumer.rs",
+            "sha256": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7"
+          }
+        },
+        "history": {
+          "default": {
+            "ordinary": {
+              "execution": "2a8a5c4b46bb11da73edd92e686e44039611c72f8ae533447e613cebb9fe102d",
+              "receipt": "1cdb5c382812d8e1d43e500852aeb5b65f86e311346f6bd2321783083ec33e83",
+              "tree": "343e94b2d3d4ba782b100e6ca9108b6b96a52b714a134099b87ec8c8b73b45d7"
+            },
+            "reviewed": {
+              "execution": "12d78e92e1267100980e6b83de0e20a71ed98277258cdb483d269579641cb347",
+              "receipt": "205c6c852570bdcbb4c635d1ce8d2937123c080943ff3b7d25afb078af82193c",
+              "tree": "440c0e3971ce986dcf9807c530459c6b01f905b4bfc33d7308694f8da7bb0ddc"
+            }
+          }
+        },
+        "peer": {
+          "receipt": "4eb9a3c94cd16022e183bce660fc435a32f049498cf44e4cfc8703455edfb266",
+          "runtime": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "tree": "37de857d8d620a1989aa8354ffb82fbd3089910a64229c1d7226c6825bebdacf"
+        },
+        "reviewedInput": "8182c615952eede9ddd397264687f7c7e18f6346507d4addfd11ea12ff36996a",
+        "sources": {
+          "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+          "tests/fixtures/dotnet-host-record/Workshop.lean": "b99bfa355b6cdc6c4c982ec75380faf864a8c2e8529ebaf6dc4be3d83629ac86",
+          "tests/fixtures/php-host-members/Workshop.lean": "409fff3856de010c00fea6fe033aeddd485bfed2ab0e22d0e9b22d6e9f5f0411",
+          "tests/fixtures/ruby-host-meter/Workshop.lean": "056ba7985a91f1d1ddb62f886fb9f217fa6131df939c7bc400886cb8db51b17e",
+          "tests/fixtures/ruby-host-meter/consumer.rb": "7f80b4bc192dc2f5c81ea6216fcb38339b5bc174f4da0b1762e5f03580da86c0",
+          "tests/fixtures/ruby-host-meter/lakefile.toml": "254438031b84c1f2e2970c4d27a30d8e94b9129ca19affaa7d39d967771f96ca",
+          "tests/fixtures/ruby-host-meter/lean-bridge.exports.json": "e73d7a2d32fe5037d539f95dfc085f7c26d2211c658e1de0689319740cb0528c",
+          "tests/fixtures/ruby-host-meter/lean-bridge.hosts.json": "c72e5d606f3c0c7929158611ee9ec96ab2a90dd2617fad7545de5e8337372176",
+          "tests/fixtures/ruby-host-meter/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/fixtures/ruby-host-meter/nominals.rb": "9494abff4a70cf081a2a4d740249a856b46d7aadb147a0c5c8dab9405aeb02a7",
+          "tests/fixtures/ruby-host-meter/scalars.rb": "9d312cbedb5ea8069af77faa1937b2eec21000ed9ab4e32592c3a66f31cb36fe",
+          "tests/fixtures/rust-host-record/Inspector.lean": "12d265b63161a137494300c314a1b44e28051bf25772a53d0bcc9afaa5b4a25e",
+          "tests/fixtures/rust-host-record/consumer.rs": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-effect-packages.mjs": "e2a7d6dcdb86bdea0856edbdef876403debe9b51e709c70666ccb7150a3470db",
+          "tests/helpers/native-host-import-check.mjs": "2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193",
+          "tests/helpers/offline-author-cli.mjs": "c7c4779378b64c832878dc83dc7188fc5a19c753746a88c370f052bdac37b1b7",
+          "tests/helpers/rust-host-installed-app.mjs": "7b332cadb09c696c929c9d2671359b4b11d13370ed3803cb8a0087d11c1cd6c2",
+          "tests/helpers/rust-host-record-installed.mjs": "2deba4d18ac85ca5e82f0d783efe35a79c68255cab7a7af1ee8f85760636d185",
+          "tests/helpers/rust-task-install.mjs": "c9eed01d039265c8ab582e1223a36f38a56aec810a7f8a72681fa27cdfcddfdb"
+        },
+        "target": "cargo",
+        "test": "tests/helpers/rust-host-record-installed.mjs",
+        "testSha": "2deba4d18ac85ca5e82f0d783efe35a79c68255cab7a7af1ee8f85760636d185"
+      },
+      "tools": {
+        "cargo": {
+          "sha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+          "version": "cargo 1.90.0 (840b83a10 2025-07-30)"
+        },
+        "rustc": {
+          "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+          "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+        }
+      },
+      "trials": [
+        {
+          "original": {
+            "binaries": {
+              "ordinary": "696533c8f282cef31c8b8e0f85626f49237010e5d5b20aff723e1decf9954fdf",
+              "reviewed": "909d3cb0b11c1cd1f97769fc20ebc951dc538bb12e69a0c344b995406929d501"
+            },
+            "tap": "9e62a7a7584ebc7dac719e6cbead5bbf64817c9dc05b7c5b574d3b16447e6919"
+          },
+          "pass": "first",
+          "routes": {
+            "ordinary": "e434967ab0f6c7252dc2adc81a04a2303530021dc57b48099b2fd9a6651c8eab",
+            "reviewed": "bf346b03415fbecedb64d9946322f97f470a10349660c277839df225786ff036"
+          },
+          "semantic": "1ff18ae5493b441521929bebbd9858b2be782a3496509351e60e4b686704d444"
+        },
+        {
+          "original": {
+            "binaries": {
+              "ordinary": "70945bd0c5f4e890d95520b824cb50b8cdf33e305498a8838a12d9f10c6eaccf",
+              "reviewed": "a3f6c2b274d652d4b99ed3473b25e4ffdfbdfc9f59003fb107a1f5de91e49fa7"
+            },
+            "tap": "9dadd773c86e7c38b2edec450136c810ce7a64fc64534976c4698b38e2e792f2"
+          },
+          "pass": "second",
+          "routes": {
+            "ordinary": "e434967ab0f6c7252dc2adc81a04a2303530021dc57b48099b2fd9a6651c8eab",
+            "reviewed": "bf346b03415fbecedb64d9946322f97f470a10349660c277839df225786ff036"
+          },
+          "semantic": "1ff18ae5493b441521929bebbd9858b2be782a3496509351e60e4b686704d444"
+        }
+      ],
+      "verifier": "c2e6fdd4b1c215606a86827692fd6b5445dd834a"
+    },
+    "fresh": {
+      "ordinary": {
+        "binary": "022c077a7376bb0f5c60b878d26d9bd92568def8b096d5eed93451bc1d221e30",
+        "calls": [
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "dc1e5df2c7ab5f303506632e5f4801f6392cb3c1c8f73e97c6943da9b0deae75",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "956152f320bdfaf3d7260b05554a658a726c7d4bbf600149b1f029680c78cc99"
+            },
+            "order": "workshop-first",
+            "relocated": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          },
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "dc1e5df2c7ab5f303506632e5f4801f6392cb3c1c8f73e97c6943da9b0deae75",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "956152f320bdfaf3d7260b05554a658a726c7d4bbf600149b1f029680c78cc99"
+            },
+            "order": "peer-first",
+            "relocated": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          }
+        ]
+      },
+      "reviewed": {
+        "binary": "e040d165066677f70f11813268b2be645e96407d042cd3ee84bb973eba6a53f6",
+        "calls": [
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "680104d54b08f2961f6006f6ea7c309237f735c3fbbab393336755251f73e32e",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "fca92add3e53006a01f1de3d364dcd1afa9d0d08b08f97f6d519bf78db76952a"
+            },
+            "order": "workshop-first",
+            "relocated": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          },
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "680104d54b08f2961f6006f6ea7c309237f735c3fbbab393336755251f73e32e",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "fca92add3e53006a01f1de3d364dcd1afa9d0d08b08f97f6d519bf78db76952a"
+            },
+            "order": "peer-first",
+            "relocated": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          }
+        ]
+      }
+    },
+    "semantic": {
+      "clients": {
+        "ordinary": [
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "dc1e5df2c7ab5f303506632e5f4801f6392cb3c1c8f73e97c6943da9b0deae75",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "956152f320bdfaf3d7260b05554a658a726c7d4bbf600149b1f029680c78cc99"
+            },
+            "order": "workshop-first",
+            "relocated": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          },
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "dc1e5df2c7ab5f303506632e5f4801f6392cb3c1c8f73e97c6943da9b0deae75",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "956152f320bdfaf3d7260b05554a658a726c7d4bbf600149b1f029680c78cc99"
+            },
+            "order": "peer-first",
+            "relocated": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          }
+        ],
+        "reviewed": [
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "680104d54b08f2961f6006f6ea7c309237f735c3fbbab393336755251f73e32e",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "fca92add3e53006a01f1de3d364dcd1afa9d0d08b08f97f6d519bf78db76952a"
+            },
+            "order": "workshop-first",
+            "relocated": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          },
+          {
+            "client": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+            "cold": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "graph": {
+              "lock": "680104d54b08f2961f6006f6ea7c309237f735c3fbbab393336755251f73e32e",
+              "provider": "1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114",
+              "registry": "fca92add3e53006a01f1de3d364dcd1afa9d0d08b08f97f6d519bf78db76952a"
+            },
+            "order": "peer-first",
+            "relocated": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "wrongOwnerRejected": true
+          }
+        ]
+      },
+      "crates": {
+        "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573.crate": {
+          "bytes": 51323666,
+          "name": "lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate"
+        },
+        "34af3128da17689fb46570d4691b59561e3f194f01d63a10f44a2efecca2abe3.crate": {
+          "bytes": 25102,
+          "name": "inspector-1.0.0.crate"
+        },
+        "594c65e88feed35706f928686c4aed5050def8bbf1707d8d93b094fafc986245.crate": {
+          "bytes": 42738,
+          "name": "workshop-1.0.0.crate"
+        },
+        "66b5808bc36a3a849a06a00eb2492d343a49d091cb91f2b608515c7b127ef590.crate": {
+          "bytes": 42722,
+          "name": "workshop-1.0.0.crate"
+        }
+      },
+      "releases": {
+        "ordinary": {
+          "binding": "dc9f20662df9793392233f5fd5437825da4202d30d0fcf32f8e80c64752195e9",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 42722,
+            "path": "archives/workshop-1.0.0.crate",
+            "sha256": "66b5808bc36a3a849a06a00eb2492d343a49d091cb91f2b608515c7b127ef590"
+          },
+          "componentIdentity": "714ba9225854f27e6b5e6717fa332b60d1200a3f031f2aa38a01c5c329c17fd0",
+          "contract": {
+            "fields": [
+              "lead",
+              "spare"
+            ],
+            "member": "host:meter.Box",
+            "operation": "lean:Gauge.flip",
+            "position": "field",
+            "record": "lean:Gauge.Pair"
+          },
+          "libraries": {
+            "native/linux-x64/liblb_rust_host_714ba9225854f27e6b5e6717fa332b60d1200a3f031f2aa38a01c5c329c17fd0.so": "e8febd73cfa028a8a0c7fd7b6d7670a40a407893108ee568139bb691a7dbf680",
+            "native/linux-x64/liblb_rust_host_domain_59f0435f74453a7c1f55893db0302c77c4999a5945555316c8fe51796c1d0807.so": "6c342c739f0bfd70fc1b42f61cee8a2183219ca25207efb3e6fb3b4056c196f4"
+          },
+          "publicApi": "9d2eebcd383b49b8b1e55bdb70188655967aa477e1f7acb2892438a8e1842fba",
+          "publicIr": "5994c2287752b17afe29b5c2e7ec4fa8233e644634e664925451f417b7f4bb84",
+          "receipt": "a4848cfc6ce32dda4cba94f92895e323d764c114e86366af1b0548f900b4731f",
+          "reviewed": null,
+          "runtime": {
+            "bytes": 51323666,
+            "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+            "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+          },
+          "source": "343e94b2d3d4ba782b100e6ca9108b6b96a52b714a134099b87ec8c8b73b45d7",
+          "support": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        },
+        "peer": {
+          "binding": "210aa65de6667fefc76a18db5c05571efa9587b0226c3eac2bf8aa991ba5f8cf",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 25102,
+            "path": "archives/inspector-1.0.0.crate",
+            "sha256": "34af3128da17689fb46570d4691b59561e3f194f01d63a10f44a2efecca2abe3"
+          },
+          "componentIdentity": "540152f9232fb2e05b216935c32d6e486908f8bca1d0ff3d25926537041daf7c",
+          "contract": null,
+          "libraries": {
+            "native/linux-x64/liblb_rust_host_540152f9232fb2e05b216935c32d6e486908f8bca1d0ff3d25926537041daf7c.so": "a1f080b595d778e58a86db6aab03bcb67609f8d593d804d2e8ebd0e932d04e4a",
+            "native/linux-x64/liblb_rust_host_domain_59f0435f74453a7c1f55893db0302c77c4999a5945555316c8fe51796c1d0807.so": "6c342c739f0bfd70fc1b42f61cee8a2183219ca25207efb3e6fb3b4056c196f4"
+          },
+          "publicApi": "35f14cafb18faac36b330cfb0145bf8fd6af8b52388c066bbc4e810e2e1565e3",
+          "publicIr": "b757da8ef8841de20f599120bfc46d2d3dc98f0aa5317e5b9bae23efb622e638",
+          "receipt": "c99f2c0bec3baf12585afced1d4888ea869e17223847d9efd10f1247b2ecc5b4",
+          "reviewed": null,
+          "runtime": {
+            "bytes": 51323666,
+            "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+            "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+          },
+          "source": "37de857d8d620a1989aa8354ffb82fbd3089910a64229c1d7226c6825bebdacf",
+          "support": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        },
+        "reviewed": {
+          "binding": "b87e994febad24df2da9ecb9faee6ec86542288efa2bce869c5bba7b79a588db",
+          "compiler": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+          "component": {
+            "bytes": 42738,
+            "path": "archives/workshop-1.0.0.crate",
+            "sha256": "594c65e88feed35706f928686c4aed5050def8bbf1707d8d93b094fafc986245"
+          },
+          "componentIdentity": "8f63405e860624e5a144b51998cdd9ca4537dfbad4d12a2164c724e3e0454874",
+          "contract": {
+            "fields": [
+              "lead",
+              "spare"
+            ],
+            "member": "host:meter.Box",
+            "operation": "lean:Gauge.flip",
+            "position": "field",
+            "record": "lean:Gauge.Pair"
+          },
+          "libraries": {
+            "native/linux-x64/liblb_rust_host_8f63405e860624e5a144b51998cdd9ca4537dfbad4d12a2164c724e3e0454874.so": "535b95d5e31dd49978886292758ca227881c66c9eeeb9800a49bebb4b4510f46",
+            "native/linux-x64/liblb_rust_host_domain_59f0435f74453a7c1f55893db0302c77c4999a5945555316c8fe51796c1d0807.so": "6c342c739f0bfd70fc1b42f61cee8a2183219ca25207efb3e6fb3b4056c196f4"
+          },
+          "publicApi": "e92ec25579d3913ccdec9ec84f54b14922ab8c53dff5121fb0545276ff08e3ed",
+          "publicIr": "8182c615952eede9ddd397264687f7c7e18f6346507d4addfd11ea12ff36996a",
+          "receipt": "bbcdfddd800f9eb22a01de56b64e963a598601a5eb3858846c89fd810a52258e",
+          "reviewed": "8182c615952eede9ddd397264687f7c7e18f6346507d4addfd11ea12ff36996a",
+          "runtime": {
+            "bytes": 51323666,
+            "path": "archives/lean-bridge-task-runtime-1.0.0-r7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114.crate",
+            "sha256": "0ec97ce75946eb464b7ec5a3cebe0cc2f54904839a50de85cb4c124212696573"
+          },
+          "source": "440c0e3971ce986dcf9807c530459c6b01f905b4bfc33d7308694f8da7bb0ddc",
+          "support": "7608b198a58c3d195363397ec40d2a466e3142bbd892694219ad3ab82b413114"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-rust-gauge-pair-fields",
+  "tools": {
+    "cargo": {
+      "sha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+      "version": "cargo 1.90.0 (840b83a10 2025-07-30)"
+    },
+    "rustc": {
+      "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+      "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+    }
+  },
+  "upload": {
+    "bytes": 103098969,
+    "digest": "sha256:bd6774d758c6f804f112e53c9aba0fad1df4aaa828036e95b54b054763636059",
+    "id": 16337723533
+  }
+}

@@ -1,0 +1,769 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "757d4e2e324f2260cc03a35a166336849b56747af07e8d3c49c4dda9e545f823",
+  "hosted": {
+    "attempt": 1,
+    "job": 148537809517,
+    "run": 48369584487,
+    "uploads": {
+      "ordinary-source": {
+        "bytes": 102891765,
+        "digest": "sha256:2769454a29c38466964d208e7a1c75d6c73c2c9110097b3a73bb9e1fb84502b4",
+        "id": 16315837165
+      },
+      "reviewed-ir": {
+        "bytes": 102922937,
+        "digest": "sha256:38f99e750d568fda17d25732dc0edee6a0b381f5f8a18884a553e27e0a2cc82c",
+        "id": 16317570965
+      }
+    }
+  },
+  "log": "f42c924a57a539ddd44583551974a886429f2372978d3945a15ad8e4b6028f68",
+  "reinstalled": {
+    "ordinary-source": {
+      "applicationPom": "542665dc36fa9fd0333df4ad32ce94fc925c64c27565a3dc1aa6675fcaecadbc",
+      "facades": {
+        "Api": "075ad8cca943443fe53c6659eb38472b11928f6897d53b347b39fe00bb7bbfc0",
+        "LeanCursor": "54a81f1cfeb4b1c1bf6059dccca6601aac9ec0ee00b47ca8e7198bcad755efd5",
+        "kotlin/Api": "c139b895cf93ec9b2f658d02d943e587db98b9f420ab5705fdbe7f0252f0facf",
+        "kotlin/LeanSequence": "fec4afbc38ddd9537fd7751cf14d87ad97353ebae8e1e077d4a058e6881a9868"
+      },
+      "inner": "511ae621fcbd8e67abd4c367c11117bdd5f7f73c501ba46a93c980389cd3560f",
+      "javac": "javac 22.0.2",
+      "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+      "observations": {
+        "Java": {
+          "classSha256": "b9a8891cd8cf0869dc99abce8a9785759f89ec4c7242e695a5fb68c7a1cbf9f7",
+          "iterate": {
+            "state": "closed",
+            "stdout": "Java:iterate:71307:2\nitem:0\nDials.checkedNext:step:exhausted=true"
+          },
+          "shutdown": {
+            "state": "closed",
+            "stdout": "Java:shutdown:10100:0"
+          },
+          "sources": {
+            "InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+            "JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03"
+          }
+        },
+        "Kotlin": {
+          "classSha256": "4471427c2c2265cc506f8bb90047ef9f3830cb29322ad78981a5fee75a9aabb6",
+          "iterate": {
+            "state": "closed",
+            "stdout": "Kotlin:iterate:61206:1\nitem:0\nDials.checkedNext:step:exhausted=true"
+          },
+          "shutdown": {
+            "state": "closed",
+            "stdout": "Kotlin:shutdown:10100:0"
+          },
+          "sources": {
+            "InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+            "KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+          }
+        }
+      },
+      "resolved": {
+        "org/example/dials/1.0.0/dials-1.0.0.jar": "a97d1da6671d55b0626b36fe9caf6c2385974f16da314f1d8ad8ebc0a2f832ce",
+        "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+        "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+      }
+    },
+    "reviewed-ir": {
+      "applicationPom": "542665dc36fa9fd0333df4ad32ce94fc925c64c27565a3dc1aa6675fcaecadbc",
+      "facades": {
+        "Api": "075ad8cca943443fe53c6659eb38472b11928f6897d53b347b39fe00bb7bbfc0",
+        "LeanCursor": "54a81f1cfeb4b1c1bf6059dccca6601aac9ec0ee00b47ca8e7198bcad755efd5",
+        "kotlin/Api": "c139b895cf93ec9b2f658d02d943e587db98b9f420ab5705fdbe7f0252f0facf",
+        "kotlin/LeanSequence": "fec4afbc38ddd9537fd7751cf14d87ad97353ebae8e1e077d4a058e6881a9868"
+      },
+      "inner": "e551e193465ff69c13b318742e0ccc4b8ac8103a183aaeccadb7811adbd3c1c7",
+      "javac": "javac 22.0.2",
+      "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+      "observations": {
+        "Java": {
+          "classSha256": "b9a8891cd8cf0869dc99abce8a9785759f89ec4c7242e695a5fb68c7a1cbf9f7",
+          "iterate": {
+            "state": "closed",
+            "stdout": "Java:iterate:71307:2\nitem:0\nDials.checkedNext:step:exhausted=true"
+          },
+          "shutdown": {
+            "state": "closed",
+            "stdout": "Java:shutdown:10100:0"
+          },
+          "sources": {
+            "InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+            "JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03"
+          }
+        },
+        "Kotlin": {
+          "classSha256": "4471427c2c2265cc506f8bb90047ef9f3830cb29322ad78981a5fee75a9aabb6",
+          "iterate": {
+            "state": "closed",
+            "stdout": "Kotlin:iterate:61206:1\nitem:0\nDials.checkedNext:step:exhausted=true"
+          },
+          "shutdown": {
+            "state": "closed",
+            "stdout": "Kotlin:shutdown:10100:0"
+          },
+          "sources": {
+            "InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+            "KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+          }
+        }
+      },
+      "resolved": {
+        "org/example/dials/1.0.0/dials-1.0.0.jar": "9417cff790acecbc687cbf04ffb8418fc7096da802a260cbfe996fb9509c3163",
+        "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+        "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+      }
+    }
+  },
+  "routes": {
+    "ordinary-source": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "ordinary-source",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/build/compile-jvm-sources.mjs": "b844ed4423c375cf98bf69c65c98c7473bc4385dc494adae6e26fe344f9492e5",
+          "src/release/jvm-io-package.mjs": "acd2a477b65ed1ac5b5b65fcd96b7400efdb165ba9c4bf4213cb46ab1edd05ff",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+          "tests/fixtures/jvm-tasks/Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+          "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+          "tests/fixtures/native-immediate-cursor/TicketPulls.lean": "e11736c79bacb04865574d4b93655bdae2ebe6335d4c186c83f7f5c94dd973a3",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/native-immediate-jvm.mjs": "c490ca485000e91c71c5d8aa920c00573007c361c890657d7a1ef339ea09605e",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "verifier:JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03",
+          "verifier:KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+        },
+        "trials": [
+          {
+            "original": "42e22048a257e38813ad9cd04ad8c1d4081e3e874318976f81cccf254f4a9b63",
+            "semantic": "9e1573ba0f467b4f0487801bc85f186e9bf9228f0d2d13e85cb4424c1f91bff7"
+          },
+          {
+            "original": "8257d1771420f16ef7f15df77ea74aa143a0728e8ae9778abf256f0eb4ef3e44",
+            "semantic": "9e1573ba0f467b4f0487801bc85f186e9bf9228f0d2d13e85cb4424c1f91bff7"
+          }
+        ],
+        "verifier": "db36db1c9bde6acd3ae2546d23c465cb32972647"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "a6023120fc92019ee2aaa61756970acc3f56d60ab2c93c3d41d17bcf21d8a7dd",
+            "install": {
+              "applicationPom": "542665dc36fa9fd0333df4ad32ce94fc925c64c27565a3dc1aa6675fcaecadbc",
+              "facades": {
+                "Api": "075ad8cca943443fe53c6659eb38472b11928f6897d53b347b39fe00bb7bbfc0",
+                "LeanCursor": "54a81f1cfeb4b1c1bf6059dccca6601aac9ec0ee00b47ca8e7198bcad755efd5",
+                "kotlin/Api": "c139b895cf93ec9b2f658d02d943e587db98b9f420ab5705fdbe7f0252f0facf",
+                "kotlin/LeanSequence": "fec4afbc38ddd9537fd7751cf14d87ad97353ebae8e1e077d4a058e6881a9868"
+              },
+              "inner": "511ae621fcbd8e67abd4c367c11117bdd5f7f73c501ba46a93c980389cd3560f",
+              "javac": "javac 22.0.2",
+              "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+              "observations": {
+                "Java": {
+                  "classSha256": "b9a8891cd8cf0869dc99abce8a9785759f89ec4c7242e695a5fb68c7a1cbf9f7",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Java:iterate:71307:2\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Java:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+                    "JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03"
+                  }
+                },
+                "Kotlin": {
+                  "classSha256": "4471427c2c2265cc506f8bb90047ef9f3830cb29322ad78981a5fee75a9aabb6",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Kotlin:iterate:61206:1\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Kotlin:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+                    "KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+                  }
+                }
+              },
+              "resolved": {
+                "org/example/dials/1.0.0/dials-1.0.0.jar": "a97d1da6671d55b0626b36fe9caf6c2385974f16da314f1d8ad8ebc0a2f832ce",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+              }
+            },
+            "ir": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51397611,
+                  "path": "archives/dials-1.0.0.jar",
+                  "sha256": "a97d1da6671d55b0626b36fe9caf6c2385974f16da314f1d8ad8ebc0a2f832ce"
+                },
+                {
+                  "bytes": 612,
+                  "path": "archives/dials-1.0.0.pom",
+                  "sha256": "9f4eb016e5d00fcabab80d543a7dc59b65ab3ca8042422d737ba08b0a6615a46"
+                }
+              ],
+              "ecosystem": "maven",
+              "name": "org.example:dials",
+              "profile": "native-jvm-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "maven",
+              "version": "1.0.0"
+            },
+            "receipt": "9b5ca649c02fbe5655aa0248433df75122ce6e215e650af4ba99b382b48eaa0e",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "TicketPulls.closeTicket",
+                  "next": "TicketPulls.nextTicket",
+                  "open": "TicketPulls.tickets"
+                }
+              }
+            ],
+            "tree": "b759af7bfe04840c8261cee1ada53c58e1a593516c644bb83064ccdeb6c637c9"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/build/compile-jvm-sources.mjs": "b844ed4423c375cf98bf69c65c98c7473bc4385dc494adae6e26fe344f9492e5",
+            "src/release/jvm-io-package.mjs": "acd2a477b65ed1ac5b5b65fcd96b7400efdb165ba9c4bf4213cb46ab1edd05ff",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+            "tests/fixtures/jvm-tasks/Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+            "tests/fixtures/native-immediate-cursor/TicketPulls.lean": "e11736c79bacb04865574d4b93655bdae2ebe6335d4c186c83f7f5c94dd973a3",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/native-immediate-jvm.mjs": "c490ca485000e91c71c5d8aa920c00573007c361c890657d7a1ef339ea09605e",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03",
+            "verifier:KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+          },
+          "verifier": "db36db1c9bde6acd3ae2546d23c465cb32972647"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "ordinary-source",
+          "semantic": {
+            "elaboration": "a6023120fc92019ee2aaa61756970acc3f56d60ab2c93c3d41d17bcf21d8a7dd",
+            "install": {
+              "applicationPom": "542665dc36fa9fd0333df4ad32ce94fc925c64c27565a3dc1aa6675fcaecadbc",
+              "facades": {
+                "Api": "075ad8cca943443fe53c6659eb38472b11928f6897d53b347b39fe00bb7bbfc0",
+                "LeanCursor": "54a81f1cfeb4b1c1bf6059dccca6601aac9ec0ee00b47ca8e7198bcad755efd5",
+                "kotlin/Api": "c139b895cf93ec9b2f658d02d943e587db98b9f420ab5705fdbe7f0252f0facf",
+                "kotlin/LeanSequence": "fec4afbc38ddd9537fd7751cf14d87ad97353ebae8e1e077d4a058e6881a9868"
+              },
+              "inner": "511ae621fcbd8e67abd4c367c11117bdd5f7f73c501ba46a93c980389cd3560f",
+              "javac": "javac 22.0.2",
+              "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+              "observations": {
+                "Java": {
+                  "classSha256": "b9a8891cd8cf0869dc99abce8a9785759f89ec4c7242e695a5fb68c7a1cbf9f7",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Java:iterate:71307:2\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Java:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+                    "JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03"
+                  }
+                },
+                "Kotlin": {
+                  "classSha256": "4471427c2c2265cc506f8bb90047ef9f3830cb29322ad78981a5fee75a9aabb6",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Kotlin:iterate:61206:1\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Kotlin:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+                    "KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+                  }
+                }
+              },
+              "resolved": {
+                "org/example/dials/1.0.0/dials-1.0.0.jar": "a97d1da6671d55b0626b36fe9caf6c2385974f16da314f1d8ad8ebc0a2f832ce",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+              }
+            },
+            "ir": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51397611,
+                  "path": "archives/dials-1.0.0.jar",
+                  "sha256": "a97d1da6671d55b0626b36fe9caf6c2385974f16da314f1d8ad8ebc0a2f832ce"
+                },
+                {
+                  "bytes": 612,
+                  "path": "archives/dials-1.0.0.pom",
+                  "sha256": "9f4eb016e5d00fcabab80d543a7dc59b65ab3ca8042422d737ba08b0a6615a46"
+                }
+              ],
+              "ecosystem": "maven",
+              "name": "org.example:dials",
+              "profile": "native-jvm-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "maven",
+              "version": "1.0.0"
+            },
+            "receipt": "9b5ca649c02fbe5655aa0248433df75122ce6e215e650af4ba99b382b48eaa0e",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "TicketPulls.closeTicket",
+                  "next": "TicketPulls.nextTicket",
+                  "open": "TicketPulls.tickets"
+                }
+              }
+            ],
+            "tree": "b759af7bfe04840c8261cee1ada53c58e1a593516c644bb83064ccdeb6c637c9"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/build/compile-jvm-sources.mjs": "b844ed4423c375cf98bf69c65c98c7473bc4385dc494adae6e26fe344f9492e5",
+            "src/release/jvm-io-package.mjs": "acd2a477b65ed1ac5b5b65fcd96b7400efdb165ba9c4bf4213cb46ab1edd05ff",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+            "tests/fixtures/jvm-tasks/Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+            "tests/fixtures/native-immediate-cursor/TicketPulls.lean": "e11736c79bacb04865574d4b93655bdae2ebe6335d4c186c83f7f5c94dd973a3",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/native-immediate-jvm.mjs": "c490ca485000e91c71c5d8aa920c00573007c361c890657d7a1ef339ea09605e",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03",
+            "verifier:KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+          },
+          "verifier": "db36db1c9bde6acd3ae2546d23c465cb32972647"
+        }
+      ]
+    },
+    "reviewed-ir": {
+      "group": {
+        "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+        "route": "reviewed-ir",
+        "sources": {
+          "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+          "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+          "src/build/compile-jvm-sources.mjs": "b844ed4423c375cf98bf69c65c98c7473bc4385dc494adae6e26fe344f9492e5",
+          "src/release/jvm-io-package.mjs": "acd2a477b65ed1ac5b5b65fcd96b7400efdb165ba9c4bf4213cb46ab1edd05ff",
+          "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+          "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+          "tests/fixtures/jvm-tasks/Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+          "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+          "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+          "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+          "tests/fixtures/native-immediate-cursor/TicketPulls.lean": "e11736c79bacb04865574d4b93655bdae2ebe6335d4c186c83f7f5c94dd973a3",
+          "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+          "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+          "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+          "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+          "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+          "tests/helpers/native-immediate-jvm.mjs": "c490ca485000e91c71c5d8aa920c00573007c361c890657d7a1ef339ea09605e",
+          "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+          "verifier:JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03",
+          "verifier:KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+        },
+        "trials": [
+          {
+            "original": "16ba891a24a10fc2351df087ea5e8d5df4d3c220a53acb478efb857f9f480949",
+            "semantic": "591accecb60558066b5237d056bc016912054343c11762d5158c28cc38d07c78"
+          },
+          {
+            "original": "79b1fb804d6f28d0bba9aadf701d196404dfd9f8130d98dbb983eb4666b853d4",
+            "semantic": "591accecb60558066b5237d056bc016912054343c11762d5158c28cc38d07c78"
+          }
+        ],
+        "verifier": "db36db1c9bde6acd3ae2546d23c465cb32972647"
+      },
+      "trials": [
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "first",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "2c3f5d079cd1adb0cc9c73cd4de56662ddb284c899450754f180d28803f38cd6",
+            "install": {
+              "applicationPom": "542665dc36fa9fd0333df4ad32ce94fc925c64c27565a3dc1aa6675fcaecadbc",
+              "facades": {
+                "Api": "075ad8cca943443fe53c6659eb38472b11928f6897d53b347b39fe00bb7bbfc0",
+                "LeanCursor": "54a81f1cfeb4b1c1bf6059dccca6601aac9ec0ee00b47ca8e7198bcad755efd5",
+                "kotlin/Api": "c139b895cf93ec9b2f658d02d943e587db98b9f420ab5705fdbe7f0252f0facf",
+                "kotlin/LeanSequence": "fec4afbc38ddd9537fd7751cf14d87ad97353ebae8e1e077d4a058e6881a9868"
+              },
+              "inner": "e551e193465ff69c13b318742e0ccc4b8ac8103a183aaeccadb7811adbd3c1c7",
+              "javac": "javac 22.0.2",
+              "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+              "observations": {
+                "Java": {
+                  "classSha256": "b9a8891cd8cf0869dc99abce8a9785759f89ec4c7242e695a5fb68c7a1cbf9f7",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Java:iterate:71307:2\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Java:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+                    "JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03"
+                  }
+                },
+                "Kotlin": {
+                  "classSha256": "4471427c2c2265cc506f8bb90047ef9f3830cb29322ad78981a5fee75a9aabb6",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Kotlin:iterate:61206:1\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Kotlin:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+                    "KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+                  }
+                }
+              },
+              "resolved": {
+                "org/example/dials/1.0.0/dials-1.0.0.jar": "9417cff790acecbc687cbf04ffb8418fc7096da802a260cbfe996fb9509c3163",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+              }
+            },
+            "ir": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51397652,
+                  "path": "archives/dials-1.0.0.jar",
+                  "sha256": "9417cff790acecbc687cbf04ffb8418fc7096da802a260cbfe996fb9509c3163"
+                },
+                {
+                  "bytes": 612,
+                  "path": "archives/dials-1.0.0.pom",
+                  "sha256": "9f4eb016e5d00fcabab80d543a7dc59b65ab3ca8042422d737ba08b0a6615a46"
+                }
+              ],
+              "ecosystem": "maven",
+              "name": "org.example:dials",
+              "profile": "native-jvm-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "maven",
+              "version": "1.0.0"
+            },
+            "receipt": "4e50c3fa4ab88db02573382feb54b504c0e3ea87497a1a8dd8a8fc23e605a235",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "TicketPulls.closeTicket",
+                  "next": "TicketPulls.nextTicket",
+                  "open": "TicketPulls.tickets"
+                }
+              }
+            ],
+            "tree": "f9b45f839241dad5792fe6c4113f292032fd3c77c6536a5601350548ef7ebc5a"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/build/compile-jvm-sources.mjs": "b844ed4423c375cf98bf69c65c98c7473bc4385dc494adae6e26fe344f9492e5",
+            "src/release/jvm-io-package.mjs": "acd2a477b65ed1ac5b5b65fcd96b7400efdb165ba9c4bf4213cb46ab1edd05ff",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+            "tests/fixtures/jvm-tasks/Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+            "tests/fixtures/native-immediate-cursor/TicketPulls.lean": "e11736c79bacb04865574d4b93655bdae2ebe6335d4c186c83f7f5c94dd973a3",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/native-immediate-jvm.mjs": "c490ca485000e91c71c5d8aa920c00573007c361c890657d7a1ef339ea09605e",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03",
+            "verifier:KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+          },
+          "verifier": "db36db1c9bde6acd3ae2546d23c465cb32972647"
+        },
+        {
+          "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+          "pass": "second",
+          "route": "reviewed-ir",
+          "semantic": {
+            "elaboration": "2c3f5d079cd1adb0cc9c73cd4de56662ddb284c899450754f180d28803f38cd6",
+            "install": {
+              "applicationPom": "542665dc36fa9fd0333df4ad32ce94fc925c64c27565a3dc1aa6675fcaecadbc",
+              "facades": {
+                "Api": "075ad8cca943443fe53c6659eb38472b11928f6897d53b347b39fe00bb7bbfc0",
+                "LeanCursor": "54a81f1cfeb4b1c1bf6059dccca6601aac9ec0ee00b47ca8e7198bcad755efd5",
+                "kotlin/Api": "c139b895cf93ec9b2f658d02d943e587db98b9f420ab5705fdbe7f0252f0facf",
+                "kotlin/LeanSequence": "fec4afbc38ddd9537fd7751cf14d87ad97353ebae8e1e077d4a058e6881a9868"
+              },
+              "inner": "e551e193465ff69c13b318742e0ccc4b8ac8103a183aaeccadb7811adbd3c1c7",
+              "javac": "javac 22.0.2",
+              "kotlin": "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)",
+              "observations": {
+                "Java": {
+                  "classSha256": "b9a8891cd8cf0869dc99abce8a9785759f89ec4c7242e695a5fb68c7a1cbf9f7",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Java:iterate:71307:2\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Java:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+                    "JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03"
+                  }
+                },
+                "Kotlin": {
+                  "classSha256": "4471427c2c2265cc506f8bb90047ef9f3830cb29322ad78981a5fee75a9aabb6",
+                  "iterate": {
+                    "state": "closed",
+                    "stdout": "Kotlin:iterate:61206:1\nitem:0\nDials.checkedNext:step:exhausted=true"
+                  },
+                  "shutdown": {
+                    "state": "closed",
+                    "stdout": "Kotlin:shutdown:10100:0"
+                  },
+                  "sources": {
+                    "InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+                    "KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+                  }
+                }
+              },
+              "resolved": {
+                "org/example/dials/1.0.0/dials-1.0.0.jar": "9417cff790acecbc687cbf04ffb8418fc7096da802a260cbfe996fb9509c3163",
+                "org/jetbrains/annotations/13.0/annotations-13.0.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+                "org/jetbrains/kotlin/kotlin-stdlib/2.2.0/kotlin-stdlib-2.2.0.jar": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+              }
+            },
+            "ir": "d033d80af9149e237ea5101b533977acf79cd3c86643d821f8753968ccdc8af1",
+            "package": {
+              "artifacts": [
+                {
+                  "bytes": 51397652,
+                  "path": "archives/dials-1.0.0.jar",
+                  "sha256": "9417cff790acecbc687cbf04ffb8418fc7096da802a260cbfe996fb9509c3163"
+                },
+                {
+                  "bytes": 612,
+                  "path": "archives/dials-1.0.0.pom",
+                  "sha256": "9f4eb016e5d00fcabab80d543a7dc59b65ab3ca8042422d737ba08b0a6615a46"
+                }
+              ],
+              "ecosystem": "maven",
+              "name": "org.example:dials",
+              "profile": "native-jvm-io-v1",
+              "requires": [],
+              "role": "component",
+              "runtimeDelivery": "embedded",
+              "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+              "target": "maven",
+              "version": "1.0.0"
+            },
+            "receipt": "4e50c3fa4ab88db02573382feb54b504c0e3ea87497a1a8dd8a8fc23e605a235",
+            "sites": [
+              {
+                "effect": "BaseIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.next",
+                  "open": "Dials.sequence"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.checkedNext",
+                  "open": "Dials.checked"
+                }
+              },
+              {
+                "effect": "IO",
+                "protocol": {
+                  "close": "Dials.finish",
+                  "next": "Dials.nextUnit",
+                  "open": "Dials.units"
+                }
+              },
+              {
+                "effect": "EIO",
+                "protocol": {
+                  "close": "TicketPulls.closeTicket",
+                  "next": "TicketPulls.nextTicket",
+                  "open": "TicketPulls.tickets"
+                }
+              }
+            ],
+            "tree": "f9b45f839241dad5792fe6c4113f292032fd3c77c6536a5601350548ef7ebc5a"
+          },
+          "sources": {
+            "package-lock.json": "e34bcc0814ddf2923e977b290795f9f2dbf677dbc53d04b762bb6e89b0272138",
+            "src/build/canonical-build.mjs": "a4a356bd40d681d71a2d55602cb23c1dd9ee87c600fcaf5dec742556e6b8227b",
+            "src/build/compile-jvm-sources.mjs": "b844ed4423c375cf98bf69c65c98c7473bc4385dc494adae6e26fe344f9492e5",
+            "src/release/jvm-io-package.mjs": "acd2a477b65ed1ac5b5b65fcd96b7400efdb165ba9c4bf4213cb46ab1edd05ff",
+            "src/release/package-set-receipt.mjs": "5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e",
+            "tests/fixtures/jvm-sync-io/settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+            "tests/fixtures/jvm-tasks/Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+            "tests/fixtures/native-immediate-cursor/Dials.lean": "92f4e82de923c72970f1845d87b3ca740e3b6852209ac70823af57c3ed0254de",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+            "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+            "tests/fixtures/native-immediate-cursor/TicketPulls.lean": "e11736c79bacb04865574d4b93655bdae2ebe6335d4c186c83f7f5c94dd973a3",
+            "tests/fixtures/native-immediate-cursor/lakefile.toml": "8df08d620eb6bed39c273c5eb53c2694feee4f8156a8e363ad5fd49b93d4d568",
+            "tests/fixtures/native-immediate-cursor/lean-bridge.exports.json": "64e1d5b83824a9a64c4b8dafa2ebfed8d20fdb276647709f8c0a6c186084d808",
+            "tests/fixtures/native-immediate-cursor/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+            "tests/helpers/native-effect-consumers.mjs": "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651",
+            "tests/helpers/native-immediate-cursor.mjs": "0681a024c9592161d2b54ff645fd58cbfcd71118c8ecc4447b529ee88d8db0b7",
+            "tests/helpers/native-immediate-jvm.mjs": "c490ca485000e91c71c5d8aa920c00573007c361c890657d7a1ef339ea09605e",
+            "tests/helpers/package-set.mjs": "17cb58f535389b2eb23ca36de10430da3b98399a0723026c56250954ecafd1d0",
+            "verifier:JavaCursorWitness.java": "5aa811ad7ef13a457d3e9ce9841674a8eaa2f123a2fe49ada4e388105524bb03",
+            "verifier:KotlinCursorWitness.kt": "1bafd51d00595718c7bc9ab873ded789ce0efb9e19fdc997d5271b0a24351289"
+          },
+          "verifier": "db36db1c9bde6acd3ae2546d23c465cb32972647"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "installed-java-and-kotlin-synchronous-iterators",
+  "verifier": "db36db1c9bde6acd3ae2546d23c465cb32972647"
+}

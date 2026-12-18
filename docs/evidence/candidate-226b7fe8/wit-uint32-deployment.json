@@ -1,0 +1,73 @@
+{
+  "baseline": "f945019e9fb594a293797f124f4927aa5e056bbcae67d535bb2b02497ce33b04",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "fixture": "7f3a1bc14a202a34cc516a5f738ce5492b90564fb9384b26c1765785ca088028",
+  "helper": "b6e62d36ca42d613f984b70df05a6fa2b5f54d335d2514cfe278c393057bcf2c",
+  "immediate": "10dee034d54ef67f01b4bd3eee3adda986bfc3052dd1a5e41691d5a0ce27dbdd",
+  "replay": "055d2060688b11052f653ca60fa3ec05d994a8fb23b796bd78fdf4b281da7dcc",
+  "routes": {
+    "ordinary": {
+      "archive": "e5d49a7fb8e200f3b3972590cc0937c35ab2581770c7b1400cc49f5b37121542",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "be95177c7d3ff1d34fcb97f9dbf8611f32f96971d2c99c8c4e7415a8df68ba36",
+      "results": {
+        "high-bit": {
+          "guest": "0b329a212bb97b9e596d424d110767c6b8bba5d0745e4daeaac1e8838bd59cf1",
+          "observation": 2147483648
+        },
+        "maximum": {
+          "guest": "03368f6ce791d37add81010bff37b6fdaa83dd7ef51e5c4eac405e52323617f1",
+          "observation": 4294967295
+        },
+        "signed-parameter": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `update`\ntype mismatch in function parameter `value`\nexpected primitive `s32` found primitive `u32` (at offset 0x1f033)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "ef8fc6e8566f1604595f67a4323286fe2b1152ad5fd3f648834a23f82e0b9627"
+        },
+        "signed-result": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `update`\ntype mismatch with result type\ntype mismatch in ok variant\nexpected primitive `s32` found primitive `u32` (at offset 0x1f033)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "e8c1c22260d700b1345b8e757bfd73c54e7ee92bc15f35adbc09e257c857fdc3"
+        },
+        "wrong-bits": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec94 - code!eq\n    1:  0x1edcd - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "11487dfbcff02043d7d5d7ef12489500a01f83bc9141ccde43e91167689b8ea8"
+        }
+      }
+    },
+    "reviewed": {
+      "archive": "3b0b1c185d1d1f8779f50a5989293657bed88b7c97e8c82cee5cb8a9db0c5ab6",
+      "ir": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+      "receipt": "293f3c65a408e8850f5c6e9429a4beb80ad3099a370fb88e4a2a37583599e477",
+      "results": {
+        "high-bit": {
+          "guest": "0b329a212bb97b9e596d424d110767c6b8bba5d0745e4daeaac1e8838bd59cf1",
+          "observation": 2147483648
+        },
+        "maximum": {
+          "guest": "03368f6ce791d37add81010bff37b6fdaa83dd7ef51e5c4eac405e52323617f1",
+          "observation": 4294967295
+        },
+        "signed-parameter": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `update`\ntype mismatch in function parameter `value`\nexpected primitive `s32` found primitive `u32` (at offset 0x1f033)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "ef8fc6e8566f1604595f67a4323286fe2b1152ad5fd3f648834a23f82e0b9627"
+        },
+        "signed-result": {
+          "diagnostic": "failed to parse WebAssembly module\n\nCaused by:\n    type mismatch for import `lean-bridge:workshop/api@1.0.0`\ntype mismatch in instance export `update`\ntype mismatch with result type\ntype mismatch in ok variant\nexpected primitive `s32` found primitive `u32` (at offset 0x1f033)\n\nWIT application failed",
+          "exit": 1,
+          "guest": "e8c1c22260d700b1345b8e757bfd73c54e7ee92bc15f35adbc09e257c857fdc3"
+        },
+        "wrong-bits": {
+          "diagnostic": "error while executing at wasm backtrace:\n    0:  0x1ec94 - code!eq\n    1:  0x1edcd - code!<wasm function 15>\n\nCaused by:\n    wasm trap: wasm `unreachable` instruction executed\n\nWIT application failed",
+          "exit": 1,
+          "guest": "11487dfbcff02043d7d5d7ef12489500a01f83bc9141ccde43e91167689b8ea8"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "relocated-workshop-uint32",
+  "upload": "sha256:54ecd729c34e553f6e012c753002cc54e3fd58c6253805a3ac3eb0a0523983d5"
+}

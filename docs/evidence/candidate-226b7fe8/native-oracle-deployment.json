@@ -1,0 +1,406 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "upload": "de99aeb676c67804f285f309feb373821659152b111e91bd0dccf11ea209b1eb",
+  "helper": "27088f9c3fa70ccec3503d81378210cd3b852f06ec9271a9081a9888ac3d0469",
+  "host": {
+    "libc": "glibc 2.39",
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cpp": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cmake": "cmake version 3.28.3",
+    "pkgConfig": "1.8.1"
+  },
+  "trials": [
+    {
+      "library": "shop",
+      "route": "ordinary-source",
+      "profile": "c",
+      "archive": "f72d94c3a44bcab9a47bd2cde83b94ec69d625ecd5c51aed7c3878e00a5641a9",
+      "packageSet": "6a7880cdd988aa5398d93545345ae39c12a3ae380e0f2aebac6501109b5c999f",
+      "runs": "fbff53cbd7644a4fe636ee81025bf3f0e266410b7daf5adf0db7a9cfd4332e33",
+      "source": "8e03ae596b372c9b5facd66e99b0fa3df52768c80f934c9e688530293ff9f0ca",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 49,
+        "errors": 21,
+        "observation": "2021a1389753ae4c9a1b23acdde15dbec01e911393dcbbea34731354ea42c0de",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 49,
+          "errors": 21,
+          "observation": "2021a1389753ae4c9a1b23acdde15dbec01e911393dcbbea34731354ea42c0de",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop_gmp.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop_gmp.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop_gmp.so",
+          "search": []
+        }
+      }
+    },
+    {
+      "library": "shop",
+      "route": "ordinary-source",
+      "profile": "cpp",
+      "archive": "f6a50d3c0228a28a18abdaa17af8e83233190d80f3773f1eb67f18ee17c0a48b",
+      "packageSet": "6a7880cdd988aa5398d93545345ae39c12a3ae380e0f2aebac6501109b5c999f",
+      "runs": "fbff53cbd7644a4fe636ee81025bf3f0e266410b7daf5adf0db7a9cfd4332e33",
+      "source": "8309b06c0adf0ef6539e31193da8285be0f0baadd9b75a886afb762c7a98e190",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 48,
+        "errors": 9,
+        "observation": "c0fde40c5840078afb308b127680851a6fb1ffcb324a8987920dad6935c3a1b4",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 48,
+          "errors": 9,
+          "observation": "c0fde40c5840078afb308b127680851a6fb1ffcb324a8987920dad6935c3a1b4",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop.so",
+          "search": []
+        }
+      }
+    },
+    {
+      "library": "shop",
+      "route": "reviewed-ir",
+      "profile": "c",
+      "archive": "15e848655eef6185dd43a3ef7b489782221b61ebd5ffea5da4430277e8a420cb",
+      "packageSet": "7a9b291ffb57f839c650418259f938597af2824f9b0ccbf2d17ae9671635ddac",
+      "runs": "eddc3dd945cafc7c2c691ad0733a3eb49c485a9c285acc21881081de33c60920",
+      "source": "8e03ae596b372c9b5facd66e99b0fa3df52768c80f934c9e688530293ff9f0ca",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 49,
+        "errors": 21,
+        "observation": "2021a1389753ae4c9a1b23acdde15dbec01e911393dcbbea34731354ea42c0de",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 49,
+          "errors": 21,
+          "observation": "2021a1389753ae4c9a1b23acdde15dbec01e911393dcbbea34731354ea42c0de",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop_gmp.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop_gmp.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop_gmp.so",
+          "search": []
+        }
+      }
+    },
+    {
+      "library": "shop",
+      "route": "reviewed-ir",
+      "profile": "cpp",
+      "archive": "2e8294a4bff3ee47bc805d098e8a98df6ba2432ba6095074789ae15034135b19",
+      "packageSet": "7a9b291ffb57f839c650418259f938597af2824f9b0ccbf2d17ae9671635ddac",
+      "runs": "eddc3dd945cafc7c2c691ad0733a3eb49c485a9c285acc21881081de33c60920",
+      "source": "8309b06c0adf0ef6539e31193da8285be0f0baadd9b75a886afb762c7a98e190",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 48,
+        "errors": 9,
+        "observation": "c0fde40c5840078afb308b127680851a6fb1ffcb324a8987920dad6935c3a1b4",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 48,
+          "errors": 9,
+          "observation": "c0fde40c5840078afb308b127680851a6fb1ffcb324a8987920dad6935c3a1b4",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libshop.so",
+          "search": []
+        }
+      }
+    },
+    {
+      "library": "telemetry",
+      "route": "ordinary-source",
+      "profile": "c",
+      "archive": "43e3bf918342c7e7fb9b5c9f3109ace72d8bcc52c7a45ec6d9633ed378c30088",
+      "packageSet": "99b442960f4531e928bd8dbdce491e5a23d09f6ca72ce7ab0bacd2bf0cff304d",
+      "runs": "db8d061107d748ec7bc2df96d842f5b7abfd170722cb2714656d1b0084a549fd",
+      "source": "3a52159b1c73b93a284bbea5239f99b42daed2df41ccfdab0a7f4ce7e379a590",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 49,
+        "errors": 21,
+        "observation": "026fc4cbd6db1d47a7cfb01abaaabfcf99eb879832f17feb134bea9cb2d67975",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 49,
+          "errors": 21,
+          "observation": "026fc4cbd6db1d47a7cfb01abaaabfcf99eb879832f17feb134bea9cb2d67975",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry_gmp.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry_gmp.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry_gmp.so",
+          "search": []
+        }
+      }
+    },
+    {
+      "library": "telemetry",
+      "route": "ordinary-source",
+      "profile": "cpp",
+      "archive": "c43c982b2a394640bf41ea23f3222e522c76e076da6306829143313f424fbab1",
+      "packageSet": "99b442960f4531e928bd8dbdce491e5a23d09f6ca72ce7ab0bacd2bf0cff304d",
+      "runs": "db8d061107d748ec7bc2df96d842f5b7abfd170722cb2714656d1b0084a549fd",
+      "source": "66e19336af1c37b64b4149e1700c7d2234fd9846823a2c8d862ebd5fed8e7d09",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 48,
+        "errors": 9,
+        "observation": "8162ead76fef4870efb737af98d8592f0c1b18fa1fd5ca971b5986b4dccfb7c6",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 48,
+          "errors": 9,
+          "observation": "8162ead76fef4870efb737af98d8592f0c1b18fa1fd5ca971b5986b4dccfb7c6",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry.so",
+          "search": []
+        }
+      }
+    },
+    {
+      "library": "telemetry",
+      "route": "reviewed-ir",
+      "profile": "c",
+      "archive": "305e7913e75dce7887c48b6c783a8e251f65571732f04c61e720eca0442673b8",
+      "packageSet": "6da978b2543e185908efb1070d0325986dc629b3598f747cc213108ab143c8d4",
+      "runs": "9451514cec952cf37fd59ef02ae829ea8852ddbedaf4cf01733339a9e0401a0d",
+      "source": "3a52159b1c73b93a284bbea5239f99b42daed2df41ccfdab0a7f4ce7e379a590",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 49,
+        "errors": 21,
+        "observation": "026fc4cbd6db1d47a7cfb01abaaabfcf99eb879832f17feb134bea9cb2d67975",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 49,
+          "errors": 21,
+          "observation": "026fc4cbd6db1d47a7cfb01abaaabfcf99eb879832f17feb134bea9cb2d67975",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry_gmp.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry_gmp.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry_gmp.so",
+          "search": []
+        }
+      }
+    },
+    {
+      "library": "telemetry",
+      "route": "reviewed-ir",
+      "profile": "cpp",
+      "archive": "098dfba504d09c98d49d6ee806c27c9f3e1daa06b3477bdc7328697c9b58411a",
+      "packageSet": "6da978b2543e185908efb1070d0325986dc629b3598f747cc213108ab143c8d4",
+      "runs": "9451514cec952cf37fd59ef02ae829ea8852ddbedaf4cf01733339a9e0401a0d",
+      "source": "66e19336af1c37b64b4149e1700c7d2234fd9846823a2c8d862ebd5fed8e7d09",
+      "unchangedExecutables": true,
+      "control": {
+        "outcome": "matched",
+        "results": 48,
+        "errors": 9,
+        "observation": "8162ead76fef4870efb737af98d8592f0c1b18fa1fd5ca971b5986b4dccfb7c6",
+        "search": [
+          "<trial>/prefix/lib:"
+        ]
+      },
+      "installed": {
+        "pkgConfig": {
+          "outcome": "matched",
+          "results": 48,
+          "errors": 9,
+          "observation": "8162ead76fef4870efb737af98d8592f0c1b18fa1fd5ca971b5986b4dccfb7c6",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry.so",
+          "search": []
+        }
+      },
+      "relocated": {
+        "pkgConfig": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry.so",
+          "search": [
+            "<trial>/prefix/lib/pkgconfig/../../lib"
+          ]
+        },
+        "cmakeInstall": {
+          "outcome": "missing-packaged-library",
+          "library": "libtelemetry.so",
+          "search": []
+        }
+      }
+    }
+  ]
+}

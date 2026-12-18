@@ -1,0 +1,841 @@
+{
+  "authority": "6f6016a6960ef4bce2ea079a125fa5aec91d6dba7c455bbb66533b3e47d7987a",
+  "facts": {
+    "ordinary-source": {
+      "binding": "af1633e8ff20ffb9e01c5d72afea2a04b385d3d9ac47ebcdb088da568b97ccc2",
+      "elaboration": "38fc2381b82a029de034998641ae8dba9d8d910212ac015cb026fb2ba502fca7",
+      "ir": "f13a174cb14369204ec91e9678ca7fbdd6e91a738a154b5354cefd9d9dd2e6f2",
+      "packs": {
+        "component": {
+          "archive": "c1e1b89773a1fe3059172966b958174be630b3d5acbebbed6cdfa2d18e643c9b",
+          "artifact": {
+            "bytes": 176115,
+            "path": "archives/LeanBridge-Gauge-0.001.tar.gz",
+            "sha256": "c1e1b89773a1fe3059172966b958174be630b3d5acbebbed6cdfa2d18e643c9b"
+          },
+          "files": "b2fd7363ab11b2e12b3b6dc6efab499e3b65b3a68900b87c09dcbbd83710edba",
+          "manifest": "fc82ab6d21059cbbb7ff4975e8fe4cd6638b5e11f3382f146f587d6bc0a7136f",
+          "module": "LeanBridge::Gauge",
+          "name": "LeanBridge-Gauge",
+          "native": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "runtime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "variants": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "949e099928d53dc41d1fd39d4c422685d700e46d919a0df40f126594b619565e"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "106918e7d74958279ed4575eb3ec77cfe65ec2310ad84b55b62b9d0e0e42d9a6"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "60506571c2653714fd4d19aef679468d7792addfb2df201907d1e57865e34294"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "963a18ea066733fe6c5034a6ea2cb1ab4ff127492960f37f4bbfc4ecad002d29"
+            }
+          ],
+          "version": "0.001"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "artifact": {
+            "bytes": 51423155,
+            "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+          },
+          "files": "2a9a9d9f1008f11c4efe0d74930197a2628ae6c8c0dec3108f4c39f9728b55d0",
+          "manifest": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad",
+          "module": "LeanBridge::Runtime",
+          "name": "LeanBridge-Runtime",
+          "native": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "runtime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "variants": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "360177332351dfea1cb60940ea4ba0eeb714d706445cb8ad9a86d3391892fc62"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "a53030a90cf528ad65936117e69291d63abd1b053d4bb6d3675dc54b6834fd40"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "5bbb1b3343aa1b39683cb4672a233692b3a24de3cafd5ed7d86bfc0d79f83446"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "f80d2047c7a76147589b99e7b9fdfe89c6a2dadcac6215bf6df14b92019619fe"
+            }
+          ],
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      },
+      "receipt": "2719fb11a79ab71867d30d998c1a88e0da8a2440ac1069a1e038a9b6d979cfe2",
+      "sites": {
+        "fields": [
+          "lead",
+          "spare"
+        ],
+        "member": "host:meter.Box",
+        "operation": "lean:Gauge.flip",
+        "position": "field",
+        "record": "lean:Gauge.Pair"
+      },
+      "tree": "43d06fcdeaebb33e8f839fdd480a129ce44a4db766680a3d476321158c05425f"
+    },
+    "peer": {
+      "binding": "d5534b2ec93f126a039418d5ff367e8e2b5d6a31c6b26d787113a4cebd3bae3a",
+      "elaboration": "25a2899bef36b01a12dc4974bf4b560fde994817617414eb6c413cb181c16d8a",
+      "ir": "feaabf468d66fb4d3c1ca1087cbfdb1caf361bd5b486ed36073547b8613b4533",
+      "packs": {
+        "component": {
+          "archive": "0f3af6902014dbb53bf90b73a564b5348a34b36ee4a3db9e5a9cd2cb15678847",
+          "artifact": {
+            "bytes": 120934,
+            "path": "archives/LeanBridge-Inspector-0.001.tar.gz",
+            "sha256": "0f3af6902014dbb53bf90b73a564b5348a34b36ee4a3db9e5a9cd2cb15678847"
+          },
+          "files": "bd3f1d6bd8cd7c88143adc52395dd6eb22fa7f80e5cf1b55bfafdaa926d02204",
+          "manifest": "2e1986229aa2e48f5638cf75e309c72a06be992a2152a28c3a3bbb6f7adf636d",
+          "module": "LeanBridge::Inspector",
+          "name": "LeanBridge-Inspector",
+          "native": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "runtime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "variants": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "0c0b03292bfa654cf01737253d2ccd7083f6702f9f9678b2172fa53c65ec71c2"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "7241ae6d7e56d154c28483dcdeafe396a03845cd81535c7714528ce912e4db74"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "84fbe15795464a22daaa0b863cd014fe26a0adca865e2a6c9d23e86be018d245"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "f4ab7d38c72ada83bac9580eed5e82821dc459ac9c65d3d01d7ab09f1789dc71"
+            }
+          ],
+          "version": "0.001"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "artifact": {
+            "bytes": 51423155,
+            "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+          },
+          "files": "2a9a9d9f1008f11c4efe0d74930197a2628ae6c8c0dec3108f4c39f9728b55d0",
+          "manifest": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad",
+          "module": "LeanBridge::Runtime",
+          "name": "LeanBridge-Runtime",
+          "native": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "runtime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "variants": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "360177332351dfea1cb60940ea4ba0eeb714d706445cb8ad9a86d3391892fc62"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "a53030a90cf528ad65936117e69291d63abd1b053d4bb6d3675dc54b6834fd40"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "5bbb1b3343aa1b39683cb4672a233692b3a24de3cafd5ed7d86bfc0d79f83446"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "f80d2047c7a76147589b99e7b9fdfe89c6a2dadcac6215bf6df14b92019619fe"
+            }
+          ],
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      },
+      "receipt": "2a2cc48df399a769f3a93a14e17f0b032ed4fd4d2dde0a8e61574ce9aa7b56f9",
+      "sites": {
+        "member": "host:meter.Box",
+        "peer": "lean:Inspector.increment"
+      },
+      "tree": "4dc9e02e9c35a400656517594b2ac5a110661f6db75076e8bd10e8ca1d6dbf7e"
+    },
+    "reviewed-ir": {
+      "binding": "c32138efa762cc326c11367303aaa92cf3673360c9b672edd140ed7607e52779",
+      "elaboration": "ec89db75a47592bb49bf252b4736bedb0f5976d9d1657aab25457fb92b8a61b6",
+      "ir": "a384463b4285fb0c93ce358e4776ec8b88f01796cde55048892483ddb3926e64",
+      "packs": {
+        "component": {
+          "archive": "39b359590b581262d632e0f363f1869c578a24bf8d002189c22775710666822b",
+          "artifact": {
+            "bytes": 178253,
+            "path": "archives/LeanBridge-Gauge-0.001.tar.gz",
+            "sha256": "39b359590b581262d632e0f363f1869c578a24bf8d002189c22775710666822b"
+          },
+          "files": "8d3b6da259e905e7b5a7b42786f34298c7e48279e28d0d2875c29a6b7af83d2f",
+          "manifest": "df42f957bb5b9fcee96a60c79dfaa2df6ee2620fc0aa60566caba6f402f2f643",
+          "module": "LeanBridge::Gauge",
+          "name": "LeanBridge-Gauge",
+          "native": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "runtime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "variants": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "07f3eb3af1e6a2600c57b63c637b34be82cdf4f3c940f1357c7067affa1d12ec"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "3a0dc69dd4c2ed60a198c8fd98b956b12995e9264c1533bd35bf1676993a49a2"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "c4b832815cb1aeecc0b90737cdaf62fa1a33331548c02cfd2aa780e00f94cf39"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "e0ca9a29eea9bf9bea1451766cbc8c25bf13e3f04ff34a762eadd2ea9d3dc656"
+            }
+          ],
+          "version": "0.001"
+        },
+        "runtime": {
+          "archive": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b",
+          "artifact": {
+            "bytes": 51423155,
+            "path": "archives/LeanBridge-Runtime-0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971.tar.gz",
+            "sha256": "f73dfe6f434a3404f17474262f1a7735a8e259889bdac8e01dc66196d4d5719b"
+          },
+          "files": "2a9a9d9f1008f11c4efe0d74930197a2628ae6c8c0dec3108f4c39f9728b55d0",
+          "manifest": "6b22bcaf7ce4f3178b4eff0f70f932b2803bf3ca81bf51cabaec43308aeb2dad",
+          "module": "LeanBridge::Runtime",
+          "name": "LeanBridge-Runtime",
+          "native": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "runtime": "c7937548f954743cfc5491cb4024bd95939cefbe6335168ddd20c72b09eb50ac",
+          "variants": [
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "360177332351dfea1cb60940ea4ba0eeb714d706445cb8ad9a86d3391892fc62"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "38",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "a53030a90cf528ad65936117e69291d63abd1b053d4bb6d3675dc54b6834fd40"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "",
+                "uselongdouble": "",
+                "usemultiplicity": "",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "5bbb1b3343aa1b39683cb4672a233692b3a24de3cafd5ed7d86bfc0d79f83446"
+            },
+            {
+              "abi": {
+                "api_revision": "5",
+                "api_subversion": "0",
+                "api_version": "36",
+                "archname": "x86_64-linux-thread-multi",
+                "binary_options": [],
+                "byteorder": "12345678",
+                "ivsize": "8",
+                "longsize": "8",
+                "nvsize": "8",
+                "nvtype": "double",
+                "ptrsize": "8",
+                "quadkind": "2",
+                "use64bitall": "define",
+                "use64bitint": "define",
+                "useithreads": "define",
+                "uselongdouble": "",
+                "usemultiplicity": "define",
+                "useperlio": "define",
+                "usequadmath": "",
+                "uvsize": "8"
+              },
+              "sha256": "f80d2047c7a76147589b99e7b9fdfe89c6a2dadcac6215bf6df14b92019619fe"
+            }
+          ],
+          "version": "0.0020215771896148419526255957107608409028666002507796027921541465760504755827317971"
+        }
+      },
+      "receipt": "fe011fd5782bb2479c997f812c41ab837b57be5dd8e938bca87bbd4e8117a59c",
+      "sites": {
+        "fields": [
+          "lead",
+          "spare"
+        ],
+        "member": "host:meter.Box",
+        "operation": "lean:Gauge.flip",
+        "position": "field",
+        "record": "lean:Gauge.Pair"
+      },
+      "tree": "cdda13cd2990b4cc1cac01bf96bbec15a94d63a8a4357c0f4eb221a113722e6a"
+    }
+  },
+  "history": {
+    "ordinary-source": {
+      "receipt": "466113a29564c15bfbdc71b87c190a04e23d43204177c39db377d3ae2ccede29",
+      "runtime": [
+        {
+          "bytes": 51422277,
+          "path": "archives/LeanBridge-Runtime-0.0020566404367621172595855154158636506649469931493174237743055387382607842578150471.tar.gz",
+          "sha256": "44164075aa223e5d7126803c501f53e9c0154028ee606998d70b3657de44b4a9"
+        }
+      ]
+    },
+    "peer": {
+      "receipt": "e24ebcb17694bfa924242d5c614de59813f14d829c973f7eddc046812e023f29",
+      "runtime": [
+        {
+          "bytes": 51422277,
+          "path": "archives/LeanBridge-Runtime-0.0020566404367621172595855154158636506649469931493174237743055387382607842578150471.tar.gz",
+          "sha256": "44164075aa223e5d7126803c501f53e9c0154028ee606998d70b3657de44b4a9"
+        }
+      ]
+    },
+    "reviewed-ir": {
+      "receipt": "ec48612b9abb817da48a94ffc36ba23b807390c830ec501d449481cf129cc236",
+      "runtime": [
+        {
+          "bytes": 51422277,
+          "path": "archives/LeanBridge-Runtime-0.0020566404367621172595855154158636506649469931493174237743055387382607842578150471.tar.gz",
+          "sha256": "44164075aa223e5d7126803c501f53e9c0154028ee606998d70b3657de44b4a9"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "ordinary-source": {
+      "api": "f13a174cb14369204ec91e9678ca7fbdd6e91a738a154b5354cefd9d9dd2e6f2",
+      "component": "4b5de78a9caed39370d594fe08e83eababfd4be5586b0b963201f74ccdfd85b4",
+      "configuration": "3e2f2e8d3f2df1f2e439a67ecdccd5258fa7d16456342a562b29ba08e5e4f926",
+      "data": "4df26f67c30eff5f87538d4fef0fd89321bc58287b193339c0cc846a618f8f1b",
+      "evidence": "38fc2381b82a029de034998641ae8dba9d8d910212ac015cb026fb2ba502fca7",
+      "receipt": "2719fb11a79ab71867d30d998c1a88e0da8a2440ac1069a1e038a9b6d979cfe2",
+      "resolution": "2606e3292829686f3b844e1161bd5e1fdfb6a0af3a277654465a7ca2ed6182a6",
+      "snapshot": "1aca5806e7a3cb334000790aaf7775924c7e581154635fe63b5b3f8a96180c28"
+    },
+    "peer": {
+      "api": "feaabf468d66fb4d3c1ca1087cbfdb1caf361bd5b486ed36073547b8613b4533",
+      "component": "2ab4815847289c2239100a17a54a4501bbbb905337420b4280c487eaae0ca2d6",
+      "configuration": "3a4724be747bcce3d9ad3104fbd885322c4794eadd73a13d28cee9b07546741a",
+      "data": "a5f065c156f0d72d220aa510485426d9674bd3f8c60c73a96b37808e45dae15c",
+      "evidence": "25a2899bef36b01a12dc4974bf4b560fde994817617414eb6c413cb181c16d8a",
+      "receipt": "2a2cc48df399a769f3a93a14e17f0b032ed4fd4d2dde0a8e61574ce9aa7b56f9",
+      "resolution": "47726eb6e4900e61e251c4cbc43aba3ca529713f18ded30c01836401aa32583b",
+      "snapshot": "45e1168f0adc459a0e5cb04a0d41d6376c41fe412d48b4e811d439f07fe33d38"
+    },
+    "reviewed-ir": {
+      "api": "a384463b4285fb0c93ce358e4776ec8b88f01796cde55048892483ddb3926e64",
+      "component": "aa3326342697f2b72cde856c6bf774b78f13cf1a5b9c80746967b59c493077fb",
+      "configuration": "65d8b31beae2808ff08616a4625730990d62caa23c54912ab5401b98e28e72ef",
+      "data": "a5acf91e605ae7525a2950a906e100dff16bdd9fd901360d76685fbfd4ccb7fa",
+      "evidence": "ec89db75a47592bb49bf252b4736bedb0f5976d9d1657aab25457fb92b8a61b6",
+      "receipt": "fe011fd5782bb2479c997f812c41ab837b57be5dd8e938bca87bbd4e8117a59c",
+      "resolution": "edead7880ab7f4397c4a3d69018c30cfd18106391b2384a9857f20b4014658ed",
+      "snapshot": "40651b31169ba6c753ad2094b814d04e5cf02da1c9673d20106167952c521341"
+    }
+  },
+  "schemaVersion": 1,
+  "sourceFiles": {
+    "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+    "docs/evidence/perl-host-record-20261126/ordinary.execution.json": "59a149067977cd5255e9a709e42eb75756ea5bd1e97e3ead1f6758f5f35b6162",
+    "docs/evidence/perl-host-record-20261126/ordinary.package-set.json": "466113a29564c15bfbdc71b87c190a04e23d43204177c39db377d3ae2ccede29",
+    "docs/evidence/perl-host-record-20261126/peer.package-set.json": "e24ebcb17694bfa924242d5c614de59813f14d829c973f7eddc046812e023f29",
+    "docs/evidence/perl-host-record-20261126/reviewed.execution.json": "fc67262e3ccb925b08fb924ca604cab5fe918d7f67e1bee6f2ffc67efc63d1e9",
+    "docs/evidence/perl-host-record-20261126/reviewed.package-set.json": "ec48612b9abb817da48a94ffc36ba23b807390c830ec501d449481cf129cc236",
+    "src/backends/perl/Build.pm": "f918100b124156391555ee3d1011fc1ff5c6550b250039255845ef29bde0cf3c",
+    "tests/fixtures/dotnet-host-record/Workshop.lean": "b99bfa355b6cdc6c4c982ec75380faf864a8c2e8529ebaf6dc4be3d83629ac86",
+    "tests/fixtures/perl-host-project/lean-bridge.exports.json": "01d83a7cece9c513a0b874386eff619b410557f9b0e5c2bb963d3e59633b8823",
+    "tests/fixtures/perl-host-project/lean-bridge.hosts.json": "62273729d258ac2f4b4dc1fe51b7a42d94d197d68f831b5b1eab4566b7315fdd",
+    "tests/fixtures/perl-host-project/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "tests/fixtures/perl-host-record/failures.pl": "a6a2c2278839d28416979f175a5f4b9f1396930e444fcf3138123122eedc9f4f",
+    "tests/fixtures/perl-host-record/installed.pl": "1e9eaee19607f9f14e996cfc9619c1c6aec0a63d2ec341d0ebdfaef3fbb30dd1",
+    "tests/fixtures/rust-host-record/Inspector.lean": "12d265b63161a137494300c314a1b44e28051bf25772a53d0bcc9afaa5b4a25e",
+    "verifier:Gauge.binding-ir.json": "a384463b4285fb0c93ce358e4776ec8b88f01796cde55048892483ddb3926e64",
+    "verifier:installed-origin.pl": "ce0b50b9e2fa2fd7cf038175427d8497d06cff01d5cbab83de442331bb1779bd"
+  }
+}

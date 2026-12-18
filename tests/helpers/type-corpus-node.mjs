@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, statfs, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -133,7 +134,7 @@ const installed = async (library, profile, consumer, handoff, receipt, oracle) =
 			, sourceSha256: sha256(source), declarationsSha256: sha256(declarations) };
 		program = "dist/index.js";
 	}
-	const observation = JSON.parse((await run(process.execPath, [program, "request.json"], root, clean)).stdout);
+	const observation = JSON.parse((await runCorpusApplication(process.execPath, [program, "request.json"], root, clean)).stdout);
 	assert.equal(observation.profile, profile);
 	validateCorpusObservation(library, cases, oracle, observation);
 	return { observation, ...(typescript ? { typescript } : {}) };

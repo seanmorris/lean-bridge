@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { checkGraphSources, graphReceipt } from "./graph-receipt-pass.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { assertAdministrativeSourceUpdate } from "./test-registration-history.mjs";
@@ -18,8 +19,7 @@ const digest = value => sha256(canonicalJson(value));
 export const assertCargoGraphRegressions = async () => {
 	const record = JSON.parse(await readFile(recordPath));
 	assert.equal(record.schemaVersion, 1); assert.equal(record.planNode, 1219);
-	for(const [path, hash] of Object.entries(record.sourceHashes))
-		await assertPythonGraphSourceUpdate(path, hash);
+	await checkGraphSources(record.sourceHashes, assertPythonGraphSourceUpdate);
 	const baselines = {};
 	for(const [key, entry] of Object.entries(record.baselines))
 	{
@@ -117,7 +117,7 @@ export const assertCargoGraphSourceUpdate = async (path, expected) => {
 		return;
 	}
 	if(!shared.includes(path)) return assertAdministrativeSourceUpdate(path, expected);
-	const { record, baselines } = await assertCargoGraphRegressions();
+	const { record, baselines } = await graphReceipt(assertCargoGraphRegressions);
 	assert.ok([baselines.c, baselines.jvm].some(item => item.sourceHashes[path] === expected), `Unknown native build baseline: ${path}`);
 	await assertPythonGraphSourceUpdate(path, record.sourceHashes[path]);
 };

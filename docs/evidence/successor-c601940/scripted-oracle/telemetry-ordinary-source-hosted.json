@@ -1,0 +1,454 @@
+{
+  "hosted": {
+    "attempt": 1,
+    "bytes": 207540146,
+    "digest": "sha256:2693e65b68751f61860bbcc138b8511c491de50132a823b9246db388f0d075e5",
+    "job": 150281148231,
+    "run": 48869299929,
+    "upload": 16568440118
+  },
+  "installs": {
+    "python": {
+      "archive": {
+        "bytes": 51399465,
+        "path": "archives/telemetry_corpus-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "fcf2b9c39ccbe6283e85da62b7b63ada105099dc4f29cfa4ab69d24e6a03b5dd"
+      },
+      "caller": "0f01743b89670a19a37ad7c4c12de3e1498c7a80d2eaed3c0cede8f8eb020f5a",
+      "cases": 62,
+      "errors": [
+        "telemetry/negative-nat",
+        "telemetry/overflow-u32",
+        "telemetry/bool-as-number",
+        "telemetry/bad-nested",
+        "telemetry/bad-record",
+        "telemetry/wrong-bytes",
+        "telemetry/wrong-boolean",
+        "telemetry/overflow-u64",
+        "telemetry/uint8-below",
+        "telemetry/uint8-above",
+        "telemetry/uint16-below",
+        "telemetry/uint16-above",
+        "telemetry/int8-below",
+        "telemetry/int8-above",
+        "telemetry/int16-below",
+        "telemetry/int16-above",
+        "telemetry/int32-below",
+        "telemetry/int32-above",
+        "telemetry/float32-wrong-type",
+        "telemetry/float64-wrong-type"
+      ],
+      "host": "python",
+      "installer": "a186fdabc9fdf87b077e37615a649b0fb7e71ae0de9c3f384ad20eaec57e97e4",
+      "ir": "1e51ac57a03d63748ec13c83bfdf3cc6d74301f5a520d415f6171fcb04e4a04f",
+      "model": "58f2832ec99258809147d58c7cc2a1feb296252ad502f2500e018daf276e93bc",
+      "module": "lean_telemetry",
+      "observation": "8ff21bc251ec26e5245f4f01c030057bab301f7e6fc02e1708fd35cfec545a4e",
+      "positives": {
+        "python/array/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "python/array/ordinary-source/parameter": [
+          "telemetry/array",
+          "telemetry/empty-array",
+          "telemetry/nested-array"
+        ],
+        "python/array/ordinary-source/result": [
+          "telemetry/array",
+          "telemetry/empty-array",
+          "telemetry/nested-array"
+        ],
+        "python/bool/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "python/bool/ordinary-source/parameter": [
+          "telemetry/bool"
+        ],
+        "python/bool/ordinary-source/result": [
+          "telemetry/bool"
+        ],
+        "python/bytes/ordinary-source/parameter": [
+          "telemetry/bytes",
+          "telemetry/empty-bytes"
+        ],
+        "python/bytes/ordinary-source/result": [
+          "telemetry/bytes",
+          "telemetry/empty-bytes"
+        ],
+        "python/float32/ordinary-source/parameter": [
+          "telemetry/float32-finite",
+          "telemetry/float32-zero",
+          "telemetry/float32-negative-zero",
+          "telemetry/float32-subnormal",
+          "telemetry/float32-largest",
+          "telemetry/float32-positive-infinity",
+          "telemetry/float32-negative-infinity",
+          "telemetry/float32-nan"
+        ],
+        "python/float32/ordinary-source/result": [
+          "telemetry/float32-finite",
+          "telemetry/float32-zero",
+          "telemetry/float32-negative-zero",
+          "telemetry/float32-subnormal",
+          "telemetry/float32-largest",
+          "telemetry/float32-positive-infinity",
+          "telemetry/float32-negative-infinity",
+          "telemetry/float32-nan"
+        ],
+        "python/float64/ordinary-source/parameter": [
+          "telemetry/float64-finite",
+          "telemetry/float64-zero",
+          "telemetry/float64-negative-zero",
+          "telemetry/float64-subnormal",
+          "telemetry/float64-largest",
+          "telemetry/float64-positive-infinity",
+          "telemetry/float64-negative-infinity",
+          "telemetry/float64-nan"
+        ],
+        "python/float64/ordinary-source/result": [
+          "telemetry/float64-finite",
+          "telemetry/float64-zero",
+          "telemetry/float64-negative-zero",
+          "telemetry/float64-subnormal",
+          "telemetry/float64-largest",
+          "telemetry/float64-positive-infinity",
+          "telemetry/float64-negative-infinity",
+          "telemetry/float64-nan"
+        ],
+        "python/int/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "python/int/ordinary-source/parameter": [
+          "telemetry/signed-large"
+        ],
+        "python/int/ordinary-source/result": [
+          "telemetry/signed-large"
+        ],
+        "python/int16/ordinary-source/parameter": [
+          "telemetry/int16-wrap",
+          "telemetry/int16-zero"
+        ],
+        "python/int16/ordinary-source/result": [
+          "telemetry/int16-wrap",
+          "telemetry/int16-zero"
+        ],
+        "python/int32/ordinary-source/parameter": [
+          "telemetry/int32-wrap",
+          "telemetry/int32-zero"
+        ],
+        "python/int32/ordinary-source/result": [
+          "telemetry/int32-wrap",
+          "telemetry/int32-zero"
+        ],
+        "python/int64/ordinary-source/parameter": [
+          "telemetry/i64-wrap"
+        ],
+        "python/int64/ordinary-source/result": [
+          "telemetry/i64-wrap"
+        ],
+        "python/int8/ordinary-source/parameter": [
+          "telemetry/int8-wrap",
+          "telemetry/int8-zero"
+        ],
+        "python/int8/ordinary-source/result": [
+          "telemetry/int8-wrap",
+          "telemetry/int8-zero"
+        ],
+        "python/nat/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "python/nat/ordinary-source/parameter": [
+          "telemetry/exact-large",
+          "telemetry/zero"
+        ],
+        "python/nat/ordinary-source/result": [
+          "telemetry/exact-large",
+          "telemetry/zero"
+        ],
+        "python/record/ordinary-source/parameter": [
+          "telemetry/record"
+        ],
+        "python/record/ordinary-source/result": [
+          "telemetry/record"
+        ],
+        "python/string/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "python/string/ordinary-source/parameter": [
+          "telemetry/text",
+          "telemetry/empty-text"
+        ],
+        "python/string/ordinary-source/result": [
+          "telemetry/text",
+          "telemetry/empty-text"
+        ],
+        "python/uint16/ordinary-source/parameter": [
+          "telemetry/uint16-wrap",
+          "telemetry/uint16-zero"
+        ],
+        "python/uint16/ordinary-source/result": [
+          "telemetry/uint16-wrap",
+          "telemetry/uint16-zero"
+        ],
+        "python/uint32/ordinary-source/parameter": [
+          "telemetry/dependency",
+          "telemetry/exact-large",
+          "telemetry/zero",
+          "telemetry/array"
+        ],
+        "python/uint32/ordinary-source/result": [
+          "telemetry/dependency"
+        ],
+        "python/uint64/ordinary-source/parameter": [
+          "telemetry/u64-wrap"
+        ],
+        "python/uint64/ordinary-source/result": [
+          "telemetry/u64-wrap"
+        ],
+        "python/uint8/ordinary-source/parameter": [
+          "telemetry/uint8-wrap",
+          "telemetry/uint8-zero"
+        ],
+        "python/uint8/ordinary-source/result": [
+          "telemetry/uint8-wrap",
+          "telemetry/uint8-zero"
+        ],
+        "python/unit/ordinary-source/parameter": [
+          "telemetry/unit"
+        ],
+        "python/unit/ordinary-source/result": [
+          "telemetry/unit"
+        ]
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "version": "3.11.18"
+    },
+    "ruby": {
+      "archive": {
+        "bytes": 50130432,
+        "path": "archives/telemetry-corpus-1.0.0-x86_64-linux.gem",
+        "sha256": "54cf5eb41002c77ed755542a250284887389139344ff5402877580eb109b1292"
+      },
+      "caller": "c623b3337409f9adc40e077f7ef0d02fb33ac813f50a9e9d35855a18f3c088ec",
+      "cases": 62,
+      "errors": [
+        "telemetry/negative-nat",
+        "telemetry/overflow-u32",
+        "telemetry/bool-as-number",
+        "telemetry/bad-nested",
+        "telemetry/bad-record",
+        "telemetry/wrong-bytes",
+        "telemetry/wrong-boolean",
+        "telemetry/overflow-u64",
+        "telemetry/uint8-below",
+        "telemetry/uint8-above",
+        "telemetry/uint16-below",
+        "telemetry/uint16-above",
+        "telemetry/int8-below",
+        "telemetry/int8-above",
+        "telemetry/int16-below",
+        "telemetry/int16-above",
+        "telemetry/int32-below",
+        "telemetry/int32-above",
+        "telemetry/float32-wrong-type",
+        "telemetry/float64-wrong-type"
+      ],
+      "host": "ruby",
+      "installer": "a186fdabc9fdf87b077e37615a649b0fb7e71ae0de9c3f384ad20eaec57e97e4",
+      "ir": "1e51ac57a03d63748ec13c83bfdf3cc6d74301f5a520d415f6171fcb04e4a04f",
+      "model": "58f2832ec99258809147d58c7cc2a1feb296252ad502f2500e018daf276e93bc",
+      "module": "LeanBridge::Telemetry",
+      "observation": "02cfb28cc723fba29037143901fe139d8c3ff8ce04d188b5d6d255ef22071322",
+      "positives": {
+        "ruby/array/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "ruby/array/ordinary-source/parameter": [
+          "telemetry/array",
+          "telemetry/empty-array",
+          "telemetry/nested-array"
+        ],
+        "ruby/array/ordinary-source/result": [
+          "telemetry/array",
+          "telemetry/empty-array",
+          "telemetry/nested-array"
+        ],
+        "ruby/bool/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "ruby/bool/ordinary-source/parameter": [
+          "telemetry/bool"
+        ],
+        "ruby/bool/ordinary-source/result": [
+          "telemetry/bool"
+        ],
+        "ruby/bytes/ordinary-source/parameter": [
+          "telemetry/bytes",
+          "telemetry/empty-bytes"
+        ],
+        "ruby/bytes/ordinary-source/result": [
+          "telemetry/bytes",
+          "telemetry/empty-bytes"
+        ],
+        "ruby/float32/ordinary-source/parameter": [
+          "telemetry/float32-finite",
+          "telemetry/float32-zero",
+          "telemetry/float32-negative-zero",
+          "telemetry/float32-subnormal",
+          "telemetry/float32-largest",
+          "telemetry/float32-positive-infinity",
+          "telemetry/float32-negative-infinity",
+          "telemetry/float32-nan"
+        ],
+        "ruby/float32/ordinary-source/result": [
+          "telemetry/float32-finite",
+          "telemetry/float32-zero",
+          "telemetry/float32-negative-zero",
+          "telemetry/float32-subnormal",
+          "telemetry/float32-largest",
+          "telemetry/float32-positive-infinity",
+          "telemetry/float32-negative-infinity",
+          "telemetry/float32-nan"
+        ],
+        "ruby/float64/ordinary-source/parameter": [
+          "telemetry/float64-finite",
+          "telemetry/float64-zero",
+          "telemetry/float64-negative-zero",
+          "telemetry/float64-subnormal",
+          "telemetry/float64-largest",
+          "telemetry/float64-positive-infinity",
+          "telemetry/float64-negative-infinity",
+          "telemetry/float64-nan"
+        ],
+        "ruby/float64/ordinary-source/result": [
+          "telemetry/float64-finite",
+          "telemetry/float64-zero",
+          "telemetry/float64-negative-zero",
+          "telemetry/float64-subnormal",
+          "telemetry/float64-largest",
+          "telemetry/float64-positive-infinity",
+          "telemetry/float64-negative-infinity",
+          "telemetry/float64-nan"
+        ],
+        "ruby/int/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "ruby/int/ordinary-source/parameter": [
+          "telemetry/signed-large"
+        ],
+        "ruby/int/ordinary-source/result": [
+          "telemetry/signed-large"
+        ],
+        "ruby/int16/ordinary-source/parameter": [
+          "telemetry/int16-wrap",
+          "telemetry/int16-zero"
+        ],
+        "ruby/int16/ordinary-source/result": [
+          "telemetry/int16-wrap",
+          "telemetry/int16-zero"
+        ],
+        "ruby/int32/ordinary-source/parameter": [
+          "telemetry/int32-wrap",
+          "telemetry/int32-zero"
+        ],
+        "ruby/int32/ordinary-source/result": [
+          "telemetry/int32-wrap",
+          "telemetry/int32-zero"
+        ],
+        "ruby/int64/ordinary-source/parameter": [
+          "telemetry/i64-wrap"
+        ],
+        "ruby/int64/ordinary-source/result": [
+          "telemetry/i64-wrap"
+        ],
+        "ruby/int8/ordinary-source/parameter": [
+          "telemetry/int8-wrap",
+          "telemetry/int8-zero"
+        ],
+        "ruby/int8/ordinary-source/result": [
+          "telemetry/int8-wrap",
+          "telemetry/int8-zero"
+        ],
+        "ruby/nat/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "ruby/nat/ordinary-source/parameter": [
+          "telemetry/exact-large",
+          "telemetry/zero"
+        ],
+        "ruby/nat/ordinary-source/result": [
+          "telemetry/exact-large",
+          "telemetry/zero"
+        ],
+        "ruby/record/ordinary-source/parameter": [
+          "telemetry/record"
+        ],
+        "ruby/record/ordinary-source/result": [
+          "telemetry/record"
+        ],
+        "ruby/string/ordinary-source/field": [
+          "telemetry/record"
+        ],
+        "ruby/string/ordinary-source/parameter": [
+          "telemetry/text",
+          "telemetry/empty-text"
+        ],
+        "ruby/string/ordinary-source/result": [
+          "telemetry/text",
+          "telemetry/empty-text"
+        ],
+        "ruby/uint16/ordinary-source/parameter": [
+          "telemetry/uint16-wrap",
+          "telemetry/uint16-zero"
+        ],
+        "ruby/uint16/ordinary-source/result": [
+          "telemetry/uint16-wrap",
+          "telemetry/uint16-zero"
+        ],
+        "ruby/uint32/ordinary-source/parameter": [
+          "telemetry/dependency",
+          "telemetry/exact-large",
+          "telemetry/zero",
+          "telemetry/array"
+        ],
+        "ruby/uint32/ordinary-source/result": [
+          "telemetry/dependency"
+        ],
+        "ruby/uint64/ordinary-source/parameter": [
+          "telemetry/u64-wrap"
+        ],
+        "ruby/uint64/ordinary-source/result": [
+          "telemetry/u64-wrap"
+        ],
+        "ruby/uint8/ordinary-source/parameter": [
+          "telemetry/uint8-wrap",
+          "telemetry/uint8-zero"
+        ],
+        "ruby/uint8/ordinary-source/result": [
+          "telemetry/uint8-wrap",
+          "telemetry/uint8-zero"
+        ],
+        "ruby/unit/ordinary-source/parameter": [
+          "telemetry/unit"
+        ],
+        "ruby/unit/ordinary-source/result": [
+          "telemetry/unit"
+        ]
+      },
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "version": "3.3.12"
+    }
+  },
+  "library": "telemetry",
+  "log": "eee94bfd94ed12ad9ebf517f5d536f362bc72ec8b487d1bbda472cd0955500b7",
+  "model": "58f2832ec99258809147d58c7cc2a1feb296252ad502f2500e018daf276e93bc",
+  "oracle": "57d693058655afd6a8f11f0b29e444fefd567ea7904a138caa05e7a7c3cf4d9f",
+  "product": "c601940973e36c37c08b118f29538180f435b2ae",
+  "python312": "not-observed",
+  "receipt": "f1f83ee8750c76a25e030b670e12f2046dbd328da24181d9c53c43921140730d",
+  "route": "ordinary-source",
+  "runs": "790bb6586337820e71212535b46ac9d6bae5eabe884689ab4b65239fef896b92",
+  "scope": "successor-scripted-oracle-primary-installations",
+  "source": "de98b839a979eb9018022a8ee37d216b4b09c66f6516c13ea07d55b09ba5b0fb",
+  "verifier": "5aacc062c03e49ce9e27353113e48e0623754a48"
+}

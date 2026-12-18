@@ -1,0 +1,326 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "d34d7f07dda553d6e9b8f80df72954127c898bab9edc8734e02b4e71fa28f882",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 121485387,
+    "conclusion": "failure",
+    "digest": "sha256:2cadce6d4ba49c8d04d330d4b474ace56e91bfdbc1b6662639e7cfd6d38fc5ae",
+    "upload": 16161414484
+  },
+  "job": 147414039821,
+  "log": "6bab68ef61d00f7ad77b4715576e247766766880704ad4dfad51414b06fb7d11",
+  "originals": {
+    "first": {
+      "report": "3c0a2741ea8229f42e89ecbab3d6f7c0e4b094269fc0ef55f8736ba56edf641b",
+      "tap": "a7756ca688719359f7095b8e127347ff7353d45f856a676f3ff7c89a5978f258"
+    },
+    "second": {
+      "report": "3c0a2741ea8229f42e89ecbab3d6f7c0e4b094269fc0ef55f8736ba56edf641b",
+      "tap": "b1aa3bb0b204efbc9bd303f80e40bff7f084a3dd3b1a55009c819f29d4ea3a20"
+    }
+  },
+  "positions": {
+    "identity": {
+      "callback": {
+        "export": "lean:Callables.callUInt32",
+        "position": "parameter",
+        "type": "bridge:Callbackc76efe1884eeff08ff2b"
+      },
+      "closure": {
+        "export": "lean:Callables.makeUInt32",
+        "position": "result",
+        "type": "bridge:Callbackea2c714cebe6af1d7b38"
+      }
+    },
+    "scope": [
+      {
+        "callback": "bridge:Callback931987aafb5308e9a820",
+        "export": "lean:Callables.callUnit",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "unit"
+      },
+      {
+        "callback": "bridge:Callback5272f47d734dd6084c84",
+        "export": "lean:Callables.callBool",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bool"
+      },
+      {
+        "callback": "bridge:Callback0e0d243321303c4e3467",
+        "export": "lean:Callables.callUInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint8"
+      },
+      {
+        "callback": "bridge:Callback12d0a4d2faf5830bea02",
+        "export": "lean:Callables.callUInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint16"
+      },
+      {
+        "callback": "bridge:Callbackc76efe1884eeff08ff2b",
+        "export": "lean:Callables.callUInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint32"
+      },
+      {
+        "callback": "bridge:Callback272eeb7fcf3a55a24156",
+        "export": "lean:Callables.callUInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "uint64"
+      },
+      {
+        "callback": "bridge:Callbackf6b41be2f0afb9d9d403",
+        "export": "lean:Callables.callInt8",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int8"
+      },
+      {
+        "callback": "bridge:Callbackd6d7f3ef67424f037ac6",
+        "export": "lean:Callables.callInt16",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int16"
+      },
+      {
+        "callback": "bridge:Callbackcfdf8fc0cfcb8dbddec6",
+        "export": "lean:Callables.callInt32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int32"
+      },
+      {
+        "callback": "bridge:Callback3bc1e3b299615aa0a532",
+        "export": "lean:Callables.callInt64",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int64"
+      },
+      {
+        "callback": "bridge:Callbackf2af9db3bda87ab235db",
+        "export": "lean:Callables.callNat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "nat"
+      },
+      {
+        "callback": "bridge:Callback9e0e17189d3014ffbe68",
+        "export": "lean:Callables.callInt",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "int"
+      },
+      {
+        "callback": "bridge:Callback7c279d57771a0e012074",
+        "export": "lean:Callables.callFloat32",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float32"
+      },
+      {
+        "callback": "bridge:Callback6dbefe0d21494fa5a7e3",
+        "export": "lean:Callables.callFloat",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "float64"
+      },
+      {
+        "callback": "bridge:Callback383fd4bfd18b565afb5b",
+        "export": "lean:Callables.callString",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "string"
+      },
+      {
+        "callback": "bridge:Callback7ef42090fa4f6a20dd32",
+        "export": "lean:Callables.callBytes",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "bytes"
+      },
+      {
+        "callback": "bridge:Callback53a7f8917cce30ed3920",
+        "export": "lean:Callables.callChar",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "char"
+      },
+      {
+        "callback": "bridge:Callbackd172d8f83cabecfa7b7e",
+        "export": "lean:Callables.callUSize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "usize"
+      },
+      {
+        "callback": "bridge:Callback4b25d1908a51a79d16bb",
+        "export": "lean:Callables.callISize",
+        "positions": [
+          "parameter",
+          "result",
+          "callback-parameter",
+          "callback-result"
+        ],
+        "shape": "isize"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 59482831,
+        "path": "archives/callables-1.0.0-wit-wasi.tar.gz",
+        "sha256": "1876d86ef5aba051b3f11ab2d577dd67e73eb03441f61b47bc82f2d4f6dcf094"
+      },
+      "binding": "7f08b811329a7f93cb3b521eac77bcf54d4a8331a4018b66a4448156364db6fb",
+      "component": "fe465b9afe7be5b6bf16326f0651c42dd50dc2bbad785ee644bf6ab407372381",
+      "facts": {
+        "binary": "5c1197546ea5451ebce282dcb557745a0168e237f39d6254c6c319bae4b081c6",
+        "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+        "checks": 4905,
+        "compiler": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "libraries": {
+          "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+          "lib/libcallables_wasmtime.so": "f606a349c39979f40f27648b889aa4b56886720e150562199ba89266de71aef0",
+          "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "result": {
+          "checks": 4905
+        }
+      },
+      "inner": "36c5315faac2348347ad0dcd19d3fa798abab686b4df4951d43b7f86836a2927",
+      "model": "0f6860c6d8b4e76b14eff84ae84d0470f993314a8288795f70e359ac8f9a9a1d",
+      "path": "ordinary-source",
+      "profile": "wit-wasi",
+      "receipt": "a390d3f64ba16f1f754bec7ecdd4f17da83434f7fc96327701a1e472ebba19f6",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "7118d79fb88b73d146c051cbd7ba5e5af18b4335a4a208e1afdc0ce1c4a95092"
+    },
+    {
+      "archive": {
+        "bytes": 59498938,
+        "path": "archives/callables-1.0.0-wit-wasi.tar.gz",
+        "sha256": "86b5f880903d55d39b931e99dbf057b53844ea1e9de364f494d1ef765791f739"
+      },
+      "binding": "2a429547fe0caed271b3329e0e924223bbdabe4b415743b0494445490ce92227",
+      "component": "db32fabd3a5cccda692fe202339fdd7d1f6594cf8d4199620c9bc4d2c4f376ce",
+      "facts": {
+        "binary": "5c1197546ea5451ebce282dcb557745a0168e237f39d6254c6c319bae4b081c6",
+        "caller": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+        "checks": 4905,
+        "compiler": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+        "libraries": {
+          "lib/libcallables.so": "f73afd5bda60091fcf5446ac808de3b919ff26986c90a35a2c041fcc327a8226",
+          "lib/libcallables_wasmtime.so": "203908c87f590924903d6bb5bccaaa874808afddc2462f2b0c7e89ee2ce69418",
+          "lib/libcomponent_70529187269721ee540b.so": "4fcbbfa89ffaaecff5ea31845cd0f18f3751fc3e616fddd023106410f52859f1",
+          "lib/liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+          "lib/libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "lib/libwasmtime.so": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+        },
+        "result": {
+          "checks": 4905
+        }
+      },
+      "inner": "37638b4747b44ce9c051bb695e7aaddf853163b3fad2f13b08e2eac92b424cf1",
+      "model": "0cdeb01ebba10b7b381d869ac6418e6f266a7e9f4e07701a2ca662f97432eb41",
+      "path": "reviewed-ir",
+      "profile": "wit-wasi",
+      "receipt": "cb0fe68a6c0a8334059c32eb21bd554e56e96a9aa7395032c6a8fb6c2d0ae881",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "5f0f15d4049c6de4062741ddc0a3555f65f794fff5d5d9e7b2e0ad7caf8e568b"
+    }
+  ],
+  "run": 48047995329,
+  "schemaVersion": 1,
+  "scope": "installed-native-wit-corpus",
+  "sources": {
+    "ordinary-source": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c",
+    "reviewed-ir": "9f4a1434212de51d2bea7f5cae5540258a1d7dc910eb2624de6494574248d93c"
+  },
+  "suite": "wit-callables",
+  "test": "610d12b947d50c56856c37abb6e41a1da3284fcc7597430a0e484450966ee2e3",
+  "verifier": "31bb6605c2f8e20db4951368bc2340dd3603b5cf"
+}

@@ -1,0 +1,841 @@
+{
+  "replay": {
+    "attempt": 1,
+    "job": 151349054649,
+    "log": "04c05ead16f3410e5935d9b641141cb9d56ff278165e35eef79a13967a727e5e",
+    "receipt": "8efe0ed33aa421d2fc5f9f00adcb9ef603f3c775b6f15e970d57aeb4f90ddd19",
+    "run": 49198158121,
+    "upload": {
+      "bytes": 4941,
+      "digest": "sha256:c7d136841704ce0e3bf56e34c6d9a6771c6b8973662bf3d44eb21addf1484554",
+      "id": 16711651074
+    },
+    "verifier": "831e043d38ca633805d62d35b110188ba3fc989e"
+  },
+  "result": {
+    "candidate": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+    "captures": {
+      "ordinary-source": {
+        "first": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51621498,
+                "path": "archives/recursive-1.0.0.jar",
+                "sha256": "9f4530a4ba901b566c2df8da43ae01624bca20a1b0da1b3528d78dcba63a01a2"
+              },
+              {
+                "bytes": 619,
+                "path": "archives/recursive-1.0.0.pom",
+                "sha256": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7"
+              }
+            ]
+          },
+          "author": "4c0e0122ffe83f0605bb08532e37b54cc8f3b8301953d7ff8c3e96307fc5c835",
+          "binding": "b6f5d1f1b299ddb2588791a91453719a449e5dcc36add94a6ddca6e9a9c7cc34",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "766c3f20fe9ad7a3554a66f0e53d3ddcc84a501d84163c60fe31a8a2dd4a2dce",
+          "model": "1d20607e5077ff2d8259083e475bbf2772a4b84451038b6a22c434a0001b2cff",
+          "output": "60c760d9cc87607d78b98e687320371ad2290f9ce2a3c8a9df743a6864b62638",
+          "pass": "first",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "30232873da38b00089295a34593fe5e96f059d4f76ff6ddb49fcde7f786b52fa",
+          "review": null,
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "maven"
+          ],
+          "tree": "b3dd46b773fb7ffaaf58207b7896b0675495516e5c6e8d8814e697043a6a78ab"
+        },
+        "second": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51621498,
+                "path": "archives/recursive-1.0.0.jar",
+                "sha256": "9f4530a4ba901b566c2df8da43ae01624bca20a1b0da1b3528d78dcba63a01a2"
+              },
+              {
+                "bytes": 619,
+                "path": "archives/recursive-1.0.0.pom",
+                "sha256": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7"
+              }
+            ]
+          },
+          "author": "3d105a9c806bf48c9153b1f7b898b065dfc6570a4ce3aa2a3289eac37e7f5110",
+          "binding": "b6f5d1f1b299ddb2588791a91453719a449e5dcc36add94a6ddca6e9a9c7cc34",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "766c3f20fe9ad7a3554a66f0e53d3ddcc84a501d84163c60fe31a8a2dd4a2dce",
+          "model": "1d20607e5077ff2d8259083e475bbf2772a4b84451038b6a22c434a0001b2cff",
+          "output": "7cceff777c8c34f44f299b0b2050919ff815fc5fe8343b7e2af6da86331210e8",
+          "pass": "second",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "30232873da38b00089295a34593fe5e96f059d4f76ff6ddb49fcde7f786b52fa",
+          "review": null,
+          "route": "ordinary-source",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "maven"
+          ],
+          "tree": "b3dd46b773fb7ffaaf58207b7896b0675495516e5c6e8d8814e697043a6a78ab"
+        }
+      },
+      "reviewed-ir": {
+        "first": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51627074,
+                "path": "archives/recursive-1.0.0.jar",
+                "sha256": "879666811dd2a78741b16fdb21d21ce692fd2ca40b8141238d355aab22cbd121"
+              },
+              {
+                "bytes": 619,
+                "path": "archives/recursive-1.0.0.pom",
+                "sha256": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7"
+              }
+            ]
+          },
+          "author": "7262eb897bd750d6163754b9bf4972393bee428c4c324ad2ec1bf333133e82ae",
+          "binding": "3acdf8c8da408fc6705d2838b80da8d6920bede47a79672ed9674777980b91ea",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "ef794e7676cae811896b77d822e6cd3f079e46066a3fcabfedeeb39647a4a22a",
+          "model": "731ad1d7610881a7494fd5abb84f112bdb4ec1e7807053b59b7aa1b5fb5d84c8",
+          "output": "02f5423de85a2de72d302d521b2ed01076862336ff1bd191495aed0c4231f97f",
+          "pass": "first",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "ea9fe25181b315a76b7574361a8217a89ed6fd854e96915e4f4a2c89c30c3c8f",
+          "review": "7e9a6b7e08de56aa8921798e0170af918c341d36d2bf74f293025de6485596c5",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "maven"
+          ],
+          "tree": "f2f840085b90afbf8855afa2c1886ac76500d92732c94337793952ac3c565fc0"
+        },
+        "second": {
+          "archives": {
+            "maven": [
+              {
+                "bytes": 51627074,
+                "path": "archives/recursive-1.0.0.jar",
+                "sha256": "879666811dd2a78741b16fdb21d21ce692fd2ca40b8141238d355aab22cbd121"
+              },
+              {
+                "bytes": 619,
+                "path": "archives/recursive-1.0.0.pom",
+                "sha256": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7"
+              }
+            ]
+          },
+          "author": "dbf7cac3f6d53ec8f7485c9d1c5ea712d20652a490cb6f2c9a29d8694df0a866",
+          "binding": "3acdf8c8da408fc6705d2838b80da8d6920bede47a79672ed9674777980b91ea",
+          "cache": {
+            "directory": null,
+            "policy": "off"
+          },
+          "config": "ef794e7676cae811896b77d822e6cd3f079e46066a3fcabfedeeb39647a4a22a",
+          "model": "731ad1d7610881a7494fd5abb84f112bdb4ec1e7807053b59b7aa1b5fb5d84c8",
+          "output": "3a17da188def9ade797f0f0a5eb8db0252017fb21a902f1793be7c2686658ac8",
+          "pass": "second",
+          "product": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+          "receipt": "ea9fe25181b315a76b7574361a8217a89ed6fd854e96915e4f4a2c89c30c3c8f",
+          "review": "7e9a6b7e08de56aa8921798e0170af918c341d36d2bf74f293025de6485596c5",
+          "route": "reviewed-ir",
+          "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+          "targets": [
+            "maven"
+          ],
+          "tree": "f2f840085b90afbf8855afa2c1886ac76500d92732c94337793952ac3c565fc0"
+        }
+      }
+    },
+    "comparison": "18bbe51eba1aa659f068b05ceb1d0b7ade883775dd11d96d018e57c9ac85e6e8",
+    "hosted": {
+      "attempt": 1,
+      "job": 151345732370,
+      "run": 49197146192,
+      "uploads": {
+        "ordinary-source": {
+          "bytes": 104272289,
+          "digest": "sha256:ecf859bb687b54a4c1210ebdcb8b279f45ab29144f23aad361ccdc4f2adb2c0a",
+          "id": 16710889425
+        },
+        "reviewed-ir": {
+          "bytes": 104429383,
+          "digest": "sha256:9f5952a06c12f7a6951ed5a65f2883f48705ee612b07c8418b60eab6ce58a4d9",
+          "id": 16711665869
+        }
+      }
+    },
+    "inputs": {
+      "inputs": "3f2ef200c072475b632c9194edb796ea927b35d8b25e9d77f23db8533cd879e0",
+      "review": "7e9a6b7e08de56aa8921798e0170af918c341d36d2bf74f293025de6485596c5",
+      "sites": [
+        {
+          "declaration": "lean:Recursive.envelope",
+          "member": "tree",
+          "position": "field",
+          "record": "lean:Recursive.Envelope",
+          "shape": "recursive"
+        }
+      ],
+      "trees": [
+        "b3dd46b773fb7ffaaf58207b7896b0675495516e5c6e8d8814e697043a6a78ab",
+        "f2f840085b90afbf8855afa2c1886ac76500d92732c94337793952ac3c565fc0"
+      ]
+    },
+    "log": "d30fdac3d02d1146eceb3eb30bc36a5e01e3008803be5bed87efdaca9a1a29b7",
+    "routes": {
+      "ordinary-source": {
+        "facades": {
+          "Api": "093bddcbee3ada329a87f28ed2fa79e5639c7ff96fc4d678a9c5876d09c20126",
+          "Envelope": "1adb2a381105c10e977302feffbce03382feaae51410c9908833c5f2c30f0411",
+          "Tree": "d5a6a6e1dedbec75834a7aadd01518e6a48573d761254771f5e0dd923df5039d",
+          "TreeBranch": "b95cdd3ebcd60bd003c1c0bfe88ee32c62ff1f4ac3349ceda94fce44f33ca20a",
+          "kotlin/Api": "657bb53f719756b57805189a51e06ef3cb2ffd2b7b8f618df46b456fb65b67a0",
+          "kotlin/Envelope": "208f8ad31a2c93bc562e0cd0ddce49f7c53b1c2b228ab36d24a1566866a6fe9f",
+          "kotlin/Tree": "9ee3e16f25a7e11a89a48786711ca3c88383c4149c01d20617639d5390fedca9",
+          "kotlin/TreeBranch": "99534ec2d78b6fc1d5012ed388bd6c7702f6ada1ccae4a38d03117fb85ac5406"
+        },
+        "group": "974e45babe6ef68ed7d3d262533f0c9679aeaafada196b6fcfdb477632141152",
+        "semantic": {
+          "binding": "b6f5d1f1b299ddb2588791a91453719a449e5dcc36add94a6ddca6e9a9c7cc34",
+          "model": "1d20607e5077ff2d8259083e475bbf2772a4b84451038b6a22c434a0001b2cff",
+          "observations": {
+            "java": {
+              "classes": {
+                "classes/Consumer.class": {
+                  "bytes": 3944,
+                  "sha256": "e7384996f7aa3c7322f003a2dd97c95843561f64fd980f3c4b5e6e0ece7d9b82"
+                },
+                "classes/Wire.class": {
+                  "bytes": 10895,
+                  "sha256": "d23e6094ef96737889c075bec9e26e0947d018f2beb6b10bd3ddde6ab9cc721c"
+                },
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                },
+                "package.jar": {
+                  "bytes": 51621498,
+                  "sha256": "9f4530a4ba901b566c2df8da43ae01624bca20a1b0da1b3528d78dcba63a01a2"
+                }
+              },
+              "installed": "2d79d2bc401b04fbedbece2b020aa59587e12fafbc8578531a54b4974db137b8",
+              "libraries": {
+                "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+              },
+              "results": [
+                {
+                  "id": "envelope/depth-0",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "0"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "id": "envelope/depth-12",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "12"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "exception": "IllegalArgumentException",
+                  "id": "envelope/cycle",
+                  "message": "Cyclic copied input",
+                  "recovered": true,
+                  "recovery": {
+                    "integer": "0"
+                  },
+                  "status": "rejected-as-expected"
+                },
+                {
+                  "diagnostics": [
+                    {
+                      "code": "compiler.err.cant.apply.symbol",
+                      "column": 42,
+                      "file": "src/reject-wrong-field.java",
+                      "line": 2,
+                      "message": "kindname.constructor, Envelope, org.leanbridge.recursive.Tree,org.leanbridge.recursive.Tree[][],org.leanbridge.recursive.Option<org.leanbridge.recursive.Tree>,org.leanbridge.recursive.Result<org.leanbridge.recursive.Pair<org.leanbridge.recursive.Tree,org.leanbridge.recursive.Tree>,java.lang.String>,org.leanbridge.recursive.Option<org.leanbridge.recursive.Option<org.leanbridge.recursive.Unit>>, java.lang.String,org.leanbridge.recursive.Tree[][],org.leanbridge.recursive.Option<org.leanbridge.recursive.Tree>,org.leanbridge.recursive.Result<org.leanbridge.recursive.Pair<org.leanbridge.recursive.Tree,org.leanbridge.recursive.Tree>,java.lang.String>,org.leanbridge.recursive.Option<org.leanbridge.recursive.Option<org.leanbridge.recursive.Unit>>, kindname.record, org.leanbridge.recursive.Envelope, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, org.leanbridge.recursive.Tree))"
+                    }
+                  ],
+                  "id": "envelope/wrong-field",
+                  "sourceSha256": "ed0711cea9c6c51c95199e12af433829d969d741e71af88282e24bab1a69cd5f",
+                  "status": "rejected-at-compile-time"
+                }
+              ],
+              "runtimeModules": [
+                "java.base@22.0.2"
+              ],
+              "source": "5005b4fd526573fb59fa096f25f8a2a725e7600f9feae8043e1e7c6de799c5f9",
+              "tools": [
+                "javac 22.0.2",
+                "22.0.2"
+              ]
+            },
+            "kotlin": {
+              "classes": {
+                "classes/ConsumerKt.class": {
+                  "bytes": 6483,
+                  "sha256": "3968237633ebe5533f68fc35d6827008d5206ec50cb799b456a9c11d4c3bdabb"
+                },
+                "classes/META-INF/main.kotlin_module": {
+                  "bytes": 40,
+                  "sha256": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+                },
+                "classes/Wire.class": {
+                  "bytes": 10895,
+                  "sha256": "d23e6094ef96737889c075bec9e26e0947d018f2beb6b10bd3ddde6ab9cc721c"
+                },
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                },
+                "package.jar": {
+                  "bytes": 51621498,
+                  "sha256": "9f4530a4ba901b566c2df8da43ae01624bca20a1b0da1b3528d78dcba63a01a2"
+                }
+              },
+              "installed": "2d79d2bc401b04fbedbece2b020aa59587e12fafbc8578531a54b4974db137b8",
+              "libraries": {
+                "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+              },
+              "results": [
+                {
+                  "id": "envelope/depth-0",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "0"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "id": "envelope/depth-12",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "12"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "exception": "IllegalArgumentException",
+                  "id": "envelope/cycle",
+                  "message": "Cyclic copied input",
+                  "recovered": true,
+                  "recovery": {
+                    "integer": "0"
+                  },
+                  "status": "rejected-as-expected"
+                },
+                {
+                  "diagnostics": [
+                    {
+                      "code": "ARGUMENT_TYPE_MISMATCH",
+                      "column": 35,
+                      "file": "src/reject-wrong-field.kt",
+                      "line": 2,
+                      "message": "Argument type mismatch: actual type is 'String', but 'Tree' was expected."
+                    }
+                  ],
+                  "id": "envelope/wrong-field",
+                  "sourceSha256": "69a8504a81022c7ba782c34af07ccc3ce3a3b6fa65cbf73afd1cce7e3fc74abf",
+                  "status": "rejected-at-compile-time"
+                }
+              ],
+              "runtimeModules": [
+                "java.base@22.0.2"
+              ],
+              "source": "3026591b3a057dd2ee27910e26f7ea6fea32161fcd37ef24aae8b5f9fd92d41c",
+              "tools": [
+                "javac 22.0.2",
+                "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)"
+              ]
+            }
+          },
+          "package": {
+            "artifacts": [
+              {
+                "bytes": 51621498,
+                "path": "archives/recursive-1.0.0.jar",
+                "sha256": "9f4530a4ba901b566c2df8da43ae01624bca20a1b0da1b3528d78dcba63a01a2"
+              },
+              {
+                "bytes": 619,
+                "path": "archives/recursive-1.0.0.pom",
+                "sha256": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7"
+              }
+            ],
+            "ecosystem": "maven",
+            "name": "org.leanbridge:recursive",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "maven",
+            "version": "1.0.0"
+          },
+          "receipt": "30232873da38b00089295a34593fe5e96f059d4f76ff6ddb49fcde7f786b52fa",
+          "sites": [
+            {
+              "declaration": "lean:Recursive.envelope",
+              "member": "tree",
+              "position": "field",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive"
+            }
+          ],
+          "tree": "b3dd46b773fb7ffaaf58207b7896b0675495516e5c6e8d8814e697043a6a78ab"
+        },
+        "trials": [
+          {
+            "original": "3fd4fcdb7ccc9b75e6e4704fc5dc30ff89072f81a76ceb5071265ffa7700d614",
+            "semantic": "b2fb7a3f6f3f62d61704b0220de3f4186b21f7b599bca9271445a7f3f67e7328"
+          },
+          {
+            "original": "e4a3079e123f66a388bc88e2a0b9c84f89f00539825eb9013e8b63de59807729",
+            "semantic": "b2fb7a3f6f3f62d61704b0220de3f4186b21f7b599bca9271445a7f3f67e7328"
+          }
+        ]
+      },
+      "reviewed-ir": {
+        "facades": {
+          "Api": "093bddcbee3ada329a87f28ed2fa79e5639c7ff96fc4d678a9c5876d09c20126",
+          "Envelope": "1adb2a381105c10e977302feffbce03382feaae51410c9908833c5f2c30f0411",
+          "Tree": "d5a6a6e1dedbec75834a7aadd01518e6a48573d761254771f5e0dd923df5039d",
+          "TreeBranch": "b95cdd3ebcd60bd003c1c0bfe88ee32c62ff1f4ac3349ceda94fce44f33ca20a",
+          "kotlin/Api": "703dbd5a928d83b9e4982cc56e9dbf5f49a6da2dd95efe588d7ff742a12aa5d2",
+          "kotlin/Envelope": "208f8ad31a2c93bc562e0cd0ddce49f7c53b1c2b228ab36d24a1566866a6fe9f",
+          "kotlin/Tree": "9ee3e16f25a7e11a89a48786711ca3c88383c4149c01d20617639d5390fedca9",
+          "kotlin/TreeBranch": "99534ec2d78b6fc1d5012ed388bd6c7702f6ada1ccae4a38d03117fb85ac5406"
+        },
+        "group": "1edc4288c065ad48e07f0e66b7ed17b8ba089f88ba5d3268e54565733dfcbcf3",
+        "semantic": {
+          "binding": "3acdf8c8da408fc6705d2838b80da8d6920bede47a79672ed9674777980b91ea",
+          "model": "731ad1d7610881a7494fd5abb84f112bdb4ec1e7807053b59b7aa1b5fb5d84c8",
+          "observations": {
+            "java": {
+              "classes": {
+                "classes/Consumer.class": {
+                  "bytes": 3944,
+                  "sha256": "e7384996f7aa3c7322f003a2dd97c95843561f64fd980f3c4b5e6e0ece7d9b82"
+                },
+                "classes/Wire.class": {
+                  "bytes": 10895,
+                  "sha256": "d23e6094ef96737889c075bec9e26e0947d018f2beb6b10bd3ddde6ab9cc721c"
+                },
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                },
+                "package.jar": {
+                  "bytes": 51627074,
+                  "sha256": "879666811dd2a78741b16fdb21d21ce692fd2ca40b8141238d355aab22cbd121"
+                }
+              },
+              "installed": "7bc38944bec6d3cfebb0de20a6fd796bda2de843fb58d4e8bb844ef95d3df400",
+              "libraries": {
+                "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+              },
+              "results": [
+                {
+                  "id": "envelope/depth-0",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "0"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "id": "envelope/depth-12",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "12"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "exception": "IllegalArgumentException",
+                  "id": "envelope/cycle",
+                  "message": "Cyclic copied input",
+                  "recovered": true,
+                  "recovery": {
+                    "integer": "0"
+                  },
+                  "status": "rejected-as-expected"
+                },
+                {
+                  "diagnostics": [
+                    {
+                      "code": "compiler.err.cant.apply.symbol",
+                      "column": 42,
+                      "file": "src/reject-wrong-field.java",
+                      "line": 2,
+                      "message": "kindname.constructor, Envelope, org.leanbridge.recursive.Tree,org.leanbridge.recursive.Tree[][],org.leanbridge.recursive.Option<org.leanbridge.recursive.Tree>,org.leanbridge.recursive.Result<org.leanbridge.recursive.Pair<org.leanbridge.recursive.Tree,org.leanbridge.recursive.Tree>,java.lang.String>,org.leanbridge.recursive.Option<org.leanbridge.recursive.Option<org.leanbridge.recursive.Unit>>, java.lang.String,org.leanbridge.recursive.Tree[][],org.leanbridge.recursive.Option<org.leanbridge.recursive.Tree>,org.leanbridge.recursive.Result<org.leanbridge.recursive.Pair<org.leanbridge.recursive.Tree,org.leanbridge.recursive.Tree>,java.lang.String>,org.leanbridge.recursive.Option<org.leanbridge.recursive.Option<org.leanbridge.recursive.Unit>>, kindname.record, org.leanbridge.recursive.Envelope, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, org.leanbridge.recursive.Tree))"
+                    }
+                  ],
+                  "id": "envelope/wrong-field",
+                  "sourceSha256": "ed0711cea9c6c51c95199e12af433829d969d741e71af88282e24bab1a69cd5f",
+                  "status": "rejected-at-compile-time"
+                }
+              ],
+              "runtimeModules": [
+                "java.base@22.0.2"
+              ],
+              "source": "5005b4fd526573fb59fa096f25f8a2a725e7600f9feae8043e1e7c6de799c5f9",
+              "tools": [
+                "javac 22.0.2",
+                "22.0.2"
+              ]
+            },
+            "kotlin": {
+              "classes": {
+                "classes/ConsumerKt.class": {
+                  "bytes": 6483,
+                  "sha256": "3968237633ebe5533f68fc35d6827008d5206ec50cb799b456a9c11d4c3bdabb"
+                },
+                "classes/META-INF/main.kotlin_module": {
+                  "bytes": 40,
+                  "sha256": "59cf74cc67774dd031e7c72da8d63cc5591a6e6794167ccb8010fe1c6e0fab77"
+                },
+                "classes/Wire.class": {
+                  "bytes": 10895,
+                  "sha256": "d23e6094ef96737889c075bec9e26e0947d018f2beb6b10bd3ddde6ab9cc721c"
+                },
+                "dependencies/annotations-13.0.jar": {
+                  "bytes": 17536,
+                  "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+                },
+                "dependencies/kotlin-stdlib-2.2.0.jar": {
+                  "bytes": 1750373,
+                  "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+                },
+                "package.jar": {
+                  "bytes": 51627074,
+                  "sha256": "879666811dd2a78741b16fdb21d21ce692fd2ca40b8141238d355aab22cbd121"
+                }
+              },
+              "installed": "7bc38944bec6d3cfebb0de20a6fd796bda2de843fb58d4e8bb844ef95d3df400",
+              "libraries": {
+                "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+                "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+                "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+                "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+              },
+              "results": [
+                {
+                  "id": "envelope/depth-0",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "0"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "id": "envelope/depth-12",
+                  "independentCopy": true,
+                  "observed": {
+                    "integer": "12"
+                  },
+                  "status": "matched"
+                },
+                {
+                  "exception": "IllegalArgumentException",
+                  "id": "envelope/cycle",
+                  "message": "Cyclic copied input",
+                  "recovered": true,
+                  "recovery": {
+                    "integer": "0"
+                  },
+                  "status": "rejected-as-expected"
+                },
+                {
+                  "diagnostics": [
+                    {
+                      "code": "ARGUMENT_TYPE_MISMATCH",
+                      "column": 35,
+                      "file": "src/reject-wrong-field.kt",
+                      "line": 2,
+                      "message": "Argument type mismatch: actual type is 'String', but 'Tree' was expected."
+                    }
+                  ],
+                  "id": "envelope/wrong-field",
+                  "sourceSha256": "69a8504a81022c7ba782c34af07ccc3ce3a3b6fa65cbf73afd1cce7e3fc74abf",
+                  "status": "rejected-at-compile-time"
+                }
+              ],
+              "runtimeModules": [
+                "java.base@22.0.2"
+              ],
+              "source": "3026591b3a057dd2ee27910e26f7ea6fea32161fcd37ef24aae8b5f9fd92d41c",
+              "tools": [
+                "javac 22.0.2",
+                "info: kotlinc-jvm 2.2.0 (JRE 22.0.2+9)"
+              ]
+            }
+          },
+          "package": {
+            "artifacts": [
+              {
+                "bytes": 51627074,
+                "path": "archives/recursive-1.0.0.jar",
+                "sha256": "879666811dd2a78741b16fdb21d21ce692fd2ca40b8141238d355aab22cbd121"
+              },
+              {
+                "bytes": 619,
+                "path": "archives/recursive-1.0.0.pom",
+                "sha256": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7"
+              }
+            ],
+            "ecosystem": "maven",
+            "name": "org.leanbridge:recursive",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+            "target": "maven",
+            "version": "1.0.0"
+          },
+          "receipt": "ea9fe25181b315a76b7574361a8217a89ed6fd854e96915e4f4a2c89c30c3c8f",
+          "sites": [
+            {
+              "declaration": "lean:Recursive.envelope",
+              "member": "tree",
+              "position": "field",
+              "record": "lean:Recursive.Envelope",
+              "shape": "recursive"
+            }
+          ],
+          "tree": "f2f840085b90afbf8855afa2c1886ac76500d92732c94337793952ac3c565fc0"
+        },
+        "trials": [
+          {
+            "original": "7fd39df77245b280eb9fa677262b2e769f70e1891803d495749dd86d094bdb2c",
+            "semantic": "74a42ebeb20d39dda25da5ff4684e67a9fff84ec9823753a23a914cd12f904c0"
+          },
+          {
+            "original": "196b45d8ee0d9aed6cfebebd4daca4e959c63dede4d0ffc4efcd7ba98d8ecfb1",
+            "semantic": "74a42ebeb20d39dda25da5ff4684e67a9fff84ec9823753a23a914cd12f904c0"
+          }
+        ]
+      }
+    },
+    "schemaVersion": 1,
+    "scope": "installed-java-and-kotlin-recursive-record-fields",
+    "stock": {
+      "ordinary-source": {
+        "java": {
+          "archive": "9f4530a4ba901b566c2df8da43ae01624bca20a1b0da1b3528d78dcba63a01a2",
+          "libraries": {
+            "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+          },
+          "location": "application/package.jar",
+          "modules": [
+            "java.base@22.0.2"
+          ],
+          "pom": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7",
+          "results": [
+            {
+              "id": "envelope/depth-0",
+              "independentCopy": true,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "envelope/depth-12",
+              "independentCopy": true,
+              "observed": {
+                "integer": "12"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "IllegalArgumentException",
+              "id": "envelope/cycle",
+              "message": "Cyclic copied input",
+              "recovered": true,
+              "recovery": {
+                "integer": "0"
+              },
+              "status": "rejected-as-expected"
+            }
+          ],
+          "source": "5005b4fd526573fb59fa096f25f8a2a725e7600f9feae8043e1e7c6de799c5f9"
+        },
+        "kotlin": {
+          "archive": "9f4530a4ba901b566c2df8da43ae01624bca20a1b0da1b3528d78dcba63a01a2",
+          "libraries": {
+            "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+          },
+          "location": "application/package.jar",
+          "modules": [
+            "java.base@22.0.2"
+          ],
+          "pom": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7",
+          "results": [
+            {
+              "id": "envelope/depth-0",
+              "independentCopy": true,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "envelope/depth-12",
+              "independentCopy": true,
+              "observed": {
+                "integer": "12"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "IllegalArgumentException",
+              "id": "envelope/cycle",
+              "message": "Cyclic copied input",
+              "recovered": true,
+              "recovery": {
+                "integer": "0"
+              },
+              "status": "rejected-as-expected"
+            }
+          ],
+          "source": "3026591b3a057dd2ee27910e26f7ea6fea32161fcd37ef24aae8b5f9fd92d41c"
+        }
+      },
+      "reviewed-ir": {
+        "java": {
+          "archive": "879666811dd2a78741b16fdb21d21ce692fd2ca40b8141238d355aab22cbd121",
+          "libraries": {
+            "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+          },
+          "location": "application/package.jar",
+          "modules": [
+            "java.base@22.0.2"
+          ],
+          "pom": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7",
+          "results": [
+            {
+              "id": "envelope/depth-0",
+              "independentCopy": true,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "envelope/depth-12",
+              "independentCopy": true,
+              "observed": {
+                "integer": "12"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "IllegalArgumentException",
+              "id": "envelope/cycle",
+              "message": "Cyclic copied input",
+              "recovered": true,
+              "recovery": {
+                "integer": "0"
+              },
+              "status": "rejected-as-expected"
+            }
+          ],
+          "source": "5005b4fd526573fb59fa096f25f8a2a725e7600f9feae8043e1e7c6de799c5f9"
+        },
+        "kotlin": {
+          "archive": "879666811dd2a78741b16fdb21d21ce692fd2ca40b8141238d355aab22cbd121",
+          "libraries": {
+            "libcomponent_715ae96a00c066a4ae1e.so": "2f1365c82e4d7bf2b9a8f3b1c1ee4a1bdf328f4718425cad3b3b2739e996eb5c",
+            "liblean_bridge_native.so": "ff8ce35cd9582e800e7fc02d0fd693918107851e784e729b30ecf638152958c0",
+            "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+            "librecursive.so": "2b0396fd292983e0fc5baefba136f3371cc61e15a7c2eebe301d27cf8492b52c"
+          },
+          "location": "application/package.jar",
+          "modules": [
+            "java.base@22.0.2"
+          ],
+          "pom": "159abb6a51447f8088b46d2d8481662b0a9613db688efc9478e63b303ab9fbe7",
+          "results": [
+            {
+              "id": "envelope/depth-0",
+              "independentCopy": true,
+              "observed": {
+                "integer": "0"
+              },
+              "status": "matched"
+            },
+            {
+              "id": "envelope/depth-12",
+              "independentCopy": true,
+              "observed": {
+                "integer": "12"
+              },
+              "status": "matched"
+            },
+            {
+              "exception": "IllegalArgumentException",
+              "id": "envelope/cycle",
+              "message": "Cyclic copied input",
+              "recovered": true,
+              "recovery": {
+                "integer": "0"
+              },
+              "status": "rejected-as-expected"
+            }
+          ],
+          "source": "3026591b3a057dd2ee27910e26f7ea6fea32161fcd37ef24aae8b5f9fd92d41c"
+        }
+      }
+    },
+    "verifier": "f2f6a69c109d4bfc821310b274df8ea504b9b942"
+  }
+}

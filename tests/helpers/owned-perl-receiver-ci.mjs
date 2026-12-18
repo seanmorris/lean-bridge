@@ -23,7 +23,7 @@ export const assertOwnedPerlReceiverCi = (workflow, manifest) => {
 	assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(job, /^ {4}timeout-minutes: 90$/mu);
 	assert.match(job, /^ {6}fail-fast: false$/mu);
-	assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assert.deepEqual(job.match(/^ {4}(?:if|continue-on-error):.*$/gmu), ["    if: inputs.suite != 'standalone-resources'"]);
 	assert.deepEqual([...job.matchAll(/^ {10}- (\d+\.\d+\.\d+-(?:un)?threaded)$/gmu)].map(item => item[1])
 		, ["5.36.3-threaded", "5.36.3-unthreaded", "5.38.2-threaded", "5.38.2-unthreaded"]);
 	for(const command of ["npm ci --ignore-scripts --no-audit --no-fund"

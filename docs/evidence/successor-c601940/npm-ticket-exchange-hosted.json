@@ -1,0 +1,2666 @@
+{
+  "candidate": "c601940973e36c37c08b118f29538180f435b2ae",
+  "comparison": "e9f3404d48e1ac752c5bcac72d562794b46b27170ce7acd3256f437bfdfda5d7",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 7927181,
+    "conclusion": "success",
+    "digest": "sha256:5706d25c7a29d7789209964c9639eb6e0abc72fb13bbeff982c6d932964e3007",
+    "job": 150537061565,
+    "run": 48944508993,
+    "suiteConclusion": "success",
+    "upload": 16604588756
+  },
+  "inputs": {
+    "tests/fixtures/onboarding/owned-dotnet-callables/Owned.lean": "4be0ae13abd383c31aad3c50196c7ade2349f3ae45546b3b9a1f8db80e899a18",
+    "tests/helpers/npm-five-installed.mjs": "750250bddd53399afddfebff3db82d0d9f505bf186482793e10dbacbd8b365f4",
+    "tests/helpers/npm-incoming-package.mjs": "ece97f4806dd906a76d49cbe9c84a643aea25f03d75166c186fa2b34c4da4602",
+    "tests/helpers/owned-dotnet-callback-fixture.mjs": "39ba76036afab443ce6cfa4f614c65dc2a9033e805efceee3f5cd65b43f51938"
+  },
+  "log": "d7b5e42eeeb6cf56e4a4b44e315af1d9da36a8d416abf23f7e2e5076e2f369cd",
+  "named": {
+    "comparison": "e9f3404d48e1ac752c5bcac72d562794b46b27170ce7acd3256f437bfdfda5d7",
+    "product": "c601940973e36c37c08b118f29538180f435b2ae",
+    "rows": {
+      "ordinary": {
+        "incoming": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "463ba7a4b8202fa87b93e4334d1f5a692c9779c990eba5e1414cf47dc84c04cc",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                    "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "463ba7a4b8202fa87b93e4334d1f5a692c9779c990eba5e1414cf47dc84c04cc",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                    "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "1c97d3d27e13d2c1580753cd6f16c95ba738313e3818155d340c989975172b32",
+            "node": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "value": 42,
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                  "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "typedEntries": 2,
+              "value": 42,
+              "visits": 2
+            }
+          },
+          "receipt": "5af230fc5b3a64ce69445d5a937b8514561ca0b8cf2457046999a221e2b83e64"
+        },
+        "ticket": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "463ba7a4b8202fa87b93e4334d1f5a692c9779c990eba5e1414cf47dc84c04cc",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                    "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "463ba7a4b8202fa87b93e4334d1f5a692c9779c990eba5e1414cf47dc84c04cc",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                    "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "52e1b1f248cee7981e828729114104d3cf585b4deabcc7e7703a68b6d14ae8e8",
+            "node": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                  "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            }
+          },
+          "receipt": "5af230fc5b3a64ce69445d5a937b8514561ca0b8cf2457046999a221e2b83e64"
+        }
+      },
+      "reviewed": {
+        "incoming": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "1808c5d2997d65e84ddb98a674882433b59a13f1e0bb99d78bb91dcb7632cd4c",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                    "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "1808c5d2997d65e84ddb98a674882433b59a13f1e0bb99d78bb91dcb7632cd4c",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 42,
+                      "visits": 2
+                    },
+                    "react": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    },
+                    "worker": {
+                      "active": 2,
+                      "after": 0,
+                      "baseline": 0,
+                      "expired": 2,
+                      "recovered": true,
+                      "value": 71,
+                      "visits": 2
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                    "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "1c97d3d27e13d2c1580753cd6f16c95ba738313e3818155d340c989975172b32",
+            "node": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "value": 42,
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                  "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "typedEntries": 2,
+              "value": 42,
+              "visits": 2
+            }
+          },
+          "receipt": "48b9ad4b152d7fc761813a1fee142033ea776e8bf09077076e0e32b3f801d019"
+        },
+        "ticket": {
+          "browsers": {
+            "plain": {
+              "assets": [
+                "1808c5d2997d65e84ddb98a674882433b59a13f1e0bb99d78bb91dcb7632cd4c",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "585f111e1c12e6f1c3b351d14e47ca7b9b198788921fac9637634f7261d0ded4",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                    "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            },
+            "react": {
+              "assets": [
+                "1808c5d2997d65e84ddb98a674882433b59a13f1e0bb99d78bb91dcb7632cd4c",
+                "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+              ],
+              "entrySha256": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+              "first": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "framework": [
+                {
+                  "archive": "framework/react-19.2.8.tgz",
+                  "name": "react",
+                  "sha256": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/react-dom-19.2.8.tgz",
+                  "name": "react-dom",
+                  "sha256": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                  "version": "19.2.8"
+                },
+                {
+                  "archive": "framework/scheduler-0.27.0.tgz",
+                  "name": "scheduler",
+                  "sha256": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                  "version": "0.27.0"
+                }
+              ],
+              "relocated": {
+                "chromium": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "151.0.7922.34"
+                },
+                "firefox": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "153.0"
+                },
+                "webkit": {
+                  "observations": {
+                    "page": {
+                      "after": 0,
+                      "argument": 42,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 43,
+                      "seen": 1
+                    },
+                    "react": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    },
+                    "worker": {
+                      "after": 0,
+                      "argument": 71,
+                      "failed": true,
+                      "replies": 1,
+                      "reply": 72,
+                      "seen": 1
+                    }
+                  },
+                  "version": "26.5"
+                }
+              },
+              "resolved": {
+                "direct": {
+                  "owned-aggregates": "1.0.0",
+                  "react": "19.2.8",
+                  "react-dom": "19.2.8"
+                },
+                "packages": {
+                  "@lean-bridge/runtime": {
+                    "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                    "dependencies": {},
+                    "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                    "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                    "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "owned-aggregates": {
+                    "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                    "dependencies": {
+                      "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                    },
+                    "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                    "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                    "version": "1.0.0"
+                  },
+                  "react": {
+                    "archive": "98194e5c2f9003355b8d0f8fbff5ab90970aeaa2fffc98ebeadcfba4ca201a73",
+                    "dependencies": {},
+                    "files": "4078ecfa0f90bf05bc13e1b0c7be734a47690aeadcf79db92848fb0c047e4a4b",
+                    "integrity": "sha512-X+TUmPKkHK9tjGJFXSv8fRWvO5O3Yk4RpxoafVSer7JCbRNLICWzI7kXbwoB7SlkQXzzBB9O9aJkbAI6NyZw2A==",
+                    "version": "19.2.8"
+                  },
+                  "react-dom": {
+                    "archive": "9ed0cce3ae338576db9a90ad85eb24e5b40f6079589b10b9fce9dbaed53104c4",
+                    "dependencies": {
+                      "scheduler": "^0.27.0"
+                    },
+                    "files": "28f4fd17ab9acb57b0b1940cc86cb02d375b5c1eace713f685515be4792246cb",
+                    "integrity": "sha512-cR+7dd1wOJmXDh9xLS5aPGGNGS34Qxxx9SvqDHC6mDdtDCp63bLswu2S8Ye64WfW+aB4vrRc7/JeLbB9xu67fA==",
+                    "version": "19.2.8"
+                  },
+                  "scheduler": {
+                    "archive": "eee584b9bad43f93d70f3e02dd4e564237ad08230b00e4539e1833fc7f6ab0c9",
+                    "dependencies": {},
+                    "files": "bcc10c4b25dd7f705b7910ad6dcef0c05447e3181c41326374240dde7dae0d82",
+                    "integrity": "sha512-/0ujUx49cqCm9HDz6TGpqRrFkse0gfZ4LLnYuSp83NrKTbn+GCkNDB1y6qnonRRqklAqNPNx+Uj8Xi6C98DsqA==",
+                    "version": "0.27.0"
+                  }
+                }
+              }
+            }
+          },
+          "node": {
+            "emitted": "52e1b1f248cee7981e828729114104d3cf585b4deabcc7e7703a68b6d14ae8e8",
+            "node": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                  "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            }
+          },
+          "receipt": "48b9ad4b152d7fc761813a1fee142033ea776e8bf09077076e0e32b3f801d019"
+        }
+      }
+    },
+    "scope": "successor-by-name-npm-exchange",
+    "suite": "ticket",
+    "verifier": "79216ba65f1fdeb16904e1f5ef1f320e17bceba8"
+  },
+  "pair": {
+    "leanSourceSha256": "4be0ae13abd383c31aad3c50196c7ade2349f3ae45546b3b9a1f8db80e899a18",
+    "ordinaryReceiptSha256": "5af230fc5b3a64ce69445d5a937b8514561ca0b8cf2457046999a221e2b83e64",
+    "reviewedReceiptSha256": "48b9ad4b152d7fc761813a1fee142033ea776e8bf09077076e0e32b3f801d019",
+    "runtimeArchive": {
+      "bytes": 1676845,
+      "path": "lean-bridge-runtime-0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482.tgz",
+      "sha256": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776"
+    }
+  },
+  "positions": [
+    "browser-javascript/closure/ordinary-source/callback-parameter",
+    "browser-javascript/closure/reviewed-ir/callback-parameter",
+    "browser-javascript/resource/ordinary-source/callback-parameter",
+    "browser-javascript/resource/ordinary-source/callback-result",
+    "browser-javascript/resource/ordinary-source/parameter",
+    "browser-javascript/resource/ordinary-source/result",
+    "browser-javascript/resource/reviewed-ir/callback-parameter",
+    "browser-javascript/resource/reviewed-ir/callback-result",
+    "browser-javascript/resource/reviewed-ir/parameter",
+    "browser-javascript/resource/reviewed-ir/result",
+    "browser-react/closure/ordinary-source/callback-parameter",
+    "browser-react/closure/reviewed-ir/callback-parameter",
+    "browser-react/resource/ordinary-source/callback-parameter",
+    "browser-react/resource/ordinary-source/callback-result",
+    "browser-react/resource/ordinary-source/parameter",
+    "browser-react/resource/ordinary-source/result",
+    "browser-react/resource/reviewed-ir/callback-parameter",
+    "browser-react/resource/reviewed-ir/callback-result",
+    "browser-react/resource/reviewed-ir/parameter",
+    "browser-react/resource/reviewed-ir/result",
+    "browser-worker/closure/ordinary-source/callback-parameter",
+    "browser-worker/closure/reviewed-ir/callback-parameter",
+    "browser-worker/resource/ordinary-source/callback-parameter",
+    "browser-worker/resource/ordinary-source/callback-result",
+    "browser-worker/resource/ordinary-source/parameter",
+    "browser-worker/resource/ordinary-source/result",
+    "browser-worker/resource/reviewed-ir/callback-parameter",
+    "browser-worker/resource/reviewed-ir/callback-result",
+    "browser-worker/resource/reviewed-ir/parameter",
+    "browser-worker/resource/reviewed-ir/result",
+    "node-javascript/closure/ordinary-source/callback-parameter",
+    "node-javascript/closure/reviewed-ir/callback-parameter",
+    "node-javascript/resource/ordinary-source/callback-parameter",
+    "node-javascript/resource/ordinary-source/callback-result",
+    "node-javascript/resource/ordinary-source/parameter",
+    "node-javascript/resource/ordinary-source/result",
+    "node-javascript/resource/reviewed-ir/callback-parameter",
+    "node-javascript/resource/reviewed-ir/callback-result",
+    "node-javascript/resource/reviewed-ir/parameter",
+    "node-javascript/resource/reviewed-ir/result",
+    "node-typescript/closure/ordinary-source/callback-parameter",
+    "node-typescript/closure/reviewed-ir/callback-parameter",
+    "node-typescript/resource/ordinary-source/callback-parameter",
+    "node-typescript/resource/ordinary-source/callback-result",
+    "node-typescript/resource/ordinary-source/parameter",
+    "node-typescript/resource/ordinary-source/result",
+    "node-typescript/resource/reviewed-ir/callback-parameter",
+    "node-typescript/resource/reviewed-ir/callback-result",
+    "node-typescript/resource/reviewed-ir/parameter",
+    "node-typescript/resource/reviewed-ir/result"
+  ],
+  "rows": [
+    {
+      "binding": "0b46ef9ef1a83606ea4b138e5aab39444fc1017d0711de8ac8ae70dc7f985f6c",
+      "component": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+      "consumers": {
+        "incoming": {
+          "browsers": "e229b99dbfd820ed0043c2aaced08bdb6a4fea51a62a1ee3df72f5cac88f8d6f",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 42,
+                  "visits": 2
+                },
+                "react": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                },
+                "worker": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 42,
+                  "visits": 2
+                },
+                "react": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                },
+                "worker": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 42,
+                  "visits": 2
+                },
+                "react": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                },
+                "worker": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "replay": {
+            "emitted": "1c97d3d27e13d2c1580753cd6f16c95ba738313e3818155d340c989975172b32",
+            "node": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "value": 42,
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                  "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "typedEntries": 2,
+              "value": 42,
+              "visits": 2
+            }
+          },
+          "report": "b3420babeca1088604e17dc81b6c97816125328a95c948cc549c7c6ed9e41b26"
+        },
+        "ticket": {
+          "browsers": "89d535520d1e0d88c8e75075a6697fabc2ce55c17a8d55df7cca8c07088234c0",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "after": 0,
+                  "argument": 42,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 43,
+                  "seen": 1
+                },
+                "react": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                },
+                "worker": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "after": 0,
+                  "argument": 42,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 43,
+                  "seen": 1
+                },
+                "react": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                },
+                "worker": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "after": 0,
+                  "argument": 42,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 43,
+                  "seen": 1
+                },
+                "react": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                },
+                "worker": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "replay": {
+            "emitted": "52e1b1f248cee7981e828729114104d3cf585b4deabcc7e7703a68b6d14ae8e8",
+            "node": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "83238246a4eeef3eafc5377a37e268ace7555faced643fdcf0c795eb2fb7a7bc",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "73612e96ac546ed8d11c1fa7afd314b949014dfe0667209810773ca079f7de01",
+                  "integrity": "sha512-itruE/+2ORDD2PS3ggifW75gknNleshXGDrVvBvbh5vf+HvP/HW/wmb04BGrEWYxRO+LIifHX9Eo7Ha4L2dBCA==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            }
+          },
+          "report": "a7945f9a9c656104725fd7df174303f5288484157bd5dd5b18897622da863698"
+        }
+      },
+      "contract": {
+        "construct": "bridge:Callback60ed36c479633deb92ea",
+        "factory": "bridge:Callbacka7d8ed1bfbfe73e8f63d",
+        "incoming": "bridge:Callback8888ca73758942c958fd",
+        "placements": [
+          "resource/parameter",
+          "resource/result",
+          "resource/callback-parameter",
+          "resource/callback-result",
+          "closure/callback-parameter"
+        ],
+        "ticket": "lean:Owned.Ticket"
+      },
+      "core": "463ba7a4b8202fa87b93e4334d1f5a692c9779c990eba5e1414cf47dc84c04cc",
+      "declarations": "b2bfab0e4bbaaee5429fd9cf546805bdf79bcc946161e0de014f7332c8022e32",
+      "identity": "97e484cfb651e6f6596ff32d929701131cf4f6c9b687ab954eda5d69f1a7255a",
+      "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+      "receipt": "5af230fc5b3a64ce69445d5a937b8514561ca0b8cf2457046999a221e2b83e64",
+      "reviewed": null,
+      "route": "ordinary",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+      "sourceTree": "b5c8adc31ef74dc7c9da69fd5bd86f0445b5910d0f3c9be9041e8cbb9424262a"
+    },
+    {
+      "binding": "eeb669aee0c080c7b8637224cb647dcfba298398ea655bc22121792f4812c449",
+      "component": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+      "consumers": {
+        "incoming": {
+          "browsers": "e229b99dbfd820ed0043c2aaced08bdb6a4fea51a62a1ee3df72f5cac88f8d6f",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 42,
+                  "visits": 2
+                },
+                "react": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                },
+                "worker": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 42,
+                  "visits": 2
+                },
+                "react": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                },
+                "worker": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 42,
+                  "visits": 2
+                },
+                "react": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                },
+                "worker": {
+                  "active": 2,
+                  "after": 0,
+                  "baseline": 0,
+                  "expired": 2,
+                  "recovered": true,
+                  "value": 71,
+                  "visits": 2
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "replay": {
+            "emitted": "1c97d3d27e13d2c1580753cd6f16c95ba738313e3818155d340c989975172b32",
+            "node": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "value": 42,
+              "visits": 2
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                  "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "active": 2,
+              "after": 0,
+              "baseline": 0,
+              "expired": 2,
+              "recovered": true,
+              "typedEntries": 2,
+              "value": 42,
+              "visits": 2
+            }
+          },
+          "report": "168c8ab66c4cf319507e74569440ccbe7cfe068c616cef2c235b9e21543fcedc"
+        },
+        "ticket": {
+          "browsers": "89d535520d1e0d88c8e75075a6697fabc2ce55c17a8d55df7cca8c07088234c0",
+          "engines": {
+            "chromium": {
+              "observations": {
+                "page": {
+                  "after": 0,
+                  "argument": 42,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 43,
+                  "seen": 1
+                },
+                "react": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                },
+                "worker": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                }
+              },
+              "version": "151.0.7922.34"
+            },
+            "firefox": {
+              "observations": {
+                "page": {
+                  "after": 0,
+                  "argument": 42,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 43,
+                  "seen": 1
+                },
+                "react": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                },
+                "worker": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                }
+              },
+              "version": "153.0"
+            },
+            "webkit": {
+              "observations": {
+                "page": {
+                  "after": 0,
+                  "argument": 42,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 43,
+                  "seen": 1
+                },
+                "react": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                },
+                "worker": {
+                  "after": 0,
+                  "argument": 71,
+                  "failed": true,
+                  "replies": 1,
+                  "reply": 72,
+                  "seen": 1
+                }
+              },
+              "version": "26.5"
+            }
+          },
+          "replay": {
+            "emitted": "52e1b1f248cee7981e828729114104d3cf585b4deabcc7e7703a68b6d14ae8e8",
+            "node": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            },
+            "relocated": true,
+            "resolved": {
+              "direct": {
+                "owned-aggregates": "1.0.0"
+              },
+              "packages": {
+                "@lean-bridge/runtime": {
+                  "archive": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+                  "dependencies": {},
+                  "files": "cfd9cba74eaed8b9b85413f065ebcb2a705710f392ea8d0791f028396020d663",
+                  "integrity": "sha512-KG/AUp2Rei2FSe1oROYI7grIm8bgtLkGB4DTL+tH/GJBT3HKKKCgy1oX2Z0dG34z009w02DNv/Ny31hBgVtj9w==",
+                  "version": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                },
+                "owned-aggregates": {
+                  "archive": "3559779a3129b06452bf913a47a85a094e8b511e934fdd59e99d35d4276bb480",
+                  "dependencies": {
+                    "@lean-bridge/runtime": "0.0.0-abi2.eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482"
+                  },
+                  "files": "20631222abe70a1e34ec3aeae39a916b4b413b35f6affcc0a57194ee05d4302b",
+                  "integrity": "sha512-opRhno1OW1aYkoO9y5k2FSWo+xHVRxrWeN+1W1m8dX8fkvE4IC4EawKWOHQr4VHpAfM3Q1Vfs+9j96qj9EXIIw==",
+                  "version": "1.0.0"
+                }
+              }
+            },
+            "typed": {
+              "after": 0,
+              "argument": 42,
+              "failed": true,
+              "replies": 1,
+              "reply": 43,
+              "seen": 1
+            }
+          },
+          "report": "2c13dff9afb8a840c439e9b0e9e40e89fe4a80d12783eea8697b1d017aee0619"
+        }
+      },
+      "contract": {
+        "construct": "bridge:Callback60ed36c479633deb92ea",
+        "factory": "bridge:Callbacka7d8ed1bfbfe73e8f63d",
+        "incoming": "bridge:Callback8888ca73758942c958fd",
+        "placements": [
+          "resource/parameter",
+          "resource/result",
+          "resource/callback-parameter",
+          "resource/callback-result",
+          "closure/callback-parameter"
+        ],
+        "ticket": "lean:Owned.Ticket"
+      },
+      "core": "1808c5d2997d65e84ddb98a674882433b59a13f1e0bb99d78bb91dcb7632cd4c",
+      "declarations": "c011433d4e0184a7ef3c243d5306b1af6d47279d8b63b8b6302d4c9bdcf5d8df",
+      "identity": "a1e4ba2b17c1465b4f765ee7e80fdd735b58d05b8b8ff3622b7b0065e87d8484",
+      "main": "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95",
+      "receipt": "48b9ad4b152d7fc761813a1fee142033ea776e8bf09077076e0e32b3f801d019",
+      "reviewed": "c86ece6672ed18f836d489ecf829f440e21b3c4a9cd464418eb4ce783921284e",
+      "route": "reviewed",
+      "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+      "runtimeIdentity": "eb027e35652e66044607decb8d8e7bebb251d320571aa1a8af7178a231311482",
+      "sourceTree": "e2d3f58852f4297944fe10382ee35d7c0079683e47fc6ca3ff1ba5c9851387f5"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "successor-installed-by-name-npm-ticket",
+  "sources": {
+    "incoming": {
+      "calls.d.mts": "a238ab6f147373caa74ed8269f02ba5e1218b91c5329ed3e14d8a642196493b7",
+      "calls.mjs": "050218315f3c6e4805d12c276ec6cef62694b1ba2eec3b8d99515c315614bb10",
+      "observer.mjs": "aa0116bad442b8d501c54c68a089e4873381b0b9309f1c2f691e4d6f464f0997",
+      "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+      "typed.mts": "d1069c6dcb1a67c89358cbc94fb79f2da26db07fd2050b12520c031567b8b2ca",
+      "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+    },
+    "ticket": {
+      "calls.d.mts": "aaee2fdd995dfd2639f52dbf20eb18f71968eecf1fc03f87bd04b4cdb7f8f70f",
+      "calls.mjs": "c0ae10412809d752d19dc1647d519542474fcf0169d28c168716fac5ca8e949a",
+      "observer.mjs": "aa0116bad442b8d501c54c68a089e4873381b0b9309f1c2f691e4d6f464f0997",
+      "page.mjs": "6e7d42f2ecfa4754c80f1d80329c54787a91cc5c83db62270c63018be1ae0b09",
+      "typed.mts": "cadfa950e5c166225c9aae62f1c20e19e7cec5000a4f2eea080f972c07e54ec6",
+      "worker.mjs": "e916d49cdd522d1f549603c1e33a738b5fd381ad95597d28df0d19cdc3ec635b"
+    }
+  },
+  "suite": "ticket",
+  "toolchain": {
+    "compiler": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "node": "v22.23.5",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  },
+  "verifier": "79216ba65f1fdeb16904e1f5ef1f320e17bceba8"
+}

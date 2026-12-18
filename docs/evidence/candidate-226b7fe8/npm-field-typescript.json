@@ -1,0 +1,711 @@
+{
+  "base": "4d645df6ba59c365ca627aef475eb3c98f5dff7f5c2d043f325f0df2c47bab86",
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "hosted": {
+    "artifact": {
+      "apiDigest": "sha256:42e14ac89314abb07629def14f010f1fc440a5444eb7eac26daa4f7089364c50",
+      "bytes": 34185673,
+      "createdAt": "2026-12-08T07:15:30Z",
+      "expiresAt": "2027-01-07T07:15:27Z",
+      "id": 16144842395,
+      "name": "candidate-npm-fields-226b7fe8db2bfef130b0587bcfabd9b218e1f759-9bb9be3084e9d1a17c8a6597a2133af660360ed1",
+      "sha256": "42e14ac89314abb07629def14f010f1fc440a5444eb7eac26daa4f7089364c50"
+    },
+    "createdAt": "2026-12-08T06:34:24Z",
+    "event": "create",
+    "job": {
+      "completedAt": "2026-12-08T07:15:34Z",
+      "id": 147263486665,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "Installed list, compound, alias, variant and recursive fields",
+      "runnerGroup": "GitHub Actions",
+      "runnerName": "GitHub Actions 1000085647",
+      "startedAt": "2026-12-08T06:34:28Z"
+    },
+    "repository": "seanmorris/lean-bridge",
+    "runAttempt": 1,
+    "runId": 48003335612,
+    "updatedAt": "2026-12-08T07:15:35Z",
+    "url": "https://github.com/seanmorris/lean-bridge/actions/runs/48003335612",
+    "workflow": ".github/workflows/candidate-npm-corpus.yml"
+  },
+  "results": {
+    "aliases": [
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "3b1d3d5505bb524ef4fa86d6f1f83f8fa7b70481a3b4ea3d6755a96b7ad78467",
+        "declarationsSha256": "47e790aebf53443d29fd79fe056f1634a751e216f7265ca8e12099a83ed69447",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "5184ff3a0400d9e10003baff686ee9cc85f5e3c4636f21995af0fee3d5419ad5",
+        "fields": [
+          {
+            "field": "count",
+            "method": "packet",
+            "record": "lean:Aliases.Packet",
+            "shape": "alias",
+            "type": {
+              "id": "lean:Aliases.Count",
+              "kind": "named"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "b87d903b311de2a77678820fed65e8424d3719efec61bbc7686242ce49bcbe09",
+        "node": "v22.23.5",
+        "path": "ordinary-source",
+        "receiptSha256": "47f09b61fa1e9e5a3bd1927758a05c17ac8f188ba1926ede7bac5dc5226b4b5b",
+        "result": [
+          {
+            "field": "count",
+            "method": "packet",
+            "recovered": true,
+            "rejected": true,
+            "shape": "alias",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "464259edb11f2073cd238410ee0e7d2c7bb58a83a5c8e6343d949052fc02ae82",
+        "tsc": "Version 5.9.3"
+      },
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "cf6e26832f130b8380eec9f0fdecca6885fe328e86e706aa1796b8e9daa2bff1",
+        "declarationsSha256": "74fe42ec15bd2662133a70983bef68c20a19bcb45f84f14431e8df30acfea77e",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "5184ff3a0400d9e10003baff686ee9cc85f5e3c4636f21995af0fee3d5419ad5",
+        "fields": [
+          {
+            "field": "count",
+            "method": "packet",
+            "record": "lean:Aliases.Packet",
+            "shape": "alias",
+            "type": {
+              "id": "lean:Aliases.Count",
+              "kind": "named"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "39396730a5be2674f8116e1e9ca06c0d9d4d178930415032e410114e6ced7b87",
+        "node": "v22.23.5",
+        "path": "reviewed-ir",
+        "receiptSha256": "40c647289eea8a3ee535ed93dbf0eab287c16c36eda15151e43aebcfbb727e07",
+        "result": [
+          {
+            "field": "count",
+            "method": "packet",
+            "recovered": true,
+            "rejected": true,
+            "shape": "alias",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "464259edb11f2073cd238410ee0e7d2c7bb58a83a5c8e6343d949052fc02ae82",
+        "tsc": "Version 5.9.3"
+      }
+    ],
+    "compounds": [
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "6a5da725f5e70b3de3cc57fc0a6731380df2e9a350ad7a417925dca3737e67f9",
+        "declarationsSha256": "c9ebd0c685284134ead24631277532c37249c8c8727f60a71c45838aa2a3b8d7",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "0d770031455c119fbfb69313a08b24daa189afc7b972ada64b7fdb5c830110e4",
+        "fields": [
+          {
+            "field": "choice",
+            "method": "transform",
+            "record": "lean:Compounds.Packet",
+            "shape": "option",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "nat"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            }
+          },
+          {
+            "field": "nested",
+            "method": "transform",
+            "record": "lean:Compounds.Packet",
+            "shape": "result",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "kind": "primitive",
+                              "name": "uint32"
+                            },
+                            {
+                              "kind": "primitive",
+                              "name": "unit"
+                            }
+                          ],
+                          "constructor": "tuple",
+                          "kind": "apply"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "result",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "nat"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "result",
+              "kind": "apply"
+            }
+          },
+          {
+            "field": "products",
+            "method": "transform",
+            "record": "lean:Compounds.Packet",
+            "shape": "tuple",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "bool"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "char"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "tuple",
+              "kind": "apply"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "8228867d0faf2132aa0a8c4886b52e826af382891b0fc7e82c94986133a43aa3",
+        "node": "v22.23.5",
+        "path": "ordinary-source",
+        "receiptSha256": "67e841cb2222fc7f3871edd8753fca46152a9f22ce00afbb08b0c84e4e58e9af",
+        "result": [
+          {
+            "field": "choice",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "option",
+            "valid": 2
+          },
+          {
+            "field": "nested",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "result",
+            "valid": 2
+          },
+          {
+            "field": "products",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "tuple",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "95495bc322ebe48394fead20044d547ebfce1ce41aeb9c49e4b18d2f3873a567",
+        "tsc": "Version 5.9.3"
+      },
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "47a88e9cd6755e57e9e814d7b2e74da4d3088ab9c4c0f9e4c41e39bc99899cca",
+        "declarationsSha256": "a30367a51bfcbe80bfe26f69ba4251e0bd23a3e8c79540b59770e16e50122ff3",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "0d770031455c119fbfb69313a08b24daa189afc7b972ada64b7fdb5c830110e4",
+        "fields": [
+          {
+            "field": "choice",
+            "method": "transform",
+            "record": "lean:Compounds.Packet",
+            "shape": "option",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "nat"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "unit"
+                        }
+                      ],
+                      "constructor": "tuple",
+                      "kind": "apply"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "result",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            }
+          },
+          {
+            "field": "nested",
+            "method": "transform",
+            "record": "lean:Compounds.Packet",
+            "shape": "result",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "kind": "primitive",
+                              "name": "uint32"
+                            },
+                            {
+                              "kind": "primitive",
+                              "name": "unit"
+                            }
+                          ],
+                          "constructor": "tuple",
+                          "kind": "apply"
+                        },
+                        {
+                          "kind": "primitive",
+                          "name": "string"
+                        }
+                      ],
+                      "constructor": "result",
+                      "kind": "apply"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "nat"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "result",
+              "kind": "apply"
+            }
+          },
+          {
+            "field": "products",
+            "method": "transform",
+            "record": "lean:Compounds.Packet",
+            "shape": "tuple",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "string"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                },
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "bool"
+                    },
+                    {
+                      "kind": "primitive",
+                      "name": "char"
+                    }
+                  ],
+                  "constructor": "tuple",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "tuple",
+              "kind": "apply"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "697a6ecc696ef231d6287a77147a4cc80fda428d57d927fdf256968a7cb24583",
+        "node": "v22.23.5",
+        "path": "reviewed-ir",
+        "receiptSha256": "ba3119f6aa812fe98971472745fe0720b285bcf1f5cb4f4af4d8bfbcdf9d6dbe",
+        "result": [
+          {
+            "field": "choice",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "option",
+            "valid": 2
+          },
+          {
+            "field": "nested",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "result",
+            "valid": 2
+          },
+          {
+            "field": "products",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "tuple",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "95495bc322ebe48394fead20044d547ebfce1ce41aeb9c49e4b18d2f3873a567",
+        "tsc": "Version 5.9.3"
+      }
+    ],
+    "lists": [
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "d0a55e252d7e0e4153f915d9cfaa2b10391d3e6f9e73076fe0709134dd943545",
+        "declarationsSha256": "c8365e7868b2626c8f0862785f57009bcbddf93c6170a121ab03565e4aceb8c7",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "bd3a24ac918819b2e766c50a6ecafaafb348df2f1dcc92c18ddc838378e893db",
+        "fields": [
+          {
+            "field": "sequences",
+            "method": "transform",
+            "record": "lean:Lists.Packet",
+            "shape": "list",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "list",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "list",
+              "kind": "apply"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "2294a7392f773d0e646abbf3e22195fe70cdcd3b40392a36ee4c885c5cb7a43d",
+        "node": "v22.23.5",
+        "path": "ordinary-source",
+        "receiptSha256": "c2c757749cd8bef0178ba839805d1c40b2c716cbd0c03d7051182c68162f9a56",
+        "result": [
+          {
+            "field": "sequences",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "list",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "4f2e7aa295259f1e8b644304c2da734cd4a67589c0d15587355f7df6f4ed0b2b",
+        "tsc": "Version 5.9.3"
+      },
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "eee98b8c1a45838a2fcd714b1b54dc5cfc0b669cd3a968dc0f13c515d4e54f42",
+        "declarationsSha256": "f8582515ad7dc433364de6d212dc58ceb64cc72e332c4e190bcf504dd8d1e8f1",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "bd3a24ac918819b2e766c50a6ecafaafb348df2f1dcc92c18ddc838378e893db",
+        "fields": [
+          {
+            "field": "sequences",
+            "method": "transform",
+            "record": "lean:Lists.Packet",
+            "shape": "list",
+            "type": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "uint32"
+                    }
+                  ],
+                  "constructor": "list",
+                  "kind": "apply"
+                }
+              ],
+              "constructor": "list",
+              "kind": "apply"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "a0d9fceb67e51e7bf02d066d995d745a1bdf28f3fb3b83309280b2b0b3895ed7",
+        "node": "v22.23.5",
+        "path": "reviewed-ir",
+        "receiptSha256": "850b00651b4189473cf4a84f0710e9d988a3aa6ad238531a3e2b030543965f28",
+        "result": [
+          {
+            "field": "sequences",
+            "method": "transform",
+            "recovered": true,
+            "rejected": true,
+            "shape": "list",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "4f2e7aa295259f1e8b644304c2da734cd4a67589c0d15587355f7df6f4ed0b2b",
+        "tsc": "Version 5.9.3"
+      }
+    ],
+    "recursive": [
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "243ac879e3b6413f8d5319accc19832560105dcc1f1c6ce23272a7d1ce9bbf06",
+        "declarationsSha256": "81b0bf27b25841dae8bc647361c60ba89a89e2caaec2c5e5d164aae0cc6f7558",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "ee46bda77046d6ccb52bc3b91c908d1c207b1215f4ea774baea508211954d665",
+        "fields": [
+          {
+            "field": "tree",
+            "method": "envelope",
+            "record": "lean:Recursive.Envelope",
+            "shape": "recursive",
+            "type": {
+              "id": "lean:Recursive.TreeAlias",
+              "kind": "named"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "c5ca739d76316e603618d4f7bbe61f6833b3e2f56e75724b7a8e172645495142",
+        "node": "v22.23.5",
+        "path": "ordinary-source",
+        "receiptSha256": "32cd421734d79967b41ae7b767cd394f3104744f97c7872900d4aa0f7f65c83c",
+        "result": [
+          {
+            "field": "tree",
+            "method": "envelope",
+            "recovered": true,
+            "rejected": true,
+            "shape": "recursive",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "da0986d4954f4f29db35e6b376ec611cb59853e1af4d32735b63d66038bff5d8",
+        "tsc": "Version 5.9.3"
+      },
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "7a692c61f7ec0c0960e7d85f663fbbc9e164652b2cdbe2fd4602555e834c5392",
+        "declarationsSha256": "fc90115e1a7361c361826a08c50ce4b9286cc0ddf2c94a8571ea980a2c0b2e52",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "ee46bda77046d6ccb52bc3b91c908d1c207b1215f4ea774baea508211954d665",
+        "fields": [
+          {
+            "field": "tree",
+            "method": "envelope",
+            "record": "lean:Recursive.Envelope",
+            "shape": "recursive",
+            "type": {
+              "id": "lean:Recursive.TreeAlias",
+              "kind": "named"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "0487344219e93c87f102a21fdffab0131d5dd74d985a4b3b5a3e9afb11320a79",
+        "node": "v22.23.5",
+        "path": "reviewed-ir",
+        "receiptSha256": "a1cbb91b5c75acac2f4ca6889b8cb59c56f22888d2adc325fa5825d2849c6175",
+        "result": [
+          {
+            "field": "tree",
+            "method": "envelope",
+            "recovered": true,
+            "rejected": true,
+            "shape": "recursive",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "da0986d4954f4f29db35e6b376ec611cb59853e1af4d32735b63d66038bff5d8",
+        "tsc": "Version 5.9.3"
+      }
+    ],
+    "variants": [
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "02834a795643dbedc2de39739aeba28f47ed31cf2c7aac47ede3bdd05943f187",
+        "declarationsSha256": "2dbbf79612a125f391bb5994e04ffc11cda1c547d6914bce2b260f8158aa1455",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "12c730306fc5c0750af346ade4bec4becc759f58b454221c2db4a8630e515483",
+        "fields": [
+          {
+            "field": "current",
+            "method": "nested",
+            "record": "lean:Variants.Packet",
+            "shape": "variant",
+            "type": {
+              "id": "lean:Variants.Signal",
+              "kind": "named"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "945683198b125e2ec8c726449749ff7bad3102bc39178de3e2aa9c615c87a7c0",
+        "node": "v22.23.5",
+        "path": "ordinary-source",
+        "receiptSha256": "27bc3858152fb4f9c96c65f5f1b2e591241e4fe56fe803addf46124db455f9d0",
+        "result": [
+          {
+            "field": "current",
+            "method": "nested",
+            "recovered": true,
+            "rejected": true,
+            "shape": "variant",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "6bada00fb8a4a8e10b9f83222b13011bb38d57c29651f5ff3460cae258784351",
+        "tsc": "Version 5.9.3"
+      },
+      {
+        "compilerSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+        "component": "1065d3ae403ab1271aab3ac881252165d3b1c38319f838482a8e5a2c7a60d339",
+        "declarationsSha256": "cd823f6c358a1d867f29cdc423a88458deaf3af8ea76bf4051490da1108f459c",
+        "emittedHelper": "8f63819671014b586280b8953261183917675b5454496a8af96225c6b8e319d9",
+        "emittedSha256": "12c730306fc5c0750af346ade4bec4becc759f58b454221c2db4a8630e515483",
+        "fields": [
+          {
+            "field": "current",
+            "method": "nested",
+            "record": "lean:Variants.Packet",
+            "shape": "variant",
+            "type": {
+              "id": "lean:Variants.Signal",
+              "kind": "named"
+            }
+          }
+        ],
+        "helper": "3bf9a189c5077a09887ad9c87e0dca22f362cd520a66c3ae5cb1863c07576609",
+        "ir": "0f9b57f215bf1b56159d9b4cc398dd8c7605bd951b25e815b393769deeb0d9ad",
+        "node": "v22.23.5",
+        "path": "reviewed-ir",
+        "receiptSha256": "00f98444171e4f6b178a6842a34fc88a199400b852b42836340832d5c740ce15",
+        "result": [
+          {
+            "field": "current",
+            "method": "nested",
+            "recovered": true,
+            "rejected": true,
+            "shape": "variant",
+            "valid": 2
+          }
+        ],
+        "runtime": "3084b0fea4dbfb049228c721a7f3a4b3f34e72f2e6b1c0a4b19c07aac7356776",
+        "sourceSha256": "6bada00fb8a4a8e10b9f83222b13011bb38d57c29651f5ff3460cae258784351",
+        "tsc": "Version 5.9.3"
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "npm-installed-collection-fields",
+  "verifier": "9bb9be3084e9d1a17c8a6597a2133af660360ed1"
+}

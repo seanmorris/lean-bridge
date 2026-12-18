@@ -1,0 +1,103 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "990245d904495ab0419e07b5cd7bfa8ac68c460d6d6bc0348610ba8f3ebf8eb6",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 102771872,
+    "conclusion": "failure",
+    "digest": "sha256:adc578f5f3714bfae41394ff333824b87e6462ba19ddd6e50ec1a4ab196ab0c7",
+    "job": 147488683086,
+    "run": 48069626314,
+    "upload": 16171818201
+  },
+  "log": "58ae7b6fe2b9ead29bd7d68182cf45b47b00b1b400e7430c357cf45333c38fbc",
+  "observations": "c76388c39effb646ad4e6a416ed645587c8d4c01e4627c069d19b37c92daebc9",
+  "originals": {
+    "first": {
+      "observations": "c76388c39effb646ad4e6a416ed645587c8d4c01e4627c069d19b37c92daebc9"
+    },
+    "second": {
+      "observations": "c76388c39effb646ad4e6a416ed645587c8d4c01e4627c069d19b37c92daebc9"
+    }
+  },
+  "packages": [
+    {
+      "archive": "6796af7ead3d153d3989d10d0963c328b317a120876d3fbfac6b8646c78f15d7",
+      "component": "bb3ad1b2d7e88780f9fc880dc0691626a2298af4977671c45c074f3aa4e7f22b",
+      "elaboration": "9583961931cf90cfbd654618d00c4434f1e662df469462b028b436e6164cb453",
+      "manifest": "3c3ca229182a07c8cc1b7202e8901569b95e4ec9f205385916e3e903e9b9f179",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "ordinary"
+    },
+    {
+      "archive": "8c5ca2f275ef39fee2527adfa4a00dcbb4f7aa65de827f4a42a34844baf7c6ea",
+      "component": "2747eb44b925d29d7fdfde78e0fa8a6f7efd38f55077f75a43118b882d2a634c",
+      "elaboration": "8be29e4f957a4434d60638b4a0fb28d3404d765dea67826d1ec7269e4c3475ae",
+      "manifest": "bb72d1145d3ac57cdfcf5cd92c9b7f263080778fb57c85c8fbb8fd394c2255a3",
+      "model": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed"
+    }
+  ],
+  "routes": [
+    {
+      "artifacts": [
+        {
+          "bytes": 51310997,
+          "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+          "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+        },
+        {
+          "bytes": 20745,
+          "path": "archives/lean_journal-1.0.0-cp311-cp311-linux_x86_64.whl",
+          "sha256": "6796af7ead3d153d3989d10d0963c328b317a120876d3fbfac6b8646c78f15d7"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "638c0f76dc7a94527092248074b69966cd06359138754d9d7d699275382b6eab",
+      "profile": "native-python-io-v1",
+      "receipt": "fdd9859851811e046806d46cd6e5e0a3ca4ccd7b90569a46ec8ad02c8fb44d5e",
+      "review": null,
+      "route": "ordinary",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "5622e17de5d82ffc1f473141f213b202ae99839cc04b5d511abfe141be990c62"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 51310997,
+          "path": "archives/lean_bridge_host_runtime-1+f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+          "sha256": "8e36cc96aaf5f327ae67e1f83f9f4d22fb369ffb4a582649e24b008c77e59354"
+        },
+        {
+          "bytes": 20786,
+          "path": "archives/lean_journal-1.0.0-cp311-cp311-linux_x86_64.whl",
+          "sha256": "8c5ca2f275ef39fee2527adfa4a00dcbb4f7aa65de827f4a42a34844baf7c6ea"
+        }
+      ],
+      "binding": "a1184ea68d030deb3e6d9adc8293c6551cabbb557724ddf22684345f92a1cb5a",
+      "executed": "21c0b804ddcbdb5354bf4a9ea7c3e3b35d17bb866962ff75785c7c9edc63adef",
+      "profile": "native-python-io-v1",
+      "receipt": "535b039a664c9a5344edbdd377ca20a805fcc892abdf9943ddabd8a6fec2cce3",
+      "review": "4be8cfea5c76a24aa09bd15a13ff3ae0477729ae6d009c46ab12ec90926503f5",
+      "route": "reviewed",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "4b4814aa352c9e9247241512e918d41d6aa86d402d04218523217cce442021c0"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "installed-native-io",
+  "source": "24e2400c59d7f1f9f0b1f22f74a087a75369796f6aab57c8f7f005a4b81a9d0b",
+  "suite": "journal-python311",
+  "target": "pypi",
+  "toolchain": "21543728fead33aca7451b69fe749d48a9f1b85def3c88327457fdc9b646ac21",
+  "verifier": "716ea0bbc64f69dae03ce7e48ab55356c4dfbcca",
+  "versions": {
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "cmake": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "cxx": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "glibc": "glibc 2.39",
+    "lean": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "node": "v22.23.5",
+    "python": "Python 3.11.18"
+  }
+}

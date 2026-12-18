@@ -1,0 +1,137 @@
+{
+  "candidate": "226b7fe8db2bfef130b0587bcfabd9b218e1f759",
+  "comparison": "ad558a56c1ff3ab8a4c1c3019f600f2f8a24c8171534f2670244a3f68424e1e6",
+  "hosted": {
+    "attempt": 1,
+    "bytes": 106825547,
+    "conclusion": "success",
+    "digest": "sha256:d1cb5b87c84f583fc53241af96deff600c11a8102278e2d0177d905397d4bc17",
+    "upload": 16161537518
+  },
+  "job": 147407711247,
+  "log": "1372fc21b25a8dfa2a14451ac9eb9c1d819d01a451ab0ea96f94e56e9926fcaa",
+  "originals": {
+    "first": {
+      "report": "b9bdd8198fc345fb66d0d247908ade2cfce4f226f023379e16ef672616eeb949",
+      "tap": "84e51eec2021b01bf5988a189231a84962335a75623f43ca99131f57a2d2af2a"
+    },
+    "second": {
+      "report": "1e678c196f94fa178eec968aed02ac9159487b1e39918afecefce7811c869790",
+      "tap": "935d12122927587e6e6b365a0e14a7e4ac7bf2794eaeb82df7f17eb8293b23f3"
+    }
+  },
+  "positions": {
+    "scope": [
+      {
+        "export": "lean:Compounds.option_uint32",
+        "field": "choice",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "option"
+      },
+      {
+        "export": "lean:Compounds.tuple_uint32",
+        "field": "products",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "tuple"
+      },
+      {
+        "export": "lean:Compounds.result_uint32",
+        "field": "nested",
+        "positions": [
+          "parameter",
+          "result",
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "result"
+      },
+      {
+        "field": "rows",
+        "positions": [
+          "field"
+        ],
+        "record": "lean:Compounds.Packet",
+        "shape": "array"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "archive": {
+        "bytes": 51540295,
+        "path": "archives/lean-bridge-compounds-api-1.0.0-linux-x86_64.zip",
+        "sha256": "d44b6e0c17d686522456236fbf8db77cb234235019fa4b39ad0d0e7329a67378"
+      },
+      "bindingIr": "09ad8a4e89e577d414fe5fbbe55b0df99eb64528adf521477ab7793847f98c46",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 46123,
+          "weak": 46123
+        },
+        "faults": "15fcd6220329436f1f8bd43dc742812369f0d2896b9ff1a9d70f5c3cd23a0fa5",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "5ea897ccb5b2c5cb1f95b712d3c69e2ce92b759b031b1eff98e2641b56f060d9",
+        "php": "8.3.6",
+        "request": "d6ce4f9f5e096b5f31c9621a489d4b2b6dc430b486ff7c9aae2ec169246c210f",
+        "sources": {
+          "strict": "a047c1a42209c37c75e06965878d60a3134722b533ec4414ffd0fcc545c0d83c",
+          "weak": "f58a062845259eea7c0fd53634a8ab5fd1c5d400653fa70e3824d20b1e6a01a4"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "e5a3f4080f20999abd4bf0f594c6d081071d4737f9713042d17c79b202d16c98",
+      "path": "ordinary-source",
+      "receipt": "dcb5b95df3d783dee94d96dcf1f8f5a4ece5f6391e48f47ca4e368c04d8d6d41",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "6181e6028d5a531003021e5c6ceff0678d9fd3d7374138edd6945635ad3ae1c1"
+    },
+    {
+      "archive": {
+        "bytes": 51550674,
+        "path": "archives/lean-bridge-compounds-api-1.0.0-linux-x86_64.zip",
+        "sha256": "2129bd62b0f31fdd9f9d5b04fa95ecbecb80fee25da00f70fb871a64108bbe7b"
+      },
+      "bindingIr": "be7aab445f5acde4aa22d23f6fd57188a7b316ead37698e79cfbde0ebc28381a",
+      "facts": {
+        "composer": "Composer version 2.7.1 2024-02-09 15:26:28",
+        "counts": {
+          "strict": 46123,
+          "weak": 46123
+        },
+        "faults": "15fcd6220329436f1f8bd43dc742812369f0d2896b9ff1a9d70f5c3cd23a0fa5",
+        "host": "b64619982b3acf737cac1db606aab2ca1b6779b6f341f94eea8450597dcd1291",
+        "inner": "92d92a87933e85a81ef9e1a5819ce5176f11baa4b936536cd24510bd730c61b3",
+        "php": "8.3.6",
+        "request": "efef844b52c16dd29c7a3aec1f079537abfcb1b745bc1fa84dad2480ff7e58a0",
+        "sources": {
+          "strict": "201bbeb5b6ad98b1f11e077a1131892603df96d4f6c410a64cf86ea7659a5f04",
+          "weak": "3792038f2fa443124046e7f32fa9ec1d1740fc542b67c04166fcc85b852be692"
+        },
+        "tool": "5cf51f9912671912136317d889df7a5b8219f2a77f2b311b9a100989106847e2"
+      },
+      "model": "43410c2cf1b94413e3d7663044d79f542508b69982fb2436ad885f6674f4466c",
+      "path": "reviewed-ir",
+      "receipt": "ccfee2fe9026c1337a0589f03487040493a5bbe30183148317a72b0c2d1031f9",
+      "runtime": "f420bc0a5bd5720490e06c3acbb5ab1dd7823169edebe7d0a982fd576129c3a2",
+      "sourceTree": "a41791573509ce7a3b0bf6114311449f14241dd1443455e0f91e0c9b56797b95"
+    }
+  ],
+  "run": 48046144023,
+  "schemaVersion": 1,
+  "scope": "installed-native-php-corpus",
+  "source": "f58a062845259eea7c0fd53634a8ab5fd1c5d400653fa70e3824d20b1e6a01a4",
+  "suite": "php-compounds",
+  "test": "ac05b91728838114119374b6b328978c34dcd7aac345154907afc51446f82c11",
+  "verifier": "85b12e9d9a68070ddf6fa33b10035d242ac7fd01"
+}

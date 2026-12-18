@@ -1,0 +1,105 @@
+name: Exact installed PHP-Wasm record field identity
+on: create
+permissions:
+  contents: read
+jobs:
+  gauge:
+    if: ${{ github.event.ref_type == 'tag' && github.event.ref == format('ci/vo1224-zend-gauge/{0}', github.sha) }}
+    name: Build Workshop and Sidekick twice and run both installed PHP loaders
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    env:
+      CANDIDATE: 226b7fe8db2bfef130b0587bcfabd9b218e1f759
+      CMAKE_BUILD_PARALLEL_LEVEL: "2"
+      LEAN_NUM_THREADS: "1"
+      EMCC_CORES: "1"
+      BINARYEN_CORES: "1"
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            schema
+            config
+            tests/helpers
+            tests/fixtures/candidate-zend-gauge
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+            /docs/evidence/php-wasm-host-record-20261126/reviewed.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: ./candidate/.github/actions/bounded-apt
+      - name: Check frozen inputs and install the PHP 8.4 test host
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C ../verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp package-lock.json ../verifier/package-lock.json
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake composer git jq libgmp-dev libuv1-dev php-cli php-mbstring php-zip pkg-config python3 ripgrep unzip xz-utils zstd
+          if /usr/bin/php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'; then sudo phpdismod -s cli xdebug; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../verifier/node_modules
+          node ../verifier/scripts/build-candidate-zend-gauge.mjs "$PWD" --preflight
+          mkdir "$RUNNER_TEMP/zend-host"
+          npm install --prefix "$RUNNER_TEMP/zend-host" --ignore-scripts --no-audit --no-fund --save-exact php-wasm@0.1.0
+          jq -e '.packages["node_modules/php-wasm"].integrity == "sha512-8mqAUqYugBMT6YR8RC/5K2juvm31zO+KPdWI1Aij6KqFroCoDYSq2tLWTuIpJKx6Nq8o6gnI2jq5yjo3tK62hw=="' "$RUNNER_TEMP/zend-host/package-lock.json"
+          bash scripts/bootstrap-toolchains.sh
+          bash scripts/install-playwright-browsers.sh chromium
+      - name: Build the ordinary standalone Wasm runtime
+        timeout-minutes: 80
+        run: |
+          set -euo pipefail
+          bash scripts/build-lean-link-spike.sh
+          source scripts/env.sh
+          source scripts/lean-runtime-config.sh
+          test -s build/lean-link-spike/lazy/main.wasm
+          {
+            echo "LEAN_BRIDGE_LEAN_PREFIX=$(lean --print-prefix)"
+            echo "LEAN_BRIDGE_JS_EMSDK=$LEAN_WASM_EMSDK"
+            echo "LEAN_BRIDGE_JS_TARGET_RUNTIME=$PWD/build/lean-runtime/$LEAN_WASM_RUNTIME_BUILD_ID"
+            echo "LEAN_BRIDGE_RUNTIME_ROOT=$PWD/build/lean-link-spike/lazy"
+            echo "LEAN_BRIDGE_PHP_WASM_HOST=$RUNNER_TEMP/zend-host/node_modules/php-wasm"
+          } >> "$GITHUB_ENV"
+      - name: Build both relocated pairs and exercise their public imports
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          node_bin=$(dirname "$(command -v node)")
+          source scripts/env.sh
+          export PATH="$node_bin:$PATH"
+          node ../verifier/scripts/build-candidate-zend-gauge.mjs "$PWD" "$GITHUB_WORKSPACE/zend-gauge"
+          out="$GITHUB_WORKSPACE/zend-gauge"
+          cp "$RUNNER_TEMP/zend-host/package-lock.json" "$out/interpreter-lock.json"
+          browser=$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')
+          jq -n --arg candidate "$CANDIDATE" --arg verifier "$GITHUB_SHA" \
+            --arg lean "$(lean --version)" --arg node "$(node --version)" \
+            --arg browser "$("$browser" --version)" --arg composer "$(composer --no-ansi --version)" \
+            --arg emcc "$("$LEAN_BRIDGE_JS_EMSDK/upstream/emscripten/emcc" --version | sed -n '1p')" \
+            '{candidate:$candidate,verifier:$verifier,lean:$lean,node:$node,browser:$browser,composer:$composer,emcc:$emcc}' > "$out/toolchain.json"
+      - name: Retain receipt-verified archives, install locks, and PHP observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: zend-gauge-${{ env.CANDIDATE }}-${{ github.sha }}
+          path: zend-gauge/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

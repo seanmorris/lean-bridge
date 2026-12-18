@@ -1,0 +1,443 @@
+{
+  "aggregatePolicy": {
+    "cycles": "reject",
+    "disposal": "required",
+    "fallback": "none",
+    "ownership": "lease"
+  },
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "workshop@1.0.0",
+    "name": "workshop",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.combined."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:RubyHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.combined",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "combined",
+      "overloadKey": "Station.combined",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "left",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        },
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "right",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "uint32"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.combined",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "f98211fcf632c92db40e8bbad0ca263f4948b8b07832c781c7006f65e11d2346",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Ruby.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.current."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.current",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "current",
+      "overloadKey": "Station.current",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "panel",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "host:meter.Box",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.current",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "f98211fcf632c92db40e8bbad0ca263f4948b8b07832c781c7006f65e11d2346",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.mirror."
+      },
+      "effects": [
+        "fails",
+        "nondeterministic"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.mirror",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "mirror",
+      "overloadKey": "Station.mirror",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "mutability": "write",
+          "name": "meter",
+          "optional": false,
+          "ownership": "lease",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Station.Panel",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.mirror",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "f98211fcf632c92db40e8bbad0ca263f4948b8b07832c781c7006f65e11d2346",
+          "lean-bridge.dev/host-members": [],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Synchronous IO entry Station.switchMeters."
+      },
+      "effects": [
+        "fails",
+        "host-call",
+        "nondeterministic",
+        "reads-resource"
+      ],
+      "failure": {
+        "errors": [
+          "error:IO.Error",
+          "error:RubyHostException"
+        ],
+        "mode": "declared",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Station.switchMeters",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "switch_meters",
+      "overloadKey": "Station.switchMeters",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": {
+            "anchor": null,
+            "scope": "call"
+          },
+          "mutability": "immutable",
+          "name": "panel",
+          "optional": false,
+          "ownership": "borrow",
+          "type": {
+            "id": "lean:Station.Panel",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": {
+          "anchor": null,
+          "scope": "explicit"
+        },
+        "ownership": "lease",
+        "type": {
+          "id": "lean:Station.Panel",
+          "kind": "named"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Station.switchMeters",
+        "extensions": {
+          "lean-bridge.dev/host-imports-sha256": "f98211fcf632c92db40e8bbad0ca263f4948b8b07832c781c7006f65e11d2346",
+          "lean-bridge.dev/host-members": [
+            "LeanBridge.Host.Ruby.Box.read"
+          ],
+          "lean-lang.org/effect": "IO"
+        },
+        "producer": "lean"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiled host-object API for workshop."
+  },
+  "errors": [
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "A synchronous Lean IO failure."
+      },
+      "id": "error:IO.Error",
+      "name": "IOError",
+      "payload": null
+    },
+    {
+      "category": "domain",
+      "documentation": {
+        "details": "",
+        "summary": "An exception raised by a bound Ruby object and propagated through the original Lean IO error."
+      },
+      "id": "error:RubyHostException",
+      "name": "RubyHostException",
+      "payload": null
+    }
+  ],
+  "producers": [
+    {
+      "adapter": "lean-bridge-host-exports",
+      "adapterVersion": 1,
+      "extensions": {},
+      "id": "lean",
+      "tool": "Lean",
+      "toolVersion": "4.32.2"
+    }
+  ],
+  "schemaVersion": 4,
+  "types": [
+    {
+      "aggregate": null,
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A Ruby object with a read method."
+      },
+      "fields": [],
+      "host": {
+        "dynamic": false,
+        "identity": "weak-canonical",
+        "targets": [
+          "ruby"
+        ]
+      },
+      "id": "host:meter.Box",
+      "kind": "resource",
+      "mutability": "write",
+      "name": "Box",
+      "representation": "identity",
+      "resource": {
+        "cycles": "explicit-cut",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "kindId": "resource:meter.Box"
+      },
+      "source": {
+        "declaration": "LeanBridge.Host.Ruby.Box",
+        "extensions": {},
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    },
+    {
+      "aggregate": {
+        "cycles": "reject",
+        "disposal": "required",
+        "fallback": "none",
+        "ownership": "lease"
+      },
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "A closable record holding the original host objects."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Panel.activeMeter."
+          },
+          "mutability": "immutable",
+          "name": "active_meter",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "Field Station.Panel.threshold."
+          },
+          "mutability": "immutable",
+          "name": "threshold",
+          "type": {
+            "kind": "primitive",
+            "name": "uint32"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "The application's reserve sensor."
+          },
+          "mutability": "immutable",
+          "name": "spare_meter",
+          "type": {
+            "id": "host:meter.Box",
+            "kind": "named"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Station.Panel",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Panel",
+      "representation": "owned",
+      "resource": null,
+      "source": {
+        "declaration": "Station.Panel",
+        "extensions": {
+          "lean-bridge.dev/record-constructor": "Station.Panel.mk"
+        },
+        "producer": "lean"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}
