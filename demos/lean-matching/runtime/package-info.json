@@ -1,0 +1,15 @@
+{
+  "name": "@lean-gallery/matching",
+  "digests": {
+    "lean-matching/Matching.lean": "9ec489c31749568a911c2d199818e642aa0e59877a60b9b036dea5942e18b5f3",
+    "lean-matching/lakefile.toml": "2184fa117b46ad72b7663913e376c5725b8bf90b56938d53f764b0b29d4d3427",
+    "lean-matching/lean-bridge.exports.json": "42268af915866481174e3b27ceb9307e3e5d016d63cf95ce5b519ef114743140",
+    "lean-matching/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-matching/runtime/lean-matching.mjs": "8d3e4f798c357f45f4046284f6ce1d845a6e575690895e76e6de6a78b26384a1",
+    "lean-matching/runtime/lean-matching.wasm": "cda166ffa632b328e524d73510143bfb203928bc258c122d0185f894035153a6",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-B_oBBdJw.mjs": "6a5b026937e42ace5dec48f0dd468173ec19e31f55e71792b9f1a54b54aea30d"
+  },
+  "receipt": "73c3d9e7f01b863b5f9fff2d1e1d0c7d87f9d7666c52bec6001173fa9dca0f10",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Matching.Answer. */\nexport interface AnswerInput {\n  readonly \"pairs\": ReadonlyArray<EdgeInput>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n  readonly \"steps\": ReadonlyArray<ReadonlyArray<EdgeInput>>;\n}\n\nexport interface Answer {\n  readonly \"pairs\": ReadonlyArray<Edge>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n  readonly \"steps\": ReadonlyArray<ReadonlyArray<Edge>>;\n}\n\n/** Checked Lean Matching.Edge. */\nexport interface EdgeInput {\n  readonly \"left\": number;\n  readonly \"right\": number;\n}\n\nexport interface Edge {\n  readonly \"left\": number;\n  readonly \"right\": number;\n}\n\n/** Checked Lean Matching.Graph. */\nexport interface Graph extends LeanLease {\n  readonly [leanResource]: \"lean:Matching.Graph\";\n}\n\n/** Checked Lean Matching.Request. */\nexport interface RequestInput {\n  readonly \"graph\": Graph;\n  readonly \"initial\": ReadonlyArray<EdgeInput>;\n}\n\nexport interface Request {\n  readonly \"graph\": Graph;\n  readonly \"initial\": ReadonlyArray<Edge>;\n}\n\n/** Call Matching.graph. */\nexport function graph(arg0: ReadonlyArray<EdgeInput>): Graph;\n\n/** Call Matching.solve. */\nexport function solve(arg0: RequestInput): (Readonly<{ ok: Answer }> | Readonly<{ error: string }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  graph: typeof graph;\n  solve: typeof solve;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}
