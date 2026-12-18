@@ -1,0 +1,35 @@
+# Generated-package gallery
+
+The five package workbenches share a content-addressed JavaScript loader and Wasm runtime. The JSON package record ties the verified npm handoff to the input and bundle hashes. The proof receipt checks Lean sources separately. The browser does not download the compiler, npm archives or other demos.
+
+For HTTP previews on a LAN, browsers may omit Web Crypto. The gallery bundler supplies a portable SHA-256 fallback for the generated loader, and the proof viewer uses the same implementation. Both still compare the actual bytes to their expected digests. Use HTTPS for deployment: a checksum served over HTTP cannot authenticate its own origin.
+
+## Rebuild
+
+Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser runtime, skip the first two commands.
+
+```sh
+npm run bootstrap
+bash scripts/build-lean-runtime.sh
+bash demos/prepare-runtime.sh
+source scripts/env.sh
+export LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)"
+export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
+export LEAN_BRIDGE_BUILD_BACKEND=auto
+for lab in rendezvous ring matching voxel backoff; do
+  bash "demos/lean-$lab/build.sh" --package
+  node --test "demos/lean-$lab/test.mjs"
+done
+npm run demos:site
+npm run site:check
+```
+
+The gallery links its own single-agent runtime in `build/gallery/runtime`. It uses the pinned SDK's side-module ABI and a bounded positive symbol cache. Only use it with resident, non-unloading components. The preparation script checks the before and after source digests and applies the patch to a build copy. It does not edit the SDK or any release input.
+
+Each build prints its private scratch directory under `build/gallery`. It copies the author project, runs the canonical npm builder, verifies the package-set receipt, installs both archives offline in that directory, runs the example, and bundles the installed API with Vite. No registry credentials or uploads are involved. To inspect the installed consumer, run `node example.mjs` from the printed directory.
+
+When the shared runtime changes, rebuild all five together, review the changed hashes and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads and browser behavior without reinstalling the author SDK for each module.
+
+## What is measured
+
+Five unmeasured warm-ups precede 100 alternating matched samples. The timer includes crossing the package boundary. It excludes download, first import, rendering, verification of equal results and worker startup. On the development host a warm Node spot check measured about 12 ms for 1,024 placements, 6.4 ms for 64 history writes, 0.73 ms for matching, 0.55 ms for a traversal and 1.1 ms for 128 retry delays. These are local observations, not browser targets. Investigate a repeatable doubling under the same inputs and hardware.

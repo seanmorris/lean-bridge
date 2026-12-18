@@ -7,7 +7,8 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
 import {
-	renderTypeTable, typeGuideProfiles
+	renderTypeEvidenceBlock, renderTypeTable, typeEvidenceFragment
+	, typeGuideProfiles
 } from "../../scripts/generate-type-docs.mjs";
 import {
 	typeSurfaceCells, validateTypeSurface
@@ -138,19 +139,25 @@ test("complete proof-erasure promotion renders every consumer guide", async () =
 		const source = renderTypeTable({
 			document: proposed, ...contracts
 		}, profiles, "reference/types.md");
-		assert.match(source
-			, /\[Complete hosted direct proof-erasure acceptance\]\(evidence\/direct-proof-erasure-hosted-20261030\/index\.json\)/u
+		// The tested scope is on the evidence page; the guide row links to its block.
+		const block = renderTypeEvidenceBlock({
+			document: proposed, ...contracts
+		}, guide, "proof");
+		assert.match(block
+			, /\[Complete hosted direct proof-erasure acceptance\]\(\.\.\/evidence\/direct-proof-erasure-hosted-20261030\/index\.json\)/u
 			, guide);
-		assert.match(source
+		assert.match(block
 			, /Proof-only parameters, fields, callback arguments and callback results occupy no host slot/u
 			, guide);
 		assert.match(source, /proof-valued export is refused/u, guide);
 		const row = generatedRow(source, "Prop / theorem / proof arguments");
 		assert.ok(row, guide);
+		assert.ok(row.includes(`#${typeEvidenceFragment("proof", guide)})`)
+			, guide);
 		assert.match(row
 			, /Ordinary source: Installed checks passed\. Reviewed IR: Installed checks passed/u
 			, guide);
-		assert.match(row, /Proof-only parameters, fields and synchronous callback positions consume no host storage/u
+		assert.match(block, /Proof-only parameters, fields and synchronous callback positions consume no host storage/u
 			, guide);
 		for(const value of [
 			"erased; no host argument"

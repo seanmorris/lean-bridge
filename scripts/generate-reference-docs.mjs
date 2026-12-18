@@ -15,7 +15,7 @@ import { validateBindingIr } from '../src/binding-ir/contract.mjs';
 import { generateJavaScriptPackage } from '../src/backends/javascript/generate.mjs';
 import { componentScalarTypes, scalarCopyLimit } from '../src/abi/component-scalars.mjs';
 import { cliUsage, cliExitCodes, parseCliArguments } from '../src/cli/contract.mjs';
-import { renderTypeDocuments } from './generate-type-docs.mjs';
+import { renderTypeDocuments, typeEvidencePath } from './generate-type-docs.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../', import.meta.url));
 export const referenceNames = Object.freeze(['cli', 'package-api', 'types', 'algorithms']);
@@ -59,6 +59,46 @@ export function adapterExports(source, filename = 'runtime.mjs')
 	return result;
 }
 
+// Package demos re-export a single verified bundle. Read parameter names from
+// the installed declarations, not the minified JavaScript identifiers.
+const packageExports = async (root, demo, source) => {
+	const file = `runtime/${demo.slug}.mjs`;
+	const folder = path.join(root, 'demos', demo.slug);
+	const info = JSON.parse(await readFile(path.join(folder, 'runtime/package-info.json'), 'utf8'));
+	assert.equal(info.name, '@lean-gallery/' + demo.slug.slice(5));
+	const entry = ts.createSourceFile('runtime.mjs', source, ts.ScriptTarget.Latest, true);
+	assert.equal(entry.parseDiagnostics.length, 0);
+	assert.equal(entry.statements.length, 1);
+	assert.equal(entry.statements[0].getText(entry), `export * from "./${file}";`);
+	const bundle = await readFile(path.join(folder, file), 'utf8');
+	assert.equal(sha256(bundle), info.digests[demo.slug + '/' + file], file);
+	const js = ts.createSourceFile(file, bundle, ts.ScriptTarget.Latest, true);
+	assert.equal(js.parseDiagnostics.length, 0);
+	const names = js.statements.filter(ts.isExportDeclaration).flatMap(statement => {
+		assert.ok(!statement.moduleSpecifier && ts.isNamedExports(statement.exportClause), file);
+		return statement.exportClause.elements.map(item => item.name.text);
+	});
+	const api = ts.createSourceFile('index.d.ts', info.types, ts.ScriptTarget.Latest, true);
+	assert.equal(api.parseDiagnostics.length, 0);
+	const entries = [];
+	for(const item of api.statements)
+	{
+		if(!item.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+		if(ts.isInterfaceDeclaration(item)) continue;
+		assert.ok(ts.isFunctionDeclaration(item) || ts.isClassDeclaration(item), file);
+		const name = item.name.text;
+		if(ts.isClassDeclaration(item))
+			entries.push({ name, signature: name, summary: 'Generated error class.' });
+		else
+		{
+			const args = item.parameters.map(parameter => parameter.name.getText(api));
+			entries.push({ name, signature: `${name}(${args.join(', ')})`, summary: 'Returns ' + inline(item.type.getText(api)) + '.' });
+		}
+	}
+	assert.deepEqual(entries.map(item => item.name).sort(), names.sort(), file);
+	return entries;
+};
+
 /**
  * Verify the receipts used by the catalog against their actual Lean sources.
  *
@@ -86,7 +126,9 @@ export async function algorithmReferences(root = repositoryRoot)
 		const files = await readdir(path.join(root, directory));
 		const benchmark = files.includes('benchmark-workload.mjs') ? 'benchmark-workload.mjs' : 'benchmark.mjs';
 		assert.ok(files.includes(benchmark), `${demo.slug}: missing benchmark source`);
-		algorithms.push({ ...demo, directory, receipt, benchmark, exports: adapterExports(source, directory) });
+		const entries = demo.runtimeKind === 'package'
+			? await packageExports(root, demo, source) : adapterExports(source, directory);
+		algorithms.push({ ...demo, directory, receipt, benchmark, exports: entries });
 	}
 	return algorithms;
 }
@@ -168,7 +210,7 @@ export async function renderReferenceDocuments({
 			, `[Benchmark source](../../${item.directory}/${item.benchmark}) · [Correctness tests](../../${item.directory}/test.mjs)`
 		].join('\n')).join('\n\n')
 	};
-	const documents = { ...typeDocuments.documents };
+	const documents = { ...typeDocuments.documents, [typeEvidencePath]: typeDocuments.evidence };
 	for(const name of referenceNames)
 	{
 		const template = await readFile(path.join(root, 'site/reference', `${name}.md`), 'utf8');

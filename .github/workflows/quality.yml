@@ -2,6 +2,8 @@ name: Core quality contract
 
 on:
   push:
+    branches: [master]
+    tags: ['**']
   pull_request:
   workflow_dispatch:
 
@@ -99,6 +101,7 @@ jobs:
             /schema/
             /scripts/
             /site/
+            /site-smgen/README.md
             /src/
             /tests/
             /docs/
@@ -179,6 +182,7 @@ jobs:
             /schema/
             /scripts/
             /site/
+            /site-smgen/README.md
             /src/
             /tests/
             /docs/

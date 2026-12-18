@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { assertLinkedRecordConversion } from "./linked-record-conversion.mjs";
 import test from "node:test";
 import { readTypeSurface, typeSurfaceCells, validateTypeSurface } from "../../src/adoption/type-surface.mjs";
 import { compileDocumentationPage } from "../../scripts/generate-site-content.mjs";
@@ -232,6 +233,6 @@ test("nested checked-record C# docs state the installed and open boundary", asyn
 		assert.ok(row.includes(`${route}: Installed checks passed (input, result, field)`));
 	assert.ok(row.includes("Not audited (callback input, callback result)"));
 	assert.ok(row.includes(nestedCheckedRecordDotnetConversion));
-	assert.ok(dotnet.includes(nestedCheckedRecordDotnetConversion));
+	await assertLinkedRecordConversion("docs/consume/dotnet.md", dotnet, nestedCheckedRecordDotnetConversion);
 	assert.ok(dotnet.includes(nestedCheckedRecordDotnetField));
 });

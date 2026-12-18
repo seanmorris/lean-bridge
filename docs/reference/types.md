@@ -300,9 +300,9 @@ Strings accept Unicode scalar values and embedded NUL characters. Unpaired UTF-1
 
 ## Collections and resource profiles
 
-Ordinary components accept zero to 32 primitive arguments and one primitive result. They reject collection, record, callback, resource, `IO`, and `Task` signatures before adapter compilation. Public analysis and locked builds compile fresh source interfaces to resolve the actual types first.
+The scalar table covers primitive signatures. Ordinary-source packages are not limited to them: the [full type surface](#full-type-surface) lists copied arrays, Lists, records, variants and synchronous callbacks, and each language guide documents its `IO`, task, iterator and resource packages with their own installed records. A copied call takes at most 32 parameters. Public analysis and locked builds compile fresh source interfaces to resolve the actual types first.
 
-Reviewed package profiles can expose richer APIs. Read that release's generated declarations and the [runtime support reference](../consumers.md); the scalar table does not describe every consumer profile.
+Read a release's generated declarations and the [runtime support reference](../consumers.md) for its exact API; the scalar table does not describe every consumer profile.
 
 ## Verify and continue
 

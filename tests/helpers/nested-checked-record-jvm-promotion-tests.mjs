@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { assertLinkedRecordConversion } from "./linked-record-conversion.mjs";
 import test from "node:test";
 import { readTypeSurface, typeSurfaceCells, validateTypeSurface } from "../../src/adoption/type-surface.mjs";
 import { compileDocumentationPage } from "../../scripts/generate-site-content.mjs";
@@ -219,6 +220,6 @@ test("nested checked-record JVM docs name the accepted boundary", async () => {
 		const row = milestone.split("\n").find(line => line.startsWith("| `Checked record"));
 		assert.ok(row.includes("Installed checks passed (input, result, field)"), path);
 		assert.ok(row.includes(nestedCheckedRecordJvmConversion), path);
-		assert.ok(guide.includes(nestedCheckedRecordJvmConversion), path);
+		await assertLinkedRecordConversion(path, guide, nestedCheckedRecordJvmConversion);
 	}
 });

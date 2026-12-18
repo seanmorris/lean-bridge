@@ -1,0 +1,27 @@
+PRODUCT_NAME: Lean Bridge
+BUILD_JOBS: 2
+SEARCH_ENABLED: 1
+SEARCH_READER: /assets/search.mjs
+PANDOC: ./pandoc-gfm.sh
+OUTPUT_DIR: .work/rendered
+PAGES_DIR: .work/pages
+STATIC_DIR: .work/static
+LLMS:
+  title: Lean Bridge
+  summary: Build and publish a checked Lean library, or call a prepared package from an application.
+  sections:
+    start: { title: Start here }
+    build: { title: Build and publish a Lean package }
+    use: { title: Use a published package }
+    concepts: { title: Concepts }
+    reference: { title: Reference and implementation status }
+    demos: { title: Interactive demos and proofs }
+    contributing: { title: Contributing }
+RSS_FEEDS:
+  docs:
+    path: /rss.xml
+    title: Lean Bridge documentation updates
+    description: Recently revised guides for building, publishing and using Lean packages.
+    link: /docs/
+    language: en
+    limit: 20

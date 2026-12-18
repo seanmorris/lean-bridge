@@ -31,7 +31,7 @@ The build compiles Lean and its C adapter, checks the generated Rust with a pinn
 
 The crate retains the library's and captured Lake dependencies' [source notices](../publishing.md#retain-library-and-dependency-licenses). Set [shared license terms](../publishing.md#declare-license-terms) in `package.license` to populate Cargo's `license` field. Without a declaration, the field remains unset; it never borrows Lean Bridge's MIT license.
 
-This path supports pure copied primitives, nested arrays and Lists, copied records, tagged variants, options, results, binary products and finite recursive values. Synchronous callbacks and returned closures accept those copied values, including recursive trees. Rust receives typed `FnMut` callbacks returning `Result` and owned `LeanClosure` values with automatic `Drop` cleanup. Resource-containing aggregates use the [ownership profile](#export-resource-containing-values). Asynchronous operations remain unsupported. The crate pins `num-bigint` and `sha2`; Cargo resolves them normally, so author checks need network access or a populated Cargo cache. The native libraries are embedded in downstream executables. See [ordinary Rust consumption](../consume/rust.md#ordinary-project-packages), [copied-value acceptance](../evidence/native-rust-20260915.md) and [callable acceptance](../evidence/rust-callables-20260919.md).
+This path supports pure copied primitives, nested arrays and Lists, copied records, tagged variants, options, results, binary products and finite recursive values. Synchronous callbacks and returned closures accept those copied values, including recursive trees. Rust receives typed `FnMut` callbacks returning `Result` and owned `LeanClosure` values with automatic `Drop` cleanup. Resource-containing aggregates use the [ownership profile](#export-resource-containing-values). This copied profile has no asynchronous operations; see [export a task or pull stream](#export-a-task-or-pull-stream). The crate pins `num-bigint` and `sha2`; Cargo resolves them normally, so author checks need network access or a populated Cargo cache. The native libraries are embedded in downstream executables. See [ordinary Rust consumption](../consume/rust.md#ordinary-project-packages), [copied-value acceptance](../evidence/native-rust-20260915.md) and [callable acceptance](../evidence/rust-callables-20260919.md).
 
 Authenticate and distribute the original archive through your controlled release channel. For a registry upload, follow the separate Cargo review below with your crate's coordinates. The preparation commands preserve the supplied lockfile and handle Alpha's optional `.cargo_vcs_info.json`. The unsigned native receipts are not universal transaction authorizations. Check the registry's package size limit before selecting this delivery method: the crate includes a full Lean runtime.
 
@@ -41,7 +41,7 @@ Select your `IO`, `EIO` or `BaseIO` functions in `exports` and [declare their na
 Build with `--target cargo`. The `native-rust-io-v1` component depends on
 the exact shared runtime **without its async feature**. Cargo installs the
 runtime automatically; a synchronous-only consumer does not compile the
-reactor. Publish the exact runtime archive once even if multiple components
+reactor. Use the same verified runtime archive when multiple components
 need it. A real task component enables async on that same version. See
 [calling synchronous IO](../consume/rust.md#call-synchronous-io).
 
@@ -109,7 +109,7 @@ For a Linux x86-64 task release, select Lean declarations by name in `lean-bridg
 
 The build checks the exports against fresh Lean interfaces. `taskExports` must return real Lean tasks. A cursor's next operation must produce a task with explicit exhaustion; its close operation must accept that cursor and return `BaseIO Unit`. To carry application-owned heap resources directly in arguments, results or typed failures, also list their fully qualified Lean names in `resources`. The independent reviewed route uses the same checks.
 
-The `native-rust-task-v1` receipt names **two crates**. The component contains its compiled adapter and public Rust functions. The runtime contains the shared Lean libraries and executor integration; its exact version identifies those bytes and the Rust support code. Verify the full receipt and check the registry's crate-size limit before uploading the runtime. Publish the runtime before the component.
+The `native-rust-task-v1` receipt names **two crates**. The component contains its compiled adapter and public Rust functions. The runtime contains the shared Lean libraries and executor integration; its exact version identifies those bytes and the Rust support code. Verify the full receipt. Before publishing your component, check that the registry already has the exact `lean-bridge-task-runtime` version. Only the crate's authorized maintainers should upload that dependency. If it is missing, coordinate with them or distribute the prepared archives together.
 
 The generated dependency uses Cargo's default registry. If you repackage for a private registry, set the runtime dependency's `registry` explicitly and verify the resulting archives and dependency resolution. An offline [Cargo directory source](https://doc.rust-lang.org/cargo/reference/source-replacement.html#directory-sources) can instead supply the two original checked archives and their ordinary dependencies. The [consumer walkthrough](../consume/rust.md#await-a-task-or-pull-a-stream) shows the resulting API.
 
@@ -270,8 +270,7 @@ The [installed checks](../evidence/rust-structured-callables-20260924.md) compil
 that example from both prepared package paths without author sources or Lean.
 
 Structured callable builds can combine `cargo`, `c` and `cpp`. Every selected
-target must admit the API. Identity-bearing copied fields, higher-order callbacks
-and asynchronous delivery remain unsupported.
+target must admit the API. Identity-bearing copied fields, higher-order callbacks and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 ## Export recursive callbacks and closures
 
@@ -298,7 +297,7 @@ the full recursive and callable signatures before generating Rust or C.
 
 Cargo-only builds produce one crate with embedded native libraries. No public
 C package, GMP or Boost dependency is needed. Recursive callable APIs can also
-target `c`, `cpp` and `pypi`; each selected target must accept the complete API.
+target `c`, `cpp`, `pypi`, `rubygems`, `nuget`, `maven`, `cpan`, `php-native` and `wit-wasi`; each selected target must accept the complete API.
 Consumer Cargo builds compile Rust and link the prepared libraries without Lean
 or C source compilation. Runtime loading is automatic.
 
@@ -307,8 +306,7 @@ Rust borrows exported copied inputs and gives callbacks owned copies. Returned
 release with `close()` or `Drop`. The graph uses depth 128, 262,144 visited nodes,
 16 MiB native-copy and separate Rust conversion-storage budgets per call.
 Same-thread native reentry is bounded to 64 calls; closures share 4,096 identity
-slots. Resource or callable identities inside copied fields and asynchronous
-callbacks remain unsupported.
+slots. Resource or callable identities inside copied fields and asynchronous callbacks are not part of this recursive profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 See the [consumer example](../consume/rust.md#recursive-callback-values) and
 [installed acceptance](../evidence/rust-recursive-callables-20260925.md).
@@ -354,7 +352,7 @@ resource types, sending or sharing resource wrappers between threads, and
 callbacks missing required typed recovery. Runtime checks reject expired
 borrows and post-fork calls. Input transfer requires the explicit contracts below.
 Borrowed results use the [input-anchor contract](#anchor-a-result-to-an-input).
-Asynchronous delivery remains unsupported.
+This ownership profile does not deliver results asynchronously; see [export a task or pull stream](#export-a-task-or-pull-stream).
 
 The adapter enforces depth 128, 262,144 visits and separate 16 MiB Rust/native
 accounting budgets. Each package binds its generated types, lifetime rules,
@@ -383,8 +381,8 @@ uses version 4 and records its input-transfer contract. Packaging regenerates
 the expected signatures and ownership rules before accepting these receipts.
 Packages without transfers keep their existing versions and API.
 
-A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
-Other targets still reject these contracts. No registry publication is part of
+A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
+It accepts these contracts only when every selected target is in that list. No registry publication is part of
 the build command.
 
 ## Anchor a result to an input
@@ -474,8 +472,8 @@ Receiver crates use `owned-rust-v4`, Rust ownership contract version 4, and
 compiled Rust/package receipts version 5. The shared C adapter uses version 6
 and authenticates both receiver and result-anchor descriptors. Receivers also
 work in resource-only APIs with no aggregate, callback or borrowed-result
-capability. C, C++ and Cargo may share a receiver build. Other targets reject
-receiver exports until their projections support them.
+capability. C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI may
+share a receiver build.
 
 ## Package identity and publisher prerequisites
 

@@ -68,11 +68,14 @@ try
 	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 	await page.mouse.down();
 	assert.match(await page.locator("#toggle-motion").textContent(), /Play motion/);
-	const beforeDrag = await body.getAttribute("transform");
+	// Another box can cross A between measuring its bounds and pointerdown.
+	const grabbed = page.locator('.body[aria-pressed="true"]');
+	const label = await grabbed.locator("text").first().textContent();
+	const beforeDrag = await grabbed.getAttribute("transform");
 	await page.mouse.move(box.x + box.width / 2 + 90, box.y + box.height / 2 + 45, { steps: 6 });
-	await page.waitForFunction(previous => globalThis.document.querySelector('[data-body="0"]').getAttribute("transform") !== previous, beforeDrag);
+	await page.waitForFunction(previous => globalThis.document.querySelector('.body[aria-pressed="true"]').getAttribute("transform") !== previous, beforeDrag);
 	assert.equal(await page.locator("#scene").evaluate(node => node.classList.contains("dragging")), true);
-	assert.match(await page.locator("#scene-state").textContent(), /Moving A/);
+	assert.ok((await page.locator("#scene-state").textContent()).includes(`Moving ${label} ·`));
 	await page.mouse.up();
 	assert.equal(await page.locator("#scene").evaluate(node => node.classList.contains("dragging")), false);
 	const paused = await frame();

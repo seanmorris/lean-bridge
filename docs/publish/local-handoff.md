@@ -38,7 +38,7 @@ lean-bridge analyze --project . --check --output build/analysis
 lean-bridge build --project . --target npm --output build/lean-bridge-release
 ```
 
-The build writes the canonical component bundle under `build/lean-bridge-release/bundle`. Check the analysis diagnostics and build result before continuing. The ordinary component's assurance metadata records source relationships and retains its `unverified` state after compilation. Run the [strict theorem check](../lean/proofs-and-assurance.md#check-the-theorem) for your proof before producing the handoff.
+The build writes the canonical component bundle under `build/lean-bridge-release/bundle`. Check the analysis diagnostics and build result before continuing. The bundle records compiler-extracted theorem references in `metadata/lake-entry-exports.json` and leaves the claims in `metadata/assurance.json` empty. Run the [strict theorem check](../lean/proofs-and-assurance.md#check-the-theorem) for your proof before producing the handoff.
 
 ## Reproduce the package
 

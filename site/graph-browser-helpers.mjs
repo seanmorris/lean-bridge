@@ -4,6 +4,7 @@
  * @file
  */
 
+import { beforeMount, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
 
@@ -61,7 +62,7 @@ export const instrumentLifecycle = page => page.addInitScript(() => {
  * @param {string} runtimeUrl Absolute raw runtime module URL.
  * @param {string} prefix C export namespace.
  */
-export const instrumentRuntime = (page, runtimeUrl, prefix) => page.evaluate(async ({ url, name }) => {
+export const instrumentRuntime = (page, runtimeUrl, prefix) => beforeMount(page, async ({ url, name }) => {
 	const runtime = await import(url);
 	const module = await runtime.initRuntime();
 	const handles = new Set();
@@ -92,7 +93,9 @@ export const instrumentRuntime = (page, runtimeUrl, prefix) => page.evaluate(asy
 		return free(pointer);
 	};
 	globalThis.__graphHandles = () => ({
-		live: handles.size, allocations: pointers.size
+		live: handles.size
+		, allocations: pointers.size
+		, wasmLinearMemoryBytes: module.HEAPU8.buffer.byteLength
 		, prepared: audit.prepared, released: audit.released
 		, invalidReleases: audit.invalidReleases, invalidFrees: audit.invalidFrees
 	});
@@ -108,10 +111,7 @@ export const resourceSnapshot = async (page, cdp) => {
 	await settle(page);
 	await cdp.send("HeapProfiler.collectGarbage");
 	const dom = await cdp.send("Memory.getDOMCounters");
-	return { dom, ...await page.evaluate(() => ({
-		handles: globalThis.__graphHandles(), lifecycle: globalThis.__graphLifecycle()
-		, attached: globalThis.document.querySelectorAll("*").length
-	})) };
+	return { dom, ...await exitSnapshot(page), attached: await page.locator("*").count() };
 };
 
 /**

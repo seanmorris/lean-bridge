@@ -82,7 +82,8 @@ const assertCoreQualityBudget = source => {
 	const evidenceBaseline = [
 		"/*", "!/*/", "/.github/", "/acceptance/", "/config/"
 		, "/containers/", "/demos/", "/nix/", "/notices/", "/patches/"
-		, "/poc/", "/schema/", "/scripts/", "/site/", "/src/", "/tests/"
+		, "/poc/", "/schema/", "/scripts/", "/site/", "/site-smgen/README.md"
+		, "/src/", "/tests/"
 		, "/docs/", "!/docs/evidence/*", "/docs/evidence/*.json"
 		, "/docs/evidence/*.md", "/docs/evidence/*.xml"
 		, "/docs/evidence/*/index.json"

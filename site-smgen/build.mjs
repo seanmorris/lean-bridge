@@ -1,0 +1,169 @@
+/**
+ * Build the preview or Pages artifact from allowlisted guides and demos.
+ *
+ * @file
+ */
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { build } from 'vite';
+import { docPages, demos } from '../site/registry.mjs';
+import { normalizeBase } from '../site/paths.mjs';
+import { readBuildContext } from '../site/build-context.mjs';
+import { publishStagedSite } from '../scripts/build-demos-site.mjs';
+import { finishGuides } from './guides.mjs';
+import { assemble } from './inventory.mjs';
+import { discovery, guideDates } from './discovery.mjs';
+import { renderCard } from './browser.mjs';
+
+const project = import.meta.dirname;
+const root = dirname(project);
+const base = normalizeBase(process.env.LEAN_BRIDGE_SITE_BASE);
+const baseUrl = 'https://seanmorris.github.io' + base.slice(0, -1);
+const context = readBuildContext(root);
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 ** 2 });
+context.modified ||= Boolean(git('ls-files', '--others', '--exclude-standard', '--', 'site-smgen'));
+const tracked = new Set(git('ls-files', '-z').split('\0'));
+const destination = process.argv.includes('--pages') ? join(root, 'build/github-pages') : join(project, 'dist');
+await mkdir(dirname(destination), { recursive: true });
+const scratch = await mkdtemp(join(dirname(destination), '.work-'));
+const assets = join(scratch, 'static/assets');
+const output = join(scratch, 'rendered');
+const pages = {
+	'/': { kind: 'home', title: 'Checked Lean, ordinary application code'
+		, summary: 'Prove properties of a Lean library, publish it for other languages and call its functions from your application.' }
+	, '/demos/': { kind: 'gallery', title: 'Verified demos'
+		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs and compare browser benchmarks.' }
+	, '/404/': { kind: 'missing', title: 'Page not found' }
+};
+const navigation = {};
+const revision = context.commit.slice(0, 7) + (context.modified ? ' + local changes' : '');
+
+/** Stage canonical inputs and navigation without copying unregistered files. */
+async function preparePages()
+{
+	for(const demo of demos) pages[demo.canonicalPage] = { ...demo, kind: 'demo' };
+	for(const guide of docPages)
+	{
+		const { route, group, title, section, legacy, source } = guide;
+		const neighbors = {};
+		if(!legacy)
+		{
+			const sections = navigation[group] ??= {};
+			const links = sections[section ?? ''] ??= {};
+			links[route] = guide.navTitle ?? title;
+			const sequence = docPages.filter(item => item.group === group && !item.legacy);
+			const i = sequence.indexOf(guide);
+			neighbors.prev = sequence[i - 1]?.route;
+			neighbors.next = sequence[i + 1]?.route;
+		}
+		if(!tracked.has(source)) throw new Error('Untracked guide: ' + source);
+		pages[route] = { ...guide, kind: 'guide', neighbors
+			, sourceUrl: 'https://github.com/seanmorris/lean-bridge/blob/' + context.commit + '/' + source };
+	}
+	const dates = guideDates(git, docPages);
+	let weight = 0;
+	for(const [route, page] of Object.entries(pages))
+	{
+		const dir = join(scratch, 'pages', route);
+		await mkdir(dir, { recursive: true });
+		const body = page.source ? await readFile(join(root, page.source), 'utf8') : '';
+		if(page.source) page.sourceSha256 = createHash('sha256').update(body).digest('hex');
+		const fields = discovery(route, page, { baseUrl, weight: weight++, dates });
+		const metadata = Object.entries(fields).map(([key, value]) => key + ': ' + JSON.stringify(value));
+		await writeFile(join(dir, 'index.md'), ['---', ...metadata, '---', '', body].join('\n'));
+	}
+}
+
+/** Produce isolated client chunks and server rendering for the demo routes. */
+async function workbenches()
+{
+	const config = { root: project, configFile: false, publicDir: false, base, logLevel: 'warn' };
+	const input = join(project, 'hydrate.mjs');
+	const clientRoot = join(scratch, 'client');
+	await build({ ...config, build: {
+		outDir: clientRoot, emptyOutDir: false
+		, manifest: true, rollupOptions: { input }
+	} });
+	await cp(join(clientRoot, 'assets'), assets, { recursive: true });
+	const manifest = JSON.parse(await readFile(join(clientRoot, '.vite/manifest.json')));
+	const client = manifest['hydrate.mjs'].file;
+	// Include the workbench styles on first paint, even without JavaScript.
+	for(const demo of demos)
+	{
+		const route = demo.slug === 'lean-sweep-and-prune' ? 'sweep' : demo.slug.slice(5);
+		const styles = new Set();
+		/**
+		 * Visit dependencies before including the page styles.
+		 *
+		 * @param key - Vite manifest entry.
+		 */
+		function include(key)
+		{
+			const chunk = manifest[key];
+			for(const dependency of chunk.imports ?? []) include(dependency);
+			for(const file of chunk.css ?? []) styles.add(file);
+		}
+		include('../site/app/routes/' + route + '.tsx');
+		pages[demo.canonicalPage].styles = [...styles];
+	}
+	const server = join(scratch, 'server');
+	await build({ ...config, build: { ssr: join(project, 'render.mjs'), outDir: server, emptyOutDir: false } });
+	const { render } = await import(join(server, 'render.js'));
+	return { client, render };
+}
+
+try
+{
+	await preparePages();
+	const { client, render } = await workbenches();
+	const catalog = join(scratch, 'catalog.json');
+	await writeFile(catalog, JSON.stringify({ base, revision, pages, navigation, client, demos }));
+	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
+	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
+	const guides = docPages.filter(page => !page.legacy).map(({ title, route, group, searchAliases }) =>
+		({ title, route, group, searchAliases }));
+	await build({
+		root: project, configFile: false, publicDir: false, logLevel: 'warn'
+		, define: { 'import.meta.guides': JSON.stringify(guides) }
+		, build: {
+			outDir: assets, emptyOutDir: false
+			, lib: { entry: join(project, 'search.mjs'), formats: ['es'], fileName: () => 'search.mjs' }
+		}
+	});
+	await cp(join(project, 'node_modules/smgen-search/LICENSE'), join(assets, 'smgen-search-LICENSE.txt'));
+	const shared = await readFile(join(root, 'demos/shared/site.css'), 'utf8');
+	const styles = await readFile(join(root, 'site/app/styles.css'), 'utf8');
+	const crumbs = await readFile(join(project, 'breadcrumbs.css'), 'utf8');
+	const css = styles.replace(/^@import .*;$/m, () => shared) + '\n' + crumbs;
+	await writeFile(join(assets, 'site.css'), css);
+	await renderCard(join(assets, 'social.png'), css);
+	execFileSync('php', ['node_modules/smgen/bin/smgen.php', 'build'], {
+		cwd: project, stdio: ['ignore', 'pipe', 'inherit']
+		, env: { ...process.env, BRIDGE_CATALOG: catalog
+			, BASE_URL: baseUrl
+			, SMG_SEARCH: join(project, 'node_modules/.bin/smgen-search')
+			, MIN_NGRAMS: '1', MAX_NGRAMS: '1', BLOOM_ERROR_RATE: '0.0001'
+			, MIN_PREFIX: '3', MAX_PREFIX: '16'
+			, PAGES_DIR: join(scratch, 'pages'), STATIC_DIR: join(scratch, 'static')
+			, OUTPUT_DIR: output, BUILD_JOBS: '2' }
+	});
+	await finishGuides(output, pages, context.commit, tracked);
+	// Read final heading IDs so citations follow the same bookmarks as guide links.
+	execFileSync(process.execPath, [
+		'node_modules/smgen-assistant/bin/smgen-assistant.mjs', 'build'
+		, '--pages', join(scratch, 'pages'), '--output', output
+		, '--config', '.smgen-assistant.yaml', '--base-url', base
+	], { cwd: project, stdio: 'inherit' });
+	for(const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md'])
+		await cp(join(project, 'node_modules/smgen-assistant', file), join(output, '__smgen-assistant', file));
+	await assemble({ output, root, base, context, tracked, render });
+	const staging = scratch + '-ready';
+	await rename(output, staging);
+	await publishStagedSite(staging, destination);
+	console.log('Built', Object.keys(pages).length, 'routes in', destination, 'for', base);
+} finally
+{
+	await rm(scratch, { recursive: true, force: true });
+}

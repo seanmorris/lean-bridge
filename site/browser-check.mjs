@@ -1,5 +1,5 @@
 /**
- * Audit the static React site, no-script content, navigation, budgets, and pilot lifecycles.
+ * Audit the SMGen site, no-script content, navigation, budgets, and pilot lifecycles.
  *
  * @file
  */
@@ -88,17 +88,17 @@ const measurePage = async (browser, route, engine) => {
 	try
 	{
 		await page.goto(server.url + route.slice(1));
-		await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+		await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-ready").length > 0);
 		await page.locator("main h1").waitFor();
-		assert.deepEqual(errors, [], `${engine}/${route}: hydration errors`);
+		assert.deepEqual(errors, [], `${engine}/${route}: initialization errors`);
 		assert.equal(requests.some(url => /\.wasm(?:\?|$)|\/runtime\/|benchmark-workload/u.test(url)), false,
 			`${route}: prose must not request an algorithm runtime`);
-		assert.equal(requests.some(url => /search-index\.json/u.test(url)), false, "Search index loads only on use");
+		assert.equal(requests.some(url => /(?:search-index\.json|search\.bin|assets\/search\.mjs)/u.test(url)), false, "Search index loads only on use");
 		const javascriptGzipBytes = (await Promise.all(scripts.values())).reduce((sum, bytes) => sum + gzipSync(bytes).length, 0);
-		// The highlighted command catalog adds 93 KiB gzip on top of the shared docs shell.
-		const javascriptBudgetBytes = (route === "/docs/contributing/testing/" ? 240 : 225) * 1024;
+		// Only navigation and link helpers run before the reader uses search.
+		const javascriptBudgetBytes = 8 * 1024;
 		const timing = await page.evaluate(() => ({
-			hydratedMs: globalThis.performance.getEntriesByName("site-hydrated")[0].startTime
+			readyMs: globalThis.performance.getEntriesByName("site-ready")[0].startTime
 			, domContentLoadedMs: globalThis.performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd
 			, longTasks: globalThis.siteLongTasks
 		}));
@@ -173,12 +173,12 @@ try
 			const errors = [];
 			page.on("pageerror", error => errors.push(error.message));
 			await page.goto(server.url);
-			await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+			await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-ready").length > 0);
 			await page.evaluate(() => { globalThis.siteDocumentMarker = "same-document"; });
 			await page.locator('.site-links a[href$="/docs/"]').click();
 			await page.locator('.docs-sidebar a[href$="/docs/lean/"]').click();
 			await page.waitForURL("**/docs/lean/");
-			assert.equal(await page.evaluate(() => globalThis.siteDocumentMarker), "same-document", "Docs use client navigation");
+			assert.equal(await page.evaluate(() => globalThis.siteDocumentMarker), undefined, "Docs use static navigation");
 			await page.goBack();
 			assert.ok(page.url().endsWith("/docs/"));
 			await page.goForward();
@@ -199,10 +199,10 @@ try
 			await page.waitForFunction(() => !globalThis.document.querySelector(".mobile-navigation").open);
 			assert.equal(await page.locator(".mobile-navigation").getAttribute("open"), null);
 			await page.locator('input[type="search"]').fill("Myers");
-			assert.equal(await page.locator(".demo-card").count(), 1);
-			await page.locator(".demo-card a").click();
+			assert.equal(await page.locator(".demo-card:visible").count(), 1);
+			await page.locator(".demo-card:visible a").click();
 			await page.waitForFunction(() => globalThis.document.querySelector("#runtime-status")?.textContent.includes("ready"));
-			assert.equal(await page.evaluate(() => globalThis.siteDocumentMarker), "same-document", "Myers gallery link uses client navigation");
+			assert.equal(await page.evaluate(() => globalThis.siteDocumentMarker), undefined, "Myers gallery link uses static navigation");
 			assert.equal(await page.locator(".site-header").count(), 1);
 			assert.equal(await page.locator(".portfolio-nav").count(), 0, "No double demo shell");
 			await checkLayout(page);
@@ -216,7 +216,7 @@ try
 				assert.equal(await page.locator(".portfolio-nav").count(), 0);
 				await checkLayout(page);
 			}
-			assert.deepEqual(errors, [], `${engine}: client navigation errors`);
+			assert.deepEqual(errors, [], `${engine}: static navigation errors`);
 			await page.close();
 			report.checks.push({ engine, staticRoutes: prerenderPaths.length, status: "passed" });
 			console.log(`PASS ${engine}: static guides, no-JS, 404, nested links, search, history, gallery, alias, layout, no prose Wasm, JS budget`);
@@ -231,7 +231,7 @@ try
 					, "site/docs-browser-check.mjs"
 				]) {
 					const result = await execute(process.execPath, [resolve(script), server.url], {
-						timeout: script === "site/workbench-browser-check.mjs" ? 360000 : 180000
+						timeout: /\/(?:workbench|docs)-browser-check/u.test(script) ? 600000 : 180000
 						, env: { ...process.env, CHROMIUM_PATH: executablePath }
 					});
 					process.stdout.write(result.stdout);

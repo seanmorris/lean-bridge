@@ -13,11 +13,7 @@ test("reviewed Fin workflow shares one build across both retained modes"
 	, async () => {
 		const source = await readFile(path, "utf8");
 		assert.match(source, /^ {2}workflow_dispatch:\s*$/mu);
-		assert.match(source, /^ {2}push:\s*$/mu);
-		assert.match(source, /^ {4}branches:\s*$/mu);
-		assert.match(source, /^ {6}- codex\/vo2166-fin-completion$/mu);
-		assert.match(source, /^ {4}paths:\s*$/mu);
-		assert.doesNotMatch(source, /^ {2}(?:pull_request|schedule):/mu);
+		assert.doesNotMatch(source, /^ {2}(?:push|pull_request|schedule):/mu);
 		assert.match(source, /^ {4}name: Reviewed Fin Wasm entries$/mu);
 		assert.equal(source.match(/nix build \.#universal-core-artifacts/gmu)?.length
 			, 1);

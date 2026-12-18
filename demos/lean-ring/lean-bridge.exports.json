@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Ring"
+  ],
+  "exports": [
+    "Ring.create",
+    "Ring.push",
+    "Ring.read",
+    "Ring.edit"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/ring",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "Ring.History"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

@@ -76,8 +76,8 @@ test("optional activation is path scoped and explicitly budgeted", async () => {
 		for(const addition of history.historyAdditions)
 			assert.equal(sha256(await sourceAtFinHistoryMilestone(
 				addition.path, addition.sha256)), addition.sha256, addition.path);
-		const source = await readFile("tests/workflow-trigger-policy.test.mjs"
-			, "utf8");
+		const source = await sourceAtFinHistoryMilestone(
+			"tests/workflow-trigger-policy.test.mjs", history.updates[0].currentSha256);
 		assert.ok(source.includes(
 			'["optional-parameter-complete.yml", ["pull_request", "push"]]'));
 		assert.ok(source.includes("approvedAutomaticEvents.size, 12"));

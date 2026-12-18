@@ -216,7 +216,7 @@ For an ordinary export that returns a function, set its outer parameter count in
 
 Arrays, Lists, options, results, products, acyclic records, tagged variants and aliases work in callback and returned-closure signatures on both authoring paths. Declare their Lean types directly. The [structured fixture](../../tests/fixtures/onboarding/structured-callables/Structured.lean) and [C++ consumer example](../consume/cpp.md#structured-callbacks-and-closures) show the generated API.
 
-C++ receives owned values in callbacks and copies the returned value into Lean. Consumers use standard containers and generated value types without C buffers or ownership hooks. Callback and closure results receive the same validation as ordinary arguments, including nonnegative `Nat`, valid UTF-8 and the conversion budget. Acyclic type nesting is limited to 32 levels. Packages containing recursive callback values use the graph conversion limits instead. Copied fields cannot hide resource or callback identities. Resource aggregates use the explicit ownership API below; asynchronous calls remain unsupported.
+C++ receives owned values in callbacks and copies the returned value into Lean. Consumers use standard containers and generated value types without C buffers or ownership hooks. Callback and closure results receive the same validation as ordinary arguments, including nonnegative `Nat`, valid UTF-8 and the conversion budget. Acyclic type nesting is limited to 32 levels. Packages containing recursive callback values use the graph conversion limits instead. Copied fields cannot hide resource or callback identities. Resource aggregates use the explicit ownership API below; tasks use [export tasks and streams](#export-tasks-and-streams).
 
 Select `--target cpp`, or combine `--target c --target cpp`. All seventeen consumer profiles accept acyclic copied callback signatures. The [installed structured acceptance](../evidence/cpp-structured-callables-20260924.md) includes typed compiler rejections, exception recovery, allocation-failure cleanup and runtime-only deployment.
 
@@ -226,7 +226,7 @@ The [recursive publisher example](c.md#export-recursive-callbacks) builds C and
 C++ archives from one Lean tree definition. Select only `--target cpp` if no C
 archive is needed. The [C++ consumer](../consume/cpp.md#recursive-callbacks) uses
 named constructors, owned containers and move-only returned closures.
-Recursive callback payloads currently work in C, C++ and npm packages. A combined
+Recursive callback payloads work in npm packages and in every native target: C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI. A combined
 release still requires every selected target to support every export.
 
 ## Resource-containing values
@@ -276,8 +276,8 @@ ownership.
 Select `ownership: "transfer"` for the consuming parameter through
 [export contracts](c.md#transfer-input-ownership). Ordinary configuration and an
 independently reviewed version-4 API support the same selection. Build with
-`--target cpp`, or select a combination of C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
-Other consumer targets still reject these transfer contracts.
+`--target cpp`, or select a combination of C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
+A combined native build accepts transfer contracts only when every selected target is in that list.
 
 C++ projects transferred arguments as rvalue references. Consumers pass
 `std::move(value)`; resource aliases close at the native handoff, before a host

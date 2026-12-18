@@ -12,7 +12,8 @@ import {
 	typeSurfaceCells, validateTypeSurface
 } from "../src/adoption/type-surface.mjs";
 import {
-	renderTypeDocuments, replaceTypeSection
+	renderTypeDocuments, renderTypeEvidenceBlock, replaceTypeSection
+	, typeEvidencePath
 } from "../scripts/generate-type-docs.mjs";
 import {
 	callbackSubtypePromotionLanes
@@ -154,16 +155,27 @@ test("callback Subtype promotion documents every affected consumer", async () =>
 		root: ".", inventory: { document: currentDocument, ...currentContracts }
 	});
 	const evidence = /callback-subtype-promotion-20261022\.md/u;
-	for(const [path, source] of Object.entries(after.documents))
+	// The statement is on the evidence page, in each guide's Subtypes block.
+	const block = (inventory, path) =>
+		renderTypeEvidenceBlock(inventory, path, "subtype");
+	for(const path of Object.keys(after.documents))
 	{
-		assert.doesNotMatch(before.documents[path], evidence, path);
+		assert.doesNotMatch(block({ document, ...contracts }, path), evidence, path);
+		const source = block({ document: promoted, ...contracts }, path);
+		assert.equal(after.evidence.split(source).length, 2, path);
 		assert.match(source, evidence, path);
 		assert.match(source, /exact typed recovery wrapper/u, path);
 		assert.match(source, /prevents callback entry/u, path);
 		assert.match(source, /later valid call/u, path);
-		assert.match(current.documents[path], evidence, path);
+		const published = block({
+			document: currentDocument, ...currentContracts
+		}, path);
+		assert.match(published, evidence, path);
+		assert.equal(current.evidence.split(published).length, 2, path);
 		assert.equal(await readFile(path, "utf8"), current.documents[path], path);
 	}
+	assert.doesNotMatch(before.evidence, evidence);
+	assert.equal(await readFile(typeEvidencePath, "utf8"), current.evidence);
 	assert.doesNotMatch(before.reference, evidence);
 	assert.match(after.reference, evidence);
 	assert.match(after.reference, /sixteen non-PHP-Wasm consumer profiles/u);

@@ -4,6 +4,7 @@
  * @file
  */
 
+import { previousInputs, rememberInputs } from "../shared/workbench-history.mjs";
 import { createNetwork, WIDEN_CAPACITY, WIDEN_EDGE_ID } from "./network.mjs";
 
 /**
@@ -13,14 +14,19 @@ import { createNetwork, WIDEN_CAPACITY, WIDEN_EDGE_ID } from "./network.mjs";
  */
 export const copyNetwork = network => ({ ...network, nodes: network.nodes.map(node => ({ ...node })), edges: network.edges.map(edge => ({ ...edge })) });
 
-/** Create a session with no browser, storage, or compiled-runtime dependencies. */
-export const createNetworkSession = () => {
+/**
+ * Create a session with no browser, storage, or compiled-runtime dependencies.
+ *
+ * @param saved Optional history entry.
+ */
+export const createNetworkSession = saved => {
 	let network = createNetwork();
 	let selected = WIDEN_EDGE_ID;
 	let revision = 0;
 	let hasEdits = false;
 	let motionPaused = null;
 	let baseline;
+	if(saved) ({ network, selected, revision, hasEdits, motionPaused, baseline } = saved);
 	const listeners = new Set();
 	const notify = () => { for(const listener of listeners) listener(); };
 	const select = id => {
@@ -64,4 +70,12 @@ export const createNetworkSession = () => {
 let browserSession;
 
 /** Obtain page-memory state only after client mounting; a full reload starts fresh. */
-export const getBrowserNetworkSession = () => browserSession ??= createNetworkSession();
+export const getBrowserNetworkSession = () => {
+	if(typeof globalThis.window === "undefined") return createNetworkSession();
+	if(!browserSession)
+	{
+		browserSession = createNetworkSession(previousInputs());
+		rememberInputs(browserSession.getSnapshot);
+	}
+	return browserSession;
+};

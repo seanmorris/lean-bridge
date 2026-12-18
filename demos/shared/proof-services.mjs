@@ -122,7 +122,9 @@ export const loadProofSources = async (artifactBase, config, signal) => {
  * @param source Exact Lean text to hash.
  */
 export const sha256Source = async source => {
-	const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
+	const bytes = new TextEncoder().encode(source);
+	if(!globalThis.crypto?.subtle) return (await import("./sha256.mjs")).sha256Bytes(bytes);
+	const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
 	return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
 };
 

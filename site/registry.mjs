@@ -230,6 +230,7 @@ export const docPages = Object.freeze([
 		['cli', 'CLI reference']
 		, ['package-api', 'Generated package API']
 		, ['types', 'Types and values']
+		, ['type-evidence', 'Type conversion evidence']
 		, ['algorithms', 'Algorithm APIs and proofs']
 	].map(([slug, title]) => ({
 		id: `reference-${slug}`
@@ -241,6 +242,7 @@ export const docPages = Object.freeze([
 			cli: ['CLI', 'Command line', 'Exit codes', 'Configuration']
 			, 'package-api': ['API', 'Generated API', 'Declarations']
 			, types: ['Types', 'Nat', 'bigint', 'Unicode', 'ByteArray']
+			, 'type-evidence': ['Type evidence', 'Tested scope']
 			, algorithms: ['Algorithms', 'Algorithm API', 'Theorems']
 		}[slug]
 	}))

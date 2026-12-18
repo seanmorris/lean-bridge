@@ -1,0 +1,83 @@
+/** @file SMGen-style hover prefetch and early activation for internal page links. */
+const { document, location, navigator } = globalThis;
+const base = document.documentElement.dataset.siteBase;
+const prefetched = new Set();
+let timer;
+let pressed;
+
+/**
+ * Leave browser shortcuts, files and in-page anchors alone.
+ *
+ * @param event - Delegated mouse event, possibly on a child of a link.
+ */
+function pageLink(event)
+{
+	if(event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey
+		|| event.sourceCapabilities?.firesTouchEvents) return;
+	const link = event.target.closest?.('a[href]');
+	if(!link || link.target || link.hasAttribute('download') || link.isContentEditable) return;
+	if(link.origin !== location.origin || !/^https?:$/.test(link.protocol)) return;
+	if(!link.pathname.startsWith(base) || !/(?:\/|\.html)$/.test(link.pathname)) return;
+	if(link.pathname === location.pathname && link.search === location.search) return;
+	return link;
+}
+
+document.addEventListener('mouseover', event => {
+	const link = pageLink(event);
+	if(!link || link.contains(event.relatedTarget)) return;
+	clearTimeout(timer);
+	const href = link.href.split('#')[0];
+	if(prefetched.has(href)) return;
+	timer = setTimeout(() => {
+		const connection = navigator.connection;
+		if(connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType)) return;
+		if(!link.isConnected || link.href.split('#')[0] !== href) return;
+		prefetched.add(href);
+		const hint = document.createElement('link');
+		hint.rel = 'prefetch';
+		hint.as = 'document';
+		hint.href = href;
+		document.head.append(hint);
+	}, 75);
+});
+
+document.addEventListener('mouseout', event => {
+	const link = event.target.closest?.('a[href]');
+	if(link && !link.contains(event.relatedTarget)) clearTimeout(timer);
+});
+
+document.addEventListener('mousedown', event => {
+	clearTimeout(timer);
+	pressed = undefined;
+	if(event.button !== 0) return;
+	const link = pageLink(event);
+	if(!link) return;
+	event.preventDefault();
+	pressed = link;
+	link.click();
+});
+
+// A mouse release can deliver a second click before navigation commits.
+// Keyboard and programmatic activation (including the click above) have detail 0.
+document.addEventListener('click', event => {
+	if(!event.detail || !pressed || !pressed.contains(event.target)) return;
+	pressed = undefined;
+	event.preventDefault();
+	event.stopImmediatePropagation();
+}, true);
+
+document.addEventListener('mouseup', () => {
+	const released = pressed;
+	if(released) setTimeout(() => {
+		if(pressed === released) pressed = undefined;
+	}, 0);
+}, true);
+
+const reset = () => {
+	clearTimeout(timer);
+	pressed = undefined;
+};
+globalThis.addEventListener('blur', reset);
+globalThis.addEventListener('pagehide', reset);
+
+if(!document.querySelector('[data-workbench]')) globalThis.performance.mark('site-ready');

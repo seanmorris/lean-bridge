@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checker": "Lean v4.32.2",
+  "assurance": "For center-to-center rays, Lean proves the visit times include every axis crossing in order. Simultaneous crossings advance together. Point-only contacts do not count.",
+  "sourceFiles": {
+    "Voxel.lean": {
+      "bytes": 1591,
+      "sha256": "21cf1e2d3e675a10d0246abaa0290f71ace511cfa299c07c8ed60f510e3e509d"
+    },
+    "Proof.lean": {
+      "bytes": 2368,
+      "sha256": "863bcca62b53eca5d5034dc8675b092f32f1758afd52261ab96df7665543b503"
+    }
+  },
+  "theorems": [
+    "crossing",
+    "axis",
+    "axis_order",
+    "ordered",
+    "first_obstacle",
+    "exported_crossings"
+  ]
+}

@@ -18,6 +18,52 @@ export const typeGuideProfiles = Object.freeze({
 		.map(profile => [`docs/consume/${profile}.md`, [profile]]))
 });
 
+/** Generated page that holds the tested scope the guide tables link to. */
+export const typeEvidencePath = "docs/reference/type-evidence.md";
+
+/**
+ * Source forms with a hosted acceptance matrix. Their guide rows keep the
+ * required bound and link to the evidence page, which carries the matrix
+ * statements and the conversion notes. Every other row stays in its guide.
+ */
+export const typeEvidenceForms = Object.freeze({
+	"checked-record": "Checked records"
+	, subtype: "Subtypes"
+	, dependent: "Dependent signatures"
+	, "host-null": "Explicit null"
+	, proof: "Proof erasure"
+});
+
+/**
+ * Identify a guide by the last segment of its published route.
+ *
+ * @param filename - Guide source path from `typeGuideProfiles`.
+ */
+export const typeGuideId = filename => path.posix.basename(filename, ".md");
+
+/**
+ * Heading of one evidence block. The guide identifier keeps headings unique,
+ * because C, C++ and C# share one letter once punctuation is removed.
+ *
+ * @param shape - Source form from `typeEvidenceForms`.
+ * @param filename - Guide source path from `typeGuideProfiles`.
+ */
+export const typeEvidenceHeading = (shape, filename) => {
+	assert.ok(Object.hasOwn(typeEvidenceForms, shape), `${shape}: not an evidence-page form`);
+	assert.ok(Object.hasOwn(typeGuideProfiles, filename), `${filename}: not a type guide`);
+	return `${typeEvidenceForms[shape]} (\`${typeGuideId(filename)}\`)`;
+};
+
+/**
+ * Fragment the site assigns to an evidence block heading. This mirrors
+ * `headingId` in scripts/generate-site-content.mjs.
+ *
+ * @param shape - Source form from `typeEvidenceForms`.
+ * @param filename - Guide source path from `typeGuideProfiles`.
+ */
+export const typeEvidenceFragment = (shape, filename) => typeEvidenceHeading(shape, filename)
+	.replaceAll("`", "").toLowerCase().replace(/[^\p{L}\p{N}_\-\s]/gu, "").replace(/\s/gu, "-");
+
 /**
  * Describe closed generic Subtype fields only after every lane and all 32 field
  * cells carry the complete installed/foundation evidence binding.
@@ -469,6 +515,154 @@ export const renderTypeNote = ({ conversionNote, hostType }) => {
 	return inline(hostType) + conversionNote.slice(hostType.length);
 };
 
+const scopePositions = { parameter: "inputs", result: "results", field: "fields", "callback-parameter": "callback inputs", "callback-result": "callback results", signature: "signatures" };
+const scopePaths = { "ordinary-source": "ordinary source", "reviewed-ir": "reviewed IR" };
+const series = values => values.length < 2 ? values.join("") : `${values.slice(0, -1).join(", ")} and ${values.at(-1)}`;
+// Form names inside a sentence: lower case, except the Lean term Subtype.
+const typeEvidenceLabel = shape => typeEvidenceForms[shape].startsWith("Subtype")
+	? typeEvidenceForms[shape] : typeEvidenceForms[shape][0].toLowerCase() + typeEvidenceForms[shape].slice(1);
+const sentenceBoundary = /(?<=[.!?])\s+(?=[A-Z`[])/u;
+
+/**
+ * A cell's conversion note as the evidence page states it. Only code
+ * formatting is added: older WIT notes must render their type syntax as code,
+ * not HTML.
+ *
+ * @param cell - Position-scoped type-surface cell.
+ */
+export const typeEvidenceNote = cell => renderTypeNote(cell)?.replaceAll(/(?<!`)list<u32>(?!`)/gu, "`list<u32>`") ?? null;
+
+/**
+ * Split a conversion note into sentences without changing a character. A
+ * boundary inside a code span is not a boundary.
+ *
+ * @param note - Rendered conversion note.
+ */
+export const typeNoteSentences = note => {
+	const sentences = [];
+	for(const part of note.split(sentenceBoundary))
+	{
+		const open = sentences.length > 0 && (sentences.at(-1).split("`").length - 1) % 2 === 1;
+		if(open) sentences[sentences.length - 1] += ` ${part}`;
+		else sentences.push(part);
+	}
+	assert.equal(sentences.join(" "), note.replace(/\s+/gu, " ").trim(), "A conversion note must survive sentence splitting unchanged");
+	return sentences;
+};
+
+const scopeLabel = (members, noted, profiles) => {
+	if(members.length === noted.length) return "All audited positions";
+	const text = groupedProfiles(profiles, profile => {
+		const lists = Object.keys(scopePaths).map(source => members
+			.filter(cell => cell.profile === profile && cell.path === source).map(cell => scopePositions[cell.position]));
+		if(lists.every(list => list.length === 0)) return "";
+		if(lists.every(list => list.join() === lists[0].join())) return series(lists[0]);
+		return Object.values(scopePaths).map((label, index) => lists[index].length ? `${series(lists[index])} (${label})` : "")
+			.filter(Boolean).join("; ");
+	});
+	return text[0].toUpperCase() + text.slice(1);
+};
+
+/**
+ * Group the sentences of position-scoped notes by the exact cells that state
+ * them. Each sentence is listed once, in first-appearance order, so a sentence
+ * shared by the input, field and callback notes is not repeated.
+ *
+ * @param cells - Expanded cells of one source form for the rendered profiles.
+ * @param profiles - Exact runtime profiles in guide order.
+ */
+export function scopedTypeNotes(cells, profiles)
+{
+	const noted = cells.filter(cell => cell.conversionNote);
+	const stated = new Map();
+	for(const cell of noted)
+	{
+		for(const sentence of typeNoteSentences(typeEvidenceNote(cell)))
+		{
+			if(!stated.has(sentence)) stated.set(sentence, []);
+			if(!stated.get(sentence).includes(cell)) stated.get(sentence).push(cell);
+		}
+	}
+	const groups = new Map();
+	for(const [sentence, members] of stated)
+	{
+		const key = members.map(cell => cell.id).join("\n");
+		if(!groups.has(key)) groups.set(key, { cells: members, sentences: [] });
+		groups.get(key).sentences.push(sentence);
+	}
+	return [...groups.values()].map(group => ({ ...group, label: scopeLabel(group.cells, noted, profiles) }));
+}
+
+// Hosted acceptance statements carried by each evidence block, in page order.
+const typeEvidenceStatements = Object.freeze({
+	"checked-record": [zeroPayloadMatrixGuide, dependentCheckedRecordMatrixGuide]
+	, subtype: [callbackSubtypeHostedGuide, ownedSubtypeHostedGuide]
+	, dependent: [dependentSignatureCompleteGuide]
+	, "host-null": [hostNullCompleteGuide]
+	, proof: [directProofErasureCompleteGuide]
+});
+assert.deepEqual(Object.keys(typeEvidenceStatements), Object.keys(typeEvidenceForms));
+
+/**
+ * Render the tested scope of one source form for one guide: the hosted
+ * acceptance statements, then every conversion-note sentence under the
+ * positions it covers.
+ *
+ * @param inventory - Validated inventory and independent contracts.
+ * @param inventory.document - Versioned type surface.
+ * @param filename - Guide source path from `typeGuideProfiles`.
+ * @param shape - Source form from `typeEvidenceForms`.
+ * @param expanded - Already expanded cells, to avoid repeating validation.
+ */
+export function renderTypeEvidenceBlock({ document, ...contracts }, filename, shape, expanded = null)
+{
+	const heading = typeEvidenceHeading(shape, filename);
+	const profiles = typeGuideProfiles[filename];
+	const cells = (expanded ?? typeSurfaceCells(document, contracts))
+		.filter(cell => cell.shape === shape && profiles.includes(cell.profile));
+	// Evidence links resolve from docs/reference, the same depth as the consumer guides.
+	const statements = typeEvidenceStatements[shape].map(render => render(document, profiles, "../reference/types.md")).filter(Boolean);
+	const notes = scopedTypeNotes(cells, profiles);
+	for(const { sentences } of notes)
+	{
+		for(const sentence of sentences) assert.ok(!markdownRawHtml.test(outsideCode(sentence)), `${shape}: conversion notes must render type syntax as code, not raw HTML`);
+	}
+	return [
+		`### ${heading}`
+		, ...statements.flatMap(statement => ["", statement])
+		, ...notes.flatMap(({ label, sentences }) => ["", `**${label}**`, "", ...sentences.map(sentence => `- ${sentence}`)])
+	].join("\n");
+}
+
+/**
+ * Render the evidence page: one section per guide and one block per source
+ * form in `typeEvidenceForms`.
+ *
+ * @param inventory - Validated inventory and independent contracts.
+ */
+export function renderTypeEvidence(inventory)
+{
+	const { document, ...contracts } = inventory;
+	const expanded = typeSurfaceCells(document, contracts);
+	// An inventory from before a form existed renders the forms it has.
+	const forms = Object.keys(typeEvidenceForms).filter(shape => document.shapes.some(item => item.id === shape));
+	return [
+		"# Type conversion evidence"
+		, ""
+		, `Inventory ${document.contractVersion}. This page records what was tested for the source forms that have a hosted acceptance matrix: ${series(forms.map(typeEvidenceLabel))}. The type conversions table in each language guide links to the matching block here.`
+		, ""
+		, "Each block states the hosted acceptance for one guide and what remains outside it, then lists the inventory's conversion notes. A note appears once, under the positions it covers. The [type reference](types.md#full-type-surface) gives the conversion rules, and the [audit inventory](../type-surface.v1.json) records commands, source hashes and limitations."
+		, ...Object.entries(typeGuideProfiles).flatMap(([filename, profiles]) => [
+			""
+			, `## ${profiles.map(profile => names[profile]).join(", ")} (\`${typeGuideId(filename)}\`)`
+			, ""
+			, `These blocks belong to the [type conversions table](${path.posix.relative("docs/reference", filename)}#type-conversions) of that guide.`
+			, ...forms.flatMap(shape => ["", renderTypeEvidenceBlock(inventory, filename, shape, expanded)])
+		])
+		, ""
+	].join("\n");
+}
+
 /**
  * Render every inventoried shape for an exact set of consumer profiles.
  *
@@ -481,9 +675,14 @@ export function renderTypeTable({ document, ...contracts }, profiles, reference)
 {
 	assert.ok(profiles.length > 0 && new Set(profiles).size === profiles.length, "Empty or duplicate type profiles");
 	for(const profile of profiles) assert.ok(document.profiles.some(item => item.id === profile), `Unknown type profile ${profile}`);
+	const filename = Object.keys(typeGuideProfiles).find(guide => typeGuideProfiles[guide].includes(profiles[0]));
+	const evidence = reference.replace(/types\.md$/u, path.posix.basename(typeEvidencePath));
+	assert.notEqual(evidence, reference, "The type reference link must end in types.md");
 	const cells = typeSurfaceCells(document, contracts).filter(cell => profiles.includes(cell.profile));
 	const rows = document.shapes.map(shape => {
 		const selected = cells.filter(cell => cell.shape === shape.id);
+		// The tested scope of a matrix form is on the evidence page; the row keeps the bound.
+		if(Object.hasOwn(typeEvidenceForms, shape.id)) return [inline(shape.lean), hostText(selected, profiles), coverageText(selected, profiles), `Required: ${shape.bounds} [Tested scope](${evidence}#${typeEvidenceFragment(shape.id, filename)})`];
 		const notes = groupedProfiles(profiles, profile => unique(selected.filter(cell => cell.profile === profile)
 			.map(renderTypeNote).filter(Boolean)).join(" "), " ")
 			// Older WIT notes must render their type syntax as code, not HTML.
@@ -491,20 +690,8 @@ export function renderTypeTable({ document, ...contracts }, profiles, reference)
 		assert.ok(!markdownRawHtml.test(outsideCode(notes)), `${shape.id}: conversion notes must render type syntax as code, not raw HTML`);
 		return [inline(shape.lean), hostText(selected, profiles), coverageText(selected, profiles), `${notes ? notes + " " : ""}Required: ${shape.bounds}`];
 	});
-	const callbackSubtype = callbackSubtypeHostedGuide(
-		document, profiles, reference);
-	const ownedSubtype = ownedSubtypeHostedGuide(
-		document, profiles, reference);
-	const zeroPayloadMatrix = zeroPayloadMatrixGuide(
-		document, profiles, reference);
-	const dependentCheckedRecordMatrix = dependentCheckedRecordMatrixGuide(
-		document, profiles, reference);
-	const dependentSignatureComplete = dependentSignatureCompleteGuide(
-		document, profiles, reference);
-	const hostNullComplete = hostNullCompleteGuide(
-		document, profiles, reference);
-	const directProofErasureComplete = directProofErasureCompleteGuide(
-		document, profiles, reference);
+	const scope = series(Object.keys(typeEvidenceForms).filter(shape => document.shapes.some(item => item.id === shape))
+		.map(shape => `[${typeEvidenceLabel(shape)}](${evidence}#${typeEvidenceFragment(shape, filename)})`));
 	return [
 		"### Type conversions"
 		, ...(profiles.length === 1 && profiles[0] === "rust" ? [""
@@ -523,18 +710,9 @@ export function renderTypeTable({ document, ...contracts }, profiles, reference)
 		, ...(profiles.length === 1 && profiles[0] === "python" ? ["", "For native Python wheels, the [IO](#call-synchronous-io) and [asyncio](#await-a-lean-task) profiles also support [shared Lean resources](#share-a-lean-resource-across-packages). The general audit rows below are separate from those installed profiles."] : [])
 		, ...(profiles.length === 1 && ["java", "kotlin"].includes(profiles[0]) ? ["", "The Maven [synchronous IO profile](#call-synchronous-io) has separate installed checks for typed errors, nested returned `Except` values and all nineteen scalar types. The separate [task profile](#await-tasks-and-consume-streams) uses Java futures and publishers or Kotlin suspend functions and flows. Tasks can [call back into the JVM](#pass-a-callback-to-a-lean-task) using copied scalar arguments and replies."] : [])
 		, ...(profiles.length === 1 && profiles[0] === "wit-wasi" ? ["", "Check the archive profile before using the table below. The prepared packages have separate installed checks for [synchronous IO](#call-synchronous-io), [typed task resources](#await-a-lean-task), [canonical futures](#await-a-canonical-future-from-a-wasm-application), [canonical streams](#read-a-canonical-stream-from-a-wasm-application), [native pull cursors](#pull-an-asynchronous-sequence), and [Lean objects shared between task packages](#pass-a-lean-object-between-task-packages). The Alpha audit rows do not describe these async profiles."] : [])
-		, ...(zeroPayloadMatrix ? ["", zeroPayloadMatrix] : [])
 		, ...(profiles.length === 1 && profiles[0] === "dotnet" ? ["", "For NuGet's native delivery profiles, see [synchronous IO and typed errors](#call-synchronous-io), [tasks and streams](#await-tasks-and-pull-streams), [retained C# callbacks](#let-a-lean-task-call-c), and [shared resources](#share-a-lean-resource-across-packages). These profiles are separate from the general audit rows below."] : [])
-		, ...(dependentCheckedRecordMatrix
-			? ["", dependentCheckedRecordMatrix] : [])
-		, ...(dependentSignatureComplete
-			? ["", dependentSignatureComplete] : [])
-		, ...(callbackSubtype ? ["", callbackSubtype] : [])
-		, ...(ownedSubtype ? ["", ownedSubtype] : [])
-		, ...(hostNullComplete ? ["", hostNullComplete] : [])
-		, ...(directProofErasureComplete
-			? ["", directProofErasureComplete] : [])
 		, ""
+		, ...(scope ? [`Tested scope for ${profiles.map(profile => names[profile]).join(", ")}: ${scope}. Each linked block states the hosted acceptance and what remains outside it.`, ""] : [])
 		, table(["Lean type or source form", "Host representation", "Current evidence", "Conversion rules"], rows)
 		, ""
 	].join("\n");
@@ -558,7 +736,7 @@ export function replaceTypeSection(source, section)
 }
 
 /**
- * Render guide sections and the shared inventory reference without writing.
+ * Render guide sections, the evidence page and the shared inventory reference without writing.
  *
  * @param options - Canonical source location.
  * @param options.root - Repository root.
@@ -591,6 +769,7 @@ export async function renderTypeDocuments({ root, inventory = null })
 	});
 	return {
 		documents
+		, evidence: renderTypeEvidence(inventory)
 		, reference: [
 			`Inventory ${document.contractVersion} covers ${document.shapes.length} source forms and ${document.profiles.length} consumer profiles. The language tables distinguish ordinary-source packages from reviewed-IR profiles and retain unaudited cells.`
 			, table(["Consumer table", "Runtime context", "Compiled Lean width"], profileRows)
