@@ -5,8 +5,6 @@ const spec = {
 	, module: "Rendezvous"
 	, title: "Photo library"
 	, algorithm: "Rendezvous hashing"
-	, heading: "Add a drive."
-	, em: "What moves?"
 	, summary:
 		"Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placement with a stable score for every file and drive."
 	, names: ["wins", "stable", "remove_only_owner", "add_only_new", "exported_owner"]

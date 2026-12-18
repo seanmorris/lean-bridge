@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/flood-fill.css";
 const proofConfig = {
@@ -18,14 +21,11 @@ const proofConfig = {
 		"LeanFloodFill.floodFillCsr_correct"
 		, "LeanFloodFill.capabilityClosureCsr_correct"
 	]
-	, "title": "Reachability—and the"
-	, "emphasis": "least fixed point."
 	, "description": "The final key set is proven stable and contained in every other stable set that contains the starting inventory."
 	, "coreTab": "FloodFillCore.lean"
 };
 const benchmarkConfig = {
-	title: <>{"How fast is the"}<br />{"key closure?"}</>
-	, description: "The gated graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and optimized JavaScript solve it 100 times and must return identical rooms and keys."
+	description: "The gated graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and optimized JavaScript solve it 100 times and must return identical rooms and keys."
 	, initialSummary: "No benchmark run yet."
 	, histogramLabel: "Histogram of checked capability-closure latency"
 };
@@ -37,41 +37,8 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-flood-fill/");
 	return <main id="main-content" className="demo-page workbench-page flood-fill-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Which rooms are"}
-						<br />
-						<em>
-							{"open to you?"}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"Begin at "}
-					<b>
-						{"◎"}
-					</b>
-					{". Bright tiles are places the player can reach right now; dark rooms are cut off by walls or locked doors. Tell the solver which keys were found and watch the reachable world change."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div className="guide-intro">
-					<p className="label">
-						{"How to read the demo"}
-					</p>
-					<h2 id="guide-title">
-						{"One question,"}
-						<br />
-						<em>
-							{"three steps."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-flood-fill">{"Begin at "} <b> {"◎"} </b> {". Bright tiles are places the player can reach right now; dark rooms are cut off by walls or locked doors. Tell the solver which keys were found and watch the reachable world change."}</DemoIntro>
+			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read the demo"}</h2>
 				<ol>
 					<li>
 						<span>
@@ -117,9 +84,6 @@ export default function Demo()
 			<section className="theme-lab" aria-labelledby="lab-title">
 				<div className="lab-heading">
 					<div>
-						<p className="label">
-							{"Interactive proof adapter"}
-						</p>
 						<h2 id="lab-title">
 							{"Reachability workbench"}
 						</h2>
@@ -321,17 +285,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				<b>
-					{"The room model is not trusted Lean code."}
-				</b>
-				{" It becomes a generic directed CSR graph before the compiled solver sees it."}
-			</p>
-			<a href={artifactBase + "FloodFill.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-flood-fill" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-flood-fill" />
 	</main>;
 }

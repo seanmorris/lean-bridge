@@ -2,6 +2,10 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import { ProofViewer } from "../components/ProofViewer";
 import { BenchmarkPanel } from "../components/BenchmarkPanel";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { PackageUsage } from "../components/PackageUsage";
+import type { PackageFacts } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../components/workbench-page.css";
 import "./package-page.css";
@@ -11,8 +15,6 @@ interface Spec {
 	module: string;
 	title: string;
 	algorithm: string;
-	heading: string;
-	em: string;
 	summary: string;
 	names: string[];
 	description: string;
@@ -25,7 +27,7 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 	const base = assetHref("/lean-" + s.id + "/");
 	const host = useRef<HTMLDivElement>(null);
 	const [error, fail] = useState("");
-	const [info, setInfo] = useState<{ types: string; example: string; receipt: string; core: string }>();
+	const [info, setInfo] = useState<PackageFacts>();
 	const proof = useMemo(
 		() => ({
 			core: s.module + ".lean"
@@ -34,16 +36,13 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 			, namespace: s.module
 			, comparator: s.names.at(-1)!
 			, theorems: s.names.map((n) => s.module + "." + n)
-			, title: "The guarantee."
-			, emphasis: "Checked by Lean."
 			, description: s.description
 		}),
 		[s],
 	);
 	const bench = useMemo(
 		() => ({
-			title: "How fast is it?"
-			, description:
+			description:
 				"Lean/Wasm and JavaScript run " + s.work + ". Five excluded runs warm both implementations."
 			, initialSummary: "Waiting for the workbench."
 			, histogramLabel: s.algorithm + " call latency"
@@ -93,17 +92,7 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 	}, [base, s]);
 	return (
 		<main id="main-content" className="demo-page workbench-page package-page">
-			<header className="hero">
-				<div>
-					<p className="eyebrow">{s.algorithm} · Lean → WebAssembly</p>
-					<h1>
-						{s.heading}
-						<br />
-						<em>{s.em}</em>
-					</h1>
-				</div>
-				<p className="lede">{s.summary}</p>
-			</header>
+			<DemoIntro slug={"lean-" + s.id}>{s.summary}</DemoIntro>
 			<section className="lab" aria-label={s.title}>
 				<div id="runtime-status" role="status">
 					{error ? (
@@ -119,38 +108,9 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 				<div ref={host} className="lab-host" data-running="true" />
 			</section>
 			<BenchmarkPanel artifactBase={base} config={bench} />
+			<PackageUsage id={s.id} module={s.module} facts={info} />
 			<ProofViewer artifactBase={base} config={proof} />
-			<section className="consumer">
-				<p className="label">Generated npm package</p>
-				<h2>Use this algorithm</h2>
-				<p>
-					Build from the repository root with the{" "}
-					<a href={assetHref("/docs/consume/javascript/")}>Lean Bridge SDK</a>. Install both local archives in
-					a fresh application. Save the example as <code>example.mjs</code> and run{" "}
-					<code>node example.mjs</code>.
-				</p>
-				<pre>
-					{"lean-bridge build --project demos/lean-"
-						+ s.id
-						+ " --target npm --output release\nlean-bridge verify --receipt release/package-set-receipt.json\nnpm install ./release/packages/npm/*.tgz"}
-				</pre>
-				{info && (
-					<>
-						<pre>{info.example}</pre>
-						<details>
-							<summary>Generated TypeScript</summary>
-							<pre>{info.types}</pre>
-						</details>
-						<details>
-							<summary>Lean implementation</summary>
-							<pre>{info.core}</pre>
-						</details>
-						<p>
-							Verified package receipt · SHA-256 <code>{info.receipt}</code>
-						</p>
-					</>
-				)}
-			</section>
+			<DemoNav slug={"lean-" + s.id} />
 		</main>
 	);
 }

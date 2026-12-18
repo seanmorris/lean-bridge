@@ -1,0 +1,91 @@
+/* Page frame shared by every demo: title block, steps, package walkthrough, neighbor links.
+   Colour rule for the frame: mint marks what Lean computed or checked, cyan marks what the
+   reader can operate, and everything else is ink or muted grey. Per-demo accent hues stay
+   inside each workbench. */
+.demo-page {
+	--frame-line: var(--line, rgba(173, 204, 235, .16));
+	--frame-ink: var(--ink, #edf7ff);
+	--frame-muted: var(--muted, #9eb2c9);
+	--frame-panel: #0c1727;
+	--lean: var(--mint, #adf7b6);
+	--control: var(--cyan, #72d8ff);
+	--frame-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* Title block */
+.demo-page .demo-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); align-items: start; gap: 24px 56px; padding: 30px 0 28px; }
+.demo-page .demo-intro .demo-scenario { margin: 0 0 10px; color: var(--frame-muted); font: 600 13px/1.4 var(--frame-mono); letter-spacing: .01em; text-transform: none; }
+.demo-page .demo-intro h1 { margin: 0 0 16px; color: var(--frame-ink); font: 750 clamp(32px, 4vw, 52px)/1.06 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.04em; text-shadow: none; }
+.demo-page .demo-intro p.lede { max-width: 62ch; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--frame-muted); font-size: 17px; line-height: 1.6; }
+.demo-page .demo-roles { margin: 26px 0 0; overflow: hidden; border: 1px solid var(--frame-line); border-radius: 8px; background: var(--frame-panel); }
+.demo-page .demo-roles > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; padding: 12px 16px; border-left: 2px solid transparent; }
+.demo-page .demo-roles > div + div { border-top: 1px solid var(--frame-line); }
+.demo-page .demo-roles dt { color: var(--frame-muted); font: 600 12px/1.7 var(--frame-mono); }
+.demo-page .demo-roles dd { margin: 0; color: var(--frame-ink); font-size: 14px; line-height: 1.5; }
+.demo-page .demo-roles .lean-role { border-left-color: var(--lean); }
+.demo-page .demo-roles .lean-role dt { color: var(--lean); }
+.demo-page .demo-roles code { font-size: .92em; }
+.demo-page .demo-roles a { color: var(--control); white-space: nowrap; }
+
+/* Steps: three short instructions directly above the workbench */
+.demo-page .demo-steps { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: baseline; gap: 8px 14px; margin: 0 0 20px; padding: 16px 0 0; border-top: 1px solid var(--frame-line); }
+.demo-page .demo-steps h2 { margin: 0; color: var(--frame-muted); font: 600 12px/1.7 var(--frame-mono); letter-spacing: 0; }
+.demo-page .demo-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; margin: 0; padding: 0; list-style: none; }
+.demo-page .demo-steps li { min-height: 0; display: flex; gap: 10px; padding: 0; border: 0; border-radius: 0; background: none; }
+.demo-page .demo-steps li > span { flex: 0 0 auto; width: auto; height: auto; display: block; border: 0; border-radius: 0; background: none; color: var(--control); font: 700 13px/1.55 var(--frame-mono); }
+.demo-page .demo-steps b { color: var(--frame-ink); font-size: 14px; line-height: 1.5; }
+.demo-page .demo-steps li p { margin: 2px 0 0; color: var(--frame-muted); font-size: 13px; line-height: 1.5; }
+
+/* Package walkthrough */
+.demo-page .package-usage { margin: 56px 0 0; padding: 44px 0 0; border-top: 1px solid var(--frame-line); }
+.demo-page .usage-heading { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: end; gap: 16px 56px; margin: 0 0 24px; }
+.demo-page .usage-heading h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.035em; }
+.demo-page .usage-heading p { max-width: 68ch; margin: 0; color: var(--frame-muted); font-size: 15px; line-height: 1.6; }
+.demo-page .usage-flow { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr) minmax(0, 1.15fr); gap: 0; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--frame-line); border-radius: 8px; background: var(--frame-panel); list-style: none; }
+.demo-page .usage-stage { min-width: 0; padding: 18px 18px 16px; }
+.demo-page .usage-stage + .usage-stage { position: relative; border-left: 1px solid var(--frame-line); }
+.demo-page .usage-stage + .usage-stage::before { content: "→"; position: absolute; top: 15px; left: -12px; width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid var(--frame-line); border-radius: 50%; background: var(--frame-panel); color: var(--control); font: 700 12px/1 var(--frame-mono); }
+.demo-page .usage-lean .line-number { flex: 0 0 30px; padding-right: 12px; color: #43566d; text-align: right; user-select: none; }
+.demo-page .usage-stage h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-size: 16px; letter-spacing: -.01em; }
+.demo-page .usage-stage h3 span { color: var(--control); font: 700 13px/1 var(--frame-mono); }
+.demo-page .usage-file { margin: 0; padding: 7px 12px; border: 1px solid var(--frame-line); border-bottom: 0; border-radius: 6px 6px 0 0; background: #101c2e; color: var(--frame-muted); font: 12px/1.4 var(--frame-mono); }
+.demo-page .usage-stage pre { max-height: 330px; margin: 0 0 12px; padding: 12px; overflow: auto; border: 1px solid var(--frame-line); border-radius: 0 0 6px 6px; background: #08111f; color: #cad9e8; font: 12.5px/1.6 var(--frame-mono); white-space: pre; tab-size: 2; }
+.demo-page .usage-stage > p:not(.usage-file) { margin: 0 0 10px; color: var(--frame-muted); font-size: 13px; line-height: 1.55; }
+.demo-page .usage-stage a { color: var(--control); }
+.demo-page .usage-stage details { margin: 0 0 12px; }
+.demo-page .usage-stage summary { padding: 6px 0; color: var(--control); cursor: pointer; font-size: 13px; }
+.demo-page .usage-stage details pre { border-radius: 6px; }
+.demo-page .usage-build pre { color: var(--lean); white-space: pre-wrap; overflow-wrap: anywhere; }
+.demo-page .usage-receipt { margin: 12px 0 0; color: var(--frame-muted); font-size: 12px; }
+.demo-page .usage-receipt code { font-size: 11px; }
+
+/* Neighbor links */
+.demo-page .demo-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 64px 0 48px; overflow: hidden; border: 1px solid var(--frame-line); border-radius: 8px; }
+.demo-page .demo-nav a { display: grid; gap: 4px; padding: 16px 20px; color: var(--frame-ink); text-decoration: none; }
+.demo-page .demo-nav a + a { border-left: 1px solid var(--frame-line); }
+.demo-page .demo-nav a:hover { background: rgba(114, 216, 255, .05); }
+.demo-page .demo-nav span { color: var(--frame-muted); font: 600 12px/1.4 var(--frame-mono); }
+.demo-page .demo-nav b { color: var(--control); font-size: 15px; font-weight: 650; }
+.demo-page .demo-nav .demo-nav-all { text-align: center; }
+.demo-page .demo-nav [rel="next"] { text-align: right; }
+
+@media (max-width: 1000px) {
+	.demo-page .demo-intro { grid-template-columns: 1fr; }
+	.demo-page .demo-roles { margin-top: 0; }
+	.demo-page .usage-heading { grid-template-columns: 1fr; }
+	.demo-page .usage-flow { grid-template-columns: 1fr; }
+	.demo-page .usage-stage + .usage-stage { border-top: 1px solid var(--frame-line); border-left: 0; }
+	.demo-page .usage-stage + .usage-stage::before { content: "↓"; top: -12px; left: 18px; }
+}
+@media (max-width: 850px) {
+	.demo-page .demo-steps { grid-template-columns: 1fr; }
+	.demo-page .demo-steps ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+	.demo-page .demo-intro, .demo-page .demo-steps, .demo-page .package-usage, .demo-page .demo-nav, .demo-page .proof-section .section-heading, .demo-page .demo-boundary { margin-inline: 12px; }
+	.demo-page .demo-intro { padding: 22px 0 20px; }
+	.demo-page .demo-roles > div { grid-template-columns: 1fr; gap: 2px; }
+	.demo-page .demo-nav { grid-template-columns: 1fr; }
+	.demo-page .demo-nav a + a { border-top: 1px solid var(--frame-line); border-left: 0; }
+	.demo-page .demo-nav .demo-nav-all, .demo-page .demo-nav [rel="next"] { text-align: left; }
+}

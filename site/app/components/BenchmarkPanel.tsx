@@ -5,14 +5,13 @@
  */
 
 import { useEffect, useRef } from "react";
-import type { ReactNode, Ref } from "react";
+import type { Ref } from "react";
 import { attachBrowserBenchmark } from "../../../demos/shared/browser-benchmark.mjs";
 import type { BenchmarkSample } from "../../../demos/shared/browser-benchmark.mjs";
 import "./demo-page.css";
 
 /** Copy and summary projection supplied by each algorithm's route. */
 export interface BenchmarkConfig<T extends BenchmarkWorkload> {
-	title: ReactNode;
 	description: string;
 	initialSummary: string;
 	histogramLabel: string;
@@ -94,16 +93,17 @@ export const BenchmarkPanel = <T extends BenchmarkWorkload,>({ artifactBase, con
 /** Shared React markup, also used by the scoped grid and graph controllers. */
 interface BenchmarkScaffoldProps {
 	rootRef?: Ref<HTMLElement>;
-	config: Pick<BenchmarkConfig<BenchmarkWorkload>, "title" | "description" | "initialSummary" | "histogramLabel">;
+	config: Pick<BenchmarkConfig<BenchmarkWorkload>, "description" | "initialSummary" | "histogramLabel">;
 }
 
 /** Render the same benchmark controls and metric leaves on every demo route. */
 export function BenchmarkScaffold({ rootRef, config }: BenchmarkScaffoldProps)
 {
 	return <section ref={rootRef} id="browser-benchmark" className="browser-benchmark" aria-labelledby="benchmark-title">
-		<div className="browser-benchmark-copy"><p className="label">Live browser benchmark</p>
-			<h2 id="benchmark-title">{config.title}</h2>
+		<div className="browser-benchmark-copy">
+			<h2 id="benchmark-title">Performance in this browser</h2>
 			<p id="benchmark-description">{config.description}</p>
+			<p className="browser-benchmark-note">Relative cost is the median, over the paired runs, of Lean time divided by JavaScript time. It varies with your device and browser.</p>
 			<div className="browser-benchmark-actions"><button type="button" data-benchmark-run>Run again</button>
 				<button type="button" data-benchmark-cancel className="secondary" disabled>Cancel</button></div></div>
 		<div className="browser-benchmark-card"><div className="browser-benchmark-summary">

@@ -15,9 +15,8 @@ import "./demo-page.css";
 
 /** Artifact names, theorem selection, and visible labels for a proof panel. */
 export interface ProofViewerConfig extends ProofConfiguration {
-	title?: string;
-	emphasis?: string;
-	description?: string;
+	/** Plain statement of what the named theorems establish. */
+	description: string;
 	coreTab?: string;
 	sourceLabels?: Readonly<Record<string, string>>;
 }
@@ -207,10 +206,10 @@ const ProofViewerMount = ({ artifactBase, config }: ProofViewerProps) => {
 		data-proof-core={config.core} data-proof-module={config.proof} data-proof-namespace={config.namespace}
 		data-proof-dependencies={config.dependencies.join(",")} data-comparator-theorem={config.comparator}
 		data-proof-theorems={config.theorems.join(",")}>
-		<div className="section-heading"><div><p className="eyebrow">Inspectable assurance</p>
-			<h2 id="proof-title">{config.title ?? "The target reconstructed."}<br />
-				<em>{config.emphasis ?? "The fewest edits proved."}</em></h2></div>
-		<p>{config.description ?? "Lean proves that applying the returned script produces the target sequence and that no insertion/deletion script uses fewer edits."}</p></div>
+		<div className="section-heading"><div><h2 id="proof-title">What Lean proved</h2>
+			<p className="proof-statement">{config.description}</p></div>
+		<div className="proof-theorems"><p>Theorems named in the build receipt</p>
+			<ul>{config.theorems.map(name => <li key={name}><code>{name.slice(name.lastIndexOf(".") + 1)}</code></li>)}</ul></div></div>
 		<div className="proof-grid"><div className="source-viewer">
 			<div className="source-toolbar"><div className="source-pickers">
 				<div className="source-tabs" role="tablist" aria-label="Lean source file">
@@ -234,7 +233,7 @@ const ProofViewerMount = ({ artifactBase, config }: ProofViewerProps) => {
 					? state.phase === "failed" ? "The Lean source could not be loaded. Reload to try again."
 						: '<span class="code-loading">Loading checked source…</span>' : highlighted }} />
 		</div><aside className="proof-audit"><div className="audit-mark" aria-hidden="true">✓</div>
-			<p className="label">Build receipt</p><h3>Checked, then compiled.</h3>
+			<h3>Build receipt</h3>
 			<p className="audit-copy">The receipt binds this exact source to the proof-checking build. It is verified again in your browser with SHA-256.</p>
 			<dl><div><dt>Status</dt><dd id="audit-status" role="status" className={`audit-value ${state.phase === "verified" ? "verified" : state.phase === "failed" ? "failed" : ""}`} title={state.error}>
 				{state.phase === "verified" ? "Source matches checked build" : state.phase === "failed" ? "Proof receipt unavailable" : "Verifying source…"}</dd></div>

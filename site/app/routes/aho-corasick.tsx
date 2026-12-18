@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/aho-corasick.css";
 const proofConfig = {
@@ -21,14 +24,11 @@ const proofConfig = {
 		, "LeanAhoCorasick.scan_matches_sound"
 		, "LeanAhoCorasick.scan_matches_complete"
 	]
-	, "title": "Every reported hit."
-	, "emphasis": "Every real hit."
-	, "description": "The compiled result is checked in both directions: each emitted span equals its named pattern, and every pattern occurrence in the input appears in the result—even when spans overlap or patterns are duplicates."
+	, "description": "The compiled result is checked in both directions: each emitted span equals its named pattern, and every pattern occurrence in the input appears in the result, even when spans overlap or patterns are duplicates."
 	, "coreTab": "AhoCorasickCore.lean"
 };
 const benchmarkConfig = {
-	title: <>{"What does a checked"}<br />{"multi-pattern scan cost?"}</>
-	, description: "The 28-pattern automata are prepared once. Five excluded runs warm both solvers, then Lean/Wasm and typed-array JavaScript scan the same 4,200-byte log 100 times. Every Lean result is checked for exact soundness and completeness."
+	description: "The 28-pattern automata are prepared once. Five excluded runs warm both solvers, then Lean/Wasm and typed-array JavaScript scan the same 4,200-byte log 100 times. Every Lean result is checked for exact soundness and completeness."
 	, initialSummary: "No benchmark run yet."
 	, histogramLabel: "Histogram of checked Lean Aho–Corasick latency"
 };
@@ -40,37 +40,8 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-aho-corasick/");
 	return <main id="main-content" className="demo-page workbench-page aho-corasick-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Scan once."}
-						<br />
-						<em>
-							{"Catch every signal."}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"Search for many byte patterns at the same time. Lean/Wasm reports every exact occurrence—including nested, overlapping, and duplicate signatures."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div>
-					<p className="label">
-						{"How to use it"}
-					</p>
-					<h2 id="guide-title">
-						{"Choose a feed."}
-						<br />
-						<em>
-							{"Watch hits stack."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-aho-corasick">{"Search for many byte patterns at the same time. Lean/Wasm reports every exact occurrence, including nested, overlapping, and duplicate signatures."}</DemoIntro>
+			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
 				<ol>
 					<li>
 						<span>
@@ -116,9 +87,6 @@ export default function Demo()
 			<section className="theme-lab matcher-lab" aria-labelledby="lab-title">
 				<div className="lab-heading">
 					<div>
-						<p className="label">
-							{"Interactive proof adapter"}
-						</p>
 						<h2 id="lab-title">
 							{"Multi-signal workbench"}
 						</h2>
@@ -227,17 +195,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				<b>
-					{"The text editor remains browser code."}
-				</b>
-				{" Lean receives a generic finite pattern table and byte sequence, then checks the exact match triples it returns."}
-			</p>
-			<a href={artifactBase + "AhoCorasick.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-aho-corasick" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-aho-corasick" />
 	</main>;
 }

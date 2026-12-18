@@ -1,6 +1,5 @@
 .tutte-page { --accent:#e9bf76; --ink:#edf5ff; --muted:#adbed1; --line:#304258; --panel:#101e31; color:var(--ink); }
 .tutte-page * { box-sizing:border-box; }
-.tutte-page .hero h1 { font-size:clamp(42px,5.5vw,76px)!important; }
 .tutte-page button,.tutte-page select { font:inherit; }
 .tutte-page button { min-height:38px; padding:9px 13px; border:1px solid transparent; border-radius:4px; background:var(--accent); color:#1b2029; font-size:13px; font-weight:700; cursor:pointer; }
 .tutte-page button.secondary { color:var(--ink); border-color:var(--line); background:#15243a; }

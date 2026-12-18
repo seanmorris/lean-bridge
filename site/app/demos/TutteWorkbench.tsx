@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { DemoIntro } from "../components/DemoIntro";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
 import { PRESETS, certificateInput, circuitLayout, createScene, findCompoundPart, wirePoints } from "../../../demos/lean-tutte/scenario.mjs";
@@ -122,10 +123,7 @@ export default function TutteWorkbench({ artifactBase }: { artifactBase: string 
 	}, [playing, step]);
 
 	return <>
-		<header className="hero">
-			<div><p className="eyebrow">Tutte’s squared rectangles · Lean 4 → WebAssembly</p><h1>A rectangle.<br /><em>A circuit in disguise.</em></h1></div>
-			<p className="lede">Unequal squares fit exactly. Replace each square with a wire, and the fit becomes an electrical law. Follow the construction, then try to break it.</p>
-		</header>
+		<DemoIntro slug="lean-tutte">Unequal squares fit exactly. Replace each square with a wire, and the fit becomes an electrical law. Follow the construction, then try to break it.</DemoIntro>
 		<section className="tutte-lab" aria-label="Squared rectangle visual proof">
 			<div className="tutte-toolbar">
 				<div className="tutte-construction"><label htmlFor="tutte-construction">Construction · {simplePresets.length} simple tilings + compound comparison</label>
@@ -221,6 +219,6 @@ export default function TutteWorkbench({ artifactBase }: { artifactBase: string 
 				{loadError ? <><b>Lean checker unavailable: {loadError}</b><button onClick={() => setAttempt(value => value + 1)}>Retry checker</button></> : !result ? <b>Loading the compiled Lean checker…</b> : <><b>{result.tiling && result.electrical ? "✓ Lean accepts this construction" : "× Lean rejects this construction"}</b><span>{result.tiling ? "Exact tiling" : "Tiling fails"} · {result.electrical ? "Currents balance" : "Electrical equations fail"}{result.tiling && result.electrical ? ` · ${result.simple ? "Simple" : "Compound"} · ${result.perfect ? "Perfect" : "Repeated sizes"}` : ""}</span></>}
 			</div>
 		</section>
-		<section className="tutte-theorem"><div><p className="eyebrow">The Brooks–Smith–Stone–Tutte construction</p><h2>Fit is conservation.</h2></div><div><p>Horizontal seams become vertices. Squares become unit-resistance edges. Voltage drops give square heights; currents give square widths. Ohm’s law makes the two equal, and Kirchhoff’s law makes neighboring rows fit.</p><p>For a simple perfect squared rectangle, adding the external edge between the poles gives a planar, 3-connected graph. The converse construction uses a plane electrical network with the poles on one face to recover a squared rectangle; zero-current edges must be treated as degeneracies, not positive squares.</p><p>The {simplePresets.length} simple examples come from <a href="https://www.squaring.net/sq/sr/spsr/spsr.html" target="_blank" rel="noreferrer">the low-order catalogue</a>, ordered by square count, then width and height. The page generates their coordinates from Bouwkamp codes; rotations and resized copies do not count as additional examples.</p><p>Lean checks the tiling, currents, simplicity, and vertex-removal cases shown here. The general planar-network correspondence is explained visually, not formalized in this demo. <a href="https://carlo-hamalainen.net/stuff/Brooks,%20Smith,%20Stone,%20Tutte%20-%20The%20dissection%20of%20rectangles%20into%20squares%20(1940).pdf" target="_blank" rel="noreferrer">Read the 1940 paper ↗</a></p></div></section>
+		<section className="tutte-theorem"><div><p className="eyebrow">The Brooks–Smith–Stone–Tutte construction</p><h2>Why the squares fit</h2></div><div><p>Horizontal seams become vertices. Squares become unit-resistance edges. Voltage drops give square heights; currents give square widths. Ohm’s law makes the two equal, and Kirchhoff’s law makes neighboring rows fit.</p><p>For a simple perfect squared rectangle, adding the external edge between the poles gives a planar, 3-connected graph. The converse construction uses a plane electrical network with the poles on one face to recover a squared rectangle; zero-current edges must be treated as degeneracies, not positive squares.</p><p>The {simplePresets.length} simple examples come from <a href="https://www.squaring.net/sq/sr/spsr/spsr.html" target="_blank" rel="noreferrer">the low-order catalogue</a>, ordered by square count, then width and height. The page generates their coordinates from Bouwkamp codes; rotations and resized copies do not count as additional examples.</p><p>Lean checks the tiling, currents, simplicity, and vertex-removal cases shown here. The general planar-network correspondence is explained visually, not formalized in this demo. <a href="https://carlo-hamalainen.net/stuff/Brooks,%20Smith,%20Stone,%20Tutte%20-%20The%20dissection%20of%20rectangles%20into%20squares%20(1940).pdf" target="_blank" rel="noreferrer">Read the 1940 paper ↗</a></p></div></section>
 	</>;
 }

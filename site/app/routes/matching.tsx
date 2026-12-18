@@ -5,8 +5,6 @@ const spec = {
 	, module: "Matching"
 	, title: "Airport gates"
 	, algorithm: "Hopcroft–Karp matching"
-	, heading: "Five aircraft."
-	, em: "Room for one more?"
 	, summary:
 		"Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Can you do better than the first free gate?"
 	, names: ["cover_bound", "exported_optimal"]
