@@ -451,9 +451,32 @@ extern "C" EMSCRIPTEN_KEEPALIVE void bridge_recursive_frame_clear(bridge_scalar_
   if (frame && !((uintptr_t)frame % 8) && in_heap((uintptr_t)frame, 32)) frame->result = {};
 }
 
+// This single-agent loader uses global, nodelete side modules. Emscripten
+// otherwise enumerates thousands of exports for every frame (including
+// lease cleanup). Never cache misses: a later load may supply that symbol.
+static void *resolve_scalar(char const *symbol) {
+#ifndef __EMSCRIPTEN_PTHREADS__
+  struct Entry { char name[256]; void *address; };
+  static Entry entries[16] = {};
+  static unsigned next = 0;
+  for (const auto &entry : entries)
+    if (entry.address && !strcmp(entry.name, symbol)) return entry.address;
+#endif
+  void *result = dlsym(RTLD_DEFAULT, symbol);
+#ifndef __EMSCRIPTEN_PTHREADS__
+  if (result && strlen(symbol) < sizeof(entries[0].name)) {
+    Entry &entry = entries[next++ % 16];
+    strcpy(entry.name, symbol);
+    entry.address = result;
+  }
+#endif
+  return result;
+}
+
 extern "C" EMSCRIPTEN_KEEPALIVE uint32_t bridge_scalar_call(char const *symbol, bridge_scalar_frame *frame) {
   if (!in_heap((uintptr_t)frame, 32)) return 1;
-  auto operation = (uint32_t (*)(bridge_scalar_frame *))dlsym(RTLD_DEFAULT, symbol);
+  if (!symbol) return 7;
+  auto operation = (uint32_t (*)(bridge_scalar_frame *))resolve_scalar(symbol);
   if (!operation) return 7;
   component_active_calls++;
   uint32_t status = operation(frame);
