@@ -1,0 +1,14 @@
+{
+  "name": "lean-bridge-smgen-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview.mjs",
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "parse5": "7.3.0",
+    "smgen": "https://codeload.github.com/seanmorris/smgen/tar.gz/04af8b116317724863af544c023818eb8b67d135"
+  }
+}

@@ -1,0 +1,41 @@
+# Lean Bridge on SMGen
+
+This is a parallel build of the documentation and demos. It writes only to
+`site-smgen/dist/` and temporary staging directories here. It does not switch
+the GitHub Pages workflow or replace the existing React site.
+
+## Preview locally
+
+Use a Git checkout with Node.js 22, PHP 8.1+ with the YAML extension, Pandoc,
+Bash and GNU findutils. Install the repository dependencies once with `npm ci`
+if they aren't already installed. Then, from the repository root:
+
+```sh
+npm --prefix site-smgen ci --ignore-scripts
+LEAN_BRIDGE_SITE_BASE=/lean-bridge/ npm --prefix site-smgen run build
+npm --prefix site-smgen test
+npm --prefix site-smgen run preview
+```
+
+Open the loopback URL printed by the preview server. Omit
+`LEAN_BRIDGE_SITE_BASE` to build at the domain root. Rerun the build after
+editing sources. The browser checks use `CHROMIUM_PATH`, system Chromium at
+`/usr/bin/chromium`, or Playwright's Chromium (`npx playwright install chromium`).
+
+## Where to edit
+
+- Edit guides in their original Markdown files. The route list, navigation
+  order and demo metadata come from `../site/registry.mjs`.
+- Edit the static layout in `templates/`. SMGen and Pandoc render the guides.
+  `guides.mjs` preserves link targets and highlights code at build time.
+  Guides work without JavaScript. Search loads its index on demand.
+- Edit interactive demos in `../site/app/`. Only demo pages load React.
+  The build uses the existing styles and prebuilt WebAssembly runtimes.
+  It checks Lean source hashes against the receipts; it does not recompile
+  Lean or create new proof evidence.
+- `check.mjs` exercises all guides and demos in Chromium and checks the
+  Pages inventory for clean builds.
+
+SMGen is pinned to a [GitHub revision](https://github.com/seanmorris/smgen/commit/04af8b116317724863af544c023818eb8b67d135)
+in this directory's package manifest and lockfile. Update both together
+when changing the generator.
