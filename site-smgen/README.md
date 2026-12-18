@@ -7,7 +7,8 @@ the GitHub Pages workflow or replace the existing React site.
 ## Preview locally
 
 Use a Git checkout with Node.js 22, PHP 8.1+ with YAML and XMLWriter, Pandoc,
-Bash, GNU findutils and Chromium. Install the repository dependencies once with `npm ci`
+Bash, GNU findutils, [yq 4](https://github.com/mikefarah/yq) and Chromium.
+Install the repository dependencies once with `npm ci`
 if they aren't already installed. Then, from the repository root:
 
 ```sh
@@ -37,8 +38,21 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
   The build uses the existing styles and prebuilt WebAssembly runtimes.
   It checks Lean source hashes against the receipts; it does not recompile
   Lean or create new proof evidence.
-- `check.mjs` exercises all guides and demos in Chromium and checks the
-  Pages inventory for clean builds.
+- `check.mjs` exercises all guides and demos in Chromium, tests the generated
+  search index and checks the Pages inventory for clean builds.
+
+## Guide search
+
+SMGen invokes the pinned local `smgen-search` command to build `search.bin`
+from current guides. No full-text JSON index ships. The first focus on the
+search field fetches the binary index and reader in parallel. With data
+saving enabled, typing starts the fetch instead.
+
+Titles and aliases use the existing language-aware ranking, including short
+names such as C, C# and JS. To add a synonym, edit the guide's `searchAliases`
+in `../site/registry.mjs`. Body search checks all normalized query terms against
+per-guide Bloom filters. It can return an occasional false positive and does
+not require an exact phrase. Results link only to the registered guide routes.
 
 ## Discovery and updates
 

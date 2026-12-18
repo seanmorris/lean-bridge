@@ -120,7 +120,17 @@ try
 	await writeFile(catalog, JSON.stringify({ base, revision, pages, navigation, client, demos }));
 	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
 	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
-	await cp(join(root, 'site/search.mjs'), join(assets, 'search.mjs'));
+	const guides = docPages.filter(page => !page.legacy).map(({ title, route, group, searchAliases }) =>
+		({ title, route, group, searchAliases }));
+	await build({
+		root: project, configFile: false, publicDir: false, logLevel: 'warn'
+		, define: { 'import.meta.guides': JSON.stringify(guides) }
+		, build: {
+			outDir: assets, emptyOutDir: false
+			, lib: { entry: join(project, 'search.mjs'), formats: ['es'], fileName: () => 'search.mjs' }
+		}
+	});
+	await cp(join(project, 'node_modules/smgen-search/LICENSE'), join(assets, 'smgen-search-LICENSE.txt'));
 	const shared = await readFile(join(root, 'demos/shared/site.css'), 'utf8');
 	const styles = await readFile(join(root, 'site/app/styles.css'), 'utf8');
 	const crumbs = await readFile(join(project, 'breadcrumbs.css'), 'utf8');
@@ -131,6 +141,9 @@ try
 		cwd: project, stdio: ['ignore', 'pipe', 'inherit']
 		, env: { ...process.env, BRIDGE_CATALOG: catalog
 			, BASE_URL: baseUrl
+			, SMG_SEARCH: join(project, 'node_modules/.bin/smgen-search')
+			, MIN_NGRAMS: '1', MAX_NGRAMS: '1', BLOOM_ERROR_RATE: '0.0001'
+			, MIN_PREFIX: '3', MAX_PREFIX: '5'
 			, PAGES_DIR: join(scratch, 'pages'), STATIC_DIR: join(scratch, 'static')
 			, OUTPUT_DIR: output, BUILD_JOBS: '2' }
 	});

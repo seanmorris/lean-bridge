@@ -71,11 +71,11 @@ function processArticle(body, page, options, highlighter)
 	assert.equal(headings.filter(h => h.depth === 1).length, 1, page.source);
 	const outline = headings.filter(h => h.depth === 2)
 		.map(h => '<a href="#' + h.id + '">' + escape(h.text) + '</a>').join('\n');
-	return { headings, links, outline, body: serialize(article), searchText: text(article).replace(/\s+/g, ' ') };
+	return { headings, links, outline, body: serialize(article) };
 }
 
 /**
- * Build all outlines and the shared search index.
+ * Build all outlines and validate the guide links.
  *
  * @param output - SMGen output directory.
  * @param pages - Page catalog.
@@ -86,7 +86,6 @@ export async function finishGuides(output, pages, revision, trackedFiles)
 {
 	const highlighter = await createHighlighter({ themes: ['github-dark-default'], langs: languages });
 	const results = {};
-	const search = [];
 	try
 	{
 		for(const guide of docPages)
@@ -96,16 +95,14 @@ export async function finishGuides(output, pages, revision, trackedFiles)
 			const article = html.match(/<article>([\s\S]*?)<\/article>/);
 			assert(article, guide.source);
 			const rendered = processArticle(article[1], guide, { revision, trackedFiles }, highlighter);
-			const { headings, links, searchText, body, outline } = rendered;
+			const { headings, links, body, outline } = rendered;
 			const { sourceUrl, sourceSha256 } = pages[guide.route];
 			const metadata = { ...guide, sourceUrl, sourceSha256, headings };
 			results[guide.route] = { metadata, links };
-			if(!guide.legacy) search.push({ ...metadata, searchText });
 			await writeFile(path, html.replace('<!--outline-->', () => outline)
 				.replace(article[0], () => '<article>' + body + '</article>'));
 		}
 		validateDocumentationAnchors(results);
-		await writeFile(join(output, 'search-index.json'), JSON.stringify(search));
 	} finally
 	{
 		highlighter.dispose();

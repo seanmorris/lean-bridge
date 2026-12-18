@@ -7,12 +7,14 @@ import { docPages, demos } from '../site/registry.mjs';
 import { startPreview } from './serve.mjs';
 import { checkIndexes, checkMetadata } from './check-discovery.mjs';
 import { checkLinks } from './check-links.mjs';
+import { checkCorpus, checkRetry } from './check-search.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 
 const root = import.meta.dirname + '/dist';
 const identity = JSON.parse(await readFile(root + '/build-identity.json'));
 if(identity.sourceState === 'clean') await verifyPagesInventory(root, identity.commit);
+await checkCorpus();
 const browser = await openBrowser();
 const server = await startPreview(identity.siteBase);
 const url = route => server.url + route.slice(1);
@@ -20,6 +22,7 @@ const errors = [];
 try
 {
 	await checkLinks(browser, server.url);
+	await checkRetry(browser, server.url);
 	const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 	const scripts = new Set();
 	const requests = [];
@@ -61,16 +64,24 @@ try
 			assert(ok, route + ' at width ' + width);
 		}
 	}
-	assert(!requests.some(path => /search-index\.json|\.wasm/.test(path)));
+	assert(!requests.some(path => /search-index\.json|search\.bin|\.wasm/.test(path)));
 	let bytes = 0;
 	for(const script of scripts)
 	{
-		assert.match(script, /\/assets\/(links|navigation|search)\.mjs$/);
+		assert.match(script, /\/assets\/(links|navigation)\.mjs$/);
 		bytes += gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
 	}
 	console.log(docPages.length, 'guides, three widths;', bytes, 'gzip bytes of guide JS');
-	await page.locator('#doc-search').fill('C++');
+	const input = page.locator('#doc-search');
+	const index = url('/search.bin');
+	await Promise.all([
+		page.waitForRequest(index), page.waitForRequest(url('/assets/search.mjs'))
+		, input.focus()
+	]);
+	await input.fill('Java');
+	await input.fill('C++');
 	await page.locator('.search-results a').first().waitFor();
+	assert.equal(requests.filter(path => path === index).length, 1);
 	assert.equal(await page.locator('.search-results a').first().evaluate(link => link.href), url('/docs/consume/cpp/'));
 	await page.locator('#doc-search').fill('');
 	await page.locator('.search-results a').waitFor({ state: 'detached' });

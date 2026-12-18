@@ -1,6 +1,7 @@
 PRODUCT_NAME: Lean Bridge
 BUILD_JOBS: 2
-SEARCH_ENABLED: 0
+SEARCH_ENABLED: 1
+SEARCH_READER: /assets/search.mjs
 PANDOC: ./pandoc-gfm.sh
 OUTPUT_DIR: .work/rendered
 PAGES_DIR: .work/pages

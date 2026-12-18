@@ -1,6 +1,4 @@
 /** @file Preserve reader navigation and load the search index on demand. */
-import { searchDocumentation } from './search.mjs';
-
 const base = globalThis.document.documentElement.dataset.siteBase;
 const sidebar = globalThis.document.querySelector('.docs-sidebar');
 if(sidebar)
@@ -31,21 +29,34 @@ if(sidebar)
 	sidebar.addEventListener('scroll', save, { passive: true });
 	globalThis.addEventListener('pagehide', save);
 
-	let index;
+	let loading;
+	/** Warm the reader and the binary index together, sharing one request with typing. */
+	function loadSearch()
+	{
+		loading ??= Promise.all([
+			import('./search.mjs')
+			, fetch(base + 'search.bin').then(response => {
+				if(!response.ok) throw new Error('Index unavailable');
+				return response.arrayBuffer();
+			})
+		]).then(([reader, bytes]) => reader.openSearch(bytes)).catch(error => {
+			loading = undefined;
+			throw error;
+		});
+		return loading;
+	}
+	let revision = 0;
 	/** Rank results for the current search term. */
 	async function search()
 	{
+		const current = ++revision;
 		results.replaceChildren();
 		if(!input.value.trim()) return;
 		try
 		{
-			index ??= fetch(base + 'search-index.json').then(response => {
-				if(!response.ok) throw new Error('Index unavailable');
-				return response.json();
-			});
-			const query = input.value;
-			const matches = searchDocumentation(await index, query);
-			if(query !== input.value) return;
+			const rank = await loadSearch();
+			if(current !== revision) return;
+			const matches = rank(input.value);
 			const list = globalThis.document.createElement('ul');
 			for(const page of matches)
 			{
@@ -62,13 +73,16 @@ if(sidebar)
 			results.replaceChildren(matches.length ? list : 'No matching pages.');
 		} catch
 		{
-			index = undefined;
+			if(current !== revision) return;
 			const retry = globalThis.document.createElement('button');
 			retry.textContent = 'Retry search';
 			retry.onclick = search;
 			results.replaceChildren('Search could not load. ', retry);
 		}
 	}
+	input.addEventListener('focus', () => {
+		if(!globalThis.navigator.connection?.saveData) loadSearch().catch(() => {});
+	}, { once: true });
 	input.addEventListener('input', search);
 }
 
