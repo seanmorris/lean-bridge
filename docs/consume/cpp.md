@@ -922,7 +922,7 @@ Both source routes reproduce packages from two author roots, install without
 the author sources and replay unchanged callers after relocating the installed
 tree. These runs used Linux x64/glibc 2.36, GCC 12.2 and Lean 4.32.2. They do not
 measure constructor/source entries or memory, or establish hosted release-floor
-acceptance. Refined callbacks, owned, recursive and dependent Subtypes, plus
+acceptance. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, plus
 generic Subtypes beyond the closed `GenericNat` alias, remain pending.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.

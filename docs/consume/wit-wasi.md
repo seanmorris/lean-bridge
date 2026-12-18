@@ -56,8 +56,7 @@ local load-admission ceiling of 8.
 
 The [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)
 runs those four selections on the pinned Wasmtime 42.0.1 C API. The local
-archive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned
-values, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
+archive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned callback positions, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
 plus constructor/source entry counts, remain separate work.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1501,8 +1500,7 @@ The [installed structural checks](../evidence/structural-subtype-promotion-20261
 cover primitive `Nat`, `String` and `UInt8` bases, mixed `Fin`, transparent
 aliases with distinct constructor choices, and one closed `List` specialization.
 They cover both author routes.
-Retained or asynchronous refined callbacks and owned
-Subtypes remain unsupported. These local runs do not measure dispatch
+Retained or asynchronous refined callbacks, recursive owned graphs and owned Subtype callback positions remain unsupported. These local runs do not measure dispatch
 counts or establish hosted release-floor acceptance.
 
 ### Type conversions

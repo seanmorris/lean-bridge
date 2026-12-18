@@ -1118,8 +1118,7 @@ proof-free dataclasses. Returned `LeanClosure` values run the selected record
 constructor on Python-supplied arguments before their body. This also works in
 the tested option, result and array containers, and for a record whose field has
 its own selected `Subtype` constructor. A rejected closure call leaves the
-closure open for reuse. Retained and asynchronous callbacks and owned checked
-records remain unsupported.
+closure open for reuse. Retained and asynchronous callbacks do not accept checked records. [Owned checked records](#owned-checked-records) have separate acceptance.
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed wheels, removes the author
@@ -1218,8 +1217,7 @@ physical relocation on CPython 3.11.16 and 3.12.14, using Linux x64/glibc 2.36.
 
 The [required Python workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-python.yml)
 runs those four selections on both interpreter floors. The local archive does
-not establish its hosted result. Refined callbacks, owned, recursive and dependent
-Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry
+not establish its hosted result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry
 counts, remain separate work.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.

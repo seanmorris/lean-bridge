@@ -748,7 +748,7 @@ cover primitive `Nat`, `String` and `UInt8` bases, mixed `Fin`, transparent
 aliases with distinct constructor choices, and one closed `List` specialization.
 They cover both author routes in Node, browser pages, React and workers.
 These local runs do not measure dispatch counts or establish hosted release-floor
-acceptance. Refined callback signatures remain separate work. Owned Subtypes have
+acceptance. Retained or asynchronous refined callback signatures remain separate work. Owned Subtypes have
 the narrower installed boundary described next.
 
 The separate [hosted constructor/source-entry measurement](evidence/nominal-subtype-entry-promotion-20261026.md) replays instrumented ordinary-source and reviewed-IR full and result-only packages. Full packages record public JavaScript entry, the selected validator and constructor, the direct component adapter and Lean source in Node, strict TypeScript, pages, React and workers across Chromium, Firefox and WebKit. Result-only packages record explicit entry nonmeasurement. These test probes do not add counters to unmodified releases or change their installed support.
@@ -923,8 +923,8 @@ accepted inputs and normalization.
 [Installed reviewed browser checks](evidence/reviewed-subtype-browser-promotion-20261010.md)
 cover top-level parameters and results over `String`, `Nat`, `Int`, `ByteArray`
 and `UInt8`, including React lifecycle changes, worker restart and missing-Wasm
-recovery. The later structural checks below add containers. Record fields and
-refined callback signatures remain unsupported.
+recovery. Later structural checks add [containers](#subtypes-inside-containers) and
+[record fields](#subtypes-in-copied-records). Retained or asynchronous refined callback signatures remain unsupported.
 
 ### Scalar package example
 
@@ -954,7 +954,7 @@ These mappings apply to the ordinary pure-function npm packages in Node.js, brow
 
 The bindings validate integer types and ranges before calling Lean. Text, bytes, and arbitrary-precision integer payloads have a 16 MiB per-value copy limit. Use decimal strings when serializing `bigint` values to JSON; converting to `number` can lose precision.
 
-The copied-value component path accepts primitives, concrete copied aliases, nested arrays and Lists, copied records, concrete tagged variants (including bounded recursive values), `Option`, `Except`, nested products, and synchronous functions with primitive or copied arguments and results. Copied values, callbacks, and returned functions can share one component. Resource-containing values use the [owned-value profile](#owned-resources-inside-structured-values). `IO` and `Task` remain unsupported. Prepared profiles, including Alpha, have their own generated APIs. The [runtime reference](consumers.md) identifies those packages; a mapping in another profile does not add exports to this one.
+The copied-value component path accepts primitives, concrete copied aliases, nested arrays and Lists, copied records, concrete tagged variants (including bounded recursive values), `Option`, `Except`, nested products, and synchronous functions with primitive or copied arguments and results. Copied values, callbacks, and returned functions can share one component. Resource-containing values use the [owned-value profile](#owned-resources-inside-structured-values). `IO` and `Task` exports are not part of this component path: they use the [synchronous IO](#synchronous-lean-io) and threaded-task packages described under [JavaScript](#javascript). Prepared profiles, including Alpha, have their own generated APIs. The [runtime reference](consumers.md) identifies those packages; a mapping in another profile does not add exports to this one.
 
 ### Nested arrays
 
@@ -1030,8 +1030,8 @@ constructors and field accessors handle the compiler's record representation.
 Both source paths have [installed record checks](evidence/npm-records-20260920.md)
 in Node, strict TypeScript and three browser engines, including React and workers.
 Closed generic records use the named specializations below. Node's inherited-record
-mapping has separate installed checks below. Dependent records need their own
-acceptance evidence. Recursive copies use the graph transport described below.
+mapping has separate installed checks below. Dependent checked records have
+[hosted acceptance](evidence/dependent-checked-record-promotion.md) for top-level parameters and results. Recursive copies use the graph transport described below.
 Records cannot contain callbacks or resources. A component can export both copied
 records and synchronous callbacks with copied record arguments and results.
 
@@ -1136,8 +1136,8 @@ selected positive-`Nat` field constructor before its record constructor.
 The [hosted callback checked-record matrix](evidence/callback-checked-record-promotion-20261023.md)
 covers ordinary-source and independently reviewed Node JavaScript, strict
 TypeScript, browser-page, React and worker packages in Chromium, Firefox and
-WebKit. Retained or asynchronous callbacks, owned checked records and
-PHP-Wasm callback positions remain separate work.
+WebKit. Retained or asynchronous checked-record callbacks remain separate work.
+[Owned checked records](#owned-checked-records) have separate acceptance.
 
 ### Tagged variants
 

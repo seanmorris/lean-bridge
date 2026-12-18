@@ -936,8 +936,7 @@ structs. Returned `LeanClosure` values run the selected record constructor on
 borrowed Rust arguments before their body. This also works in the tested option,
 result and vector containers, and for a record whose field has its own selected
 `Subtype` constructor. A rejected closure call leaves the closure open for
-reuse. Retained and asynchronous callbacks and owned checked records remain
-unsupported.
+reuse. Retained and asynchronous callbacks do not accept checked records. [Owned checked records](#owned-checked-records) have separate acceptance.
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed crates, removes the author
@@ -1041,7 +1040,7 @@ sources. The retained runs use Rust and Cargo 1.90.0 on Linux x64/glibc 2.36.
 
 The [required Rust workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-rust.yml)
 runs those four selections. The local archive does not establish its hosted
-result. Refined callbacks, owned, recursive and dependent Subtypes,
+result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes,
 generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry counts, remain
 separate work.
 

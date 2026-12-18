@@ -1060,8 +1060,7 @@ proof-free records. Returned `LeanClosure` values run the selected record
 constructor on Ruby-supplied arguments before their body. This also works in the
 tested option, result and array containers, and for a record whose field has its
 own selected `Subtype` constructor. A rejected closure call leaves the closure
-open for reuse. Retained and asynchronous callbacks and owned checked records
-remain unsupported.
+open for reuse. Retained and asynchronous callbacks do not accept checked records. [Owned checked records](#owned-checked-records) have separate acceptance.
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed gems, removes the author
@@ -1145,7 +1144,7 @@ relocation on MRI Ruby 3.3.12, using Linux x64/glibc 2.36.
 
 The [required Ruby workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-ruby.yml)
 runs those four selections. The local archive does not establish its hosted
-result. Refined callbacks, owned, recursive and dependent Subtypes,
+result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes,
 generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry counts, remain
 separate work.
 

@@ -1120,7 +1120,7 @@ runs use JDK 22.0.2 and Kotlin 2.2.0 on Linux x64/glibc 2.36 with an explicit
 
 The [required JVM workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-jvm.yml)
 runs those four selections. The local archive does not establish its hosted
-glibc 2.38 result. Refined callbacks, owned, recursive and dependent Subtypes,
+glibc 2.38 result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes,
 plus generic Subtypes beyond the closed `GenericNat` alias, still need acceptance. These runs do not
 measure constructor/source entry counts or memory.
 
