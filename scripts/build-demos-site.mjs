@@ -17,7 +17,12 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const demoSlugs = new Set(demos.map(demo => demo.slug));
 const rootFiles = new Set(['gallery.css', 'gallery.mjs', 'manifest.json']);
 const sharedFiles = new Set([
-	'browser-benchmark.mjs', 'browser-benchmark.css', 'demo-page.mjs'
+	'gallery-B-HxJaYv.wasm'
+	, 'gallery-B_oBBdJw.mjs'
+	, 'package-bench.mjs'
+	, 'browser-benchmark.mjs'
+	, 'browser-benchmark.css'
+	, 'demo-page.mjs'
 	, 'proof-page.css', 'proof-viewer.mjs', 'proof-services.mjs'
 	, 'site-nav.mjs', 'site.css', 'gallery-card.mjs', 'workbench-scope.mjs'
 ]);
@@ -42,6 +47,10 @@ export function allowedDemoPath(localPath)
 		return rootFiles.has(parts[0]) || parts[0] === 'shared' || demoSlugs.has(parts[0]);
 	if(parts[0] === 'shared') return parts.length === 2 && sharedFiles.has(parts[1]);
 	if(!demoSlugs.has(parts[0])) return false;
+	if(parts.length === 2 && parts[0] === 'lean-rendezvous' && parts[1] === 'images.bin') return true;
+	if(parts.length === 2 && parts[0] === 'lean-backoff' && parts[1] === 'worker.mjs') return true;
+	if(demos.some(d => d.slug === parts[0] && d.runtimeKind === 'package')
+		&& ['example.mjs','runtime/package-info.json'].includes(parts.slice(1).join('/'))) return true;
 	if(parts.length === 2)
 		return demoFiles.has(parts[1]) || parts[1] === 'runtime' || /^[A-Za-z][A-Za-z0-9_]*\.lean$/u.test(parts[1]);
 	return parts.length === 3 && parts[1] === 'runtime'

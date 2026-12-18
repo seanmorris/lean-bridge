@@ -131,6 +131,99 @@
       "entrypoint": "lean-sweep-and-prune/",
       "theorems": ["solve_total", "exported_candidates_exact", "exported_overlaps_exact", "exported_overlaps_unique"],
       "accent": "gold"
+    },
+    {
+      "slug": "lean-rendezvous",
+      "title": "Photo library · Rendezvous hashing",
+      "category": "Storage & distribution",
+      "status": "available",
+      "summary": "Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placement with a stable score for every file and drive.",
+      "entrypoint": "lean-rendezvous/",
+      "theorems": [
+        "wins",
+        "stable",
+        "remove_only_owner",
+        "add_only_new",
+        "exported_owner"
+      ],
+      "accent": "cyan",
+      "runtimeKind": "package",
+      "module": "Rendezvous",
+      "guarantee": "Only files on a removed drive must change owners. Adding a drive can only move files to that drive. These guarantees do not assume balanced loads."
+    },
+    {
+      "slug": "lean-ring",
+      "title": "Rewind time · Ring buffer",
+      "category": "Games & simulation",
+      "status": "available",
+      "summary": "Launch a ball, pause the simulation and scrub back through its recorded states. Edit a past frame to start a different timeline.",
+      "entrypoint": "lean-ring/",
+      "theorems": [
+        "capacity",
+        "newest",
+        "previous",
+        "resized",
+        "exported_push"
+      ],
+      "accent": "violet",
+      "runtimeKind": "package",
+      "module": "Ring",
+      "guarantee": "The buffer retains the newest frame and shifts older frames by one age until capacity. Resizing keeps the selected suffix. Physics and rendering run in JavaScript."
+    },
+    {
+      "slug": "lean-matching",
+      "title": "Airport gates · Hopcroft–Karp matching",
+      "category": "Resource assignment",
+      "status": "available",
+      "summary": "Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Can you do better than the first free gate?",
+      "entrypoint": "lean-matching/",
+      "theorems": [
+        "cover_bound",
+        "exported_optimal"
+      ],
+      "accent": "gold",
+      "runtimeKind": "package",
+      "module": "Matching",
+      "guarantee": "Successful results contain compatible, disjoint pairs and a vertex cover of equal size. Every possible matching fits within that bound."
+    },
+    {
+      "slug": "lean-voxel",
+      "title": "Laser laboratory · Amanatides–Woo traversal",
+      "category": "Geometry & simulation",
+      "status": "available",
+      "summary": "Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell.",
+      "entrypoint": "lean-voxel/",
+      "theorems": [
+        "crossing",
+        "axis",
+        "axis_order",
+        "ordered",
+        "first_obstacle",
+        "exported_crossings"
+      ],
+      "accent": "cyan",
+      "runtimeKind": "package",
+      "module": "Voxel",
+      "guarantee": "For center-to-center rays, Lean proves the visit times include every axis crossing in order. Simultaneous crossings advance together. Point-only contacts do not count."
+    },
+    {
+      "slug": "lean-backoff",
+      "title": "Thundering herd · Exponential backoff with jitter",
+      "category": "APIs & traffic control",
+      "status": "available",
+      "summary": "Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made.",
+      "entrypoint": "lean-backoff/",
+      "theorems": [
+        "bounded",
+        "grows",
+        "saturated",
+        "jitter",
+        "exported_delay"
+      ],
+      "accent": "violet",
+      "runtimeKind": "package",
+      "module": "Backoff",
+      "guarantee": "The exponential ceiling increases until capped. Each seeded sample is positive and bounded by that ceiling. Individual delays need not increase."
     }
   ]
 }

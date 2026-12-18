@@ -10,6 +10,11 @@ import type { RouteConfig } from "@react-router/dev/routes";
 export default [
 	index("routes/home.tsx")
 	, route("demos", "routes/gallery.tsx")
+	, route("demos/lean-rendezvous", "routes/rendezvous.tsx")
+	, route("demos/lean-ring", "routes/ring.tsx")
+	, route("demos/lean-matching", "routes/matching.tsx")
+	, route("demos/lean-voxel", "routes/voxel.tsx")
+	, route("demos/lean-backoff", "routes/backoff.tsx")
 	, route("demos/lean-myers", "routes/myers.tsx")
 	, route("demos/lean-sweep-and-prune", "routes/sweep.tsx")
 	, route("demos/lean-dinic", "routes/dinic.tsx")

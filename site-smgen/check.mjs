@@ -11,6 +11,7 @@ import { checkLinks } from './check-links.mjs';
 import { checkCorpus, checkRetry } from './check-search.mjs';
 import { checkAssistant } from './check-assistant.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
+import { checkLab } from './check-labs.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 
 const root = resolve(process.env.SITE_ARTIFACT_ROOT ?? import.meta.dirname + '/dist');
@@ -107,12 +108,13 @@ try
 	assert(await plain.locator('.doc-navigation nav').isVisible());
 	await plain.close();
 
-	for(const { slug, canonicalPage } of demos)
+	for(const { slug, canonicalPage, runtimeKind } of demos)
 	{
 		requests.length = 0;
 		await page.goto(url(canonicalPage));
 		await checkMetadata(page, dates);
 		await waitForWorkbench(page, slug);
+		if(runtimeKind === 'package') await checkLab(page, slug);
 		await page.locator('#audit-status').scrollIntoViewIfNeeded();
 		await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
 		assert(requests.some(path => path.includes(slug + '.wasm')), slug);
