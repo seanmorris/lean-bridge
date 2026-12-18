@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { assertLinkedRecordConversion } from "./linked-record-conversion.mjs";
 import test from "node:test";
 import {
 	readTypeSurface, typeSurfaceCells, validateTypeSurface
@@ -257,6 +258,6 @@ test("nested native checked-record docs state the accepted and open boundary", a
 			line.startsWith("| `Checked record"));
 		assert.ok(row.includes("Installed checks passed (input, result, field)"));
 		assert.ok(row.includes(nestedCheckedRecordNativeConversion));
-		assert.ok(source.includes(nestedCheckedRecordNativeConversion));
+		await assertLinkedRecordConversion(path, source, nestedCheckedRecordNativeConversion);
 	}
 });

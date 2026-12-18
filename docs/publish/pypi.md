@@ -6,7 +6,7 @@ For ordinary-source builds, declare the library's [description, authors and URLs
 
 Upload the generated platform wheel with Twine, then download and verify that same file before running the Python consumer. Twine uploads existing distribution files without rebuilding them. This guide uses TestPyPI for the operator-authorized registry exercise. [Twine documentation](https://twine.readthedocs.io/en/stable/).
 
-Only builds without `hostImports`, `taskExports`, `asyncIterators`, `iterators` or `nativeEffects` produce a wheel that PyPI accepts: one `py3-none-manylinux_2_38_x86_64` file. A build that selects any of those keys produces two wheels: a component tagged for one CPython ABI and `linux_x86_64`, and the shared runtime `lean-bridge-host-runtime` with a local version of the form `1+<hash>`. PyPI and TestPyPI do not accept local versions or the plain `linux_x86_64` tag, so give those two wheels to consumers directly or through a private index.
+Check the wheel filenames before you upload. The commands below target a single `py3-none-manylinux_2_38_x86_64` wheel. Host-object, IO and task profiles produce two wheels: a CPython-specific component tagged `linux_x86_64` and `lean-bridge-host-runtime` with a local version of the form `1+<runtime hash>.<loader hash>`. Distribute those two wheels directly or through a private index, not PyPI or TestPyPI.
 
 ## Build an ordinary Lean project
 

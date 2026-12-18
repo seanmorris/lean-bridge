@@ -12,6 +12,7 @@ import { checkCorpus, checkRetry } from './check-search.mjs';
 import { checkAssistant } from './check-assistant.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
+import { typeEvidenceForms, typeEvidenceFragment, typeEvidencePath, typeGuideProfiles } from '../scripts/generate-type-docs.mjs';
 
 const root = resolve(process.env.SITE_ARTIFACT_ROOT ?? import.meta.dirname + '/dist');
 const identity = JSON.parse(await readFile(root + '/build-identity.json'));
@@ -55,12 +56,23 @@ try
 	await checkMetadata(page, dates);
 	await page.locator('.gallery-search input').fill('Dijkstra shortest path');
 	assert.equal(await page.locator('.demo-card:visible').count(), 1);
-	for(const { route, legacy } of docPages)
+	const evidence = docPages.find(guide => guide.source === typeEvidencePath);
+	const targets = new Set();
+	for(const { route, legacy, source } of docPages)
 	{
 		await page.goto(url(route));
 		await checkMetadata(page, dates);
 		assert.equal(await page.locator('main article h1').count(), 1, route);
 		assert.equal(await page.locator('.docs-sidebar [aria-current]').count(), legacy ? 0 : 1, route);
+		if(Object.hasOwn(typeGuideProfiles, source))
+		{
+			const links = await page.locator('article table a').filter({ hasText: /^Tested scope$/ })
+				.evaluateAll(items => items.map(item => item.href));
+			const expected = Object.keys(typeEvidenceForms).map(shape =>
+				url(evidence.route) + '#' + typeEvidenceFragment(shape, source));
+			assert.deepEqual(links.sort(), expected.sort(), route);
+			for(const href of links) targets.add(new URL(href).hash);
+		}
 		for(const width of [390, 1150, 1600])
 		{
 			await page.setViewportSize({ width, height: 900 });
@@ -75,6 +87,9 @@ try
 			assert(ok, route + ' at width ' + width);
 		}
 	}
+	assert.equal(targets.size, Object.keys(typeGuideProfiles).length * Object.keys(typeEvidenceForms).length);
+	await page.goto(url(evidence.route));
+	for(const target of targets) assert.equal(await page.locator('article h3' + target).count(), 1, target);
 	assert(!requests.some(path => /search-index\.json|search\.bin|\.wasm/.test(path)));
 	let bytes = 0;
 	for(const script of scripts)

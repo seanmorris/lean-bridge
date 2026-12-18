@@ -41,7 +41,7 @@ Select your `IO`, `EIO` or `BaseIO` functions in `exports` and [declare their na
 Build with `--target cargo`. The `native-rust-io-v1` component depends on
 the exact shared runtime **without its async feature**. Cargo installs the
 runtime automatically; a synchronous-only consumer does not compile the
-reactor. Publish the exact runtime archive once even if multiple components
+reactor. Use the same verified runtime archive when multiple components
 need it. A real task component enables async on that same version. See
 [calling synchronous IO](../consume/rust.md#call-synchronous-io).
 
@@ -109,7 +109,7 @@ For a Linux x86-64 task release, select Lean declarations by name in `lean-bridg
 
 The build checks the exports against fresh Lean interfaces. `taskExports` must return real Lean tasks. A cursor's next operation must produce a task with explicit exhaustion; its close operation must accept that cursor and return `BaseIO Unit`. To carry application-owned heap resources directly in arguments, results or typed failures, also list their fully qualified Lean names in `resources`. The independent reviewed route uses the same checks.
 
-The `native-rust-task-v1` receipt names **two crates**. The component contains its compiled adapter and public Rust functions. The runtime contains the shared Lean libraries and executor integration; its exact version identifies those bytes and the Rust support code. Verify the full receipt and check the registry's crate-size limit before uploading the runtime. Publish the runtime before the component.
+The `native-rust-task-v1` receipt names **two crates**. The component contains its compiled adapter and public Rust functions. The runtime contains the shared Lean libraries and executor integration; its exact version identifies those bytes and the Rust support code. Verify the full receipt. Before publishing your component, check that the registry already has the exact `lean-bridge-task-runtime` version. Only the crate's authorized maintainers should upload that dependency. If it is missing, coordinate with them or distribute the prepared archives together.
 
 The generated dependency uses Cargo's default registry. If you repackage for a private registry, set the runtime dependency's `registry` explicitly and verify the resulting archives and dependency resolution. An offline [Cargo directory source](https://doc.rust-lang.org/cargo/reference/source-replacement.html#directory-sources) can instead supply the two original checked archives and their ordinary dependencies. The [consumer walkthrough](../consume/rust.md#await-a-task-or-pull-a-stream) shows the resulting API.
 
