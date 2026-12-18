@@ -27,6 +27,6 @@ export default function Home()
 			<p className="explainer-summary">Tests check selected inputs and outputs. These demos add Lean proofs for named properties of each core algorithm. The build checks those proofs before compiling the same Lean implementation to WebAssembly.</p>
 			<p className="concept-links"><Link to="/docs/concepts/">Explore the concepts →</Link><Link to="/docs/concepts/benchmarks/">Read the benchmarks →</Link><Link to="/docs/concepts/adoption/">Plan an adoption →</Link></p>
 		</section>
-		<section aria-labelledby="gallery-title"><div className="section-heading"><p className="eyebrow">Run and inspect</p><h2 id="gallery-title">Verified demos</h2><p>Change the inputs. Watch the result. Read the proof behind it.</p></div><DemoCards /></section>
+		<section aria-labelledby="gallery-title"><div className="section-heading"><h2 id="gallery-title">Demos</h2><p>Each demo is a Lean module with its proofs, running in the page. Each page states what the browser does, what Lean does and what Lean proved.</p></div><DemoCards /></section>
 	</main>;
 }

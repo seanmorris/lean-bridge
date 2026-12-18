@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { build } from 'vite';
-import { docPages, demos } from '../site/registry.mjs';
+import { docPages, demos, demoGroups } from '../site/registry.mjs';
+import { featuredDemos } from '../site/demo-presentation.mjs';
 import { normalizeBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
 import { publishStagedSite } from '../scripts/build-demos-site.mjs';
@@ -33,7 +34,7 @@ const output = join(scratch, 'rendered');
 const pages = {
 	'/': { kind: 'home', title: 'Checked Lean, ordinary application code'
 		, summary: 'Prove properties of a Lean library, publish it for other languages and call its functions from your application.' }
-	, '/demos/': { kind: 'gallery', title: 'Verified demos'
+	, '/demos/': { kind: 'gallery', title: 'Demos'
 		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs and compare browser benchmarks.' }
 	, '/404/': { kind: 'missing', title: 'Page not found' }
 };
@@ -43,7 +44,7 @@ const revision = context.commit.slice(0, 7) + (context.modified ? ' + local chan
 /** Stage canonical inputs and navigation without copying unregistered files. */
 async function preparePages()
 {
-	for(const demo of demos) pages[demo.canonicalPage] = { ...demo, kind: 'demo' };
+	for(const demo of demos) pages[demo.canonicalPage] = { ...demo, title: demo.algorithm, kind: 'demo' };
 	for(const guide of docPages)
 	{
 		const { route, group, title, section, legacy, source } = guide;
@@ -74,6 +75,26 @@ async function preparePages()
 		const metadata = Object.entries(fields).map(([key, value]) => key + ': ' + JSON.stringify(value));
 		await writeFile(join(dir, 'index.md'), ['---', ...metadata, '---', '', body].join('\n'));
 	}
+}
+
+/**
+ * Read the gallery's worked example from the backoff demo's own sources, so
+ * the page cannot show a signature, command or call that no longer exists.
+ */
+async function galleryPath()
+{
+	const slug = 'lean-backoff';
+	const read = file => readFile(join(root, 'demos', slug, file), 'utf8');
+	const [lean, example] = await Promise.all([read('Backoff.lean'), read('example.mjs')]);
+	const path = {
+		signature: lean.match(/^def delay .*(?= := do$)/mu)?.[0]
+		, imported: example.match(/^import .*$/mu)?.[0]
+		, call: example.match(/^console\.log\((api\.delay\(.*\))\);$/mu)?.[1]
+		, command: 'lean-bridge build --project demos/' + slug + ' --target npm --output release'
+		, page: demos.find(demo => demo.slug === slug).canonicalPage
+	};
+	if(Object.values(path).some(value => !value)) throw new Error('The gallery example no longer matches ' + slug);
+	return path;
 }
 
 /** Produce isolated client chunks and server rendering for the demo routes. */
@@ -119,8 +140,15 @@ try
 	await preparePages();
 	const { client, render } = await workbenches();
 	const catalog = join(scratch, 'catalog.json');
-	await writeFile(catalog, JSON.stringify({ base, revision, pages, navigation, client, demos }));
+	await writeFile(catalog, JSON.stringify({
+		base, revision, pages, navigation, client, demos
+		, groups: demoGroups, featured: featuredDemos, path: await galleryPath()
+	}));
+	// Every gallery card shows its demo; a demo without a captured thumbnail cannot be published.
+	for(const { slug } of demos)
+		await cp(join(project, 'thumbnails', slug + '.jpg'), join(assets, 'thumbnails', slug + '.jpg'));
 	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
+	await cp(join(project, 'gallery-filter.mjs'), join(assets, 'gallery-filter.mjs'));
 	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
 	const guides = docPages.filter(page => !page.legacy).map(({ title, route, group, searchAliases }) =>
 		({ title, route, group, searchAliases }));

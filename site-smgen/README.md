@@ -36,7 +36,17 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
   pages. A 75 ms hover hints that the browser should fetch the HTML, unless
   the connection reports data saving or 2G. Shortcuts, external links,
   downloads and same-page fragments keep their native behavior.
+- Edit what each demo says about itself in `../site/demo-presentation.mjs`:
+  its name, what it applies to, what the page does in JavaScript, what it
+  asks Lean for, what Lean proves, its gallery group and the home page picks.
+  `templates/gallery.php` lays out the gallery and the home page from it.
+- Every gallery card shows its demo. After changing how a workbench looks,
+  run `node site-smgen/thumbnails.mjs` against a fresh preview build, review
+  `thumbnails/` and rebuild. Name slugs to recapture only those demos. A demo
+  without a thumbnail fails the build.
 - Edit interactive demos in `../site/app/`. Only demo pages load React.
+  `app/components/DemoIntro.tsx`, `PackageUsage.tsx` and `DemoNav.tsx` are
+  the shared page frame; `demo-frame.css` states its colour rule.
   The build uses the existing styles and prebuilt WebAssembly runtimes.
   It checks Lean source hashes against the receipts; it does not recompile
   Lean or create new proof evidence.
