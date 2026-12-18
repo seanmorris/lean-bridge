@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Matching"
+  ],
+  "exports": [
+    "Matching.graph",
+    "Matching.solve"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/matching",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "Matching.Graph"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

@@ -133,6 +133,14 @@ jobs:
         run: |
           node scripts/check-demo-proofs.mjs
           npm run demos:verify:artifacts
+      - name: Recheck generated package proofs on full builds
+        if: steps.baseline.outputs.reuse != 'true'
+        run: |
+          for lab in rendezvous ring matching voxel backoff; do
+            bash "demos/lean-$lab/build.sh" --proof-only
+          done
+      - name: Check generated package differential workloads
+        run: node --test --test-concurrency=1 demos/lean-{rendezvous,ring,matching,voxel,backoff}/test.mjs
       - name: Reject stale generated artifacts
         run: git diff --exit-code -- demos
       - name: Check the SMGen site, discovery files and binary search

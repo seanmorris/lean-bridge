@@ -48,7 +48,7 @@ export async function assemble({ output, root, base, context, tracked, render })
 	};
 	const artifacts = {};
 	const staticFiles = {};
-	for(const { slug, canonicalPage } of demos)
+	for(const { slug, canonicalPage, runtimeKind, module } of demos)
 	{
 		const index = join(output, canonicalPage, 'index.html');
 		const html = await readFile(index, 'utf8');
@@ -57,6 +57,23 @@ export async function assemble({ output, root, base, context, tracked, render })
 		await writeFile(index, html.replace('<!--workbench-->', () => markup));
 		await writeFile(join(output, slug, 'index.html'), demoRedirect(base, slug));
 		const audit = JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json')));
+		if(runtimeKind === 'package')
+		{
+			const info = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));
+			assert.match(info.receipt, /^[a-f0-9]{64}$/);
+			const inputs = [module + '.lean', 'lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];
+			for(const file of inputs)
+				assert.equal((await hash(join(source, slug, file))).sha256, info.digests[slug + '/' + file], file);
+			const runtime = slug + '/runtime/' + slug;
+			const published = [
+				runtime + '.wasm'
+				, runtime + '.mjs'
+				, 'shared/gallery-B-HxJaYv.wasm'
+				, 'shared/gallery-B_oBBdJw.mjs'
+			];
+			for(const path of published)
+				assert.equal((await hash(join(output, path))).sha256, info.digests[path], path);
+		}
 		for(const [file, expected] of Object.entries(audit.sourceFiles))
 		{
 			assert.match(file, /^[a-zA-Z][\w]*\.lean$/);
