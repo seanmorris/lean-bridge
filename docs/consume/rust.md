@@ -456,7 +456,7 @@ A returned `LeanClosure<fn(...) -> T>` provides typed `.call(...)`, idempotent `
 
 A callback can call another Lean export or an owned closure on the same thread. Its first `Err` stops further callback execution and returns the original error. With unwinding enabled, a panic is caught inside the callback, then resumed on the Rust side after the native call returns. `panic=abort`, out-of-memory aborts and a panic hook that terminates the process cannot be recovered. Rust's normal panic-hook and destructor behavior still applies. Conversion limits cover all callbacks in one call, including retained result buffers. A callback that Lean stores beyond the call becomes invalid; later invocation returns an error instead of accessing expired Rust state.
 
-The [Rust callable acceptance record](../evidence/rust-callables-20260919.md) covers both package paths, compile-time rejections, error and panic cleanup, exhausted closure registries, nested calls and source-free execution. Recursive callback values use the graph adapter described below. Resource-containing values use the explicit ownership profile described further down. Asynchronous callbacks remain unsupported.
+The [Rust callable acceptance record](../evidence/rust-callables-20260919.md) covers both package paths, compile-time rejections, error and panic cleanup, exhausted closure registries, nested calls and source-free execution. Recursive callback values use the graph adapter described below. Resource-containing values use the explicit ownership profile described further down. This callable profile has no asynchronous callbacks; see [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
 
 #### Borrow a Lean function inside a Rust callback
 
@@ -802,6 +802,8 @@ Request `lean_bridge_alpha-0.0.0.crate` and the authentication files in [Use a p
 
 ## Create the project
 
+This walkthrough builds against the Alpha fixture crate that this repository produces. For a published crate, follow [ordinary project packages](#ordinary-project-packages).
+
 In an empty project directory, place the archive and run:
 
 ```sh
@@ -936,8 +938,7 @@ structs. Returned `LeanClosure` values run the selected record constructor on
 borrowed Rust arguments before their body. This also works in the tested option,
 result and vector containers, and for a record whose field has its own selected
 `Subtype` constructor. A rejected closure call leaves the closure open for
-reuse. Retained and asynchronous callbacks and owned checked records remain
-unsupported.
+reuse. Retained and asynchronous callbacks do not accept checked records. [Owned checked records](#owned-checked-records) have separate acceptance.
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed crates, removes the author
@@ -991,8 +992,9 @@ Returned Lean closures check selected `Subtype` leaves in borrowed Rust inputs
 before their body runs, including admitted copied containers. Rejection leaves
 the closure open for later calls. Use `close()` for deterministic release;
 repeated calls are harmless. Directional checks are implemented for synchronous
-copied-value callbacks. Retained or asynchronous host callbacks and owned
-`Subtype` payloads remain unsupported.
+copied-value callbacks. Retained or asynchronous host callbacks are outside the
+hosted callback Subtype acceptance. Owned `Subtype` fields have the hosted
+acceptance stated under [type conversions](#type-conversions).
 
 ### Subtypes in copied records
 
@@ -1041,7 +1043,7 @@ sources. The retained runs use Rust and Cargo 1.90.0 on Linux x64/glibc 2.36.
 
 The [required Rust workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-rust.yml)
 runs those four selections. The local archive does not establish its hosted
-result. Refined callbacks, owned, recursive and dependent Subtypes,
+result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes,
 generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry counts, remain
 separate work.
 
@@ -1135,11 +1137,13 @@ The Alpha resource projection rejects `Nat` and `Int`; ordinary packages use `Bi
 
 Alpha uses `u32` for its unsigned 32-bit values. `Payload` owns its `String`, `Vec<u8>`, and `Vec<u32>` fields. `round_trip` toggles the boolean, increments the count, and preserves the other fields.
 
-Calls return `Result<T, lean_bridge_alpha::Error>`; the example's `?` propagates failures from `main`. Host callbacks return `Result<u32, Error>` too. Alpha adds two to their result, so the callback example returns 44.
+Calls return `Result<T, lean_bridge_alpha::Error>`; the example's `?` propagates failures from `main`. Host callbacks return `Result<u32, Error>` too. `with_callback` calls the callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example.
 
 `Box` and the returned `Transform` own Lean resource leases. `Drop` releases them on normal scope exit and unwinding. Explicit `drop` releases them early. `identity()` returns a borrow of the same `Box`; Rust prevents the owner from being dropped while that borrow remains in use. Invoke a returned Lean closure with `.call(value)`.
 
 ### Deploy and troubleshoot
+
+This section applies to the Alpha crate only. Ordinary crates embed their libraries, so you can move the executable without the Cargo source tree; see [ordinary project packages](#ordinary-project-packages).
 
 The current crate locates its shared libraries using its build-time `CARGO_MANIFEST_DIR`. Keep `vendor/lean_bridge_alpha-0.0.0` at that absolute location when running the executable. Copying only `target/release/lean-alpha-docs` to another machine does not produce a self-contained deployment.
 

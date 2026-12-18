@@ -526,7 +526,8 @@ Payloads may nest supported copied primitives, records, variants and containers.
 Constructor fields use snake_case, with a trailing underscore for C keywords.
 The [installed checks](../evidence/c-variants-20260921.md) cover plain C and C/GMP
 archives on both source paths. Packages containing recursive types use the
-graph API below. Callable and identity-bearing payloads remain separate work.
+graph API below. Variants that carry functions or resources use the
+[resource-containing values](#resource-containing-values) API.
 
 ## Recursive copied values
 
@@ -972,7 +973,7 @@ Ordinary C/C++ host callbacks also accept Fin replies when the reply type has a 
 
 The C wrapper checks every active bounded leaf, and Lean independently reconstructs each Fin from a decidable proof. On rejection, the call preserves its first error, suppresses later host callbacks and leaves your output unchanged. Lean can continue internally with a typed Fin-free placeholder; previous effects are not rolled back. Bare Fin replies and reply shapes whose selected failure constructor requires a Fin remain rejected.
 
-Callback `Subtype` uses the explicit typed-recovery API below. Checked records in callback positions, generic or recursive refined replies and other native hosts remain separate work.
+Callback `Subtype` uses the explicit typed-recovery API below. Checked records use the same recovery contract and have separate [hosted callback acceptance](../evidence/callback-checked-record-promotion-20261023.md); generic or recursive refined replies remain separate work.
 
 ## Callbacks and returned closures
 
@@ -1003,9 +1004,10 @@ Same-thread nested C/Lean calls are supported up to 64 active callable invocatio
 
 The [structured callable checks](../evidence/c-structured-callables-20260924.md)
 cover acyclic signatures up to 32 types deep. Packages containing recursive
-callback values use the graph API and limits described below. Callbacks inside
-copied containers, asynchronous delivery and resource-containing aggregates
-remain unsupported.
+callback values use the graph API and limits described below. This copied-value
+profile does not deliver results asynchronously. Functions stored in records and
+callbacks that carry resources use the [resource-containing values](#resource-containing-values)
+API, and tasks have [their own section](#wait-for-a-task-or-pull-a-stream).
 
 The [hosted Fin matrix](../evidence/fin-native-hosted-20261010/receipt.json) also verifies ordinary-source and independently reviewed products, arrays of products, and plain record/variant fields on this host. It retains the original installed-package reports and does not extend the earlier reports' dispatch measurements.
 
@@ -1181,7 +1183,7 @@ Both source routes reproduce packages from two author roots, install without
 the author sources and replay unchanged callers after relocating the installed
 tree. These runs used Linux x64/glibc 2.36, GCC 12.2 and Lean 4.32.2. They do not
 measure constructor/source entries or memory, or establish hosted release-floor
-acceptance. Refined callbacks, owned, recursive and dependent Subtypes, plus
+acceptance. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, plus
 generic Subtypes beyond the closed `GenericNat` alias, remain pending.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1268,7 +1270,7 @@ Input buffers may borrow application storage for the call. Returned buffers carr
 
 ## Types, errors, and cleanup
 
-Alpha's scalar values use `uint32_t`. Strings, bytes, and arrays pair a pointer with an explicit length; a string need not be null-terminated. `round_trip` returns copied buffers, toggles `enabled`, and increments `count`. Alpha adds two to the host callback result, giving 44 in the example.
+Alpha's scalar values use `uint32_t`. Strings, bytes, and arrays pair a pointer with an explicit length; a string need not be null-terminated. `round_trip` returns copied buffers, toggles `enabled`, and increments `count`. `lean_alpha_with_callback` calls the host callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example.
 
 Check each status before reading an output. Error messages carry `message_length`; the example prints them with `fwrite` instead of assuming a terminator.
 

@@ -414,7 +414,7 @@ cross into Lean before their borrowed argument frame expires.
 C packages record these local indices separately in
 `ownedValues.callbackResultAnchors`, using manifest version 7 and `ownedValues`
 version 6. Existing APIs without this capability keep their earlier format.
-Other consumer targets reject this capability until their adapters implement it.
+Combined native builds accept this capability for C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 See [C callback-result cleanup](../consume/c.md#borrowed-callback-results) and
 the [npm author recipe](npm.md#anchor-a-callback-result).
 
@@ -454,14 +454,15 @@ declared names.
 
 Build with `--target c`, `--target cpp`, `--target cargo`, `--target pypi`,
 `--target rubygems`, `--target nuget`, `--target maven`, `--target cpan`,
-`--target php-native`, or a combination.
+`--target php-native`, `--target wit-wasi`, or a combination.
 C++, [Rust](cargo.md#export-methods-and-properties),
 [Python](pypi.md#export-methods-and-properties),
 [Ruby](rubygems.md#export-methods-and-properties),
 [C#](nuget.md#export-methods-and-properties),
 [Java/Kotlin](maven.md#export-methods-and-properties),
-[Perl](cpan.md#export-methods-and-properties) and
-[native PHP and PHP-Wasm](php.md#export-methods-and-properties) expose named receiver members.
+[Perl](cpan.md#export-methods-and-properties),
+[native PHP and PHP-Wasm](php.md#export-methods-and-properties) and
+[WIT/WASI](wit-wasi.md#export-methods-and-properties) expose named receiver members.
 Combined builds with other consumer targets reject receiver exports. The C packages use
 manifest version 6 and `ownedValues` version 5. Metadata records the
 receiver-first convention and distinguishes receiver anchors from parameter
@@ -570,9 +571,11 @@ def editRow (row : Array (Option String))
 The [structured C checks](../evidence/c-structured-callables-20260924.md) exercise
 mixed payloads and owned returned closures through installed archives. All
 seventeen consumer profiles accept acyclic copied callback payloads. Recursive
-callback values currently work in C, C++ and npm packages. Nested callback
-identities, resources, asynchronous delivery and retained host functions remain
-unsupported by the C-family adapters.
+callback values work in npm packages and in every native target; see
+[export recursive callbacks](#export-recursive-callbacks). This callable profile does not carry
+nested callback identities or resources, deliver results asynchronously or retain
+host functions: see [resource-containing C values](#resource-containing-c-values) and
+[tasks and pull streams](#export-tasks-and-pull-streams).
 
 ## Export recursive callbacks
 

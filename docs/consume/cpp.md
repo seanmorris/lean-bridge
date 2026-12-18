@@ -502,7 +502,7 @@ int main() {
 
 Use the archive's CMake target or pkg-config flags to compile it. Callback results must have the declared value type, not a borrowed reference. C++ exceptions retain their original type when rethrown; partial conversions release their storage before the exception reaches the caller.
 
-The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. Resources inside copied values, nested callback identities and asynchronous calls remain unsupported.
+The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. This structured-callable profile does not place callback identities inside copied values or make calls asynchronous. Values that carry resources use the [resource-containing values](#resource-containing-values) API, and tasks have [their own section](#await-a-task-or-pull-a-stream).
 
 ### Recursive callbacks
 
@@ -587,8 +587,9 @@ keywords gain a trailing underscore, as in `bool_` and `char_`. Naming collision
 reject during generation.
 
 The [installed variant checks](../evidence/cpp-variants-20260921.md) cover both
-source paths, malformed inputs and allocation-failure cleanup. Variant callback
-payloads and identity-bearing fields remain separate work.
+source paths, malformed inputs and allocation-failure cleanup. Variants also work
+as [callback payloads](#structured-callbacks-and-closures); variants that carry resources use the
+[resource-containing values](#resource-containing-values) API.
 
 ## Recursive copied values
 
@@ -779,7 +780,9 @@ consume the original owner. Borrowed values must be retained before transfer. A
 call cannot transfer its own result's anchor or an ancestor of that anchor.
 
 Call `get()` again when you need a fresh lifetime check. A previously obtained
-C++ reference does not check later access automatically; copied resource wrappers
+C++ reference does not check later access automatically. It stays valid only
+while at least one `Value<T>` copy remains open: closing or destroying the last
+copy frees the storage the reference points into. Copied resource wrappers
 still reject use after their borrowed lifetime ends. Resource equality uses Lean
 identity, including when the two wrappers belong to different result owners.
 
@@ -920,7 +923,7 @@ Both source routes reproduce packages from two author roots, install without
 the author sources and replay unchanged callers after relocating the installed
 tree. These runs used Linux x64/glibc 2.36, GCC 12.2 and Lean 4.32.2. They do not
 measure constructor/source entries or memory, or establish hosted release-floor
-acceptance. Refined callbacks, owned, recursive and dependent Subtypes, plus
+acceptance. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, plus
 generic Subtypes beyond the closed `GenericNat` alias, remain pending.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1011,7 +1014,7 @@ Its generated `lean_alpha.hpp` defines the available API.
 
 ## Types, errors, and cleanup
 
-`Payload` owns its `std::string` and `std::vector` fields. `round_trip` toggles `enabled`, increments `count`, and preserves the other values. Alpha adds two to the host callback result, giving 44 in the example. Scalar values use `std::uint32_t`.
+`Payload` owns its `std::string` and `std::vector` fields. `round_trip` toggles `enabled`, increments `count`, and preserves the other values. `with_callback` calls the host callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example. Scalar values use `std::uint32_t`.
 
 `Box` and returned `Transform` objects are move-only. Their destructors release the Lean resources, including when an exception unwinds the stack. Call `close()` for early release; repeated close is safe. `identity()` returns a reference to the same wrapper, so its lifetime cannot exceed the owning object. Copied payloads need no explicit cleanup.
 

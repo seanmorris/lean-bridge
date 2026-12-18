@@ -420,7 +420,8 @@ Input and output conversion share a 16 MiB copied-value budget. Schema nesting
 is limited to 32 levels. These limits do not bound the whole Perl heap or Lean
 working memory. The [installed collection checks](../evidence/perl-collections-20260921.md)
 cover both source paths and all four pinned Perl ABIs. [Recursive copies](#recursive-values)
-use a separate bounded adapter. Identity-bearing fields remain separate work.
+use a separate bounded adapter. Records with resource fields use
+[resource-containing values](#resource-containing-values).
 
 ### Lists
 
@@ -540,8 +541,9 @@ an active call keeps its borrow if the wrapper closes during conversion.
 
 These acyclic payloads retain the 16 MiB conversion-scope budget and 32-level
 schema bound. [Recursive callback payloads](#recursive-callback-values) use the
-bounded graph adapter. Resources inside copied aggregates and asynchronous
-delivery remain unsupported. The
+bounded graph adapter. This callable profile does not carry resources or deliver
+results asynchronously: see [resource-containing values](#resource-containing-values) and
+[tasks and streams](#wait-for-a-task-or-read-a-stream). The
 [installed callback checks](../evidence/perl-structured-callables-20260925.md)
 cover both source paths, all four pinned Perl ABIs and the exact example above.
 
@@ -591,7 +593,8 @@ not cover Lean working memory or every Perl allocation. Native reentry permits
 64 active calls, and closures share 4,096 identity slots. Input, callback and
 limit failures leave the runtime usable; malformed native results retire it.
 Resources and callable identities inside copied aggregates, retained host
-callbacks and asynchronous delivery remain unsupported.
+callbacks and asynchronous delivery are not part of this callable profile; see
+[resource-containing values](#resource-containing-values) and [worker callbacks](#pass-a-callback-to-a-lean-worker).
 
 The [installed acceptance record](../evidence/perl-recursive-callables-20260925.md)
 covers both source paths, all four Perl ABIs and both installation modes.
@@ -702,8 +705,9 @@ into a successful result.
 Input, callback and result conversions share depth 128, 262,144 visits and a
 16 MiB native data budget, with a separate 16 MiB conversion-storage budget.
 Native reentry permits 64 active calls. [Borrowed results](#borrowed-results)
-use whole-value owners. Retained host callbacks and asynchronous delivery remain
-unsupported.
+use whole-value owners. Retained host callbacks and asynchronous delivery are not
+part of this ownership profile; [worker callbacks](#pass-a-callback-to-a-lean-worker) and
+[task packages](#wait-for-a-task-or-read-a-stream) provide them.
 
 ### Consuming inputs
 
@@ -1050,8 +1054,7 @@ callers, not evidence borrowed from Python.
 
 The [required Perl workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-perl.yml)
 runs those four selections on the hosted glibc 2.38 floor. The local archive
-does not establish its hosted result. Refined callbacks, owned values,
-recursive and dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus
+does not establish its hosted result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus
 constructor/source entry counts and memory measurement, remain separate work.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1227,8 +1230,11 @@ Keep calls and handles in the creating process, Perl interpreter and thread.
 Calls and fresh imports reject inherited runtime state after a fork. Automatic
 cleanup discards inherited wrappers without entering Lean or changing the
 parent's resources. Start a fresh process before importing the module when
-process isolation is needed. Cross-interpreter handles, retained host callbacks,
-asynchronous calls and iterators are not supported.
+process isolation is needed. Cross-interpreter handles are not supported.
+Synchronous packages do not retain host callbacks or deliver results
+asynchronously: [task packages](#wait-for-a-task-or-read-a-stream) and
+[worker callbacks](#pass-a-callback-to-a-lean-worker) cover those, and
+iterators come from [immediate iterator](#read-an-immediate-iterator) packages.
 
 ### Verify the installation
 

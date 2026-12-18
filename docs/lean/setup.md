@@ -19,7 +19,7 @@ Choose the package backend before installing its build tools. All current source
 
 For Perl, use the [native build configuration and toolchain selection](../publish/cpan.md#build-an-ordinary-lean-project). The Nix `perl-build-engine` supplies the pinned compiler environment. The Wasm runtime checks below apply to npm only.
 
-The table distinguishes tools used with prepared backend inputs from ordinary-source compilation. Shared export configuration does not add an ordinary-source compiler to a target. The [cross-language stages](../architecture/cross-language-authoring.md#stages) connect those missing paths; [target selection](../publishing.md) records their current inputs.
+Every target in the table builds from ordinary Lean source. [Target selection](../publishing.md) lists what each one produces.
 
 ## Install a prepared CLI
 

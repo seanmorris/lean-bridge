@@ -32,7 +32,7 @@ lean-bridge build --project /absolute/path/to/aurora --target nuget \
 
 The result includes `archives/Acme.Aurora.2.0.0-rc.1.nupkg` and `native-release.json`, which records the exact archive digest. The archive contains the compiled .NET 8 assembly, native adapter, Lean component, shared runtime, generated sources, compiler evidence and dependency license notices. Its README identifies the generated namespace and API. A different NuGet package ID does not rename the Lean-derived C# namespace.
 
-The native profile accepts concrete functions with copied values and synchronous callbacks and returned closures, including finite recursive payloads. It supports finite specializations and compiler-checked record constructors/accessors, including records Lean represents as scalars. Acyclic nesting is bounded to 32 types; copies have a 16 MiB per-call budget. Unsupported signatures and conflicting generated names fail at the Lean declaration. [Recursive copied values](../consume/dotnet.md#recursive-values) and [recursive callbacks](#export-recursive-callbacks-and-closures) use separately documented depth and storage limits. Resource-containing aggregates use the [explicit ownership profile](#export-resource-containing-values). Asynchronous delivery remains unsupported.
+The native profile accepts concrete functions with copied values and synchronous callbacks and returned closures, including finite recursive payloads. It supports finite specializations and compiler-checked record constructors/accessors, including records Lean represents as scalars. Acyclic nesting is bounded to 32 types; copies have a 16 MiB per-call budget. Unsupported signatures and conflicting generated names fail at the Lean declaration. [Recursive copied values](../consume/dotnet.md#recursive-values) and [recursive callbacks](#export-recursive-callbacks-and-closures) use separately documented depth and storage limits. Resource-containing aggregates use the [explicit ownership profile](#export-resource-containing-values). This native profile does not deliver results asynchronously; see [export tasks and pull streams](#export-tasks-and-pull-streams).
 
 Repeat `--target` to produce C, C++, CPAN and NuGet from one native compilation. Add npm when the selected API fits its [supported shapes](../lean/export-decisions.md#start-with-the-runnable-npm-shapes), including nested arrays and acyclic copied records; that adds one WebAssembly compilation. Failed projections leave no partial release directory. See the [installed C# example](../consume/dotnet.md#call-an-ordinary-lean-package).
 
@@ -380,8 +380,7 @@ invocation and support deterministic `Dispose` through `using`.
 
 The 32-level acyclic type bound and 16 MiB per-call copy budget apply to this
 projection. [Recursive callback payloads](#export-recursive-callbacks-and-closures)
-use the finite-graph projection below. Copied callback identities,
-resource-containing aggregates and asynchronous delivery remain separate work. See the
+use the finite-graph projection below. Copied callback identities, resource-containing aggregates and asynchronous delivery are not part of this callable projection; see [export resource-containing values](#export-resource-containing-values) and [export tasks and pull streams](#export-tasks-and-pull-streams). See the
 [installed consumer example](../consume/dotnet.md#structured-callback-values)
 and [NuGet acceptance record](../evidence/dotnet-structured-callables-20260924.md).
 
@@ -486,8 +485,7 @@ the [closure example](#export-recursive-callbacks-and-closures).
 Resource and closure results have explicit leases. Borrowed callback values
 expire at callback return; `Retain` creates an independent owner. A retained
 resource does not retain a host callback. Input-anchored function results use
-the whole-owner projection below. Retained host callbacks and asynchronous
-delivery remain unsupported.
+the whole-owner projection below. Retained host callbacks and asynchronous delivery are not part of this ownership profile; see [export a callback-taking task](#export-a-callback-taking-task).
 
 NuGet bundles the component, shared Lean runtime and a private GMP 6.3.0
 library, together with source and license notices. Its loader checks native
@@ -523,10 +521,9 @@ Packaging reconstructs the expected sources and ownership rules from compiler
 metadata before accepting the artifacts. Borrow-only packages keep their
 existing versions and generated APIs.
 
-A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
+A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 C# keeps its private thread-exit adapter and GMP library while sharing the
-compiled Lean component. Other consumer bindings still reject transfer
-contracts. Building a package does not publish it.
+compiled Lean component. Building a package does not publish it.
 
 ### Borrow a result from an input
 
@@ -548,7 +545,7 @@ consuming parameters require that wrapper. `Get()` checks its lifetime;
 See the [consumer example](../consume/dotnet.md#results-borrowed-from-an-input)
 for disposal and declaration-selected copy factories.
 
-Combined anchored builds can select C, C++, Cargo, PyPI, RubyGems and NuGet.
+Combined anchored builds can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 C# retains its private thread-exit adapter and GMP while sharing the compiled
 Lean component and runtime. [Callback-result anchors](#anchor-a-callback-result-to-its-argument)
 use their own nested contracts.
@@ -591,7 +588,7 @@ owned-value description uses version 5. Packaging verifies the receiver
 declarations and generated member sources against compiler metadata. Packages
 without receiver exports retain their existing versions and generated APIs.
 
-A receiver-enabled build can select C, C++, Cargo, PyPI, RubyGems and NuGet
+A receiver-enabled build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI
 together. Each package shares the compiled Lean component and compatible
 runtime. The C# package also includes its private GMP library and thread-exit
 cleanup adapter. Building the archive does not publish it.

@@ -56,8 +56,7 @@ local load-admission ceiling of 8.
 
 The [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)
 runs those four selections on the pinned Wasmtime 42.0.1 C API. The local
-archive does not establish its hosted glibc 2.38 result. Synchronous `Fin` callbacks, retained or asynchronous refined callbacks, owned
-values, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
+archive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned callback positions, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
 plus constructor/source entry counts, remain separate work.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -305,7 +304,7 @@ int main(void) {
 }
 ```
 
-Build with `cc main.c $(pkg-config --cflags --libs meter-wit) -o main`. Open and use the session on the process main thread. `await` blocks that thread; if another task or a UI needs to run there, use the generated `poll` function instead. A pending poll returns a descriptor to register with your event loop. Do not read or close it. When it becomes readable, poll the task again.
+Create `"$METER_WIT_PACKAGE/bin"`, then build with `cc main.c $(pkg-config --cflags --libs meter-wit) -o "$METER_WIT_PACKAGE/bin/main"`; `METER_WIT_PACKAGE` is the extracted package directory. The SDK links with a run path of `$ORIGIN/../lib`, so the executable must sit in `bin/` next to the SDK's `lib/`. Open and use the session on the process main thread. `await` blocks that thread; if another task or a UI needs to run there, use the generated `poll` function instead. A pending poll returns a descriptor to register with your event loop. Do not read or close it. When it becomes readable, poll the task again.
 
 Each task delivers at most one value. Cancel stops delivery and returns whether this request won; it need not stop the Lean worker immediately. Drop a task to free its slot, or close the session to release all outstanding tasks. A session has 256 resource slots, including completed tasks not yet dropped. Packages that pass Lean objects reserve space for delivery; a borrow temporarily uses a slot. If a start returns `LIMIT`, drop owners you no longer need before retrying. A copied task refers to the same resource; it becomes stale on drop and cannot be used in another session. Returned strings are independent of the task and session; dispose them with the generated `string_dispose` function.
 
@@ -494,7 +493,7 @@ An unexpected runtime failure wakes a parked `await` with `UNAVAILABLE`. Close t
 
 If two packages use the same Lean resource declaration and runtime, their generated headers accept each other's values. For example, Depot issues a `depot_wit_lease_ticket`. Pass it directly to `peer_wit_start_bump` to update that Ticket in Peer. Depot will see the new count. The sessions remain separate; a task or cursor from one session cannot be polled in another.
 
-Put both packages' `lib/pkgconfig` directories on `PKG_CONFIG_PATH` and build the [two-package example](../../tests/fixtures/wit-task-package/leases.c) with `cc leases.c $(pkg-config --cflags --libs depot-wit peer-wit) -o leases`. The headers and shared libraries come from the releases. The consumer needs no Lean compiler or Wasmtime SDK.
+Put both packages' `lib/pkgconfig` directories on `PKG_CONFIG_PATH`. Create an application directory with `bin/` and `lib/`, and link each package's `lib/*.so*` files into that `lib/`. Then build the [two-package example](../../tests/fixtures/wit-task-package/leases.c) with `cc leases.c $(pkg-config --cflags --libs depot-wit peer-wit) -o app/bin/leases`. Each SDK links with a run path of `$ORIGIN/../lib`, so one executable finds both packages' libraries only through that shared `lib/`. The headers and shared libraries come from the releases. The consumer needs no Lean compiler or Wasmtime SDK.
 
 A task input is a borrow. Its result, an iterator item, and a typed failure can each hand back a separately owned Ticket. Initialize each output to zero; call `drop_lease_ticket` once for every owner you receive. To keep another owner, call `retain_lease_ticket`; assigning the C struct only copies the same lease. An owned Ticket outlives its session. `same_lease_ticket` compares object identity, not field values.
 
@@ -577,7 +576,7 @@ cleanup return a process error; start a fresh consumer with `exec`.
 
 This API does not expose raw Wasmtime handles or custom caller-owned stores.
 The supplied component requires its native host, not a standalone WASI runtime.
-Retained host callbacks and asynchronous callbacks remain unsupported.
+This resource profile has no retained or asynchronous host callbacks; see [give a task a host callback](#give-a-task-a-host-callback).
 
 ### Borrowed results
 
@@ -1501,8 +1500,7 @@ The [installed structural checks](../evidence/structural-subtype-promotion-20261
 cover primitive `Nat`, `String` and `UInt8` bases, mixed `Fin`, transparent
 aliases with distinct constructor choices, and one closed `List` specialization.
 They cover both author routes.
-Synchronous `Fin` callbacks, retained or asynchronous refined callbacks and owned
-Subtypes remain unsupported. These local runs do not measure dispatch
+Retained or asynchronous refined callbacks, recursive owned graphs and owned Subtype callback positions remain unsupported. These local runs do not measure dispatch
 counts or establish hosted release-floor acceptance.
 
 ### Type conversions

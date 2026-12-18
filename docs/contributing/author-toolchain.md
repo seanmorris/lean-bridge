@@ -114,9 +114,10 @@ instead of `LEAN_BRIDGE_JS_INPUTS`. Keep `LEAN_BRIDGE_RUNTIME_ROOT` for the
 prepared `main.mjs` and `main.wasm` directory. These are author inputs; the
 generated npm dependency handles runtime loading for application consumers.
 
-Owned npm builds currently use the pinned host SDK. Use the default backend or
-`LEAN_BRIDGE_BUILD_BACKEND=auto`. Explicit Nix/Docker selection and
-`--cache-directory` fail rather than being ignored. Each build compiles fresh
+Owned npm builds use the pinned host SDK with the default backend or
+`LEAN_BRIDGE_BUILD_BACKEND=auto`; that path rejects `--cache-directory`.
+Selecting `nix` or `docker` compiles in the isolated engine instead, where
+`--cache-directory` requires the native Nix backend. Each build compiles fresh
 Lean metadata and adapters. See [owned npm builds](../publish/npm.md#build-owned-value-npm-packages)
 and the [installed-package tests](testing.md#javascript-ownership-transport-and-generated-apis).
 

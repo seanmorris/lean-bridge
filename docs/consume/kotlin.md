@@ -216,7 +216,7 @@ fun main() = runBlocking {
 }
 ```
 
-Cancelling the awaiting coroutine also cancels its underlying Lean task. A non-cooperative worker may finish later; its result is discarded. A collector requests one item at a time, after the previous emission returns. Operators such as `take(1)` close the cursor early. The generated POM supplies the coroutine library. Synchronous companions need no coroutine.
+Cancelling the awaiting coroutine also cancels its underlying Lean task. A non-cooperative worker may finish later; its result is discarded. A collector requests one item at a time, after the previous emission returns. Operators such as `take(1)` close the cursor early. The generated POM declares `kotlinx-coroutines-core-jvm` 1.8.0, which Maven and Gradle resolve. If you compile with `kotlinc` directly, add that JAR to the compile and run classpaths; Kotlin 2.2.0 ships it in its `lib/` directory. Synchronous companions need no coroutine.
 
 Catch a declared exception around the suspend call or around collection.
 A returned `Result.Err` is data, not an exception.
@@ -562,8 +562,8 @@ and callback results also undergo runtime validation. Java's records and
 Kotlin's companion classes remain distinct, so import values from the same API
 as the function you call. Both adapters share the native loader and closure
 leases. Use `use` to close returned functions and keep invocation on the
-creating platform thread. Recursive callable payloads, resources inside copied
-aggregates, suspend functions and retained host callbacks are not part of this callable profile.
+creating platform thread. This callable profile has no suspend functions and
+does not retain host callbacks. For tasks, streams and callbacks that a Lean task calls, use the [task profile](#await-tasks-and-consume-streams). Resource-containing payloads use the [owned profile](#owned-resources-and-aggregates); recursive copied payloads use the [recursive callback profile](#recursive-callback-values).
 
 ### Recursive callback values
 
@@ -1012,7 +1012,7 @@ The package checks the bound before it calls Lean, so caller data is unchanged a
 
 Top-level parameters and results are supported, including inside `Array`, `List` and `Option` (for example `Array (Fin 10)` or `Option (List (Fin 10))`): every element is checked before Lean is called, an empty array or `none` is valid even for `Fin 0`, and a rejection names the parameter and the bound of the element that failed. Both ordinary-source and independently reviewed packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. The [hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json) exercise those shapes through the installed Kotlin API.
 
-`Fin` in callback signatures is rejected at build time. See the [installed checks](../evidence/native-fin-hosts-20261006.md) and the [container checks](../evidence/native-fin-containers-20261006.md).
+Synchronous callbacks and returned Lean functions also accept `Fin`. A host callback receives each Lean-produced `Fin` as a `BigInteger` below its bound. A returned Lean function checks `Fin` arguments, including those inside arrays and record fields, before its body runs; a rejected call throws the same `IllegalArgumentException` and the function stays open. See the [hosted callback checks](../evidence/callback-fin-remaining-hosted-20261028/index.json), the [installed checks](../evidence/native-fin-hosts-20261006.md) and the [container checks](../evidence/native-fin-containers-20261006.md).
 
 The separate [scalar entry-counter receipt](../evidence/jvm-fin-dispatch-20261009/receipt.json) records ordinary-source and reviewed-IR JARs after source removal, offline installation and relocation, with Java and Kotlin callers in separate processes. Rejected `mirror`, `impossible` and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both Kotlin consumers passed 2,022 checks on Kotlin 2.2.0 compiling for OpenJDK 22.0.2 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. GDB counted the entries in the one verified directory the JAR extracted, without changing the generated loader or the extracted files. It covers these top-level scalar calls, not containers, nested refinements or other platforms.
 
@@ -1120,7 +1120,7 @@ runs use JDK 22.0.2 and Kotlin 2.2.0 on Linux x64/glibc 2.36 with an explicit
 
 The [required JVM workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-jvm.yml)
 runs those four selections. The local archive does not establish its hosted
-glibc 2.38 result. Refined callbacks, owned, recursive and dependent Subtypes,
+glibc 2.38 result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes,
 plus generic Subtypes beyond the closed `GenericNat` alias, still need acceptance. These runs do not
 measure constructor/source entry counts or memory.
 
@@ -1240,6 +1240,8 @@ Kotlin lambdas satisfy the generated synchronous transform interface. `withCallb
 Both `Box` and `OwnedTransform` implement `AutoCloseable`. Kotlin's `use` releases them even when the body throws. The explicit closes in the example verify idempotent cleanup and rejection of later calls. `box.identity() === box` checks wrapper identity.
 
 ## Errors and troubleshooting
+
+This section describes the Alpha fixture. `CallbackThrewException`, `DisposedResourceException` and `LEAN_BRIDGE_NATIVE_ROOT` exist only in its generated code; ordinary packages report failures as their own sections above describe.
 
 - Invalid unsigned values raise `IllegalArgumentException` at the Java API boundary.
 - A callback exception becomes `CallbackThrewException`; its `cause` retains the original Kotlin exception. Closed resources raise `DisposedResourceException`.

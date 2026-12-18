@@ -478,8 +478,7 @@ borrowed PHP callback does not extend its lifetime. Conversions allow 128 value
 levels, 262,144 visits and separate 16 MiB storage budgets. Calls run in the main
 NTS CLI context, with checked process identity and deferred cleanup during active
 calls. Native packages also support [consuming inputs](#export-consuming-inputs)
-and [owner-anchored results](#anchor-a-result-to-an-input). Asynchronous callbacks
-remain unsupported. The
+and [owner-anchored results](#anchor-a-result-to-an-input). This ownership profile has no asynchronous callbacks; see [export a task that calls PHP](#export-a-task-that-calls-php). The
 [installed package checks](../evidence/owned-php-packages-20260928.md) cover native
 package loading, relocation, independent builds and mixed packages.
 
@@ -834,8 +833,7 @@ Arrays, Lists, options, results, products, acyclic records, variants and aliases
 compose in these signatures. Callbacks borrow their PHP callable for one
 synchronous call and copy its values. Returned functions own a lease and captured
 copies. Consumers need no C declarations, manual marshalling or JSON transport.
-Identity-bearing fields, async callbacks and retained host callbacks remain
-unsupported. Recursive payloads use each target's graph adapter below. PHP-Wasm
+Identity-bearing fields, async callbacks and retained host callbacks are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a task that calls PHP](#export-a-task-that-calls-php). Recursive payloads use each target's graph adapter below. PHP-Wasm
 keeps nested reply storage alive until Lean finishes copying it.
 
 ### Export recursive callbacks
@@ -895,7 +893,7 @@ Recursive records, variants and copied aliases compose with the existing
 primitive and acyclic callback types. Returned functions own their captured
 values. Validation rejects cycles and preserves nominal classes and Option
 presence. Conversion uses the [documented graph bounds](../php.md#recursive-callback-values).
-Identity-bearing aggregate fields remain separate work.
+Identity-bearing aggregate fields use [export resource-containing values](#export-resource-containing-values).
 The Composer distribution and package-manager instructions below
 apply unchanged.
 

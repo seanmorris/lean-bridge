@@ -8,7 +8,7 @@ For ordinary-source builds, declare the library's [description, authors and URLs
 
 The `wit-wasi` target accepts copied primitives, arrays, Lists, records, options, results, binary products, aliases and concrete tagged variants, including finite recursive values and synchronous callbacks and returned Lean functions carrying them. Consumers receive the compiled component, a generated Wasmtime embedding library, headers, shared native runtime, compiler evidence and dependency licenses. The target builds for Linux x86-64 with glibc 2.38 or newer.
 
-Callable signatures support all nineteen primitives, copied containers and one through sixteen arguments. Use an [arity decision](../lean/export-decisions.md) when an export returns a partially applied function. Host callbacks are call-borrowed; returned Lean functions have explicit leases. Resource-containing values require the [explicit ownership configuration](#export-resource-containing-values) below. Retained host borrows and asynchronous results remain unsupported. The [consumer guide](../consume/wit-wasi.md#callbacks-and-returned-lean-functions) describes the copied-value session API and cleanup.
+Callable signatures support all nineteen primitives, copied containers and one through sixteen arguments. Use an [arity decision](../lean/export-decisions.md) when an export returns a partially applied function. Host callbacks are call-borrowed; returned Lean functions have explicit leases. Resource-containing values require the [explicit ownership configuration](#export-resource-containing-values) below. This copied profile has no asynchronous results; see [export asynchronous tasks](#export-asynchronous-tasks). Retained host borrows remain unsupported. The [consumer guide](../consume/wit-wasi.md#callbacks-and-returned-lean-functions) describes the copied-value session API and cleanup.
 
 List parameters, results and record fields use canonical WIT `list<T>` values.
 Typed Lean helpers preserve the List semantics without inspecting cons-cell
@@ -307,8 +307,7 @@ results own independent leases and copied storage unless explicitly anchored
 to an input owner. Typed synchronous callbacks
 support resource arguments and replies, reentry and returned Lean closures.
 The [consumer API](../consume/wit-wasi.md#packages-containing-resources) keeps
-Wasmtime handles private. Retained host callbacks and asynchronous callbacks
-remain unsupported.
+Wasmtime handles private. This ownership profile has no retained or asynchronous host callbacks; see [publish tasks that call back into a Wasm guest](#publish-tasks-that-call-back-into-a-wasm-guest).
 
 Ship the original archive and package-set receipt together. Consumers need a C11
 compiler, not Lean, Wasmtime headers from another installation, or a system GMP
@@ -606,7 +605,8 @@ values within the existing depth bound. When an alias's WIT spelling matches
 a function, the alias receives an `alias-` prefix until its name is distinct.
 Other duplicate or reserved type spellings reject at build time.
 Acyclic aliases also work in callback signatures, including nested aliases used
-only by a callback. Recursive callback payloads and identity-bearing alias
+only by a callback. Recursive callback payloads use
+[export recursive callbacks](#export-recursive-callbacks). Identity-bearing alias
 targets still require separate support.
 
 ## Export copied variants
@@ -634,8 +634,9 @@ field type, including aliases. The build compares this contract with fresh
 compiler metadata. Payloads can nest copied primitives, arrays, Lists, records,
 options, results, products and other acyclic variants. Existing depth and copy
 limits apply, including in acyclic callback payloads. Recursive copied values
-use the bounded helpers in the consumer guide. Recursive callback payloads and
-identity-bearing fields still need separate support.
+use the bounded helpers in the consumer guide. Recursive callback payloads use
+[export recursive callbacks](#export-recursive-callbacks). Identity-bearing fields use
+[resource-containing values](#export-resource-containing-values).
 
 The Lean compiler's datatype limits also apply. Lean 4.32.2 supports boxed
 constructor tags through 243. Empty constructors can use higher tags. The

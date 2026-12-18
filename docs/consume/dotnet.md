@@ -753,7 +753,7 @@ by value and retain constructor identity. The existing
 32-level type bound and 16 MiB native copy budget apply. Failures release
 scoped scratch buffers and native outputs. See the
 [installed variant checks](../evidence/dotnet-variants-20260921.md).
-See [recursive values](#recursive-values) for recursive families. Acyclic variants also work in [structured callbacks](#structured-callback-values). Identity-bearing copied fields remain separate work.
+See [recursive values](#recursive-values) for recursive families. Acyclic variants also work in [structured callbacks](#structured-callback-values). Variants that carry resources use [resource-containing values](#resource-containing-values).
 
 ### Comparing copied values
 
@@ -805,7 +805,7 @@ A callback exception returns to the C# caller as the same exception object, with
 
 Returned functions use `LeanClosure<TDelegate>`. Call `Invoke` on the thread that created the closure. `Dispose` is idempotent, can run on another thread, and defers native release until an active invocation finishes. All aliases, including a saved `Invoke` delegate, reject calls after disposal. Keeping that delegate keeps the lease alive. `IsClosed` reports explicit disposal; finalization releases abandoned leases as a fallback. Use `using` for deterministic cleanup.
 
-The runtime shares a capacity of 4,096 closure identities. Each call has a 16 MiB conversion budget; the limit does not bound Lean's own allocations. Calls in a forked child require starting a fresh process. Recursive callable payloads, resource-containing aggregates and asynchronous delivery remain separate work. The [installed callable checks](../evidence/dotnet-callables-20260919.md) record exact values, exceptions, ownership and source-free execution.
+The runtime shares a capacity of 4,096 closure identities. Each call has a 16 MiB conversion budget; the limit does not bound Lean's own allocations. Calls in a forked child require starting a fresh process. This callable profile does not carry recursive payloads or resources or deliver results asynchronously: see [recursive callback values](#recursive-callback-values), [resource-containing values](#resource-containing-values) and [tasks and streams](#await-tasks-and-pull-streams). The [installed callable checks](../evidence/dotnet-callables-20260919.md) record exact values, exceptions, ownership and source-free execution.
 
 If a record contains a leased Lean function, retain the function if it must
 outlive the record's original wrapper. For example, in the
@@ -945,7 +945,7 @@ includes both source paths, fault injection, typed callers, and SDK-free executi
 
 ### Alpha interoperability example
 
-The following example consumes `LeanBridge.Alpha.0.0.0.nupkg`. Its separate fixture API also demonstrates identity-bearing resources, which ordinary NuGet source builds do not yet admit.
+The following example consumes `LeanBridge.Alpha.0.0.0.nupkg`. Its fixture API is separate from the ordinary packages above and also demonstrates identity-bearing resources.
 
 ## Create the application
 
@@ -1106,7 +1106,7 @@ The [installed structural checks](../evidence/structural-subtype-promotion-20261
 cover primitive `Nat`, `String` and `UInt8` bases, mixed `Fin`, transparent
 aliases with distinct constructor choices, and one closed `List` specialization.
 They cover both author routes.
-Synchronous `Fin` callbacks and retained or asynchronous refined callbacks
+Retained or asynchronous refined callbacks
 remain pending. The [hosted owned-Subtype matrix](../evidence/owned-subtype-promotion-20261023.md) covers one selected `Nat` Subtype field in the tested acyclic `Bundle` owner on both source routes. Host input is validated before ownership transfer; rejection keeps ownership with the caller. Leased or retained results preserve the owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs and owned Subtype callback positions remain separate work. Owned checked-record fields have [separate acceptance](../evidence/owned-checked-record-promotion-20261025.md). The structural-container runs above do not
 measure dispatch counts or establish hosted release-floor acceptance.
 
@@ -1162,8 +1162,7 @@ input constructor selections. These checks use 64-bit machine words, .NET SDK
 
 The
 [hosted C# workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-dotnet.yml)
-repeats the four source/API selections. Synchronous `Fin` callbacks, retained or asynchronous refined callbacks, owned,
-recursive and dependent Subtypes, plus generic Subtypes beyond the closed `GenericNat` alias, still need
+repeats the four source/API selections. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, plus generic Subtypes beyond the closed `GenericNat` alias, still need
 separate acceptance.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1259,6 +1258,8 @@ Alpha's `RoundTrip` flips `Enabled` and increments `Count`, preserving the label
 `Box` and `OwnedTransform` implement `IDisposable`. Use `using` so exceptions also release them. `Box.Identity()` returns the same managed wrapper. Repeated disposal is harmless; subsequent calls raise `DisposedResourceException`. The example closes both resources early to check that behavior.
 
 ## Errors and troubleshooting
+
+These notes apply to the Alpha example above.
 
 - An exception thrown by your callback propagates back as the original .NET exception. The example handles `InvalidOperationException`.
 - Other reported Lean/native failures raise `LeanBridgeException` or its generated subclasses. Catch the specific failure your application can handle.

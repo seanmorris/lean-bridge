@@ -646,7 +646,7 @@ Python call and its callbacks share a 16 MiB conversion allowance. Native
 conversions have a separate 16 MiB allowance; neither limit bounds the Lean
 algorithm's working memory or all Python allocator overhead. Resource-containing
 aggregates use the separate [ownership profile](#resource-containing-values).
-Asynchronous delivery and callbacks inside copied containers remain unsupported.
+This callable profile does not deliver results asynchronously or place callbacks inside copied containers: see [await a Lean task](#await-a-lean-task) and [calling a function stored in a record](#calling-a-function-stored-in-a-record).
 
 The [installed structured callback checks](../evidence/python-structured-callables-20260924.md)
 cover both source paths on CPython 3.11 and 3.12, strict typing, relocated wheels,
@@ -1002,6 +1002,8 @@ Obtain `lean_bridge_alpha-0.0.0-py3-none-manylinux_2_38_x86_64.whl` from the pub
 
 ## Install the wheel
 
+This walkthrough installs the Alpha fixture wheel that this repository builds. For a published package, follow [ordinary project packages](#ordinary-project-packages). The Alpha wheel declares no dependencies, so the command below passes `--no-deps`; keep dependency resolution enabled for every other wheel.
+
 Put the original release wheel in your project directory, then install it in an isolated environment:
 
 ```sh
@@ -1118,8 +1120,7 @@ proof-free dataclasses. Returned `LeanClosure` values run the selected record
 constructor on Python-supplied arguments before their body. This also works in
 the tested option, result and array containers, and for a record whose field has
 its own selected `Subtype` constructor. A rejected closure call leaves the
-closure open for reuse. Retained and asynchronous callbacks and owned checked
-records remain unsupported.
+closure open for reuse. Retained and asynchronous callbacks do not accept checked records. [Owned checked records](#owned-checked-records) have separate acceptance.
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed wheels, removes the author
@@ -1218,8 +1219,7 @@ physical relocation on CPython 3.11.16 and 3.12.14, using Linux x64/glibc 2.36.
 
 The [required Python workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-python.yml)
 runs those four selections on both interpreter floors. The local archive does
-not establish its hosted result. Refined callbacks, owned, recursive and dependent
-Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry
+not establish its hosted result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry
 counts, remain separate work.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1306,11 +1306,13 @@ This table describes the prepared Alpha wheel used above. Names such as `Payload
 
 `Payload` is a frozen dataclass. It copies bytes and sequence inputs into `bytes` and `tuple`. Alpha uses unsigned 32-bit integers, so pass integers from 0 through 4,294,967,295. Generated validation rejects out-of-range inputs before calling Lean.
 
-Alpha's `round_trip` toggles `enabled`, increments `count`, and preserves the label, bytes, and values. Its callback fixture also adds two to the callback result: the example callback produces 42, and Lean returns 44.
+Alpha's `round_trip` toggles `enabled`, increments `count`, and preserves the label, bytes, and values. `with_callback` calls your callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example.
 
 Use `with` for `Box` and the `Transform` returned by `make_adder`. Both release their Lean resources when the block exits, including on exceptions. `close()` is idempotent; a closed `Box` raises `DisposedResourceError` on reuse. Ordinary copied `Payload` values need no cleanup.
 
 ## Troubleshooting
+
+These notes apply to the Alpha walkthrough above.
 
 - If `venv` is missing, install your distribution's Python venv package before creating the environment.
 - If pip rejects the wheel's platform, use a supported Linux environment. Updating pip cannot provide a missing glibc version.
