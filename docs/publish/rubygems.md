@@ -87,7 +87,7 @@ lean-bridge build --project /absolute/path/to/willow --target rubygems \
 
 The release contains `archives/willow-api-2.0.0.rc.1-x86_64-linux.gem` and `native-release.json` with its hash. The gem includes Ruby sources, compiled native libraries, compiler evidence and dependency license notices. Its README lists the Lean-derived module and function names. Changing the gem coordinate does not rename that module.
 
-The acyclic copied profile supports up to 32 type levels. Packages with recursive types use the [recursive limits](#export-recursive-values). Native input/output conversion shares a 16 MiB budget; Ruby conversion scratch has a separate 16 MiB budget. Resource-containing aggregates use the [explicit ownership profile](#export-resource-containing-values). Asynchronous effects remain unsupported. Repeat `--target` to share one native compilation with other native targets when all accept the exports. Add npm when the API fits its [supported shapes](../lean/export-decisions.md#start-with-the-runnable-npm-shapes); that adds one Wasm compilation. A failed target leaves no partial release.
+The acyclic copied profile supports up to 32 type levels. Packages with recursive types use the [recursive limits](#export-recursive-values). Native input/output conversion shares a 16 MiB budget; Ruby conversion scratch has a separate 16 MiB budget. Resource-containing aggregates use the [explicit ownership profile](#export-resource-containing-values). This copied profile has no asynchronous effects; see [export a task or pull stream](#export-a-task-or-pull-stream). Repeat `--target` to share one native compilation with other native targets when all accept the exports. Add npm when the API fits its [supported shapes](../lean/export-decisions.md#start-with-the-runnable-npm-shapes); that adds one Wasm compilation. A failed target leaves no partial release.
 
 Archive assembly uses RubyGems without invoking a compiler. Test the original gem with the [ordinary Ruby consumer](../consume/ruby.md#call-an-ordinary-lean-package). Verify the release with `lean-bridge verify --receipt /absolute/path/to/willow-release/package-set-receipt.json`. Distribute this receipt, its `.json.sha256` sidecar and the named archives together. The receipt checks local file consistency; it is unsigned.
 
@@ -265,7 +265,7 @@ flattened primitive or container types fails compiler reconciliation. See the
 [installed evidence](../evidence/ruby-aliases-20260921.md). Aliases can also refer
 to [recursive copied types](#export-recursive-values). Acyclic copied aliases
 work in [callback and closure payloads](#structured-callback-values).
-Recursive callable payloads and identity-bearing alias targets remain unsupported.
+Recursive callable payloads use [export recursive callbacks and closures](#export-recursive-callbacks-and-closures). Identity-bearing alias targets remain unsupported.
 
 ## Export copied tagged variants
 
@@ -353,9 +353,7 @@ up to 128 levels and 262,144 nodes, with a shared 16 MiB native-copy budget and 
 separate 16 MiB accounted conversion-storage budget. Cyclic Ruby objects and
 uninhabited values are rejected. Generated APIs preserve all nineteen primitive
 conversions and return independent copies. Recursive values also work in
-[callbacks and closures](#export-recursive-callbacks-and-closures). Resources
-and callable identities inside copied fields, and asynchronous payloads, remain
-unsupported.
+[callbacks and closures](#export-recursive-callbacks-and-closures). Resources and callable identities inside copied fields, and asynchronous payloads, are not part of this recursive profile; see [export resource-containing values](#export-resource-containing-values) and [export a task or pull stream](#export-a-task-or-pull-stream).
 
 Recursive Ruby packages can share a native build with C, C++, Rust and Python
 when every selected target accepts the complete API. Native calls hold MRI's
@@ -415,8 +413,7 @@ signature instead of using configuration `arities`.
 Callback arguments and results copy their nested storage. Returned closures copy
 captured values and expose `with` and `close` for cleanup. `Some.new(API::UNIT)`
 preserves a present Unit; domain errors use `Err`, while callback exceptions
-return to Ruby after native cleanup. Resources in copied structures, retained
-host callbacks and asynchronous delivery remain unsupported.
+return to Ruby after native cleanup. Resources in copied structures, retained host callbacks and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 ## Export recursive callbacks and closures
 
@@ -458,9 +455,7 @@ The [recursive conversion limits](#export-recursive-values) apply. Returned
 closures retain captures until `close`, scoped `with` cleanup or finalization.
 Invocation belongs to the creating process and Ruby thread lifetime. Native
 reentry permits 64 active calls, and compatible packages share 4,096 closure
-slots. Malformed native output retires the runtime. Resources and callable
-identities inside copied fields, retained host callbacks and asynchronous
-delivery remain unsupported.
+slots. Malformed native output retires the runtime. Resources and callable identities inside copied fields, retained host callbacks and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 RubyGems-only builds need no extra C package target. A combined native build can
 also select C, C++, PyPI and Cargo when each accepts the complete contract.
@@ -527,7 +522,7 @@ their normal Ruby meaning. Ordinary source and independently reviewed Binding
 IR use the same compiler-checked C layouts and lifetime rules. Host callbacks
 borrow for one call; retaining a callback argument retains its resource, not
 the host callback itself. Parameter-anchored results use the whole-owner API
-below. Asynchronous delivery remains unsupported.
+below. This ownership profile does not deliver results asynchronously; see [export a task or pull stream](#export-a-task-or-pull-stream).
 
 The gem bundles an isolated GMP 6.3.0 library and its source and license notices.
 Its loader authenticates native files and shares compatible Lean libraries

@@ -31,7 +31,7 @@ The build compiles Lean and its C adapter, checks the generated Rust with a pinn
 
 The crate retains the library's and captured Lake dependencies' [source notices](../publishing.md#retain-library-and-dependency-licenses). Set [shared license terms](../publishing.md#declare-license-terms) in `package.license` to populate Cargo's `license` field. Without a declaration, the field remains unset; it never borrows Lean Bridge's MIT license.
 
-This path supports pure copied primitives, nested arrays and Lists, copied records, tagged variants, options, results, binary products and finite recursive values. Synchronous callbacks and returned closures accept those copied values, including recursive trees. Rust receives typed `FnMut` callbacks returning `Result` and owned `LeanClosure` values with automatic `Drop` cleanup. Resource-containing aggregates use the [ownership profile](#export-resource-containing-values). Asynchronous operations remain unsupported. The crate pins `num-bigint` and `sha2`; Cargo resolves them normally, so author checks need network access or a populated Cargo cache. The native libraries are embedded in downstream executables. See [ordinary Rust consumption](../consume/rust.md#ordinary-project-packages), [copied-value acceptance](../evidence/native-rust-20260915.md) and [callable acceptance](../evidence/rust-callables-20260919.md).
+This path supports pure copied primitives, nested arrays and Lists, copied records, tagged variants, options, results, binary products and finite recursive values. Synchronous callbacks and returned closures accept those copied values, including recursive trees. Rust receives typed `FnMut` callbacks returning `Result` and owned `LeanClosure` values with automatic `Drop` cleanup. Resource-containing aggregates use the [ownership profile](#export-resource-containing-values). This copied profile has no asynchronous operations; see [export a task or pull stream](#export-a-task-or-pull-stream). The crate pins `num-bigint` and `sha2`; Cargo resolves them normally, so author checks need network access or a populated Cargo cache. The native libraries are embedded in downstream executables. See [ordinary Rust consumption](../consume/rust.md#ordinary-project-packages), [copied-value acceptance](../evidence/native-rust-20260915.md) and [callable acceptance](../evidence/rust-callables-20260919.md).
 
 Authenticate and distribute the original archive through your controlled release channel. For a registry upload, follow the separate Cargo review below with your crate's coordinates. The preparation commands preserve the supplied lockfile and handle Alpha's optional `.cargo_vcs_info.json`. The unsigned native receipts are not universal transaction authorizations. Check the registry's package size limit before selecting this delivery method: the crate includes a full Lean runtime.
 
@@ -270,8 +270,7 @@ The [installed checks](../evidence/rust-structured-callables-20260924.md) compil
 that example from both prepared package paths without author sources or Lean.
 
 Structured callable builds can combine `cargo`, `c` and `cpp`. Every selected
-target must admit the API. Identity-bearing copied fields, higher-order callbacks
-and asynchronous delivery remain unsupported.
+target must admit the API. Identity-bearing copied fields, higher-order callbacks and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 ## Export recursive callbacks and closures
 
@@ -307,8 +306,7 @@ Rust borrows exported copied inputs and gives callbacks owned copies. Returned
 release with `close()` or `Drop`. The graph uses depth 128, 262,144 visited nodes,
 16 MiB native-copy and separate Rust conversion-storage budgets per call.
 Same-thread native reentry is bounded to 64 calls; closures share 4,096 identity
-slots. Resource or callable identities inside copied fields and asynchronous
-callbacks remain unsupported.
+slots. Resource or callable identities inside copied fields and asynchronous callbacks are not part of this recursive profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 See the [consumer example](../consume/rust.md#recursive-callback-values) and
 [installed acceptance](../evidence/rust-recursive-callables-20260925.md).
@@ -354,7 +352,7 @@ resource types, sending or sharing resource wrappers between threads, and
 callbacks missing required typed recovery. Runtime checks reject expired
 borrows and post-fork calls. Input transfer requires the explicit contracts below.
 Borrowed results use the [input-anchor contract](#anchor-a-result-to-an-input).
-Asynchronous delivery remains unsupported.
+This ownership profile does not deliver results asynchronously; see [export a task or pull stream](#export-a-task-or-pull-stream).
 
 The adapter enforces depth 128, 262,144 visits and separate 16 MiB Rust/native
 accounting budgets. Each package binds its generated types, lifetime rules,

@@ -498,9 +498,7 @@ and deterministic closure cleanup. Callback inputs, returned values and
 captures keep independent copied storage. Recursive conversion permits 128
 value levels, 262,144 visited values and separate 16 MiB native-copy and
 accounted host-storage budgets. Callbacks are synchronous and call-scoped;
-returned functions own explicit leases. Resources and callable identities
-inside copied aggregates, retained host callbacks and asynchronous delivery
-remain unsupported.
+returned functions own explicit leases. Resources and callable identities inside copied aggregates, retained host callbacks and asynchronous delivery are not part of this callable profile; see [owned resources and aggregates](#owned-resources-and-aggregates) and [export a retained task callback](#export-a-retained-task-callback).
 
 ## Owned resources and aggregates
 

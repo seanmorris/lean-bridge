@@ -340,7 +340,8 @@ test("CPAN guidance distinguishes scalar and container four-ABI relocation from 
 	const publisher = await readFile("docs/publish/cpan.md", "utf8");
 	assert.ok(publisher.includes("checked top-level Subtype constructors"));
 	assert.ok(publisher.includes("../evidence/perl-refinements-20261009.md"));
-	assert.match(publisher, /Retained host callbacks remain unsupported/u);
+	assert.match(publisher, /This closure profile does not retain host callbacks/u);
+	assert.doesNotMatch(publisher, /Retained host callbacks remain unsupported/u);
 	assert.doesNotMatch(publisher, /Declaring a transfer, retained host callback, anchored borrow or checked refinement constructor currently fails/u);
 });
 

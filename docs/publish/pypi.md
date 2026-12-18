@@ -534,8 +534,7 @@ containers from callback arguments and closure results. Run the
 [structured consumer example](../consume/python.md#structured-callback-values)
 against the prepared wheel before publishing.
 
-Host callbacks remain call-scoped borrows. Resource-containing aggregates,
-higher-order callbacks and asynchronous delivery still need adapter support.
+Host callbacks remain call-scoped borrows. Resource-containing aggregates and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a Lean task to asyncio](#export-a-lean-task-to-asyncio). Higher-order callbacks still need adapter support.
 Combined builds require every selected target to accept the same structured
 signature.
 
