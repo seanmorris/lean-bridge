@@ -7,7 +7,39 @@ import "./helpers/installed-release-cli-tests.mjs";
 import "./helpers/installed-release-negative-types.mjs";
 import {checkMatrixReport} from "./helpers/consumer-matrix-report-checks.mjs";
 import {withoutEvidenceFields} from "../scripts/lib/evidence-comparison.mjs";
-import {repairEvidenceWorklist,requireInstalledMatrix} from "../scripts/lib/repair-evidence-worklist.mjs";
+import {referenceReview,repairEvidenceWorklist,requireInstalledMatrix} from "../scripts/lib/repair-evidence-worklist.mjs";
+
+test("reference review matches exact installed IDs without promoting observations",()=>{
+	const row=(id,state,observation=null)=>({
+		id,observation,hostType: null,position: "result",requirement: "required"
+		, stages: {analysis: {state: "passed"},installedExecution: {state}}
+	});
+	const ordinary="rust/task/ordinary-source/result",reviewed="rust/task/reviewed-ir/result";
+	const proof="rust/proof/ordinary-source/result",parameter="rust/proof/ordinary-source/parameter";
+	const cells=[
+		row(reviewed,"limited","prior"),row(ordinary,"unreviewed")
+		, {...row(proof,"unreviewed"),requirement: "required-erasure"}
+		, {...row(parameter,"passed"),requirement: "required-erasure",position: "parameter"}
+		, {...row("excluded","unreviewed"),requirement: "reviewed-exclusion"}
+	];
+	const before=structuredClone(cells);
+	const index={cases: {audit: [reviewed,parameter]},originalCases: {runner: [ordinary]}};
+	const result=referenceReview(cells,index);
+	assert.deepEqual(cells,before);
+	assert.deepEqual(result,referenceReview([...cells].reverse(),index));
+	assert.equal(result.installed,3);
+	assert.equal(result.pending,2);
+	assert.equal(result.withoutObservation,1);
+	assert.deepEqual(result.byGroup,{audit: 1,runner: 1});
+	assert.deepEqual(result.rows.map(r=>[r.id,r.kind,r.observation]),[
+		[ordinary,"originalCases",null],[reviewed,"cases","prior"]
+	]);
+	assert.deepEqual(result.rows[1].outstanding,{installedExecution: "limited"});
+	const check=ids=>referenceReview(cells,{...index,originalCases: {runner: ids}});
+	assert.throws(()=>check([ordinary,reviewed]),/Ambiguous process/u);
+	assert.throws(()=>check([ordinary,proof]),/Unexpected process/u);
+	assert.throws(()=>check(["rust/task/ordinary-source/field"]),/Missing process/u);
+});
 
 test("independent builds omit only the named local fields without mutating the evidence",()=>{
 	const stable=record=>withoutEvidenceFields(record,"binaries","deployed");

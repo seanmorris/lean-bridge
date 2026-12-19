@@ -100,7 +100,7 @@ test("immutable archive pins agree with their retained indices", async () => {
 	assert.deepEqual(repaired.inventory, document);
 });
 
-test("every consumer table is generated and includes all 48 source forms exactly once", async () => {
+test("every consumer table is generated and includes every inventory source form exactly once", async () => {
 	const rendered = await renderTypeDocuments({ root, inventory });
 	const reference = await readFile(path.join(root, "docs/reference/types.md"), "utf8");
 	assert.match(reference, /^# Types and values\n/u);

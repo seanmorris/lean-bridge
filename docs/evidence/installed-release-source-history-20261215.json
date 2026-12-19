@@ -298,6 +298,234 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "59710a1d00f631d4ed0e03f22bff84a813d9dec0",
+      "path": "tests/type-surface-docs.test.mjs",
+      "previousSha256": "a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e",
+      "currentSha256": "a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258",
+      "edits": [
+        {
+          "start": 4266,
+          "current": "test(\"every consumer table is generated and includes every inventory source form exactly once\", async () => {\n",
+          "previous": "test(\"every consumer table is generated and includes all 48 source forms exactly once\", async () => {\n"
+        }
+      ]
+    },
+    {
+      "baseline": "59710a1d00f631d4ed0e03f22bff84a813d9dec0",
+      "path": "scripts/compare-package-repair-coverage.mjs",
+      "previousSha256": "42f56ba391df212d72bccfb3f393ed5bbffc87e72e5071cf9ac855696123c8b9",
+      "currentSha256": "447892846906e3a8b7c611af9a380fda5e02ceeec1a0c1f59968bbef9be11583",
+      "edits": [
+        {
+          "start": 4988,
+          "current": "import {referenceReview,repairEvidenceWorklist,requireInstalledMatrix} from \"./lib/repair-evidence-worklist.mjs\";\n",
+          "previous": "import {repairEvidenceWorklist,requireInstalledMatrix} from \"./lib/repair-evidence-worklist.mjs\";\n"
+        },
+        {
+          "start": 11918,
+          "current": "const review=processIndex&&options[2]===\"--reference-review\";\nif(processIndex)assert.ok(options.length===2||(options.length===3&&(review||[\"--ids\",\"--require-complete\"].includes(options[2]))));\n",
+          "previous": "if(processIndex)assert.ok(options.length===2||(options.length===3&&[\"--ids\",\"--require-complete\"].includes(options[2])));\n"
+        },
+        {
+          "start": 42746,
+          "current": "\t\tconst index=reconcileProcessGroups(current,await retainedProcessGroups(),review||options[2]===\"--ids\");\n\t\tif(review||options[2]===\"--require-complete\")requireCompleteProcessAudit(index,summary.installable);\n\t\tif(review)\n\t\t{\n\t\t\tconst {readTypeSurfaceContract,typeSurfaceCells}=await import(\"../src/adoption/type-surface.mjs\");\n\t\t\tconst {document,...contracts}=await readTypeSurfaceContract();\n\t\t\tassert.deepEqual(document,inventory,\"Type inventory changed during review\");\n\t\t\treport.referenceReview=referenceReview(typeSurfaceCells(document,contracts),index);\n\t\t}\n\t\telse report.processAuditIndex=index;\n",
+          "previous": "\t\treport.processAuditIndex=reconcileProcessGroups(current,await retainedProcessGroups(),options[2]===\"--ids\");\n\t\tif(options[2]===\"--require-complete\")requireCompleteProcessAudit(report.processAuditIndex,summary.installable);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "59710a1d00f631d4ed0e03f22bff84a813d9dec0",
+      "path": "tests/repair-evidence-worklist.test.mjs",
+      "previousSha256": "16d11bdbd2242a0c1015d2d7002ab71a265300721e1520ce99e9edd7cd5e8636",
+      "currentSha256": "7e2b76153be43863dfc631c2e91fcbe348d34c5cc56ddf91fa66e0885d4cb027",
+      "edits": [
+        {
+          "start": 541,
+          "current": "import {referenceReview,repairEvidenceWorklist,requireInstalledMatrix} from \"../scripts/lib/repair-evidence-worklist.mjs\";\n\ntest(\"reference review matches exact installed IDs without promoting observations\",()=>{\n\tconst row=(id,state,observation=null)=>({\n\t\tid,observation,hostType: null,position: \"result\",requirement: \"required\"\n\t\t, stages: {analysis: {state: \"passed\"},installedExecution: {state}}\n\t});\n\tconst ordinary=\"rust/task/ordinary-source/result\",reviewed=\"rust/task/reviewed-ir/result\";\n\tconst proof=\"rust/proof/ordinary-source/result\",parameter=\"rust/proof/ordinary-source/parameter\";\n\tconst cells=[\n\t\trow(reviewed,\"limited\",\"prior\"),row(ordinary,\"unreviewed\")\n\t\t, {...row(proof,\"unreviewed\"),requirement: \"required-erasure\"}\n\t\t, {...row(parameter,\"passed\"),requirement: \"required-erasure\",position: \"parameter\"}\n\t\t, {...row(\"excluded\",\"unreviewed\"),requirement: \"reviewed-exclusion\"}\n\t];\n\tconst before=structuredClone(cells);\n\tconst index={cases: {audit: [reviewed,parameter]},originalCases: {runner: [ordinary]}};\n\tconst result=referenceReview(cells,index);\n\tassert.deepEqual(cells,before);\n\tassert.deepEqual(result,referenceReview([...cells].reverse(),index));\n\tassert.equal(result.installed,3);\n\tassert.equal(result.pending,2);\n\tassert.equal(result.withoutObservation,1);\n\tassert.deepEqual(result.byGroup,{audit: 1,runner: 1});\n\tassert.deepEqual(result.rows.map(r=>[r.id,r.kind,r.observation]),[\n\t\t[ordinary,\"originalCases\",null],[reviewed,\"cases\",\"prior\"]\n\t]);\n\tassert.deepEqual(result.rows[1].outstanding,{installedExecution: \"limited\"});\n\tconst check=ids=>referenceReview(cells,{...index,originalCases: {runner: ids}});\n\tassert.throws(()=>check([ordinary,reviewed]),/Ambiguous process/u);\n\tassert.throws(()=>check([ordinary,proof]),/Unexpected process/u);\n\tassert.throws(()=>check([\"rust/task/ordinary-source/field\"]),/Missing process/u);\n});\n",
+          "previous": "import {repairEvidenceWorklist,requireInstalledMatrix} from \"../scripts/lib/repair-evidence-worklist.mjs\";\n"
+        }
+      ]
+    },
+    {
+      "baseline": "59710a1d00f631d4ed0e03f22bff84a813d9dec0",
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "03a0315654b476715259caac8550a5e8eb65244573a06904ea63975846d059b7",
+      "currentSha256": "00dd8d2b10e534d416b11ba018d819c028b92d50040f54e71eca6198799519c7",
+      "edits": [
+        {
+          "start": 708132,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 722163,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1078179,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1084877,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1091880,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1099386,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1106340,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1113974,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1123212,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1132339,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1147274,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1155321,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1164293,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1173684,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1186707,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1219819,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1250063,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1282999,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1322302,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1348843,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1371223,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1391115,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1412568,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        },
+        {
+          "start": 1425587,
+          "current": "          \"sha256\": \"a2b287b5e9fc4eccafe736843d7a8827c3921bc92a8c5ffff00d06bf6e8bb258\"\n",
+          "previous": "          \"sha256\": \"a0f4074865804cd884dfc80dcaef0c56fd72a50fe8ee6c3bff53696effe3cf7e\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "06ba44950a87ebc0410bd9ce68b894c63da35ada",
+      "path": "scripts/compare-package-repair-coverage.mjs",
+      "previousSha256": "dd400693d2f42926b2d08a96e7bda594c00658a6e97e9d5ff7ec4eaeb8cc40a5",
+      "currentSha256": "42f56ba391df212d72bccfb3f393ed5bbffc87e72e5071cf9ac855696123c8b9",
+      "edits": [
+        {
+          "start": 1202,
+          "current": "import {retainedZendOwnerDeliveries} from \"./lib/stock-zend-owner-qualification.mjs\";\n",
+          "previous": "import {qualifyStockZendOwnerDeliveries} from \"./lib/stock-zend-owner-qualification.mjs\";\nimport {unpackZendOwnerStock,zendOwnerStockControls} from \"./lib/stock-zend-owner-evidence.mjs\";\n"
+        },
+        {
+          "start": 11902,
+          "current": "if(processIndex)assert.ok(options.length===2||(options.length===3&&[\"--ids\",\"--require-complete\"].includes(options[2])));\n",
+          "previous": "if(processIndex)assert.deepEqual(options.slice(2),options.length>2?[\"--ids\"]:[]);\n"
+        },
+        {
+          "start": 13274,
+          "current": "const {positions: repairedZendOwnerPositions}=await retainedZendOwnerDeliveries(bytes,new Set(current));\n",
+          "previous": "const zendOwnerSites=JSON.parse(await bytes(\"zend-owner-repaired-sites.json\"));\nconst zendOwnerDeliveries=await Promise.all(Object.keys(zendOwnerStockControls).sort().map(async route=> {\n\t\tconst raw=await bytes(`zend-owner-delivery-${route}.json.gz`);\n\t\treturn unpackZendOwnerStock(raw,sha256(raw));\n}));\nconst repairedZendOwnerPositions=await qualifyStockZendOwnerDeliveries(zendOwnerSites,zendOwnerDeliveries,zendOwnerSites.origin,new Set(current));\n"
+        },
+        {
+          "start": 42519,
+          "current": "\t\tconst {reconcileProcessGroups,retainedProcessGroups,requireCompleteProcessAudit}=await import(\"./lib/stock-process-reconciliation.mjs\");\n",
+          "previous": "\t\tconst {reconcileProcessGroups,retainedProcessGroups}=await import(\"./lib/stock-process-reconciliation.mjs\");\n"
+        },
+        {
+          "start": 42769,
+          "current": "\t\tif(options[2]===\"--require-complete\")requireCompleteProcessAudit(report.processAuditIndex,summary.installable);\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "8d1db5a95a82364ac4827043406b9aca2d28793a",
+      "path": "tests/repair-evidence-worklist.test.mjs",
+      "previousSha256": "d8e4ff9792bb696db72ac99acf4cfb5df3c7963ece28009d108eb5dc86403c91",
+      "currentSha256": "16d11bdbd2242a0c1015d2d7002ab71a265300721e1520ce99e9edd7cd5e8636",
+      "edits": [
+        {
+          "start": 4373,
+          "current": "\t// Keep the command path literal here: Core discovers its sparse inputs from the call.\n\tconst result=JSON.parse(execFileSync(process.execPath,[\n\t\t\"scripts/compare-package-repair-coverage.mjs\"\n\t\t, \"--check\",\"--process-audits\",\"--require-complete\"\n\t],{\n",
+          "previous": "\tconst result=JSON.parse(execFileSync(process.execPath,[\"scripts/compare-package-repair-coverage.mjs\",\"--check\"],{\n"
+        },
+        {
+          "start": 4809,
+          "current": "\tassert.equal(result.processAuditIndex.unclassified,0);\n\tassert.deepEqual(result.processAuditIndex.overlaps,{});\n\tassert.equal(result.processAuditIndex.indexed+result.processAuditIndex.original,result.installable);\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
       "baseline": "c43bb6d2242cd7a52518369057367534f4ab27c8",
       "path": "scripts/generate-reference-docs.mjs",
       "previousSha256": "93c24e62dab559de917079672b1cfb28b92fed27a82c05ada37a15b55a177b79",

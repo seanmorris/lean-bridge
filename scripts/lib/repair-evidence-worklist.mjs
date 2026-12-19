@@ -2,6 +2,51 @@
 import assert from "node:assert/strict";
 import {partitionRepairProgress} from "./workshop-package-repair-observations.mjs";
 import {candidateGapRows} from "./candidate-release-gaps.mjs";
+import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+
+/**
+ * Locate installed calls that still lack an accepted reference mapping.
+ * An audit group is a lead for review, never a source of host types.
+ *
+ * @param cells - Independently expanded consumer type-surface positions.
+ * @param index - Detailed process index from the checked release.
+ */
+export function referenceReview(cells,index)
+{
+	const sources=new Map();
+	for(const kind of ["cases","originalCases"])
+		for(const [group,ids] of Object.entries(index[kind]))
+			for(const id of ids)
+			{
+				assert.ok(!sources.has(id),"Ambiguous process evidence: "+id);
+				sources.set(id,{kind,group});
+			}
+	const rows=[],byGroup=new Map();
+	let installed=0,withoutObservation=0;
+	for(const cell of cells)
+	{
+		if(cell.requirement==="reviewed-exclusion"
+			|| (cell.requirement==="required-erasure"&&cell.position==="result"))continue;
+		const {id,observation,hostType,stages}=cell;
+		const source=sources.get(id);
+		assert.ok(source,"Missing process evidence: "+id);
+		sources.delete(id);
+		installed++;
+		if(stages.installedExecution.state==="passed")continue;
+		const outstanding=Object.entries(stages).filter(([,stage])=>stage.state!=="passed")
+			.map(([name,stage])=>[name,stage.state]);
+		rows.push({id,...source,observation,hostType,outstanding: Object.fromEntries(outstanding)});
+		if(observation===null)withoutObservation++;
+		byGroup.set(source.group,(byGroup.get(source.group)??0)+1);
+	}
+	assert.equal(sources.size,0,"Unexpected process evidence: "+sources.keys().next().value);
+	rows.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+	return {
+		installed, pending: rows.length, withoutObservation
+		, pendingIdsSha256: sha256(canonicalJson(rows.map(row=>row.id)))
+		, byGroup: Object.fromEntries([...byGroup].sort()), rows
+	};
+}
 
 /**
  * Match each current requirement to exactly one independently authenticated witness.
