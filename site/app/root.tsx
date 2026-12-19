@@ -55,7 +55,7 @@ export const Layout = ({ children }: { children: ReactNode }) => <html lang="en"
 		<a className="skip-link" href="#main-content">Skip to content</a>
 		<SiteNavigation />
 		{children}
-		<footer className="site-footer"><div><b>Lean Bridge</b><p>Checked Lean. Ordinary application code.</p></div>
+		<footer className="site-footer"><div><b>Lean Bridge</b><p>Turns a Lean library into packages for other languages.</p></div>
 			<div className="footer-links"><Link to="/docs/contributing/">Contributing</Link><Link to="/status/">Implementation status</Link><a href={assetHref("/build-identity.json")}>Build identity</a>
 				<span id="build-identity">Source {__BUILD_REVISION__.slice(0, 7)}{__BUILD_MODIFIED__ ? " + local changes" : ""}</span></div>
 		</footer>

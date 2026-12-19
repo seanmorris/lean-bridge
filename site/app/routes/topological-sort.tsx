@@ -51,7 +51,7 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-topological-sort/");
 	return <main id="main-content" className="demo-page workbench-page topological-sort-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<DemoIntro slug="lean-topological-sort">{"Edit a build graph. Lean/Wasm returns a complete legal schedule, or isolates the exact dependency loop that makes one impossible."}</DemoIntro>
+			<DemoIntro slug="lean-topological-sort">{"Edit a build graph. Lean returns a complete legal schedule, or isolates the exact dependency loop that makes one impossible."}</DemoIntro>
 			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
 				<ol>
 					<li>

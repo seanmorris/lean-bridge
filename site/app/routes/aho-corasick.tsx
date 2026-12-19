@@ -40,7 +40,7 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-aho-corasick/");
 	return <main id="main-content" className="demo-page workbench-page aho-corasick-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<DemoIntro slug="lean-aho-corasick">{"Search for many byte patterns at the same time. Lean/Wasm reports every exact occurrence, including nested, overlapping, and duplicate signatures."}</DemoIntro>
+			<DemoIntro slug="lean-aho-corasick">{"Search for many byte patterns at the same time. Lean reports every exact occurrence, including nested, overlapping, and duplicate signatures."}</DemoIntro>
 			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
 				<ol>
 					<li>

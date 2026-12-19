@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { chromium, firefox, webkit } from "playwright";
 import { demos } from "../site/registry.mjs";
+import { waitForWorkbench } from "../site/workbench-readiness.mjs";
 import { checkUnionFindBenchmarkScheduling } from "../site/union-find-benchmark-check.mjs";
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -106,6 +107,8 @@ const auditDemo = async (browser, engine, demo) => {
 		});
 		assert.deepEqual(duplicateIds, [], `${demo.slug}: unique IDs`);
 		await checkLayout(page, `${engine}/${demo.slug}`);
+		// Mounting a package changes the height above the lazy benchmark.
+		await waitForWorkbench(page, demo.slug);
 		await page.locator("[data-benchmark-run]").scrollIntoViewIfNeeded();
 		await page.waitForFunction(() => globalThis.document.querySelector("[data-benchmark-progress]").textContent
 			!== "Waiting to enter view");

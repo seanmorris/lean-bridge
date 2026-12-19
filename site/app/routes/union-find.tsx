@@ -37,7 +37,7 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-union-find/");
 	return <main id="main-content" className="demo-page workbench-page union-find-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<DemoIntro slug="lean-union-find">{"Open pores in a material sample. Water enters connected pores from the top. Lean/Wasm identifies the first cluster that reaches the outlet."}</DemoIntro>
+			<DemoIntro slug="lean-union-find">{"Open pores in a material sample. Water enters connected pores from the top. Lean identifies the first cluster that reaches the outlet."}</DemoIntro>
 			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read it"}</h2>
 				<ol>
 					<li>

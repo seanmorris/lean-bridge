@@ -21,7 +21,7 @@ Routes are relative to the configured site base. Canonical Markdown, route metad
 | `flood-fill/` | What do reachability and capability closure guarantee? | [Flood fill with keys and permissions](../docs/concepts/flood-fill.md) |
 | `benchmarks/` | What do the timing numbers measure? | [Read the benchmarks](../docs/concepts/benchmarks.md) |
 
-The homepage's three business cards link to the change-check, audit, and reuse guides. The explanation stays below the three cards. Deeper integration and adoption material lives in the guides.
+On the home page, the three points under "What the proofs change" link to the change-check, audit, and reuse guides. The explanation sits above them. Deeper integration and adoption material lives in the guides.
 
 ## Contract-backed reference
 

@@ -1,6 +1,6 @@
 /**
  * Open every demo the same way: name the algorithm, say what it applies to,
- * and state which work the browser does and which work Lean does.
+ * and state which work the application does and which work Lean does.
  *
  * @file
  */
@@ -41,7 +41,7 @@ export function DemoIntro({ slug, children }: DemoIntroProps)
 			<p className="lede">{children}</p>
 		</div>
 		<dl className="demo-roles" aria-label="What runs where on this page">
-			<div><dt>In the browser</dt><dd>{demo.browser}</dd></div>
+			<div><dt>In the application</dt><dd>{demo.application}</dd></div>
 			<div className="lean-role"><dt>In Lean</dt><dd>{demo.lean}</dd></div>
 			{demo.runtimeKind === "package" && <div className="package-role"><dt>Called through</dt>
 				<dd>The npm package Lean Bridge generated from <code>{demo.module}.lean</code>. <a href="#use-it">See the package</a></dd></div>}

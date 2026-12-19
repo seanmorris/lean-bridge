@@ -243,7 +243,7 @@ const checkWorkflows = async (page, noScript) => {
 	for(const reader of [page, noScript])
 	{
 		await reader.goto(base.href);
-		assert.deepEqual(await reader.locator(".workflow-cards a").evaluateAll(links => links.map(link => new URL(link.href).pathname)),
+		assert.deepEqual(await reader.locator(".start-path > .text-link").evaluateAll(links => links.map(link => new URL(link.href).pathname)),
 			["/docs/lean/", "/docs/consume/"].map(route => new URL(target(route)).pathname));
 		for(const width of [320, 390, 1440])
 		{
@@ -251,7 +251,7 @@ const checkWorkflows = async (page, noScript) => {
 			assert.ok(await reader.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth));
 		}
 	}
-	await page.locator(".workflow-cards a").first().click();
+	await page.locator(".start-path > .text-link").first().click();
 	await page.waitForURL(target("/docs/lean/"));
 	await follow("/docs/lean/existing-package/", "Adapt an existing Lean library");
 	await follow("/docs/publish/", "Choose targets and package formats");
@@ -264,7 +264,7 @@ const checkWorkflows = async (page, noScript) => {
 	assert.equal(await page.locator(".doc-navigation a").filter({ hasText: /^PHP$/ }).count(), 2,
 		"One PHP page in each workflow");
 	await page.goto(base.href);
-	await page.locator(".workflow-cards a").last().click();
+	await page.locator(".start-path > .text-link").last().click();
 	await page.waitForURL(target("/docs/consume/"));
 	await follow("/docs/consume/python/", "Use a Lean package from Python");
 	assert.doesNotMatch(await page.locator("article").innerText(), /lean-bridge (?:analyze|build|publish)/);

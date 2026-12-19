@@ -28,9 +28,13 @@ try
 		const errors = [];
 		page.on("pageerror", error => errors.push(error.message));
 		let requests = 0;
+		// Focus may prefetch the index before fill dispatches input. Keep
+		// that first response pending until the query shares its request.
+		const typed = Promise.withResolvers();
 		await page.route(search.href, async route => {
 			requests++;
 			if(requests > 1) return route.continue();
+			await typed.promise;
 			let body = Buffer.from("not a binary index");
 			if(failure.startsWith("invalid-"))
 			{
@@ -47,6 +51,7 @@ try
 			await hydrated(page);
 			assert.equal(requests, 0, "Search must remain lazy until a reader uses it");
 			await page.locator("#doc-search").fill("ABI");
+			typed.resolve();
 			await page.getByRole("button", { name: "Retry search" }).click();
 			await page.locator(".search-results a").first().waitFor();
 			assert.equal(requests, 2, `${failure}: retry must fetch without another user action`);
@@ -56,7 +61,10 @@ try
 			assert.deepEqual(errors, [], `${failure}: errors stay inside search`);
 		}
 		finally
-		{ await page.close(); }
+		{
+			typed.resolve();
+			await page.close();
+		}
 	}
 
 	const languageSearch = await browser.newPage();
