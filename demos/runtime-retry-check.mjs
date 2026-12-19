@@ -29,14 +29,12 @@ try
 		const root = new URL(entrypoint, base);
 		const runtime = new URL("runtime.mjs", root).href;
 		const wasm = new URL(`runtime/${slug}.wasm`, root).href;
-		const fixture = new URL("__runtime-retry-check__.html", base).href;
+		// Use an inert response from the actual server. A fulfilled navigation
+		// has no network address and Chromium blocks LAN imports from it.
+		const fixture = new URL("manifest.json", base).href;
 		let failing = true;
 		let rejectedFetches = 0;
 		let successfulFetches = 0;
-		await page.route(fixture, route => route.fulfill({
-			contentType: "text/html"
-			, body: "<!doctype html><title>Runtime retry check</title>"
-		}));
 		await page.route(wasm, route => {
 			if(failing)
 			{
@@ -74,6 +72,7 @@ try
 				}, new URL("benchmark-workload.mjs", root).href);
 				assert(matched && successfulFetches === 1, slug);
 				assert.deepEqual(errors, []);
+				console.log(`Runtime retry passed: ${slug}, failed import, reload, installed execution.`);
 				continue;
 			}
 			const first = await page.evaluate(async url => {
