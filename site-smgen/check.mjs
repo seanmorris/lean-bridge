@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { openBrowser } from './browser.mjs';
-import { docPages, demos } from '../site/registry.mjs';
+import { docPages, demos, demoGroups } from '../site/registry.mjs';
+import { featuredDemos } from '../site/demo-presentation.mjs';
 import { startPreview } from './serve.mjs';
 import { checkIndexes, checkMetadata } from './check-discovery.mjs';
 import { checkLinks } from './check-links.mjs';
@@ -48,15 +49,29 @@ try
 	await page.goto(server.url);
 	const dates = await checkIndexes(page, identity.siteBase);
 	await checkMetadata(page, dates);
-	assert.equal(await page.locator('.demo-card').count(), demos.length);
+	assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 	for(const id of ['start-title', 'business-title', 'gallery-title'])
 		assert.equal(await page.locator('section[aria-labelledby="' + id + '"] h2#' + id).count(), 1);
 	await page.goto(url('/404/'));
 	await checkMetadata(page, dates);
 	await page.goto(url('/demos/'));
 	await checkMetadata(page, dates);
+	assert.equal(await page.locator('.demo-card').count(), demos.length);
+	assert.equal(await page.locator('.demo-group').count(), demoGroups.length);
+	for(const card of await page.locator('.demo-card img').all())
+	{
+		// Thumbnails load lazily, so bring each one into view before measuring it.
+		await card.scrollIntoViewIfNeeded();
+		const size = await card.evaluate(image => image.decode().then(() => [image.naturalWidth, image.naturalHeight]));
+		assert.deepEqual(size, [640, 360], await card.getAttribute('src'));
+	}
+	const packaged = demos.filter(demo => demo.runtimeKind === 'package').length;
+	await page.locator('.gallery-filters [data-filter="package"]').click();
+	assert.equal(await page.locator('.demo-card:visible').count(), packaged);
+	await page.locator('.gallery-filters [data-filter=""]').click();
 	await page.locator('.gallery-search input').fill('Dijkstra shortest path');
 	assert.equal(await page.locator('.demo-card:visible').count(), 1);
+	assert.equal(await page.locator('.demo-group:visible').count(), 1);
 	const evidence = docPages.find(guide => guide.source === typeEvidencePath);
 	const targets = new Set();
 	for(const { route, legacy, source } of docPages)
@@ -95,7 +110,9 @@ try
 	let bytes = 0;
 	for(const script of scripts)
 	{
-		assert.match(script, /\/(?:assets\/(?:links|navigation)\.mjs|__smgen-assistant\/loader\.js)$/);
+		assert.match(script, /\/(?:assets\/(?:links|navigation|gallery-filter)\.mjs|__smgen-assistant\/loader\.js)$/);
+		// Only the gallery loads its filter, so it is outside the guide budget.
+		if(script.endsWith('/assets/gallery-filter.mjs')) continue;
 		bytes += gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
 	}
 	console.log(docPages.length, 'guides, three widths;', bytes, 'gzip bytes of guide JS');

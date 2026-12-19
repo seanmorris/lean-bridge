@@ -110,15 +110,3 @@ if(sidebar)
 	}, { once: true });
 	input.addEventListener('input', search);
 }
-
-const gallery = globalThis.document.querySelector('.gallery-search');
-if(gallery)
-{
-	gallery.hidden = false;
-	const cards = Array.from(globalThis.document.querySelectorAll('.demo-card'));
-	gallery.querySelector('input').addEventListener('input', event => {
-		const query = event.target.value.trim().toLowerCase();
-		for(const card of cards) card.hidden = !card.textContent.toLowerCase().includes(query);
-		globalThis.document.querySelector('.empty-gallery').hidden = cards.some(card => !card.hidden);
-	});
-}

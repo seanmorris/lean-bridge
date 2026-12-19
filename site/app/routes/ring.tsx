@@ -5,8 +5,6 @@ const spec = {
 	, module: "Ring"
 	, title: "Rewind time"
 	, algorithm: "Ring buffer"
-	, heading: "Rewind time."
-	, em: "Change the future."
 	, summary:
 		"Launch a ball, pause the simulation and scrub back through its recorded states. Edit a past frame to start a different timeline."
 	, names: ["capacity", "newest", "previous", "resized", "exported_push"]

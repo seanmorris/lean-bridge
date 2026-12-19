@@ -163,7 +163,7 @@ const auditFailures = async browser => {
 	const errors = [];
 	page.on("pageerror", error => errors.push(error.message));
 	await page.route("**/build-identity.json", route => route.abort());
-	await page.goto(base);
+	await page.goto(base + "demos/");
 	await page.waitForFunction(count => globalThis.document.querySelectorAll(".demo-card").length === count, manifest.demos.length);
 	await page.route("**/manifest.json", route => route.fulfill({ status: 503, body: "Unavailable" }));
 	await page.reload();
@@ -270,7 +270,7 @@ try
 		{
 			report.engines.push({ name: engine, version: browser.version() });
 			const noScript = await browser.newPage({ javaScriptEnabled: false });
-			await noScript.goto(base);
+			await noScript.goto(base + "demos/");
 			assert.equal(await noScript.locator(".demo-card").count(), manifest.demos.length);
 			await checkLayout(noScript, `${engine}/gallery-without-JS`);
 			await noScript.close();

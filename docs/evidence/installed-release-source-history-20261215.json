@@ -298,6 +298,47 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "a38268887772f32ca19558c00aafe218d08da4da",
+      "path": "tests/dependent-checked-record-matrix-inventory.test.mjs",
+      "previousSha256": "9dee54f22fc5d18abc0aaf6b1b52417676bd32129ac6e0c9c89bae5e08be073e",
+      "currentSha256": "ff3c7063efdedc5ca2b1bd929484055410abce41f3da0b6b03ee55663bd15296",
+      "edits": [
+        {
+          "start": 367,
+          "current": "import { generateReferenceDocs, referenceNames } from \"../scripts/generate-reference-docs.mjs\";\nimport { typeEvidencePath, typeGuideProfiles } from \"../scripts/generate-type-docs.mjs\";\n",
+          "previous": "import { generateReferenceDocs } from \"../scripts/generate-reference-docs.mjs\";\nimport { typeGuideProfiles } from \"../scripts/generate-type-docs.mjs\";\n"
+        },
+        {
+          "start": 12793,
+          "current": "\tassert.deepEqual(Object.keys(documents).sort(), [\n\t\t...Object.keys(typeGuideProfiles), typeEvidencePath\n\t\t, ...referenceNames.map(name => `docs/reference/${name}.md`)\n\t].sort());\n",
+          "previous": "\tassert.equal(Object.keys(documents).length\n\t\t, 4 + Object.keys(typeGuideProfiles).length);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "a38268887772f32ca19558c00aafe218d08da4da",
+      "path": "tests/reference-documentation.test.mjs",
+      "previousSha256": "c61ff899d876950d0ad38fa8434e5f7981daaec200105ec027212b86084aa89a",
+      "currentSha256": "f2a897708301f10b3d4a7110d27b692228741f6caa0ae8cb49928600e9ad0b31",
+      "edits": [
+        {
+          "start": 645,
+          "current": "import { typeEvidencePath, typeGuideProfiles } from '../scripts/generate-type-docs.mjs';\n",
+          "previous": "import { typeGuideProfiles } from '../scripts/generate-type-docs.mjs';\n"
+        },
+        {
+          "start": 883,
+          "current": "\tadapterExports, algorithmReferences, generateReferenceDocs, packageReference, referenceNames, renderReferenceDocuments\n",
+          "previous": "\tadapterExports, algorithmReferences, generateReferenceDocs, packageReference, renderReferenceDocuments\n"
+        },
+        {
+          "start": 2546,
+          "current": "\tassert.deepEqual(Object.keys(documents).sort(), [\n\t\t...Object.keys(typeGuideProfiles), typeEvidencePath\n\t\t, ...referenceNames.map(name => `docs/reference/${name}.md`)\n\t].sort());\n",
+          "previous": "\tassert.equal(Object.keys(documents).length, 4 + Object.keys(typeGuideProfiles).length);\n"
+        }
+      ]
+    },
+    {
       "baseline": "5b33f00738ce87c2b4481f7f9cd42b74e205c5f1",
       "path": "docs/type-surface.v1.json",
       "previousSha256": "338d1a472b8b60eb2cbabca14dc2ec858e59d192bc432511f10396f10cd4fa7b",

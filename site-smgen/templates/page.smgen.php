@@ -66,8 +66,10 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <link rel="stylesheet" href="<?= $url($style) ?>">
 <?php endforeach ?>
 <script type="module" src="<?= $url($site['client']) ?>"></script>
-<?php elseif ($kind === 'guide' || $kind === 'gallery'): ?>
+<?php elseif ($kind === 'guide'): ?>
 <script type="module" src="<?= $url('assets/navigation.mjs') ?>"></script>
+<?php elseif ($kind === 'gallery'): ?>
+<script type="module" src="<?= $url('assets/gallery-filter.mjs') ?>"></script>
 <?php endif ?>
 </head>
 <body>

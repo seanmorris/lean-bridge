@@ -4,6 +4,7 @@
  * @file
  */
 
+import { DemoIntro } from "../components/DemoIntro";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { WORLD, BODY_COLORS } from "../../../demos/lean-sweep-and-prune/scenario.mjs";
@@ -288,10 +289,10 @@ export default function SweepWorkbench({ artifactBase }: {artifactBase: string})
 	const summary = `Box ${selectedBody.label}: ${plural(selectedPairs.length, "candidate")}, ${plural(selectedPairs.filter(pair => confirmed.has(pairKey(...pair))).length, "overlap")}.`;
 
 	return <>
-		<header className="hero"><div><p className="eyebrow"><span className="pulse" /> Lean 4 → WebAssembly</p><h1>Move the boxes.<br /><em>Skip impossible pairs.</em></h1></div><p className="lede">A game can have thousands of objects, but most are nowhere near each other. Sweep-and-prune uses one axis to discard separated pairs, then checks the remaining boxes on every axis.</p></header>
-		<section className="reading-guide" aria-labelledby="guide-title"><div><p className="label">How to read it</p><h2 id="guide-title">One axis first.<br /><em>Every axis next.</em></h2></div><ol><li><span>1</span><div><b>Drag any box</b><p>Start with A and B. Their horizontal spans overlap, but there is a gap between them vertically.</p></div></li><li><span>2</span><div><b>Follow the projection</b><p>The strip places each box on the chosen axis. Overlapping spans become candidate pairs.</p></div></li><li><span>3</span><div><b>Check the other axis</b><p>C and D overlap in both directions. Lean keeps that pair and rejects candidates that still have a gap.</p></div></li></ol></section>
+		<DemoIntro slug="lean-sweep-and-prune">A game can have thousands of objects, but most are nowhere near each other. Sweep-and-prune uses one axis to discard separated pairs, then checks the remaining boxes on every axis.</DemoIntro>
+		<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">How to read it</h2><ol><li><span>1</span><div><b>Drag any box</b><p>Start with A and B. Their horizontal spans overlap, but there is a gap between them vertically.</p></div></li><li><span>2</span><div><b>Follow the projection</b><p>The strip places each box on the chosen axis. Overlapping spans become candidate pairs.</p></div></li><li><span>3</span><div><b>Check the other axis</b><p>C and D overlap in both directions. Lean keeps that pair and rejects candidates that still have a gap.</p></div></li></ol></section>
 		<section className="theme-lab sweep-lab" aria-labelledby="lab-title">
-			<div className="lab-heading"><div><p className="label">Interactive proof adapter</p><h2 id="lab-title">Collision pair workbench</h2></div><p id="runtime-status" className={`runtime-status${failure ? " failed" : ""}`} role="status">{failure || (ready ? "Lean/Wasm ready · exact current-frame pairs" : "Loading Lean/Wasm…")}</p></div>
+			<div className="lab-heading"><div><h2 id="lab-title">Collision pair workbench</h2></div><p id="runtime-status" className={`runtime-status${failure ? " failed" : ""}`} role="status">{failure || (ready ? "Lean/Wasm ready · exact current-frame pairs" : "Loading Lean/Wasm…")}</p></div>
 			<div className="sweep-workbench">
 				<div className="pair-funnel" aria-label="Pair reduction"><div><span>All possible pairs</span><b id="all-count">{frame ? allCount : "—"}</b></div><i aria-hidden="true">→</i><div className="candidate-metric"><span id="candidate-label">{axisName}-axis candidates</span><b id="candidate-count">{frame ? candidates.length : "—"}</b></div><i aria-hidden="true">→</i><div className="overlap-metric"><span>Overlapping boxes</span><b id="overlap-count">{frame ? overlaps.length : "—"}</b></div><p id="reduction-note">{frame ? `The ${axisName} sweep skips ${plural(allCount - candidates.length, "pair")}. Lean checks the remaining ${candidates.length} on both axes.` : "Lean checks the scene before showing any pair."}</p></div>
 				<div className="sweep-layout"><div className="scene-panel">

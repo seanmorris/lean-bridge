@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/tarjan.css";
 const proofConfig = {
@@ -25,8 +28,6 @@ const proofConfig = {
 		, "LeanTarjan.solve_maximal"
 		, "LeanTarjan.condensation_acyclic"
 	]
-	, "title": "One group exactly when"
-	, "emphasis": "both directions connect."
 	, "description": "The graph supplies directed links. Lean proves that two vertices share a returned component exactly when each can reach the other through those links."
 	, "coreTab": "TarjanCore.lean"
 	, "sourceLabels": {
@@ -37,8 +38,7 @@ const proofConfig = {
 	}
 };
 const benchmarkConfig = {
-	title: <>{"What does proven"}<br />{"grouping cost?"}</>
-	, description: "Lean/Wasm and JavaScript classify the same directed graph. Five excluded runs warm both solvers before 100 measured samples. Each comparison checks that both partitions agree."
+	description: "Lean/Wasm and JavaScript classify the same directed graph. Five excluded runs warm both solvers before 100 measured samples. Each comparison checks that both partitions agree."
 	, initialSummary: "Preparing the component benchmark."
 	, histogramLabel: "Histogram of compiled Lean Tarjan latency"
 };
@@ -50,37 +50,8 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-tarjan/");
 	return <main id="main-content" className="demo-page workbench-page tarjan-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Find the modules"}
-						<br />
-						<em>
-							{"tied together."}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"A dependency loop can involve a whole group of modules. Tarjan finds every group whose members can all reach one another. Collapse those groups to see the dependencies between them."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div>
-					<p className="label">
-						{"How to read it"}
-					</p>
-					<h2 id="guide-title">
-						{"Follow the arrows."}
-						<br />
-						<em>
-							{"Find the groups."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-tarjan">{"A dependency loop can involve a whole group of modules. Tarjan finds every group whose members can all reach one another. Collapse those groups to see the dependencies between them."}</DemoIntro>
+			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read it"}</h2>
 				<ol>
 					<li>
 						<span>
@@ -126,9 +97,6 @@ export default function Demo()
 			<section className="theme-lab module-lab" aria-labelledby="lab-title">
 				<div className="lab-heading">
 					<div>
-						<p className="label">
-							{"Interactive proof adapter"}
-						</p>
 						<h2 id="lab-title">
 							{"Module dependency workbench"}
 						</h2>
@@ -293,14 +261,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				{"Lean classifies a generic directed graph. The module names, card positions, and collapsed view come from the browser adapter."}
-			</p>
-			<a href={artifactBase + "Tarjan.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-tarjan" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-tarjan" />
 	</main>;
 }

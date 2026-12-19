@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/dijkstra.css";
 const proofConfig = {
@@ -18,14 +21,11 @@ const proofConfig = {
 		"LeanDijkstra.dijkstra_correct"
 		, "LeanDijkstra.dijkstraCsr_correct"
 	]
-	, "title": "Don’t trust the badge."
-	, "emphasis": "Read the proof."
-	, "description": "The displayed source is hashed against a receipt generated only after the pinned Lean compiler accepts every declaration."
+	, "description": "Every route the solver returns is proven to be a shortest path: it follows real edges from start to end, and no other walk between them costs less. When no route can be certified, the solver returns none."
 	, "coreTab": "DijkstraCore.lean"
 };
 const benchmarkConfig = {
-	title: <>{"How fast is a"}<br />{"checked shortest path?"}</>
-	, description: "The weighted graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and optimized JavaScript solve 100 endpoint requests and must return paths with the same cost."
+	description: "The weighted graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and optimized JavaScript solve 100 endpoint requests and must return paths with the same cost."
 	, initialSummary: "No benchmark run yet."
 	, histogramLabel: "Histogram of checked Dijkstra latency"
 };
@@ -37,37 +37,8 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-dijkstra/");
 	return <main id="main-content" className="demo-page workbench-page dijkstra-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Draw a problem."}
-						<br />
-						<em>
-							{"Get a proven path."}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"A generic weighted-graph Dijkstra implementation, compiled from Lean. The grid is only a graph-building interface."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div>
-					<p className="label">
-						{"How to use it"}
-					</p>
-					<h2 id="guide-title">
-						{"Draw a route."}
-						<br />
-						<em>
-							{"Change the graph."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-dijkstra">{"Paint walls on a grid and place two endpoints. The page sends the remaining cells to Lean as a weighted graph and draws the route that comes back. The solver is generic: it knows nothing about grids."}</DemoIntro>
+			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
 				<ol>
 					<li>
 						<span>
@@ -113,9 +84,6 @@ export default function Demo()
 			<section className="theme-lab" aria-labelledby="lab-title">
 				<div className="lab-heading">
 					<div>
-						<p className="label">
-							{"Interactive proof adapter"}
-						</p>
 						<h2 id="lab-title">
 							{"Pathfinding workbench"}
 						</h2>
@@ -239,17 +207,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				<b>
-					{"Proof-backed, not JavaScript-backed."}
-				</b>
-				{" JavaScript constructs a sparse weighted graph; the route is computed by the compiled Lean core."}
-			</p>
-			<a href={artifactBase + "Dijkstra.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-dijkstra" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-dijkstra" />
 	</main>;
 }

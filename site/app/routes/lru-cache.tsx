@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/lru-cache.css";
 const proofConfig = {
@@ -28,14 +31,11 @@ const proofConfig = {
 		, "LeanLRU.exported_put_correct"
 		, "LeanLRU.exported_batch_refines"
 	]
-	, "title": "Limited room."
-	, "emphasis": "Specified behavior."
 	, "description": "Lean checks the cache transitions: entries stay within capacity, each key appears once, a successful lookup promotes its entry, and inserting into a full cache evicts the least recently used entry."
 	, "coreTab": "LruCore.lean"
 };
 const benchmarkConfig = {
-	title: <>{"What does a proven"}<br />{"cache cost?"}</>
-	, description: "Lean/Wasm and JavaScript process the same request trace. Five excluded runs warm both solvers before 100 measured comparisons."
+	description: "Lean/Wasm and JavaScript process the same request trace. Five excluded runs warm both solvers before 100 measured comparisons."
 	, initialSummary: "No benchmark run yet."
 	, histogramLabel: "Histogram of Lean LRU cache latency"
 };
@@ -47,37 +47,8 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-lru-cache/");
 	return <main id="main-content" className="demo-page workbench-page lru-cache-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Keep what you use."}
-						<br />
-						<em>
-							{"Make room for more."}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"A cache has limited room. Request a resource and watch Lean move it to the front, or evict the entry you have left unused longest."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div>
-					<p className="label">
-						{"How to use it"}
-					</p>
-					<h2 id="guide-title">
-						{"Follow a request."}
-						<br />
-						<em>
-							{"See what stays."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-lru-cache">{"A cache has limited room. Request a resource and watch Lean move it to the front, or evict the entry you have left unused longest."}</DemoIntro>
+			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
 				<ol>
 					<li>
 						<span>
@@ -346,17 +317,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				<b>
-					{"Every displayed hit and eviction comes from Lean/Wasm."}
-				</b>
-				{" Resource names and the timeline are browser controls for a generic key/value cache."}
-			</p>
-			<a href={artifactBase + "Lru.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-lru-cache" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-lru-cache" />
 	</main>;
 }

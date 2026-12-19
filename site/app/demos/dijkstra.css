@@ -21,15 +21,6 @@
 
 .dijkstra-page { width: min(1440px, calc(100% - 48px)); margin: 0 auto; }
 
-.dijkstra-page .hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 48px;
-  padding: 58px 6px 16px;
-  border-bottom: 1px solid rgba(114, 216, 255, .14);
-}
-
 .dijkstra-page .eyebrow, .dijkstra-page .label {
   margin: 0 0 16px;
   color: var(--sky);
@@ -39,19 +30,8 @@
   text-transform: uppercase;
 }
 
-.dijkstra-page .pulse {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 9px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 0 5px rgba(173, 247, 182, .1);
-}
-
 .dijkstra-page h1 { margin: 0; color: #fffaf3; font-size: clamp(42px, 6vw, 76px); line-height: .96; letter-spacing: -.055em; text-shadow: 0 2px 26px rgba(0, 0, 0, .38); }
 .dijkstra-page h1 em { color: var(--coral); font-style: normal; }
-.dijkstra-page .lede { max-width: 430px; margin: 0 0 5px; color: var(--muted); font-size: 17px; line-height: 1.6; }
 
 .dijkstra-page .workspace {
   display: grid;
@@ -179,13 +159,8 @@
 .dijkstra-page #copy-source:hover { color: var(--ink); background: rgba(255,255,255,.05); }
 .dijkstra-page #source-label { color: var(--ink); }
 
-.dijkstra-page footer { display: flex; justify-content: space-between; gap: 20px; padding: 25px 5px 48px; color: var(--muted); font-size: 12px; }
-.dijkstra-page footer p { margin: 0; } .dijkstra-page footer b { color: var(--ink); } .dijkstra-page footer a { color: var(--sky); text-decoration: none; white-space: nowrap; }
-
 @media (max-width: 850px) {
   .dijkstra-page { width: min(100% - 24px, 720px); }
-  .dijkstra-page .hero { display: block; padding-top: 38px; }
-  .dijkstra-page .lede { margin-top: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
   .dijkstra-page .workspace { grid-template-columns: 1fr; }
   .dijkstra-page .controls { border-right: 0; border-bottom: 1px solid var(--line); }
   .dijkstra-page .mode-list { grid-template-columns: repeat(3, 1fr); }
@@ -195,17 +170,14 @@
 
 @media (max-width: 560px) {
   .dijkstra-page { width: 100%; }
-  .dijkstra-page .hero { padding: 34px 18px 26px; }
   .dijkstra-page .workspace { border-left: 0; border-right: 0; border-radius: 0; }
   .dijkstra-page .controls, .dijkstra-page .board-panel { padding: 18px; }
   .dijkstra-page .mode { gap: 7px; padding: 8px 5px; }.dijkstra-page .mode-key { display: none; }
   .dijkstra-page .metrics { gap: 9px; }.dijkstra-page .metrics span:last-child { display: none; }
   .dijkstra-page .grid { gap: 1px; padding: 5px; }
-  .dijkstra-page footer { padding: 20px 18px 40px; }
 }
 
 .dijkstra-page { --accent: var(--sky, var(--cyan, #72d8ff)); }
-
 
 .dijkstra-page { background: none; min-height: 0; }
 .dijkstra-page .eyebrow, .dijkstra-page .label { font-size: 12px; }
