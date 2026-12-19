@@ -86,7 +86,7 @@ Run the compiled Lean/Wasm implementation across deterministic weighted grid gra
 node demos/lean-dijkstra/benchmark.mjs
 ```
 
-The command-line benchmark warms each workload five times, validates every returned path, and reports minimum, median, and p95 latency. The proof page also runs a prewarmed 100-request browser benchmark against an independent JavaScript Dijkstra when the benchmark panel approaches the viewport. Its graph is converted to Lean once before timing, just as the JavaScript solver receives prepared typed arrays. Each timed sample includes the certified Lean search and result transfer. The command-line benchmark continues to measure the one-shot API end to end, including CSR transfer.
+The command-line benchmark reports cold initialization separately, warms each workload 50 times, then measures 100 calls per graph by default. It validates every returned path and reports minimum, median, and p95 latency. The proof page also runs a prewarmed 100-request browser benchmark against an independent JavaScript Dijkstra when the benchmark panel approaches the viewport. Its graph is converted to Lean once before timing, just as the JavaScript solver receives prepared typed arrays. Each timed sample includes the certified Lean search and result transfer. The command-line benchmark continues to measure the one-shot API end to end, including CSR transfer.
 
 For machine-readable output or a fixed sample count:
 
@@ -96,4 +96,4 @@ LEAN_DIJKSTRA_BENCH_ITERATIONS=10 node demos/lean-dijkstra/benchmark.mjs
 node demos/lean-dijkstra/benchmark.mjs --assert
 ```
 
-`--assert` applies conservative median-latency budgets and exits at the first regression. The budgets catch reintroducing per-edge CSR expansion, dense edge probing, linear minimum selection, and repeated graph-wide work while retaining headroom over the recorded reference timings.
+`--assert` applies conservative median-latency budgets and reports every regression before exiting with an error. The budgets catch reintroducing per-edge CSR expansion, dense edge probing, linear minimum selection, and repeated graph-wide work while retaining headroom over the recorded reference timings.
