@@ -1,6 +1,6 @@
 # Proven Lean Dijkstra demo
 
-This demo rewrites the core of [fetburner/coq-dijkstra](https://github.com/fetburner/coq-dijkstra) in Lean 4, compiles the executable core to WebAssembly, and uses it from an interactive browser grid. The Lean implementation is generic: it accepts any finite directed graph with natural-number edge weights. Only `app.mjs` knows that this particular interface is a grid.
+This demo rewrites the core of [fetburner/coq-dijkstra](https://github.com/fetburner/coq-dijkstra) in Lean 4, compiles the executable core to WebAssembly, and uses it from an interactive browser grid. The Lean implementation is generic: it accepts any finite directed graph with natural-number edge weights. Only `workbench.mjs` knows that this particular interface is a grid.
 
 The upstream source analyzed for this port is commit `1ca9e67958e61f7159c46206720e0013a4e5e3c3` (2021-03-02). Its single `Dijkstra.v` theory defines accumulated path cost, the label-setting recursion, and a proof that the resulting paths are shortest under increasing, monotone edge-cost extension.
 
@@ -38,9 +38,9 @@ For maximum edge weights up to 4095, the executable uses compressed sparse rows 
 - `Dijkstra.lean` — ported lemmas and correctness proofs over the exact core definitions.
 - `bridge.c` — narrow ownership/memory adapter between JavaScript typed arrays and Lean arrays.
 - `runtime.mjs` — generic weighted compressed-sparse-row JavaScript API.
-- `app.mjs` — grid-to-graph conversion and UI behavior.
+- `workbench.mjs` — grid-to-graph conversion and UI behavior, mounted by the demo's page on the documentation site.
 - `benchmark.mjs` — deterministic end-to-end benchmark for the compiled API.
-- `../shared/proof-viewer.mjs` — shared syntax highlighting, browser-side receipt verification, and Lean checker launcher.
+- `../shared/proof-services.mjs` — shared syntax highlighting, browser-side receipt verification, and Lean checker links.
 - `generate-proof-audit.mjs` — creates the source-hash receipt after Lean accepts the proof module.
 - `runtime/` — compiled Emscripten ES module and Lean Wasm artifact.
 

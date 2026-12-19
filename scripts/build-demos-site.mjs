@@ -15,7 +15,7 @@ import { readBuildContext } from '../site/build-context.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const demoSlugs = new Set(demos.map(demo => demo.slug));
-const rootFiles = new Set(['gallery.css', 'gallery.mjs', 'manifest.json']);
+const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'gallery-B-HxJaYv.wasm'
 	, 'gallery-eWKibnXT.mjs'
@@ -28,10 +28,10 @@ const sharedFiles = new Set([
 	, 'site-nav.mjs', 'site.css', 'gallery-card.mjs', 'workbench-scope.mjs'
 ]);
 const demoFiles = new Set([
-	'app.mjs', 'benchmark-workload.mjs', 'browser-benchmark.mjs'
+	'benchmark-workload.mjs', 'browser-benchmark.mjs'
 	, 'constructions.mjs', 'graph.mjs'
-	, 'index.html', 'network.mjs', 'percolation.mjs', 'README.md', 'reference.mjs'
-	, 'runtime.mjs', 'scenario.mjs', 'styles.css', 'terrain.mjs', 'workbench.mjs'
+	, 'network.mjs', 'percolation.mjs', 'README.md', 'reference.mjs'
+	, 'runtime.mjs', 'scenario.mjs', 'terrain.mjs', 'workbench.mjs'
 ]);
 
 /**

@@ -62,7 +62,7 @@ The [proof source](../../demos/lean-flood-fill/FloodFill.lean) establishes these
 
 ## Interpret the room editor
 
-In the [workbench](../../demos/lean-flood-fill/index.html), marking a reachable key as found changes the manually held inventory. Automatic pickup answers the eventual-closure question. Clearing keys returns to the initial inventory; it does not remove key placements from the map.
+In the [workbench](../../demos/lean-flood-fill/), marking a reachable key as found changes the manually held inventory. Automatic pickup answers the eventual-closure question. Clearing keys returns to the initial inventory; it does not remove key placements from the map.
 
 Walls disable movement. A one-way ledge removes the forbidden directed transition. A corner ledge restricts two cardinal directions, such as up and left; it does not add diagonal motion. Doors and tiles remain an application adapter for the graph.
 

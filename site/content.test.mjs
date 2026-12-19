@@ -90,18 +90,19 @@ test('non-rendered source links pin a full revision and require tracked paths', 
 test('documentation links to maintained demos use canonical pages under both bases', () => {
 	for(const demo of demos)
 	{
-		for(const suffix of ['', 'index.html'])
+		const link = rewriteDocumentationLink(`../demos/${demo.entrypoint}#main-content`, page, { revision });
+		for(const base of ['/', '/lean-bridge/'])
 		{
-			const link = rewriteDocumentationLink(`../demos/${demo.entrypoint}${suffix}#main-content`, page, { revision });
-			for(const base of ['/', '/lean-bridge/'])
-			{
-				const target = new URL(link, `https://example.test${base}${page.route.slice(1)}`);
-				assert.equal(target.pathname, `${base}${demo.canonicalPage.slice(1)}`);
-				assert.equal(target.hash, '#main-content');
-			}
+			const target = new URL(link, `https://example.test${base}${page.route.slice(1)}`);
+			assert.equal(target.pathname, `${base}${demo.canonicalPage.slice(1)}`);
+			assert.equal(target.hash, '#main-content');
 		}
 	}
-	assert.equal(rewriteDocumentationLink('../demos/index.html', page, { revision }), '../../../demos/');
+	assert.equal(rewriteDocumentationLink('../demos/', page, { revision }), '../../../demos/');
+	// The source-preview pages are gone, so a guide can no longer link to one.
+	const options = { revision, trackedFiles: new Set() };
+	assert.throws(() => rewriteDocumentationLink('../demos/index.html', page, options), /Untracked/);
+	assert.throws(() => rewriteDocumentationLink('../demos/lean-dijkstra/index.html', page, options), /Untracked/);
 });
 
 test('unsafe, secret, escaping, and host-root links fail instead of being published', () => {

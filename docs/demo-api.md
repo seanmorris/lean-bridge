@@ -60,6 +60,6 @@ In a UI, a preparation can finish after navigation. If its owner has already lef
 
 ## Choose the integration path
 
-Use the [interactive workbench](../demos/lean-sweep-and-prune/index.html) to inspect the two pair sets. Read the [algorithm's API contract](../demos/lean-sweep-and-prune/README.md) for input rejection, proofs, and differential tests.
+Use the [interactive workbench](../demos/lean-sweep-and-prune/) to inspect the two pair sets. Read the [algorithm's API contract](../demos/lean-sweep-and-prune/README.md) for input rejection, proofs, and differential tests.
 
 If you want an installable package from your own Lean source, follow [Package a Lean library](lean-author-guide.md). Copying the demo adapter does not create that package or its release receipt.
