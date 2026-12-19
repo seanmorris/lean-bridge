@@ -14,10 +14,10 @@ export const meta = () => [{ title: "Lean Bridge | Checked Lean, ordinary applic
 export default function Home()
 {
 	return <main className="site-main home-page" id="main-content">
-		<header className="home-hero"><p className="eyebrow">Lean 4 → WebAssembly</p><h1>Prove it in Lean.<br /><em>Use it in your application.</em></h1>
-			<p className="lede">Compile checked Lean code for other languages. Explore the working demos, inspect their proofs, and follow the path from a Lean library to a downstream package.</p>
+		<header className="home-hero"><div className="home-hero-copy"><h1>Turn a Lean library into packages for other languages</h1>
+			<p className="lede">Write and prove a library in Lean. Lean Bridge builds it into packages for other languages. An application installs one with its usual package manager and calls the Lean functions from its own code.</p>
 			<div className="hero-actions"><Link className="action-link" to="/demos/">Explore the demos →</Link><Link className="text-link" to="/docs/">Read the documentation →</Link></div>
-		</header>
+		</div></header>
 		<section className="audience-section" aria-labelledby="start-title"><div className="section-heading"><p className="eyebrow">Choose your workflow</p><h2 id="start-title">Build a package or use one.</h2></div>
 			<div className="three-up workflow-cards"><Link to="/docs/lean/"><span className="card-number">01 / Build and publish</span><h3>Share your Lean library</h3><p>Create a library or adapt an existing one, check its proofs, and publish packages for other languages.</p><span className="text-link">Build and publish a package →</span></Link>
 				<Link to="/docs/consume/"><span className="card-number">02 / Use a package</span><h3>Use it in your application</h3><p>Install a published package with your language’s tools, import its API, and call it from your application.</p><span className="text-link">Use a published package →</span></Link></div>

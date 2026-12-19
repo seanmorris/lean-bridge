@@ -21,8 +21,13 @@ code { overflow-wrap: anywhere; }
 .skip-link:focus { top: 8px; }
 .site-main, .site-footer { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }
 .site-main { padding-block: 44px 64px; }
-.home-hero { padding: 18px 0 44px; max-width: 1000px; }
-.home-hero h1 { font-size: clamp(2.7rem, 5.2vw, 4.9rem); line-height: 1.04; margin-bottom: 28px; }
+/* Home hero: what the tool does, the languages it builds for, and one real path from a Lean function to a call. */
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 32px 56px; padding: 26px 0 52px; }
+.home-hero h1 { margin-bottom: 20px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+.home-hero .lede { margin-bottom: 20px; }
+.hero-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero-targets a { display: block; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.hero-targets a:hover { border-color: var(--cyan); color: var(--cyan); }
 .lede { font-size: 1.18rem; color: var(--muted); line-height: 1.65; max-width: 760px; }
 .eyebrow { color: var(--cyan); font: 700 .75rem/1.6 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 26px; }
@@ -62,15 +67,18 @@ code { overflow-wrap: anywhere; }
 .card-proof + .card-kind { margin-top: 14px; }
 .page-intro { margin-bottom: 24px; }
 .page-intro .lede { max-width: 78ch; }
-.gallery-path { margin-bottom: 28px; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 8px; background: #0c1727; }
-.gallery-path h2 { margin-bottom: 14px; font-size: 1.05rem; letter-spacing: -.01em; }
-.gallery-path ol { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px 28px; margin: 0 0 14px; padding: 0; list-style: none; counter-reset: path; }
-.gallery-path li { min-width: 0; counter-increment: path; }
-.gallery-path b { display: block; margin-bottom: 6px; color: var(--muted); font: 600 .78rem/1.5 ui-monospace, monospace; }
-.gallery-path b::before { content: counter(path) "  "; color: var(--cyan); white-space: pre; }
-.gallery-path code { display: block; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: #08111f; color: #cad9e8; font-size: .8rem; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
-.gallery-path li:first-child code { color: var(--mint); }
-.gallery-path p { margin: 0; color: var(--muted); font-size: .88rem; }
+/* The worked example: three real lines. It runs across the gallery and stacks in the home hero. */
+.demo-path { min-width: 0; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 8px; background: #0c1727; }
+.demo-path h2 { margin-bottom: 14px; font-size: 1.05rem; letter-spacing: -.01em; }
+.demo-path ol { display: grid; gap: 14px 28px; margin: 0 0 14px; padding: 0; list-style: none; counter-reset: path; }
+.demo-path li { min-width: 0; counter-increment: path; }
+.demo-path b { display: block; margin-bottom: 6px; color: var(--muted); font: 600 .78rem/1.5 ui-monospace, monospace; }
+.demo-path b::before { content: counter(path) "  "; color: var(--cyan); white-space: pre; }
+.demo-path code { display: block; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: #08111f; color: #cad9e8; font-size: .8rem; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.demo-path li:first-child code { color: var(--mint); }
+.demo-path p { margin: 0; color: var(--muted); font-size: .88rem; }
+.gallery-path { margin-bottom: 28px; }
+.gallery-path ol { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.2fr) minmax(0, 1fr); }
 .gallery-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 28px; margin-bottom: 8px; padding: 16px 0; border-block: 1px solid var(--line); }
 .gallery-search { display: block; flex: 0 1 320px; font-size: .85rem; font-weight: 600; color: var(--muted); }
 .gallery-filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -144,6 +152,7 @@ code { overflow-wrap: anywhere; }
 .guide-links span { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; margin-top: 5px; }
 .not-found { min-height: 65vh; padding-top: 72px; }
 @media (max-width: 1150px) { .docs-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 30px; } .doc-outline { display: none; } .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 980px) { .home-hero { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
 	.site-main, .site-footer, .docs-layout { width: calc(100% - 28px); }
 	.site-main { padding-top: 28px; }
