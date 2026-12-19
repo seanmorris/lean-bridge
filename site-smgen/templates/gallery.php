@@ -36,21 +36,26 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <?php if ($kind === 'home'): ?>
 <header class="home-hero"><div class="home-hero-copy">
 <h1>Turn a Lean library into packages for other languages</h1>
-<p class="lede">Write and prove a library in Lean. Lean Bridge builds it into packages for the languages below. An application installs one with its usual package manager and calls the Lean functions from its own code.</p>
-<ul class="hero-targets" aria-label="Languages Lean Bridge builds packages for">
-<?php foreach ($targets as $route => $target): ?>
-<li><a href="<?= $url($route) ?>"><?= $escape($target['navTitle'] ?? $target['title']) ?></a></li>
-<?php endforeach ?>
-</ul>
+<p class="lede">Write and prove a library in Lean. Lean Bridge builds it into a package for each language you choose. An application installs that package with its usual tools and calls the Lean functions from its own code.</p>
 <div class="hero-actions"><a class="action-link" href="<?= $url('/demos/') ?>">Explore the demos →</a><a class="text-link" href="<?= $url('/docs/') ?>">Read the documentation →</a></div>
 </div>
-<?php $path('hero-path', 'hero-path-title', 'From a Lean function to a JavaScript call'); ?>
+<section class="hero-formats" aria-labelledby="formats-title"><h2 id="formats-title">One library, a package for each language</h2>
+<table><thead><tr><th scope="col">Application</th><th scope="col">Package it installs</th></tr></thead><tbody>
+<?php foreach ($site['formats'] as $format): ?>
+<tr><th scope="row"><a href="<?= $url($format['route']) ?>"><?= $escape($format['application']) ?></a></th><td><?= $escape($format['format']) ?></td></tr>
+<?php endforeach ?>
+</tbody></table></section>
 </header>
 <section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Where to start</h2></div>
 <div class="start-paths">
 <article class="start-path"><h3>You have a Lean library</h3>
 <p>Create a library or adapt an existing one, check its proofs and publish packages for other languages.</p>
-<ol><li><?= $guide('/docs/lean/setup/') ?></li><li><?= $guide('/docs/lean/first-component/') ?>, or <?= $guide('/docs/lean/existing-package/') ?></li><li><?= $guide('/docs/publish/') ?></li></ol>
+<ol><li><?= $guide('/docs/lean/setup/') ?></li><li><?= $guide('/docs/lean/first-component/') ?>, or <?= $guide('/docs/lean/existing-package/') ?></li><li><?= $guide('/docs/publish/') ?>:
+<ul class="hero-targets" aria-label="Guides for building and publishing, by language">
+<?php foreach ($targets as $route => $target): ?>
+<li><a href="<?= $url($route) ?>"><?= $escape($target['navTitle'] ?? $target['title']) ?></a></li>
+<?php endforeach ?>
+</ul></li></ol>
 <a class="text-link" href="<?= $url('/docs/lean/') ?>">All guides for building and publishing →</a></article>
 <article class="start-path"><h3>You have an application</h3>
 <p>Install a published package with your language’s tools, import its API and call it from your application.</p>
@@ -64,16 +69,16 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 </div>
 </section>
 <section class="business-explainer" aria-labelledby="business-title"><div class="section-heading"><h2 id="business-title">What the proofs change</h2>
-<p>Tests check selected inputs and outputs. These demos add Lean proofs for named properties of each core algorithm. The build checks those proofs before compiling the same Lean implementation to WebAssembly.</p></div>
+<p>Tests check selected inputs and outputs. A Lean proof covers every input for the property it names. Lean checks the proofs when it compiles the library, and the package is built from that same code.</p></div>
 	<div class="explainer-points three-up">
-<article><h3>Lean rejects changes that break a proof</h3><p>When a code change invalidates a proof, Lean reports an error. The build stops before producing the demo artifact.</p><a href="<?= $url('/docs/concepts/change-risk/') ?>">See a rejected change →</a></article>
+<article><h3>Lean rejects changes that break a proof</h3><p>When a code change invalidates a proof, Lean reports an error. The build stops before it produces a package.</p><a href="<?= $url('/docs/concepts/change-risk/') ?>">See a rejected change →</a></article>
 <article><h3>Reviewers can trace each claim</h3><p>Each demo names its guarantees and exposes the Lean source, theorem names, source hashes, and build receipt.</p><a href="<?= $url('/docs/concepts/auditable-claims/') ?>">Audit a claim →</a></article>
-<article><h3>The Lean code knows nothing about the page</h3><p>The Lean APIs accept graphs, sequences, requests, or boxes. JavaScript turns each interactive example into inputs for its reusable core.</p><a href="<?= $url('/docs/concepts/reusable-cores/') ?>">Reuse a core →</a></article>
+<article><h3>The Lean code is not tied to one caller</h3><p>The demos’ Lean APIs accept graphs, sequences, requests, or boxes. A demo page is one caller: it turns its interactive example into those inputs.</p><a href="<?= $url('/docs/concepts/reusable-cores/') ?>">Reuse a core →</a></article>
 </div>
 	<p class="concept-links"><a href="<?= $url('/docs/concepts/') ?>">Explore the concepts →</a><a href="<?= $url('/docs/concepts/benchmarks/') ?>">Read the benchmarks →</a><a href="<?= $url('/docs/concepts/adoption/') ?>">Plan an adoption →</a></p>
 </section>
 <section class="home-demos" aria-labelledby="gallery-title"><div class="section-heading"><h2 id="gallery-title">Demos</h2>
-<p>Each demo is a Lean module with its proofs, running in the page. Each page states what the browser does, what Lean does and what Lean proved. <?= count($site['featured']) ?> of the <?= count($site['demos']) ?> are shown here.</p></div>
+<p>The demos run in a web page, where they need no install to try. The browser is one target among the ones above. Each demo is a Lean module with its proofs, and its page states what the caller does, what Lean does and what Lean proved. <?= count($site['featured']) ?> of the <?= count($site['demos']) ?> are shown here.</p></div>
 <div class="demo-grid" id="demo-grid">
 <?php foreach ($site['featured'] as $slug) { foreach ($site['demos'] as $demo) { if ($demo['slug'] === $slug) { $card($demo); } } } ?>
 </div>

@@ -97,6 +97,25 @@ async function galleryPath()
 	return path;
 }
 
+/**
+ * Read which package each kind of application installs from the table in the
+ * consumer overview, so the home page lists exactly what that guide lists.
+ */
+async function packageFormats()
+{
+	const source = 'docs/consume.md';
+	const rows = (await readFile(join(root, source), 'utf8'))
+		.matchAll(/^\| ([^|]+) \| ([^|]+) \| \[[^\]]+\]\(([^)]+\.md)\) \|$/gmu);
+	const formats = Array.from(rows, ([, application, format, link]) => {
+		const guide = join(dirname(source), link);
+		const page = docPages.find(item => item.source === guide && !item.legacy);
+		if(!page) throw new Error('No guide route for ' + guide);
+		return { application, format, route: page.route };
+	});
+	if(formats.length < 10) throw new Error('The package table in ' + source + ' was not found');
+	return formats;
+}
+
 /** Produce isolated client chunks and server rendering for the demo routes. */
 async function workbenches()
 {
@@ -143,6 +162,7 @@ try
 	await writeFile(catalog, JSON.stringify({
 		base, revision, pages, navigation, client, demos
 		, groups: demoGroups, featured: featuredDemos, path: await galleryPath()
+		, formats: await packageFormats()
 	}));
 	// Every gallery card shows its demo; a demo without a captured thumbnail cannot be published.
 	for(const { slug } of demos)
