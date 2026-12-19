@@ -4,26 +4,14 @@
  * @file
  */
 
-import createModule from "./runtime/lean-tarjan.mjs";
+const loadModule = () => import("./runtime/lean-tarjan.mjs");
+import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 const MAX_NAT = 0x7fff_ffff;
 const MAX_ALLOCATION_WORDS = 0x3fff_ffff;
-let modulePromise;
 
-/** Initialize the Lean runtime once. */
-export const initRuntime = () => {
-	const pending = modulePromise ??= createModule({
-		locateFile: path => path === "lean-tarjan.wasm"
-			? new URL("./runtime/lean-tarjan.wasm", import.meta.url).href : path
-	}).then(module => {
-		if(module._lean_tarjan_runtime_init() !== 1) throw new Error("Lean runtime initialization failed");
-		return module;
-	}).catch(error => {
-		if(modulePromise === pending) modulePromise = undefined;
-		throw error;
-	});
-	return pending;
-};
+/** Initialize the shared Lean package once. */
+export const initRuntime = () => loadModule();
 
 const validate = ({ vertexCount, offsets, targets }) => {
 	if(!Number.isSafeInteger(vertexCount) || vertexCount < 0 || vertexCount > MAX_NAT)
@@ -80,42 +68,19 @@ export const prepareGraph = async request => {
 	const { vertexCount } = request;
 	const offsets = request.offsets.slice();
 	const targets = request.targets.slice();
-	const module = await initRuntime();
-	const pointer = module._malloc((offsets.length + targets.length) * 4);
-	if(!pointer) throw new Error("Unable to allocate SCC graph input");
-	let handle;
-	try
-	{
-		module.HEAPU32.set(offsets, pointer >>> 2);
-		module.HEAPU32.set(targets, (pointer >>> 2) + offsets.length);
-		handle = module._lean_tarjan_prepare_c(vertexCount, pointer, pointer + offsets.byteLength, targets.length) >>> 0;
-	}
-	finally
-	{ module._free(pointer); }
-	if(!handle) throw new RangeError("Lean rejected the graph");
+	const api = await initRuntime();
+	const problem = some(api.prepare(vertexCount, pack(offsets), pack(targets)));
 	const capacity = vertexCount + 1;
-	const output = module._malloc(capacity * 4);
-	if(!output)
-	{
-		module._lean_tarjan_release(handle);
-		throw new Error("Unable to allocate SCC result");
-	}
-	let disposed = false;
 	const solve = (diagnostic = false) => {
-		if(disposed) throw new Error("Prepared SCC graph has been disposed");
+		if(problem.disposed) throw new Error("Prepared SCC graph has been disposed");
 		if(typeof diagnostic !== "boolean") throw new TypeError("diagnostic must be a boolean");
-		const length = module._lean_tarjan_run(handle, diagnostic ? 1 : 0, output, capacity) >>> 0;
+		const wire = unpack(diagnostic ? api.solveTotal(problem) : api.solve(problem));
+		const length = wire.length;
 		if(length !== capacity) throw new Error("Invalid Lean SCC result length");
-		const wire = module.HEAPU32.subarray(output >>> 2, (output >>> 2) + length);
 		if(wire[vertexCount] > 1) throw new Error("Invalid Lean SCC fallback flag");
 		return describe(wire.slice(0, vertexCount), offsets, targets, wire[vertexCount] === 1);
 	};
-	solve.dispose = () => {
-		if(disposed) return;
-		disposed = true;
-		module._lean_tarjan_release(handle);
-		module._free(output);
-	};
+	solve.dispose = () => problem.dispose();
 	return solve;
 };
 

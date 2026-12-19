@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import test from "node:test";
+import "./helpers/npm-reference-tests.mjs";
 import "./helpers/installed-release-source-history-tests.mjs";
 import "./helpers/installed-release-cli-tests.mjs";
 import "./helpers/installed-release-negative-types.mjs";

@@ -1,5 +1,7 @@
 # Proven Lean maximum flow and minimum cut
 
+The [generated npm package](../packages.md) exposes [MaximumFlow.lean](./MaximumFlow.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-dinic/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 Dinic's algorithm finds the largest flow a directed capacity network can carry from a source to a sink. The result includes a flow for every original edge and a minimum cut separating the terminals. Lean proves that the flow respects capacities, conserves flow at intermediate vertices, and equals the cut capacity. Every feasible integer flow is bounded by that same cut.
 
 ## Interaction

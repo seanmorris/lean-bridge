@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "RouteSearch",
+    "GalleryWords",
+    "DijkstraCore",
+    "Dijkstra",
+    "AStarCore",
+    "AStarPotential",
+    "AStarChecks",
+    "AStarTotal",
+    "AStar"
+  ],
+  "exports": [
+    "RouteSearch.prepare",
+    "RouteSearch.solve",
+    "RouteSearch.solveTotal"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/a-star",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "RouteSearch.Problem"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

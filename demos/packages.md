@@ -1,6 +1,6 @@
 # Generated-package gallery
 
-The six package workbenches share a content-addressed JavaScript loader and Wasm runtime. The JSON package record ties the verified npm handoff to the input and bundle hashes. The proof receipt checks Lean sources separately. The browser does not download the compiler, npm archives or other demos.
+All 18 workbenches share a content-addressed JavaScript loader and Wasm runtime. The JSON package record ties the verified npm handoff to the input and bundle hashes. The proof receipt checks Lean sources separately. The browser does not download the compiler, npm archives or other demos.
 
 For HTTP previews on a LAN, browsers may omit Web Crypto. The gallery bundler supplies a portable SHA-256 fallback for the generated loader, and the proof viewer uses the same implementation. Both still compare the actual bytes to their expected digests. Use HTTPS for deployment: a checksum served over HTTP cannot authenticate its own origin.
 
@@ -16,7 +16,7 @@ source scripts/env.sh
 export LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)"
 export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
 export LEAN_BRIDGE_BUILD_BACKEND=auto
-for lab in dijkstra rendezvous ring matching voxel backoff; do
+for lab in $(node -p 'require("./demos/manifest.json").demos.map(d => d.slug.slice(5)).join(" ")'); do
   bash "demos/lean-$lab/build.sh" --package
   node --test "demos/lean-$lab/test.mjs"
 done
@@ -28,10 +28,16 @@ The gallery links its own single-agent runtime in `build/gallery/runtime`. It us
 
 Each build prints its private scratch directory under `build/gallery`. It copies the author project, runs the canonical npm builder, verifies the package-set receipt, installs both archives offline in that directory, runs the example, and bundles the installed API with Vite. No registry credentials or uploads are involved. To inspect the installed consumer, run `node example.mjs` from the printed directory.
 
-When the shared runtime changes, rebuild all six together, review the changed hashes and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads and browser behavior without reinstalling the author SDK for each module.
+When the shared runtime changes, rebuild all 18 together, review the changed hashes and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads and browser behavior without reinstalling the author SDK for each module.
+
+## Calling a package
+
+Each demo's `example.mjs` imports the installed package by name. The browser uses the same exports. For the typed-array demos, `runtime.mjs` validates inputs, snapshots them before the first await and converts the returned values into the objects the UI needs. A prepared graph, matcher or trace is a lease: call `dispose()` in a `finally` block. Results remain readable after disposal. Each call to a prepared solver executes Lean again.
+
+The packed adapters use little-endian 32-bit words. Sweep-and-prune interprets coordinates as signed words. Aho–Corasick takes literal bytes for patterns and input. Token bucket reads large results in pages of 500,000 events so no copy exceeds the runtime's 16 MiB limit.
 
 ## What is measured
 
 Dijkstra's browser benchmark measures repeated queries on a prepared graph. To include graph preparation and disposal, run `LEAN_DIJKSTRA_BENCH_ITERATIONS=100 node demos/lean-dijkstra/benchmark.mjs --assert`. On Node 22.24.0, the median one-shot call on the 504-vertex graph took 0.27 ms through the former C adapter and 0.75 ms through the generated package. The original limit is 1.50 ms. The package shares a runtime, so its component size alone does not represent the first download.
 
-For the five other workbenches, five unmeasured warm-ups precede 100 alternating matched samples. The timer includes crossing the package boundary. It excludes download, first import, rendering, verification of equal results and worker startup. On the development host a warm Node spot check measured about 12 ms for 1,024 placements, 6.4 ms for 64 history writes, 0.73 ms for matching, 0.55 ms for a traversal and 1.1 ms for 128 retry delays. These are local observations, not browser targets. Investigate a repeatable doubling under the same inputs and hardware.
+For rendezvous, ring, matching, voxel and backoff, five unmeasured warm-ups precede 100 alternating matched samples. The timer includes crossing the package boundary. It excludes download, first import, rendering, verification of equal results and worker startup. On the development host a warm Node spot check measured about 12 ms for 1,024 placements, 6.4 ms for 64 history writes, 0.73 ms for matching, 0.55 ms for a traversal and 1.1 ms for 128 retry delays. These are local observations, not browser targets. Investigate a repeatable doubling under the same inputs and hardware.

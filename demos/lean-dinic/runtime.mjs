@@ -4,25 +4,14 @@
  * @file
  */
 
-import createModule from "./runtime/lean-dinic.mjs";
+const loadModule = () => import("./runtime/lean-dinic.mjs");
+import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 const HEADER_WORDS = 11;
 const WORD_BASE = 0x1_0000_0000;
-let modulePromise;
 
-/** Initialize the shared Lean/Wasm module once. */
-export const initRuntime = () => {
-	const pending = modulePromise ??= createModule({ locateFile: path => path === "lean-dinic.wasm"
-		? new URL("./runtime/lean-dinic.wasm", import.meta.url).href : path
-	}).then(module => {
-		if(module._lean_dinic_runtime_init() !== 1) throw new Error("Lean runtime initialization failed");
-		return module;
-	}).catch(error => {
-		if(modulePromise === pending) modulePromise = undefined;
-		throw error;
-	});
-	return pending;
-};
+/** Initialize the shared Lean package once. */
+export const initRuntime = () => loadModule();
 
 const validate = ({ vertexCount, source, sink, offsets, targets, capacities }) => {
 	if(!Number.isInteger(vertexCount) || vertexCount < 2 || vertexCount > 65_536)
@@ -67,37 +56,25 @@ export const prepareGraph = async request => {
 	const edgeCount = targets.length;
 	const diagnosticAllowed = vertexCount <= 12 && edgeCount <= 24
 		&& capacities.reduce((choices, capacity) => Math.min(100_001, choices * (capacity + 1)), 1) <= 100_000;
-	const module = await initRuntime();
-	const input = module._malloc((offsets.length + targets.length + capacities.length) * 4);
-	if(!input) throw new Error("Unable to allocate max-flow input");
-	let handle;
-	try
-	{
-		module.HEAPU32.set(offsets, input >>> 2);
-		module.HEAPU32.set(targets, (input >>> 2) + offsets.length);
-		module.HEAPU32.set(capacities, (input >>> 2) + offsets.length + targets.length);
-		handle = module._lean_dinic_prepare_c(vertexCount, source, sink, input,
-			input + offsets.byteLength, input + offsets.byteLength + targets.byteLength, edgeCount) >>> 0;
-	}
-	finally
-	{ module._free(input); }
-	if(!handle) throw new RangeError("Lean rejected the flow network");
+	const api = await initRuntime();
+	const edges = new Uint32Array(edgeCount * 3);
+	for(let vertex = 0; vertex < vertexCount; vertex++)
+		for(let i = offsets[vertex]; i < offsets[vertex + 1]; i++)
+		{
+			edges[i * 3] = vertex;
+			edges[i * 3 + 1] = targets[i];
+			edges[i * 3 + 2] = capacities[i];
+		}
+	const problem = some(api.prepare(vertexCount, source, sink, pack(edges)));
 	const words = HEADER_WORDS + edgeCount + vertexCount;
-	const pointer = module._malloc(words * 4);
-	if(!pointer)
-	{
-		module._lean_dinic_release(handle);
-		throw new Error("Unable to allocate max-flow output");
-	}
-	let disposed = false;
 	const solve = (diagnostic = false) => {
-		if(disposed) throw new Error("Prepared flow network has been disposed");
+		if(problem.disposed) throw new Error("Prepared flow network has been disposed");
 		if(typeof diagnostic !== "boolean") throw new TypeError("diagnostic must be a boolean");
 		if(diagnostic && !diagnosticAllowed)
 			throw new RangeError("Exhaustive diagnostics require at most 12 vertices, 24 edges, and 100,000 flow assignments");
-		const length = module._lean_dinic_run(handle, diagnostic ? 1 : 0, pointer, words) >>> 0;
+		const wire = unpack(diagnostic ? api.solveTotal(problem) : api.solve(problem));
+		const length = wire.length;
 		if(length !== words) throw new Error("Invalid Lean max-flow result length");
-		const wire = module.HEAPU32.subarray(pointer >>> 2, (pointer >>> 2) + length);
 		if(wire[0] !== 0 || wire[5] !== vertexCount || wire[6] !== edgeCount || wire[10] > 1)
 			throw new Error("Invalid Lean max-flow result header");
 		return { value: wide(wire, 1), cutCapacity: wide(wire, 3)
@@ -108,12 +85,7 @@ export const prepareGraph = async request => {
 			, sourceSide: wire.slice(HEADER_WORDS + edgeCount)
 		};
 	};
-	solve.dispose = () => {
-		if(disposed) return;
-		disposed = true;
-		module._lean_dinic_release(handle);
-		module._free(pointer);
-	};
+	solve.dispose = () => problem.dispose();
 	return solve;
 };
 

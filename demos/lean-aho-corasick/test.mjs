@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { prepareMatcher, ready, unpackMatches } from "./runtime.mjs";
+import { prepareMatcher, unpackMatches } from "./runtime.mjs";
 
 const encoder = new TextEncoder();
 const canonical = matches => matches.map(({ pattern, start, stop }) => `${pattern}:${start}:${stop}`).sort();
@@ -102,28 +102,21 @@ test("prepared pattern metadata and machine share the same immutable input snaps
 	{ matcher.dispose(); }
 });
 
-test("heap-backed scan bytes survive scratch allocation that grows Wasm memory", async () => {
-	const matcher = await prepareMatcher(["nevermatch"]);
-	const module = await ready();
-	const allocate = module._malloc;
-	const pointer = allocate(65_536);
-	let padding = 0;
+test("prepared inputs survive growth of caller-owned Wasm memory", async () => {
+	const memory = new WebAssembly.Memory({ initial: 1 });
+	const input = new Uint8Array(memory.buffer, 0, 3);
+	input.set([97, 98, 99]);
+	const pending = prepareMatcher([input]);
+	memory.grow(1);
+	assert.equal(input.byteLength, 0);
+	const prepared = await pending;
 	try
 	{
-		const input = module.HEAPU8.subarray(pointer, pointer + 65_536);
-		input.fill(0);
-		const buffer = input.buffer;
-		module._malloc = bytes => {
-			padding = allocate(module.HEAPU8.byteLength);
-			return allocate(bytes);
-		};
-		assert.equal(matcher.scanBytes(input).length, 0);
-		assert.notEqual(module.HEAPU8.buffer, buffer);
+		const chunk = new Uint8Array(memory.buffer, 0, 65_536);
+		const matches = prepared.scanBytes(chunk);
+		memory.grow(1);
+		assert.deepEqual([...matches], [0, 0, 3]);
 	}
 	finally
-	{
-		module._malloc = allocate;
-		if(padding) module._free(padding);
-		module._free(pointer); matcher.dispose();
-	}
+	{ prepared.dispose(); }
 });

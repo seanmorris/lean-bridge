@@ -4,27 +4,15 @@
  * @file
  */
 
-import createModule from "./runtime/lean-token-bucket.mjs";
+const loadModule = () => import("./runtime/lean-token-bucket.mjs");
+import { pack, unpack, some, session } from "../shared/packed-words.mjs";
 
 const MAX_UINT32 = 0xffff_ffff;
 const MAX_OPERATIONS = 1_000_000;
 const RECORD_WORDS = 7;
-let modulePromise;
 
-/** Initialize the compiled Lean runtime once for all independent buckets. */
-export const initRuntime = () => {
-	const pending = modulePromise ??= createModule({
-		locateFile: path => path === "lean-token-bucket.wasm"
-			? new URL("./runtime/lean-token-bucket.wasm", import.meta.url).href : path
-	}).then(module => {
-		if(module._lean_token_bucket_runtime_init() !== 1) throw new Error("Lean runtime initialization failed");
-		return module;
-	}).catch(error => {
-		if(modulePromise === pending) modulePromise = undefined;
-		throw error;
-	});
-	return pending;
-};
+/** Initialize the generated package. */
+export const initRuntime = () => loadModule();
 
 const unsigned = (value, name) => {
 	if(!Number.isInteger(value) || value < 0 || value > MAX_UINT32)
@@ -42,14 +30,21 @@ const operationsChecked = operations => {
 		throw new RangeError("operations must contain at most 1,000,000 [timestamp, cost] pairs");
 	return operations;
 };
-const allocate = (module, bytes) => {
-	const pointer = module._malloc(Math.max(16, bytes));
-	if(!pointer) throw new Error(`Unable to allocate ${bytes} Wasm bytes`);
-	return pointer;
+// Keep each copy under the generated runtime's 16 MiB per-call limit.
+const PAGE_WORDS = 500_000 * RECORD_WORDS;
+const readOutcome = api => (state, words) => {
+	if(words <= PAGE_WORDS) return api.outcome(state);
+	const bytes = new Uint8Array(words * 4);
+	for(let i = 0; i < words; i += PAGE_WORDS)
+	{
+		const page = api.page(state, i);
+		if(page.length !== Math.min(words - i, PAGE_WORDS) * 4) throw new Error("Invalid trace page");
+		bytes.set(page, i * 4);
+	}
+	return bytes;
 };
-const copyOutput = (module, pointer, words) => module.HEAPU32.slice(pointer >>> 2, (pointer >>> 2) + words);
-const parse = (module, pointer) => {
-	const wire = module.HEAPU32.subarray(pointer >>> 2, (pointer >>> 2) + RECORD_WORDS);
+
+const parse = wire => {
 	if(wire[0] > 2 || wire[5] > 1) throw new Error("Invalid Lean token-bucket result");
 	return {
 		status: ["allowed", "throttled", "clock-regression"][wire[0]]
@@ -67,46 +62,18 @@ const parse = (module, pointer) => {
  */
 export const createBucket = async configuration => {
 	const { capacity, rate, now } = configChecked(configuration);
-	const module = await initRuntime();
-	let pointer = allocate(module, RECORD_WORDS * 4);
-	let id = module._lean_token_bucket_create(capacity, rate, now) >>> 0;
-	if(!id)
-	{ module._free(pointer); throw new Error("Unable to create Lean token bucket"); }
-	const live = () => { if(!id) throw new Error("Token bucket has been disposed"); };
-	const request = (timestamp, cost) => {
-		live(); unsigned(timestamp, "timestamp"); unsigned(cost, "cost");
-		if(module._lean_token_bucket_request_c(id, timestamp, cost, pointer, RECORD_WORDS) !== RECORD_WORDS)
-			throw new Error("Invalid Lean request result length");
-		return parse(module, pointer);
-	};
+	const api = await loadModule();
+	const { live, advance, dispose } = session(api, api.create(capacity, rate, now), "Token bucket");
+	const request = (timestamp, cost) => parse(advance(
+		api.request(live(), unsigned(timestamp, "timestamp"), unsigned(cost, "cost")), RECORD_WORDS
+	));
 	const snapshot = () => {
-		live();
-		if(module._lean_token_bucket_snapshot_c(id, pointer, RECORD_WORDS) !== 2)
-			throw new Error("Invalid Lean snapshot length");
-		const offset = pointer >>> 2;
-		return { tokens: module.HEAPU32[offset], timestamp: module.HEAPU32[offset + 1] };
+		const [tokens, timestamp] = unpack(api.snapshot(live()));
+		return { tokens, timestamp };
 	};
 	const run = operations => {
-		live(); operationsChecked(operations);
-		// A scratch allocation can detach a caller's view into this Wasm heap.
-		const input = operations.buffer === module.HEAPU32.buffer ? operations.slice() : operations;
-		const words = input.length / 2 * RECORD_WORDS;
-		const scratch = allocate(module, Math.max(input.byteLength, words * 4));
-		try
-		{
-			module.HEAPU32.set(input, scratch >>> 2);
-			const length = module._lean_token_bucket_run_c(id, scratch, input.length, scratch, words) >>> 0;
-			if(length !== words) throw new Error("Invalid Lean trace result length");
-			return copyOutput(module, scratch, words);
-		}
-		finally
-		{ module._free(scratch); }
-	};
-	const dispose = () => {
-		if(!id) return;
-		module._lean_token_bucket_release(id);
-		module._free(pointer);
-		id = 0; pointer = 0;
+		const next = some(api.applyTrace(live(), pack(operationsChecked(operations))));
+		return advance(next, operations.length / 2 * RECORD_WORDS, readOutcome(api));
 	};
 	return { request, advance: timestamp => request(timestamp, 0), snapshot, run, dispose };
 };
@@ -119,24 +86,24 @@ export const createBucket = async configuration => {
  */
 export const prepareTrace = async configuration => {
 	const { capacity, rate, now } = configChecked(configuration);
-	const input = operationsChecked(configuration.operations).slice();
-	const module = await initRuntime();
-	const words = input.length / 2 * RECORD_WORDS;
-	let pointer = allocate(module, Math.max(input.byteLength, words * 4));
-	module.HEAPU32.set(input, pointer >>> 2);
-	const id = module._lean_token_bucket_prepare_trace(capacity, rate, now, pointer, input.length) >>> 0;
-	if(!id)
-	{ module._free(pointer); throw new Error("Unable to prepare Lean token-bucket trace"); }
+	const bytes = pack(operationsChecked(configuration.operations));
+	const words = bytes.length / 4 / 2 * RECORD_WORDS;
+	const api = await loadModule();
+	const trace = some(api.prepare(capacity, rate, now, bytes));
 	const run = () => {
-		if(!pointer) throw new Error("Token-bucket trace has been disposed");
-		const length = module._lean_token_bucket_repeat_trace(id, pointer, words) >>> 0;
-		if(length !== words) throw new Error("Invalid Lean prepared trace result length");
-		return copyOutput(module, pointer, words);
+		if(trace.disposed) throw new Error("Trace has been disposed");
+		if(words > PAGE_WORDS)
+		{
+			const state = api.evaluate(trace);
+			try
+			{ return unpack(readOutcome(api)(state, words)); }
+			finally
+			{ state.dispose(); }
+		}
+		const wire = unpack(api.replay(trace));
+		if(wire.length !== words) throw new Error("Invalid Lean trace result");
+		return wire;
 	};
-	run.dispose = () => {
-		if(!pointer) return;
-		module._lean_token_bucket_release_trace(id);
-		module._free(pointer); pointer = 0;
-	};
+	run.dispose = () => trace.dispose();
 	return run;
 };

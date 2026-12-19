@@ -1,0 +1,6 @@
+name = "a-star"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "RouteSearch"
+roots = ["GalleryWords","DijkstraCore","Dijkstra","AStarCore","AStarPotential","AStarChecks","AStarTotal","AStar","RouteSearch"]

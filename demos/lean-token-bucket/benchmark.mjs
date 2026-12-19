@@ -14,7 +14,7 @@ for(const configuration of [
 	const benchmark = await createBenchmark(configuration);
 	try
 	{
-		for(let index = 0; index < 5; index += 1) benchmark.sample(index);
+		for(let index = 0; index < 25; index += 1) benchmark.sample(index);
 		const samples = Array.from({ length: 25 }, (_, index) => benchmark.sample(index));
 		const lean = samples.map(sample => sample.leanMs).sort((left, right) => left - right);
 		const javascript = samples.map(sample => sample.javascriptMs).sort((left, right) => left - right);

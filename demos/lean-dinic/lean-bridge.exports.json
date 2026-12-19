@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "MaximumFlow",
+    "GalleryWords",
+    "FlowSpec",
+    "FlowProofs",
+    "FlowCertificate",
+    "FlowPaths",
+    "FlowAugment",
+    "FlowDuality",
+    "FlowReference",
+    "DinicCore",
+    "Dinic"
+  ],
+  "exports": [
+    "MaximumFlow.prepare",
+    "MaximumFlow.solve",
+    "MaximumFlow.solveTotal"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/dinic",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "MaximumFlow.Problem"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

@@ -220,7 +220,7 @@ const auditRoute = async configuration => {
 	page.on("pageerror", error => errors.push(error.message));
 	page.on("request", request => requests.push(request.url()));
 	await instrumentLifecycle(page);
-	await instrumentRuntime(page, new URL(`${configuration.slug}/runtime.mjs`, base).href, configuration.prefix);
+	await instrumentRuntime(page);
 	const cdp = await page.context().newCDPSession(page);
 	await cdp.send("HeapProfiler.enable");
 	try

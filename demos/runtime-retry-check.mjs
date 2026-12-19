@@ -47,57 +47,46 @@ try
 		try
 		{
 			await page.goto(fixture);
-			if(runtimeKind === "package")
+			assert.equal(runtimeKind, "package");
+			// A failed ESM import stays rejected until reload creates a fresh registry.
+			const rejected = await page.evaluate(async url => {
+				const load = () => import(url).then(api => (api.ready ?? api.initRuntime)?.());
+				const results = await Promise.allSettled([load(), load()]);
+				return results.every(result => result.status === "rejected");
+			}, runtime);
+			assert(rejected && rejectedFetches > 0, slug);
+			failing = false;
+			await page.reload();
+			if(!packageAdapter)
 			{
-				// Failed top-level ESM imports stay rejected for this document.
-				// The workbench offers a reload into a fresh module registry.
-				const rejected = await page.evaluate(url => import(url).then(api => api.ready?.()).then(() => false, () => true), runtime);
-				assert(rejected && rejectedFetches > 0, slug);
-				failing = false;
-				await page.reload();
-				const matched = packageAdapter ? await page.evaluate(async url => {
-					const api = await import(url);
-					const path = await api.shortestPath({
-						vertexCount: 1, offsets: Uint32Array.of(0, 0), targets: new Uint32Array()
-						, weights: new Uint32Array(), start: 0, target: 0
-					});
-					return path.length === 1 && path[0] === 0;
-				}, runtime) : await page.evaluate(async url => {
+				const matched = await page.evaluate(async url => {
 					const workload = await import(url);
 					const bench = await workload.createBenchmark();
 					try
-{ return Number.isFinite(bench.sample(0).leanMs); }
+					{ return Number.isFinite(bench.sample(0).leanMs); }
 					finally
-{ bench.dispose(); }
+					{ bench.dispose(); }
 				}, new URL("benchmark-workload.mjs", root).href);
 				assert(matched && successfulFetches === 1, slug);
 				assert.deepEqual(errors, []);
 				console.log(`Runtime retry passed: ${slug}, failed import, reload, installed execution.`);
 				continue;
 			}
-			const first = await page.evaluate(async url => {
+			const shared = await page.evaluate(async url => {
 				globalThis.retryRuntime = await import(url);
 				globalThis.retryLoad = globalThis.retryRuntime.initRuntime ?? globalThis.retryRuntime.ready;
-				const results = await Promise.allSettled([globalThis.retryLoad(), globalThis.retryLoad()]);
-				return results.map(result => result.status);
+				const modules = await Promise.all([globalThis.retryLoad(), globalThis.retryLoad(), globalThis.retryLoad()]);
+				return modules.every(api => api === modules[0]);
 			}, runtime);
-			assert.deepEqual(first, ["rejected", "rejected"], `${slug}: the first shared initialization must fail`);
-			assert.equal(rejectedFetches, 2, `${slug}: one initialization attempts streaming and ArrayBuffer fetches`);
-			failing = false;
-			const retried = await page.evaluate(async () => {
-				const results = await Promise.all([
-					globalThis.retryLoad(), globalThis.retryLoad(), globalThis.retryLoad()
-				]);
-				return results.every(module => module === results[0] && module.HEAPU32.length > 0);
-			});
-			assert.equal(retried, true, `${slug}: concurrent retries must share one initialized module`);
-			assert.equal(successfulFetches, 1, `${slug}: retries must fetch Wasm once`);
-
+			assert(shared, slug);
 			const works = await page.evaluate(async name => {
 				const api = globalThis.retryRuntime;
 				const words = (...values) => Uint32Array.of(...values);
 				switch(name)
 				{
+					case "lean-dijkstra":
+						return (await api.shortestPath({ vertexCount: 1, offsets: words(0, 0)
+							, targets: words(), weights: words(), start: 0, target: 0 }))[0] === 0;
 					case "lean-flood-fill":
 						return (await api.reachable({
 							vertexCount: 1, offsets: words(0, 0), targets: words()
@@ -163,7 +152,7 @@ try
 			await page.evaluate(async () => { await globalThis.retryLoad(); });
 			assert.equal(successfulFetches, 1, `${slug}: successful initialization must remain cached`);
 			assert.deepEqual(errors, [], `${slug}: handled initialization failures must not escape as page errors`);
-			console.log(`Runtime retry passed: ${slug}, shared failed attempt, shared retry, compiled execution.`);
+			console.log(`Runtime retry passed: ${slug}, shared failed attempt, reload, compiled execution.`);
 		}
 		finally
 		{ await page.close(); }

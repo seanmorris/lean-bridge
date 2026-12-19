@@ -1496462,6 +1496462,326 @@
           "sha256": "e50abf62b2a2e9b4b98a940ab9a7469c07dc34677b0c4a9a1761ccbf0851101e"
         }
       ]
+    },
+    {
+      "id": "npm-installed-async-cursor",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed async-cursor calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/candidate-226b7fe8/npm-workshop-cursor.json",
+          "sha256": "bfe80d99083d0d29d4a199dc78004e5b477dfc1a95fadb71c60d4271248525de"
+        },
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/async-cursor.json",
+          "sha256": "25c2afaa491bf4990a3c3f7cfb8773a2fbd54be512c3fe3874b7c43f01e6e291"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "scripts/lib/repaired-cursor-inventory.mjs",
+          "sha256": "d3ef48c8dbb7d600c45137c1e1703545a789f4f1dacefe09a97065d8995ed601"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-async-cursor/16630196905.zip",
+          "sha256": "0c65c3c57a894657661d8aee8f4d2295e62ed83162100f61763f0c33fec2cbb4"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed-npm-exchanges",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed npm-exchanges calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-exchanges.json",
+          "sha256": "d55d737d4f77e129d5fa58469d08897ba315f64bf474dacb905fd851f9c51a60"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-npm-exchanges/16629203456.zip",
+          "sha256": "1cfd0feef59c6b991781d18cfb9924dcef77b8a9fa8263c07dca7f04f662dc1c"
+        },
+        {
+          "path": "npm-installed-npm-exchanges/16629616774.zip",
+          "sha256": "97cc43b9a38fc6e7c66ad78ef6c233e0ecc6a0f064b5fe8f8261e3a1942e3eb9"
+        },
+        {
+          "path": "npm-installed-npm-exchanges/16629715046.zip",
+          "sha256": "78ec3e5fecb617826194a1b8f7ef544515e4d112b27ebfa6ce9f7b977f166c7e"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed-npm-ticket-field",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed npm-ticket-field calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-exchanges.json",
+          "sha256": "d55d737d4f77e129d5fa58469d08897ba315f64bf474dacb905fd851f9c51a60"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-ticket-field.json",
+          "sha256": "7ba11f77d12898f20bb057cc92eb5f5d562d93e2e0a62ddb2bbb831f81c61fbc"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-npm-ticket-field/16629715046.zip",
+          "sha256": "78ec3e5fecb617826194a1b8f7ef544515e4d112b27ebfa6ce9f7b977f166c7e"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed-npm-sync-gaps",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed npm-sync-gaps calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-sync-gaps.json",
+          "sha256": "1afe72d73175838321fd77f0b4fa125ba53d92c240d5ba30554a818fe5cbf95a"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-npm-sync-gaps/16624458904.zip",
+          "sha256": "36ba3856c81d668fa3180dc378950080676b408377d1c9f12998ecad4e6cec72"
+        },
+        {
+          "path": "npm-installed-npm-sync-gaps/16624907363.zip",
+          "sha256": "6a15caf85a4fd0fe355c5d7be3611041ba0591225e34c2d0d303e6823baf9e21"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed-workshop-immediate-io",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed workshop-immediate-io calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json",
+          "sha256": "ecb3b1ba6a4828d435f6b7c9579bad6a2ea043abdb096c29d9b6bdfa26224c1d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/workshop-immediate-io.json",
+          "sha256": "ab94929a6e8f0bdf38bb768c6af81c13287320413cd2cc56d1e04bc331bc97d6"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-workshop-immediate-io/16610168510.zip",
+          "sha256": "f79ac9836b5eb273a4f71f54d6280865f94f4c25d8ae1bad0227bfcd25293dbc"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed-npm-workshop-objects-hosted",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed npm-workshop-objects-hosted calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json",
+          "sha256": "ecb3b1ba6a4828d435f6b7c9579bad6a2ea043abdb096c29d9b6bdfa26224c1d"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-npm-workshop-objects-hosted/16610168510.zip",
+          "sha256": "f79ac9836b5eb273a4f71f54d6280865f94f4c25d8ae1bad0227bfcd25293dbc"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed-workshop-settlements-hosted",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed workshop-settlements-hosted calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-workshop-objects-hosted.json",
+          "sha256": "ecb3b1ba6a4828d435f6b7c9579bad6a2ea043abdb096c29d9b6bdfa26224c1d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/workshop-settlements-hosted.json",
+          "sha256": "a6ac5e1fccd6bcd78a81f8a3f8f143c002f1c698804b6b873f708aae270b8a61"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-workshop-settlements-hosted/16610168510.zip",
+          "sha256": "f79ac9836b5eb273a4f71f54d6280865f94f4c25d8ae1bad0227bfcd25293dbc"
+        },
+        {
+          "path": "npm-installed-workshop-settlements-hosted/16610598618.zip",
+          "sha256": "29af69a525bec124994881e7bd702d2717b4c0cfae9f05aae6fb952b5b50f621"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed-pulls-failures",
+      "kind": "installed",
+      "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+      "command": "node --test tests/helpers/npm-reference-tests.mjs && node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review",
+      "scope": "Installed pulls-failures calls from both author routes. Exact package and declaration identities are retained with the paired process reports.",
+      "files": [
+        {
+          "path": "docs/evidence/npm-reference-f3376a0.json",
+          "sha256": "8e89e6f1ca22d8e13c84fd81df9dc5b0d40728e63bf2970c394d8f7c8351f32d"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/npm-sync-gaps.json",
+          "sha256": "1afe72d73175838321fd77f0b4fa125ba53d92c240d5ba30554a818fe5cbf95a"
+        },
+        {
+          "path": "docs/evidence/package-repair-f3376a0/pulls-failures.json",
+          "sha256": "51135059e00eec7183d5929dc6eae72dad7b4fb8ac27476aee842aca1ec1aab8"
+        },
+        {
+          "path": "scripts/capture-npm-reference.mjs",
+          "sha256": "10a63e083b2e3c090b4920866e8268b88bde17a217d7bd83993e78374e445781"
+        },
+        {
+          "path": "scripts/lib/npm-reference.mjs",
+          "sha256": "540993eaa6d692276edcd1243f717a9f8bebace59b2602121e15c7ade3a5033b"
+        },
+        {
+          "path": "tests/helpers/npm-reference-tests.mjs",
+          "sha256": "89849deae9d23befdc9eccb4cbdcb027fb22bb17126bba2606baa8ee4f6250a5"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "npm-installed-pulls-failures/16624907363.zip",
+          "sha256": "6a15caf85a4fd0fe355c5d7be3611041ba0591225e34c2d0d303e6823baf9e21"
+        }
+      ]
     }
   ],
   "observations": [
@@ -1522976,329 +1523296,6 @@
         }
       },
       "limitations": []
-    },
-    {
-      "id": "ordinary-compiler-node-javascript-2-remaining-1",
-      "profiles": [
-        "node-javascript",
-        "node-typescript",
-        "browser-javascript",
-        "browser-react",
-        "browser-worker"
-      ],
-      "shapes": [
-        "resource"
-      ],
-      "positions": [
-        "parameter",
-        "result",
-        "field",
-        "callback-parameter",
-        "callback-result"
-      ],
-      "path": "ordinary-source",
-      "scope": "The ordinary npm compiler does not admit the compound or identity positions listed here. Primitive callable coverage and newly installed primitive input/result coverage are recorded separately. Installed npm copied-record and field coverage is recorded separately.",
-      "hostTypes": {
-        "resource": {
-          "parameter": null,
-          "result": null,
-          "field": null,
-          "callback-parameter": null,
-          "callback-result": null
-        }
-      },
-      "stages": {
-        "analysis": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "generation": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "compilation": {
-          "state": "rejected",
-          "evidence": [
-            "npm-source-pipeline"
-          ],
-          "note": "The ordinary component signature guard does not compile this runtime type or callable shape."
-        },
-        "packaging": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "installedExecution": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        }
-      },
-      "limitations": [
-        "Proof-only declarations require elaborator-guided erasure, not a runtime proof value.",
-        "Reviewed IR profiles are audited separately."
-      ]
-    },
-    {
-      "id": "ordinary-compiler-node-javascript-2-remaining-2",
-      "profiles": [
-        "node-javascript",
-        "node-typescript",
-        "browser-javascript",
-        "browser-react",
-        "browser-worker"
-      ],
-      "shapes": [
-        "callback"
-      ],
-      "positions": [
-        "result",
-        "field",
-        "callback-parameter",
-        "callback-result"
-      ],
-      "path": "ordinary-source",
-      "scope": "The ordinary npm compiler does not admit the compound or identity positions listed here. Primitive callable coverage and newly installed primitive input/result coverage are recorded separately.",
-      "hostTypes": {
-        "callback": {
-          "result": null,
-          "field": null,
-          "callback-parameter": null,
-          "callback-result": null
-        }
-      },
-      "stages": {
-        "analysis": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "generation": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "compilation": {
-          "state": "rejected",
-          "evidence": [
-            "npm-source-pipeline"
-          ],
-          "note": "The ordinary component signature guard does not compile this runtime type or callable shape."
-        },
-        "packaging": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "installedExecution": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        }
-      },
-      "limitations": [
-        "Proof-only declarations require elaborator-guided erasure, not a runtime proof value.",
-        "Reviewed IR profiles are audited separately."
-      ]
-    },
-    {
-      "id": "ordinary-compiler-node-javascript-2-remaining-3",
-      "profiles": [
-        "node-javascript",
-        "node-typescript",
-        "browser-javascript",
-        "browser-react",
-        "browser-worker"
-      ],
-      "shapes": [
-        "closure"
-      ],
-      "positions": [
-        "parameter",
-        "field",
-        "callback-parameter",
-        "callback-result"
-      ],
-      "path": "ordinary-source",
-      "scope": "The ordinary npm compiler does not admit the compound or identity positions listed here. Primitive callable coverage and newly installed primitive input/result coverage are recorded separately.",
-      "hostTypes": {
-        "closure": {
-          "parameter": null,
-          "field": null,
-          "callback-parameter": null,
-          "callback-result": null
-        }
-      },
-      "stages": {
-        "analysis": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "generation": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "compilation": {
-          "state": "rejected",
-          "evidence": [
-            "npm-source-pipeline"
-          ],
-          "note": "The ordinary component signature guard does not compile this runtime type or callable shape."
-        },
-        "packaging": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "installedExecution": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        }
-      },
-      "limitations": [
-        "Proof-only declarations require elaborator-guided erasure, not a runtime proof value.",
-        "Reviewed IR profiles are audited separately."
-      ]
-    },
-    {
-      "id": "ordinary-compiler-node-javascript-3",
-      "profiles": [
-        "node-javascript",
-        "node-typescript",
-        "browser-javascript",
-        "browser-react",
-        "browser-worker"
-      ],
-      "shapes": [
-        "io",
-        "eio",
-        "task",
-        "iterator",
-        "async-iterator"
-      ],
-      "positions": [
-        "signature"
-      ],
-      "path": "ordinary-source",
-      "scope": "The ordinary npm compiler does not admit the compound or identity positions listed here.",
-      "hostTypes": {
-        "io": {
-          "signature": null
-        },
-        "eio": {
-          "signature": null
-        },
-        "task": {
-          "signature": null
-        },
-        "iterator": {
-          "signature": null
-        },
-        "async-iterator": {
-          "signature": null
-        }
-      },
-      "stages": {
-        "analysis": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "generation": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "compilation": {
-          "state": "rejected",
-          "evidence": [
-            "npm-source-pipeline"
-          ],
-          "note": "The ordinary component signature guard does not compile this runtime type or callable shape."
-        },
-        "packaging": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "installedExecution": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        }
-      },
-      "limitations": [
-        "Proof-only declarations require elaborator-guided erasure, not a runtime proof value.",
-        "Reviewed IR profiles are audited separately."
-      ]
-    },
-    {
-      "id": "javascript-delivery",
-      "profiles": [
-        "node-javascript",
-        "node-typescript",
-        "browser-javascript",
-        "browser-react",
-        "browser-worker"
-      ],
-      "shapes": [
-        "task",
-        "iterator",
-        "async-iterator"
-      ],
-      "positions": [
-        "signature"
-      ],
-      "path": "reviewed-ir",
-      "scope": "Reviewed-IR delivery and finite-specialization adapters are gated by their feature contracts.",
-      "hostTypes": {
-        "task": {
-          "signature": "Promise<T>"
-        },
-        "iterator": {
-          "signature": "Iterator<T>"
-        },
-        "async-iterator": {
-          "signature": "AsyncIterator<T>"
-        }
-      },
-      "stages": {
-        "analysis": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "generation": {
-          "state": "inspected",
-          "evidence": [
-            "javascript-mapping-audit"
-          ],
-          "note": "Reviewed-IR delivery and finite-specialization adapters are gated by their feature contracts."
-        },
-        "compilation": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "packaging": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        },
-        "installedExecution": {
-          "state": "unreviewed",
-          "evidence": [],
-          "note": "No type-specific execution evidence is recorded for this stage and position."
-        }
-      },
-      "limitations": [
-        "Delivery syntax does not establish a compiled Lean Task/IO adapter or installed async acceptance."
-      ]
     },
     {
       "id": "python-delivery",
@@ -1558653,6 +1558650,1770 @@
       ],
       "conversionNotes": {
         "host-null": "WIT option<T>; source HostNull and Option remain separate nested layers. Only the declared HostNull null constructor uses the nullable branch; source Option, Unit, erased proofs and omitted/default arguments retain their own representations."
+      }
+    },
+    {
+      "id": "npm-installed-async-cursor-async-iterator-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "async-iterator"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed async-cursor examples on ordinary-source.",
+      "hostTypes": {
+        "async-iterator": {
+          "signature": "AsyncIterableIterator<Box> & { return(value?: unknown): Promise<IteratorResult<Box>> }"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "async-iterator": "open_cursor yields the registered Box instance. Await next() before pulling again; await return() to release a pending pull."
+      }
+    },
+    {
+      "id": "npm-installed-async-cursor-async-iterator-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "async-iterator"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed async-cursor examples on reviewed-ir.",
+      "hostTypes": {
+        "async-iterator": {
+          "signature": "AsyncIterableIterator<Box> & { return(value?: unknown): Promise<IteratorResult<Box>> }"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-async-cursor"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "async-iterator": "open_cursor yields the registered Box instance. Await next() before pulling again; await return() to release a pending pull."
+      }
+    },
+    {
+      "id": "npm-installed-npm-exchanges-callback-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "callback"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "field",
+        "result"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed npm-exchanges examples on ordinary-source.",
+      "hostTypes": {
+        "callback": {
+          "callback-parameter": "Callable callback",
+          "callback-result": "Callable callback",
+          "field": "TariffInput.quote (callable) or Tariff.quote (callable lease)",
+          "result": "Callable callback lease (LeanLease)"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "callback": "Pass a function matching the generated call signature. An exported callback lease also provides retain() and dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-exchanges-closure-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "closure"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "field",
+        "parameter"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed npm-exchanges examples on ordinary-source.",
+      "hostTypes": {
+        "closure": {
+          "callback-parameter": "Callable closure",
+          "callback-result": "Callable closure",
+          "field": "TariffInput.quote (callable) or Tariff.quote (callable lease)",
+          "parameter": "Callable closure"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "closure": "The generated interface specifies the arguments and result. Release a returned closure lease with dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-exchanges-resource-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "resource"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "parameter",
+        "result"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed npm-exchanges examples on ordinary-source.",
+      "hostTypes": {
+        "resource": {
+          "callback-parameter": "Ticket (LeanLease)",
+          "callback-result": "Ticket (LeanLease)",
+          "parameter": "Ticket (LeanLease)",
+          "result": "Ticket (LeanLease)"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "resource": "Keep a Ticket alive with retain() and release each owned reference with dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-exchanges-callback-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "callback"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "field",
+        "result"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed npm-exchanges examples on reviewed-ir.",
+      "hostTypes": {
+        "callback": {
+          "callback-parameter": "Callable callback",
+          "callback-result": "Callable callback",
+          "field": "TariffInput.quote (callable) or Tariff.quote (callable lease)",
+          "result": "Callable callback lease (LeanLease)"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "callback": "Pass a function matching the generated call signature. An exported callback lease also provides retain() and dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-exchanges-closure-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "closure"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "field",
+        "parameter"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed npm-exchanges examples on reviewed-ir.",
+      "hostTypes": {
+        "closure": {
+          "callback-parameter": "Callable closure",
+          "callback-result": "Callable closure",
+          "field": "TariffInput.quote (callable) or Tariff.quote (callable lease)",
+          "parameter": "Callable closure"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "closure": "The generated interface specifies the arguments and result. Release a returned closure lease with dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-exchanges-resource-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "resource"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "parameter",
+        "result"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed npm-exchanges examples on reviewed-ir.",
+      "hostTypes": {
+        "resource": {
+          "callback-parameter": "Ticket (LeanLease)",
+          "callback-result": "Ticket (LeanLease)",
+          "parameter": "Ticket (LeanLease)",
+          "result": "Ticket (LeanLease)"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-exchanges"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "resource": "Keep a Ticket alive with retain() and release each owned reference with dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-ticket-field-resource-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "resource"
+      ],
+      "positions": [
+        "field"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed npm-ticket-field examples on ordinary-source.",
+      "hostTypes": {
+        "resource": {
+          "field": "Bundle.primary: Ticket"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "resource": "Keep a Ticket alive with retain() and release each owned reference with dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-ticket-field-resource-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "resource"
+      ],
+      "positions": [
+        "field"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed npm-ticket-field examples on reviewed-ir.",
+      "hostTypes": {
+        "resource": {
+          "field": "Bundle.primary: Ticket"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-ticket-field"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "resource": "Keep a Ticket alive with retain() and release each owned reference with dispose()."
+      }
+    },
+    {
+      "id": "npm-installed-npm-sync-gaps-host-object-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "host-object"
+      ],
+      "positions": [
+        "field"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed npm-sync-gaps examples on ordinary-source.",
+      "hostTypes": {
+        "host-object": {
+          "field": "Pair<Box>.lead and Pair<Box>.spare: Box"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "host-object": "Pass the Box constructor to withHosts. Methods and callbacks exchange instances of that class, not plain object copies."
+      }
+    },
+    {
+      "id": "npm-installed-npm-sync-gaps-iterator-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "iterator"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed npm-sync-gaps examples on ordinary-source.",
+      "hostTypes": {
+        "iterator": {
+          "signature": "IterableIterator<number> & { return(): IteratorResult<number> }"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "iterator": "Pulls.sequence returns a synchronous iterator. Call return() when stopping early."
+      }
+    },
+    {
+      "id": "npm-installed-npm-sync-gaps-host-object-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "host-object"
+      ],
+      "positions": [
+        "field"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed npm-sync-gaps examples on reviewed-ir.",
+      "hostTypes": {
+        "host-object": {
+          "field": "Pair<Box>.lead and Pair<Box>.spare: Box"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "host-object": "Pass the Box constructor to withHosts. Methods and callbacks exchange instances of that class, not plain object copies."
+      }
+    },
+    {
+      "id": "npm-installed-npm-sync-gaps-iterator-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "iterator"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed npm-sync-gaps examples on reviewed-ir.",
+      "hostTypes": {
+        "iterator": {
+          "signature": "IterableIterator<number> & { return(): IteratorResult<number> }"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-sync-gaps"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "iterator": "Pulls.sequence returns a synchronous iterator. Call return() when stopping early."
+      }
+    },
+    {
+      "id": "npm-installed-workshop-immediate-io-io-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "io"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed workshop-immediate-io examples on ordinary-source.",
+      "hostTypes": {
+        "io": {
+          "signature": "(box: Box) => Box"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "io": "Workshop.identity returns the same host object synchronously. An IO failure throws IOError."
+      }
+    },
+    {
+      "id": "npm-installed-workshop-immediate-io-io-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "io"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed workshop-immediate-io examples on reviewed-ir.",
+      "hostTypes": {
+        "io": {
+          "signature": "(box: Box) => Box"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-immediate-io"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "io": "Workshop.identity returns the same host object synchronously. An IO failure throws IOError."
+      }
+    },
+    {
+      "id": "npm-installed-npm-workshop-objects-hosted-host-object-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "host-object"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "parameter",
+        "result"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed npm-workshop-objects-hosted examples on ordinary-source.",
+      "hostTypes": {
+        "host-object": {
+          "callback-parameter": "Registered Box instance",
+          "callback-result": "Box | PromiseLike<Box>",
+          "parameter": "Registered Box instance",
+          "result": "Registered Box instance"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "host-object": "Pass the Box constructor to withHosts. Methods and callbacks exchange instances of that class, not plain object copies."
+      }
+    },
+    {
+      "id": "npm-installed-npm-workshop-objects-hosted-host-object-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "host-object"
+      ],
+      "positions": [
+        "callback-parameter",
+        "callback-result",
+        "parameter",
+        "result"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed npm-workshop-objects-hosted examples on reviewed-ir.",
+      "hostTypes": {
+        "host-object": {
+          "callback-parameter": "Registered Box instance",
+          "callback-result": "Box | PromiseLike<Box>",
+          "parameter": "Registered Box instance",
+          "result": "Registered Box instance"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-npm-workshop-objects-hosted"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "host-object": "Pass the Box constructor to withHosts. Methods and callbacks exchange instances of that class, not plain object copies."
+      }
+    },
+    {
+      "id": "npm-installed-workshop-settlements-hosted-cancellation-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "cancellation"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed workshop-settlements-hosted examples on ordinary-source.",
+      "hostTypes": {
+        "cancellation": {
+          "signature": "cancel(): boolean"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "cancellation": "Call cancel on the pending task. The boolean reports the cancellation request; await settlement separately."
+      }
+    },
+    {
+      "id": "npm-installed-workshop-settlements-hosted-task-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "task"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed workshop-settlements-hosted examples on ordinary-source.",
+      "hostTypes": {
+        "task": {
+          "signature": "Promise<Box> & { cancel(): boolean }"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "task": "Await Workshop.start for its result. Task failures reject the promise."
+      }
+    },
+    {
+      "id": "npm-installed-workshop-settlements-hosted-cancellation-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "cancellation"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed workshop-settlements-hosted examples on reviewed-ir.",
+      "hostTypes": {
+        "cancellation": {
+          "signature": "cancel(): boolean"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "cancellation": "Call cancel on the pending task. The boolean reports the cancellation request; await settlement separately."
+      }
+    },
+    {
+      "id": "npm-installed-workshop-settlements-hosted-task-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "task"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed workshop-settlements-hosted examples on reviewed-ir.",
+      "hostTypes": {
+        "task": {
+          "signature": "Promise<Box> & { cancel(): boolean }"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-workshop-settlements-hosted"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "task": "Await Workshop.start for its result. Task failures reject the promise."
+      }
+    },
+    {
+      "id": "npm-installed-pulls-failures-declared-error-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "declared-error"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed pulls-failures examples on ordinary-source.",
+      "hostTypes": {
+        "declared-error": {
+          "signature": "EIO_Pulls_checked | Step_Pulls_checked"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "declared-error": "Catch the generated error class for the failing phase: factory or iterator step. Read its payload separately from successful values."
+      }
+    },
+    {
+      "id": "npm-installed-pulls-failures-eio-ordinary-source",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "eio"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "ordinary-source",
+      "scope": "Installed pulls-failures examples on ordinary-source.",
+      "hostTypes": {
+        "eio": {
+          "signature": "IterableIterator<number> (throws EIO_Pulls_checked)"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Compiler-derived declarations."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "eio": "The checked iterator factory throws EIO_Pulls_checked with a string payload on declared failure."
+      }
+    },
+    {
+      "id": "npm-installed-pulls-failures-declared-error-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "declared-error"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed pulls-failures examples on reviewed-ir.",
+      "hostTypes": {
+        "declared-error": {
+          "signature": "EIO_Pulls_checked | Step_Pulls_checked"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "declared-error": "Catch the generated error class for the failing phase: factory or iterator step. Read its payload separately from successful values."
+      }
+    },
+    {
+      "id": "npm-installed-pulls-failures-eio-reviewed-ir",
+      "profiles": [
+        "node-javascript",
+        "node-typescript",
+        "browser-javascript",
+        "browser-react",
+        "browser-worker"
+      ],
+      "shapes": [
+        "eio"
+      ],
+      "positions": [
+        "signature"
+      ],
+      "path": "reviewed-ir",
+      "scope": "Installed pulls-failures examples on reviewed-ir.",
+      "hostTypes": {
+        "eio": {
+          "signature": "IterableIterator<number> (throws EIO_Pulls_checked)"
+        }
+      },
+      "stages": {
+        "analysis": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Independently reviewed IR matched the compiler input."
+        },
+        "generation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Checked the installed index.d.ts against both reproduced archives."
+        },
+        "compilation": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Compiled the Lean module and exercised typed clients."
+        },
+        "packaging": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified the component and runtime package receipt."
+        },
+        "installedExecution": {
+          "state": "passed",
+          "evidence": [
+            "npm-installed-pulls-failures"
+          ],
+          "note": "Verified installed calls in Node and browser clients, including workers and React."
+        }
+      },
+      "limitations": [
+        "Only the exercised generated signatures and positions on this npm build."
+      ],
+      "conversionNotes": {
+        "eio": "The checked iterator factory throws EIO_Pulls_checked with a string payload on declared failure."
       }
     }
   ]

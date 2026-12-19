@@ -1,0 +1,22 @@
+{
+  "name": "@lean-gallery/tarjan",
+  "digests": {
+    "lean-tarjan/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-tarjan/StrongComponents.lean": "390d6c18fef76c0f4771e63634b40585ecc0afeb14d7a012a4c79df8b1a0c2c2",
+    "lean-tarjan/Tarjan.lean": "7660453c7705a95d1d527c88658fad688caa6773c5afccbd3431ef947162d600",
+    "lean-tarjan/TarjanCertificate.lean": "1e7c89314302533a47e4c5cee4f4133dc0f462192210241170d39c785955b379",
+    "lean-tarjan/TarjanChecks.lean": "d91b796d239b5805c4c4217b88de9f87ae5f18663e08fb8501ee8d10f8f46e8d",
+    "lean-tarjan/TarjanCore.lean": "7e42ac5145dd39c282b0a197a54cce6808cab185f5570f4115e6ae5e12f55e86",
+    "lean-tarjan/TarjanReachability.lean": "80e54cc1381a4d632b93eee311e3ff7a6e75de56785f2ad32cd8a56759e32df3",
+    "lean-tarjan/TarjanTotal.lean": "c921e8a5974a4e782f7215368ae918d25ffcbebcd5149609294d279766438f1e",
+    "lean-tarjan/lakefile.toml": "eb905ca688755d2a1af7f6ce88ab08adcffe1ebfdf2f7455110521ddeb7716da",
+    "lean-tarjan/lean-bridge.exports.json": "9fd03f2bec56dcaa0150ecc294ef62b73a13a8e673d69fbc9b44acaf33c41e8b",
+    "lean-tarjan/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-tarjan/runtime/lean-tarjan.mjs": "02b56dcbabcd37e44f3b42cdeb4510b2134254ef966eec2053f16a8e56591e30",
+    "lean-tarjan/runtime/lean-tarjan.wasm": "b1c091f35f62a4f42eee25e1cf39d2403a5af9f6b8e7def7552ba7f0d00ef3b7",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "0b22f2cde51eed0c8c51a028fe327183d662b21963fcf6fb3c92c98f4ad3694a",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean StrongComponents.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:StrongComponents.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: Uint8Array, arg2: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call StrongComponents.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call StrongComponents.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

@@ -33,7 +33,7 @@ const report = {
 	, base: base.pathname, status: "running"
 	, browser: browser.version(), viewport
 	, method: "Each cold page uses a fresh Chromium context. Actual decoded response bodies are summed once per URL; JavaScript gzip estimates sum per-file gzip level 9 sizes. Timings use the browser navigation clock. Long tasks use PerformanceObserver. Load and heap measurements are observations, not cross-machine performance gates."
-	, moduleCachePolicy: "Myers keeps one imported runtime module and initialized Wasm instance per browser document. Route departure releases prepared solver handles, editor listeners, observers, and timers. The runtime module and Wasm linear memory remain cached for return visits; full reload creates a new document."
+	, moduleCachePolicy: "Myers keeps one imported runtime module and initialized Wasm instance per browser document. Route departure releases prepared solver handles, editor listeners, observers, and timers. Each new document initializes its own Wasm memory."
 	, benchmark: "The existing five-warmup, 100-sample Lean/JavaScript workload is unchanged and is checked by the integration suite. This audit leaves its section offscreen and does not run it."
 	, pages: [], memory: { snapshots: [] }
 };
@@ -147,7 +147,7 @@ const measureMemory = async () => {
 	await cdp.send("HeapProfiler.enable");
 	try
 	{
-		await instrumentRuntime(page, new URL("lean-myers/runtime.mjs", base).href, "myers");
+		await instrumentRuntime(page);
 		await page.goto(demo);
 		await ready(page);
 		await page.waitForLoadState("networkidle");
@@ -196,6 +196,7 @@ const measureMemory = async () => {
 			await leave();
 			const current = await snapshot(`docs-after-cycle-${cycle}`);
 			assert.equal(current.livePreparedHandles, 0);
+			assert.ok(current.prepared > 0, "Observed generated Myers leases");
 			assert.equal(current.prepared, current.released, "Every prepared Wasm handle has one release");
 			assert.equal(current.invalidReleases, 0, "No double or unowned releases");
 			assert.equal(current.attachedElements, baseline.attachedElements, "Attached Docs DOM stays constant");

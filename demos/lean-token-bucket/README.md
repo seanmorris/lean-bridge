@@ -1,5 +1,7 @@
 # Proven Lean token-bucket rate limiter
 
+The [generated npm package](../packages.md) exposes [RateLimit.lean](./RateLimit.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-token-bucket/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 A token bucket permits a bounded burst while limiting sustained spending. Requests consume integer credits, time restores credits, and the balance cannot exceed capacity. The generic Lean implementation and its optimized refill arithmetic are proved directly, then compiled to WebAssembly.
 
 ## Interaction
@@ -76,7 +78,7 @@ Checked guarantees include:
 - `request_retry_earliest`: a returned finite retry delay is the first tick at which the actual next request can succeed without intervening requests.
 - `exportedStep_word_bounds` and `exportedRun_word_bounds`: bounded valid inputs produce bounded output words, including full-width timestamps and retry delays.
 
-Both Lean source modules appear in the syntax-highlighted viewer, build receipt, and browser checker bundles. The build checks their proofs and executable guards before compiling the core. The receipt records the checked source hashes. There is no runtime certificate, fallback limiter, or unchecked proof declaration. The C bridge copies and owns values; JavaScript supplies timestamps, selects display units, and renders the results.
+Both Lean source modules appear in the syntax-highlighted viewer, build receipt, and browser checker bundles. The build checks their proofs and executable guards before compiling the core. The receipt records the checked source hashes. There is no runtime certificate, fallback limiter, or unchecked proof declaration. The generated package manages copies and leases; JavaScript supplies timestamps, selects display units, and renders the results.
 
 ## Verification and benchmark
 

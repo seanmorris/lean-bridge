@@ -1,16 +1,16 @@
 # Use a demo's local API
 
-You can call a demo's compiled algorithm without its webpage or React. This example uses the maintained sweep-and-prune adapter directly from a repository checkout. The demo is not an npm algorithm package.
+You can call a demo's compiled algorithm without its webpage or React. This example uses the maintained sweep-and-prune adapter directly from a repository checkout. The adapter calls a locally built npm package. You don’t need registry access to use the bundled example.
 
 ## Prepare the files
 
-Build the demo with the repository's pinned toolchains:
+The checkout includes the built files. To rebuild them after changing Lean, [prepare the shared runtime](../demos/packages.md#rebuild) and run:
 
 ```sh
-bash demos/lean-sweep-and-prune/build.sh
+bash demos/lean-sweep-and-prune/build.sh --package
 ```
 
-The adapter is `demos/lean-sweep-and-prune/runtime.mjs`. Its sibling `runtime/` directory contains the loader and Wasm binary. Keep that relative directory structure when serving the files. The adapter chooses the runtime location from its own module URL.
+The adapter is `demos/lean-sweep-and-prune/runtime.mjs`. Its sibling `runtime/` directory contains the loader and Wasm binary. Serve both alongside `demos/shared/`, preserving their relative paths. The shared directory contains the runtime and the typed-array conversion helpers.
 
 For a local Node example, create `overlaps.mjs` at the repository root:
 

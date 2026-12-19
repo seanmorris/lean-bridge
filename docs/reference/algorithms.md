@@ -33,7 +33,7 @@ Keep each `runtime.mjs` beside its `runtime/` artifact directory. One-shot calls
 
 The export listings show public names and call parameters. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
 
-The [generated package demos](../../demos/packages.md) also need the shared loader and Wasm files in `demos/shared/`. Their tables use the installed TypeScript declarations, checked against the named exports of each browser bundle. The adapter re-exports named values only.
+Every demo uses a [generated npm package](../../demos/packages.md). Keep `demos/shared/` alongside the demo directories. The build checks each bundle against its installed TypeScript declarations. The tables below describe the local JavaScript API, which may wrap package calls to accept typed arrays or manage leases.
 
 Work through [Dijkstra on a delivery graph](../concepts/dijkstra.md), [flood fill with capabilities](../concepts/flood-fill.md), or the [box-overlap API recipe](../demo-api.md). No example requires React to run the core.
 
@@ -45,7 +45,7 @@ Turn a rectangle of unequal squares into a circuit. Inspect current balance, bre
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Load and initialize the shared Lean runtime module. |
+| `initRuntime()` | Load the installed package. |
 | `createChecker()` | Load the Lean runtime and return a synchronous exact certificate checker. |
 
 Selected theorems: `exported_certificate`, `threeConnectedCheck_sound`, `closed_walk_zero`.
@@ -176,7 +176,7 @@ A checked heuristic guides a generic shortest-path search. Compare its route and
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the Lean runtime once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareSearch(request)` | Copy a generic graph and check its heuristic once. The returned synchronous search owns its input and output allocations; call search.dispose() when done. |
 | `solveGraph(request)` | Solve one request and release its prepared graph immediately afterward. |
 | `solveGraphTotal(request)` | Exercise the proved total fallback directly, for small diagnostic graphs. |
@@ -195,7 +195,7 @@ Find every group of mutually dependent modules, then collapse those groups into 
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the Lean runtime once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareGraph(request)` | Copy and prepare a generic CSR graph. The synchronous solver owns its graph until dispose() is called; independent handles may safely be interleaved. |
 | `solveGraph(request)` | Solve one directed graph and release its prepared handle. |
 | `solveGraphTotal(request)` | Exercise the proved cubic reference directly on small diagnostic graphs. |
@@ -214,7 +214,7 @@ Watch a request burst spend available tokens, then refill over time. Exact integ
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the compiled Lean runtime once for all independent buckets. |
+| `initRuntime()` | Initialize the generated package. |
 | `createBucket(configuration)` | Create an independent bucket, initially full, in generic integer credits/ticks. |
 | `prepareTrace(configuration)` | Snapshot a trace for repeated independent runs from a full initial bucket. |
 
@@ -232,7 +232,7 @@ Change a connection's capacity and watch the bottleneck move. Lean returns a max
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the shared Lean/Wasm module once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareGraph(request)` | Snapshot a capacitated CSR network, preserving original edge order. |
 | `solveGraph(request)` | Solve one network and release its prepared handle. |
 | `solveGraphTotal(request)` | Exercise the proved reference directly on tiny diagnostic networks. |
@@ -252,7 +252,7 @@ Edit two documents and inspect their smallest insertion/deletion script. Lean pr
 | Export / call parameters | Purpose |
 | --- | --- |
 | `MAX_TOTAL_TOKENS` | Exported constant or initialization alias. |
-| `initRuntime()` | Initialize the shared Lean/Wasm module once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareDiff(request)` | Snapshot generic uint32 token sequences and prepare an independently owned solver. |
 | `diffTokens(before, after)` | Compute a shortest edit script and release temporary prepared storage. |
 | `diffTokensTotal(before, after)` | Exercise the proved reference on tiny token sequences. |
@@ -272,7 +272,7 @@ Drag moving boxes and see one-axis candidates narrowed to exact overlaps. Lean p
 | Export / call parameters | Purpose |
 | --- | --- |
 | `MAX_BOXES` | Exported constant or initialization alias. |
-| `initRuntime()` | Initialize the shared Lean/Wasm runtime once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareSweep(request)` | Snapshot boxes before awaiting; each call sorts and sweeps the complete snapshot. |
 | `findOverlaps(request)` | Find all projection candidates and exact box overlaps, releasing prepared storage. |
 
@@ -382,7 +382,7 @@ The [proof receipt](../../demos/lean-backoff/runtime/proof-audit.json) records 5
 
 A selected theorem names a specific property. Dijkstra certifies returned paths; its correctness theorem does not assert that every empty result proves unreachability. Flood fill has exact reachability and least stable capability closure. A* and topological sort have explicit total-result contracts. Follow each theorem and its assumptions instead of transferring one algorithm's guarantee to another.
 
-An adapter function called `ready` or `initRuntime` returns a cached runtime used internally by that demo. The generic prepared-package API does not expose it. Distinct standalone demos do not acquire a shared heap merely because they appear in this catalog.
+When present, `ready()` or `initRuntime()` loads the package ahead of the first call. Modules that resolve the same runtime in one document can share it. A separate page or worker gets its own instance.
 
 The source owner for each API is its linked adapter; the manifest owns the catalog selection. The demo tests exercise real compiled calls and independent comparisons. Contributors follow [reference generation](../../site/README.md#content-and-ownership) to update the page.
 

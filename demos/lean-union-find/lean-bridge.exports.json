@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Components",
+    "GalleryWords",
+    "UnionFindCore"
+  ],
+  "exports": [
+    "Components.prepare",
+    "Components.solve",
+    "Components.inspectGraph",
+    "Components.run"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/union-find",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "Components.Graph"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

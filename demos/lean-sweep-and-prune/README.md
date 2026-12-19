@@ -1,5 +1,7 @@
 # Proven Lean sweep-and-prune collision pairs
 
+The [generated npm package](../packages.md) exposes [OverlapSearch.lean](./OverlapSearch.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-sweep-and-prune/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 Sweep and prune discards pairs whose projections cannot overlap, then checks the remaining pairs on every axis. Lean proves that this implementation returns every overlapping pair exactly once. The browser uses actual axis-aligned rectangles, so overlap on every axis is an exact test for the shapes it draws.
 
 ## Interaction
@@ -46,7 +48,7 @@ IDs are zero-based input positions. Both returned arrays contain flattened pairs
 
 Preparation snapshots the coordinates before its first await and validates them in both JavaScript and Lean. Sorting and sweeping happen on every solver call. Prepared handles are independent, and each result owns its output arrays. Editing a returned array cannot change another result. Disposal is idempotent; calls after disposal throw. Empty input is valid.
 
-Lean serializes six header words: status (zero), box count, dimensions, axis, candidate count, and overlap count. Flattened candidate pairs follow, then flattened overlaps. The C bridge copies the exact words into the output buffer. Lean proves the decoder recovers the result, each word fits uint32, and the output fits `6 + 4 × n × (n − 1) / 2` words. JavaScript's maximum output buffer is just under 8 MiB at 1,024 boxes.
+Lean serializes six header words: status (zero), box count, dimensions, axis, candidate count, and overlap count. Flattened candidate pairs follow, then flattened overlaps. The generated package copies the exact words into the output buffer. Lean proves the decoder recovers the result, each word fits uint32, and the output fits `6 + 4 × n × (n − 1) / 2` words. JavaScript's maximum output buffer is just under 8 MiB at 1,024 boxes.
 
 ## Algorithm and proofs
 

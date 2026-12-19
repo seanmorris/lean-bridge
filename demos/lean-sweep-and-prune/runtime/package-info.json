@@ -1,0 +1,20 @@
+{
+  "name": "@lean-gallery/sweep-and-prune",
+  "digests": {
+    "lean-sweep-and-prune/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-sweep-and-prune/OverlapSearch.lean": "def57ab248ff7f29a53fbe02e4204ec088eab664f18141a8e8feb70452bb5631",
+    "lean-sweep-and-prune/Sweep.lean": "9b2f80762645ae64d4e2ade0193e730ef294ae0eb9b565e497961f1ec545aa21",
+    "lean-sweep-and-prune/SweepCore.lean": "d17e74f3eb308ccf4d20e9524aa2f7f37e468b6a00455c8954e5fb54a308b233",
+    "lean-sweep-and-prune/SweepProofs.lean": "c193f3816bf9e4cd154afb6d6fbf3e1963f35396243701a96a65db0cb10e06cf",
+    "lean-sweep-and-prune/SweepSpec.lean": "1ea1bcef41af9f81964915e9c9e97b0eef39ccd7d055cfc359fd94bbe320d6be",
+    "lean-sweep-and-prune/lakefile.toml": "2771e6ebb8d5881c8123e5e83ba57ef60bb64f05ee03d00b34e2c70a6cad76f1",
+    "lean-sweep-and-prune/lean-bridge.exports.json": "4dab083441d99620e3cfb511be2ce48c6ad29d450eed4fc4f82246c97e0f5406",
+    "lean-sweep-and-prune/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs": "550cd192c82057b4420cde47af25c08313862680ded9ef33f47bc707c96fc0de",
+    "lean-sweep-and-prune/runtime/lean-sweep-and-prune.wasm": "26ea54f00fe296bb6e4bd252802ae7df6cb8230c254d5ba8d14b921e96aadbc7",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "a46fb4b0513713f0b9ef8dfa132890bde3ce8c79871fdcf97fcee8fd22aea22f",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean OverlapSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:OverlapSearch.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: number, arg2: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call OverlapSearch.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

@@ -40,7 +40,7 @@ try
 		await ready();
 		await cancelBenchmark();
 	};
-	await instrumentRuntime(page, new URL("lean-myers/runtime.mjs", base).href, "myers");
+	await instrumentRuntime(page);
 	await page.goto(demo);
 	await ready();
 	await cancelBenchmark();

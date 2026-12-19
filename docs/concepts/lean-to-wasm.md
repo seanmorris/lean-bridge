@@ -16,7 +16,8 @@ Try that change in the [sweep-and-prune workbench](../../demos/lean-sweep-and-pr
 | --- | --- | --- |
 | Lean elaboration | Definitions and proofs | Checked declarations and generated C for the implementation. |
 | Demo proof audit | Maintained source files and required theorem names | A source-hashed receipt; missing theorems and unchecked declaration forms stop this demo's build. |
-| Native compilation | Generated C, a small C adapter, and the Lean runtime | An ES module loader and a Wasm binary. |
+| Package build | Lean exports and the pinned toolchain | A component archive, its matching runtime archive and a package receipt. |
+| Browser bundle | The verified packages installed offline | A JavaScript module and a Wasm component that use the shared gallery runtime. |
 | Site assembly | Checked sources, receipt, loader, and binary | Published files plus a build identity containing their hashes. |
 | Browser solve | A validated box snapshot | Owned arrays of candidate and overlap IDs. |
 
@@ -36,7 +37,7 @@ Open the proof panel to read highlighted Lean, copy a file, and prepare either e
 
 A demo receipt identifies checked source files and required theorems. The site build identity binds published file hashes to a revision. Neither record is a signed package-release authorization.
 
-An ordinary library built with the package CLI follows a separate path. Its analyzer records theorem references as `unverified`; the author tutorial performs an explicit strict Lean check and shows that metadata without relabeling it. See [Proofs and assurance](../lean/proofs-and-assurance.md).
+The package CLI’s analyzer records theorem references as `unverified`; the author tutorial performs an explicit strict Lean check and shows that metadata without relabeling it. See [Proofs and assurance](../lean/proofs-and-assurance.md).
 
 The sweep theorem concerns each submitted snapshot. It does not claim continuous collision detection between animation frames. The coordinates and sampling rules belong to the caller.
 

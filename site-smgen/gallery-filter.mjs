@@ -14,7 +14,7 @@ let filter = '';
 function kept(card)
 {
 	if(!filter) return true;
-	return filter === 'package' ? 'package' in card.dataset : card.dataset.group === filter;
+	return card.dataset.group === filter;
 }
 
 /** Show the cards that match both the typed text and the chosen filter. */

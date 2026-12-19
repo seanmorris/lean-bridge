@@ -4,7 +4,7 @@
  * @file
  */
 
-import { beforeMount, observeExit, exitSnapshot } from "./static-audit.mjs";
+import { observeExit, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,29 +25,29 @@ export const checkUnionFindBenchmarkScheduling = async (browser, baseURL) => {
 	try
 	{
 		await page.goto(new URL("docs/", base).href);
-		await beforeMount(page, async url => {
-			const runtime = await import(url);
-			const module = await runtime.ready();
-			const audit = { prepared: 0, released: 0, calls: 0, concurrent: 0, firstPreparation: null };
-			const prepare = module._lean_union_find_prepare_partition;
-			const solve = module._lean_union_find_solve_prepared_partition;
-			const release = module._lean_union_find_release_partition;
-			module._lean_union_find_prepare_partition = (...args) => {
-				audit.prepared++;
-				audit.firstPreparation ??= {
-					running: !globalThis.document.querySelector("#pause").disabled
-					, filling: globalThis.document.querySelectorAll(".site.filling").length
-				};
-				return prepare(...args);
-			};
-			module._lean_union_find_solve_prepared_partition = (...args) => {
-				audit.calls++;
-				if(!globalThis.document.querySelector("#pause").disabled) audit.concurrent++;
-				return solve(...args);
-			};
-			module._lean_union_find_release_partition = (...args) => { audit.released++; return release(...args); };
-			globalThis.unionBenchmarkAudit = audit;
-		}, new URL("lean-union-find/runtime.mjs", base).href);
+		// Instrument only the benchmark's public solver, not partition() calls by the animation.
+		const runtime = new URL("lean-union-find/runtime.mjs", base).href;
+		await page.route(url => url.href === runtime, route => route.fulfill({
+			contentType: "text/javascript"
+			, body: `
+				export * from "./runtime.mjs?original";
+				import { preparePartition as prepare } from "./runtime.mjs?original";
+				const audit = globalThis.unionBenchmarkAudit = { prepared: 0, released: 0, calls: 0, concurrent: 0, firstPreparation: null };
+				const running = () => !document.querySelector("#pause").disabled;
+				export async function preparePartition(request) {
+					audit.prepared++;
+					audit.firstPreparation ??= { running: running(), filling: document.querySelectorAll(".site.filling").length };
+					const run = await prepare(request);
+					const solve = () => {
+						audit.calls++;
+						if (running()) audit.concurrent++;
+						return run();
+					};
+					solve.dispose = () => { run.dispose(); audit.released++; };
+					return solve;
+				}
+			`
+		}));
 		await page.locator('.site-links a[href$="/demos/"]').click();
 		await page.locator('.demo-card a[href$="/demos/lean-union-find/"]').click();
 		await page.waitForFunction(() => /^\d/u.test(globalThis.document.querySelector("#runtime")?.textContent ?? ""));

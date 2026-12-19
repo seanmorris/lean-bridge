@@ -65,9 +65,11 @@ try
 		const size = await card.evaluate(image => image.decode().then(() => [image.naturalWidth, image.naturalHeight]));
 		assert.deepEqual(size, [640, 360], await card.getAttribute('src'));
 	}
-	const packaged = demos.filter(demo => demo.runtimeKind === 'package').length;
-	await page.locator('.gallery-filters [data-filter="package"]').click();
-	assert.equal(await page.locator('.demo-card:visible').count(), packaged);
+	assert.equal(await page.locator('[data-filter="package"], .card-kind').count(), 0);
+	const category = page.locator('.gallery-filters [data-filter]:not([data-filter=""])').first();
+	await category.click();
+	const group = await category.getAttribute('data-filter');
+	assert.equal(await page.locator('.demo-card:visible').count(), demos.filter(d => d.group === group).length);
 	await page.locator('.gallery-filters [data-filter=""]').click();
 	await page.locator('.gallery-search input').fill('Dijkstra shortest path');
 	assert.equal(await page.locator('.demo-card:visible').count(), 1);
@@ -140,13 +142,17 @@ try
 	assert(await plain.locator('.doc-navigation nav').isVisible());
 	await plain.close();
 
-	for(const { slug, canonicalPage, runtimeKind } of demos)
+	for(const { slug, canonicalPage, packageAdapter } of demos)
 	{
 		requests.length = 0;
 		await page.goto(url(canonicalPage));
 		await checkMetadata(page, dates);
 		await waitForWorkbench(page, slug);
-		if(runtimeKind === 'package') await checkLab(page, slug);
+		assert(!requests.some(path => path.endsWith('.lean')), slug + ': sources stay offscreen until requested');
+		await page.locator('#use-it').scrollIntoViewIfNeeded();
+		await page.locator('#use-it .usage-receipt').waitFor();
+		assert.match(await page.locator('#use-it [aria-label="Generated function declarations"]').innerText(), /\w+\(/);
+		if(!packageAdapter || slug === 'lean-dijkstra') await checkLab(page, slug);
 		await page.locator('#audit-status').scrollIntoViewIfNeeded();
 		await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
 		assert(requests.some(path => path.includes(slug + '.wasm')), slug);

@@ -1,5 +1,7 @@
 # Proven Lean flood fill and capability closure
 
+The [generated npm package](../packages.md) exposes [Reachability.lean](./Reachability.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-flood-fill/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 This demo compiles a graph-generic Lean 4 flood fill to WebAssembly. Its browser adapter turns a two-level room and tile map into a finite directed graph: walls disable vertices, ordinary movement creates two directed edges, ledges remove reverse edges, doors attach reusable capability requirements, and key pickups grant capabilities. A ledge tile may own one cardinal edge or an adjacent pair such as up + left; paired modes create two separate cardinal transitions and never diagonal movement.
 
 Neither the Lean implementation nor its theorem statements contain room, tile, key, door, or grid semantics.
@@ -56,4 +58,4 @@ Open `http://localhost:8080/demos/lean-flood-fill/`. The randomized differential
 
 ## Trust boundary
 
-Lean proves the generic graph operations and checks their result certificates. JavaScript remains responsible for faithfully translating the editable map into CSR arrays, rendering returned vertex indices, browser behavior, and the Emscripten/C ABI. The demo exposes this boundary rather than claiming that the room editor itself is formally verified.
+Lean proves the generic graph operations and checks their result certificates. JavaScript remains responsible for faithfully translating the editable map into CSR arrays, rendering returned vertex indices, browser behavior, and the package adapter. The demo exposes this boundary rather than claiming that the room editor itself is formally verified.

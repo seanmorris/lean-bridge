@@ -4,6 +4,9 @@
   "demos": [
     {
       "slug": "lean-tutte",
+      "runtimeKind": "package",
+      "module": "SquareTiling",
+      "packageAdapter": true,
       "title": "Tutte’s squared rectangles",
       "category": "Geometry & electrical networks",
       "status": "available",
@@ -27,6 +30,9 @@
     },
     {
       "slug": "lean-flood-fill",
+      "runtimeKind": "package",
+      "module": "Reachability",
+      "packageAdapter": true,
       "title": "Flood fill + capability closure",
       "category": "Games & graphs",
       "status": "available",
@@ -37,6 +43,9 @@
     },
     {
       "slug": "lean-union-find",
+      "runtimeKind": "package",
+      "module": "Components",
+      "packageAdapter": true,
       "title": "Union-find percolation",
       "category": "Partitions & simulation",
       "status": "available",
@@ -47,6 +56,9 @@
     },
     {
       "slug": "lean-topological-sort",
+      "runtimeKind": "package",
+      "module": "OrderingGraph",
+      "packageAdapter": true,
       "title": "Topological sort + cycle witness",
       "category": "Builds & dependency graphs",
       "status": "available",
@@ -57,6 +69,9 @@
     },
     {
       "slug": "lean-aho-corasick",
+      "runtimeKind": "package",
+      "module": "FindPatterns",
+      "packageAdapter": true,
       "title": "Aho–Corasick multi-pattern search",
       "category": "Text, logs & signatures",
       "status": "available",
@@ -67,6 +82,9 @@
     },
     {
       "slug": "lean-lru-cache",
+      "runtimeKind": "package",
+      "module": "RecentItems",
+      "packageAdapter": true,
       "title": "LRU cache",
       "category": "Applications & systems",
       "status": "available",
@@ -77,6 +95,9 @@
     },
     {
       "slug": "lean-a-star",
+      "runtimeKind": "package",
+      "module": "RouteSearch",
+      "packageAdapter": true,
       "title": "A* heuristic search",
       "category": "Routes & weighted graphs",
       "status": "available",
@@ -87,6 +108,9 @@
     },
     {
       "slug": "lean-tarjan",
+      "runtimeKind": "package",
+      "module": "StrongComponents",
+      "packageAdapter": true,
       "title": "Tarjan strongly connected components",
       "category": "Modules & dependency graphs",
       "status": "available",
@@ -97,6 +121,9 @@
     },
     {
       "slug": "lean-token-bucket",
+      "runtimeKind": "package",
+      "module": "RateLimit",
+      "packageAdapter": true,
       "title": "Token-bucket rate limiter",
       "category": "APIs & traffic control",
       "status": "available",
@@ -107,6 +134,9 @@
     },
     {
       "slug": "lean-dinic",
+      "runtimeKind": "package",
+      "module": "MaximumFlow",
+      "packageAdapter": true,
       "title": "Maximum flow / minimum cut",
       "category": "Networks & capacity planning",
       "status": "available",
@@ -117,6 +147,9 @@
     },
     {
       "slug": "lean-myers",
+      "runtimeKind": "package",
+      "module": "TokenDiff",
+      "packageAdapter": true,
       "title": "Myers shortest edit script",
       "category": "Text, code & synchronization",
       "status": "available",
@@ -127,6 +160,9 @@
     },
     {
       "slug": "lean-sweep-and-prune",
+      "runtimeKind": "package",
+      "module": "OverlapSearch",
+      "packageAdapter": true,
       "title": "Sweep-and-prune collision pairs",
       "category": "Games, geometry & simulation",
       "status": "available",

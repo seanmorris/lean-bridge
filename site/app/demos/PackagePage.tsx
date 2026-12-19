@@ -4,8 +4,7 @@ import { ProofViewer } from "../components/ProofViewer";
 import { BenchmarkPanel } from "../components/BenchmarkPanel";
 import { DemoIntro } from "../components/DemoIntro";
 import { DemoNav } from "../components/DemoNav";
-import { PackageUsage } from "../components/PackageUsage";
-import type { PackageFacts } from "../components/PackageUsage";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../components/workbench-page.css";
 import "./package-page.css";
@@ -27,7 +26,7 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 	const base = assetHref("/lean-" + s.id + "/");
 	const host = useRef<HTMLDivElement>(null);
 	const [error, fail] = useState("");
-	const [info, setInfo] = useState<PackageFacts>();
+	const [ready, setReady] = useState(false);
 	const proof = useMemo(
 		() => ({
 			core: s.module + ".lean"
@@ -54,11 +53,6 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 		const root = host.current!;
 		const controller = new AbortController();
 		const signal = controller.signal;
-		const load = async (file: string) => {
-			const response = await fetch(base + file, { signal });
-			if(!response.ok) throw Error("Missing " + file);
-			return response.text();
-		};
 		const busy = (active: boolean) => {
 			root.dataset.running = String(active);
 			root.dispatchEvent(new Event("activity", { bubbles: true }));
@@ -66,20 +60,15 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 		let dispose: (() => void) | undefined;
 		const start = async () => {
 			const url = new URL(base + "workbench.mjs", location.href).href;
-			const [module, metadata, example, core] = await Promise.all([
-				import(/* @vite-ignore */ url)
-				, load("runtime/package-info.json")
-				, load("example.mjs")
-				, load(s.module + ".lean")
-			]);
+			const module = await import(/* @vite-ignore */ url);
 			if(signal.aborted) return;
 			dispose = await module.mount(root, busy, signal);
 			if(signal.aborted)
-{
+			{
 				dispose?.();
 				return;
-}
-			setInfo({ ...JSON.parse(metadata), example, core });
+			}
+			setReady(true);
 		};
 		start().catch((e) => {
 			if(!signal.aborted) fail(String(e));
@@ -99,7 +88,7 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 						<>
 							{error} <button onClick={() => location.reload()}>Reload</button>
 						</>
-					) : info ? (
+					) : ready ? (
 						"Lean package ready"
 					) : (
 						"Loading Lean package…"
@@ -108,7 +97,7 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 				<div ref={host} className="lab-host" data-running="true" />
 			</section>
 			<BenchmarkPanel artifactBase={base} config={bench} />
-			<PackageUsage id={s.id} module={s.module} facts={info} />
+			<DemoPackage slug={"lean-" + s.id} />
 			<ProofViewer artifactBase={base} config={proof} />
 			<DemoNav slug={"lean-" + s.id} />
 		</main>

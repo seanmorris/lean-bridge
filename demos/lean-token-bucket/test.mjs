@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createBucket, initRuntime, prepareTrace } from "./runtime.mjs";
+import { createBucket, prepareTrace } from "./runtime.mjs";
 import { createOracleBucket, createJavascriptBucket, prepareOracleTrace, prepareJavascriptTrace } from "./reference.mjs";
 import { makeWorkload } from "./benchmark-workload.mjs";
 import { CREDITS_PER_TOKEN, EXAMPLE_CONFIG, EXAMPLE_REQUESTS } from "./scenario.mjs";
@@ -190,26 +190,23 @@ test("individual requests, chunked runs, and prepared reset-on-run traces agree"
 	await checkTrace({ capacity: 0, rate: 0, operations: new Uint32Array() });
 });
 
-test("heap-backed input is snapshotted before scratch allocation grows Wasm memory", async () => {
-	const module = await initRuntime();
-	const bucket = await createBucket({ capacity: 5, rate: 2 });
-	let pointer = 0;
+test("prepared inputs survive growth of caller-owned Wasm memory", async () => {
+	const memory = new WebAssembly.Memory({ initial: 123 });
+	const input = new Uint32Array(memory.buffer, 0, 2_000_000);
+	input.fill(0);
+	const pending = prepareTrace({ capacity: 5, rate: 2, operations: input });
+	memory.grow(1);
+	assert.equal(input.byteLength, 0);
+	const prepared = await pending;
 	try
 	{
-		pointer = module._malloc(8_000_000);
-		assert.ok(pointer);
-		const buffer = module.HEAPU32.buffer;
-		const operations = module.HEAPU32.subarray(pointer >>> 2, (pointer >>> 2) + 2_000_000);
-		operations.fill(0);
-		const wire = bucket.run(operations);
-		assert.notEqual(module.HEAPU32.buffer, buffer, "this case must exercise actual memory growth");
+		const wire = prepared();
 		assert.equal(wire.length, 7_000_000);
 		assert.deepEqual(wire.slice(0, 7), Uint32Array.of(0, 5, 0, 5, 0, 1, 0));
 		assert.deepEqual(wire.slice(-7), Uint32Array.of(0, 5, 0, 5, 0, 1, 0));
-		assert.deepEqual(bucket.snapshot(), { tokens: 5, timestamp: 0 });
 	}
 	finally
-	{ if(pointer) module._free(pointer); bucket.dispose(); }
+	{ prepared.dispose(); }
 });
 
 test("large traces complete without recursive stack growth or truncated records", async () => {
@@ -261,18 +258,15 @@ test("bucket handles remain independent and disposal rejects further operations"
 });
 
 test("maximum-length traces preserve existing handles and outputs across heap growth", async () => {
-	const module = await initRuntime();
 	const bucket = await createBucket({ capacity: UINT32_MAX, rate: UINT32_MAX });
 	const prepared = await prepareTrace(makeWorkload(16));
 	let large;
 	try
 	{
 		const expected = prepared();
-		const previousBytes = module.HEAPU32.byteLength;
 		large = await prepareTrace(makeWorkload(1_000_000));
 		const wire = large();
 		assert.equal(wire.length, 7_000_000);
-		assert.ok(module.HEAPU32.byteLength >= previousBytes);
 		assert.deepEqual(prepared(), expected);
 		assert.deepEqual(bucket.snapshot(), { tokens: UINT32_MAX, timestamp: 0 });
 		assert.equal(bucket.request(0, UINT32_MAX).allowed, true);

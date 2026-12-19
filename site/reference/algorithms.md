@@ -14,7 +14,7 @@ Keep each `runtime.mjs` beside its `runtime/` artifact directory. One-shot calls
 
 The export listings show public names and call parameters. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
 
-The [generated package demos](../../demos/packages.md) also need the shared loader and Wasm files in `demos/shared/`. Their tables use the installed TypeScript declarations, checked against the named exports of each browser bundle. The adapter re-exports named values only.
+Every demo uses a [generated npm package](../../demos/packages.md). Keep `demos/shared/` alongside the demo directories. The build checks each bundle against its installed TypeScript declarations. The tables below describe the local JavaScript API, which may wrap package calls to accept typed arrays or manage leases.
 
 Work through [Dijkstra on a delivery graph](../concepts/dijkstra.md), [flood fill with capabilities](../concepts/flood-fill.md), or the [box-overlap API recipe](../demo-api.md). No example requires React to run the core.
 
@@ -24,7 +24,7 @@ Work through [Dijkstra on a delivery graph](../concepts/dijkstra.md), [flood fil
 
 A selected theorem names a specific property. Dijkstra certifies returned paths; its correctness theorem does not assert that every empty result proves unreachability. Flood fill has exact reachability and least stable capability closure. A* and topological sort have explicit total-result contracts. Follow each theorem and its assumptions instead of transferring one algorithm's guarantee to another.
 
-An adapter function called `ready` or `initRuntime` returns a cached runtime used internally by that demo. The generic prepared-package API does not expose it. Distinct standalone demos do not acquire a shared heap merely because they appear in this catalog.
+When present, `ready()` or `initRuntime()` loads the package ahead of the first call. Modules that resolve the same runtime in one document can share it. A separate page or worker gets its own instance.
 
 The source owner for each API is its linked adapter; the manifest owns the catalog selection. The demo tests exercise real compiled calls and independent comparisons. Contributors follow [reference generation](../../site/README.md#content-and-ownership) to update the page.
 

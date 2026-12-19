@@ -250,6 +250,24 @@ test("gallery manifest preserves every published demo artifact directory", async
 	}
 });
 
+test("every workbench loads its installed package and publishes a matching example", async () => {
+	const codec = await readFile(resolve(sourceRoot, "lean-flood-fill/GalleryWords.lean"), "utf8");
+	for(const { slug, runtimeKind, module } of demos)
+	{
+		assert.equal(runtimeKind, "package", slug);
+		const read = file => readFile(resolve(siteRoot, slug, file), "utf8");
+		const info = JSON.parse(await read("runtime/package-info.json"));
+		assert.equal(info.name, "@lean-gallery/" + slug.slice(5));
+		assert.ok((await read("example.mjs")).includes(info.name), slug);
+		assert.ok((await read(module + ".lean")).includes("namespace " + module), slug);
+		const facade = await read("runtime.mjs");
+		assert.ok(facade.includes("./runtime/" + slug + ".mjs"), slug);
+		assert.doesNotMatch(facade, /_malloc|_free\(|HEAPU|\._lean_/u);
+		if(facade.includes("packed-words.mjs"))
+			assert.equal(await read("GalleryWords.lean"), codec, slug);
+	}
+});
+
 test("assembled Pages artifact is commit-bound and base-path safe", async () => {
 	const identity = JSON.parse(await readFile(resolve(siteRoot, "build-identity.json"), "utf8"));
 	assert.match(identity.commit, /^[0-9a-f]{40}$/u);

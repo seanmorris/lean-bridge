@@ -1,6 +1,6 @@
 # Develop and verify demos
 
-This directory owns the Lean algorithms, proofs, C adapters, runtime APIs, differential tests, and benchmark workloads used by the [algorithm gallery](./). The [documentation site](../site/README.md) owns the presentation: each demo's page there mounts that demo's scoped controller, `workbench.mjs`. Published `/lean-<name>/` addresses redirect to those pages.
+This directory owns the Lean algorithms, proofs, generated npm packages, runtime APIs, differential tests, and benchmark workloads used by the [algorithm gallery](./). The [documentation site](../site/README.md) owns the presentation: each demo's page there mounts that demo's scoped controller, `workbench.mjs`. Published `/lean-<name>/` addresses redirect to those pages.
 
 [Tutte's squared rectangles](lean-tutte/README.md) adds a visual mathematical construction: linked squares and electrical wires, exact current balances, and the distinction between simple and compound rectangles.
 
@@ -15,20 +15,20 @@ npm ci --ignore-scripts
 npm run bootstrap
 ```
 
-The demo build scripts load the repository environment and build the pinned Lean runtime when it is missing. Builds write generated outputs and may download toolchains or dependencies. Review the [contribution requirements](../CONTRIBUTING.md#before-changing-code) before changing Lean sources, bridge metadata, or compiler patches.
+Follow [the package build instructions](packages.md#rebuild) to prepare the shared runtime and export the compiler paths. Builds write generated outputs and may download toolchains or dependencies. Review the [contribution requirements](../CONTRIBUTING.md#before-changing-code) before changing Lean sources, bridge metadata, or compiler patches.
 
 ## Reproduce a demo
 
 Build and check sweep-and-prune, then assemble the documentation and demo artifact:
 
 ```sh
-bash demos/lean-sweep-and-prune/build.sh
+bash demos/lean-sweep-and-prune/build.sh --package
 node --test demos/lean-sweep-and-prune/test.mjs
 node demos/lean-sweep-and-prune/benchmark.mjs --assert
 npm run demos:site
 ```
 
-The [build script](lean-sweep-and-prune/build.sh) checks the maintained Lean modules and executable guards, generates the proof receipt, and compiles the browser runtime. The JavaScript tests compare both complete pair sets with an independent quadratic oracle. The [algorithm guide](lean-sweep-and-prune/README.md#verification-and-benchmark) records its differential corpus, input rejection, and ownership checks.
+The [build script](lean-sweep-and-prune/build.sh) checks the maintained Lean modules and executable guards, and generates the proof receipt. With `--package`, it also builds the component, verifies the handoff, installs it offline and bundles the installed API for the browser. The JavaScript tests compare both complete pair sets with an independent quadratic oracle. The [algorithm guide](lean-sweep-and-prune/README.md#verification-and-benchmark) records its differential corpus, input rejection, and ownership checks.
 
 Use each demo's own instructions for its proof graph and runtime tests:
 

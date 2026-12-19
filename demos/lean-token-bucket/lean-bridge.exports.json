@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "RateLimit",
+    "GalleryWords",
+    "TokenBucketCore"
+  ],
+  "exports": [
+    "RateLimit.create",
+    "RateLimit.request",
+    "RateLimit.applyTrace",
+    "RateLimit.snapshot",
+    "RateLimit.outcome",
+    "RateLimit.prepare",
+    "RateLimit.page",
+    "RateLimit.evaluate",
+    "RateLimit.replay"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/token-bucket",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "RateLimit.Session",
+    "RateLimit.Trace"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@lean-gallery/aho-corasick",
+  "digests": {
+    "lean-aho-corasick/AhoCorasickCore.lean": "19ee6d4376e21a733fb7bb6077ebae218b9096107ac3cbedba764e50b7251bec",
+    "lean-aho-corasick/FindPatterns.lean": "a4c9736f137d9be6dde061178f3eafdcb50353971722dffba7a2fa413817dcb5",
+    "lean-aho-corasick/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-aho-corasick/lakefile.toml": "218e22d8507684205db4d17a7c831dd943193e741f614d6ac2daa8ca8e89895e",
+    "lean-aho-corasick/lean-bridge.exports.json": "64d6a035ce75eebc738e9684050c2601775b09e850dea8a55decda64ebeaf49c",
+    "lean-aho-corasick/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-aho-corasick/runtime/lean-aho-corasick.mjs": "b08c96d691e6551b29c8d5d08bdccefac2abc3f41561d36e0d2c7e2790759858",
+    "lean-aho-corasick/runtime/lean-aho-corasick.wasm": "40f6722938d1c2200dddfa678096d0a9bc30e3ad9edd8359b66bbbc0e1a15083",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "6031944390b4b91b65366c4c9d5a929cfdcf0b52cbce29becfb4f890436a1ad7",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean FindPatterns.Matcher. */\nexport interface Matcher extends LeanLease {\n  readonly [leanResource]: \"lean:FindPatterns.Matcher\";\n}\n\n/** Call FindPatterns.prepare. */\nexport function prepare(arg0: Uint8Array, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Matcher }>);\n\n/** Call FindPatterns.scan. */\nexport function scan(arg0: Matcher, arg1: Uint8Array): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  scan: typeof scan;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

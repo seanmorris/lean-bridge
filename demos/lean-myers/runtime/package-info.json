@@ -1,0 +1,24 @@
+{
+  "name": "@lean-gallery/myers",
+  "digests": {
+    "lean-myers/ArrayScriptCheck.lean": "3235b8cbba8c612718cf8f71c45077b40fd43efca3fe71a02e172ec841070dff",
+    "lean-myers/EditCertificate.lean": "8f69c4178b2b4f52c28fa8ce1afbf75a9c6cf04a3f29827bddbe71c5e31651d9",
+    "lean-myers/EditProofs.lean": "2285d0c8b506e1aa1312057bf3842013dcfa53122d144c86f871bd3fe8909968",
+    "lean-myers/EditReference.lean": "aa66449e582a6ab7352369929903ee5f7bc3dbe7cb7e0cf9c7dd215e3e529564",
+    "lean-myers/EditSpec.lean": "26f5ec45c510863731f026d09d65aca4c8307d65b9c0cff2b394ae79368ad4cf",
+    "lean-myers/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-myers/Myers.lean": "35419c02dd5097100263c339eb1c8176bb366f685a151ad1e66ac68a2ce16e6e",
+    "lean-myers/MyersCore.lean": "10f7fbbeaaeaa12362a26b8dbcac2181daf6ec7f0f6fc542da2140252abb92a0",
+    "lean-myers/ScoreCertificate.lean": "6d3e7f4f26702977fd5ab48a86d69887874b2b8f73fb33bd618ac92ac9baa7c9",
+    "lean-myers/TokenDiff.lean": "e732ee2f6986f46d831932ebdfaf495cfc16c9ee98bbfa8c6dc1333563b812ab",
+    "lean-myers/lakefile.toml": "61265b8a879f4acaec391fb2681256def87b508ab619dcbe0dc27fecc0c88174",
+    "lean-myers/lean-bridge.exports.json": "a219ef9795eae3cc3f70f0b5511ec597a90d78012c622d55e1d126d7b590604f",
+    "lean-myers/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-myers/runtime/lean-myers.mjs": "86f5e8ed3b931dc349d60dee03743135bbfc943d2282715692e5b700afa5f5b9",
+    "lean-myers/runtime/lean-myers.wasm": "bad728b70b8618408d1f32f400ff3c4311c988025b6bf7deadf8ab7c22ffe5e8",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "effb36a69ada1c07b784fda74767517fc54ab0475cfbd23a9326b8937a2186fe",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean TokenDiff.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:TokenDiff.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: Uint8Array, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call TokenDiff.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call TokenDiff.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

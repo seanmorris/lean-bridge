@@ -123,6 +123,8 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		if(result?.kind === "path" && result.path.length > 1)
 		{
+			// Route caps, joins and shadows must not affect terrain on the next frame.
+			context.save();
 			context.beginPath();
 			result.path.forEach((vertex, index) => {
 				const x = (vertex % terrain.columns + .5) * tileWidth;
@@ -140,7 +142,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			context.shadowColor = "rgba(255,220,120,.55)";
 			context.shadowBlur = 7;
 			context.stroke();
-			context.shadowBlur = 0;
+			context.restore();
 		}
 		for(const [vertex, label, color] of [
 			[terrain.start, "S", "#d4f4a9"]

@@ -4,26 +4,19 @@
  * @file
  */
 
-import { beforeMount, observeExit, exitSnapshot } from "./static-audit.mjs";
+import { observeExit, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
-import { instrumentLifecycle, settle, pageTransition } from "./graph-browser-helpers.mjs";
+import { instrumentRuntime, instrumentLifecycle, settle, pageTransition } from "./graph-browser-helpers.mjs";
 import { waitForWorkbench } from "./workbench-readiness.mjs";
 
 const base = new URL(process.env.SITE_BASE_URL ?? process.argv[2] ?? "http://127.0.0.1:8765/");
 if(!base.pathname.endsWith("/")) base.pathname += "/";
 const configurations = [
-	["dijkstra", [["demo_prepare_graph", "demo_release_graph"]]]
-	, ["flood-fill", [["capability_prepare", "capability_release"]]]
-	, ["union-find", [["union_find_prepare_partition", "union_find_release_partition"]]]
-	, ["topological-sort", [["topological_sort_prepare", "topological_sort_release"]]]
-	, ["aho-corasick", [["aho_prepare", "aho_release"]]]
-	, ["lru-cache", [["lru_create", "lru_destroy"], ["lru_prepare_trace", "lru_destroy_trace"]]]
-	, ["a-star", [["astar_prepare_c", "astar_release"]]]
-	, ["tarjan", [["tarjan_prepare_c", "tarjan_release"]]]
-	, ["token-bucket", [["token_bucket_create", "token_bucket_release"], ["token_bucket_prepare_trace", "token_bucket_release_trace"]]]
+	"dijkstra", "flood-fill", "union-find", "topological-sort", "aho-corasick"
+	, "lru-cache", "a-star", "tarjan", "token-bucket"
 ];
 const report = {
 	base: base.pathname, createdAt: new Date().toISOString(), status: "running"
@@ -167,45 +160,13 @@ const state = (page, name) => page.evaluate(name => {
 			, tool: attribute("#site-grid", "data-tool"), active: text("#active-count")
 		};
 		case "topological-sort": return { name: value("#task-name"), schedule: text("#schedule"), dependencies: text("#dependency-list") };
-		case "aho-corasick": return { patterns: value("#patterns"), input: value("#input"), matches: text("#match-count"), selected: all('#pattern-results [aria-pressed="true"]').map(node => node.textContent) };
+		case "aho-corasick": return { patterns: value("#patterns"), input: value("#input"), matches: text("#match-count"), selected: all("#pattern-results .active").map(node => node.textContent) };
 		case "lru-cache": return { capacity: value("#capacity"), slots: text("#cache-slots"), hits: text("#hit-count"), misses: text("#miss-count"), title: text("#timeline-title"), next: text("#next-resource") };
 		case "a-star": return { seed: value("#terrain-seed"), estimate: text("#astar-estimate"), heuristic: text("#heuristic-copy"), route: text("#astar-route"), tool: attribute('[data-tool][aria-pressed="true"]', "data-tool"), raster: globalThis.document.querySelector("#astar-map").toDataURL() };
 		case "tarjan": return { name: value("#module-name"), nodes: text("#node-layer"), imports: text("#import-list"), collapsed: attribute("#collapse-groups", "aria-pressed") };
 		case "token-bucket": return { balance: text("#token-balance"), now: text("#clock-value"), cost: value("#request-cost"), allowed: text("#allowed-count"), throttled: text("#throttled-count"), history: text("#request-timeline"), decision: text("#decision-explanation") };
 	}
 }, name);
-
-const instrumentHandles = (page, slug, pairs) => beforeMount(page, async ({ url, pairs }) => {
-	const runtime = await import(url);
-	const module = await (runtime.ready ?? runtime.initRuntime)();
-	const handles = new Set();
-	const pointers = new Set();
-	let created = 0;
-	let released = 0;
-	let invalid = 0;
-	for(const [prepareName, releaseName] of pairs)
-	{
-		const prepare = module[`_lean_${prepareName}`];
-		const release = module[`_lean_${releaseName}`];
-		if(!prepare || !release) throw new Error(`Missing native ownership exports: ${prepareName}`);
-		module[`_lean_${prepareName}`] = (...args) => {
-			const handle = prepare(...args) >>> 0;
-			if(handle)
-{ handles.add(`${prepareName}:${handle}`); created++; }
-			return handle;
-		};
-		module[`_lean_${releaseName}`] = handle => {
-			if(!handles.delete(`${prepareName}:${handle >>> 0}`)) invalid++;
-			released++;
-			return release(handle);
-		};
-	}
-	const malloc = module._malloc;
-	const free = module._free;
-	module._malloc = bytes => { const pointer = malloc(bytes); if(pointer) pointers.add(pointer); return pointer; };
-	module._free = pointer => { if(pointer && !pointers.delete(pointer)) invalid++; return free(pointer); };
-	globalThis.__portHandles = () => ({ live: handles.size, allocations: pointers.size, created, released, invalid });
-}, { url: new URL(`${slug}/runtime.mjs`, base).href, pairs });
 
 const resourceSnapshot = async (page, cdp) => {
 	await settle(page);
@@ -224,7 +185,7 @@ try
 			? { executablePath: process.env.CHROMIUM_PATH ?? "/usr/bin/chromium", args: ["--no-sandbox"] } : {});
 		try
 		{
-			for(const [name, pairs] of configurations)
+			for(const name of configurations)
 			{
 				if(process.env.WORKBENCH_DEMOS && !process.env.WORKBENCH_DEMOS.split(",").includes(name)) continue;
 				const slug = `lean-${name}`;
@@ -236,7 +197,7 @@ try
 				await instrumentLifecycle(page);
 				await page.goto(new URL("docs/", base).href);
 				await page.locator(".docs-layout").waitFor();
-				await instrumentHandles(page, slug, pairs);
+				await instrumentRuntime(page);
 				await page.evaluate(() => { globalThis.__portDocument = "same document"; });
 				await page.locator(".site-links a").filter({ hasText: /^Demos$/u }).click();
 				await page.locator(`.demo-card a[href$="/demos/${slug}/"]`).click();
@@ -271,14 +232,15 @@ try
 					await returnToDemo(page, slug);
 					await toDocs(page);
 					const current = await resourceSnapshot(page, cdp);
+					assert.ok(current.handles.prepared > 0, `${slug}: observed package leases`);
+					assert.equal(current.handles.allocations, 0, `${slug}: all package frame buffers released`);
 					assert.equal(current.handles.live, 0, `${slug}: all native handles released`);
-					assert.equal(current.handles.created, current.handles.released);
-					assert.equal(current.handles.invalid, 0, `${slug}: no unowned or double release`);
+					assert.equal(current.handles.prepared, current.handles.released);
+					assert.equal(current.handles.invalidReleases + current.handles.invalidFrees, 0, `${slug}: no unowned or double release`);
 					if(visit === 2) baseline = current;
 					if(visit > 2)
 					{
 						assert.deepEqual(current.lifecycle, baseline.lifecycle, `${slug}: no observers or frames retained`);
-						assert.equal(current.handles.allocations, baseline.handles.allocations, `${slug}: runtime scratch storage stays bounded`);
 						if(cdp)
 						{
 							assert.ok(current.dom.nodes <= baseline.dom.nodes, `${slug}: no detached DOM accumulation ${JSON.stringify({ baseline, current })}`);

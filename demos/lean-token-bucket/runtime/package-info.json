@@ -1,0 +1,17 @@
+{
+  "name": "@lean-gallery/token-bucket",
+  "digests": {
+    "lean-token-bucket/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-token-bucket/RateLimit.lean": "a7f7a8951cad62b70b99123d8276e1e255db23e9b244d99bcdd27c7461464fb5",
+    "lean-token-bucket/TokenBucketCore.lean": "10721b20dedb649e81cb4a2d754f75743327d11b221e5ee827ffd4f1b3c19674",
+    "lean-token-bucket/lakefile.toml": "a285da927ee22a1f1bfed2ab45c8b5621c6d1f88cfc632d7ccb1ec27f5cc9569",
+    "lean-token-bucket/lean-bridge.exports.json": "0dcda8cad55ee59a1d6b4705ab8b11625d7690c5e60913189e0ac57cecb3a156",
+    "lean-token-bucket/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-token-bucket/runtime/lean-token-bucket.mjs": "c46bf67b18a176d84ccff8442853746c8fcdb8893c0d419d41fc1a5aa8070b60",
+    "lean-token-bucket/runtime/lean-token-bucket.wasm": "33df6763c38b391c6e386ba03bdcf874d9f523217be7ad1c0fa5b24a2fce499f",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "715386c1022312a2efc2dec27c0a40e912f458e3e65ff0b699e3bcaf06e0eb14",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RateLimit.Session. */\nexport interface Session extends LeanLease {\n  readonly [leanResource]: \"lean:RateLimit.Session\";\n}\n\n/** Checked Lean RateLimit.Trace. */\nexport interface Trace extends LeanLease {\n  readonly [leanResource]: \"lean:RateLimit.Trace\";\n}\n\n/** Call RateLimit.applyTrace. */\nexport function applyTrace(arg0: Session, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Session }>);\n\n/** Call RateLimit.create. */\nexport function create(arg0: number, arg1: number, arg2: number): Session;\n\n/** Call RateLimit.evaluate. */\nexport function evaluate(arg0: Trace): Session;\n\n/** Call RateLimit.outcome. */\nexport function outcome(arg0: Session): Uint8Array;\n\n/** For traces whose result is larger than the package's 16 MiB copy limit.  */\nexport function page(arg0: Session, arg1: number): Uint8Array;\n\n/** Call RateLimit.prepare. */\nexport function prepare(arg0: number, arg1: number, arg2: number, arg3: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Trace }>);\n\n/** Call RateLimit.replay. */\nexport function replay(arg0: Trace): Uint8Array;\n\n/** Call RateLimit.request. */\nexport function request(arg0: Session, arg1: number, arg2: number): Session;\n\n/** Call RateLimit.snapshot. */\nexport function snapshot(arg0: Session): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  applyTrace: typeof applyTrace;\n  create: typeof create;\n  evaluate: typeof evaluate;\n  outcome: typeof outcome;\n  page: typeof page;\n  prepare: typeof prepare;\n  replay: typeof replay;\n  request: typeof request;\n  snapshot: typeof snapshot;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

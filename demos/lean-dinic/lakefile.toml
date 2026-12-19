@@ -1,0 +1,6 @@
+name = "dinic"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "MaximumFlow"
+roots = ["GalleryWords","FlowSpec","FlowProofs","FlowCertificate","FlowPaths","FlowAugment","FlowDuality","FlowReference","DinicCore","Dinic","MaximumFlow"]

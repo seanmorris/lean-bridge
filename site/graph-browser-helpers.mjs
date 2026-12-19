@@ -4,7 +4,7 @@
  * @file
  */
 
-import { beforeMount, exitSnapshot } from "./static-audit.mjs";
+import { exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
 
@@ -55,51 +55,75 @@ export const instrumentLifecycle = page => page.addInitScript(() => {
 	globalThis.__graphLifecycle = () => ({ frames: frames.size, observers: observers.size });
 });
 
+// Only injected in the test browser. Keep the real immutable lease identity and
+// disposal semantics; a missed dispose must not be masked by a finalizer.
+const auditPackage = () => {
+	const pointers = new Set();
+	let heap, prepared = 0, released = 0, invalidReleases = 0, invalidFrees = 0;
+	globalThis.__graphHandles = () => {
+		if(!heap) throw new Error("Generated Wasm allocator was not observed");
+		return {
+			live: prepared - released, allocations: pointers.size
+			, wasmLinearMemoryBytes: heap.HEAP8.buffer.byteLength
+			, prepared, released, invalidReleases, invalidFrees
+		};
+	};
+	return {
+		/**
+		 * Count a frame or control allocation.
+		 *
+		 * @param module Runtime heap.
+		 * @param bytes Allocation size.
+		 */
+		malloc(module, bytes) {
+			heap = module;
+			const pointer = module._malloc(bytes);
+			if(pointer) pointers.add(pointer);
+			return pointer;
+		}
+		, free: (module, pointer) => {
+			if(pointer && !pointers.delete(pointer)) invalidFrees++;
+			return module._free(pointer);
+		}
+		, define: (value, descriptors) => {
+			if(descriptors.disposed?.get && descriptors.retain && descriptors.dispose)
+			{
+				prepared++;
+				const dispose = descriptors.dispose.value;
+				descriptors.dispose.value = () => {
+					const result = dispose();
+					if(result) released++;
+					else invalidReleases++;
+					return result;
+				};
+			}
+			return Object.defineProperties(value, descriptors);
+		}
+	};
+};
+
 /**
- * Observe the actual C exports used by the unchanged runtime adapter.
+ * Count the shared package runtime's leases and frame buffers before mounting.
+ * Only instrument its own call sites, never the document's global builtins.
  *
  * @param {import('playwright').Page} page Browser page.
- * @param {string} runtimeUrl Absolute raw runtime module URL.
- * @param {string} prefix C export namespace.
  */
-export const instrumentRuntime = (page, runtimeUrl, prefix) => beforeMount(page, async ({ url, name }) => {
-	const runtime = await import(url);
-	const module = await runtime.initRuntime();
-	const handles = new Set();
-	const pointers = new Set();
-	const audit = { handles, pointers, prepared: 0, released: 0, invalidReleases: 0, invalidFrees: 0 };
-	const prepare = module[`_lean_${name}_prepare_c`];
-	const release = module[`_lean_${name}_release`];
-	const malloc = module._malloc;
-	const free = module._free;
-	module[`_lean_${name}_prepare_c`] = (...args) => {
-		const handle = prepare(...args);
-		if(handle)
-		{ handles.add(handle); audit.prepared++; }
-		return handle;
-	};
-	module[`_lean_${name}_release`] = handle => {
-		if(!handles.delete(handle)) audit.invalidReleases++;
-		audit.released++;
-		return release(handle);
-	};
-	module._malloc = size => {
-		const pointer = malloc(size);
-		if(pointer) pointers.add(pointer);
-		return pointer;
-	};
-	module._free = pointer => {
-		if(pointer && !pointers.delete(pointer)) audit.invalidFrees++;
-		return free(pointer);
-	};
-	globalThis.__graphHandles = () => ({
-		live: handles.size
-		, allocations: pointers.size
-		, wasmLinearMemoryBytes: module.HEAPU8.buffer.byteLength
-		, prepared: audit.prepared, released: audit.released
-		, invalidReleases: audit.invalidReleases, invalidFrees: audit.invalidFrees
+export const instrumentRuntime = page => {
+	const cache = new Map();
+	return page.route(/\/shared\/gallery-[\w-]+\.mjs$/u, async route => {
+		const url = route.request().url();
+		if(!cache.has(url))
+		{
+			const response = await fetch(url);
+			assert.ok(response.ok, url);
+			const instrumented = (await response.text())
+				.replaceAll("Object.defineProperties(", "leaseAudit.define(")
+				.replace(/\b([\w$]+)\._(malloc|free)\(/gu, "leaseAudit.$2($1,");
+			cache.set(url, `const leaseAudit = (${auditPackage})();\n` + instrumented);
+		}
+		await route.fulfill({ contentType: "text/javascript", body: cache.get(url) });
 	});
-}, { url: runtimeUrl, name: prefix });
+};
 
 /**
  * Collect after route effects settle; return numbers, never remote DOM handles.
@@ -121,6 +145,7 @@ export const resourceSnapshot = async (page, cdp) => {
  * @param {object} [baseline] Warmed route counters.
  */
 export const assertReleased = (snapshot, baseline) => {
+	assert.ok(snapshot.handles.prepared > 0, "Observed generated package leases");
 	assert.equal(snapshot.handles.live, 0, "Unmount releases every prepared solver");
 	assert.equal(snapshot.handles.allocations, 0, "Unmount releases every adapter input/output buffer");
 	assert.equal(snapshot.handles.prepared, snapshot.handles.released);

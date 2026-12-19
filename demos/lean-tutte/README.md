@@ -1,5 +1,7 @@
 # Tutte's squared rectangles
 
+The [generated npm package](../packages.md) exposes [SquareTiling.lean](./SquareTiling.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-tutte/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 An interactive illustration of the Brooks–Smith–Stone–Tutte electrical-network construction. The page pairs exact square coordinates with their Smith diagram. Select a square or wire, inspect the current balance at a horizontal seam, enlarge a square to break the fit, and compare simple and compound rectangles. The voltage selector scales all lengths together.
 
 The selector includes the first 20 simple perfect squared rectangles, ordered by square count, then width and height: two with nine squares, six with ten, and twelve with eleven. Previous and next buttons browse the list. The separate compound example adds one 33-square below the first rectangle. It still has unequal side lengths, but its original nine squares form a proper subrectangle. This distinguishes **simple** from **perfect**.
@@ -23,7 +25,7 @@ The third step adds the external pole-to-pole edge and lets visitors delete up t
 
 The full planar-network correspondence is illustrated, **not formalized**. In particular, this does not prove the general existence of a tiling for every suitable plane network, or derive 3-connectivity from geometric simplicity. The page checks both properties separately for its examples. The browser constructs and draws the Smith diagram from maximal connected horizontal segments. Segments at equal heights are not merged unless they touch. The proof covers the supplied integer geometry and graph, not this browser construction or rendering.
 
-The C bridge only copies natural-number inputs and the result. The webpage uses the compiled Lean report for its certificate badges and junction totals. JavaScript independently computes selected graph-component highlights and a compound outline. Changing one square preserves the original seams so the failed voltage and current equations remain visible.
+The generated package only copies natural-number inputs and the result. The webpage uses the compiled Lean report for its certificate badges and junction totals. JavaScript independently computes selected graph-component highlights and a compound outline. Changing one square preserves the original seams so the failed voltage and current equations remain visible.
 
 ## Use the checker
 

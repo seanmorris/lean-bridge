@@ -88,12 +88,17 @@ export const buildOwnedJavaScriptWasmComponent = async options => {
 			for(const [index, source] of sources.entries())
 			{
 				const object = join(staging, `c/owned-${index}.o`); objects.push(object);
-				const guard = leanC.includes(source) ? ["-include", join(staging, generated.allocationGuard)] : [];
+				// Compile only Lean-emitted translation units in Lean's release mode.
+				// This enables LEAN_ALWAYS_INLINE on Nat arithmetic. Keep the allocation
+				// guard's _Static_asserts and the checked boundary adapters unchanged.
+				const guard = leanC.includes(source)
+					? ["-O3", "-flto", "-DNDEBUG", "-include", join(staging, generated.allocationGuard)] : [];
 				await run(emcc, [...compileFlags, ...guard, "-c", source, "-o", object], staging);
 			}
 			const library = "lib/component.so.wasm";
 			await mkdir(join(staging, "lib"));
-			await run(emcc, ["-O2", "-g0", "-fwasm-exceptions", "-sSIDE_MODULE=2"
+			await run(emcc, ["-O3", "-flto", "-g0", "-fwasm-exceptions"
+				, "-sSIDE_MODULE=2"
 				, "-Wl,--no-entry"
 				, `-Wl,--export=${generated.privateAbi.controlSymbol}`
 				, ...objects, ...(native?.objects ?? [])

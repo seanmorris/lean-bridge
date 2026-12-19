@@ -1,0 +1,6 @@
+name = "tarjan"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "StrongComponents"
+roots = ["GalleryWords","TarjanCore","TarjanReachability","TarjanCertificate","TarjanChecks","TarjanTotal","Tarjan","StrongComponents"]

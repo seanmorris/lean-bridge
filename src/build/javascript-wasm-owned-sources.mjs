@@ -12,6 +12,28 @@ import { generateOwnedWasmBroker } from "../backends/javascript/owned-wasm-broke
 import { nativeAllocationGuardHeader } from "./native-allocation-guard.mjs";
 import { createOwnedJavaScriptWasmModel, generateOwnedJavaScriptWasmLeanAdapters } from "./javascript-wasm-owned-model.mjs";
 
+// Side-module calls into the main Wasm runtime cannot be inlined by the linker.
+// Keep the common preallocated, exclusive append local. The runtime still owns
+// copy-on-write, resizing and overflow checks, including zero-capacity arrays.
+export const wasmArrayAppendHeader = `
+static inline lean_obj_res lb_wasm_array_push(lean_obj_arg a, lean_obj_arg v) {
+  size_t i = lean_array_size(a);
+  if (!lean_is_exclusive(a) || i >= lean_array_capacity(a)) return lean_array_push(a, v);
+  lean_array_cptr(a)[i] = v;
+  lean_array_set_size(a, i + 1);
+  return a;
+}
+static inline lean_obj_res lb_wasm_byte_push(lean_obj_arg a, uint8_t v) {
+  size_t i = lean_sarray_size(a);
+  if (!lean_is_exclusive(a) || i >= lean_sarray_capacity(a)) return lean_byte_array_push(a, v);
+  lean_sarray_cptr(a)[i] = v;
+  lean_sarray_set_size(a, i + 1);
+  return a;
+}
+#define lean_array_push lb_wasm_array_push
+#define lean_byte_array_push lb_wasm_byte_push
+`;
+
 /**
  * Bind the control descriptor and every compiled adapter to fresh Lean metadata.
  * The shared runtime supplies the broker. Components never compile a second one.
@@ -43,7 +65,7 @@ export const generateCompiledJavaScriptWasmOwned = (model, metadata, adapters) =
 		, "owned/owned-js-layout.h": component.layout.assertions
 		, "owned/lean_bridge_native_runtime.h": generateOwnedWasmBroker().header
 		, ...hostCallbacks ? { "owned/callbacks.c": adapters.callbackSource } : {}
-		, "owned/allocation-guard.h": nativeAllocationGuardHeader
+		, "owned/allocation-guard.h": nativeAllocationGuardHeader + wasmArrayAppendHeader
 		, "owned/component.c": component.source
 		, "private-abi.json": canonicalJson(component.privateAbi) };
 	return { files, privateAbi: component.privateAbi

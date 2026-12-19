@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import "./helpers/wasm-array-append-tests.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { createOwnedCompiledNativeModel, generateOwnedNativeLeanAdapters } from "../src/build/owned-native-model.mjs";
 import { createOwnedJavaScriptWasmModel, generateOwnedJavaScriptWasmLeanAdapters } from "../src/build/javascript-wasm-owned-model.mjs";
