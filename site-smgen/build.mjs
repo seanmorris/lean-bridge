@@ -32,7 +32,7 @@ const scratch = await mkdtemp(join(dirname(destination), '.work-'));
 const assets = join(scratch, 'static/assets');
 const output = join(scratch, 'rendered');
 const pages = {
-	'/': { kind: 'home', title: 'Checked Lean, ordinary application code'
+	'/': { kind: 'home', title: 'Lean libraries as packages for other languages'
 		, summary: 'Prove properties of a Lean library, publish it for other languages and call its functions from your application.' }
 	, '/demos/': { kind: 'gallery', title: 'Demos'
 		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs and compare browser benchmarks.' }

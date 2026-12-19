@@ -23,6 +23,14 @@ $path = static function (string $class, string $id, string $heading) use ($site,
 <?php
 };
 $targets = array_filter($site['pages'], static fn($page) => $page['kind'] === 'guide' && ($page['section'] ?? '') === 'Target languages');
+$consumers = array_filter($site['pages'], static fn($page) => $page['kind'] === 'guide' && ($page['group'] ?? '') === 'Use a package' && ($page['section'] ?? '') === 'Languages');
+// A link to a guide, titled from the registry. A route that no longer exists fails the build.
+$guide = static function (string $route) use ($site, $escape, $url) {
+    if (!isset($site['pages'][$route])) {
+        throw new RuntimeException('The home page links to a missing guide: ' . $route);
+    }
+    return '<a href="' . $url($route) . '">' . $escape($site['pages'][$route]['title']) . '</a>';
+};
 ?>
 <main class="site-main <?= $kind === 'home' ? 'home-page' : 'gallery-page' ?>" id="main-content">
 <?php if ($kind === 'home'): ?>
@@ -31,24 +39,37 @@ $targets = array_filter($site['pages'], static fn($page) => $page['kind'] === 'g
 <p class="lede">Write and prove a library in Lean. Lean Bridge builds it into packages for the languages below. An application installs one with its usual package manager and calls the Lean functions from its own code.</p>
 <ul class="hero-targets" aria-label="Languages Lean Bridge builds packages for">
 <?php foreach ($targets as $route => $target): ?>
-<li><a href="<?= $url($route) ?>"><?= $escape($target['navTitle']) ?></a></li>
+<li><a href="<?= $url($route) ?>"><?= $escape($target['navTitle'] ?? $target['title']) ?></a></li>
 <?php endforeach ?>
 </ul>
 <div class="hero-actions"><a class="action-link" href="<?= $url('/demos/') ?>">Explore the demos →</a><a class="text-link" href="<?= $url('/docs/') ?>">Read the documentation →</a></div>
 </div>
 <?php $path('hero-path', 'hero-path-title', 'From a Lean function to a JavaScript call'); ?>
 </header>
-<section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><p class="eyebrow">Choose your workflow</p><h2 id="start-title">Build a package or use one.</h2></div>
-	<div class="three-up workflow-cards"><a href="<?= $url('/docs/lean/') ?>"><span class="card-number">01 / Build and publish</span><h3>Share your Lean library</h3><p>Create a library or adapt an existing one, check its proofs, and publish packages for other languages.</p><span class="text-link">Build and publish a package →</span></a>
-		<a href="<?= $url('/docs/consume/') ?>"><span class="card-number">02 / Use a package</span><h3>Use it in your application</h3><p>Install a published package with your language’s tools, import its API, and call it from your application.</p><span class="text-link">Use a published package →</span></a></div>
+<section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Where to start</h2></div>
+<div class="start-paths">
+<article class="start-path"><h3>You have a Lean library</h3>
+<p>Create a library or adapt an existing one, check its proofs and publish packages for other languages.</p>
+<ol><li><?= $guide('/docs/lean/setup/') ?></li><li><?= $guide('/docs/lean/first-component/') ?>, or <?= $guide('/docs/lean/existing-package/') ?></li><li><?= $guide('/docs/publish/') ?></li></ol>
+<a class="text-link" href="<?= $url('/docs/lean/') ?>">All guides for building and publishing →</a></article>
+<article class="start-path"><h3>You have an application</h3>
+<p>Install a published package with your language’s tools, import its API and call it from your application.</p>
+<ol><li><?= $guide('/docs/consume/receive-package/') ?></li><li>Follow the guide for your language:
+<ul class="hero-targets" aria-label="Guides for using a package, by language">
+<?php foreach ($consumers as $route => $consumer): ?>
+<li><a href="<?= $url($route) ?>"><?= $escape($consumer['navTitle'] ?? $consumer['title']) ?></a></li>
+<?php endforeach ?>
+</ul></li></ol>
+<a class="text-link" href="<?= $url('/docs/consume/') ?>">All guides for using a package →</a></article>
+</div>
 </section>
-<section class="business-explainer" aria-labelledby="business-title"><div class="section-heading"><p class="eyebrow">What the proofs change</p><h2 id="business-title">Lean checks the core before the browser runs it.</h2></div>
+<section class="business-explainer" aria-labelledby="business-title"><div class="section-heading"><h2 id="business-title">What the proofs change</h2>
+<p>Tests check selected inputs and outputs. These demos add Lean proofs for named properties of each core algorithm. The build checks those proofs before compiling the same Lean implementation to WebAssembly.</p></div>
 	<div class="explainer-points three-up">
 <article><h3>Lean rejects changes that break a proof</h3><p>When a code change invalidates a proof, Lean reports an error. The build stops before producing the demo artifact.</p><a href="<?= $url('/docs/concepts/change-risk/') ?>">See a rejected change →</a></article>
 <article><h3>Reviewers can trace each claim</h3><p>Each demo names its guarantees and exposes the Lean source, theorem names, source hashes, and build receipt.</p><a href="<?= $url('/docs/concepts/auditable-claims/') ?>">Audit a claim →</a></article>
-<article><h3>The browser uses generic cores</h3><p>The Lean APIs accept graphs, sequences, requests, or boxes. JavaScript turns each interactive example into inputs for its reusable core.</p><a href="<?= $url('/docs/concepts/reusable-cores/') ?>">Reuse a core →</a></article>
+<article><h3>The Lean code knows nothing about the page</h3><p>The Lean APIs accept graphs, sequences, requests, or boxes. JavaScript turns each interactive example into inputs for its reusable core.</p><a href="<?= $url('/docs/concepts/reusable-cores/') ?>">Reuse a core →</a></article>
 </div>
-	<p class="explainer-summary">Tests check selected inputs and outputs. These demos add Lean proofs for named properties of each core algorithm. The build checks those proofs before compiling the same Lean implementation to WebAssembly.</p>
 	<p class="concept-links"><a href="<?= $url('/docs/concepts/') ?>">Explore the concepts →</a><a href="<?= $url('/docs/concepts/benchmarks/') ?>">Read the benchmarks →</a><a href="<?= $url('/docs/concepts/adoption/') ?>">Plan an adoption →</a></p>
 </section>
 <section class="home-demos" aria-labelledby="gallery-title"><div class="section-heading"><h2 id="gallery-title">Demos</h2>

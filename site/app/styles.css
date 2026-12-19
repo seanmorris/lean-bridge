@@ -35,21 +35,25 @@ code { overflow-wrap: anywhere; }
 .text-link { color: var(--mint); font-weight: 600; text-decoration: none; }
 .section-heading { margin-bottom: 24px; }
 .section-heading h2 { margin-bottom: 12px; }
-.section-heading p:not(.eyebrow) { color: var(--muted); }
+.section-heading p:not(.eyebrow) { max-width: 80ch; color: var(--muted); }
 .audience-section, .business-explainer { margin-bottom: 56px; padding-top: 30px; border-top: 1px solid var(--line); }
-.three-up { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: linear-gradient(135deg, #122138, #0c1727); }
+/* Where to start: one panel per reader, each with the first guides in order. */
+.start-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.start-path { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 8px; background: #0c1727; }
+.start-path h3 { margin-bottom: 8px; }
+.start-path > p { color: var(--muted); margin-bottom: 14px; }
+.start-path ol { display: grid; gap: 8px; margin: 0 0 18px; padding-left: 1.3em; }
+.start-path ol > li::marker { color: var(--cyan); font: 600 .85rem ui-monospace, monospace; }
+.start-path ol > li > a { font-weight: 600; }
+.start-path .hero-targets { margin-top: 10px; }
+.start-path > .text-link { margin-top: auto; }
+.three-up { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .three-up > * { padding: 26px; border-right: 1px solid var(--line); }
 .three-up > :last-child { border-right: 0; }
-.three-up > a { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
-.three-up > a:hover { background: rgba(114,216,255,.035); }
 .three-up p { color: var(--muted); }
-.three-up .text-link { margin-top: auto; }
-.workflow-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.card-number { color: var(--cyan); font: 600 .78rem/1.4 ui-monospace, monospace; margin-bottom: 26px; }
 .explainer-points { background: none; border: 0; }
 .explainer-points > * { padding: 8px 24px; }
 .explainer-points > :first-child { padding-left: 0; }
-.explainer-summary { margin: 24px 0 0; max-width: 980px; color: var(--muted); }
 /* Demo cards: a picture of the demo, what it applies to, its name, and what Lean proves. Mint marks Lean's part. */
 .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .demo-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #0c1727; transition: border-color .15s; }
@@ -145,7 +149,7 @@ code { overflow-wrap: anywhere; }
 .doc-pagination a[rel="next"] { grid-column: 2; text-align: right; }
 .doc-pagination a:hover { border-color: var(--cyan); }
 .doc-pagination span { display: block; color: var(--muted); font-size: .75rem; margin-bottom: 6px; }
-.concept-links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: .9rem; }
+.concept-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 22px 0 0; font-size: .9rem; }
 @media (max-width: 560px) { .doc-pagination { grid-template-columns: minmax(0, 1fr); } .doc-pagination a[rel="next"] { grid-column: 1; } }
 .guide-links { display: grid; gap: 10px; }
 .guide-links a { text-decoration: none; background: var(--panel); border: 1px solid var(--line); padding: 16px; border-radius: 6px; font-weight: 600; }
@@ -157,7 +161,7 @@ code { overflow-wrap: anywhere; }
 	.site-main, .site-footer, .docs-layout { width: calc(100% - 28px); }
 	.site-main { padding-top: 28px; }
 	.home-hero { padding-top: 12px; }
-	.three-up, .demo-grid { grid-template-columns: 1fr; }
+	.three-up, .demo-grid, .start-paths { grid-template-columns: 1fr; }
 	.gallery-search { flex-basis: 100%; }
 	.gallery-path ol { grid-template-columns: 1fr; }
 	.three-up > * { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px; }
