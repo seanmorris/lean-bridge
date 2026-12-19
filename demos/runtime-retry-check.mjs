@@ -21,7 +21,7 @@ const browser = await chromium.launch({
 
 try
 {
-	for(const { slug, entrypoint, runtimeKind } of manifest.demos)
+	for(const { slug, entrypoint, runtimeKind, packageAdapter } of manifest.demos)
 	{
 		const page = await browser.newPage();
 		const errors = [];
@@ -53,11 +53,18 @@ try
 			{
 				// Failed top-level ESM imports stay rejected for this document.
 				// The workbench offers a reload into a fresh module registry.
-				const rejected = await page.evaluate(url => import(url).then(() => false, () => true), runtime);
+				const rejected = await page.evaluate(url => import(url).then(api => api.ready?.()).then(() => false, () => true), runtime);
 				assert(rejected && rejectedFetches > 0, slug);
 				failing = false;
 				await page.reload();
-				const matched = await page.evaluate(async url => {
+				const matched = packageAdapter ? await page.evaluate(async url => {
+					const api = await import(url);
+					const path = await api.shortestPath({
+						vertexCount: 1, offsets: Uint32Array.of(0, 0), targets: new Uint32Array()
+						, weights: new Uint32Array(), start: 0, target: 0
+					});
+					return path.length === 1 && path[0] === 0;
+				}, runtime) : await page.evaluate(async url => {
 					const workload = await import(url);
 					const bench = await workload.createBenchmark();
 					try
@@ -92,11 +99,6 @@ try
 				const words = (...values) => Uint32Array.of(...values);
 				switch(name)
 				{
-					case "lean-dijkstra":
-						return (await api.shortestPath({
-								vertexCount: 1, offsets: words(0, 0), targets: words()
-								, weights: words(), start: 0, target: 0
-						}))[0] === 0;
 					case "lean-flood-fill":
 						return (await api.reachable({
 							vertexCount: 1, offsets: words(0, 0), targets: words()

@@ -126,15 +126,36 @@ test("duplicate weighted edges are rejected instead of misreported as unreachabl
 	const request = graph(2, [[0, 1, 2], [0, 1, 1]]);
 	await assert.rejects(shortestPath({ ...request, start: 0, target: 1 }), /Duplicate/u);
 	await assert.rejects(prepareShortestPath(request), /Duplicate/u);
-	const module = await ready();
-	const pointer = module._malloc(28);
+	const api = await ready();
+	assert.equal(api.prepare([0, 2, 2], [1, 1], [2, 1]).tag, "none");
+	assert.equal(api.prepare([0, 1, 1], [2], [1]).tag, "none");
+	assert.equal(api.prepare([0, 2, 1], [1], [1]).tag, "none");
+	assert.equal(api.prepare([0, 1, 1], [1], []).tag, "none");
+});
+
+test("packed CSR accepts slices and rejects truncated or inconsistent vectors", async () => {
+	const view = (...values) => Uint32Array.of(99, ...values, 99).subarray(1, -1);
+	const request = {
+		vertexCount: 2, offsets: view(0, 1, 1), targets: view(1)
+		, weights: view(0xffff_ffff), start: 0, target: 1
+	};
+	assert.deepEqual(await shortestPath(request), [0, 1]);
+	const api = await ready();
+	const zero = new Uint8Array(4);
+	const empty = new Uint8Array();
+	assert.equal(api.prepareBytes(new Uint8Array(9), empty, empty).tag, "none");
+	assert.equal(api.prepareBytes(new Uint8Array(8), zero.subarray(1), zero.subarray(1)).tag, "none");
+	assert.equal(api.prepareBytes(new Uint8Array(8), empty, zero).tag, "none");
+	const result = api.prepareBytes(new Uint8Array(8), empty, empty);
+	assert.equal(result.tag, "some");
 	try
 	{
-		module.HEAPU32.set([0, 2, 2, 1, 1, 2, 1], pointer >>> 2);
-		assert.equal(module._lean_demo_prepare_graph(2, pointer, 3, pointer + 12, pointer + 20, 2), 0);
+		assert.deepEqual(api.query(result.value, 0, 0), [0]);
+		assert.deepEqual(api.query(result.value, 0, 1), []);
 	}
 	finally
-	{ module._free(pointer); }
+	{ result.value.dispose(); }
+	assert.throws(() => api.query(result.value, 0, 0));
 });
 
 test("full Uint32 weights and path totals above Uint32 use bounded queue storage", async () => {

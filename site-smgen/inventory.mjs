@@ -61,7 +61,14 @@ export async function assemble({ output, root, base, context, tracked, render })
 		{
 			const info = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));
 			assert.match(info.receipt, /^[a-f0-9]{64}$/);
-			const inputs = [module + '.lean', 'lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];
+			const config = JSON.parse(await readFile(join(source, slug, 'lean-bridge.exports.json')));
+			assert(config.modules.includes(module), slug);
+			const inputs = ['lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];
+			for(const name of config.modules)
+			{
+				assert.match(name, /^[A-Za-z][A-Za-z0-9_]*$/u);
+				inputs.push(name + '.lean');
+			}
 			for(const file of inputs)
 				assert.equal((await hash(join(source, slug, file))).sha256, info.digests[slug + '/' + file], file);
 			const runtime = slug + '/runtime/' + slug;

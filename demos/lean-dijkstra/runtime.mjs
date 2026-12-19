@@ -1,37 +1,18 @@
 /**
- * Generic JavaScript projection of the compiled Lean Dijkstra component.
+ * Typed CSR convenience API over the generated Lean Bridge package.
  *
  * @file
  */
+const loadModule = () => import("./runtime/lean-dijkstra.mjs");
+const littleEndian = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 
-import createLeanModule from "./runtime/lean-dijkstra.mjs";
-
-let modulePromise;
-let scratchPointer = 0;
-let scratchCapacity = 0;
-
-/** Load and initialize the shared Lean runtime module. */
-const loadModule = async () => {
-	const pending = modulePromise ??= createLeanModule({
-		locateFile: path => path === "lean-dijkstra.wasm"
-			? new URL("./runtime/lean-dijkstra.wasm", import.meta.url).href
-			: path
-	}).then(module => {
-		if(module._lean_demo_runtime_init() !== 1) throw new Error("Lean runtime initialization failed");
-		return module;
-	}).catch(error => {
-		if(modulePromise === pending) modulePromise = undefined;
-		throw error;
-	});
-	return pending;
-};
-
-const allocate = (module, bytes) => {
-	if(!Number.isSafeInteger(bytes) || bytes < 0 || bytes > 0xffff_fffc)
-		throw new RangeError("Graph storage exceeds the Wasm32 allocation limit");
-	const pointer = module._malloc(Math.max(bytes, 4));
-	if(!pointer) throw new Error(`Unable to allocate ${bytes} Wasm bytes`);
-	return pointer;
+// Keep the caller's snapshot across the asynchronous module load.
+const snapshotWords = values => {
+	if(littleEndian) return new Uint8Array(values.buffer, values.byteOffset, values.byteLength).slice();
+	const bytes = new Uint8Array(values.byteLength);
+	const view = new DataView(bytes.buffer);
+	for(let i = 0; i < values.length; i++) view.setUint32(i * 4, values[i], true);
+	return bytes;
 };
 
 const validateGraph = ({ vertexCount, offsets, targets, weights }) => {
@@ -65,15 +46,6 @@ const validateEndpoints = (vertexCount, start, target) => {
 		throw new RangeError("Dijkstra endpoints must be in-range integer vertices");
 };
 
-const reserveScratch = (module, bytes) => {
-	if(bytes <= scratchCapacity) return scratchPointer;
-	const pointer = allocate(module, bytes);
-	if(scratchPointer) module._free(scratchPointer);
-	scratchPointer = pointer;
-	scratchCapacity = bytes;
-	return pointer;
-};
-
 /**
  * Run the generic weighted-graph solver compiled from `DijkstraCore.lean`.
  *
@@ -87,36 +59,12 @@ const reserveScratch = (module, bytes) => {
  * @returns {Promise<number[]>} The certified shortest path, including both endpoints, or an empty array.
  */
 export const shortestPath = async ({ vertexCount, offsets, targets, weights, start, target }) => {
-	validateGraph({ vertexCount, offsets, targets, weights });
 	validateEndpoints(vertexCount, start, target);
-	offsets = offsets.slice(); targets = targets.slice(); weights = weights.slice();
-	const module = await loadModule();
-	const scratchBytes = offsets.byteLength + targets.byteLength + weights.byteLength
-		+ vertexCount * Uint32Array.BYTES_PER_ELEMENT;
-	const offsetsPointer = reserveScratch(module, scratchBytes);
-	const targetsPointer = offsetsPointer + offsets.byteLength;
-	const weightsPointer = targetsPointer + targets.byteLength;
-	const outputPointer = weightsPointer + weights.byteLength;
-	module.HEAPU32.set(offsets, offsetsPointer >>> 2);
-	module.HEAPU32.set(targets, targetsPointer >>> 2);
-	module.HEAPU32.set(weights, weightsPointer >>> 2);
-	const length = module._lean_demo_solve(
-		vertexCount,
-		start,
-		target,
-		offsetsPointer,
-		offsets.length,
-		targetsPointer,
-		weightsPointer,
-		targets.length,
-		outputPointer,
-		vertexCount,
-	) >>> 0;
-	if(length === 0xffff_ffff) throw new Error("Lean Dijkstra bridge rejected the graph");
-	return Array.from(module.HEAPU32.subarray(
-		outputPointer >>> 2,
-		(outputPointer >>> 2) + length,
-	));
+	const solve = await prepareShortestPath({ vertexCount, offsets, targets, weights });
+	try
+	{ return solve(start, target); }
+	finally
+	{ solve.dispose(); }
 };
 
 /**
@@ -131,37 +79,17 @@ export const shortestPath = async ({ vertexCount, offsets, targets, weights, sta
  */
 export const prepareShortestPath = async ({ vertexCount, offsets, targets, weights }) => {
 	validateGraph({ vertexCount, offsets, targets, weights });
-	offsets = offsets.slice(); targets = targets.slice(); weights = weights.slice();
-	const module = await loadModule();
-	const inputBytes = offsets.byteLength + targets.byteLength + weights.byteLength;
-	const offsetsPointer = reserveScratch(module, inputBytes);
-	const targetsPointer = offsetsPointer + offsets.byteLength;
-	const weightsPointer = targetsPointer + targets.byteLength;
-	module.HEAPU32.set(offsets, offsetsPointer >>> 2);
-	module.HEAPU32.set(targets, targetsPointer >>> 2);
-	module.HEAPU32.set(weights, weightsPointer >>> 2);
-	const handle = module._lean_demo_prepare_graph(
-		vertexCount, offsetsPointer, offsets.length, targetsPointer, weightsPointer, targets.length
-	) >>> 0;
-	if(handle === 0) throw new Error("Lean Dijkstra bridge rejected the prepared graph");
-	let disposed = false;
+	const input = [offsets, targets, weights].map(snapshotWords);
+	const api = await loadModule();
+	const result = api.prepareBytes(...input);
+	if(result.tag !== "some") throw new RangeError("Invalid CSR graph");
+	const graph = result.value;
 	const solve = (start, target) => {
-		if(disposed) throw new Error("Prepared Dijkstra graph has been disposed");
+		if(graph.disposed) throw new Error("Prepared Dijkstra graph has been disposed");
 		validateEndpoints(vertexCount, start, target);
-		const outputPointer = reserveScratch(module, vertexCount * Uint32Array.BYTES_PER_ELEMENT);
-		const length = module._lean_demo_solve_prepared(
-			handle, start, target, outputPointer, vertexCount
-		) >>> 0;
-		if(length === 0xffff_ffff) throw new Error("Prepared Lean Dijkstra graph is no longer active");
-		return Array.from(module.HEAPU32.subarray(
-			outputPointer >>> 2, (outputPointer >>> 2) + length
-		));
+		return Array.from(api.query(graph, start, target));
 	};
-	solve.dispose = () => {
-		if(disposed) return;
-		disposed = true;
-		module._lean_demo_release_graph(handle);
-	};
+	solve.dispose = () => graph.dispose();
 	return solve;
 };
 

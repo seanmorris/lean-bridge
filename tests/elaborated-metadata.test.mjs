@@ -210,7 +210,8 @@ end Shop
 `);
 	const names = ["checked", "checkedWF", "viaPartial", "viaForeign"];
 	await saveLakeFile(context.root, "lean-bridge.exports.json", canonicalJson({
-		schemaVersion: 1, modules: ["Shop"], exports: names.map(name => "Shop." + name)
+		schemaVersion: 1, modules: ["Shop"]
+		, exports: names.map(name => "Shop." + name)
 	}));
 	const { elaboration } = await inspect(context);
 	const items = elaboration.metadata.modules.flatMap(module => module.declarations);

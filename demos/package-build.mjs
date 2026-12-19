@@ -17,7 +17,10 @@ for(const file of [
 	"lean-bridge.exports.json"
 	, "lean-toolchain"
 	, "lakefile.toml"
-	, config.modules[0] + ".lean"
+	, ...config.modules.map(name => {
+		if(!/^[A-Za-z][A-Za-z0-9_]*$/u.test(name)) throw Error("Expected a local gallery module");
+		return name + ".lean";
+	})
 ])
 	await copyFile(source + "/" + file, projectRoot + "/" + file);
 const environment = { ...process.env, LEAN_BRIDGE_RUNTIME_ROOT: resolve("build/gallery/runtime") };

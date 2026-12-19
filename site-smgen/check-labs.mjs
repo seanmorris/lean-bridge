@@ -9,6 +9,14 @@ import assert from 'node:assert/strict';
  */
 export async function checkLab(page, slug)
 {
+	if(slug === 'lean-dijkstra')
+	{
+		await page.locator('#status.ready').waitFor();
+		await page.locator('.cell.path').first().waitFor();
+		await page.locator('#use-it .usage-receipt').waitFor();
+		assert.match(await page.locator('#use-it [aria-label="Generated function declarations"]').innerText(), /prepareBytes\(/);
+		return;
+	}
 	const host = page.locator('.lab-host');
 	const click = selector => host.locator(selector).click();
 	const text = selector => host.locator(selector).innerText();

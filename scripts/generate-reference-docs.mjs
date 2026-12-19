@@ -68,8 +68,13 @@ const packageExports = async (root, demo, source) => {
 	assert.equal(info.name, '@lean-gallery/' + demo.slug.slice(5));
 	const entry = ts.createSourceFile('runtime.mjs', source, ts.ScriptTarget.Latest, true);
 	assert.equal(entry.parseDiagnostics.length, 0);
-	assert.equal(entry.statements.length, 1);
-	assert.equal(entry.statements[0].getText(entry), `export * from "./${file}";`);
+	if(demo.packageAdapter)
+		assert.equal(entry.statements[0].getText(entry), `const loadModule = () => import("./${file}");`);
+	else
+	{
+		assert.equal(entry.statements.length, 1);
+		assert.equal(entry.statements[0].getText(entry), `export * from "./${file}";`);
+	}
 	const bundle = await readFile(path.join(folder, file), 'utf8');
 	assert.equal(sha256(bundle), info.digests[demo.slug + '/' + file], file);
 	const js = ts.createSourceFile(file, bundle, ts.ScriptTarget.Latest, true);
@@ -96,7 +101,8 @@ const packageExports = async (root, demo, source) => {
 		}
 	}
 	assert.deepEqual(entries.map(item => item.name).sort(), names.sort(), file);
-	return entries;
+	// A typed-array facade has a different public API from the package it loads.
+	return demo.packageAdapter ? adapterExports(source, file) : entries;
 };
 
 /**

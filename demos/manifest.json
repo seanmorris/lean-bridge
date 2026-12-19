@@ -14,6 +14,9 @@
     },
     {
       "slug": "lean-dijkstra",
+      "runtimeKind": "package",
+      "module": "ShortestPath",
+      "packageAdapter": true,
       "title": "Dijkstra shortest path",
       "category": "Graphs",
       "status": "available",

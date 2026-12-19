@@ -1,0 +1,6 @@
+name = "dijkstra"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "ShortestPath"
+roots = ["DijkstraCore", "ShortestPath"]
