@@ -65,9 +65,9 @@ export function PackageUsage({ id, module, facts, failed }: PackageUsageProps)
 	return <section className="package-usage" id="use-it" aria-labelledby="usage-title">
 		<div className="usage-heading">
 			<h2 id="usage-title">From Lean to your application</h2>
-			<p>This page runs {facts ? <code>{facts.name}</code> : "an npm package"}, which Lean Bridge generated
-				from <code>{module}.lean</code>. The demo above imports the installed package, bundled for the browser.
-				Nothing on this page is a hand-written binding.</p>
+			<p>The application above calls {facts ? <code>{facts.name}</code> : "an npm package"}, which Lean Bridge
+				generated from <code>{module}.lean</code>. It imports the installed package from a bundle built for this
+				site. None of the binding code is written by hand.</p>
 		</div>
 		<ol className="usage-flow">
 			<li className="usage-stage">

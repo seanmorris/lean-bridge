@@ -20,7 +20,7 @@ test('every manifest demo has wording in a known group', () => {
 		assert.ok(demoGroups.includes(demo.group), demo.slug);
 		for(const field of ['algorithm', 'scenario']) assert.match(demo[field], /^\p{Lu}.*[^.!?]$/u, demo.slug + ' ' + field);
 		// Full sentences, so a card or a title block never ends mid-thought.
-		for(const field of ['guarantee', 'browser', 'lean']) assert.match(demo[field], /^\p{Lu}.*\.$/u, demo.slug + ' ' + field);
+		for(const field of ['guarantee', 'application', 'lean']) assert.match(demo[field], /^\p{Lu}.*\.$/u, demo.slug + ' ' + field);
 	}
 });
 

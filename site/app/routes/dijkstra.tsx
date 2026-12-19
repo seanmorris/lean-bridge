@@ -37,7 +37,7 @@ export default function Demo()
 	const artifactBase = assetHref("/lean-dijkstra/");
 	return <main id="main-content" className="demo-page workbench-page dijkstra-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<DemoIntro slug="lean-dijkstra">{"Paint walls on a grid and place two endpoints. The page sends the remaining cells to Lean as a weighted graph and draws the route that comes back. The solver is generic: it knows nothing about grids."}</DemoIntro>
+			<DemoIntro slug="lean-dijkstra">{"Paint walls on a grid and place two endpoints. The application sends the remaining cells to Lean as a weighted graph and draws the route that comes back. The solver is generic: it knows nothing about grids."}</DemoIntro>
 			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
 				<ol>
 					<li>
