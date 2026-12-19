@@ -16,9 +16,17 @@
 		13px ui-monospace,
 		monospace;
 }
+/* The workbench mounts after its Wasm loads. Reserving the height of the shortest one keeps
+   the sections below from jumping 600 px or more when it appears. */
 .package-page .lab-host {
+	min-height: 660px;
 	padding: clamp(12px, 2vw, 26px);
 	line-height: 1.5;
+}
+@media (max-width: 560px) {
+	.package-page .lab-host {
+		min-height: 860px;
+	}
 }
 .lab-host .row,
 .lab-host .toolbar {
