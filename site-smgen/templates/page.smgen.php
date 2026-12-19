@@ -52,7 +52,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <meta property="og:image" content="<?= $escape($meta['jsonld']['image']) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lean Bridge: Prove it in Lean. Use it in your application.">
+<meta property="og:image:alt" content="Lean Bridge: turn a Lean library into packages for other languages.">
 <meta name="twitter:card" content="summary_large_image">
 <?= $context->renderJsonLd() ?>
 <?php else: ?>

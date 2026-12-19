@@ -25,12 +25,10 @@ export async function renderCard(path, styles)
 		await page.setContent(`<meta charset="utf-8"><style>${styles}
 			body { padding: 74px; background: radial-gradient(ellipse at 90% 0%, #17395a, var(--bg) 68%); }
 			strong { font-size: 38px; letter-spacing: -.04em; }
-			.home-hero { margin-top: 84px; max-width: none; }
+			.home-hero { display: block; margin-top: 84px; }
 			.home-hero h1 { font-size: 68px; line-height: 1.16; }
-			.eyebrow { font-size: 20px; }
 		</style><strong><em>λ</em> Lean Bridge</strong>
-		<header class="home-hero"><p class="eyebrow">Lean 4 → WebAssembly</p>
-		<h1>Prove it in Lean.<br><em>Use it in your application.</em></h1></header>`);
+		<header class="home-hero"><h1>Turn a Lean library into packages for other languages</h1></header>`);
 		await page.screenshot({ path });
 	} finally
 	{

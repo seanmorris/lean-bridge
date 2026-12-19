@@ -43,4 +43,4 @@ Contributors can [run the command-line regression checks](../../demos/README.md#
 
 Measure cold downloads and application responsiveness separately. The React migration evidence records fetched JavaScript, unchanged Wasm bytes, route cleanup, and cold readiness independently of solver timing.
 
-Next, [run the box-overlap example](../../demos/lean-sweep-and-prune/index.html) or [call its local API](../demo-api.md) with inputs from your own application.
+Next, [run the box-overlap example](../../demos/lean-sweep-and-prune/) or [call its local API](../demo-api.md) with inputs from your own application.

@@ -298,6 +298,47 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "72bf39ddea8b42fcd9e50024a8989f4cb873e3bd",
+      "path": "scripts/generate-site-content.mjs",
+      "previousSha256": "2ad8f74eec570fa8452a1fc789ff93c9abe1750ec94f5d1219ba18dc1836ef0c",
+      "currentSha256": "500c264f589a70f12e3f340ffd0d5c36e21be438e15a9c8164e0f7166c032646",
+      "edits": [
+        {
+          "start": 1062,
+          "current": "// Guides link to a demo by its source directory, which also resolves on GitHub.\n",
+          "previous": ""
+        },
+        {
+          "start": 1171,
+          "current": "\t['demos/', '/demos/']\n\t, ...demos.map(demo => [`demos/${demo.entrypoint}`, demo.canonicalPage])\n",
+          "previous": "\t['demos/index.html', '/demos/']\n\t, ...demos.flatMap(demo => ['', 'index.html'].map(suffix =>\n\t\t[`demos/${demo.entrypoint}${suffix}`, demo.canonicalPage]))\n"
+        }
+      ]
+    },
+    {
+      "baseline": "72bf39ddea8b42fcd9e50024a8989f4cb873e3bd",
+      "path": "site/content.test.mjs",
+      "previousSha256": "ba08436144a6b7910a01fddbeeecbe7f0c6bc73a374fe3fcaf88bdd26ba1405b",
+      "currentSha256": "168dc5325ccc0c585bc939d5999649896a7a85b23ad56819bd9f7370be9c23c7",
+      "edits": [
+        {
+          "start": 4732,
+          "current": "\t\tconst link = rewriteDocumentationLink(`../demos/${demo.entrypoint}#main-content`, page, { revision });\n\t\tfor(const base of ['/', '/lean-bridge/'])\n",
+          "previous": "\t\tfor(const suffix of ['', 'index.html'])\n"
+        },
+        {
+          "start": 4885,
+          "current": "\t\t\tconst target = new URL(link, `https://example.test${base}${page.route.slice(1)}`);\n\t\t\tassert.equal(target.pathname, `${base}${demo.canonicalPage.slice(1)}`);\n\t\t\tassert.equal(target.hash, '#main-content');\n",
+          "previous": "\t\t\tconst link = rewriteDocumentationLink(`../demos/${demo.entrypoint}${suffix}#main-content`, page, { revision });\n\t\t\tfor(const base of ['/', '/lean-bridge/'])\n\t\t\t{\n\t\t\t\tconst target = new URL(link, `https://example.test${base}${page.route.slice(1)}`);\n\t\t\t\tassert.equal(target.pathname, `${base}${demo.canonicalPage.slice(1)}`);\n\t\t\t\tassert.equal(target.hash, '#main-content');\n\t\t\t}\n"
+        },
+        {
+          "start": 5100,
+          "current": "\tassert.equal(rewriteDocumentationLink('../demos/', page, { revision }), '../../../demos/');\n\t// The source-preview pages are gone, so a guide can no longer link to one.\n\tconst options = { revision, trackedFiles: new Set() };\n\tassert.throws(() => rewriteDocumentationLink('../demos/index.html', page, options), /Untracked/);\n\tassert.throws(() => rewriteDocumentationLink('../demos/lean-dijkstra/index.html', page, options), /Untracked/);\n",
+          "previous": "\tassert.equal(rewriteDocumentationLink('../demos/index.html', page, { revision }), '../../../demos/');\n"
+        }
+      ]
+    },
+    {
       "baseline": "a38268887772f32ca19558c00aafe218d08da4da",
       "path": "tests/dependent-checked-record-matrix-inventory.test.mjs",
       "previousSha256": "9dee54f22fc5d18abc0aaf6b1b52417676bd32129ac6e0c9c89bae5e08be073e",

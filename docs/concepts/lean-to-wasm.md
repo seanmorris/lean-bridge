@@ -8,7 +8,7 @@ For axis-aligned boxes, overlap means that their intervals overlap on every axis
 
 `LeanSweep.solve_total` describes the decoded exported result. The returned candidates match overlap on the selected axis; the final pairs match overlap on every axis; each pair appears once. Selecting X instead of Y can change the candidates but cannot change the final overlaps for the same boxes.
 
-Try that change in the [sweep-and-prune workbench](../../demos/lean-sweep-and-prune/index.html). The [algorithm guide](../../demos/lean-sweep-and-prune/README.md) explains the active set and the refinement lemmas.
+Try that change in the [sweep-and-prune workbench](../../demos/lean-sweep-and-prune/). The [algorithm guide](../../demos/lean-sweep-and-prune/README.md) explains the active set and the refinement lemmas.
 
 ## Follow the build
 

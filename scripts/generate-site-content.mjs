@@ -24,10 +24,10 @@ const publicWorkflowReferences = new Set([
 ]);
 const sourcePages = new Map(docPages.filter(page => page.source)
 	.map(page => [page.source, page]));
+// Guides link to a demo by its source directory, which also resolves on GitHub.
 const demoPages = new Map([
-	['demos/index.html', '/demos/']
-	, ...demos.flatMap(demo => ['', 'index.html'].map(suffix =>
-		[`demos/${demo.entrypoint}${suffix}`, demo.canonicalPage]))
+	['demos/', '/demos/']
+	, ...demos.map(demo => [`demos/${demo.entrypoint}`, demo.canonicalPage])
 ]);
 const languages = [
 	'sh', 'js', 'ts', 'tsx', 'html', 'json', 'lean', 'toml', 'php', 'python'

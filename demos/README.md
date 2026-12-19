@@ -1,6 +1,6 @@
 # Develop and verify demos
 
-This directory owns the Lean algorithms, proofs, C adapters, runtime APIs, differential tests, and benchmark workloads used by the [algorithm gallery](index.html). The [documentation site](../site/README.md) owns the React presentation. Source-preview pages mount the same scoped controllers; published legacy URLs redirect to their React routes.
+This directory owns the Lean algorithms, proofs, C adapters, runtime APIs, differential tests, and benchmark workloads used by the [algorithm gallery](./). The [documentation site](../site/README.md) owns the presentation: each demo's page there mounts that demo's scoped controller, `workbench.mjs`. Published `/lean-<name>/` addresses redirect to those pages.
 
 [Tutte's squared rectangles](lean-tutte/README.md) adds a visual mathematical construction: linked squares and electrical wires, exact current balances, and the distinction between simple and compound rectangles.
 
