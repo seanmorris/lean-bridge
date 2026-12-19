@@ -187,6 +187,41 @@ const inspect = async (context, runner = processBuildRunner, signal) => {
 	{ await workspace.dispose(); }
 };
 
+test("Lean accepts checked recursion but rejects partial and foreign callees", { skip: !enabled }, async t => {
+	const context = await lakeWorkspaceFixture(t);
+	await saveLakeFile(context.root, "Shop.lean", `namespace Shop
+private def count : Nat → UInt32
+  | 0 => 0
+  | n + 1 => count n + 1
+def checked (n : UInt32) := count n.toNat
+private def halve (n : Nat) : UInt32 :=
+  if n = 0 then 0 else halve (n / 2) + 1
+termination_by n
+decreasing_by omega
+def checkedWF (n : UInt32) := halve n.toNat
+private partial def loop (n : UInt32) : UInt32 := loop n
+def viaPartial (n : UInt32) := loop n
+@[extern "foreign_word"] opaque other : UInt32 → UInt32
+private def callsOther : Nat → UInt32
+  | 0 => other 0
+  | n + 1 => callsOther n
+def viaForeign (n : UInt32) := callsOther n.toNat
+end Shop
+`);
+	const names = ["checked", "checkedWF", "viaPartial", "viaForeign"];
+	await saveLakeFile(context.root, "lean-bridge.exports.json", canonicalJson({
+		schemaVersion: 1, modules: ["Shop"], exports: names.map(name => "Shop." + name)
+	}));
+	const { elaboration } = await inspect(context);
+	const items = elaboration.metadata.modules.flatMap(module => module.declarations);
+	for(const name of names)
+	{
+		const value = items.find(item => item.identity === "Shop." + name).projection;
+		if(name.startsWith("checked")) assert.equal(value.status, "supported", value.expression);
+		else assert.equal(value.reason, "unreviewed-implementation", name);
+	}
+});
+
 test("Lean checks contracts against selected signatures without erasing refinements or effects", { skip: !enabled }, async t => {
 	const context = await lakeWorkspaceFixture(t);
 	await saveLakeFile(context.root, "Shop.lean", `namespace Shop

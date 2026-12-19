@@ -99,7 +99,11 @@ partial def checkBody (request : Request) (name : Name) (seen : NameSet := {}) :
   let some index := env.getModuleIdxFor? name | return seen
   if !request.modules.contains env.header.moduleNames[index.toNat]!.toString then return seen
   let info ← getConstInfo name
-  let partialImplementation := (env.find? (Compiler.mkUnsafeRecName name)).any (·.isPartial)
+  -- Lean also compiles total recursion through a partial worker. Only the
+  -- kernel-checked structural/WF definitions have these equation records.
+  let partialImplementation := (env.find? (Compiler.mkUnsafeRecName name)).any (·.isPartial) &&
+    (Elab.Structural.eqnInfoExt.find? env name (level := .private)).isNone &&
+    (Elab.WF.eqnInfoExt.find? env name (level := .private)).isNone
   if info.isUnsafe || info.isPartial || partialImplementation || isExtern env name || (Compiler.getImplementedBy? env name).isSome then
     throwError "{name} needs a reviewed unsafe, partial or foreign implementation contract"
   if let some value := info.value? then
