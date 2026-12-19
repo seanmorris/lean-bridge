@@ -164,6 +164,27 @@ export const demoPresentation = Object.freeze({
 	}
 });
 
+const wordingFields = ['algorithm', 'scenario', 'group', 'guarantee', 'application', 'lean'];
+
+/**
+ * Return a demo's wording, or throw when any part of it is missing, so a demo
+ * with incomplete wording cannot be published.
+ *
+ * @param slug - Manifest slug of the demo.
+ * @param table - Wording by slug; the published table unless a test supplies one.
+ */
+export function wordingFor(slug, table = demoPresentation)
+{
+	const wording = table[slug];
+	if(!wording) throw new Error('No presentation wording for ' + slug);
+	for(const field of wordingFields)
+	{
+		if(typeof wording[field] !== 'string' || !wording[field]) throw new Error(`No ${field} wording for ${slug}`);
+	}
+	if(!demoGroups.includes(wording.group)) throw new Error(`Unknown group for ${slug}: ${wording.group}`);
+	return wording;
+}
+
 /** Demos shown on the home page, in order. */
 export const featuredDemos = Object.freeze([
 	'lean-backoff'

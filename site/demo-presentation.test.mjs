@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import manifest from '../demos/manifest.json' with { type: 'json' };
-import { demoGroups, demoPresentation, featuredDemos } from './demo-presentation.mjs';
+import { demoGroups, demoPresentation, featuredDemos, wordingFor } from './demo-presentation.mjs';
 import { demos, galleryDemos } from './registry.mjs';
 
 const slugs = manifest.demos.map(demo => demo.slug);
@@ -22,6 +22,19 @@ test('every manifest demo has wording in a known group', () => {
 		// Full sentences, so a card or a title block never ends mid-thought.
 		for(const field of ['guarantee', 'application', 'lean']) assert.match(demo[field], /^\p{Lu}.*\.$/u, demo.slug + ' ' + field);
 	}
+});
+
+test('a demo with missing or incomplete wording cannot be registered', () => {
+	const complete = demoPresentation['lean-dijkstra'];
+	assert.equal(wordingFor('lean-dijkstra'), complete);
+	assert.throws(() => wordingFor('lean-unknown'), /No presentation wording for lean-unknown/u);
+	for(const field of ['algorithm', 'scenario', 'guarantee', 'application', 'lean'])
+	{
+		const table = { 'lean-x': { ...complete, [field]: '' } };
+		assert.throws(() => wordingFor('lean-x', table), new RegExp(`No ${field} wording for lean-x`, 'u'));
+	}
+	const misplaced = { 'lean-x': { ...complete, group: 'Elsewhere' } };
+	assert.throws(() => wordingFor('lean-x', misplaced), /Unknown group for lean-x/u);
 });
 
 test('the gallery lists every demo once, group by group', () => {

@@ -5,29 +5,17 @@
  */
 
 import manifest from '../demos/manifest.json' with { type: 'json' };
-import { demoGroups, demoPresentation } from './demo-presentation.mjs';
+import { demoGroups, wordingFor } from './demo-presentation.mjs';
 
 export const documentationGroups = Object.freeze(['Start', 'Build and publish', 'Use a package', 'Concepts', 'Reference', 'Contributing']);
 
 const reactDemoSlugs = new Set(manifest.demos.map(demo => demo.slug));
 
-/**
- * Join a manifest entry to its wording; a demo without wording cannot be published.
- *
- * @param demo - Gallery manifest entry.
- */
-function describe(demo)
-{
-	const wording = demoPresentation[demo.slug];
-	if(!wording || !demoGroups.includes(wording.group)) throw new Error('No presentation wording for ' + demo.slug);
-	return wording;
-}
-
 export { demoGroups };
 
 export const demos = Object.freeze(manifest.demos.map(demo => Object.freeze({
 	...demo
-	, ...describe(demo)
+	, ...wordingFor(demo.slug)
 	, canonicalPage: reactDemoSlugs.has(demo.slug)
 		? `/demos/${demo.slug}/`
 		: `/${demo.entrypoint}`
