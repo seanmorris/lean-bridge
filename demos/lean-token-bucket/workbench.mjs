@@ -160,7 +160,8 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		elements["allowed-count"].textContent = String(allowedCount);
 		elements["throttled-count"].textContent = String(throttledCount);
 		elements["result-title"].textContent = requestCount
-			? `Lean allowed ${allowedCount} of ${requestCount} ${requestCount === 1 ? "request" : "requests"} and throttled ${throttledCount}.`
+			? requestCount === 1 ? `Lean ${allowedCount ? "allowed" : "throttled"} the only request so far.`
+				: `Lean allowed ${allowedCount} of ${requestCount} requests and throttled ${throttledCount}.`
 			: `A full bucket can spend ${capacity} tokens.`;
 		elements["result-copy"].textContent = requestCount
 			? `The clock is at ${formatTime(now)}. ${requestCount > HISTORY_LIMIT ? `Showing the last ${HISTORY_LIMIT} arrivals.` : "Select any arrival to inspect Lean's decision."}`
@@ -396,7 +397,8 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			example = null;
 			let passed = 0;
 			for(let index = 0; index < count; index++) if(applyRequest(now, cost).allowed) passed++;
-			elements["scenario-copy"].textContent = `${count === 1 ? "One request" : `A burst of ${count} requests`} arrived at ${formatTime(now)}: ${passed} allowed, ${count - passed} throttled.`;
+			elements["scenario-copy"].textContent = count === 1 ? `One request arrived at ${formatTime(now)} and was ${passed ? "allowed" : "throttled"}.`
+				: `A burst of ${count} requests arrived at ${formatTime(now)}: ${passed} allowed, ${count - passed} throttled.`;
 			elements["interaction-status"].textContent = elements["scenario-copy"].textContent;
 			render();
 		}

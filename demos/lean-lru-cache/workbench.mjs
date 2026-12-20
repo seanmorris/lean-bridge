@@ -63,7 +63,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		, scan: {
 			requests: [1, 2, 3, 1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 1, 2, 3]
 			, title: "One-time requests push familiar resources out."
-			, explanation: "After A, B, and C are loaded and reused, a scan requests D through H once each. The scan evicts A, B, and C, so each misses when it is requested again."
+			, explanation: "After A, B, and C are each requested twice, a scan requests D through H once each. By the time A, B, and C are requested again, each has been evicted, so all three miss."
 		}
 	};
 	const resource = key => resources[key - 1];
