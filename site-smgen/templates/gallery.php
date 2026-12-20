@@ -54,8 +54,8 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <li><p class="step-name">Nix</p><h3>The build can be repeated and checked</h3>
 <p>Nix locks the exact sources, compilers, and flags a build uses, so the result does not depend on what the machine has installed. A build that runs on it is repeated from clean sources and compared before anything is published. For every language, the build writes a receipt that lists each archive with its hash.</p>
 <a href="<?= $url('/docs/concepts/auditable-claims/') ?>">Audit a claim →</a></li>
-<li><p class="step-name">The package</p><h3>The application installs it like any other</h3>
-<p>Lean Bridge generates the binding code and an API in the application’s language, so none of it is written by hand. The application installs the package with its usual tools and calls the Lean functions from its own code. That side needs neither Lean nor Nix.</p>
+<li><p class="step-name">The package</p><h3>It installs like any other library</h3>
+<p>Lean Bridge generates the binding code and an API in each target language, so none of it is written by hand. The package installs with that language’s usual tools, and code that depends on it calls the Lean functions directly. Using it needs neither Lean nor Nix.</p>
 <a href="<?= $url('/docs/consume/') ?>">Use a published package →</a></li>
 </ol>
 <p class="concept-links"><a href="<?= $url('/docs/concepts/') ?>">Explore the concepts →</a><a href="<?= $url('/docs/concepts/benchmarks/') ?>">Read the benchmarks →</a><a href="<?= $url('/docs/concepts/adoption/') ?>">Plan an adoption →</a></p>
