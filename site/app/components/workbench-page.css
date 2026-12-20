@@ -1,13 +1,13 @@
 /* Shared tokens and workbench shell for the scoped React ports. The page frame lives in demo-frame.css. */
 .demo-page.workbench-page {
   color-scheme: dark;
-  --page-bg: var(--bg, var(--navy, #09111f));
-  --page-panel: var(--panel, #101d31);
-  --page-line: var(--line, rgba(173, 204, 235, .16));
-  --page-ink: var(--ink, #edf7ff);
-  --page-muted: var(--muted, #8ea8c1);
-  --page-accent: var(--accent, var(--sky, var(--cyan, #72d8ff)));
-  --page-good: var(--mint, #adf7b6);
+  --page-bg: var(--bg, var(--navy, var(--stage-slate-1)));
+  --page-panel: var(--panel, var(--stage-slate-3));
+  --page-line: var(--line, color-mix(in srgb, var(--stage-slate-11) 16%, transparent));
+  --page-ink: var(--ink, var(--stage-ink));
+  --page-muted: var(--muted, var(--stage-slate-10));
+  --page-accent: var(--accent, var(--sky, var(--cyan, var(--stage-sky-4))));
+  --page-good: var(--mint, var(--stage-mint-4));
   --radius-shell: 10px;
   --radius-panel: 6px;
   --radius-control: 4px;
@@ -26,8 +26,8 @@
   padding: 30px;
   border: 1px solid var(--page-line);
   border-radius: var(--radius-shell);
-  background: linear-gradient(145deg, rgba(17, 35, 59, .97), rgba(8, 19, 33, .97));
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .18);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--stage-slate-4) 97%, transparent), color-mix(in srgb, var(--stage-slate-1) 97%, transparent));
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--stage-shadow) 18%, transparent);
 }
 .demo-page.workbench-page .lab-heading { min-height: 45px; display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 0 22px; padding: 0; }
 .demo-page.workbench-page .lab-heading h2 { margin: 6px 0 0; font-size: 27px; line-height: 1; letter-spacing: -.035em; }

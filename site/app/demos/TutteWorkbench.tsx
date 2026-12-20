@@ -11,7 +11,7 @@ import { availableScales } from "../../../demos/lean-tutte/constructions.mjs";
 import type { Checker, CertificateResult } from "../../../demos/lean-tutte/runtime.mjs";
 import "./tutte.css";
 
-const colors = ["#86d9c2", "#e9bf76", "#aaa4ed", "#79c9e6", "#e79d99", "#b3d080", "#dfb0df", "#f2d99f", "#83b5e4", "#aca6db", "#e7aa7d", "#97c2ac"];
+const colors = ["#6fcfc4", "#ffd36e", "#c6a0ff", "#72d8ff", "#ffb1ac", "#adf7b6", "#d6bcff", "#ffe6a3", "#a6e9ff", "#a486c9", "#b79360", "#75a9a0"];
 const steps = ["One square, one wire", "Why the lengths balance", "What makes it simple?"];
 const simplePresets = PRESETS.filter(item => item.kind === "simple");
 const orders = [...new Set(simplePresets.map(item => item.order))];

@@ -48,6 +48,20 @@
 }
 :root.light .demo-page > :not(.workbench-host, .theme-lab, .tutte-lab, .lab),
 :root.light .demo-page > .workbench-host > :not(.theme-lab, .tutte-lab, .lab) { color: var(--ink); }
+/* Stage palette: every color a demo's stage uses. Twelve slates run from the page background to light text.
+   Six accents come in six shades each: 1 a tinted background, 2 a deep fill, 3 a muted tone, 4 the accent
+   itself, 5 a soft tint, 6 a pale tint. A translucent color is one of these mixed with transparent. A stage
+   is dark in both themes, so the light theme does not redefine them. */
+:root {
+	--stage-slate-1: #09111f; --stage-slate-2: #0c1727; --stage-slate-3: #101d31; --stage-slate-4: #15253b; --stage-slate-5: #213148; --stage-slate-6: #2c4057; --stage-slate-7: #3e516a; --stage-slate-8: #586a82; --stage-slate-9: #7b8fa6; --stage-slate-10: #9eb2c9; --stage-slate-11: #b6c8da; --stage-slate-12: #d3dfec;
+	--stage-ink: #edf7ff; --stage-white: #ffffff; --stage-shadow: #000000;
+	--stage-coral-1: #3a1f28; --stage-coral-2: #86443f; --stage-coral-3: #b77c70; --stage-coral-4: #ff8b7b; --stage-coral-5: #ffb1ac; --stage-coral-6: #ffdcd2;
+	--stage-gold-1: #3b3020; --stage-gold-2: #77693f; --stage-gold-3: #b79360; --stage-gold-4: #ffd36e; --stage-gold-5: #ffe6a3; --stage-gold-6: #fff3d4;
+	--stage-mint-1: #1f3a2e; --stage-mint-2: #386546; --stage-mint-3: #579374; --stage-mint-4: #adf7b6; --stage-mint-5: #c5f5cd; --stage-mint-6: #e3f8e6;
+	--stage-teal-1: #17322f; --stage-teal-2: #3a7d78; --stage-teal-3: #75a9a0; --stage-teal-4: #6fcfc4; --stage-teal-5: #9fe3d9; --stage-teal-6: #d0f7f0;
+	--stage-sky-1: #10283d; --stage-sky-2: #2a5f7d; --stage-sky-3: #3d89a8; --stage-sky-4: #72d8ff; --stage-sky-5: #a6e9ff; --stage-sky-6: #d6f5ff;
+	--stage-violet-1: #30253f; --stage-violet-2: #65517b; --stage-violet-3: #a486c9; --stage-violet-4: #c6a0ff; --stage-violet-5: #d6bcff; --stage-violet-6: #ece1ff;
+}
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: var(--cyan); text-underline-offset: 3px; }

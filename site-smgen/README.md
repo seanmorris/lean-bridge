@@ -63,6 +63,14 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
   themes. Every other block of a demo page follows the theme. A new block
   on a demo page is light by default; a new kind of stage needs its class
   added to the selectors in `styles.css` that name the stages.
+- Every color inside a stage comes from the stage palette, the `--stage-…`
+  tokens in `../site/app/styles.css`: twelve slates, six accents (coral,
+  gold, mint, teal, sky, violet) in six shades each, and ink, white, and
+  shadow. A stage stylesheet writes `var(--stage-…)`, or `color-mix()` of
+  one with `transparent` for a translucent color, and no color of its own.
+  A demo script may hold a color only if it is one of the palette's values.
+  `../site/stage-palette.test.mjs` fails on any other color. To change a
+  shade, change the token, and the same hex value wherever a script has it.
 - Guide code blocks carry a `syntax-…` class per token instead of Shiki's
   inline color, so the stylesheet can color them in both themes. The build
   fails on a token color that has no class.

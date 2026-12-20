@@ -73,7 +73,7 @@ export async function mount(root, busy, signal)
 				= f.total + " attempts · " + f.done + " served · " + f.expired + " gave up";
 			const w = 900 / (Number(slider.max) + 1)
 				,h = 86 / Math.max(config.capacity, config.clients);
-			let html = '<rect width="' + config.outage * w + '" height="90" fill="#592f37"/>';
+			let html = '<rect width="' + config.outage * w + '" height="90" fill="#3a1f28"/>';
 			for(let k = 0; k <= t && k < frames.length; k++)
 {
 				const height = h * frames[k].hits;
@@ -87,7 +87,7 @@ export async function mount(root, busy, signal)
 					+ '" height="'
 					+ height
 					+ '" fill="'
-					+ ["#ff9979", "#85ccf6", "#aef5a6"][i]
+					+ ["#ff8b7b", "#72d8ff", "#adf7b6"][i]
 					+ '"><title>Tick '
 					+ k
 					+ ": "

@@ -45,7 +45,7 @@ export function mount(root, busy)
 				const marked = (left ? certificate?.left : certificate?.right)?.includes(i);
 				return (
 					'<button style="width:100%;padding:3px;height:78px;display:block;border:'
-					+ (marked ? "3px solid #ffbf75" : "1px solid #496784")
+					+ (marked ? "3px solid #ffd36e" : "1px solid #586a82")
 					+ '" data-id="'
 					+ i
 					+ '" '
@@ -89,7 +89,7 @@ export function mount(root, busy)
 					+ " 300 "
 					+ (50 + 100 * right)
 					+ '" stroke="'
-					+ (match ? "#adf7b6" : active ? "#72d8ff" : "#263d56")
+					+ (match ? "#adf7b6" : active ? "#72d8ff" : "#2c4057")
 					+ '" stroke-width="'
 					+ (match ? 6 : active ? 3 : 1.5)
 					+ '" fill="none"/>'

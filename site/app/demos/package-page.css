@@ -2,16 +2,16 @@
 .package-page .lab {
 	position: relative;
 	margin: 24px auto;
-	background: #101d31;
-	border: 1px solid #293d54;
+	background: var(--stage-slate-3);
+	border: 1px solid var(--stage-slate-6);
 	border-radius: 9px;
 	overflow: hidden;
-	color: #edf7ff;
+	color: var(--stage-ink);
 }
 .package-page #runtime-status {
 	padding: 12px 20px;
-	color: #adf7b6;
-	background: #0c1728;
+	color: var(--stage-mint-4);
+	background: var(--stage-slate-2);
 	font:
 		13px ui-monospace,
 		monospace;
@@ -45,8 +45,8 @@
 }
 .lab-host .surface {
 	padding: 14px;
-	background: #091526;
-	border: 1px solid #2c425b;
+	background: var(--stage-slate-2);
+	border: 1px solid var(--stage-slate-6);
 	border-radius: 6px;
 	min-width: 0;
 }
@@ -56,12 +56,12 @@
 	letter-spacing: -0.035em;
 }
 .lab-host p{
-	color: #b3c9df;
+	color: var(--stage-slate-11);
 	margin: 0.6em 0;
 }
 .lab-host b,
 .lab-host output {
-	color: #adf7b6;
+	color: var(--stage-mint-4);
 }
 .lab-host svg,
 .lab-host canvas {
@@ -73,9 +73,9 @@
 .lab-host button,
 .lab-host select,
 .lab-host input[type="number"] {
-	border: 1px solid #425b77;
-	color: #e6f2ff;
-	background: #192e47;
+	border: 1px solid var(--stage-slate-7);
+	color: var(--stage-ink);
+	background: var(--stage-slate-5);
 	padding: 8px 13px;
 	border-radius: 5px;
 	font: inherit;
@@ -83,13 +83,13 @@
 }
 .lab-host button:hover,
 .lab-host button:focus-visible {
-	border-color: #adf7b6;
+	border-color: var(--stage-mint-4);
 }
 .lab-host button[aria-pressed="true"],
 .lab-host .primary {
-	background: #91e6fb;
-	color: #061827;
-	border-color: #91e6fb;
+	background: var(--stage-sky-5);
+	color: var(--stage-slate-2);
+	border-color: var(--stage-sky-5);
 	font-weight: 700;
 }
 .lab-host button:disabled {
@@ -97,7 +97,7 @@
 	cursor: default;
 }
 .lab-host input {
-	accent-color: #72d8ff;
+	accent-color: var(--stage-sky-4);
 	max-width: 100%;
 	vertical-align: middle;
 }
@@ -112,11 +112,11 @@
 }
 .lab-host .hint {
 	font-size: 14px;
-	color: #b3c9df;
+	color: var(--stage-slate-11);
 }
 .lab-host .track {
 	padding: 12px;
-	background: #081221;
+	background: var(--stage-slate-1);
 	margin: 12px 0;
 	border-radius: 5px;
 }

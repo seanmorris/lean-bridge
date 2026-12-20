@@ -5,7 +5,7 @@
  */
 
 export const WORLD = { width: 900, height: 480 };
-export const BODY_COLORS = ["#8fd9ff", "#b9bdff", "#ffcc87", "#ffc1d2", "#b9edbb", "#92e4d3"];
+export const BODY_COLORS = ["#72d8ff", "#d6bcff", "#ffd36e", "#ffb1ac", "#c5f5cd", "#9fe3d9"];
 
 /**
  * Build the six-body scene used to explain a rejected candidate and an overlap.

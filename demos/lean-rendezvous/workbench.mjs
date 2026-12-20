@@ -30,7 +30,7 @@ export async function mount(root, busy, signal)
 	}
 	const ids = files.map((_, i) => i)
 		,lib = library(ids);
-	const colors = ["#79dafe", "#ffca80", "#b3f2ad", "#d4b4ff", "#ff9594"];
+	const colors = ["#72d8ff", "#ffd36e", "#adf7b6", "#d6bcff", "#ff8b7b"];
 	let drives = [0, 1, 2, 3]
 		,selected = 0
 		,raf

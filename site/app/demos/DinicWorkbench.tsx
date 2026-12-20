@@ -224,7 +224,7 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 						<p className="pan-note" hidden={!dimensions.overflowing}>Swipe the network sideways to see every relay.</p>
 						<div ref={scroll} className="network-scroll"><div ref={canvas} id="network-canvas" className="network-canvas" aria-busy={!ready}>
 							<svg ref={svg} id="network-svg" className="network-svg" viewBox="0 0 900 460" aria-hidden="true">
-								<defs>{[["flow", "#8dded9"], ["cut", "#ffad9e"], ["idle", "#617184"]].map(([name, color]) => <marker key={name} id={`dinic-arrow-${name}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L9,5 L1,9 Z" fill={color} /></marker>)}</defs>
+								<defs>{[["flow", "#9fe3d9"], ["cut", "#ffb1ac"], ["idle", "#586a82"]].map(([name, color]) => <marker key={name} id={`dinic-arrow-${name}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L9,5 L1,9 Z" fill={color} /></marker>)}</defs>
 								{result && <>
 									{regions.map(({ vertex, ...box }) => <rect key={vertex} {...box} className={result.answer.sourceSide[vertex] ? "source-region" : "sink-region"} />)}
 									{boundaries.filter(([left, right]) => Boolean(result.answer.sourceSide[left]) !== Boolean(result.answer.sourceSide[right])).map(([, , path]) => <path key={path} d={path} className="cut-boundary" />)}
