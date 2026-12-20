@@ -21,19 +21,10 @@ code { overflow-wrap: anywhere; }
 .skip-link:focus { top: 8px; }
 .site-main, .site-footer { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }
 .site-main { padding-block: 44px 64px; }
-/* Home hero: what the tool does, the languages it builds for, and one real path from a Lean function to a call. */
-.home-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 32px 56px; padding: 26px 0 52px; }
-.home-hero h1 { margin-bottom: 20px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
-.home-hero .lede { margin-bottom: 4px; }
-.hero-formats { min-width: 0; padding: 18px 20px 12px; border: 1px solid var(--line); border-radius: 8px; background: #0c1727; }
-.hero-formats h2 { margin-bottom: 12px; font-size: 1.05rem; letter-spacing: -.01em; }
-.hero-formats table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
-.hero-formats th, .hero-formats td { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
-.hero-formats thead th { border-top: 0; padding-top: 0; color: var(--muted); font: 600 .75rem/1.5 ui-monospace, monospace; }
-.hero-formats tbody th { width: 46%; padding-right: 16px; }
-.hero-formats tbody th a { color: var(--ink); font-weight: 600; text-decoration: none; }
-.hero-formats tbody th a:hover { color: var(--cyan); text-decoration: underline; }
-.hero-formats td { color: var(--muted); }
+/* Home hero: what the tool does and the languages it builds packages for, each linking to its guide. */
+.home-hero { padding: 26px 0 52px; }
+.home-hero h1 { max-width: 880px; margin-bottom: 20px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+.home-hero .lede { margin-bottom: 20px; }
 .hero-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .hero-targets a { display: block; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); font-size: .88rem; font-weight: 600; text-decoration: none; }
 .hero-targets a:hover { border-color: var(--cyan); color: var(--cyan); }
@@ -165,7 +156,6 @@ code { overflow-wrap: anywhere; }
 .guide-links span { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; margin-top: 5px; }
 .not-found { min-height: 65vh; padding-top: 72px; }
 @media (max-width: 1150px) { .docs-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 30px; } .doc-outline { display: none; } .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 980px) { .home-hero { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
 	.site-main, .site-footer, .docs-layout { width: calc(100% - 28px); }
 	.site-main { padding-top: 28px; }
