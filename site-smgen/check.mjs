@@ -141,6 +141,9 @@ try
 	await plain.goto(url('/docs/lean/export-decisions/'));
 	assert(await plain.locator('article pre.shiki').count() > 0);
 	assert(await plain.locator('.doc-navigation nav').isVisible());
+	await plain.locator('.site-footer').getByRole('link', { name: 'Roadmap' }).click();
+	assert.equal(plain.url(), url('/roadmap/'));
+	assert.equal(await plain.locator('article h1').innerText(), 'Roadmap');
 	await plain.close();
 
 	for(const { slug, canonicalPage, packageAdapter } of demos)

@@ -98,6 +98,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <?php endif ?>
 <footer class="site-footer"><div><b>Lean Bridge</b><p>Turns a Lean library into packages for other languages.</p></div>
 <div class="footer-links"><a href="<?= $url('/docs/contributing/') ?>">Contributing</a>
+<a href="<?= $url('/roadmap/') ?>">Roadmap</a>
 <a href="<?= $url('/status/') ?>">Implementation status</a>
 <a href="<?= $url('/rss.xml') ?>">Docs RSS</a>
 <a href="<?= $url('/llms.txt') ?>">llms.txt</a>

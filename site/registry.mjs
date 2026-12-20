@@ -35,6 +35,13 @@ export const docPages = Object.freeze([
 		, group: 'Start'
 	}
 	, {
+		id: 'roadmap'
+		, route: '/roadmap/'
+		, source: 'docs/roadmap.md'
+		, title: 'Roadmap'
+		, group: 'Start'
+	}
+	, {
 		id: 'lean-author'
 		, route: '/docs/lean/'
 		, source: 'docs/lean-author-guide.md'

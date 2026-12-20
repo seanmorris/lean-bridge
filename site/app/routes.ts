@@ -29,6 +29,7 @@ export default [
 	, route("demos/lean-token-bucket", "routes/token-bucket.tsx")
 	, route("demos/lean-tutte", "routes/tutte.tsx")
 	, route("docs", "routes/guides/documentation.tsx")
+	, route("roadmap", "routes/guides/roadmap.tsx")
 	, route("docs/lean", "routes/guides/lean-author.tsx")
 	, route("docs/lean/setup", "routes/guides/lean-setup.tsx")
 	, route("docs/lean/first-component", "routes/guides/lean-first-component.tsx")
