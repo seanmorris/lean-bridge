@@ -48,7 +48,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page lru-cache-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-lru-cache">{"A cache has limited room. Request a resource and watch Lean move it to the front, or evict the entry you have left unused longest."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

@@ -87,7 +87,7 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <?= $breadcrumbs ?>
 <header class="page-intro"><h1>Demos</h1>
 <p class="lede"><?= count($site['demos']) ?> small applications, each calling a Lean module with proofs. Each page states what the application does and what Lean does, and shows the proof that Lean checked before the build. <?= $packaged ?> of them call their module through an npm package that Lean Bridge generated. Those pages also show the Lean source, the build command and the calling code.</p></header>
-<?php $path('gallery-path', 'path-title', 'How an application calls Lean'); ?>
+<?php $path('gallery-path', 'path-title', 'Calling Lean from an application'); ?>
 <div class="gallery-tools" hidden><label class="gallery-search">Find a demo<input type="search" placeholder="Algorithm or use case"></label>
 <div class="gallery-filters" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-filter="">All <span><?= count($site['demos']) ?></span></button>
 <?php foreach ($site['groups'] as $group): ?>

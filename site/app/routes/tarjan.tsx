@@ -51,7 +51,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page tarjan-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-tarjan">{"A dependency loop can involve a whole group of modules. Tarjan finds every group whose members can all reach one another. Collapse those groups to see the dependencies between them."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read it"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

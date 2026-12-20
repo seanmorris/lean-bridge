@@ -38,7 +38,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page flood-fill-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-flood-fill">{"Begin at "} <b> {"◎"} </b> {". Bright tiles are places the player can reach right now; dark rooms are cut off by walls or locked doors. Tell the solver which keys were found and watch the reachable world change."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read the demo"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

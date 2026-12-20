@@ -85,7 +85,7 @@
 .tutte-verdict b { color:#a8e6ce; font-size:14px; }.tutte-verdict span { color:var(--muted); font-size:13px; }
 .tutte-verdict.failed { background:#ff827d12; }.tutte-verdict.failed b { color:#ffb0a7; }
 .tutte-theorem { display:grid; grid-template-columns:1fr 2fr; gap:56px; margin:48px 0; }
-.tutte-theorem h2 { margin:0; font-size:36px; letter-spacing:-.04em; }
+.tutte-theorem h2 { margin:0; font-size:26px; letter-spacing:-.03em; }
 .tutte-theorem p:not(.eyebrow) { margin:0 0 16px; font-size:15px; line-height:1.7; color:var(--muted); }
 .tutte-theorem a { color:var(--accent); }
 @media(prefers-reduced-motion:reduce) { .tutte-page * { animation:none!important; transition:none!important; } }

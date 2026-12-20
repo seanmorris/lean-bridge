@@ -206,7 +206,7 @@ const ProofViewerMount = ({ artifactBase, config }: ProofViewerProps) => {
 		data-proof-core={config.core} data-proof-module={config.proof} data-proof-namespace={config.namespace}
 		data-proof-dependencies={config.dependencies.join(",")} data-comparator-theorem={config.comparator}
 		data-proof-theorems={config.theorems.join(",")}>
-		<div className="section-heading"><div><h2 id="proof-title">What Lean proved</h2>
+		<div className="section-heading"><div><h2 id="proof-title">Proved in Lean</h2>
 			<p className="proof-statement">{config.description}</p></div>
 		<div className="proof-theorems"><p>Theorems named in the build receipt</p>
 			<ul>{config.theorems.map(name => <li key={name}><code>{name.slice(name.lastIndexOf(".") + 1)}</code></li>)}</ul></div></div>
