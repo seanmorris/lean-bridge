@@ -17,8 +17,8 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const demoSlugs = new Set(demos.map(demo => demo.slug));
 const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
-	'packed-words.mjs',
-	'gallery-B-HxJaYv.wasm'
+	'packed-words.mjs'
+	, 'gallery-B-HxJaYv.wasm'
 	, 'gallery-eWKibnXT.mjs'
 	, 'package-bench.mjs'
 	, 'sha256.mjs'

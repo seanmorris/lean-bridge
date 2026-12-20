@@ -83,6 +83,10 @@ const edit = async (page, name) => {
 			await page.locator('#room-grid [data-tile="48"]').click();
 			await page.locator("#room-grid .door-requirement").first().click();
 			await page.locator("#room-grid .door-status").first().click();
+			// Manual reachability is a direct call. Auto-find prepares a graph
+			// lease on every restored visit, even with the benchmark offscreen.
+			await page.locator('[data-inventory="auto"]').click();
+			await page.locator('#next-actions [data-action="reset"]').waitFor();
 			break;
 		case "union-find":
 			await page.locator("#pause").evaluate(button => { if(!button.disabled) button.click(); });
@@ -149,6 +153,7 @@ const state = (page, name) => page.evaluate(name => {
 		case "flood-fill": return {
 			seed: text("#seed")
 			, room: text("#room-name")
+			, inventory: attribute('.inventory-mode[aria-checked="true"]', "data-inventory")
 			, keys: all("#keys button").map(node => node.getAttribute("aria-pressed"))
 			, tiles: all("#room-grid .tile").map(node => node.getAttribute("aria-label"))
 			, editor: attribute('.tool[aria-checked="true"]', "data-tool")
