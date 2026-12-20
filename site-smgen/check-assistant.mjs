@@ -19,7 +19,7 @@ export async function checkAssistant(browser, base, root, identity)
 	for(const path of prerenderPaths)
 	{
 		const html = await readFile(root + path + 'index.html', 'utf8');
-		assert.equal(html.includes('src="' + siteBase + '__smgen-assistant/loader.js"'), current.has(path), path);
+		assert.equal(html.split('src="' + siteBase + '__smgen-assistant/loader.js"').length - 1, 1, path);
 		if(current.has(path)) pages.set(siteBase + path.slice(1) + 'index.html', html);
 	}
 	const corpus = JSON.parse(await readFile(root + '/__smgen-assistant/corpus.json', 'utf8'));
@@ -69,6 +69,31 @@ export async function checkAssistant(browser, base, root, identity)
 	assert(requests.every(url => url.startsWith(base) && !url.includes('engine-worker')), 'Unexpected model request');
 	await frame.locator('#close').click();
 	await launcher.waitFor();
+	for(const route of ['', 'demos/', 'demos/lean-dijkstra/'])
+	{
+		await page.goto(base + route);
+		await launcher.waitFor({ timeout: 8000 });
+		assert.equal(await page.locator('iframe[title="Documentation assistant"]').count(), 0);
+	}
+	// Exercise a theme change in place, even on builds without a theme picker.
+	for(const [theme, ink, bg] of [
+		['light', 'rgb(9, 17, 31)', 'rgb(237, 247, 255)']
+		, ['dark', 'rgb(237, 247, 255)', 'rgb(9, 17, 31)']
+	]) {
+		await page.evaluate(({ theme, ink, bg }) => {
+			const root = globalThis.document.documentElement;
+			root.classList.remove('light', 'dark');
+			root.classList.add(theme);
+			root.style.setProperty('--ink', ink);
+			root.style.setProperty('--bg', bg);
+		}, { theme, ink, bg });
+		const colors = await launcher.evaluate(button => {
+			const style = globalThis.getComputedStyle(button);
+			const lotus = globalThis.getComputedStyle(button.querySelector('svg g'));
+			return [style.backgroundColor, style.color, lotus.fill, lotus.stroke];
+		});
+		assert.deepEqual(colors, [ink, bg, ink, bg], theme + ' assistant contrast');
+	}
 	await page.close();
 	console.log('Assistant:', pages.size, 'guides,', corpus.chunks.length, 'passages; model not started');
 }

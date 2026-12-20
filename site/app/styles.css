@@ -19,6 +19,14 @@ code { overflow-wrap: anywhere; }
 [id] { scroll-margin-top: 84px; }
 .skip-link { position: fixed; z-index: 30; top: -100px; left: 16px; background: var(--ink); color: var(--bg); padding: 10px 16px; }
 .skip-link:focus { top: 8px; }
+/* Invert the launcher, not the assistant panel. The loader adds its own
+   theme styles after the page stylesheet. */
+:root button[data-smgen-assistant-launcher] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  --smgen-lotus-fill: var(--ink);
+}
 .site-main, .site-footer { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }
 .site-main { padding-block: 44px 64px; }
 /* Home hero: what the tool does and the languages it builds packages for, each linking to its guide. */

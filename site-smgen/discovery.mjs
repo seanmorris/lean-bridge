@@ -70,6 +70,7 @@ export function discovery(route, page, { baseUrl, weight, dates })
 {
 	const fields = { title: page.title, route, toc: false, indexable: !page.legacy && page.kind !== 'missing' };
 	fields.noSearch = page.kind !== 'guide' || !fields.indexable;
+	// This controls the citation corpus, not the site-wide launcher.
 	fields.assistant = !fields.noSearch;
 	if(page.kind === 'missing') return fields;
 	const breadcrumbs = ancestors(route, page);

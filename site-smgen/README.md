@@ -69,9 +69,10 @@ not require an exact phrase. Results link only to the registered guide routes.
 
 ## Ask Lean Bridge
 
-Current guides use [smgen-assistant](https://github.com/seanmorris/smgen-assistant).
-The build reads the same Markdown as search after the renderer assigns final
-heading IDs. The corpus excludes legacy pages and demo workbenches. Configure
+Every page loads the [smgen-assistant](https://github.com/seanmorris/smgen-assistant)
+launcher. Its answers cite only current guides, even when opened from the
+home page, a demo, or a legacy page. The build reads the same Markdown as
+search after the renderer assigns final heading IDs. Configure
 the prompt and model in `.smgen-assistant.yaml`.
 
 On compatible WebGPU devices, open the assistant in the lower right to load

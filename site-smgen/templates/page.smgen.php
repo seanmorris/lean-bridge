@@ -105,9 +105,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <a href="<?= $url('/llms-full.txt') ?>" target="_blank" rel="noopener noreferrer">llms-full.txt</a>
 <a href="<?= $url('/build-identity.json') ?>" target="_blank" rel="noopener noreferrer">Build identity</a>
 <span id="build-identity">Source <?= $escape($site['revision']) ?></span></div></footer>
-<?php if ($meta['assistant']): ?>
 <script defer src="<?= $url('__smgen-assistant/loader.js') ?>"></script>
-<?php endif ?>
 </body>
 </html>
 <?php
