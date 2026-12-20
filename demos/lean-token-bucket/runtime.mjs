@@ -4,7 +4,8 @@
  * @file
  */
 
-const loadModule = () => import("./runtime/lean-token-bucket.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-token-bucket.mjs", import.meta.url);
 import { pack, unpack, some, session } from "../shared/packed-words.mjs";
 
 const MAX_UINT32 = 0xffff_ffff;

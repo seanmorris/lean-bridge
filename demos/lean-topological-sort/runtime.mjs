@@ -5,7 +5,8 @@
  */
 
 /** Load and initialize the generated package. */
-const loadModule = () => import("./runtime/lean-topological-sort.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-topological-sort.mjs", import.meta.url);
 import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 const validate = ({ vertexCount, edges }) => {

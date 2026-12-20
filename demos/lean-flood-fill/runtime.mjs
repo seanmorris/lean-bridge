@@ -5,7 +5,8 @@
  */
 
 /** Load and initialize the generated package. */
-const loadModule = () => import("./runtime/lean-flood-fill.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-flood-fill.mjs", import.meta.url);
 import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 const requireArray = (value, name, length) => {

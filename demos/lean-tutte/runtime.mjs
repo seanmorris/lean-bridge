@@ -3,7 +3,8 @@
  *
  * @file
  */
-const loadModule = () => import("./runtime/lean-tutte.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-tutte.mjs", import.meta.url);
 import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 /** Load the installed package. */

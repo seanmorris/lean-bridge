@@ -18,6 +18,7 @@ const demoSlugs = new Set(demos.map(demo => demo.slug));
 const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'packed-words.mjs'
+	, 'package-loader.mjs'
 	, 'gallery-B-HxJaYv.wasm'
 	, 'gallery-eWKibnXT.mjs'
 	, 'package-bench.mjs'

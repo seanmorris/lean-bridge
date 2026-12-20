@@ -4,7 +4,8 @@
  * @file
  */
 
-const loadModule = () => import("./runtime/lean-dinic.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-dinic.mjs", import.meta.url);
 import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 const HEADER_WORDS = 11;

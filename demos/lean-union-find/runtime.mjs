@@ -5,7 +5,8 @@
  */
 
 /** Load and initialize the generated package. */
-const loadModule = () => import("./runtime/lean-union-find.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-union-find.mjs", import.meta.url);
 import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 export const UNION = 0;

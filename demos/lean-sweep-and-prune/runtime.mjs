@@ -4,7 +4,8 @@
  * @file
  */
 
-const loadModule = () => import("./runtime/lean-sweep-and-prune.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-sweep-and-prune.mjs", import.meta.url);
 import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 export const MAX_BOXES = 1024;

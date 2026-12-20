@@ -3,7 +3,8 @@
  *
  * @file
  */
-const loadModule = () => import("./runtime/lean-dijkstra.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-dijkstra.mjs", import.meta.url);
 const littleEndian = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 
 // Keep the caller's snapshot across the asynchronous module load.

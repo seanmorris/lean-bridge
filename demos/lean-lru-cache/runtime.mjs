@@ -5,7 +5,8 @@
  */
 
 /** Load and initialize the generated package. */
-const loadModule = () => import("./runtime/lean-lru-cache.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-lru-cache.mjs", import.meta.url);
 import { pack, unpack, some, session } from "../shared/packed-words.mjs";
 
 const MAX_CAPACITY = 65_536;

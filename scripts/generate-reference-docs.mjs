@@ -69,7 +69,10 @@ const packageExports = async (root, demo, source) => {
 	const entry = ts.createSourceFile('runtime.mjs', source, ts.ScriptTarget.Latest, true);
 	assert.equal(entry.parseDiagnostics.length, 0);
 	if(demo.packageAdapter)
-		assert.equal(entry.statements[0].getText(entry), `const loadModule = () => import("./${file}");`);
+	{
+		assert.equal(entry.statements[0].getText(entry), 'import { packageLoader } from "../shared/package-loader.mjs";');
+		assert.equal(entry.statements[1].getText(entry), `const loadModule = packageLoader("./${file}", import.meta.url);`);
+	}
 	else
 	{
 		assert.equal(entry.statements.length, 1);

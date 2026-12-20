@@ -4,7 +4,8 @@
  * @file
  */
 
-const loadModule = () => import("./runtime/lean-a-star.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-a-star.mjs", import.meta.url);
 import { pack, unpack } from "../shared/packed-words.mjs";
 
 const MAX_NAT = 0x7fff_ffff;

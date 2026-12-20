@@ -48,17 +48,18 @@ try
 		{
 			await page.goto(fixture);
 			assert.equal(runtimeKind, "package");
-			// A failed ESM import stays rejected until reload creates a fresh registry.
+			// Concurrent callers must share one attempt, even when it fails.
 			const rejected = await page.evaluate(async url => {
 				const load = () => import(url).then(api => (api.ready ?? api.initRuntime)?.());
 				const results = await Promise.allSettled([load(), load()]);
 				return results.every(result => result.status === "rejected");
 			}, runtime);
-			assert(rejected && rejectedFetches > 0, slug);
+			assert(rejected && rejectedFetches === 1, slug);
 			failing = false;
-			await page.reload();
 			if(!packageAdapter)
 			{
+				// Direct re-exports need a fresh module registry; lazy adapters do not.
+				await page.reload();
 				const matched = await page.evaluate(async url => {
 					const workload = await import(url);
 					const bench = await workload.createBenchmark();
@@ -152,7 +153,7 @@ try
 			await page.evaluate(async () => { await globalThis.retryLoad(); });
 			assert.equal(successfulFetches, 1, `${slug}: successful initialization must remain cached`);
 			assert.deepEqual(errors, [], `${slug}: handled initialization failures must not escape as page errors`);
-			console.log(`Runtime retry passed: ${slug}, shared failed attempt, reload, compiled execution.`);
+			console.log(`Runtime retry passed: ${slug}, shared failure, in-page retry, compiled execution.`);
 		}
 		finally
 		{ await page.close(); }

@@ -4,7 +4,8 @@
  * @file
  */
 
-const loadModule = () => import("./runtime/lean-tarjan.mjs");
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-tarjan.mjs", import.meta.url);
 import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 const MAX_NAT = 0x7fff_ffff;
