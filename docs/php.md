@@ -15,7 +15,7 @@ The Alpha native package includes an extension, Lean runtime, and Composer libra
 
 ### Ordinary project packages
 
-Use PHP 8.2 or newer (below 9), NTS CLI on Linux x86-64 with glibc 2.38 or newer. PHP's FFI extension must be installed and enabled. The default `ffi.enable=preload` permits CLI use. This package path does not yet cover FPM, Apache, PHP's development server, ZTS or PHP-Wasm. [PHP FFI configuration](https://www.php.net/manual/en/ffi.configuration.php).
+Use PHP 8.2 or newer (below 9), NTS CLI on Linux x86-64 with glibc 2.38 or newer. PHP's FFI extension must be installed and enabled. The default `ffi.enable=preload` permits CLI use. This package path does not yet cover FPM, Apache, PHP's development server, ZTS, or PHP-Wasm. [PHP FFI configuration](https://www.php.net/manual/en/ffi.configuration.php).
 
 Authenticate your publisher's archive using [Use a prepared release](consume/receive-package.md). This example uses the Clover acceptance package. Put `example-clover-api-2.0.0-RC.1-linux-x86_64.zip` in a `releases/` directory. Use Composer 2 with its ZIP extension for the local artifact repository. Save this as `composer.json`:
 
@@ -52,15 +52,15 @@ if (echo_u32(42) !== 42
 echo '42; exact integers and copied arrays', PHP_EOL;
 ```
 
-Run `php main.php`. Expected output is `42; exact integers and copied arrays`. You do not need Lean, C headers, a package-specific extension or runtime paths. Keep the installed package directory intact; it can move with your application.
+Run `php main.php`. Expected output is `42; exact integers and copied arrays`. You do not need Lean, C headers, a package-specific extension, or runtime paths. Keep the installed package directory intact; it can move with your application.
 
-Ordinary native packages support pure functions over 19 primitive types, arrays, Lists, acyclic records, concrete copied variants, options, results and nested binary products. `Unit` is `null`, and `Char` is a UTF-8 string containing exactly one Unicode scalar. Fixed-width integers use PHP `int`, except `UInt64`, which uses `BigInteger`; `Nat`, `Int`, and `USize` use it too. `ISize` uses PHP `int`. Platform words follow the compiled Lean target: 64 bits for native PHP and 32 bits for PHP-Wasm. Composer installs the pinned `brick/math` 1.0.0 dependency. Use `Brick\Math\BigInteger::of` to construct exact integers. Lean Bridge accepts values up to 16,384 decimal digits. `Bytes::fromString` preserves arbitrary binary data. Arrays are consecutive-key lists, and records are final readonly classes. Results own independent copied values.
+Ordinary native packages support pure functions over 19 primitive types, arrays, Lists, acyclic records, concrete copied variants, options, results, and nested binary products. `Unit` is `null`, and `Char` is a UTF-8 string containing exactly one Unicode scalar. Fixed-width integers use PHP `int`, except `UInt64`, which uses `BigInteger`; `Nat`, `Int`, and `USize` use it too. `ISize` uses PHP `int`. Platform words follow the compiled Lean target: 64 bits for native PHP and 32 bits for PHP-Wasm. Composer installs the pinned `brick/math` 1.0.0 dependency. Use `Brick\Math\BigInteger::of` to construct exact integers. Lean Bridge accepts values up to 16,384 decimal digits. `Bytes::fromString` preserves arbitrary binary data. Arrays are consecutive-key lists, and records are final readonly classes. Results own independent copied values.
 
-Parameters use `mixed` with precise PHPDoc so generated checks can reject numeric coercion even in weak caller mode. Invalid types raise `TypeError`; range and conversion limits raise `ValueError`; native failures raise the package's `LeanBridgeError`. `Float32` rounds PHP floats to binary32; floating-point conversions preserve NaN classification, infinities and signed zero.
+Parameters use `mixed` with precise PHPDoc so generated checks can reject numeric coercion even in weak caller mode. Invalid types raise `TypeError`; range and conversion limits raise `ValueError`; native failures raise the package's `LeanBridgeError`. `Float32` rounds PHP floats to binary32; floating-point conversions preserve NaN classification, infinities, and signed zero.
 
 `BigInteger` is the standard Brick Math class. Its arithmetic methods work on returned values, and two Lean Bridge packages accept the same integer object. For example, `$large->plus(1)` returns another exact integer. For untrusted text, use `BigInteger::parse($text, allowedSyntax: [], maxDigits: 16384)` to bound parsing before calling Lean. See the [Brick Math API](https://github.com/brick/math/tree/1.0.0) and [installed integer checks](evidence/php-brick-math-20260918.md).
 
-Validation, PHP conversion and native copying each have a 16 MiB accounting limit. PHP lists count at least 32 bytes per element. These limits do not bound Lean working memory. `finally` releases native outputs after conversion errors. Compatible packages share one process runtime; post-fork calls and already loaded foreign Lean runtimes are rejected. Loading needs readable `/proc/self/maps` to detect foreign runtime mappings. See [installed PHP evidence](evidence/native-php-copied-20260915.md).
+Validation, PHP conversion, and native copying each have a 16 MiB accounting limit. PHP lists count at least 32 bytes per element. These limits do not bound Lean working memory. `finally` releases native outputs after conversion errors. Compatible packages share one process runtime; post-fork calls and already loaded foreign Lean runtimes are rejected. Loading needs readable `/proc/self/maps` to detect foreign runtime mappings. See [installed PHP evidence](evidence/native-php-copied-20260915.md).
 
 ### Let Lean call an application object
 
@@ -308,7 +308,7 @@ $result = repeat_call('hello', static fn(string $text): string => $text.'!');
 echo $result->await(), "\n"; // hello!!
 ```
 
-The future owns the callable until the operation settles or is cancelled. To
+The future owns the callable until the operation settles or is canceled. To
 revoke it sooner, wrap it in the package's `RetainedCallback` and call `close()`.
 A call already executing may finish; a later invocation throws `CallbackClosed`.
 A callback may call another export or await a different task. Do not await the
@@ -491,7 +491,7 @@ try {
 ```
 
 If a factory throws a typed error carrying a ticket, `$error->payload` owns a
-handle too. Close that handle when you finish inspecting it. Cancelling the
+handle too. Close that handle when you finish inspecting it. Canceling the
 operation while its callback is suspended discards a late reply; it does not
 deliver a ticket. See the [installed cross-package checks](evidence/php-retained-resource-loans-20261123.json).
 
@@ -544,7 +544,7 @@ The [native collection checks](evidence/php-native-collections-20260922.md) run
 this exact example from original offline-installed Composer packages, alongside
 nested arrays, all nineteen primitive field types and failure-cleanup probes.
 
-### Options, results and products
+### Options, results, and products
 
 Prepared native and PHP-Wasm packages generate the branch classes they need inside
 their public namespace:
@@ -573,15 +573,15 @@ failures throw `LeanBridgeError`. Success and error remain distinct even when
 their payload types match. Products preserve binary nesting: `(A × B) × C`
 is `[[$a, $b], $c]`, not a three-element array.
 
-`Some`, `Ok` and `Err` are final readonly classes. Their constructors accept one
+`Some`, `Ok`, and `Err` are final readonly classes. Their constructors accept one
 payload; each call validates that payload against the concrete Lean signature,
 including in weak caller mode. A wrapper does not make an arbitrary object
-payload deeply immutable. Returned arrays, records, buffers and wrappers own
+payload deeply immutable. Returned arrays, records, buffers, and wrappers own
 independent copies. Use `equals($other)` to compare generated values by their
 nested contents. PHP `===` compares object identity; `==` uses PHP's property
 comparison rules.
 
-These constructors compose with supported primitives, arrays, records and each
+These constructors compose with supported primitives, arrays, records, and each
 other. Type nesting stops at 32 levels; the existing conversion budgets apply.
 Both PHP transports also accept the [named variants](#named-copied-variants) below.
 Native packages also accept these types in [structured callbacks](#structured-callback-values).
@@ -598,7 +598,7 @@ A publisher may select one exact two-constructor Lean wrapper as a host-null
 projection. In that package only, the selected null constructor crosses as PHP
 `null`, while its value constructor crosses as the payload directly. Lean
 Bridge does not infer this behavior from a type name, an unsupported value, a
-proof, `Unit`, `Option.none`, an omitted argument or a default.
+proof, `Unit`, `Option.none`, an omitted argument, or a default.
 
 The package uses generated `None` and `Some` classes for every Lean `Option` so
 host null and option absence cannot collapse into the same PHP value:
@@ -626,7 +626,7 @@ $presentNull = optional_nullable(new Some(null)); // Option.some HostNull.null
 ```
 
 The same mapping applies to copied parameters, results, record fields,
-synchronous callback parameters and synchronous callback results in native PHP
+synchronous callback parameters, and synchronous callback results in native PHP
 and PHP-Wasm packages. Invalid branch objects or payloads reject before Lean
 entry, and a later valid call still works. A selected HostNull payload must have
 a PHP representation distinct from `null`; for example, a publisher cannot
@@ -634,7 +634,7 @@ project `HostNull Unit` through this direct representation.
 
 Publishers configure this projection with the exact Lean wrapper and constructor
 names in `hostProjections`; consumers do not configure it. The generated API,
-PHPDoc and package README show whether a prepared release uses the tagged Option
+PHPDoc, and package README show whether a prepared release uses the tagged Option
 representation.
 
 ### Named copied variants
@@ -667,7 +667,7 @@ callers receive the same type and range checks as strict callers. An empty case
 and a case containing `Unit` remain distinct.
 
 Payloads can contain all nineteen primitives and the admitted copied arrays,
-Lists, records, options, results, products and other variants. Returned values
+Lists, records, options, results, products, and other variants. Returned values
 have independent storage. Readonly properties cannot be reassigned; contained
 objects still follow their own PHP semantics. `===` compares object identity,
 and `==` applies PHP's comparison rules. Use `equals($other)` for exact nested
@@ -675,7 +675,7 @@ content comparison. PHP does not check match exhaustiveness.
 
 Native tags and union layouts stay private. The acyclic adapter uses a 32-level
 schema limit and separate 16 MiB conversion budgets. Native recursive packages
-use the limits below. Variants that carry resources use [resource-containing values](#resource-containing-values). Generic, indexed, proof-bearing and callable variant payloads need further support.
+use the limits below. Variants that carry resources use [resource-containing values](#resource-containing-values). Generic, indexed, proof-bearing, and callable variant payloads need further support.
 
 PHP-Wasm uses the same named cases with its 32-bit payload mappings. Inside
 PHP code loaded through the package's [installed descriptor](#ordinary-php-wasm-packages),
@@ -697,14 +697,14 @@ The embedded npm declarations and companion Composer package expose the same
 PHP API with startup or first-call loading. Invalid inputs reject before a lazy
 component loads. [Native PHP checks](evidence/php-native-variants-20260921.md)
 and [PHP-Wasm checks](evidence/php-wasm-variants-20260921.md) cover both source
-paths, all constructors, independent copied results and failure cleanup.
+paths, all constructors, independent copied results, and failure cleanup.
 
 ### Recursive values
 
 Native Composer and PHP-Wasm packages can expose recursive records and variant families.
 The generated classes keep their named fields and constructor identity. Calls
-accept shared acyclic subvalues, reject cycles and return independent copies.
-[Installed recursive acceptance](evidence/recursive-managed-acceptance-20260924.md) covers copied inputs, results and fields on ordinary Lean source and reviewed IR. PHP-Wasm also has
+accept shared acyclic subvalues, reject cycles, and return independent copies.
+[Installed recursive acceptance](evidence/recursive-managed-acceptance-20260924.md) covers copied inputs, results, and fields on ordinary Lean source and reviewed IR. PHP-Wasm also has
 [installed npm/Composer checks](contributing/testing.md#recursive-php-wasm-packages)
 and [separate conversion and cleanup tests](contributing/testing.md#recursive-php-wasm-conversions).
 
@@ -729,7 +729,7 @@ echo $longer->value->equals($input) ? 'one level longer' : 'unexpected', PHP_EOL
 
 Run `php recursive.php`. Composer handles Brick Math, and the package loads
 its compiled Lean libraries automatically. Recursive values can contain all
-nineteen primitive types, arrays, Lists, options, results and nested products.
+nineteen primitive types, arrays, Lists, options, results, and nested products.
 Aliases retain their target PHP values without extra wrappers.
 
 Calls allow 128 value levels and 262,144 visited values. Native copies and
@@ -751,14 +751,14 @@ Use `new SpineLeaf(BigInteger::of(7))` in the PHP-Wasm version of this example,
 after importing `Brick\Math\BigInteger`. `UInt32`, `UInt64`, `Int64`, `Nat`,
 `Int`, and `USize` use `BigInteger` on that 32-bit host. `ISize` uses a signed
 32-bit PHP integer. The graph API keeps the same 128-level and 262,144-visit
-limits, with separate 16 MiB PHP, Zend and native-copy accounting budgets.
+limits, with separate 16 MiB PHP, Zend, and native-copy accounting budgets.
 
 The [installed PHP-Wasm record](evidence/php-wasm-recursive-packages-20260924.md)
-covers direct and bundled npm descriptors, Composer applications, Node and
+covers direct and bundled npm descriptors, Composer applications, Node, and
 Chromium. [Independent rebuilds and shared-package checks](evidence/php-wasm-recursive-loading-20260924.md)
 reproduce the archives and verify one runtime across recursive and acyclic
 packages, including duplicate descriptors, conflicting builds, failed lazy
-loads and permanent retirement. [Compatibility checks](evidence/php-wasm-shared-regressions-20260924.md)
+loads, and permanent retirement. [Compatibility checks](evidence/php-wasm-shared-regressions-20260924.md)
 also run the original verifier and packager against fresh nonrecursive builds.
 Recursive copied values have installed checks across all seventeen profiles; see the [type reference](reference/types.md#recursive-copied-values).
 
@@ -767,7 +767,7 @@ Recursive copied values have installed checks across all seventeen profiles; see
 Native Composer and PHP-Wasm packages accept `List T` as consecutive-key PHP arrays and
 return independently copied arrays. Generated PHPDoc uses `list<T>`. Empty
 Lists, order, duplicates and nesting are preserved, including List fields in
-records and combinations with arrays, options, results and products.
+records and combinations with arrays, options, results, and products.
 
 For the native List acceptance package:
 
@@ -780,7 +780,7 @@ $nested = mix([[1, 2], [], [3]]);        // [[3], [], [2, 1]]
 
 `List` and `Array` retain distinct Lean and native types even though PHP uses
 arrays for both. Weak and strict callers get the same type and copy-budget
-checks. Associative arrays, sparse arrays, iterator objects and invalid elements
+checks. Associative arrays, sparse arrays, iterator objects, and invalid elements
 are rejected. Changing a result cannot change inputs or sibling results.
 The existing 32-level type and 16 MiB conversion limits apply.
 
@@ -798,7 +798,7 @@ the PHP 8.5 deprecation fix and repeated installed checks.
 
 ### Named copied aliases
 
-Native Composer and PHP-Wasm packages preserve Lean alias names, original targets
+Native Composer and PHP-Wasm packages preserve Lean alias names, original targets,
 and chains in installed metadata and API documentation. Callers pass ordinary
 PHP target values. Aliases do not create wrapper classes. Native packages use
 `binding-manifest.json`; PHP-Wasm packages also include a shared
@@ -820,7 +820,7 @@ print_r(reverse([1, 2, 1, 3]));       // [3, 1, 2, 1]
 ```
 
 For native PHP, run `php aliases.php`. Generated PHPDoc records the target types, such as `int`
-and `list<int>`. The `@lean-bridge-param`, `@lean-bridge-return` and
+and `list<int>`. The `@lean-bridge-param`, `@lean-bridge-return`, and
 `@lean-bridge-contract` annotations retain the original Lean names at API sites
 and record fields. Alias chains remain in the manifest, including aliases used
 only in return types.
@@ -843,7 +843,7 @@ either embedded declarations or Composer. Startup and first-call loading use
 the same declarations and target checks.
 
 Weak and strict callers receive the same checks: Nat requires a nonnegative
-`BigInteger`, integer ranges remain enforced, Unit uses `null` and Char requires
+`BigInteger`, integer ranges remain enforced, Unit uses `null`, and Char requires
 one Unicode scalar. Copied containers retain their target's ownership and
 conversion limits. The [native PHP](evidence/php-native-aliases-20260921.md) and
 [PHP-Wasm alias checks](evidence/php-wasm-aliases-20260921.md) cover both source
@@ -853,7 +853,7 @@ aliases through their resolved target type.
 ### Resource-containing values
 
 Native Composer and PHP-Wasm packages can expose resources inside records,
-variants, arrays, Lists, options, results, products and finite recursive values.
+variants, arrays, Lists, options, results, products, and finite recursive values.
 Install a native publisher's ZIP with the [same Composer setup](#ordinary-project-packages).
 For the [author example](publish/php.md#export-resource-containing-values), require
 `example/owned-values` version `1.0.0` and save this as `owned.php`:
@@ -896,7 +896,7 @@ independently closable wrapper; assigning a wrapper to another PHP variable does
 not. `close()` is idempotent, and calls through a closed wrapper fail. Close the
 resources contained in a result, including array elements and optional fields.
 Destruction and request shutdown provide fallback cleanup. Resource wrappers
-cannot be constructed, cloned or serialized by application code.
+cannot be constructed, cloned, or serialized by application code.
 
 Callback resources and Lean closures are borrowed for that callback invocation.
 Call `retain()` inside the callback to keep one afterward, as above. A borrowed
@@ -918,8 +918,8 @@ delivery.
 Records remain readonly, arrays and Lists use consecutive-key PHP arrays,
 `Option` uses `null` or `Some`, and `Except` uses `Ok` or `Err`. Aliases keep
 their underlying PHP values. The existing nineteen primitive mappings apply.
-Validation rejects cycles, foreign resource classes and invalid fields before
-native entry. Conversions allow 128 value levels, 262,144 visits and separate
+Validation rejects cycles, foreign resource classes, and invalid fields before
+native entry. Conversions allow 128 value levels, 262,144 visits, and separate
 16 MiB storage budgets; exact integers allow up to 16,384 decimal digits.
 
 Native packages require the main NTS CLI execution context. Calls from Fibers
@@ -931,7 +931,7 @@ For PHP-Wasm, install the publisher's npm component and runtime archives using
 the [descriptor setup](#ordinary-php-wasm-packages). The companion Composer ZIP
 is optional. Run the same PHP operations inside that interpreter, using its
 descriptor's autoloader or your mounted Composer autoloader. No FFI extension,
-GMP extension or native-library paths are needed. The target's 32-bit integer
+GMP extension, or native-library paths are needed. The target's 32-bit integer
 mappings apply inside records and callbacks as well as at top level.
 
 Load any lazy peer package before a callback first calls it, or register its
@@ -1005,7 +1005,7 @@ remain PHP values, but their consumed resource fields are no longer usable.
 A publisher can tie a function's result to an input's lifetime in native PHP or
 PHP-Wasm. In those
 packages, resource-containing results return a `Value`, including empty arrays,
-empty Lists and `None`. Use `get()` to access the PHP payload. Anchored and
+empty Lists, and `None`. Use `get()` to access the PHP payload. Anchored and
 consuming parameters take the whole `Value`; ordinary borrowed parameters take
 its payload.
 
@@ -1061,7 +1061,7 @@ values have equal `hashCode()` results. Expired values reject both operations.
 Resource `sameIdentity()` compares the underlying Lean identity, not PHP object
 identity or resource fields.
 
-`copy_value($payload)` infers nominal record, variant and resource types. For
+`copy_value($payload)` infers nominal record, variant, and resource types. For
 containers, select a declared function result with
 `copy_value([], resultOf: 'echo_array')`, or a parameter with
 `copy_value([], parameterOf: ['bundle', 2])`. A parameter selector also accepts
@@ -1202,16 +1202,16 @@ try {
 }
 ```
 
-The returned `LeanClosure` is invokable with exactly its declared positional arguments. `close()` is idempotent; `isClosed()` reports closure. Saved callable aliases share its lifetime and reject calls after closing. Destruction releases abandoned closures, but `finally` gives deterministic cleanup. You cannot construct, clone or serialize a Lean closure.
+The returned `LeanClosure` is invokable with exactly its declared positional arguments. `close()` is idempotent; `isClosed()` reports closure. Saved callable aliases share its lifetime and reject calls after closing. Destruction releases abandoned closures, but `finally` gives deterministic cleanup. You cannot construct, clone, or serialize a Lean closure.
 
-Callbacks accept one to sixteen arguments with primitive, acyclic copied or [finite recursive payloads](#recursive-callback-values). Their PHPDoc states the signature, and the bridge validates inputs and results in weak and strict callers. `Nat`, `Int`, `UInt64` and native `USize` remain `Brick\Math\BigInteger`. Unit uses `null`, including a callback with a `void` return. Callback arguments are independent copies. The callback itself is borrowed for one synchronous call; Lean cannot invoke it afterward. Exceptions return as the same `Throwable`, preserving its trace and previous exception. Later callbacks in a failed call do not run.
+Callbacks accept one to sixteen arguments with primitive, acyclic copied, or [finite recursive payloads](#recursive-callback-values). Their PHPDoc states the signature, and the bridge validates inputs and results in weak and strict callers. `Nat`, `Int`, `UInt64`, and native `USize` remain `Brick\Math\BigInteger`. Unit uses `null`, including a callback with a `void` return. Callback arguments are independent copies. The callback itself is borrowed for one synchronous call; Lean cannot invoke it afterward. Exceptions return as the same `Throwable`, preserving its trace and previous exception. Later callbacks in a failed call do not run.
 
-Reference parameters, reference returns and generators reject. Creation and invocation require the main NTS CLI execution context; calls from a Fiber reject. A Fiber can close a closure. Close defers native release until an active call returns. Start a fresh process after fork. Each native adapter permits 64 nested calls per thread, and the shared runtime permits 4,096 closure identities. Existing conversion limits still apply. [Resource-containing callbacks](#resource-containing-values) use the explicit ownership profile; tasks and worker callbacks use [await a Lean task or iterate a stream](#await-a-lean-task-or-iterate-a-stream). See the [installed native PHP callable checks](evidence/php-callables-20260919.md).
+Reference parameters, reference returns, and generators reject. Creation and invocation require the main NTS CLI execution context; calls from a Fiber reject. A Fiber can close a closure. Close defers native release until an active call returns. Start a fresh process after fork. Each native adapter permits 64 nested calls per thread, and the shared runtime permits 4,096 closure identities. Existing conversion limits still apply. [Resource-containing callbacks](#resource-containing-values) use the explicit ownership profile; tasks and worker callbacks use [await a Lean task or iterate a stream](#await-a-lean-task-or-iterate-a-stream). See the [installed native PHP callable checks](evidence/php-callables-20260919.md).
 
 ### Structured callback values
 
 Native Composer and PHP-Wasm packages accept arrays, Lists, options, results, products,
-acyclic records, variants and concrete copied aliases in callbacks and returned
+acyclic records, variants, and concrete copied aliases in callbacks and returned
 functions. They use the same PHP values as ordinary arguments and results.
 
 For the structured acceptance package, save this as `structured.php` beside
@@ -1245,7 +1245,7 @@ Run `php structured.php`. It prints `copied` and `Some None`. The closure keeps
 its captured copy; later changes to the original array do not change it.
 Callback inputs and replies also have independent storage. Original PHP
 exceptions survive native cleanup, and a failed call does not prevent the next
-valid call. Separate validation, PHP conversion and native-copy budgets each
+valid call. Separate validation, PHP conversion, and native-copy budgets each
 account for at most 16 MiB; the PHP budgets include callback replies for the
 enclosing call. These are conversion limits, not total process-memory limits.
 
@@ -1291,7 +1291,7 @@ try {
 }
 ```
 
-Run `php recursive-callbacks.php`. It prints `42`, `20` and `42` on separate
+Run `php recursive-callbacks.php`. It prints `42`, `20`, and `42` on separate
 lines. The callback receives an independent tree. The returned function owns
 its captured copy until you close it or PHP destroys it.
 
@@ -1299,7 +1299,7 @@ For PHP-Wasm, run the same file inside the [Node or browser host](#ordinary-php-
 with the companion Composer package installed. The npm-only descriptor also
 loads the same public API; omit the Composer `require` when using that descriptor.
 Use the [32-bit PHP mappings](#type-conversions) throughout the tree, including
-`BigInteger` for `UInt32`, `UInt64`, `Int64`, `Nat`, `Int` and `USize`.
+`BigInteger` for `UInt32`, `UInt64`, `Int64`, `Nat`, `Int`, and `USize`.
 
 Recursive conversion allows at most 128 levels and 262,144 visited values, with
 separate 16 MiB host and native accounting budgets. Replies share the enclosing
@@ -1310,14 +1310,14 @@ copied PHP values remain usable. The [closure lifetime rules](#native-callbacks-
 apply here too. The [installed native callback checks](evidence/php-recursive-callables-20260926.md)
 cover both source paths and weak and strict callers. The
 [installed PHP-Wasm checks](evidence/php-wasm-recursive-callables-20260926.md)
-cover Node, Composer autoloading and Chromium with startup and lazy loading.
+cover Node, Composer autoloading, and Chromium with startup and lazy loading.
 PHP-Wasm uses a private
 Zend resource for each owned function, so its 64-bit identity never passes
 through a 32-bit PHP integer. Its borrowed callback identities expire with the
 call and cannot be reused after exhaustion.
 
 For native PHP and PHP-Wasm, a synchronous host callback whose signature
-contains `Fin`, a selected `Subtype` or a checked record must be wrapped with
+contains `Fin`, a selected `Subtype`, or a checked record must be wrapped with
 the generated namespace's `with_recovery($callback, $value)` function. A checked-record recovery is the
 generated proof-free readonly value object. The package validates the callable
 and the recovery's exact result shape before application execution. Lean uses
@@ -1344,7 +1344,7 @@ source and independently reviewed IR packages.
 ### Refinement support and entry measurements
 
 The support statements on this page come from unmodified prepared packages.
-Those packages contain the generated checks that enforce `Fin`, `Subtype` and
+Those packages contain the generated checks that enforce `Fin`, `Subtype`, and
 checked-record contracts, but they do not contain diagnostic entry counters.
 
 [Hosted entry probes](evidence/php-wasm-entry-hosted-20261025/index.json) cover 30 ordinary/reviewed routes in 27 retained artifacts, plus the aggregate verifier artifact, at producer `a003269808c43a2a3a509a23c8a8ab8def07b610`. The archive checker reconstructs the original artifacts and sources and reruns all thirty route verifiers. The 24 copied, owned and indexed routes count validator, constructor, adapter and Lean-source entries; six callback routes record callback control totals for Fin, selected Subtype and checked-record families. These separate instrumented fixture packages leave unmodified prepared packages and their supported types unchanged. The [promotion workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/php-wasm-refinement-entry-promotion.yml) defines the complete matrix.
@@ -1359,12 +1359,12 @@ Top-level parameters and results are supported, including inside `Array`, `List`
 
 Both ordinary-source and independently reviewed native PHP packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. The [hosted product and field checks](evidence/fin-native-hosted-20261010/receipt.json) exercise those shapes through installed Composer packages. These reports do not add PHP-Wasm or Fin callback coverage.
 
-The separate [scalar entry-counter receipt](evidence/php-fin-dispatch-20261008/receipt.json) records ordinary-source and reviewed-IR native PHP Composer packages after source removal, offline installation and relocation. Rejected `mirror`, `impossible` and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,028 checks on PHP 8.2.33 with FFI on x86-64 Linux and a glibc 2.36 package floor. An `LD_PRELOAD` interposer counted the entries without changing the installed package. It covers these top-level scalar calls, not nested refinements, PHP-Wasm or other platforms.
+The separate [scalar entry-counter receipt](evidence/php-fin-dispatch-20261008/receipt.json) records ordinary-source and reviewed-IR native PHP Composer packages after source removal, offline installation and relocation. Rejected `mirror`, `impossible`, and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,028 checks on PHP 8.2.33 with FFI on x86-64 Linux and a glibc 2.36 package floor. An `LD_PRELOAD` interposer counted the entries without changing the installed package. It covers these top-level scalar calls, not nested refinements, PHP-Wasm or other platforms.
 
 ### Bounded integers in PHP-Wasm
 
 PHP-Wasm plain copied packages preserve `Fin` bounds in scalar parameters and
-results, `Array`, `List`, `Option`, pairs, active `Except` branches and copied
+results, `Array`, `List`, `Option`, pairs, active `Except` branches, and copied
 record/variant fields. Use `Brick\Math\BigInteger`, including for bounds wider
 than 64 bits. Empty arrays and lists of `Fin 0`, and `none` for `Option (Fin 0)`,
 are valid; a present `Fin 0` value is rejected. Both weak and strict callers
@@ -1376,7 +1376,7 @@ execute seven scalar exports with 2,028 checks and twelve container exports with
 each run in twelve Node/Chromium configurations. These separate runs use
 Node 22.23.2, Chromium 152.0.7977.75, PHP 8.4.1 and php-wasm 0.1.0. They cover
 direct and nested containers, `Fin 0`, bounds wider than 64 bits, invalid
-element positions, unchanged inputs and repeated rejection/recovery. Six
+element positions, unchanged inputs, and repeated rejection/recovery. Six
 fresh-Lean checks reject altered or omitted review bounds before producing a package.
 
 The [ordinary](evidence/php-wasm-fin-20261008/receipt.json) and
@@ -1386,7 +1386,7 @@ runs in eight Node configurations (embedded or Composer, startup or lazy,
 weak or strict) and four Chromium bundled configurations. These runs use
 Node 22.23.3, Chromium 154.0.8037.57, PHP 8.4.1 and php-wasm 0.1.0.
 Those earlier fixtures do not execute bare top-level `Fin` or direct
-`Array (Fin n)`, `List (Fin n)` or `Option (Fin n)` exports.
+`Array (Fin n)`, `List (Fin n)`, or `Option (Fin n)` exports.
 Source-dispatch counters were not measured in these unmodified package runs.
 The separate instrumented matrix described above measures named fixture entries
 without changing the consumer packages. Refined callbacks use `with_recovery` as described under [recursive callback values](#recursive-callback-values), and refinements inside recursive graphs are described under [checked values](#checked-values). Owned transports have the acceptance stated under [owned checked records](#owned-checked-records).
@@ -1401,7 +1401,7 @@ constructor. Results contain copied payloads with proofs erased.
 
 The [installed checked-record tests](evidence/checked-record-native-promotion-20261011.md)
 cover ordinary-source and independently reviewed packages, including packages
-that only return checked records. They test `Interval`, `Sized 3` and
+that only return checked records. They test `Interval`, `Sized 3`, and
 `Bounded 0 101`.
 
 The [closed value-index archive](evidence/checked-record-value-index-php-promotion-20261019.md)
@@ -1410,7 +1410,7 @@ values on the same native-PHP path. `Brick\Math\BigInteger` carries Nat payload
 fields; the index remains authenticated Lean metadata rather than a PHP field.
 
 The [nested checked-record archive](evidence/nested-checked-record-php-20261016/index.json)
-adds the acyclic `Packet`, `Holder` and `ChoicePacket` forms. The nested `Packet`
+adds the acyclic `Packet`, `Holder`, and `ChoicePacket` forms. The nested `Packet`
 contains a `Fin 10` digit and a checked `Nat` word, both represented by
 `Brick\Math\BigInteger`. Installed packages check direct and repeated inputs,
 arrays, lists, options, products, both `Except` branches, `Holder::packet`, and
@@ -1425,7 +1425,7 @@ x64/glibc 2.36. Invalid nested fields preserve the complete PHP object graph,
 and a later valid call succeeds. [Inherited checked-record acceptance](evidence/inherited-checked-record-promotion-20261018.md)
 separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in native PHP on both source routes. The retained full and result-only Composer packages preserve aliases, arrays, options and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free readonly objects. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain separate work. Consumer PHP source remains required at runtime.
+The [recursive checked-record acceptance](evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in native PHP on both source routes. The retained full and result-only Composer packages preserve aliases, arrays, options, and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free readonly objects. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain separate work. Consumer PHP source remains required at runtime.
 These results apply to native PHP, not PHP-Wasm.
 The [native PHP recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-php.yml)
 rebuilds all four selections on Ubuntu 24.04.
@@ -1460,7 +1460,7 @@ check parameters and results, while standalone result-only packages expose
 only proof-free results.
 
 The [nested checked-record archive](evidence/nested-checked-record-php-wasm-20261016/index.json)
-adds the acyclic `Packet`, `Holder` and `ChoicePacket` forms. The nested `Packet`
+adds the acyclic `Packet`, `Holder`, and `ChoicePacket` forms. The nested `Packet`
 contains a `Fin 10` digit and checked `Nat` word represented by
 `Brick\Math\BigInteger`. Installed packages check direct and repeated inputs,
 arrays, lists, options, products, both `Except` branches, `Holder::packet`, and
@@ -1478,7 +1478,7 @@ Consumer PHP source remains required at runtime. [Inherited checked-record
 acceptance](evidence/inherited-checked-record-promotion-20261018.md) separately
 covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in PHP-Wasm on both source routes. The retained full and result-only Composer, component and shared-runtime packages preserve aliases, arrays, options and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free readonly objects. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain separate work. These runs do not establish other PHP or browser versions.
+The [recursive checked-record acceptance](evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in PHP-Wasm on both source routes. The retained full and result-only Composer, component and shared-runtime packages preserve aliases, arrays, options, and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free readonly objects. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain separate work. These runs do not establish other PHP or browser versions.
 The [PHP-Wasm recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-php-wasm.yml)
 rebuilds all four Node/Chromium selections on Ubuntu 24.04.
 
@@ -1487,7 +1487,7 @@ rebuilds all four Node/Chromium selections on Ubuntu 24.04.
 Reviewed native PHP packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,024 checks in weak and strict PHP callers, including
-constructor selection, normalization, rejection recovery and replay after moving
+constructor selection, normalization, rejection recovery, and replay after moving
 the installed package. Errors use the reviewed parameter names. These runs did
 not measure dispatch counts or establish nested and callback Subtypes.
 
@@ -1505,7 +1505,7 @@ The [installed PHP-Wasm Subtype checks](evidence/php-wasm-subtype-installed-2026
 run twelve exports in twelve Node/Chromium configurations per source route, with
 2,024 checks in each execution. They cover weak/strict PHP, embedded/Composer
 Node loading, bundled Chromium loading, startup/lazy loading, rejection recovery,
-input preservation and two constructor choices for one generic function. These
+input preservation, and two constructor choices for one generic function. These
 local runs use Node 22.23.2, Chromium 152.0.7977.75 and PHP 8.4.1 on wasm32.
 Constructor and dispatch counts were not measured in these unmodified package
 runs. The separate instrumented matrix described above measures named fixture
@@ -1517,17 +1517,17 @@ PHP-Wasm copied-graph packages also accept selected `Subtype` constructors and
 all `Fin` leaves before running any selected constructor. It checks only the
 active variant case and every present occurrence in arrays and options. A
 rejection names the actual path, such as
-`arg0[1]?.node.tail.node.value`, preserves the caller's graph and leaves the
+`arg0[1]?.node.tail.node.value`, preserves the caller's graph, and leaves the
 runtime available for another call. Recursive results project the base values
 without asking the caller for a constructor.
 
 The [recursive installed checks](evidence/recursive-subtype-php-wasm-20261015.md)
 compile ordinary and independently reviewed Lean, reproduce the npm component,
 npm shared runtime and Composer API, remove the author roots, install offline,
-relocate the installed trees and run startup and lazy weak/strict callers in
+relocate the installed trees, and run startup and lazy weak/strict callers in
 Node and Chromium. The fixture covers two constructor choices for one recursive
 type, normalization, a late nested rejection, a shared input subgraph, inactive
-branches, mixed `Fin 3`, caller preservation, recovery and a constructor-free
+branches, mixed `Fin 3`, caller preservation, recovery, and a constructor-free
 recursive result. Refined callbacks use `with_recovery` as described under [recursive callback values](#recursive-callback-values). Owned graph values remain unsupported.
 
 ### Ordinary PHP-Wasm packages
@@ -1557,7 +1557,7 @@ The Lean workers run in a separate, shared Wasm heap. In a browser, serve the ap
 
 #### Let Lean call methods on your PHP objects
 
-If the package imports a PHP class, its namespace exposes `withHosts()` instead of free functions. Pass the application class that implements each imported name. The generated binding checks its constructors, methods and properties when you open it. Use the same npm descriptor and optional Composer autoloader as for a task package.
+If the package imports a PHP class, its namespace exposes `withHosts()` instead of free functions. Pass the application class that implements each imported name. The generated binding checks its constructors, methods, and properties when you open it. Use the same npm descriptor and optional Composer autoloader as for a task package.
 
 ```php
 use Brick\Math\BigInteger;
@@ -1719,13 +1719,13 @@ closures. You can still close those closures and read ordinary PHP values
 copied out earlier. To resume, create a fresh PHP-Wasm instance. See the
 [two-package failure and cleanup checks](evidence/php-wasm-io-callback-failures-20261123.md).
 
-Use `php-wasm` 0.1.0 with PHP 8.4's default variant, hosted in Node 22 or Chromium. Obtain the publisher's archives, `package-set-receipt.json`, and its `.json.sha256` sidecar through your trusted release channel. [Verify the package set](consume/receive-package.md#verify-a-local-package-set) before installation. It contains two npm archives, one component and its shared runtime, plus a companion Composer ZIP. No Lean tools, PHP headers or Emscripten installation are needed.
+Use `php-wasm` 0.1.0 with PHP 8.4's default variant, hosted in Node 22 or Chromium. Obtain the publisher's archives, `package-set-receipt.json`, and its `.json.sha256` sidecar through your trusted release channel. [Verify the package set](consume/receive-package.md#verify-a-local-package-set) before installation. It contains two npm archives, one component and its shared runtime, plus a companion Composer ZIP. No Lean tools, PHP headers, or Emscripten installation are needed.
 
 The npm descriptor includes Brick Math 1.0.0 and loads its classes automatically. No Composer installation or GMP/BCMath extension is required. A Composer application uses the generated package's exact `brick/math` dependency instead. Include dependencies in your application lockfile; offline Composer installs need that locked dependency in their repository or cache.
 
-Options, results and nested products use the [same public PHP types](#options-results-and-products) as native packages. They compose with all nineteen primitives, arrays and copied records. The 32-bit integer mappings still apply inside every payload: for example, `Option UInt32` accepts `new Some(BigInteger::of('4294967295'))`. Weak-mode callers do not coerce integers, strings or branch values. Validation, Zend conversion and native copying each have a 16 MiB accounting limit; PHP array elements count at least 32 bytes. The adapter releases native output owners on conversion errors and PHP bailouts.
+Options, results, and nested products use the [same public PHP types](#options-results-and-products) as native packages. They compose with all nineteen primitives, arrays, and copied records. The 32-bit integer mappings still apply inside every payload: for example, `Option UInt32` accepts `new Some(BigInteger::of('4294967295'))`. Weak-mode callers do not coerce integers, strings, or branch values. Validation, Zend conversion, and native copying each have a 16 MiB accounting limit; PHP array elements count at least 32 bytes. The adapter releases native output owners on conversion errors and PHP bailouts.
 
-PHP-Wasm also accepts synchronous primitive, [structured](#structured-callback-values) and [recursive callbacks](#recursive-callback-values), and returns invokable `LeanClosure` objects with `close()` and `isClosed()`. Use the same lifetime rules as native PHP. On this 32-bit target, `UInt32`, `UInt64`, `Int64`, `Nat`, `Int` and `USize` use `Brick\Math\BigInteger`; `ISize` uses PHP `int` in -2147483648..2147483647. Callback arguments and results use those same types, including inside copied payloads. For example, a `UInt32 → UInt32` callback can be `fn(BigInteger $value) => $value->plus(1)`.
+PHP-Wasm also accepts synchronous primitive, [structured](#structured-callback-values) and [recursive callbacks](#recursive-callback-values), and returns invokable `LeanClosure` objects with `close()` and `isClosed()`. Use the same lifetime rules as native PHP. On this 32-bit target, `UInt32`, `UInt64`, `Int64`, `Nat`, `Int`, and `USize` use `Brick\Math\BigInteger`; `ISize` uses PHP `int` in -2147483648..2147483647. Callback arguments and results use those same types, including inside copied payloads. For example, a `UInt32 → UInt32` callback can be `fn(BigInteger $value) => $value->plus(1)`.
 
 `Fin` callback values retain their exact bounds. Checked records cross callback
 boundaries as generated proof-free value objects, with each occurrence's
@@ -1736,12 +1736,12 @@ reply, and never returns the recovery as successful output. A returned
 `LeanClosure` validates refined inputs before its body and remains usable after
 rejection. The [hosted promotion](evidence/callback-refinements-php-wasm-promotion-20261023.md)
 records the exact package and execution boundary. These rules apply to
-synchronous copied-value callbacks; retained, asynchronous, open-dependent and
+synchronous copied-value callbacks; retained, asynchronous, open-dependent, and
 recursive refined callbacks remain outside the profile.
 
 The private Zend adapter preserves callback `Throwable` identity after Lean cleanup and owns returned functions through PHP resources. It keeps nested reply storage alive until Lean finishes copying it. Closing a function releases its native state; destruction provides a fallback. Keep functions within their originating PHP instance and close them before disposing that instance. The pinned PHP-Wasm host cannot start Fibers; use the main execution context. Resource-containing payloads use the [explicit ownership profile](#resource-containing-values). This synchronous profile does not deliver results asynchronously; see [await a task in PHP-Wasm](#await-a-task-in-php-wasm). [Primitive callable checks](evidence/php-wasm-callables-20260919.md) and [structured callable checks](evidence/php-wasm-structured-callables-20260925.md) cover both source paths and loading modes.
 
-`exit` ends the current PHP request. Before running PHP again, call `await php.refresh()`, require the package's autoloader again and recreate PHP values and closures. A zero return code from `php.run()` after `exit` does not by itself show that another program executed.
+`exit` ends the current PHP request. Before running PHP again, call `await php.refresh()`, require the package's autoloader again, and recreate PHP values and closures. A zero return code from `php.run()` after `exit` does not by itself show that another program executed.
 
 Install the two npm `.tgz` files from your release directory along with the host:
 
@@ -1786,7 +1786,7 @@ Run `node main.mjs`. Expected output is `4294967295`. Register every component i
 #### Arrays and records on wasm32
 
 PHP-Wasm uses the same consecutive-key arrays and final readonly record classes
-as native PHP. `UInt32`, `UInt64`, `Int64`, `Nat`, `Int` and `USize` values use
+as native PHP. `UInt32`, `UInt64`, `Int64`, `Nat`, `Int`, and `USize` values use
 `Brick\Math\BigInteger`, including array elements and record fields. `ISize`
 uses a 32-bit PHP integer. The generated record keeps its original Lean property
 names; keyword class names gain an underscore, such as `Empty_`.
@@ -1810,8 +1810,8 @@ $copy = new Collections\Pair(BigInt::of(42), $pair->second);
 echo $pair->equals($copy) && $pair->hashCode() === $copy->hashCode() ? 'equal' : 'different', PHP_EOL;
 ```
 
-The output is `[[],["3","2","1"]]`, `3`, `42` and `equal`, each on its own line.
-Returned arrays, records and byte buffers own independent copies. Use `equals`
+The output is `[[],["3","2","1"]]`, `3`, `42`, and `equal`, each on its own line.
+Returned arrays, records, and byte buffers own independent copies. Use `equals`
 for nested value comparison and `hashCode` for value-based lookups. PHP's `==`
 and `===` retain their built-in meanings. NaNs compare equal; signed zeros differ.
 Comparison and hashing enforce the same 32-level and 16 MiB limits described
@@ -1932,11 +1932,11 @@ These mappings apply to ordinary copied packages. The Alpha tables later on this
 
 | Lean type | PHP-Wasm value | Rules |
 | --- | --- | --- |
-| `Unit` | `null` | Arguments, results and fields |
+| `Unit` | `null` | Arguments, results, and fields |
 | `Bool` | `bool` | No integer coercion |
 | `UInt8`, `UInt16`, `Int8`, `Int16`, `Int32` | `int` | Exact width and range checks |
 | `UInt32`, `UInt64`, `Int64`, `Nat`, `Int` | `Brick\Math\BigInteger` | Canonical decimal input; exact values across the 32-bit host boundary |
-| `Float32`, `Float` | `float` | Binary32 rounding for `Float32`; NaN, infinities and signed zero preserved |
+| `Float32`, `Float` | `float` | Binary32 rounding for `Float32`; NaN, infinities, and signed zero preserved |
 | `String` | `string` | Valid UTF-8, including embedded NUL |
 | `ByteArray` | Generated `Bytes` | Arbitrary binary data |
 | `Array T` | PHP list | Consecutive keys; recursively checked copied elements |
@@ -1944,15 +1944,15 @@ These mappings apply to ordinary copied packages. The Alpha tables later on this
 
 Invalid types raise `TypeError`; out-of-range values and conversion limits raise `ValueError`. Native conversion failures raise the package's `LeanBridgeError`. Converted input and output have separate 16 MiB accounting limits; those limits do not bound Lean's working memory.
 
-Use `Brick\Math\BigInteger::of` for every `UInt32`, `UInt64`, `Int64`, `Nat` and `Int` argument, including small values. Numeric PHP strings, integers and floats are not substitutes. Brick normalizes the number; Lean Bridge checks its canonical value and limits it to 16,384 decimal digits. Use quoted decimal strings for values above `PHP_INT_MAX`, never PHP floating-point literals. The same mapping applies to array elements and record fields, with `strict_types` either enabled or disabled.
+Use `Brick\Math\BigInteger::of` for every `UInt32`, `UInt64`, `Int64`, `Nat`, and `Int` argument, including small values. Numeric PHP strings, integers, and floats are not substitutes. Brick normalizes the number; Lean Bridge checks its canonical value and limits it to 16,384 decimal digits. Use quoted decimal strings for values above `PHP_INT_MAX`, never PHP floating-point literals. The same mapping applies to array elements and record fields, with `strict_types` either enabled or disabled.
 
-The [installed boundary checks](evidence/php-wasm-primitive-boundaries-20260918.md) cover both halves of `UInt32`, signed bounds, values beyond JavaScript's exact-number range, and large `Nat`/`Int` values. They also check floating-point rounding, signed zero, NaN classification, Unicode, embedded NUL and arbitrary bytes in Node and Chromium. The [Alpha example API](#alpha-example-api) uses the same `BigInteger` representation for its `UInt32` resources, callbacks and returned functions.
+The [installed boundary checks](evidence/php-wasm-primitive-boundaries-20260918.md) cover both halves of `UInt32`, signed bounds, values beyond JavaScript's exact-number range, and large `Nat`/`Int` values. They also check floating-point rounding, signed zero, NaN classification, Unicode, embedded NUL, and arbitrary bytes in Node and Chromium. The [Alpha example API](#alpha-example-api) uses the same `BigInteger` representation for its `UInt32` resources, callbacks, and returned functions.
 
 #### Use the companion Composer API
 
 Install the matching Composer ZIP using the [artifact-repository setup](#ordinary-project-packages), with its own coordinate, `example/willow-php-wasm:2.0.0-RC.1`. When Composer runs on a native host, set `config.platform.php` to `8.4.1` for this Wasm application. Use the npm descriptor's `extensions` export in `sharedLibs`, mount your installed `vendor/` directory into the PHP virtual filesystem, then require that mounted `vendor/autoload.php`. The default descriptor already supplies the PHP files and needs no Composer install; do not preload a second copy.
 
-For first-call loading, import `lazy` and pass `lazy.extensions` in `dynamicLibs` instead. The [installed tests](evidence/php-wasm-lazy-20260915.md) execute both loading modes with embedded PHP files, Composer autoloading and Vite-bundled assets in Node. Chromium executes bundled PHP sources in both modes.
+For first-call loading, import `lazy` and pass `lazy.extensions` in `dynamicLibs` instead. The [installed tests](evidence/php-wasm-lazy-20260915.md) execute both loading modes with embedded PHP files, Composer autoloading, and Vite-bundled assets in Node. Chromium executes bundled PHP sources in both modes.
 
 ## Native PHP
 
@@ -2287,15 +2287,15 @@ The copied-package examples above use exact `BigInteger` values where PHP-Wasm's
 
 ### Arrays of generic records
 
-Native PHP packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Native PHP packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -2310,16 +2310,16 @@ release-floor acceptance.
 
 Native PHP and PHP-Wasm packages accept the tested `Nat` Subtype fields in acyclic copied
 records and variants. Use the generated final readonly classes, such as
-`Envelope`, `AliasPair`, `EventBox` and `EventChoices`, with
+`Envelope`, `AliasPair`, `EventBox`, and `EventChoices`, with
 `Brick\Math\BigInteger` payloads. Do not supply Lean proofs. The generated
 package validates weak and strict callers alike, including wrong classes,
-uninitialized properties, negative values and malformed nested payloads.
+uninitialized properties, negative values, and malformed nested payloads.
 
 Each input site keeps the constructor chosen by the Lean author. In the installed
 fixture, the same `Envelope` containing `40` produces `41` through `first` and `42`
 through `second`. Rejection preserves the caller's input, and a later valid
 call can use the same package. Copied results need no input constructor;
-standalone result-only packages retain records, variants, aliases and exact
+standalone result-only packages retain records, variants, aliases, and exact
 100-bit `Nat` results.
 
 The [installed native PHP checks](evidence/nominal-subtype-php-20261013.md)
@@ -2356,13 +2356,13 @@ offline installation.
 The [nineteen-base PHP-Wasm checks](evidence/nominal-primitive-subtype-php-wasm-20261015/index.json)
 extend those records, variants, aliases, nested copied containers and
 constructor-free results to all nineteen primitive bases. `UInt32`, `UInt64`,
-`Int64`, `Nat`, `Int` and 32-bit `USize` use `Brick\Math\BigInteger`; `ISize`
+`Int64`, `Nat`, `Int`, and 32-bit `USize` use `Brick\Math\BigInteger`; `ISize`
 uses a signed 32-bit PHP integer.
 
 The full API checks per-site constructor
 selection and normalization, fixed-width overflow, signed zero, refused
 non-finite floats, Unicode scalars, embedded NUL text, binary bytes, active
-variant branches, mixed `Fin` guards, caller snapshots and recovery. The
+variant branches, mixed `Fin` guards, caller snapshots, and recovery. The
 standalone result-only API has no input constructor selections.
 
 All four
@@ -2378,7 +2378,7 @@ owns hosted current-revision acceptance.
 The [recursive PHP-Wasm checks](evidence/recursive-subtype-php-wasm-20261015.md)
 add checked `Nat` fields and `Fin 3` bounds to a recursive variant, its alias and
 `Array (Option ...)` carriers. Ordinary and independently reviewed packages
-retain separate constructor choices, validate every reachable occurrence and
+retain separate constructor choices, validate every reachable occurrence, and
 project proof-backed recursive results. Exact late failures name the nested
 field path; rejected calls preserve shared caller values and later calls recover.
 Both routes reproduce all three packages and run the twelve Node and Chromium
@@ -2387,7 +2387,7 @@ and relocation on wasm32 PHP 8.4.1.
 
 Selected synchronous callback Subtypes and the tested finite recursive
 checked-record graphs have installed native and PHP-Wasm acceptance. Recursive
-refined-callback payloads, recursive owned graphs, dependent combinations and
+refined-callback payloads, recursive owned graphs, dependent combinations, and
 generic Subtypes beyond the closed `GenericNat` alias remain separate profiles. The local PHP-Wasm checks do not measure
 constructor/source entry counts or dispatch.
 
@@ -2396,7 +2396,7 @@ one of those profiles.
 
 ### Native CLI effects and delivery
 
-Use these mappings for native Composer host, IO and task packages. Their
+Use these mappings for native Composer host, IO, and task packages. Their
 receipts identify the profile; the cross-profile inventory below describes
 the older package paths.
 
@@ -2406,7 +2406,7 @@ the older package paths.
 | Declared PHP class in a synchronous host package | The application instance supplied to or returned by a binding method | Close the binding; an unchanged application exception retains its identity |
 | Selected `Task α` | `Amp\Future` resolving to `α` | An operation token cancels the worker; an await token cancels only that waiter |
 | Selected worker callback `α → IO β` | A unary PHP callable returning a copied value | Retained through settlement; a propagated PHP exception keeps its identity |
-| Selected pull protocol | `PullStream` consumed with `foreach` | One outstanding pull; exhaustion, early exit or explicit close releases the cursor |
+| Selected pull protocol | `PullStream` consumed with `foreach` | One outstanding pull; exhaustion, early exit, or explicit close releases the cursor |
 
 See the [host-class install checks](evidence/php-host-imports-20261124.md#installed-composer-checks),
 [synchronous IO receipts](evidence/php-sync-io-20261123.json) and
@@ -2488,7 +2488,7 @@ Alpha uses `int` for `UInt32` on native 64-bit PHP and `Brick\Math\BigInteger` o
 | `UInt32 → UInt32` callback | Native: `callable(int): int`; PHP-Wasm: `callable(BigInteger): BigInteger` | Synchronous PHP callback; arguments and results preserve the full unsigned range. |
 | Returned Lean closure | `LeanAlpha\Transform` | Invokable resource; call it in its originating runtime and release it with `close()`. |
 
-Alpha's `roundTrip` increments its count with Lean's `UInt32` arithmetic: `2147483647` becomes `2147483648`, and `4294967295` wraps to `0`. Both results are exact in PHP-Wasm. PHP integers, floats and numeric strings cannot substitute for `BigInteger` arguments. [Installed checks](evidence/php-alpha-uint32-boundaries-20260918.md) cover strict and weak callers, payload elements, callback arguments and results, returned closures, rejected inputs and cleanup.
+Alpha's `roundTrip` increments its count with Lean's `UInt32` arithmetic: `2147483647` becomes `2147483648`, and `4294967295` wraps to `0`. Both results are exact in PHP-Wasm. PHP integers, floats, and numeric strings cannot substitute for `BigInteger` arguments. [Installed checks](evidence/php-alpha-uint32-boundaries-20260918.md) cover strict and weak callers, payload elements, callback arguments and results, returned closures, rejected inputs, and cleanup.
 
 
 

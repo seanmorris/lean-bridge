@@ -12,7 +12,7 @@ Follow [Use a prepared release](receive-package.md) to obtain and authenticate t
 
 ### Call an ordinary Lean package
 
-The package README names its require path, module and functions. The local acceptance package is `willow-api-2.0.0.rc.1-x86_64-linux.gem`, with `LeanBridge::Willow` as its public module. This is a test archive, not a RubyGems.org release.
+The package README names its require path, module, and functions. The local acceptance package is `willow-api-2.0.0.rc.1-x86_64-linux.gem`, with `LeanBridge::Willow` as its public module. This is a test archive, not a RubyGems.org release.
 
 ```sh
 export LEAN_BRIDGE_GEM_ARCHIVE=/absolute/path/to/willow-api-2.0.0.rc.1-x86_64-linux.gem
@@ -38,7 +38,7 @@ ruby example.rb
 
 Fixed-width integers use range-checked Ruby `Integer`. Nat and Int remain exact without a fixed bit-width limit; Nat rejects negatives. Floating-point values use `Float`, and Float32 rounds to binary32. Text must be valid UTF-8 or US-ASCII. ByteArray uses binary `String`, arrays and Lists use `Array`, and copied structures become keyword-initialized record classes. Unit uses the generated `UNIT` singleton in every position, including results; `nil` is not Unit.
 
-Calls copy nested values. Invalid types, numeric ranges and encodings raise exceptions. `nil` is valid only at an `Option` position. Native input/output conversions share a 16 MiB budget; input scratch has its own bound. Generated cleanup releases temporary and owned output buffers even when a conversion raises. Native libraries load from the installed gem, verify their embedded hashes and share a compatible Lean runtime. No runtime-path setting is needed.
+Calls copy nested values. Invalid types, numeric ranges, and encodings raise exceptions. `nil` is valid only at an `Option` position. Native input/output conversions share a 16 MiB budget; input scratch has its own bound. Generated cleanup releases temporary and owned output buffers even when a conversion raises. Native libraries load from the installed gem, verify their embedded hashes, and share a compatible Lean runtime. No runtime-path setting is needed.
 
 ### Supply a Ruby object to Lean
 
@@ -208,7 +208,7 @@ LeanBridge::Dials.sequence(10).each do |n|
 end
 ```
 
-The block form closes the cursor on exhaustion, `break` or a raised exception.
+The block form closes the cursor on exhaustion, `break`, or a raised exception.
 When calling `cursor.next` yourself, exhaustion raises `StopIteration`;
 use `ensure` to call `cursor.close` if you stop early. A yielded Lean unit
 is the gem's `UNIT` object, not an end marker.
@@ -330,7 +330,7 @@ lease. A resource returned in a stream item or a typed exception's
 
 Passing a lease does not consume it. Once a task starts, closing the
 caller's lease is safe: Lean keeps the value alive for as long as its
-worker needs it. Cancelling stops delivery; a worker that ignores
+worker needs it. Canceling stops delivery; a worker that ignores
 cancellation can still hold its reference until it exits. A closed lease
 raises `ClosedResource` when passed to a function. An unrelated kind,
 even one with the same Ruby name, raises `TypeError`. Use resources on
@@ -359,7 +359,7 @@ p input.counts
 ```
 
 Run `ruby parcels.rb`. It prints `Seeds: 7, 2` and `[2, 7]`. Returned arrays,
-strings and nested records own independent copies. Record objects are frozen;
+strings, and nested records own independent copies. Record objects are frozen;
 contained arrays and strings remain mutable.
 
 Generated records and variant constructors implement field-by-field `==`,
@@ -375,7 +375,7 @@ of an entire nested value. C/C++ keyword field names gain a trailing underscore,
 such as `char_`, in this native-backed Ruby API.
 
 The [installed collection checks](../evidence/ruby-collections-20260922.md)
-cover every primitive element and field, nested arrays and seven record types
+cover every primitive element and field, nested arrays, and seven record types
 on ordinary-source and reviewed-IR builds.
 
 ### Tagged variants
@@ -408,9 +408,9 @@ not check exhaustiveness. Constructor families stay inside the package module,
 so this `Signal` does not replace Ruby's standard `::Signal` module.
 
 Calls accept only the exact generated case classes, not unknown subclasses,
-hashes with tags or `nil`. Only the active payload is converted. Empty cases
+hashes with tags, or `nil`. Only the active payload is converted. Empty cases
 and cases carrying `UNIT` remain distinct. Payloads can contain all nineteen
-primitives, supported copied containers, records and other admitted variants.
+primitives, supported copied containers, records, and other admitted variants.
 
 Constructor objects are frozen. Contained strings and arrays remain mutable,
 and the bridge copies them at the boundary. Generated value equality compares
@@ -425,8 +425,8 @@ Variants that carry functions or resources use [resource-containing values](#res
 
 An alias uses its target's Ruby value. Pass an `Integer` to an alias of Nat or
 UInt32, a `String` to an alias of String, and the generated record class to an
-alias of that record. The gem's `binding-manifest.json`, README and public Ruby
-source comments retain alias names, original targets and chains. Aliases do not
+alias of that record. The gem's `binding-manifest.json`, README, and public Ruby
+source comments retain alias names, original targets, and chains. Aliases do not
 add separate Ruby constants, wrapper classes or RBS declarations.
 
 For the prepared `aliases-api` acceptance gem, save `aliases.rb`:
@@ -449,15 +449,15 @@ p api.echo_int(-1)                       # -1
 ```
 
 Run `ruby aliases.rb`. Alias parameters, results and record fields keep their
-target checks, including unsigned ranges, exact large integers and one-scalar
-characters. Unit remains `UNIT`, not `nil`. Returned arrays, strings and record
+target checks, including unsigned ranges, exact large integers, and one-scalar
+characters. Unit remains `UNIT`, not `nil`. Returned arrays, strings, and record
 contents own independent copies. The existing copy budgets and 32-level type
 limit apply. [Installed alias checks](../evidence/ruby-aliases-20260921.md) cover
-both source paths, cleanup failures and relocated gems without producer sources.
+both source paths, cleanup failures, and relocated gems without producer sources.
 
 ### Lists
 
-Lean `List T` uses a Ruby `Array` in inputs, results and copied record fields. Lists can nest with arrays, records, `Option`, `Except` and binary products. The adapter preserves empty Lists, order, duplicates and every nesting level. List and Array retain distinct Lean and Binding IR identities.
+Lean `List T` uses a Ruby `Array` in inputs, results, and copied record fields. Lists can nest with arrays, records, `Option`, `Except`, and binary products. The adapter preserves empty Lists, order, duplicates, and every nesting level. List and Array retain distinct Lean and Binding IR identities.
 
 For the `lists-api` acceptance gem, install its prepared archive and save `lists.rb`:
 
@@ -473,11 +473,11 @@ p input # [1, 2, 2, 3]
 p api.reverse_uint32([]) # []
 ```
 
-Run `ruby lists.rb`. Pass exact `Array` instances, including frozen arrays. Array subclasses, enumerators, `nil` and objects implementing `to_ary` are not accepted as Lists. Each element must match its declared Lean type. Returned arrays and mutable payloads own independent storage.
+Run `ruby lists.rb`. Pass exact `Array` instances, including frozen arrays. Array subclasses, enumerators, `nil`, and objects implementing `to_ary` are not accepted as Lists. Each element must match its declared Lean type. Returned arrays and mutable payloads own independent storage.
 
-The existing copy budgets and 32-level type limit apply. Native sequence lengths, missing buffers and alignment are checked before output allocation or reads. [Installed List checks](../evidence/ruby-lists-20260921.md) cover both source paths, invalid inputs, cleanup failures, GC compaction and relocated gems without producer inputs. Lists also work in [structured callbacks and closures](#structured-callback-values).
+The existing copy budgets and 32-level type limit apply. Native sequence lengths, missing buffers, and alignment are checked before output allocation or reads. [Installed List checks](../evidence/ruby-lists-20260921.md) cover both source paths, invalid inputs, cleanup failures, GC compaction, and relocated gems without producer inputs. Lists also work in [structured callbacks and closures](#structured-callback-values).
 
-### Options, results and products
+### Options, results, and products
 
 `Option` uses `nil` for None and the generated `Some.new(value)` for Some. `Some.new(nil)` preserves an outer Some containing an inner None. `Some.new(UNIT)` preserves a present Unit value. These are three different values, not interchangeable spellings of absence.
 
@@ -507,7 +507,7 @@ p API.tuple_nat([10, 20]) # [20, 10]
 
 Run `ruby compounds.rb`. Products use exactly two `Array` elements. Nested products keep their binary structure: `(a × b) × c` becomes `[[a, b], c]`, not `[a, b, c]`. Every element is validated against its Lean type when the function is called.
 
-`Some`, `Ok` and `Err` are frozen Ruby `Data` classes with value equality, hashing and positional or keyword pattern matching. Freezing the wrapper does not freeze its nested arrays or strings. Calls copy those payloads, and returned buffers do not alias the input or one another. Generated record classes are also frozen and compare their fields by value.
+`Some`, `Ok`, and `Err` are frozen Ruby `Data` classes with value equality, hashing, and positional or keyword pattern matching. Freezing the wrapper does not freeze its nested arrays or strings. Calls copy those payloads, and returned buffers do not alias the input or one another. Generated record classes are also frozen and compare their fields by value.
 
 The acyclic profile supports up to 32 type levels. Packages with recursive types use the limits below. The budgets cover conversion storage, not all Ruby allocations or Lean working memory. Resources and callback identities cannot be stored inside copied compounds. Acyclic copied compounds work as [callback arguments and results](#structured-callback-values). The [installed compound checks](../evidence/ruby-compounds-20260920.md) cover ordinary-source and reviewed-IR builds.
 
@@ -536,7 +536,7 @@ end
 Run `ruby recursive.rb`. It prints `7`. The
 [author example](../publish/rubygems.md#export-recursive-values) defines this API.
 Direct and mutual recursion can combine with arrays, Lists, records, aliases,
-variants, nested options, results and products. Each returned value owns its
+variants, nested options, results, and products. Each returned value owns its
 copies; shared input branches do not create shared mutable output payloads.
 
 Recursive packages allow a maximum depth of 128 and 262,144 nodes. Input and
@@ -550,14 +550,14 @@ Cleanup releases native outputs and temporary storage even when allocation
 fails or another Ruby thread interrupts the call. Invalid native output retires
 the shared runtime; further calls fail, but already returned Ruby values remain
 usable. Independent calls can use Ruby threads. Native execution holds the GVL.
-Calls after `fork`, calls from Ractors and `RUBY_MN_THREADS` are rejected; use a
+Calls after `fork`, calls from Ractors, and `RUBY_MN_THREADS` are rejected; use a
 fresh process after forking. Compatible packages share the runtime automatically.
-Callbacks, closures, resources and asynchronous operations cannot be nested in
+Callbacks, closures, resources, and asynchronous operations cannot be nested in
 this copied profile.
 
 ### Callbacks and returned Lean closures
 
-Ordinary gems accept synchronous callable objects, `Proc` values, method objects and a final Ruby block. Callback arguments and results support all nineteen primitives, [acyclic copied structures](#structured-callback-values) and [recursive copied values](#recursive-callback-values), with the same conversions as direct calls.
+Ordinary gems accept synchronous callable objects, `Proc` values, method objects, and a final Ruby block. Callback arguments and results support all nineteen primitives, [acyclic copied structures](#structured-callback-values) and [recursive copied values](#recursive-callback-values), with the same conversions as direct calls.
 
 For a prepared package exporting `Callables.callNat` and `Callables.makeString`, save `callbacks.rb`:
 
@@ -577,9 +577,9 @@ Run `ruby callbacks.rb`. The [author example](../publish/rubygems.md#export-call
 
 Host callbacks expire when the exporting call returns. Returned `LeanClosure` values retain their captured Lean state until `close` or the end of `with`. Repeated `close` is harmless; `closed?` reports it. Garbage collection is a fallback, not timely cleanup. Closures reject copying and serialization.
 
-Invoke a closure on its creating thread. Nested calls are supported up to 64 native calls. Closing an active closure on the same thread defers disposal until it returns; a close from another thread waits. A callback suspended in a Fiber must resume before another Fiber on that thread enters Lean. Post-fork calls, Ractors and the experimental `RUBY_MN_THREADS` mode are unsupported.
+Invoke a closure on its creating thread. Nested calls are supported up to 64 native calls. Closing an active closure on the same thread defers disposal until it returns; a close from another thread waits. A callback suspended in a Fiber must resume before another Fiber on that thread enters Lean. Post-fork calls, Ractors, and the experimental `RUBY_MN_THREADS` mode are unsupported.
 
-The original exception object is re-raised after native cleanup. A failing callback stops later callbacks in that native call. Non-local `return`, `break` and `throw` raise `LocalJumpError`; use a normal block result or raise an exception. The [installed acceptance record](../evidence/ruby-callables-20260919.md) covers both ordinary source and reviewed contracts.
+The original exception object is re-raised after native cleanup. A failing callback stops later callbacks in that native call. Non-local `return`, `break`, and `throw` raise `LocalJumpError`; use a normal block result or raise an exception. The [installed acceptance record](../evidence/ruby-callables-20260919.md) covers both ordinary source and reviewed contracts.
 
 ### Structured callback values
 
@@ -618,7 +618,7 @@ callback results until native copying finishes. This callable profile does not
 carry resources or asynchronous callbacks: see [resource-containing values](#resource-containing-values)
 and [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
 The [installed checks](../evidence/ruby-structured-callables-20260924.md) cover
-both source paths, the example above, nested mutation and exception cleanup.
+both source paths, the example above, nested mutation, and exception cleanup.
 
 ### Recursive callback values
 
@@ -653,7 +653,7 @@ defines these exports. Installation loads the gem's compiled Lean libraries;
 the application needs no native declarations or Lean compiler.
 
 The [installed checks](../evidence/ruby-recursive-callables-20260925.md) cover
-both source paths, these exact examples, failure cleanup and closure ownership.
+both source paths, these exact examples, failure cleanup, and closure ownership.
 
 Each argument, callback reply and captured result owns an independent copy.
 Closures invoke only on their creating thread's lifetime, even if Ruby later
@@ -665,11 +665,11 @@ The [recursive conversion limits](#recursive-values) apply to callback values.
 Native reentry allows at most 64 active calls, with 4,096 shared closure slots.
 Callbacks cannot be retained after the exporting call, and resources or callable
 identities cannot appear inside copied fields in this profile. Asynchronous
-delivery belongs to [task packages](#await-a-task-or-read-a-stream). Post-fork reuse, Ractors and M:N threads are unsupported.
+delivery belongs to [task packages](#await-a-task-or-read-a-stream). Post-fork reuse, Ractors, and M:N threads are unsupported.
 
 ### Resource-containing values
 
-An author can export records, variants and recursive values that contain
+An author can export records, variants, and recursive values that contain
 resources using the [explicit ownership profile](../publish/rubygems.md#export-resource-containing-values).
 Install the prepared gem normally. It loads Lean and its private GMP dependency
 automatically; applications need no Fiddle declarations or library paths.
@@ -725,7 +725,7 @@ results of a failed callback.
 This profile requires MRI Ruby 3.3 on little-endian Linux x86-64 with 1:1 native
 threads. Resource calls belong to their creating Ruby thread and process. Thread
 exit closes remaining owners; Ractors, M:N threads and calls after fork reject.
-Inputs, callbacks and results share depth 128, 262,144 visits and a 16 MiB native
+Inputs, callbacks and results share depth 128, 262,144 visits, and a 16 MiB native
 conversion budget, with a separate 16 MiB Ruby conversion-storage budget.
 Packages with parameter-anchored results use the whole-owner API below.
 This ownership profile has no asynchronous callbacks; [task packages](#pass-a-callback-to-a-lean-task) provide them.
@@ -734,7 +734,7 @@ This ownership profile has no asynchronous callbacks; [task packages](#pass-a-ca
 
 An author can declare a parameter as consuming its resource ownership. In a
 package without result anchors, pass the ordinary Ruby value. At the Lean call boundary, its resource
-leases close, including `dup`, `clone` and sibling resources sharing the same
+leases close, including `dup`, `clone`, and sibling resources sharing the same
 result owner. Copied fields remain Ruby values. Call `retain` first when another
 part of the application needs independent ownership.
 
@@ -809,7 +809,7 @@ ownership. Copied Ruby fields remain ordinary data after their owner closes.
 `with` and `ensure` provide deterministic cleanup; GC queues fallback release
 on the creating thread.
 
-Whole-value reads, retains, `dup` and `clone` capture their payload before
+Whole-value reads, retains, `dup`, and `clone` capture their payload before
 validation. If another thread closes the wrapper during an operation, that
 operation uses its captured payload or raises `LeanBridgeError` for expiration.
 Resource calls still run on the creating thread.
@@ -821,7 +821,7 @@ ambiguous container, choose its declared type with
 type without calling the named function. `Value#retain` copies its known type.
 
 Transferred parameters consume the original `Value` owner, including an empty
-one, before callback reentry. Borrowed roots, duplicate consuming owners and
+one, before callback reentry. Borrowed roots, duplicate consuming owners, and
 conflicting anchors reject before handoff. Preflight errors preserve inputs;
 errors after handoff leave them consumed. Resource equality compares canonical
 native identity and raises on expired values. Owners and resource wrappers
@@ -862,7 +862,7 @@ transfer the original owner and invalidate its aliases before callback reentry.
 Each member checks the receiver's exact generated type and lifetime. Calling a
 Ticket member on a record owner raises `NoMethodError`. A raw resource from
 `get` exposes only members that neither consume nor borrow from its receiver.
-Methods on records, variants and recursive values belong to the `Value` owner;
+Methods on records, variants, and recursive values belong to the `Value` owner;
 `owner.get.primary` still reads the record field, while `owner.primary` calls
 the exported Lean property. Ordinary Ruby class-level introspection and unbound
 method calls work, including `api::Value.instance_method(:serial)`.
@@ -904,7 +904,7 @@ handoff expires the result and its descendants. Closing the callback itself does
 not substitute a different owner. Empty recursive values obey the same contract.
 An explicit `retain` or `copy_value` creates independent ownership.
 
-These callback-local anchors work without host callbacks, export-result anchors
+These callback-local anchors work without host callbacks, export-result anchors,
 or receiver methods. A package that also accepts Ruby callbacks can receive raw
 argument values or a correctly typed whole `Value` as the reply or recovery
 value. The bridge converts the reply before expiring its callback-local views.
@@ -1007,9 +1007,9 @@ A Lean `Fin n` parameter or result is an `Integer`, the same as `Nat`. For `Libr
 
 Ordinary-source and reviewed-IR packages also check bounds inside `Array`, `List`, `Option`, binary products, the active `Except` branch, and nonrecursive, nongeneric record or variant fields. Products use two-element Arrays, `Option` uses `nil` or `Some`, and `Except` uses `Err` or `Ok`. Every present constrained value is checked; empty containers, absent options and inactive branches remain valid for `Fin 0`.
 
-The [structural Fin receipt](../evidence/fin-python-ruby-20261008/receipt-v2.json) records ordinary-source and reviewed-IR checks on Ruby 3.3.12, including arrays of products, nested records, invalid inputs, unchanged caller data and recovery. It supplements the [scalar](../evidence/native-fin-hosts-20261006.md) and [container](../evidence/native-fin-containers-20261006.md) checks. These runs do not measure dispatch or establish recursive, generic or indexed refined fields, Subtype fields or callbacks.
+The [structural Fin receipt](../evidence/fin-python-ruby-20261008/receipt-v2.json) records ordinary-source and reviewed-IR checks on Ruby 3.3.12, including arrays of products, nested records, invalid inputs, unchanged caller data, and recovery. It supplements the [scalar](../evidence/native-fin-hosts-20261006.md) and [container](../evidence/native-fin-containers-20261006.md) checks. These runs do not measure dispatch or establish recursive, generic, or indexed refined fields, Subtype fields, or callbacks.
 
-The separate [scalar entry-counter receipt](../evidence/ruby-fin-dispatch-20261009/receipt.json) records both ordinary-source and reviewed-IR gems after source removal, offline installation and relocation. GDB counted the actual Lean source and adapter entries: rejected `mirror`, `impossible` and `label` calls entered neither; valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,029 checks on Ruby 3.3.12 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. The measurement leaves the generated loader and installed files unchanged and instruments process memory. It covers these top-level scalar calls, not nested refinements or other platforms.
+The separate [scalar entry-counter receipt](../evidence/ruby-fin-dispatch-20261009/receipt.json) records both ordinary-source and reviewed-IR gems after source removal, offline installation and relocation. GDB counted the actual Lean source and adapter entries: rejected `mirror`, `impossible`, and `label` calls entered neither; valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,029 checks on Ruby 3.3.12 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. The measurement leaves the generated loader and installed files unchanged and instruments process memory. It covers these top-level scalar calls, not nested refinements or other platforms.
 
 ## Values and cleanup
 
@@ -1025,11 +1025,11 @@ constructor. Results contain copied payloads with proofs erased.
 
 The [installed checked-record tests](../evidence/checked-record-native-promotion-20261011.md)
 cover ordinary-source and independently reviewed packages, including packages
-that only return checked records. They test `Interval`, `Sized 3` and
+that only return checked records. They test `Interval`, `Sized 3`, and
 `Bounded 0 101`.
 
 The [nested checked-record archive](../evidence/nested-checked-record-ruby-20261016/index.json)
-adds the acyclic `Packet`, `Holder` and `Choice::Packet` forms. The nested `Packet`
+adds the acyclic `Packet`, `Holder`, and `Choice::Packet` forms. The nested `Packet`
 contains a `Fin 10` digit and a checked `Nat` word, both represented by exact
 Ruby `Integer` values. Installed gems check direct and repeated inputs, arrays,
 lists, options, products, both `Except` branches, `Holder.packet`, and the active
@@ -1044,7 +1044,7 @@ preserve the complete Ruby object graph, and a later valid call succeeds.
 [Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md)
 separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Ruby on both source routes. The retained full and result-only gems preserve aliases, arrays, options and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free frozen objects. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain separate work.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Ruby on both source routes. The retained full and result-only gems preserve aliases, arrays, options, and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free frozen objects. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain separate work.
 The [recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-ruby.yml)
 rebuilds all four selections on Ubuntu 24.04.
 
@@ -1067,14 +1067,14 @@ open for reuse. Retained and asynchronous callbacks do not accept checked record
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed gems, removes the author
-tree, installs without a registry and runs the independent 26-check consumer.
+tree, installs without a registry, and runs the independent 26-check consumer.
 
 ### Checked values
 
 Independently reviewed packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,024 checks. They verify constructor selection,
-normalization, rejection recovery and replay after moving the installed package.
+normalization, rejection recovery, and replay after moving the installed package.
 Error messages use the parameter names in the reviewed API. These earlier runs cover top-level parameters and results and did not measure
 dispatch counts.
 
@@ -1082,15 +1082,15 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -1133,14 +1133,14 @@ values unchanged; subsequent valid calls still work.
 Copied results contain existing Lean values projected into the generated
 classes, without proof fields or an input-constructor call. A package that only
 returns those values needs no input constructor selections. Arrays and lists
-use Ruby `Array` values, while `Some`, `Ok` and `Err` retain their branches.
+use Ruby `Array` values, while `Some`, `Ok`, and `Err` retain their branches.
 
 The [original nominal checks](../evidence/nominal-subtype-ruby-acceptance-20261012.md)
 cover Nat fields, aliases, mixed Fin guards and constructor-free results. The
 [expanded installed checks](../evidence/nominal-primitive-subtype-ruby-20261015/index.json)
 cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
 fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize` and `ISize`. Ordinary and reviewed packages reproduce complete
+`Char`, `USize`, and `ISize`. Ordinary and reviewed packages reproduce complete
 gems from two author roots. Full and standalone result-only APIs install
 offline after author removal and replay unchanged callers after physical
 relocation on MRI Ruby 3.3.12, using Linux x64/glibc 2.36.

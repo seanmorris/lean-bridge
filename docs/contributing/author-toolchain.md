@@ -98,7 +98,7 @@ npm run build:cli-package -- \
 ```
 
 The header archive contains five target headers, the pinned source stamp, the
-Lean license and a closed file manifest. It contains no compiler executable or
+Lean license, and a closed file manifest. It contains no compiler executable or
 target static archives. Packaging uses Node only and produces identical bytes
 for identical inputs. Its hash sidecar detects drift; distribute the expected
 archive hash through the trusted release channel.
@@ -153,7 +153,7 @@ To reuse a runtime from a completed ordinary PHP-Wasm release, set `LEAN_BRIDGE_
 
 ### Package PHP-Wasm compiler inputs
 
-From a completed ordinary PHP-Wasm build, assemble the runtime, configured headers and retained license notices into a deterministic archive:
+From a completed ordinary PHP-Wasm build, assemble the runtime, configured headers, and retained license notices into a deterministic archive:
 
 ```sh
 node scripts/build-php-wasm-compiler-inputs.mjs \
@@ -162,7 +162,7 @@ node scripts/build-php-wasm-compiler-inputs.mjs \
   --output build/php-wasm-inputs
 ```
 
-Assembly uses Node only. It does not invoke Git, configure, Lean or Emscripten. The new output contains `php-wasm-compiler-inputs/`, a content-named `.tgz`, and the archive's SHA-256 sidecar. The extracted directory has its own versioned manifest and sidecar, runtime compiler identities, PHP source pins, file hashes and upstream notices. No PHP implementation sources, Git metadata, host compilers or target static archives are distributed.
+Assembly uses Node only. It does not invoke Git, configure, Lean, or Emscripten. The new output contains `php-wasm-compiler-inputs/`, a content-named `.tgz`, and the archive's SHA-256 sidecar. The extracted directory has its own versioned manifest and sidecar, runtime compiler identities, PHP source pins, file hashes, and upstream notices. No PHP implementation sources, Git metadata, host compilers, or target static archives are distributed.
 
 Include the verified directory in a standalone CLI candidate:
 

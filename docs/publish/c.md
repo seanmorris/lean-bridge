@@ -2,15 +2,15 @@
 
 Prepare C11 headers, native libraries, CMake and pkg-config metadata, then distribute the original archive through a release page or artifact server.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 ## Build an ordinary Lean project
 
 Install Node 22, Lean 4.32.2, a C11 compiler, Make, m4, tar, xz, and `readelf` from binutils on Linux x86-64. Add a C++20 compiler if you also select `cpp`. Consumers need no Lean installation.
 
-Use the [shared export configuration](../lean/existing-package.md#configure-exports) to select functions. The synchronous C/C++ adapters accept all 19 primitive types, arrays and acyclic records, including nested combinations. `Char` maps to a checked `uint32_t` code point in C and `char32_t` in C++. Both adapters accept synchronous primitive callbacks and returned closures. Resource-containing C values require the [explicit ownership policy](#resource-containing-c-values). For real Lean tasks and pull streams, select the [C11 task profile](#export-tasks-and-pull-streams) separately.
+Use the [shared export configuration](../lean/existing-package.md#configure-exports) to select functions. The synchronous C/C++ adapters accept all 19 primitive types, arrays, and acyclic records, including nested combinations. `Char` maps to a checked `uint32_t` code point in C and `char32_t` in C++. Both adapters accept synchronous primitive callbacks and returned closures. Resource-containing C values require the [explicit ownership policy](#resource-containing-c-values). For real Lean tasks and pull streams, select the [C11 task profile](#export-tasks-and-pull-streams) separately.
 
-`Option`, `Except`, binary products and `List` also compile through both ordinary-source and reviewed-IR builds. They may contain supported primitives, arrays, records and each other, but not callbacks or resources. All seventeen consumer profiles have installed acceptance for these copied constructors. Check each target's guide for its host representation and toolchain requirements before selecting a combined release.
+`Option`, `Except`, binary products, and `List` also compile through both ordinary-source and reviewed-IR builds. They may contain supported primitives, arrays, records, and each other, but not callbacks or resources. All seventeen consumer profiles have installed acceptance for these copied constructors. Check each target's guide for its host representation and toolchain requirements before selecting a combined release.
 
 For a Lake project named `sample` at version `1.0.0`, select both synchronous native targets:
 
@@ -35,7 +35,7 @@ The default archives are `archives/sample-1.0.0-c.tar.gz` and `archives/sample-1
 }
 ```
 
-Package names do not rename the API. The source component determines `sample.h`, the `sample_` C prefix, `sample.hpp`, and the C++ namespace `lean_bridge::sample`. `native-release.json` records every archive and its SHA-256. The archive's `lean-bridge-package.json` records the header, libraries, compiler evidence, runtime identity and installation metadata. These are local integrity records, not signed publication receipts.
+Package names do not rename the API. The source component determines `sample.h`, the `sample_` C prefix, `sample.hpp`, and the C++ namespace `lean_bridge::sample`. `native-release.json` records every archive and its SHA-256. The archive's `lean-bridge-package.json` records the header, libraries, compiler evidence, runtime identity, and installation metadata. These are local integrity records, not signed publication receipts.
 
 Each archive includes its component library, C adapter and matching Lean runtime. Loading the C library initializes Lean automatically; pkg-config and CMake locate the libraries. The tested public profile is Linux x86-64 with glibc 2.38 or newer. The builder rejects binaries requiring a newer glibc version than the declared floor. Lean and Lean Bridge license notices accompany the binaries; supply your library's license with the release as well.
 
@@ -53,13 +53,13 @@ handle. See [how an installed caller handles the result](../consume/c.md#call-sy
 
 See the [Dials source and export configuration](../../tests/fixtures/native-immediate-cursor/lean-bridge.exports.json).
 Select the factory as a public export. In `iterators`, name its `open`,
-`next` and `close` Lean declarations. The factory returns a private cursor.
-The pull returns an immediate `Option α` in `BaseIO`, `IO` or `EIO ε`; the
+`next`, and `close` Lean declarations. The factory returns a private cursor.
+The pull returns an immediate `Option α` in `BaseIO`, `IO`, or `EIO ε`; the
 finalizer takes that cursor and returns `BaseIO Unit`. These names and
 effects must agree with the compiled module on the reviewed route too.
 
 Dials declares `nativeEffects: ["filesystem"]` because its finalizer writes
-a file. The generated public header exposes open, next and close without
+a file. The generated public header exposes open, next, and close without
 generating a task. Use `asyncIterators` instead if the Lean pull returns
 a task. See [the installed C API](../consume/c.md#read-a-synchronous-iterator).
 
@@ -104,7 +104,7 @@ An immediate `IO` export can take or return a public Lean structure containing
 imported application objects and copied scalar fields. Select the declaration
 the same way as a scalar export. The compiler checks the structure's actual
 constructor and projections, and the CLI emits a typed record owner, getters,
-clone and drop functions in the installed header. See the [C consumer example](../consume/c.md#keep-application-objects-in-a-lean-record).
+clone, and drop functions in the installed header. See the [C consumer example](../consume/c.md#keep-application-objects-in-a-lean-record).
 This binding supports up to 64 flattened argument fields per call; it does
 not turn the record into a task or a retained host callback.
 Distribute the verified archive: it contains the generated public header,
@@ -122,7 +122,7 @@ def reader (captured : Box) : IO (UInt32 → IO UInt32) :=
 ```
 
 List the factory in `exports`, not `taskExports`. The header provides a
-typed callable for that factory, a call function and a drop function. Any
+typed callable for that factory, a call function, and a drop function. Any
 filesystem or environment effects in the returned body need the same grants
 they would need in a direct export.
 
@@ -165,10 +165,10 @@ keep those selections and add the emitted public `.binding-ir.json` to the
 project. Each build checks the signatures against fresh Lean interfaces.
 
 The `native-c-task-v1` archive accepts exact `Nat` and `Int`, fixed-width and
-machine-word integers, floats, `Bool`, `Char`, `Unit`, UTF-8 strings and byte
+machine-word integers, floats, `Bool`, `Char`, `Unit`, UTF-8 strings, and byte
 arrays. A result or typed error may also contain nested `Except` values. If
 the signatures use `Nat` or `Int`, the archive includes GMP 6.3.0, its header,
-licenses and complete corresponding source. Packages with only fixed-width
+licenses, and complete corresponding source. Packages with only fixed-width
 integers do not require GMP.
 
 For an application-owned resource, add its qualified
@@ -190,14 +190,14 @@ The [Lean source](../../tests/fixtures/c-lean-tasks/Pulse.lean) and
 [installed C consumer](../consume/c.md#wait-for-a-task-or-pull-a-stream) show
 the producer and consumer sides of the same package. The
 [installed release evidence](../evidence/c-task-streams-20261122.json) lists the
-two archive receipts, checked behaviors and replay command.
+two archive receipts, checked behaviors, and replay command.
 
 By default the producer builds the pinned GMP source and runs its upstream
 checks. To reuse a previously verified kit, set `LEAN_BRIDGE_TASK_GMP_ROOT`
 to the absolute path of its installed tree and `LEAN_BRIDGE_TASK_GMP_SHA256`
 to the trusted digest of `share/lean-bridge/gmp.json` from the original
 release. Both settings are required together. The producer checks the header,
-shared library, notices and corresponding source and copies them into the
+shared library, notices, and corresponding source and copies them into the
 new archive. Consumers do not set either variable. The
 [exact-integer release evidence](../evidence/exact-task-integers-20261122.json)
 records the package receipts and the dependency digests for both C and C++.
@@ -223,7 +223,7 @@ parameter of type `α → IO β` becomes a retained C callback when both
 types are copied primitives. For example, the
 [fixture](../../tests/fixtures/cpp-retained-tasks/CppTasks.lean) accepts
 `UInt32 → IO UInt32`; the generated C header gives it a typed function
-pointer, a context pointer and an optional destructor. No application
+pointer, a context pointer, and an optional destructor. No application
 function runs on a Lean worker, including callbacks made before the
 factory returns its task.
 
@@ -240,12 +240,12 @@ ordinary C task values, including GMP for exact integers. Each task can have
 256 waiting callback requests. It can preserve up to 4,096 C failures and
 16 MiB of copied failure text; exceeding the capture budget returns `LIMIT`.
 The [installed callback checks](../evidence/c-retained-tasks-20261122.json)
-record both source routes, the consumer and the release hashes.
+record both source routes, the consumer, and the release hashes.
 
 ## Resource-containing C values
 
 For target `c`, the ownership-aware transport accepts resources inside arrays,
-Lists, options, results, products, records, variants, aliases and bounded recursive
+Lists, options, results, products, records, variants, aliases, and bounded recursive
 values. Select the resource types and their aggregate ownership policy explicitly:
 
 ```json
@@ -270,7 +270,7 @@ Build the project with `--target c`, or add targets whose guides document
 resource-containing values, including [C++](cpp.md#resource-containing-values).
 A reviewed version-4 contract supplies the exports, resource
 selection and policy instead; its configuration retains only module authorization,
-package metadata and target coordinates. Lean checks the reviewed types and
+package metadata, and target coordinates. Lean checks the reviewed types and
 ownership decisions against fresh compiler output before generating the package.
 
 The archive includes a public C11 header, the component, shared Lean runtime, GMP,
@@ -286,7 +286,7 @@ views. Returned Lean closures can capture these values and have typed call and
 retain operations. Synchronous host callbacks can receive and return these values;
 the same build includes their signature-specific descriptors and runtime adapters.
 The [callback fixture](../../tests/fixtures/onboarding/owned-host-callbacks/Owned.lean)
-includes `Bundle → Bundle`, recursive `Tree → Tree`, `Unit → Ticket` and
+includes `Bundle → Bundle`, recursive `Tree → Tree`, `Unit → Ticket`, and
 `Ticket → Bundle` callbacks. Export the desired declarations normally. No separate
 callback build flag is required.
 
@@ -326,7 +326,7 @@ lifetime scopes are accepted, with no anchor.
 
 Build with `--target c`, or select the other supported consumer targets. Transfers
 are also implemented for C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP,
-PHP-Wasm, npm and WIT/WASI. A failed build leaves no partial release. This does
+PHP-Wasm, npm, and WIT/WASI. A failed build leaves no partial release. This does
 not extend a host callback's lifetime or
 transfer the arguments that Lean passes into a host callback.
 
@@ -369,7 +369,7 @@ The C package records the checked parameter indices under
 `ownedValues.resultAnchors`; its manifest uses version 5 and `ownedValues`
 version 4. Builds selecting a consumer that does not implement result anchors
 reject the contract. See [C borrowed results](../consume/c.md#borrowed-results)
-for validation, equality and cleanup.
+for validation, equality, and cleanup.
 
 ### Anchor a callback result to its argument
 
@@ -398,7 +398,7 @@ to that invocation's `Bundle` argument:
 }
 ```
 
-Keep the package's exports, resource declarations and `ownedAggregates` policy.
+Keep the package's exports, resource declarations, and `ownedAggregates` policy.
 The callback counts its own arguments from zero: `Bool` is `arg0` and `Bundle`
 is `arg1`. The outer `captured` parameter and private closure handle do not count.
 A reviewed contract uses the callback's local parameter names. Lean checks that
@@ -471,7 +471,7 @@ anchors. Packages without receivers keep their earlier format. See
 
 ## Copied arrays and records
 
-Arrays become typed spans with `data`, `length`, `owner` and `release` fields. Records become named C structs with their declared fields. Arrays can contain any admitted copied element, including strings, arbitrary integers, other arrays and records. Records can contain those same types. An empty Lean record has a zero-initialized placeholder byte in C.
+Arrays become typed spans with `data`, `length`, `owner`, and `release` fields. Records become named C structs with their declared fields. Arrays can contain any admitted copied element, including strings, arbitrary integers, other arrays, and records. Records can contain those same types. An empty Lean record has a zero-initialized placeholder byte in C.
 
 For example, add `Parcels.lean` to a Lake project named `parcels`:
 
@@ -498,11 +498,11 @@ fields retain ordinary C++ equality.
 
 Inputs borrow caller storage for the duration of the call. The adapter validates the complete input before calling Lean and ignores input ownership callbacks. Results own independent copies. In GMP packages, call the generated `<type>_init` for aggregate structs before their first use. This initializes every nested integer. Clear with `<type>_clear`; it releases storage and resets fields to initialized empty values. Successful calls replace initialized copied outputs. Packages without arbitrary integers retain zero-initialized structs and require clearing outputs before reuse. Repeated clear is safe. Never shallow-copy GMP values or owned results.
 
-The 16 MiB per-call budget covers input and output payloads together, array slots and copied record storage. Array slots cost at least one native pointer each; output arrays also account for their ownership header. It is a conversion limit, not a limit on memory used by the Lean algorithm. Type nesting is limited to 32. Invalid input and conversion failures leave the caller's output slot unchanged; partially built outputs are released internally.
+The 16 MiB per-call budget covers input and output payloads together, array slots, and copied record storage. Array slots cost at least one native pointer each; output arrays also account for their ownership header. It is a conversion limit, not a limit on memory used by the Lean algorithm. Type nesting is limited to 32. Invalid input and conversion failures leave the caller's output slot unchanged; partially built outputs are released internally.
 
-Compound structs use `has_value` plus `value` for options, `is_ok` plus `ok` and `error` for results, and `fst`/`snd` for products. Flags must be 0 or 1. Lean's `Except E T` maps to success type `T` and error type `E`. Only the active branch crosses into Lean; both fields must be initialized for cleanup. The conversion budget charges compound struct storage and the active payload. GMP packages also budget the public-to-private conversion. Returned inactive fields remain initialized and empty. `_clear` traverses both fields, including nested GMP integers. C++ maps these types to `std::optional`, tagged `Result` and `std::pair`; see the [consumer guide](../consume/cpp.md#options-results-and-products).
+Compound structs use `has_value` plus `value` for options, `is_ok` plus `ok` and `error` for results, and `fst`/`snd` for products. Flags must be 0 or 1. Lean's `Except E T` maps to success type `T` and error type `E`. Only the active branch crosses into Lean; both fields must be initialized for cleanup. The conversion budget charges compound struct storage and the active payload. GMP packages also budget the public-to-private conversion. Returned inactive fields remain initialized and empty. `_clear` traverses both fields, including nested GMP integers. C++ maps these types to `std::optional`, tagged `Result`, and `std::pair`; see the [consumer guide](../consume/cpp.md#options-results-and-products).
 
-Lean generates the record constructors and field accessors used by the adapter. Consumers do not depend on Lean's object layout. The [installed collection checks](../evidence/native-collections-20260921.md) cover both source paths, all nineteen primitive elements and fields, seven records, 24 fixed Array levels and failure cleanup.
+Lean generates the record constructors and field accessors used by the adapter. Consumers do not depend on Lean's object layout. The [installed collection checks](../evidence/native-collections-20260921.md) cover both source paths, all nineteen primitive elements and fields, seven records, 24 fixed Array levels, and failure cleanup.
 
 ## Named copied aliases
 
@@ -512,9 +512,9 @@ the compiler-checked contract. C exports `<prefix>_<snake_name>_t` typedefs, wit
 `using` declarations. Aliases reuse the target's storage and conversion rules;
 GMP integer aliases still require initialized owning values.
 
-Aliases can name supported primitives, copied records and nested containers.
+Aliases can name supported primitives, copied records, and nested containers.
 Chains retain their contract identities. Reviewed IR must match the compiler's
-names and targets exactly. Alias cycles, excessive nesting and collisions with
+names and targets exactly. Alias cycles, excessive nesting, and collisions with
 public functions or generated types fail before packaging. Generic, recursive,
 and identity-bearing alias targets remain outside the current native
 profile. See the [installed alias checks](../evidence/native-aliases-20260921.md).
@@ -523,7 +523,7 @@ profile. See the [installed alias checks](../evidence/native-aliases-20260921.md
 
 Concrete, non-recursive Lean inductives use named C constructor tags and unions
 of named payload fields. Empty constructors remain distinct. Payloads may contain
-supported copied primitives, records, containers and other variants. Both
+supported copied primitives, records, containers, and other variants. Both
 ordinary-source and compiler-checked reviewed builds accept these types.
 
 Each variant provides `_init`, `_select` and `_clear`. Selection releases the old
@@ -535,7 +535,7 @@ compiler object tags or field offsets.
 Only the selected case crosses the boundary. The 16 MiB copy budget includes
 the variant struct and active payload; type nesting remains limited to 32.
 Malformed tags and conversion failures leave the output slot unchanged, and
-partial results are released. Generated type, tag and selector names must be
+partial results are released. Generated type, tag, and selector names must be
 distinct. C/GMP also rejects names that collide with its private C transport.
 
 Choose `--target c`; adding `--target cpp` builds the C++ representation from the
@@ -573,7 +573,7 @@ mixed payloads and owned returned closures through installed archives. All
 seventeen consumer profiles accept acyclic copied callback payloads. Recursive
 callback values work in npm packages and in every native target; see
 [export recursive callbacks](#export-recursive-callbacks). This callable profile does not carry
-nested callback identities or resources, deliver results asynchronously or retain
+nested callback identities or resources, deliver results asynchronously, or retain
 host functions: see [resource-containing C values](#resource-containing-c-values) and
 [tasks and pull streams](#export-tasks-and-pull-streams).
 
@@ -621,12 +621,12 @@ GMP and Boost dependencies are packaged and linked automatically.
 
 Host callbacks borrow the synchronous call; they must not escape. Returned Lean
 closures can retain copied trees. The runtime rejects malformed values, cycles,
-expired callbacks and foreign-thread closure calls. Resource identities and
+expired callbacks, and foreign-thread closure calls. Resource identities and
 callback identities inside copied aggregates still need an ownership contract.
 
 ## GMP dependency and redistribution
 
-C packages exposing `Nat` or `Int` supply GMP 6.3.0 automatically. Producers compile the pinned source archive offline, run its upstream test suite, and include `gmp.h`, `libgmp.so.10`, source hashes, build settings, complete corresponding source and license notices. CMake and pkg-config link the supplied shared library. Consumers do not install GMP separately.
+C packages exposing `Nat` or `Int` supply GMP 6.3.0 automatically. Producers compile the pinned source archive offline, run its upstream test suite, and include `gmp.h`, `libgmp.so.10`, source hashes, build settings, complete corresponding source, and license notices. CMake and pkg-config link the supplied shared library. Consumers do not install GMP separately.
 
 Keep the archive's `share/lean-bridge/` contents when redistributing it. `gmp.json` identifies the source and configure flags, `sources/gmp-6.3.0.tar.xz` contains the unmodified source, and `licenses/GMP-*` contains the LGPL/GPL notices. Extract the source, configure a separate build directory with the recorded flags (choose your own prefix-map path), then run `make` and `make check` to rebuild it. The shared library remains replaceable. See [GMP's copying terms](https://gmplib.org/manual/Copying).
 

@@ -78,7 +78,7 @@ catch (DeclaredError<Result<string, uint>> e)
 
 A file error throws `LeanIOException` (a `System.IO.IOException`) with the
 Lean declaration and message. Neither a declared error nor a file error
-stops later calls. Null inputs, invalid UTF-16, negative `Nat` and inputs
+stops later calls. Null inputs, invalid UTF-16, negative `Nat`, and inputs
 over the copy budget are rejected before Lean runs. The package includes
 and loads the matching native runtime; no scheduler or interop setup is
 needed. See [how to export this API](../publish/nuget.md#export-synchronous-io)
@@ -217,13 +217,13 @@ LeanRuntime.Run(async () =>
 });
 ```
 
-A task can be awaited more than once. Cancelling its token cancels delivery
+A task can be awaited more than once. Canceling its token cancels delivery
 and asks Lean to stop; a worker that ignores cancellation cannot deliver a
 late result. A stream opens on its first pull, never prefetches another item,
-and closes on exhaustion, `break`, cancellation or `DisposeAsync`.
+and closes on exhaustion, `break`, cancellation, or `DisposeAsync`.
 If you cancel while `MoveNextAsync()` is waiting, the reader wakes with your token.
 You don't have to dispose the cursor to trigger cleanup, and the worker can't deliver a late item.
-Leaving `Run` closes outstanding deliveries. A cancelled await raises
+Leaving `Run` closes outstanding deliveries. A canceled await raises
 `OperationCanceledException` with the supplied token.
 
 Start calls and pulls on the owner thread. Normal `await` inside `Run`
@@ -263,11 +263,11 @@ LeanRuntime.Run(async () =>
 });
 ```
 
-A task holds its delegates until it settles or is cancelled. Use a plain
+A task holds its delegates until it settles or is canceled. Use a plain
 delegate for that lifetime. Use `RetainedCallback.Create` when you also want
 to revoke it yourself or share one registration across packages. Disposing a
 registration during a call lets that invocation finish; later invocations
-throw `ObjectDisposedException`. Cancelling one task doesn't revoke another
+throw `ObjectDisposedException`. Canceling one task doesn't revoke another
 task's use of the same delegate.
 
 A callback can call a second Lean task and return its result with
@@ -280,7 +280,7 @@ everywhere the caller is asynchronous.
 
 Lean may catch an exception from a delegate. If Lean propagates the original
 error, C# receives the same exception object and original stack. A replacement
-error is a Lean error even if its message matches. Cancelling the operation's
+error is a Lean error even if its message matches. Canceling the operation's
 token cancels the task; a callback throwing its own `OperationCanceledException`
 faults it. A catchable fatal CLR fault such as `OutOfMemoryException` retires
 the shared Lean runtime, including other components that use it. See the
@@ -363,7 +363,7 @@ themselves retain their language equality behavior. See
 Prepared recursive NuGet packages have installed acceptance on both authoring paths. The generated API
 uses named records and variant cases, including direct and mutual recursion.
 Arrays and Lists still use typed arrays. Consumers do not supply native pointers,
-constructor numbers or serialized JSON.
+constructor numbers, or serialized JSON.
 
 The local `Lean.Recursive` test package exposes `LeanBridge.Recursive.Api`.
 Reference its prepared archive and save this as `Program.cs`:
@@ -381,8 +381,8 @@ Console.WriteLine(Api.Marker(new MarkerUnit(default)) is MarkerUnit); // True
 Console.WriteLine(Api.Units(new Unit[3]).Length); // 3
 ```
 
-Calls reject cycles, null payloads and malformed branches. Arguments and results
-share limits of 128 nested values, 262,144 visited values and 16 MiB of native
+Calls reject cycles, null payloads, and malformed branches. Arguments and results
+share limits of 128 nested values, 262,144 visited values, and 16 MiB of native
 copies, with a separate 16 MiB conversion-storage budget. These limits do not
 bound every CLR allocation or Lean working memory. An oversized result throws
 after Lean returns; temporary buffers and native outputs are released.
@@ -398,7 +398,7 @@ returned closures. For structures containing resources, use the
 
 Install the prepared ownership-profile NuGet package using the same local-feed
 steps. Its generated resource and returned-closure classes implement
-`IDisposable`. Records, arrays, Lists, options, results, tuples and recursive
+`IDisposable`. Records, arrays, Lists, options, results, tuples, and recursive
 variants can contain these wrappers without exposing native pointers.
 
 For the [Owned package](../publish/nuget.md#export-resource-containing-values),
@@ -430,13 +430,13 @@ record owns new wrappers; dispose each resource or closure wrapper when done.
 Copying a C# record or array shares its existing wrappers and does not call
 `Retain()`. Resource leaves compare wrapper identity.
 
-Calls, closure invocation and retention require the creating thread.
+Calls, closure invocation, and retention require the creating thread.
 `Dispose()` on another thread queues native release for the creator's next call
 or thread exit. Finalizers only queue releases. Creator-thread exit releases
 native owners even when the managed `Thread` and wrappers remain reachable.
 An expired borrow or disposed wrapper rejects further calls.
 
-Returned closures expose typed `Invoke`, `AsCallback`, `Retain`, `IsClosed`
+Returned closures expose typed `Invoke`, `AsCallback`, `Retain`, `IsClosed`,
 and `Dispose`. Pass `AsCallback` to another Lean function without converting
 the closure into an untyped delegate. Host callbacks are synchronous; async
 delegates reject before execution. If a callback's result has no safe default,
@@ -444,8 +444,8 @@ use `OwnedCallbacks.WithRecovery(callback, recoveryValue)`. A thrown callback
 exception keeps its identity and stack after native cleanup; the recovery value
 is not returned to the caller.
 
-Conversions share depth 128, 262,144 visits and separate 16 MiB native and
-accounted managed-storage limits across arguments, callbacks and results.
+Conversions share depth 128, 262,144 visits, and separate 16 MiB native and
+accounted managed-storage limits across arguments, callbacks, and results.
 The package automatically loads its verified Lean libraries and private GMP.
 Compatible owned and copied packages share one runtime. Calls in a forked child
 reject, including a package first used in that child. Execute a fresh program
@@ -492,7 +492,7 @@ values, including empty arrays and variants. `Get()` checks the complete owner
 before exposing its value. Keep the `Value<T>` alive while using resource views
 returned by `Get()`.
 
-`Get()`, `Share()`, `Retain()` and equality keep their whole owners alive until
+`Get()`, `Share()`, `Retain()`, and equality keep their whole owners alive until
 the operation returns or throws, including temporary receiver expressions.
 This does not extend the lifetime of resource views after the operation.
 
@@ -534,7 +534,7 @@ failures after handoff leave them consumed.
 A returned Lean closure can borrow its result from one of its own arguments.
 Its typed `Invoke` requires a `Value<T>` for that argument. The result follows
 the argument's original owner, even when the closure returns captured data.
-Closing the last shared owner, transferring it or exiting its creating thread
+Closing the last shared owner, transferring it, or exiting its creating thread
 expires the result and its borrowed descendants, including empty values.
 
 For the [callback-result Owned package](../publish/nuget.md#anchor-a-callback-result-to-its-argument),
@@ -564,7 +564,7 @@ independent ownership while the borrow is valid. The wrapper checks its owner
 on `Get()`; the bridge does not implicitly retain it for later use.
 
 Host delegates still receive ordinary borrowed payloads. Their result type,
-`CallbackResult<T>`, accepts either a raw `T` or a whole `Value<T>` through an
+`CallbackResult<T>`, accepts either a raw `T`, or a whole `Value<T>` through an
 implicit conversion. The bridge validates and converts the reply before the
 callback's borrowed arguments expire. It does not dispose a supplied owner.
 With host callbacks enabled in that package, this `Program.cs` prints `42` twice:
@@ -590,7 +590,7 @@ reject. Call `Retain()` inside the callback to keep one of its borrowed resource
 
 An anchored native closure's `AsCallback` preserves its native type and identity;
 it does not produce a raw-input host delegate. Pass it directly to the generated
-native-callback overload. Functions, receiver methods and returned closures
+native-callback overload. Functions, receiver methods, and returned closures
 provide typed overloads for combinations of native closures and host delegates.
 Host callbacks remain synchronous and call-scoped.
 
@@ -644,7 +644,7 @@ fields retain their conversion rules. Aliased `Nat` still rejects negative
 `BigInteger` values, while aliased `Int` accepts them.
 
 C# `using` aliases are local to source files, so a NuGet assembly cannot export
-them as named types. The package keeps Lean alias names, original targets and
+them as named types. The package keeps Lean alias names, original targets, and
 chains in `lean-bridge/dotnet/binding-manifest.json`, its README and XML API
 documentation. Its method and record-field documentation names the original
 contract types. No wrapper objects or consumer configuration are required.
@@ -666,11 +666,11 @@ Console.WriteLine(string.Join(", ", Api.ReverseRows(rows)[0])); // 3, 2, 1
 Returned arrays own independent copies. Alias names are not new CLR identities;
 for example, the assembly does not declare a `LeanBridge.Aliases.Count` type.
 The [installed alias checks](../evidence/dotnet-aliases-20260921.md) cover both
-source paths, exact diagnostics, conversion cleanup and SDK-free execution.
+source paths, exact diagnostics, conversion cleanup, and SDK-free execution.
 
 ### Lists
 
-Lean `List T` uses `T[]` in C# inputs, results and record fields. The adapter copies every element, preserves order and duplicates, and returns independent arrays. Lists can nest with arrays, records, `Option`, `Except` and binary products. List and Array remain distinct in the Lean signature and Binding IR, even though both use C# arrays.
+Lean `List T` uses `T[]` in C# inputs, results and record fields. The adapter copies every element, preserves order and duplicates, and returns independent arrays. Lists can nest with arrays, records, `Option`, `Except`, and binary products. List and Array remain distinct in the Lean signature and Binding IR, even though both use C# arrays.
 
 For the `Lean.Lists` acceptance package, reference its prepared NuGet archive and save this as `Program.cs`:
 
@@ -685,11 +685,11 @@ reversed[0] = 99; // input still contains 1, 2, 2, 3
 Console.WriteLine(Api.ReverseUint32(Array.Empty<uint>()).Length); // 0
 ```
 
-Pass an array, not `List<T>` or another `IEnumerable<T>` implementation. Null arrays and invalid nested payloads throw. Existing copy budgets and the 32-level type limit apply. The adapter checks native sequence lengths, missing buffers and alignment before allocating an output array or reading elements. [Installed List checks](../evidence/dotnet-lists-20260920.md) cover both source paths, compiler rejections, cleanup failures and deployments with no SDK. Lists also work in [structured callbacks](#structured-callback-values).
+Pass an array, not `List<T>` or another `IEnumerable<T>` implementation. Null arrays and invalid nested payloads throw. Existing copy budgets and the 32-level type limit apply. The adapter checks native sequence lengths, missing buffers, and alignment before allocating an output array or reading elements. [Installed List checks](../evidence/dotnet-lists-20260920.md) cover both source paths, compiler rejections, cleanup failures, and deployments with no SDK. Lists also work in [structured callbacks](#structured-callback-values).
 
-### Options, results and products
+### Options, results, and products
 
-Ordinary-source and reviewed NuGet packages support `Option`, `Except` and binary products, including mixtures with arrays, Lists and copied records. The package generates readonly C# value types `Option<T>` and `Result<T, E>`; products use native `(A, B)` tuples. Nested products retain their binary structure.
+Ordinary-source and reviewed NuGet packages support `Option`, `Except` and binary products, including mixtures with arrays, Lists, and copied records. The package generates readonly C# value types `Option<T>` and `Result<T, E>`; products use native `(A, B)` tuples. Nested products retain their binary structure.
 
 For the `Lean.Compounds` acceptance package, use its prepared NuGet archive as the project dependency and save this as `Program.cs`:
 
@@ -713,7 +713,7 @@ if (result.IsError)
 
 Lean `Except E T` uses `Result<T, E>.Ok(value)` or `.Err(error)`. Check `IsOk` or `IsError`, then read `Value` or `Error`. Domain errors return `Err`; load and conversion failures throw exceptions. An inactive payload property throws `InvalidOperationException`. `default(Result<T, E>)` has no branch and is rejected at the boundary. The wrappers compare active payloads by value, including nested arrays, and support safe `ToString()` calls in every state.
 
-Calls copy array contents even when an option, result or tuple contains them. Returned arrays do not alias the input or each other. The existing 16 MiB conversion budgets and 32-level type limit also apply to compounds. [Compound acceptance](../evidence/dotnet-compounds-20260920.md) covers installed packages, compiler rejections, runtime-only deployment and separately instrumented cleanup checks. Compounds also work in [structured callbacks](#structured-callback-values). Resource-containing aggregates use the [ownership profile](#resource-containing-values).
+Calls copy array contents even when an option, result, or tuple contains them. Returned arrays do not alias the input or each other. The existing 16 MiB conversion budgets and 32-level type limit also apply to compounds. [Compound acceptance](../evidence/dotnet-compounds-20260920.md) covers installed packages, compiler rejections, runtime-only deployment, and separately instrumented cleanup checks. Compounds also work in [structured callbacks](#structured-callback-values). Resource-containing aggregates use the [ownership profile](#resource-containing-values).
 
 ### Tagged variants
 
@@ -742,9 +742,9 @@ Console.WriteLine(result switch
 ```
 
 Run `dotnet run --no-restore`. Cases can contain all nineteen primitives,
-copied records, arrays, Lists, options, results, products and other admitted
+copied records, arrays, Lists, options, results, products, and other admitted
 variants. Only the active case is converted. Empty cases and cases carrying
-`Unit` remain distinct. Null cases, active null fields and unrecognized derived
+`Unit` remain distinct. Null cases, active null fields, and unrecognized derived
 records reject before Lean runs.
 
 Returned arrays own independent storage. Record properties are init-only, but
@@ -757,11 +757,11 @@ See [recursive values](#recursive-values) for recursive families. Acyclic varian
 
 ### Comparing copied values
 
-Generated records, named variant cases, `Option` and `Result` compare payloads
+Generated records, named variant cases, `Option`, and `Result` compare payloads
 structurally, including nested arrays and tuples. Equal values have equal hash
 codes, so independently copied values work in dictionaries and hash sets.
 Different record types and variant constructors stay distinct. `None`,
-`Some(None)`, `Ok` and `Err` also stay distinct. Floating-point comparisons follow
+`Some(None)`, `Ok`, and `Err` also stay distinct. Floating-point comparisons follow
 .NET equality: NaNs compare equal, as do positive and negative zero.
 
 Direct C# arrays and tuples keep their language equality behavior. Use
@@ -799,7 +799,7 @@ Console.WriteLine(addTwo.Invoke(40));                  // 42
 Console.WriteLine(Api.CallWord(40, addTwo.Invoke));    // 44
 ```
 
-Host callbacks borrow the enclosing call. The adapter keeps delegates alive while Lean uses them and supplies independent managed copies of strings, bytes and exact integers. You may retain those copied arguments. Lean must not retain the host function; invoking an expired borrow throws. Nested synchronous calls are supported up to 64 active native callable invocations.
+Host callbacks borrow the enclosing call. The adapter keeps delegates alive while Lean uses them and supplies independent managed copies of strings, bytes, and exact integers. You may retain those copied arguments. Lean must not retain the host function; invoking an expired borrow throws. Nested synchronous calls are supported up to 64 active native callable invocations.
 
 A callback exception returns to the C# caller as the same exception object, with its original stack, after native cleanup. Later callbacks in that failed Lean call do not run. Task-returning delegates do not match the generated signatures. The adapter rejects `async void` delegates, including multicast entries, before invoking them. Callbacks must finish their work synchronously; do not start detached work that uses a borrowed Lean function.
 
@@ -848,8 +848,8 @@ the lease still works until you dispose it. See the
 
 The prepared `Lean.Structured` NuGet package uses typed `Func` delegates for
 arrays, Lists, nested options, results, binary tuples, copied records, named
-variants and aliases. These shapes also work in returned function arguments,
-results and captured values. Install the archive using the local-feed steps
+variants, and aliases. These shapes also work in returned function arguments,
+results, and captured values. Install the archive using the local-feed steps
 above, then save this as `Program.cs`:
 
 ```csharp
@@ -873,7 +873,7 @@ Console.WriteLine(captured.Invoke(true, Array.Empty<Option<string>>()).Length);
 Run `dotnet run --no-restore`. The [installed checks](../evidence/dotnet-structured-callables-20260924.md)
 cover both build paths. Callback inputs and results own independent
 managed storage, including nested arrays. You may keep a callback argument
-after the call returns. `None`, `Some(None)` and `Some(Some(default(Unit)))`
+after the call returns. `None`, `Some(None)`, and `Some(Some(default(Unit)))`
 remain distinct; `Result` retains success and error branches. Aliases use their
 target's C# type. Exceptions propagate after scoped buffers and native results
 are released. Use `using` to dispose returned closures.
@@ -908,14 +908,14 @@ copied storage. `TreeBranch.Children` is a typed array, and transparent aliases
 keep the underlying C# value type.
 
 Callbacks use synchronous `Func` or `Action` delegates and expire when their
-exported call returns. Returned `LeanClosure` values expose `Invoke`, `IsClosed`
+exported call returns. Returned `LeanClosure` values expose `Invoke`, `IsClosed`,
 and `Dispose`; `using` releases the native identity deterministically. A closure
 runs on its creating thread and process. Disposal during an active call defers
 release until the call returns. Callback exceptions retain their object identity
 after conversion storage is released.
 
 Conversions allow 128 value levels, 262144 visited nodes, a 16 MiB native-copy
-budget and a separate 16 MiB conversion-storage budget. Native reentry allows 64
+budget, and a separate 16 MiB conversion-storage budget. Native reentry allows 64
 active calls, and owned closures share 4096 identity slots. These bounds do not
 limit all CLR allocations or Lean working memory. Invalid copied inputs and
 depth/node limits raise `ArgumentException`; native allocation or identity-arena
@@ -937,7 +937,7 @@ author source, installs the package offline, runs 30 independent C# checks, then
 replays the deployed assembly on an SDK-free .NET 8 runtime.
 
 Resource-containing aggregates, callable identities inside copied containers,
-retained host callbacks, asynchronous delivery and post-fork calls are not part
+retained host callbacks, asynchronous delivery, and post-fork calls are not part
 of this projection.
 
 The [installed acceptance record](../evidence/dotnet-recursive-callables-20260926.md)
@@ -1051,7 +1051,7 @@ A Lean `Fin n` parameter or result is a `System.Numerics.BigInteger`, the same a
 
 Both ordinary-source and reviewed-IR packages support Fin through Array/List/Option/Prod/Except compositions, including nonrecursive, nongeneric record and active variant fields. C# products use binary tuples and Except uses generated Result; arrays and lists use typed arrays. Every present bounded leaf is checked. Empty containers, absent options and inactive branches are valid with Fin 0 payload types; a present Fin 0 value is rejected. These runs do not establish callback, recursive, generic, indexed or inherited Fin-field support. See the [structural Fin checks](../evidence/fin-dotnet-hosted-20261008/receipt.json), [scalar checks](../evidence/native-fin-hosts-20261006.md) and [container checks](../evidence/native-fin-containers-20261006.md).
 
-The separate [scalar entry-counter receipt](../evidence/dotnet-fin-dispatch-20261009/receipt.json) records ordinary-source and reviewed-IR NuGet packages after source removal, offline installation and relocation. Rejected `Mirror`, `Impossible` and `Label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,022 checks on .NET SDK 8.0.424 and runtime 8.0.30 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. The measurement instruments process memory without changing the generated loader or deployed files. It covers these top-level scalar calls, not nested refinements or other platforms.
+The separate [scalar entry-counter receipt](../evidence/dotnet-fin-dispatch-20261009/receipt.json) records ordinary-source and reviewed-IR NuGet packages after source removal, offline installation and relocation. Rejected `Mirror`, `Impossible`, and `Label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,022 checks on .NET SDK 8.0.424 and runtime 8.0.30 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. The measurement instruments process memory without changing the generated loader or deployed files. It covers these top-level scalar calls, not nested refinements or other platforms.
 
 ## Values and cleanup
 
@@ -1067,22 +1067,22 @@ constructor. Results contain copied payloads with proofs erased.
 
 The [installed checked-record tests](../evidence/checked-record-native-promotion-20261011.md)
 cover ordinary-source and independently reviewed packages, including packages
-that only return checked records. They test `Interval`, `Sized 3` and
-`Bounded 0 101`. Nested records, callbacks, owned values and general dependent
+that only return checked records. They test `Interval`, `Sized 3`, and
+`Bounded 0 101`. Nested records, callbacks, owned values, and general dependent
 payloads are not included.
 
-The [nested checked-record archive](../evidence/nested-checked-record-dotnet-20261016/index.json) adds a generated `Packet` with a `Fin 10` digit and checked `Nat` subtype word. Full packages check direct and repeated parameters, arrays, Lists, options, tuples, both `Result` branches, enclosing record fields and active variant fields. Separate standalone result-only packages return arrays and options without input-constructor metadata. Ordinary source and independently reviewed IR each reproduce the complete NuGet package from two author roots, remove author sources before offline restore, replay unchanged callers after relocating the installation and run again after deleting consumer sources. Rejected graphs stay unchanged and later valid calls recover. These archived runs use .NET SDK 8.0.424 and shared framework 8.0.30 on Linux x64/glibc 2.36 with 64-bit machine words. The [recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-dotnet.yml) checks the same four selections on Ubuntu 24.04 with the glibc 2.38 floor. [Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md) separately covers the tested proof-free `Span → Ticket → Stamped` chain.
+The [nested checked-record archive](../evidence/nested-checked-record-dotnet-20261016/index.json) adds a generated `Packet` with a `Fin 10` digit and checked `Nat` subtype word. Full packages check direct and repeated parameters, arrays, Lists, options, tuples, both `Result` branches, enclosing record fields and active variant fields. Separate standalone result-only packages return arrays and options without input-constructor metadata. Ordinary source and independently reviewed IR each reproduce the complete NuGet package from two author roots, remove author sources before offline restore, replay unchanged callers after relocating the installation, and run again after deleting consumer sources. Rejected graphs stay unchanged and later valid calls recover. These archived runs use .NET SDK 8.0.424 and shared framework 8.0.30 on Linux x64/glibc 2.36 with 64-bit machine words. The [recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-dotnet.yml) checks the same four selections on Ubuntu 24.04 with the glibc 2.38 floor. [Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md) separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in C# on both source routes. The retained full and result-only NuGet packages preserve aliases, arrays, options and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned forms, retained identity and cyclic host objects remain outside this evidence.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in C# on both source routes. The retained full and result-only NuGet packages preserve aliases, arrays, options, and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned forms, retained identity, and cyclic host objects remain outside this evidence.
 
-The [hosted zero-payload archive](../evidence/zero-payload-checked-record-dotnet-20261021.md) adds proof-only `Witness`, Unit-bearing `Token`, plain empty `Marker`, options, arrays and both `Mark` branches in all four ordinary/reviewed full/result-only NuGet routes. `Witness` is a nominal non-null zero-component C# record. Full packages run the selected nullary constructor, reject null without changing caller values and recover on the next call; result-only packages project the same proof-erased carriers without constructor metadata.
+The [hosted zero-payload archive](../evidence/zero-payload-checked-record-dotnet-20261021.md) adds proof-only `Witness`, Unit-bearing `Token`, plain empty `Marker`, options, arrays, and both `Mark` branches in all four ordinary/reviewed full/result-only NuGet routes. `Witness` is a nominal non-null zero-component C# record. Full packages run the selected nullary constructor, reject null without changing caller values and recover on the next call; result-only packages project the same proof-erased carriers without constructor metadata.
 
 ### Checked values
 
 Independently reviewed packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,024 checks. They verify constructor selection,
-normalization, rejection recovery and replay after moving the installed package.
+normalization, rejection recovery, and replay after moving the installed package.
 Error messages use the parameter names in the reviewed API. These earlier runs cover top-level parameters and results and did not measure
 dispatch counts.
 
@@ -1090,15 +1090,15 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -1146,16 +1146,16 @@ checked-input methods.
 
 The [installed C# checks](../evidence/nominal-subtype-dotnet-20261012.md)
 cover ordinary-source and independently reviewed full/result-only packages,
-including aliases, nested containers and active variant cases. They ran on
+including aliases, nested containers, and active variant cases. They ran on
 .NET SDK 8.0.424 and shared framework 8.0.30, Linux x64/glibc 2.36, after offline
-NuGet installation, installed-tree relocation and removal of consumer sources.
+NuGet installation, installed-tree relocation, and removal of consumer sources.
 
 The [nineteen-base C# checks](../evidence/nominal-primitive-subtype-dotnet-20261015/index.json)
 cover all nineteen primitive bases in copied records, variants, aliases and
 constructor-free results. The full packages check each site's constructor and
 normalization, active variants, exact rejection paths, unchanged caller values
 and recovery after rejection. Both author routes reproduce complete NuGet
-packages, install offline after author removal, replay after relocation and run
+packages, install offline after author removal, replay after relocation, and run
 again after deleting consumer sources. Standalone result-only packages omit
 input constructor selections. These checks use 64-bit machine words, .NET SDK
 8.0.424 and shared framework 8.0.30 on Linux x64/glibc 2.36.

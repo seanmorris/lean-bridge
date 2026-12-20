@@ -51,7 +51,7 @@ The command checks the receipt's sidecar, each archive's SHA-256 and byte count,
 
 Successful output lists the component and package identities. With `--json`, it reports `verificationType: "local-package-set"` and `authenticated: false`. The receipt checks declared metadata and archive consistency. It does not authenticate a publisher, inspect package-manager metadata inside archives, or rerun Lean proofs. Obtain the receipt and archives through a trusted release channel; use the signed procedure below when the publisher supplies signed records.
 
-Only the receipt, sidecar, and named archives are needed. Compiler staging, unpacked package directories and Lean sources can remain with the author. If the archives are stored separately, pass `--artifacts /absolute/path/to/archive-root`; paths inside that directory must still match the receipt. Do not rename or flatten the archive tree.
+Only the receipt, sidecar, and named archives are needed. Compiler staging, unpacked package directories, and Lean sources can remain with the author. If the archives are stored separately, pass `--artifacts /absolute/path/to/archive-root`; paths inside that directory must still match the receipt. Do not rename or flatten the archive tree.
 
 Single-target npm builds put this receipt under `release/packages/npm/`. Native and PHP-Wasm builds put it at the release root. Combined builds add a release-root receipt covering all selected profiles. The older npm receipt below remains supported without a sidecar.
 
