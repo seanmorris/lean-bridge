@@ -45,8 +45,7 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <div class="hero-actions"><a class="action-link" href="<?= $url('/demos/') ?>">Explore the demos →</a><a class="text-link" href="<?= $url('/docs/') ?>">Read the documentation →</a></div>
 </div>
 </header>
-<section class="home-steps" aria-labelledby="steps-title"><div class="section-heading"><h2 id="steps-title">What each step adds</h2>
-<p>A library goes from Lean source to an installed package in three steps.</p></div>
+<section class="home-steps" aria-label="From Lean source to an installed package">
 <ol class="value-steps">
 <li><p class="step-name">Lean</p><h3>A proof covers every input</h3>
 <p>Tests check the inputs someone chose. A Lean proof holds for every input of the property it names. Lean checks the proofs each time it compiles the library, so a change that breaks one stops the build before any package is made.</p>
@@ -60,7 +59,7 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 </ol>
 <p class="concept-links"><a href="<?= $url('/docs/concepts/') ?>">Explore the concepts →</a><a href="<?= $url('/docs/concepts/benchmarks/') ?>">Read the benchmarks →</a><a href="<?= $url('/docs/concepts/adoption/') ?>">Plan an adoption →</a></p>
 </section>
-<section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Where to start</h2></div>
+<section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Getting started</h2></div>
 <div class="start-paths">
 <article class="start-path"><h3>You have a Lean library</h3>
 <p>Create a library or adapt an existing one, check its proofs and publish packages for other languages.</p>
