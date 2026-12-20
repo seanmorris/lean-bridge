@@ -33,9 +33,9 @@ const assets = join(scratch, 'static/assets');
 const output = join(scratch, 'rendered');
 const pages = {
 	'/': { kind: 'home', title: 'Lean libraries as packages for other languages'
-		, summary: 'Prove properties of a Lean library, publish it for other languages and call its functions from your application.' }
+		, summary: 'Prove properties of a Lean library, publish it for other languages, and call its functions from your application.' }
 	, '/demos/': { kind: 'gallery', title: 'Demos'
-		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs and compare browser benchmarks.' }
+		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs, and compare browser benchmarks.' }
 	, '/404/': { kind: 'missing', title: 'Page not found' }
 };
 const navigation = {};
@@ -79,7 +79,7 @@ async function preparePages()
 
 /**
  * Read the gallery's worked example from the backoff demo's own sources, so
- * the page cannot show a signature, command or call that no longer exists.
+ * the page cannot show a signature, command, or call that no longer exists.
  */
 async function galleryPath()
 {

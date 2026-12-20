@@ -22,7 +22,7 @@ This catalog is generated from the demo manifest, each adapter's exported declar
 | [Myers shortest edit script](#lean-myers) | Edit two documents and inspect their smallest insertion/deletion script. Lean proves that replay reaches the target and no shorter script exists. |
 | [Sweep-and-prune collision pairs](#lean-sweep-and-prune) | Drag moving boxes and see one-axis candidates narrowed to exact overlaps. Lean proves that no overlapping pair is missed or repeated. |
 | [Photo library · Rendezvous hashing](#lean-rendezvous) | Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placement with a stable score for every file and drive. |
-| [Rewind time · Ring buffer](#lean-ring) | Launch a ball, pause the simulation and scrub back through its recorded states. Edit a past frame to start a different timeline. |
+| [Rewind time · Ring buffer](#lean-ring) | Launch a ball, pause the simulation, and scrub back through its recorded states. Edit a past frame to start a different timeline. |
 | [Airport gates · Hopcroft–Karp matching](#lean-matching) | Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Can you do better than the first free gate? |
 | [Laser laboratory · Amanatides–Woo traversal](#lean-voxel) | Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell. |
 | [Thundering herd · Exponential backoff with jitter](#lean-backoff) | Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made. |
@@ -304,7 +304,7 @@ The [proof receipt](../../demos/lean-rendezvous/runtime/proof-audit.json) record
 
 ## lean-ring
 
-Launch a ball, pause the simulation and scrub back through its recorded states. Edit a past frame to start a different timeline.
+Launch a ball, pause the simulation, and scrub back through its recorded states. Edit a past frame to start a different timeline.
 
 [Open Rewind time · Ring buffer](../../demos/lean-ring/) · [Input and result contract](../../demos/lean-ring/README.md) · [Adapter source](../../demos/lean-ring/runtime.mjs)
 

@@ -6,7 +6,7 @@ const spec = {
 	, title: "Rewind time"
 	, algorithm: "Ring buffer"
 	, summary:
-		"Launch a ball, pause the simulation and scrub back through its recorded states. Edit a past frame to start a different timeline."
+		"Launch a ball, pause the simulation, and scrub back through its recorded states. Edit a past frame to start a different timeline."
 	, names: ["capacity", "newest", "previous", "resized", "exported_push"]
 	, description:
 		"The buffer retains the newest frame and shifts older frames by one age until capacity. Resizing keeps the selected suffix. Physics and rendering run in JavaScript."

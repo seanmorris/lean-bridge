@@ -1,6 +1,6 @@
 /* Page frame shared by every demo: title block, steps, package walkthrough, neighbor links.
-   Colour rule for the frame: mint marks what Lean computed or checked, cyan marks what the
-   reader can operate, and everything else is ink or muted grey. Per-demo accent hues stay
+   Color rule for the frame: mint marks what Lean computed or checked, cyan marks what the
+   reader can operate, and everything else is ink or muted gray. Per-demo accent hues stay
    inside each workbench. */
 .demo-page {
 	--frame-line: var(--line, rgba(173, 204, 235, .16));

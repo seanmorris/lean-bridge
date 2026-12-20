@@ -46,7 +46,7 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
   without a thumbnail fails the build.
 - Edit interactive demos in `../site/app/`. Only demo pages load React.
   `app/components/DemoIntro.tsx`, `PackageUsage.tsx` and `DemoNav.tsx` are
-  the shared page frame; `demo-frame.css` states its colour rule.
+  the shared page frame; `demo-frame.css` states its color rule.
   The build uses the existing styles and prebuilt WebAssembly runtimes.
   It checks Lean source hashes against the receipts; it does not recompile
   Lean or create new proof evidence.

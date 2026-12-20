@@ -30,7 +30,7 @@ export const mountBenchmark = () => {
 		, sample: index => benchmark.sample(index)
 		, summarize: ({ trialCount }) => `${trialCount} checked shortest scripts from ${benchmark.beforeLength} to `
 			+ `${benchmark.afterLength} tokens, each requiring ${benchmark.distance} edits. `
-			+ "Both return every operation. Lean certification is timed; tokenization, setup and warmup are excluded."
+			+ "Both return every operation. Lean certification is timed; tokenization, setup, and warmup are excluded."
 	});
 	globalThis.addEventListener("pagehide", () => {
 		lifetime++;

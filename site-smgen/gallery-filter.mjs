@@ -1,4 +1,4 @@
-/** @file Filter the demo gallery by typed text, by group and by generated packages. */
+/** @file Filter the demo gallery by typed text, by group, and by generated packages. */
 const tools = globalThis.document.querySelector('.gallery-tools');
 const cards = Array.from(globalThis.document.querySelectorAll('.demo-card'));
 const groups = Array.from(globalThis.document.querySelectorAll('.demo-group'));
