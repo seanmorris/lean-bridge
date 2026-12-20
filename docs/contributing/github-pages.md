@@ -6,13 +6,13 @@ The Pages workflow deploys `build/github-pages/`. SMGen renders ordinary HTML pa
 
 Start with the reader's next decision. Put the command or example beside the decision, and link to the reference for per-language evidence. Update generated content through its source in `site/reference/` or `scripts/generate-type-docs.mjs`, then run `npm run docs:reference:write`.
 
-`npm run site:test` reports every paragraph of 150 words or more with its source file and line. Markdown line wraps count as spaces. Use a blank line between ideas, a list for alternatives or a table for comparisons. The check counts visible prose, including link labels and inline code, but excludes fenced code and tables.
+`npm run site:test` reports every paragraph of 150 words or more with its source file and line. Markdown line wraps count as spaces. Use a blank line between ideas, a list for alternatives, or a table for comparisons. The check counts visible prose, including link labels and inline code, but excludes fenced code and tables.
 
 ## Build for the deployment path
 
 Use Node 22.23.2 to match the Pages workflow. The site scripts require Node 22.22.0 or newer. Run commands from the repository root.
 
-Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash and GNU findutils. Chromium renders the social preview image. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.
+Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash, and GNU findutils. Chromium renders the social preview image. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.
 
 ```sh
 npm ci --ignore-scripts
@@ -90,7 +90,7 @@ The tar contains the exact inventory, including `.nojekyll` and React navigation
 
 The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Both three-engine browser suites run in parallel against one assembled site. Packaging waits for both to pass.
 
-For guide Markdown, styles, layout templates and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Runtime tests, benchmark assertions, generated-file checks and browser audits run on both paths.
+For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Runtime tests, benchmark assertions, generated-file checks, and browser audits run on both paths.
 
 Any other change or an unavailable baseline triggers the full build. Use a manual dispatch to force recompilation, or run `npm run demos:verify` locally.
 
