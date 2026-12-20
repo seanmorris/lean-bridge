@@ -49,6 +49,10 @@ try
 		if(response.status() >= 400) errors.push(response.status() + ' ' + response.url());
 	});
 	await page.goto(server.url);
+	// The hero's bridge is drawn where WebGL is available; elsewhere the figure shows its picture.
+	await page.waitForFunction(() => ['model', 'picture'].includes(globalThis.document.querySelector('.hero-model')?.dataset.state));
+	assert.equal(await page.locator('.hero-model > :is(canvas, img)').count(), 1);
+	assert(await page.locator('.hero-model > :is(canvas, img)').isVisible());
 	const dates = await checkIndexes(page, identity.siteBase);
 	await checkMetadata(page, dates);
 	assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
@@ -115,9 +119,9 @@ try
 	let bytes = 0;
 	for(const script of scripts)
 	{
-		assert.match(script, /\/(?:assets\/(?:links|navigation|gallery-filter)\.mjs|__smgen-assistant\/loader\.js)$/);
-		// Only the gallery loads its filter, so it is outside the guide budget.
-		if(script.endsWith('/assets/gallery-filter.mjs')) continue;
+		assert.match(script, /\/(?:assets\/(?:links|navigation|gallery-filter|hero-model)\.mjs|__smgen-assistant\/loader\.js)$/);
+		// Only the gallery loads its filter and only the home page its model, so both are outside the guide budget.
+		if(/\/assets\/(?:gallery-filter|hero-model)\.mjs$/.test(script)) continue;
 		bytes += gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
 	}
 	console.log(docPages.length, 'guides, three widths;', bytes, 'gzip bytes of guide JS');

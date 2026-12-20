@@ -99,7 +99,17 @@ code { overflow-wrap: anywhere; }
 .site-main, .site-footer { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }
 .site-main { padding-block: 44px 64px; }
 /* Home hero: what the tool does and the languages it builds packages for, each linking to its guide. */
-.home-hero { padding: 26px 0 52px; }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 24px 48px; padding: 26px 0 52px; }
+/* The bridge model stands to the right of the text where the page is wide enough for both. It is drawn
+   by hero-model.mjs; without script or WebGL the figure holds a picture of the same view. */
+.hero-model { display: none; margin: 0; aspect-ratio: 3 / 2; }
+.hero-model canvas, .hero-model img { display: block; width: 100%; height: 100%; }
+.hero-model canvas { opacity: 0; transition: opacity .4s; }
+.hero-model[data-state="model"] canvas { opacity: 1; }
+@media (min-width: 1040px) {
+	.home-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+	.hero-model { display: block; }
+}
 .home-hero h1 { max-width: 880px; margin-bottom: 20px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
 .home-hero .lede { margin-bottom: 20px; }
 .hero-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

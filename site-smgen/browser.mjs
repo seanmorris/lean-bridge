@@ -2,12 +2,16 @@
 import { access } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
-/** Start the configured Chromium or Playwright's bundled browser. */
-export async function openBrowser()
+/**
+ * Start the configured Chromium or Playwright's bundled browser.
+ *
+ * @param args - Extra command-line switches.
+ */
+export async function openBrowser(args = [])
 {
 	const executablePath = process.env.CHROMIUM_PATH
 		?? await access('/usr/bin/chromium').then(() => '/usr/bin/chromium', () => chromium.executablePath());
-	return chromium.launch({ executablePath });
+	return chromium.launch({ executablePath, args });
 }
 
 /**

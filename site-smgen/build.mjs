@@ -173,6 +173,9 @@ try
 	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
 	await cp(join(project, 'gallery-filter.mjs'), join(assets, 'gallery-filter.mjs'));
 	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
+	// The home hero's bridge: its script, the model, and the two pictures shown where WebGL is missing.
+	await cp(join(project, 'hero-model.mjs'), join(assets, 'hero-model.mjs'));
+	await cp(join(project, 'hero'), join(assets, 'hero'), { recursive: true });
 	const guides = docPages.filter(page => !page.legacy).map(({ title, route, group, searchAliases }) =>
 		({ title, route, group, searchAliases }));
 	await build({
